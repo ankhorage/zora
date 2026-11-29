@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.1.1
+
+### Patch Changes
+
+- 86349f4: Update dependencies: `@ankhorage/contracts`, `@ankhorage/graph`, `@ankhorage/runtime`, `@ankhorage/surface`.
+
 ## 28.1.0
 
 ### Minor Changes
