@@ -49,8 +49,14 @@ export function ColorHexField({
         }}
         trailingAccessory={
           <IconButton
-            iconName="copy-outline"
-            label="Copy color hex value"
+            iconName={
+              copyFeedback === 'Color hex copied.'
+                ? 'checkmark'
+                : copyFeedback
+                  ? 'warning'
+                  : 'copy-outline'
+            }
+            label={copyFeedback ?? 'Copy color hex value'}
             disabled={disabled}
             onPress={() => {
               void writeClipboardTextAsync(clipboardWriter, value).then((result) => {
