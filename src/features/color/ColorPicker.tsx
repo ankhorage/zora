@@ -15,7 +15,6 @@ import { Select } from '../form/select/public';
 import { Gradient } from '../gradient/public';
 import { Icon } from '../icon/public';
 import { Divider, View } from '../layout/public';
-import { Tab, TabList, TabPanel, Tabs } from '../tabs/public';
 import { withZoraThemeScope } from '../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
 import { Heading, Text } from '../typography/public';
@@ -160,74 +159,44 @@ function ColorPickerInner({
                     ) : null}
                   </View>
                 </View>
-                <Tabs
-                  onValueChange={(next) => {
-                    if (isColorPickerTab(next) && enabledTabs.includes(next)) {
+                {enabledTabs.length > 1 || !hideTabListWhenSingle ? (
+                  <ColorPickerTabSelector
+                    activeTab={resolvedTab}
+                    geometry={geometry}
+                    interactionPolicy={interactionPolicy}
+                    tabs={enabledTabs}
+                    onChange={(next) => {
                       setUncontrolledTab(next);
                       onActiveTabChange?.(next);
-                    }
-                  }}
-                  value={resolvedTab}
-                  variant="attached"
-                >
-                  {enabledTabs.length > 1 || !hideTabListWhenSingle ? (
-                    <View
-                      borderColor={theme.semantics.border.default}
-                      borderWidth={1}
-                      overflow="hidden"
-                      radius="m"
-                      minHeight={geometry.tabHeight}
-                    >
-                      <TabList fill>
-                        {enabledTabs.map((tab) => (
-                          <Tab
-                            key={tab}
-                            label={tab === 'grid' ? 'Grid' : 'Wheel'}
-                            trailing={
-                              <Icon
-                                name={tab === 'grid' ? 'grid' : 'color-palette'}
-                                size={16 * geometry.scale}
-                              />
-                            }
-                            value={tab}
-                          />
-                        ))}
-                      </TabList>
-                    </View>
-                  ) : null}
-                  {enabledTabs.includes('grid') ? (
-                    <TabPanel value="grid">
-                      {settings(
-                        <ColorGrid
-                          disabled={interactionPolicy === 'passive'}
-                          harmony={harmony}
-                          onSelect={(color) => emit({ primaryColor: color })}
-                          palette={resolvePalette(selectedTone, primaryColor, harmony)}
-                          selectionBorderColor={theme.semantics.content.default}
-                          selected={primaryColor}
-                          size={geometry.stage}
-                        />,
-                      )}
-                    </TabPanel>
-                  ) : null}
-                  {enabledTabs.includes('wheel') ? (
-                    <TabPanel value="wheel">
-                      {settings(
-                        <ColorWheel
-                          {...wheel}
-                          harmony={harmony ?? null}
-                          interactionPolicy={interactionPolicy}
-                          onChange={(next) =>
-                            emit({ primaryColor: next.color, harmony: next.harmony ?? undefined })
-                          }
-                          size={geometry.stage}
-                          toneTarget={selectedTone?.accentTarget}
-                          value={primaryColor}
-                        />,
-                      )}
-                    </TabPanel>
-                  ) : null}
-                </Tabs>
+                    }}
+                  />
+                ) : null}
+                {resolvedTab === 'grid'
+                  ? settings(
+                      <ColorGrid
+                        disabled={interactionPolicy === 'passive'}
+                        harmony={harmony}
+                        onSelect={(color) => emit({ primaryColor: color })}
+                        palette={resolvePalette(selectedTone, primaryColor, harmony)}
+                        primaryIndicatorColor={theme.semantics.action.primary.base}
+                        selectionBorderColor={theme.semantics.content.default}
+                        selected={primaryColor}
+                        size={geometry.stage}
+                      />,
+                    )
+                  : settings(
+                      <ColorWheel
+                        {...wheel}
+                        harmony={harmony ?? null}
+                        interactionPolicy={interactionPolicy}
+                        onChange={(next) =>
+                          emit({ primaryColor: next.color, harmony: next.harmony ?? undefined })
+                        }
+                        size={geometry.stage}
+                        toneTarget={selectedTone?.accentTarget}
+                        value={primaryColor}
+                      />,
+                    )}
                 <View height={geometry.infoLineHeight} justify="center">
                   {infoLine ? (
                     <Text accessibilityLabel={infoLine} numberOfLines={1} variant="caption">
@@ -254,6 +223,70 @@ function ColorPickerInner({
         />
       )}
     </NativeView>
+  );
+}
+
+/*** Renders the ColorPicker's primary-accent tab choices without inheriting generic panel surfaces. */
+function ColorPickerTabSelector({
+  activeTab,
+  geometry,
+  interactionPolicy,
+  tabs,
+  onChange,
+}: {
+  readonly activeTab: ColorPickerTab;
+  readonly geometry: ReturnType<typeof resolveColorPickerGeometry>;
+  readonly interactionPolicy?: ColorPickerProps['interactionPolicy'];
+  readonly tabs: readonly ColorPickerTab[];
+  readonly onChange: (tab: ColorPickerTab) => void;
+}) {
+  const { theme } = useZoraTheme();
+  return (
+    <View
+      borderColor={theme.semantics.border.default}
+      borderWidth={1}
+      direction="row"
+      overflow="hidden"
+      radius="m"
+    >
+      {tabs.map((tab) => {
+        const selected = tab === activeTab;
+        return (
+          <Pressable
+            accessibilityLabel={`${tab === 'grid' ? 'Grid' : 'Wheel'} color picker tab`}
+            accessibilityRole="tab"
+            accessibilityState={{ selected }}
+            disabled={interactionPolicy === 'passive'}
+            key={tab}
+            onPress={() => onChange(tab)}
+            style={{ flex: 1 }}
+          >
+            <View
+              align="center"
+              bg={selected ? theme.semantics.action.primary.base : 'transparent'}
+              direction="row"
+              gap="xs"
+              height={geometry.tabHeight - geometry.border * 2}
+              justify="center"
+              radius="s"
+            >
+              <Icon
+                color={selected ? theme.semantics.action.primary.onSolidText : undefined}
+                name={tab === 'grid' ? 'grid' : 'color-palette'}
+                size={16 * geometry.scale}
+              />
+              <Text
+                style={selected ? { color: theme.semantics.action.primary.onSolidText } : undefined}
+                variant="label"
+                weight="medium"
+              >
+                {tab === 'grid' ? 'Grid' : 'Wheel'}
+              </Text>
+            </View>
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
@@ -364,6 +397,7 @@ function SettingCard({
 /*** Renders all 64 deterministic OKLCH candidates without scrolling or virtualisation. */
 function ColorGrid({
   palette,
+  primaryIndicatorColor,
   selectionBorderColor,
   selected,
   size,
@@ -372,6 +406,7 @@ function ColorGrid({
   harmony,
 }: {
   readonly palette: readonly HexColor[];
+  readonly primaryIndicatorColor: string;
   readonly selectionBorderColor: string;
   readonly selected: HexColor;
   readonly size: number;
@@ -394,10 +429,10 @@ function ColorGrid({
             color === selected
               ? selectionBorderColor
               : harmonyColors.has(color)
-                ? selectionBorderColor
+                ? primaryIndicatorColor
                 : 'transparent'
           }
-          borderWidth={3}
+          borderWidth={color === selected ? 3 : harmonyColors.has(color) ? 1 : 0}
           disabled={disabled}
           height={cell}
           key={color}

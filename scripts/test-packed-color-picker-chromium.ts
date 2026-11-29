@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { extname, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-color-picker-chromium-'));
@@ -11,7 +11,11 @@ const chromiumCommand =
   (process.platform === 'darwin'
     ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
     : 'google-chrome');
-const screenshotPath = process.env.COLOR_PICKER_SCREENSHOT_PATH;
+const screenshotDirectory = process.env.COLOR_PICKER_SCREENSHOT_DIRECTORY;
+const HOST_HEIGHT = 640;
+const HOST_WIDTH = 560;
+const VIEWPORT_HEIGHT = 720;
+const VIEWPORT_WIDTH = 640;
 
 /*** Exercise the packed public color controls with real Chromium pointer and keyboard input. */
 async function testPackedColorPickerChromiumAsync() {
@@ -50,30 +54,11 @@ async function testPackedColorPickerChromiumAsync() {
   });
   const browser = await Chrome.createAsync();
   try {
-    await browser.navigateAsync(`http://127.0.0.1:${server.port}`);
-    await browser.waitAsync(`window.colorAcceptance?.read().hydrated === true`);
-    await browser.captureScreenshotAsync(resolveScreenshotPath('grid'));
-    await browser.clickAsync('[aria-label^="Select #"]');
-    await browser.waitAsync(`window.colorAcceptance.read().gridChanges >= 1`);
-    await browser.clickAsync('[role="tab"]', 0.5, 0.5, 'Wheel');
-    await browser.clickAsync('svg[aria-label="Color wheel"]', 0.2, 0.5);
-    await browser.dragAsync('svg[aria-label="Color wheel"]', 0.2, 0.5, 0.5, 0.2);
-    await browser.keyAsync('[role="slider"]', 'ArrowRight');
-    await browser.waitAsync(`window.colorAcceptance.read().wheelChanges >= 3`);
-    const state = await browser.evaluateAsync(`window.colorAcceptance.read()`);
-    assert(
-      state.gridChanges >= 1 && state.wheelChanges >= 3,
-      'Grid and Wheel actions were not controlled.',
-    );
-    assert.equal(
-      await browser.evaluateAsync(`document.querySelector('polygon') !== null`),
-      true,
-      'Triadic harmony did not render its triangle.',
-    );
-    assert.equal(state.errors.length, 0, state.errors.join('\n'));
-    await browser.captureScreenshotAsync(resolveScreenshotPath('wheel'));
+    await browser.setViewportAsync(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+    for (const mode of ['dark', 'light'] as const)
+      await exerciseColorPickerAsync(browser, server.port, mode);
     console.log(
-      'Packed ColorPicker Chromium acceptance passed: controlled Grid selection, Wheel pointer/keyboard input, triadic overlay, and tab persistence.',
+      'Packed ColorPicker Chromium acceptance passed: production CSS gradients, canonical dark/light themes, controlled Grid and Wheel input, triadic overlay, and tab persistence.',
     );
   } finally {
     browser.close();
@@ -81,12 +66,35 @@ async function testPackedColorPickerChromiumAsync() {
   }
 }
 
-/*** Resolves distinct evidence paths for the rendered Grid and Wheel states. */
-function resolveScreenshotPath(tab: 'grid' | 'wheel') {
-  if (!screenshotPath) return undefined;
-  const extension = extname(screenshotPath);
-  const base = extension ? screenshotPath.slice(0, -extension.length) : screenshotPath;
-  return `${base}-${tab}${extension || '.png'}`;
+/*** Exercises one canonical theme and records its Grid and Wheel renderings at a fixed host size. */
+async function exerciseColorPickerAsync(browser: Chrome, port: number, mode: 'dark' | 'light') {
+  await browser.navigateAsync(`http://127.0.0.1:${port}?mode=${mode}`);
+  await browser.waitAsync(`window.colorAcceptance?.read().hydrated === true`);
+  await browser.captureScreenshotAsync(resolveScreenshotPath('grid', mode));
+  await browser.clickAsync('[aria-label^="Select #"]');
+  await browser.waitAsync(`window.colorAcceptance.read().gridChanges >= 1`);
+  await browser.clickAsync('[role="tab"]', 0.5, 0.5, 'Wheel');
+  await browser.clickAsync('svg[aria-label="Color wheel"]', 0.2, 0.5);
+  await browser.dragAsync('svg[aria-label="Color wheel"]', 0.2, 0.5, 0.5, 0.2);
+  await browser.keyAsync('[role="slider"]', 'ArrowRight');
+  await browser.waitAsync(`window.colorAcceptance.read().wheelChanges >= 3`);
+  const state = await browser.evaluateAsync(`window.colorAcceptance.read()`);
+  assert(
+    state.gridChanges >= 1 && state.wheelChanges >= 3,
+    'Grid and Wheel actions were not controlled.',
+  );
+  assert.equal(
+    await browser.evaluateAsync(`document.querySelector('polygon') !== null`),
+    true,
+    'Triadic harmony did not render its triangle.',
+  );
+  assert.equal(state.errors.length, 0, state.errors.join('\n'));
+  await browser.captureScreenshotAsync(resolveScreenshotPath('wheel', mode));
+}
+
+/*** Resolves stable visual-evidence paths for one mode and presentation. */
+function resolveScreenshotPath(tab: 'grid' | 'wheel', mode: 'dark' | 'light') {
+  return screenshotDirectory ? join(screenshotDirectory, `${tab}-${mode}.png`) : undefined;
 }
 
 function run(command: readonly string[], cwd: string, env: Record<string, string> = {}) {
@@ -143,7 +151,7 @@ function writeConsumer(root: string, tarball: string): void {
   );
   writeFileSync(
     join(root, 'app.tsx'),
-    `import React from 'react'; import { createRoot } from 'react-dom/client'; import { ColorPicker } from '@ankhorage/zora/web/color-picker'; import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider'; import { ZoraProvider } from '@ankhorage/zora/web/runtime'; const GradientRenderer=({children})=><div>{children}</div>; function App(){const [value,setValue]=React.useState({primaryColor:'#2563eb',harmony:'triadic',tone:'jewel'});const [activeTab,setActiveTab]=React.useState('grid');const [gridChanges,setGridChanges]=React.useState(0);const [wheelChanges,setWheelChanges]=React.useState(0);return <GradientRendererProvider renderer={GradientRenderer}><ZoraProvider mode="dark"><ColorPicker activeTab={activeTab} onActiveTabChange={setActiveTab} onDismiss={()=>undefined} onValueChange={(next)=>{setValue(next);setGridChanges((count)=>activeTab==='grid'?count+1:count);setWheelChanges((count)=>activeTab==='wheel'?count+1:count)}} primaryColor={value.primaryColor} harmony={value.harmony} tone={value.tone} tones={[{id:'jewel',accent:'Jewel',accentTarget:{lightness:.53,chroma:.18}}]} tabs={['grid','wheel']} width={560}/><output data-testid="state">{JSON.stringify({gridChanges,wheelChanges,triangle:document.querySelector('polygon')!==null})}</output></ZoraProvider></GradientRendererProvider>} const errors=[]; window.addEventListener('error',(event)=>errors.push(String(event.error))); createRoot(document.getElementById('root')).render(<App/>); window.colorAcceptance={read:()=>({...JSON.parse(document.querySelector('[data-testid="state"]')?.textContent??'{}'),errors,hydrated:true})};`,
+    `import React from 'react'; import { createRoot } from 'react-dom/client'; import { ColorPicker } from '@ankhorage/zora/web/color-picker'; import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider'; import { ZoraProvider } from '@ankhorage/zora/web/runtime'; const CSSGradientRenderer=({children,colors,end={x:0,y:1},start={x:0,y:0},style})=>{const angle=Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI+90;return <div data-testid="css-gradient-renderer" style={{...style,backgroundImage:'linear-gradient('+angle+'deg, '+colors.join(', ')+')'}}>{children}</div>}; function App(){const mode=new URLSearchParams(window.location.search).get('mode')==='light'?'light':'dark';const [value,setValue]=React.useState({primaryColor:'#2563eb',harmony:'triadic',tone:'jewel'});const [activeTab,setActiveTab]=React.useState('grid');const [gridChanges,setGridChanges]=React.useState(0);const [wheelChanges,setWheelChanges]=React.useState(0);return <GradientRendererProvider renderer={CSSGradientRenderer}><ZoraProvider mode={mode}><main style={{height:${HOST_HEIGHT},width:${HOST_WIDTH}}}><ColorPicker activeTab={activeTab} infoLine={activeTab==='grid'?'Grid preset: Default from config':'Triadic: 3 linked points'} onActiveTabChange={setActiveTab} onDismiss={()=>undefined} onValueChange={(next)=>{setValue(next);setGridChanges((count)=>activeTab==='grid'?count+1:count);setWheelChanges((count)=>activeTab==='wheel'?count+1:count)}} primaryColor={value.primaryColor} harmony={value.harmony} tone={value.tone} tones={[{id:'jewel',accent:'Jewel',accentTarget:{lightness:.53,chroma:.18}}]} tabs={['grid','wheel']} width={${HOST_WIDTH}}/></main><output data-testid="state">{JSON.stringify({gridChanges,wheelChanges,triangle:document.querySelector('polygon')!==null})}</output></ZoraProvider></GradientRendererProvider>} const errors=[]; window.addEventListener('error',(event)=>errors.push(String(event.error))); createRoot(document.getElementById('root')).render(<App/>); window.colorAcceptance={read:()=>({...JSON.parse(document.querySelector('[data-testid="state"]')?.textContent??'{}'),errors,hydrated:true})};`,
   );
 }
 
@@ -189,6 +197,14 @@ class Chrome {
   }
   async navigateAsync(url: string) {
     await this.sendAsync('Page.navigate', { url });
+  }
+  async setViewportAsync(width: number, height: number) {
+    await this.sendAsync('Emulation.setDeviceMetricsOverride', {
+      deviceScaleFactor: 1,
+      height,
+      mobile: false,
+      width,
+    });
   }
   async evaluateAsync(expression: string): Promise<any> {
     const result = await this.sendAsync('Runtime.evaluate', {

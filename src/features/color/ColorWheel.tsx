@@ -4,7 +4,6 @@ import { Circle, Defs, Line, Path, Polygon, RadialGradient, Stop, Svg } from 're
 
 import type { ColorWheelProps } from '../../types/color';
 import { withZoraThemeScope } from '../theme/adapters/inbound/withZoraThemeScope';
-import { useZoraTheme } from '../theme/composition/useZoraTheme';
 import { ColorWheelKeyboardProxy } from './ColorWheelKeyboardProxy';
 import { ColorWheelPointerProxy } from './ColorWheelPointerProxy';
 import { resolveColorHue } from './utils/resolveColorHue';
@@ -34,7 +33,6 @@ function ColorWheelInner({
   size = 340,
   testID,
 }: ColorWheelProps) {
-  const { theme } = useZoraTheme();
   const hue = resolveColorHue(value);
   const { chroma, lightness } = resolveWheelColorComponents(value);
   const targetLightness = toneTarget?.lightness ?? lightness;
@@ -84,37 +82,42 @@ function ColorWheelInner({
           width={size}
         >
           <Defs>
-            {segments(targetLightness, maximumChroma).map((segment) => (
-              <RadialGradient
-                cx={CENTER}
-                cy={CENTER}
-                id={`${gradientId}-${segment.hue}`}
-                key={segment.hue}
-                r={RADIUS}
-              >
-                <Stop
-                  offset="0"
-                  stopColor={resolveOklchColor(
-                    { chroma: 0, lightness: targetLightness },
-                    segment.hue,
-                  )}
-                />
-                <Stop offset="1" stopColor={segment.color} />
-              </RadialGradient>
-            ))}
+            <RadialGradient
+              cx={CENTER}
+              cy={CENTER}
+              gradientUnits="userSpaceOnUse"
+              id={gradientId}
+              r={RADIUS}
+            >
+              <Stop
+                offset="0"
+                stopColor={resolveOklchColor({ chroma: 0, lightness: targetLightness }, 0)}
+              />
+              <Stop
+                offset="0.7"
+                stopColor={resolveOklchColor({ chroma: 0, lightness: targetLightness }, 0)}
+                stopOpacity={0}
+              />
+              <Stop
+                offset="1"
+                stopColor={resolveOklchColor({ chroma: 0, lightness: targetLightness }, 0)}
+                stopOpacity={0}
+              />
+            </RadialGradient>
           </Defs>
           {segments(targetLightness, maximumChroma).map((segment) => (
-            <Path d={segment.path} fill={`url(#${gradientId}-${segment.hue})`} key={segment.hue} />
+            <Path d={segment.path} fill={segment.color} key={segment.hue} />
           ))}
+          <Circle cx={CENTER} cy={CENTER} fill={`url(#${gradientId})`} r={RADIUS} />
           {harmonyPoints.length >= 3 ? (
             <Polygon
               fill="none"
               points={harmonyPoints.map((point) => `${point.x},${point.y}`).join(' ')}
-              stroke={theme.semantics.content.default}
+              stroke="white"
               strokeWidth={6}
             />
           ) : (
-            linesFor(harmonyPoints, primaryPoint, theme.semantics.content.default)
+            linesFor(harmonyPoints, primaryPoint, 'white')
           )}
           {harmonyPoints
             .filter((point) => point.color !== value)
@@ -124,7 +127,7 @@ function ColorWheelInner({
                 cy={point.y}
                 fill={point.color}
                 key={`${point.x}-${point.y}`}
-                stroke={theme.semantics.content.default}
+                stroke="white"
                 strokeWidth={6}
                 r={26}
               />
@@ -142,7 +145,7 @@ function ColorWheelInner({
             cy={primaryPoint.y}
             fill="none"
             r={42}
-            stroke={theme.semantics.content.default}
+            stroke="white"
             strokeWidth={6}
           />
         </Svg>
