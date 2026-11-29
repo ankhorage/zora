@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { extname, join, resolve } from 'node:path';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-color-picker-chromium-'));
@@ -11,6 +11,7 @@ const chromiumCommand =
   (process.platform === 'darwin'
     ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
     : 'google-chrome');
+const screenshotPath = process.env.COLOR_PICKER_SCREENSHOT_PATH;
 
 /*** Exercise the packed public color controls with real Chromium pointer and keyboard input. */
 async function testPackedColorPickerChromiumAsync() {
@@ -51,7 +52,7 @@ async function testPackedColorPickerChromiumAsync() {
   try {
     await browser.navigateAsync(`http://127.0.0.1:${server.port}`);
     await browser.waitAsync(`window.colorAcceptance?.read().hydrated === true`);
-    await browser.captureScreenshotAsync(process.env.COLOR_PICKER_SCREENSHOT_PATH);
+    await browser.captureScreenshotAsync(resolveScreenshotPath('grid'));
     await browser.clickAsync('[aria-label^="Select #"]');
     await browser.waitAsync(`window.colorAcceptance.read().gridChanges >= 1`);
     await browser.clickAsync('[role="tab"]', 0.5, 0.5, 'Wheel');
@@ -70,7 +71,7 @@ async function testPackedColorPickerChromiumAsync() {
       'Triadic harmony did not render its triangle.',
     );
     assert.equal(state.errors.length, 0, state.errors.join('\n'));
-    await browser.captureScreenshotAsync(process.env.COLOR_PICKER_SCREENSHOT_PATH);
+    await browser.captureScreenshotAsync(resolveScreenshotPath('wheel'));
     console.log(
       'Packed ColorPicker Chromium acceptance passed: controlled Grid selection, Wheel pointer/keyboard input, triadic overlay, and tab persistence.',
     );
@@ -78,6 +79,14 @@ async function testPackedColorPickerChromiumAsync() {
     browser.close();
     server.stop();
   }
+}
+
+/*** Resolves distinct evidence paths for the rendered Grid and Wheel states. */
+function resolveScreenshotPath(tab: 'grid' | 'wheel') {
+  if (!screenshotPath) return undefined;
+  const extension = extname(screenshotPath);
+  const base = extension ? screenshotPath.slice(0, -extension.length) : screenshotPath;
+  return `${base}-${tab}${extension || '.png'}`;
 }
 
 function run(command: readonly string[], cwd: string, env: Record<string, string> = {}) {
@@ -260,7 +269,7 @@ class Chrome {
     text?: string,
   ): Promise<{ x: number; y: number }> {
     const rect = await this.evaluateAsync(
-      `(()=>{const candidates=[...document.querySelectorAll(${JSON.stringify(selector)})];const element=${text ? `candidates.find((node)=>node.textContent?.trim()===${JSON.stringify(text)})` : 'candidates[0]'};if(!element)return null;const r=element.getBoundingClientRect();return {x:r.x+r.width*${x},y:r.y+r.height*${y}}})()`,
+      `(()=>{const candidates=[...document.querySelectorAll(${JSON.stringify(selector)})];const element=${text ? `candidates.find((node)=>node.textContent?.includes(${JSON.stringify(text)}))` : 'candidates[0]'};if(!element)return null;const r=element.getBoundingClientRect();return {x:r.x+r.width*${x},y:r.y+r.height*${y}}})()`,
     );
     assert(rect, `Missing ${text ?? selector}`);
     return rect;
