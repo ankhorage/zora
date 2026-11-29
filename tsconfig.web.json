@@ -5,12 +5,6 @@
     "jsx": "react-jsx",
     "outDir": "web-dist"
   },
-  "exclude": [
-    "node_modules",
-    "web-dist"
-  ],
-  "include": [
-    "src/features/**/public.ts",
-    "src/authoring.browser.ts"
-  ]
+  "exclude": ["node_modules", "web-dist"],
+  "include": ["src/features/**/public.ts", "src/authoring.browser.ts"]
 }

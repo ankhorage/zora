@@ -72,9 +72,12 @@ function createPackageSubpathPlugin(options: {
       >[0],
     ) {
       for (const entry of options.entries)
-        build.onResolve({ filter: new RegExp(`^${escapeRegularExpression(entry.packageName)}$`) }, () => ({
-          path: entry.sourcePath,
-        }));
+        build.onResolve(
+          { filter: new RegExp(`^${escapeRegularExpression(entry.packageName)}$`) },
+          () => ({
+            path: entry.sourcePath,
+          }),
+        );
     },
   };
 }
