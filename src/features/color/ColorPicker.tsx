@@ -131,100 +131,102 @@ function ColorPickerInner({
             radius="xl"
             start={{ x: 0, y: 0 }}
           >
-            <View gap={geometry.mainGap}>
-              <View
-                align="center"
-                direction="row"
-                justify="space-between"
-                minHeight={geometry.headerHeight}
-              >
-                <Heading level={2}>Color</Heading>
-                <View align="center" direction="row" gap="s">
-                  <View
-                    bg={primaryColor}
-                    borderColor={theme.semantics.border.default}
-                    borderWidth={1}
-                    height={36 * geometry.scale}
-                    radius="s"
-                    width={52 * geometry.scale}
-                  />
-                  {onDismiss ? (
-                    <IconButton iconName="close" label="Close color picker" onPress={onDismiss} />
+            <View gap={geometry.footerGap}>
+              <View gap={geometry.mainGap}>
+                <View
+                  align="center"
+                  direction="row"
+                  justify="space-between"
+                  minHeight={geometry.headerHeight}
+                >
+                  <Heading level={2}>Color</Heading>
+                  <View align="center" direction="row" gap="s">
+                    <View
+                      bg={primaryColor}
+                      borderColor={theme.semantics.border.default}
+                      borderWidth={1}
+                      height={36 * geometry.scale}
+                      radius="s"
+                      width={52 * geometry.scale}
+                    />
+                    {onDismiss ? (
+                      <IconButton iconName="close" label="Close color picker" onPress={onDismiss} />
+                    ) : null}
+                  </View>
+                </View>
+                <Tabs
+                  onValueChange={(next) => {
+                    if (isColorPickerTab(next) && enabledTabs.includes(next))
+                      onActiveTabChange?.(next);
+                  }}
+                  value={resolvedTab}
+                  variant="attached"
+                >
+                  {enabledTabs.length > 1 || !hideTabListWhenSingle ? (
+                    <View
+                      borderColor={theme.semantics.border.default}
+                      borderWidth={1}
+                      overflow="hidden"
+                      radius="m"
+                      minHeight={geometry.tabHeight}
+                    >
+                      <TabList fill>
+                        {enabledTabs.map((tab) => (
+                          <Tab
+                            key={tab}
+                            label={tab === 'grid' ? 'Grid' : 'Wheel'}
+                            trailing={
+                              <Icon
+                                name={tab === 'grid' ? 'grid' : 'color-palette'}
+                                size={16 * geometry.scale}
+                              />
+                            }
+                            value={tab}
+                          />
+                        ))}
+                      </TabList>
+                    </View>
+                  ) : null}
+                  {enabledTabs.includes('grid') ? (
+                    <TabPanel value="grid">
+                      {settings(
+                        <ColorGrid
+                          disabled={interactionPolicy === 'passive'}
+                          harmony={harmony}
+                          onSelect={(color) => emit({ primaryColor: color })}
+                          palette={resolvePalette(selectedTone, primaryColor, harmony)}
+                          selectionBorderColor={theme.semantics.content.default}
+                          selected={primaryColor}
+                          size={geometry.stage}
+                        />,
+                      )}
+                    </TabPanel>
+                  ) : null}
+                  {enabledTabs.includes('wheel') ? (
+                    <TabPanel value="wheel">
+                      {settings(
+                        <ColorWheel
+                          {...wheel}
+                          harmony={harmony ?? null}
+                          interactionPolicy={interactionPolicy}
+                          onChange={(next) =>
+                            emit({ primaryColor: next.color, harmony: next.harmony ?? undefined })
+                          }
+                          size={geometry.stage}
+                          toneTarget={selectedTone?.accentTarget}
+                          value={primaryColor}
+                        />,
+                      )}
+                    </TabPanel>
+                  ) : null}
+                </Tabs>
+                <View height={geometry.infoLineHeight} justify="center">
+                  {infoLine ? (
+                    <Text accessibilityLabel={infoLine} numberOfLines={1} variant="caption">
+                      {infoLine}
+                    </Text>
                   ) : null}
                 </View>
-              </View>
-              <Tabs
-                onValueChange={(next) => {
-                  if (isColorPickerTab(next) && enabledTabs.includes(next))
-                    onActiveTabChange?.(next);
-                }}
-                value={resolvedTab}
-                variant="attached"
-              >
-                {enabledTabs.length > 1 || !hideTabListWhenSingle ? (
-                  <View
-                    borderColor={theme.semantics.border.default}
-                    borderWidth={1}
-                    overflow="hidden"
-                    radius="m"
-                    minHeight={geometry.tabHeight}
-                  >
-                    <TabList fill>
-                      {enabledTabs.map((tab) => (
-                        <Tab
-                          key={tab}
-                          label={tab === 'grid' ? 'Grid' : 'Wheel'}
-                          trailing={
-                            <Icon
-                              name={tab === 'grid' ? 'grid' : 'color-palette'}
-                              size={16 * geometry.scale}
-                            />
-                          }
-                          value={tab}
-                        />
-                      ))}
-                    </TabList>
-                  </View>
-                ) : null}
-                {enabledTabs.includes('grid') ? (
-                  <TabPanel value="grid">
-                    {settings(
-                      <ColorGrid
-                        disabled={interactionPolicy === 'passive'}
-                        harmony={harmony}
-                        onSelect={(color) => emit({ primaryColor: color })}
-                        palette={resolvePalette(selectedTone, primaryColor, harmony)}
-                        selectionBorderColor={theme.semantics.content.default}
-                        selected={primaryColor}
-                        size={geometry.stage}
-                      />,
-                    )}
-                  </TabPanel>
-                ) : null}
-                {enabledTabs.includes('wheel') ? (
-                  <TabPanel value="wheel">
-                    {settings(
-                      <ColorWheel
-                        {...wheel}
-                        harmony={harmony ?? null}
-                        interactionPolicy={interactionPolicy}
-                        onChange={(next) =>
-                          emit({ primaryColor: next.color, harmony: next.harmony ?? undefined })
-                        }
-                        size={geometry.stage}
-                        toneTarget={selectedTone?.accentTarget}
-                        value={primaryColor}
-                      />,
-                    )}
-                  </TabPanel>
-                ) : null}
-              </Tabs>
-              <View height={geometry.infoLineHeight} justify="center">
-                {infoLine ? (
-                  <Text accessibilityLabel={infoLine} numberOfLines={1} variant="caption">
-                    {infoLine}
-                  </Text>
-                ) : null}
               </View>
               <Divider />
               <View height={geometry.footerHeight} justify="center">

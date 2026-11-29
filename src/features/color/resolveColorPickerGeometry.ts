@@ -64,8 +64,7 @@ function resolveGeometryAtWidth(width: number, showTabs: boolean) {
     footerGap +
     1 +
     footerGap +
-    footerHeight +
-    footerGap;
+    footerHeight;
 
   return {
     border,

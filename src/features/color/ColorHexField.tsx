@@ -29,7 +29,7 @@ export function ColorHexField({
   }
 
   return (
-    <View gap="xs">
+    <View>
       <TextInput
         accessibilityLabel="Color hex value"
         disabled={disabled}
@@ -69,7 +69,12 @@ export function ColorHexField({
         value={input}
       />
       {copyFeedback ? (
-        <Text accessibilityLiveRegion="polite" emphasis="muted" variant="caption">
+        <Text
+          accessibilityLiveRegion="polite"
+          emphasis="muted"
+          style={{ position: 'absolute', opacity: 0 }}
+          variant="caption"
+        >
           {copyFeedback}
         </Text>
       ) : null}
