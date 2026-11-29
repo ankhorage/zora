@@ -51,9 +51,10 @@ function resolveGeometryAtWidth(width: number, showTabs: boolean) {
   const mainGap = 16 * scale;
   const footerGap = 10 * scale;
   const footerHeight = 52 * scale;
+  const footerInset = 12 * scale;
   const height =
     border * 2 +
-    padding * 2 +
+    padding +
     headerHeight +
     mainGap +
     tabHeight +
@@ -64,7 +65,8 @@ function resolveGeometryAtWidth(width: number, showTabs: boolean) {
     footerGap +
     1 +
     footerGap +
-    footerHeight;
+    footerHeight +
+    footerInset;
 
   return {
     border,
@@ -72,6 +74,7 @@ function resolveGeometryAtWidth(width: number, showTabs: boolean) {
     cardHeight,
     footerGap,
     footerHeight,
+    footerInset,
     gap,
     headerHeight,
     height,

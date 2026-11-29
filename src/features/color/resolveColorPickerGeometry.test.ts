@@ -12,6 +12,7 @@ test('keeps the reference Grid and Wheel stage geometry at the approved width', 
   });
 
   expect(geometry.insufficientSpace).toBe(false);
+  expect(geometry.footerInset).toBe(12);
   expect(geometry.stage).toBe(340);
   expect(geometry.width).toBe(560);
 });

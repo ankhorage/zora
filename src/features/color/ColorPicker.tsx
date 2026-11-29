@@ -125,18 +125,22 @@ function ColorPickerInner({
           alignSelf="center"
           borderColor={theme.semantics.action.primary.base}
           borderWidth={geometry.border}
-          radius="xl"
+          radius="l"
           testID={testID}
           width={geometry.width}
         >
           <Gradient
             colors={[theme.semantics.surface.raised, theme.semantics.neutral.surface]}
             end={{ x: 0, y: 1 }}
-            p={geometry.padding}
-            radius="xl"
+            radius="l"
             start={{ x: 0, y: 0 }}
           >
-            <View gap={geometry.footerGap}>
+            <View
+              gap={geometry.footerGap}
+              pb={geometry.footerInset}
+              pt={geometry.padding}
+              px={geometry.padding}
+            >
               <View gap={geometry.mainGap}>
                 <View
                   align="center"
@@ -205,13 +209,15 @@ function ColorPickerInner({
                   ) : null}
                 </View>
               </View>
-              <Divider />
-              <View height={geometry.footerHeight} justify="center">
-                <ColorHexField
-                  disabled={interactionPolicy === 'passive'}
-                  onChange={(color) => emit({ primaryColor: color })}
-                  value={primaryColor}
-                />
+              <View gap={geometry.footerGap}>
+                <Divider />
+                <View height={geometry.footerHeight} justify="center">
+                  <ColorHexField
+                    disabled={interactionPolicy === 'passive'}
+                    onChange={(color) => emit({ primaryColor: color })}
+                    value={primaryColor}
+                  />
+                </View>
               </View>
             </View>
           </Gradient>

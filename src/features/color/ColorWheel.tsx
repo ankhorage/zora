@@ -14,7 +14,7 @@ import { resolveWheelColorComponents } from './utils/resolveWheelColorComponents
 const VIEWBOX = 1000;
 const CENTER = VIEWBOX / 2;
 const RADIUS = 480;
-const SEGMENTS = 360;
+const SEGMENTS = 720;
 const MAX_CHROMA = 0.2;
 
 /*** Renders a size-owned, filled OKLCH wheel with controlled primary and harmony points. */
@@ -82,33 +82,23 @@ function ColorWheelInner({
           width={size}
         >
           <Defs>
-            <RadialGradient
-              cx={CENTER}
-              cy={CENTER}
-              gradientUnits="userSpaceOnUse"
-              id={gradientId}
-              r={RADIUS}
-            >
-              <Stop
-                offset="0"
-                stopColor={resolveOklchColor({ chroma: 0, lightness: targetLightness }, 0)}
-              />
-              <Stop
-                offset="0.7"
-                stopColor={resolveOklchColor({ chroma: 0, lightness: targetLightness }, 0)}
-                stopOpacity={0}
-              />
-              <Stop
-                offset="1"
-                stopColor={resolveOklchColor({ chroma: 0, lightness: targetLightness }, 0)}
-                stopOpacity={0}
-              />
-            </RadialGradient>
+            {segments(targetLightness, maximumChroma).map((segment) => (
+              <RadialGradient
+                cx={CENTER}
+                cy={CENTER}
+                gradientUnits="userSpaceOnUse"
+                id={`${gradientId}-${segment.hue}`}
+                key={segment.hue}
+                r={RADIUS}
+              >
+                <Stop offset="0" stopColor={segment.centerColor} />
+                <Stop offset="1" stopColor={segment.color} />
+              </RadialGradient>
+            ))}
           </Defs>
           {segments(targetLightness, maximumChroma).map((segment) => (
-            <Path d={segment.path} fill={segment.color} key={segment.hue} />
+            <Path d={segment.path} fill={`url(#${gradientId}-${segment.hue})`} key={segment.hue} />
           ))}
-          <Circle cx={CENTER} cy={CENTER} fill={`url(#${gradientId})`} r={RADIUS} />
           {harmonyPoints.length >= 3 ? (
             <Polygon
               fill="none"
@@ -135,7 +125,7 @@ function ColorWheelInner({
           <Circle
             cx={primaryPoint.x}
             cy={primaryPoint.y}
-            fill="none"
+            fill={value}
             r={36}
             stroke="white"
             strokeWidth={12}
@@ -159,6 +149,7 @@ function segments(
   lightness: number,
   maximumChroma: number,
 ): readonly {
+  readonly centerColor: HexColor;
   readonly color: HexColor;
   readonly hue: number;
   readonly path: string;
@@ -166,6 +157,7 @@ function segments(
   return Array.from({ length: SEGMENTS }, (_, index) => {
     const hue = (index * 360) / SEGMENTS;
     return {
+      centerColor: resolveOklchColor({ chroma: 0, lightness }, hue),
       color: resolveOklchColor({ chroma: maximumChroma, lightness }, hue),
       hue,
       path: segmentPath(hue, hue + 360 / SEGMENTS),
