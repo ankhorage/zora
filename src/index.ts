@@ -29,6 +29,12 @@ export type {
 } from './features/color/public';
 export { ColorHueScale, ColorPicker, ColorTone, ColorWheel } from './features/color/public';
 export type {
+  GradientRenderer,
+  GradientRendererProps,
+  GradientRendererProviderProps,
+} from './features/gradient/public';
+export { GradientRendererProvider } from './features/gradient/public';
+export type {
   MasterDetailActivePane,
   MasterDetailDesktopMode,
   MasterDetailMasterWidth,
