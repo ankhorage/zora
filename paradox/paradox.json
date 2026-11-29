@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.0.0",
+      "value": "v28.1.0",
       "color": "cb3837"
     },
     {
@@ -1656,8 +1656,10 @@
       "path": "src/features/color/ColorHexField.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/button/public.ts",
         "src/features/layout/public.ts",
-        "src/features/theme/composition/useZoraTheme.ts"
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/features/typography/public.ts"
       ],
       "exports": [
         "ColorHexField"
@@ -1718,10 +1720,12 @@
         "src/features/card/public.ts",
         "src/features/color/ColorHexField.tsx",
         "src/features/color/ColorWheel.tsx",
+        "src/features/color/resolveColorPickerGeometry.ts",
         "src/features/color/utils/resolveOklchColor.ts",
         "src/features/form/select/public.ts",
+        "src/features/gradient/public.ts",
+        "src/features/icon/public.ts",
         "src/features/layout/public.ts",
-        "src/features/tabs/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/typography/public.ts",
@@ -1776,7 +1780,6 @@
         "src/features/color/utils/resolveWheelColor.ts",
         "src/features/color/utils/resolveWheelColorComponents.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
-        "src/features/theme/composition/useZoraTheme.ts",
         "src/types/color.ts"
       ],
       "exports": [
@@ -1859,6 +1862,14 @@
         "ColorWheel",
         "ColorWheelProps",
         "ColorWheelSelection"
+      ]
+    },
+    {
+      "path": "src/features/color/resolveColorPickerGeometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveColorPickerGeometry"
       ]
     },
     {
@@ -17052,7 +17063,7 @@
       "modulePath": "src/types/color.ts",
       "sourceLocation": {
         "filePath": "src/types/color.ts",
-        "line": 49,
+        "line": 51,
         "column": 1
       },
       "exportPaths": [
@@ -17126,7 +17137,7 @@
       "modulePath": "src/features/color/ColorPicker.tsx",
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 21,
+        "line": 29,
         "column": 14
       },
       "exportPaths": [
@@ -17148,7 +17159,7 @@
       "modulePath": "src/types/color.ts",
       "sourceLocation": {
         "filePath": "src/types/color.ts",
-        "line": 54,
+        "line": 56,
         "column": 1
       },
       "exportPaths": [
@@ -17177,9 +17188,23 @@
           "description": null
         },
         {
+          "name": "height",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "hideTabListWhenSingle",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "infoLine",
+          "kind": "property",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -17215,6 +17240,13 @@
           "name": "onDismiss",
           "kind": "property",
           "type": "(() => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onInsufficientSpaceChange",
+          "kind": "property",
+          "type": "((insufficient: boolean) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -17385,7 +17417,7 @@
       "modulePath": "src/types/color.ts",
       "sourceLocation": {
         "filePath": "src/types/color.ts",
-        "line": 42,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -17549,7 +17581,7 @@
       "modulePath": "src/features/color/ColorWheel.tsx",
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheel.tsx",
-        "line": 22,
+        "line": 21,
         "column": 14
       },
       "exportPaths": [
@@ -17578,6 +17610,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "ColorToneTarget",
         "ColorWheelSelection",
         "ZoraThemeMode"
       ],
@@ -17643,6 +17676,13 @@
           "name": "themeId",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "toneTarget",
+          "kind": "property",
+          "type": "ColorToneTarget | undefined",
           "required": false,
           "description": null
         },
@@ -35693,6 +35733,13 @@
       "signatures": [],
       "members": [
         {
+          "name": "compact",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "defaultValue",
           "kind": "property",
           "type": "TValue | undefined",
@@ -52343,7 +52390,7 @@
       "modulePath": "src/features/color/ColorPicker.tsx",
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 21,
+        "line": 29,
         "column": 14
       },
       "exportPaths": [
@@ -52363,8 +52410,20 @@
           "description": null
         },
         {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "hideTabListWhenSingle",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "infoLine",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -52395,6 +52454,12 @@
         {
           "name": "onDismiss",
           "type": "(() => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onInsufficientSpaceChange",
+          "type": "((insufficient: boolean) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -52535,7 +52600,7 @@
       "modulePath": "src/features/color/ColorWheel.tsx",
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheel.tsx",
-        "line": 22,
+        "line": 21,
         "column": 14
       },
       "exportPaths": [
@@ -52593,6 +52658,12 @@
         {
           "name": "themeId",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "toneTarget",
+          "type": "ColorToneTarget | undefined",
           "required": false,
           "description": null
         },
@@ -62363,6 +62434,12 @@
       ],
       "props": [
         {
+          "name": "compact",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "defaultValue",
           "type": "TValue | undefined",
           "required": false,
@@ -69550,12 +69627,12 @@
     },
     {
       "name": "ColorHexField",
-      "description": "Edits one controlled HEX color until the host-backed clipboard capability is available.",
+      "description": "Edits one controlled HEX color and delegates copying to the host-owned clipboard capability.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorHexField.tsx",
-        "line": 9,
+        "line": 12,
         "column": 1
       }
     },
@@ -69610,7 +69687,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 24,
+        "line": 32,
         "column": 1
       }
     },
@@ -69621,7 +69698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 50,
+        "line": 77,
         "column": 9
       }
     },
@@ -69632,8 +69709,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 56,
+        "line": 87,
         "column": 9
+      }
+    },
+    {
+      "name": "ColorPickerTabSelector",
+      "description": "Renders the ColorPicker's primary-accent tab choices without inheriting generic panel surfaces.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/ColorPicker.tsx",
+        "line": 236,
+        "column": 1
       }
     },
     {
@@ -69643,7 +69731,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 161,
+        "line": 300,
+        "column": 1
+      }
+    },
+    {
+      "name": "SettingCard",
+      "description": "Renders one compact, geometry-owned Tone or Harmony setting control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/ColorPicker.tsx",
+        "line": 364,
         "column": 1
       }
     },
@@ -69654,7 +69753,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 207,
+        "line": 404,
         "column": 1
       }
     },
@@ -69665,18 +69764,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 242,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveGeometry",
-      "description": "Resolves continuous width-owned rail and stage geometry from the specified picker width.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 256,
+        "line": 455,
         "column": 1
       }
     },
@@ -69687,7 +69775,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 273,
+        "line": 477,
         "column": 1
       }
     },
@@ -69698,7 +69786,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 281,
+        "line": 485,
         "column": 1
       }
     },
@@ -69775,7 +69863,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheel.tsx",
-        "line": 25,
+        "line": 24,
         "column": 1
       }
     },
@@ -69786,18 +69874,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheel.tsx",
-        "line": 44,
+        "line": 50,
         "column": 9
       }
     },
     {
       "name": "segments",
-      "description": "Creates continuous-looking radial hue segments for the wheel viewBox.",
+      "description": "Creates fine radial hue segments from the same OKLCH projection used for interaction.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheel.tsx",
-        "line": 151,
+        "line": 148,
         "column": 1
       }
     },
@@ -69808,7 +69896,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheel.tsx",
-        "line": 167,
+        "line": 169,
         "column": 1
       }
     },
@@ -69819,7 +69907,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheel.tsx",
-        "line": 174,
+        "line": 176,
         "column": 1
       }
     },
@@ -69830,7 +69918,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheel.tsx",
-        "line": 183,
+        "line": 185,
         "column": 1
       }
     },
@@ -69863,7 +69951,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheelKeyboardProxy.web.tsx",
-        "line": 36,
+        "line": 37,
         "column": 1
       }
     },
@@ -69874,19 +69962,30 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheelKeyboardProxy.web.tsx",
-        "line": 45,
+        "line": 46,
         "column": 1
       }
     },
     {
       "name": "ColorWheelPointerProxy",
-      "description": "Leaves native SVG responders in charge of direct color-wheel gestures.",
+      "description": "Adds the sole native responder path to the SVG wheel.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheelPointerProxy.native.tsx",
-        "line": 4,
+        "line": 6,
         "column": 1
+      }
+    },
+    {
+      "name": "changeAt",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/ColorWheelPointerProxy.native.tsx",
+        "line": 15,
+        "column": 9
       }
     },
     {
@@ -69907,8 +70006,52 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorWheelPointerProxy.web.tsx",
-        "line": 14,
+        "line": 15,
         "column": 9
+      }
+    },
+    {
+      "name": "resolveColorPickerGeometry",
+      "description": "Resolves one coherent ColorPicker geometry from the host's actual available bounds.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/resolveColorPickerGeometry.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGeometryAtWidth",
+      "description": "Calculates every descendant measurement from a single continuous logical width.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/resolveColorPickerGeometry.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLargestGeometry",
+      "description": "Finds the largest coherent width geometry that fits the available host height.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/resolveColorPickerGeometry.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
+      "name": "interpolate",
+      "description": "Interpolates a reference measurement without changing component hierarchy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/resolveColorPickerGeometry.ts",
+        "line": 114,
+        "column": 1
       }
     },
     {
@@ -69946,7 +70089,7 @@
     },
     {
       "name": "resolveWheelColor",
-      "description": "Resolve a wheel coordinate into a bounded OKLCH color while retaining the selected lightness.",
+      "description": "Resolve a wheel coordinate into the same bounded OKLCH projection rendered by the wheel.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -69962,7 +70105,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/utils/resolveWheelColor.ts",
-        "line": 26,
+        "line": 25,
         "column": 1
       }
     },
@@ -77372,6 +77515,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/gradient/public.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/master-detail/public.ts",
         "sourcePath": "src/index.ts"
       },
@@ -78997,12 +79145,22 @@
       },
       {
         "fromPath": "src/features/color/ColorHexField.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/color/ColorHexField.tsx"
+      },
+      {
+        "fromPath": "src/features/color/ColorHexField.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/color/ColorHexField.tsx"
       },
       {
         "fromPath": "src/features/color/ColorHexField.tsx",
         "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/color/ColorHexField.tsx"
+      },
+      {
+        "fromPath": "src/features/color/ColorHexField.tsx",
+        "toPath": "src/features/typography/public.ts",
         "sourcePath": "src/features/color/ColorHexField.tsx"
       },
       {
@@ -79087,12 +79245,17 @@
       },
       {
         "fromPath": "src/features/color/ColorPicker.tsx",
-        "toPath": "src/features/layout/public.ts",
+        "toPath": "src/features/gradient/public.ts",
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
         "fromPath": "src/features/color/ColorPicker.tsx",
-        "toPath": "src/features/tabs/public.ts",
+        "toPath": "src/features/icon/public.ts",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromPath": "src/features/color/ColorPicker.tsx",
+        "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
@@ -79118,6 +79281,11 @@
       {
         "fromPath": "src/features/color/ColorPicker.tsx",
         "toPath": "src/features/color/ColorWheel.tsx",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromPath": "src/features/color/ColorPicker.tsx",
+        "toPath": "src/features/color/resolveColorPickerGeometry.ts",
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
@@ -79213,11 +79381,6 @@
       {
         "fromPath": "src/features/color/ColorWheel.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
-        "sourcePath": "src/features/color/ColorWheel.tsx"
-      },
-      {
-        "fromPath": "src/features/color/ColorWheel.tsx",
-        "toPath": "src/features/theme/composition/useZoraTheme.ts",
         "sourcePath": "src/features/color/ColorWheel.tsx"
       },
       {
@@ -86722,8 +86885,26 @@
       },
       {
         "fromSymbol": "ColorHexField",
+        "toSymbol": "useClipboardWriter",
+        "callExpression": "useClipboardWriter",
+        "sourcePath": "src/features/color/ColorHexField.tsx"
+      },
+      {
+        "fromSymbol": "ColorHexField",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/color/ColorHexField.tsx"
+      },
+      {
+        "fromSymbol": "ColorHexField",
+        "toSymbol": "setPreviousValue",
+        "callExpression": "setPreviousValue",
+        "sourcePath": "src/features/color/ColorHexField.tsx"
+      },
+      {
+        "fromSymbol": "ColorHexField",
+        "toSymbol": "setInput",
+        "callExpression": "setInput",
         "sourcePath": "src/features/color/ColorHexField.tsx"
       },
       {
@@ -86742,6 +86923,18 @@
         "fromSymbol": "src/features/color/ColorHexField.tsx",
         "toSymbol": "onChange",
         "callExpression": "onChange",
+        "sourcePath": "src/features/color/ColorHexField.tsx"
+      },
+      {
+        "fromSymbol": "src/features/color/ColorHexField.tsx",
+        "toSymbol": "writeClipboardTextAsync",
+        "callExpression": "writeClipboardTextAsync",
+        "sourcePath": "src/features/color/ColorHexField.tsx"
+      },
+      {
+        "fromSymbol": "src/features/color/ColorHexField.tsx",
+        "toSymbol": "setCopyFeedback",
+        "callExpression": "setCopyFeedback",
         "sourcePath": "src/features/color/ColorHexField.tsx"
       },
       {
@@ -86818,8 +87011,8 @@
       },
       {
         "fromSymbol": "ColorPickerInner",
-        "toSymbol": "resolveGeometry",
-        "callExpression": "resolveGeometry",
+        "toSymbol": "resolveColorPickerGeometry",
+        "callExpression": "resolveColorPickerGeometry",
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
@@ -86842,8 +87035,20 @@
       },
       {
         "fromSymbol": "src/features/color/ColorPicker.tsx",
-        "toSymbol": "isColorPickerTab",
-        "callExpression": "isColorPickerTab",
+        "toSymbol": "onInsufficientSpaceChange",
+        "callExpression": "onInsufficientSpaceChange",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "src/features/color/ColorPicker.tsx",
+        "toSymbol": "setHostBounds",
+        "callExpression": "setHostBounds",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "src/features/color/ColorPicker.tsx",
+        "toSymbol": "setUncontrolledTab",
+        "callExpression": "setUncontrolledTab",
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
@@ -86859,6 +87064,36 @@
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
+        "fromSymbol": "ColorPickerTabSelector",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "src/features/color/ColorPicker.tsx",
+        "toSymbol": "onChange",
+        "callExpression": "onChange",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "src/features/color/ColorPicker.tsx",
+        "toSymbol": "onToneChange",
+        "callExpression": "onToneChange",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "src/features/color/ColorPicker.tsx",
+        "toSymbol": "onHarmonyChange",
+        "callExpression": "onHarmonyChange",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "ColorGrid",
+        "toSymbol": "generateHarmonyRoleColors",
+        "callExpression": "generateHarmonyRoleColors",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
         "fromSymbol": "src/features/color/ColorPicker.tsx",
         "toSymbol": "onSelect",
         "callExpression": "onSelect",
@@ -86868,6 +87103,18 @@
         "fromSymbol": "src/features/color/ColorPicker.tsx",
         "toSymbol": "resolveOklchColor",
         "callExpression": "resolveOklchColor",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "resolvePalette",
+        "toSymbol": "generateHarmonyRoleColors",
+        "callExpression": "generateHarmonyRoleColors",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "src/features/color/ColorPicker.tsx",
+        "toSymbol": "isColorPickerTab",
+        "callExpression": "isColorPickerTab",
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
@@ -87010,12 +87257,6 @@
       },
       {
         "fromSymbol": "ColorWheelInner",
-        "toSymbol": "useZoraTheme",
-        "callExpression": "useZoraTheme",
-        "sourcePath": "src/features/color/ColorWheel.tsx"
-      },
-      {
-        "fromSymbol": "ColorWheelInner",
         "toSymbol": "resolveColorHue",
         "callExpression": "resolveColorHue",
         "sourcePath": "src/features/color/ColorWheel.tsx"
@@ -87045,6 +87286,12 @@
         "sourcePath": "src/features/color/ColorWheel.tsx"
       },
       {
+        "fromSymbol": "src/features/color/ColorWheel.tsx",
+        "toSymbol": "resolveWheelColorComponents",
+        "callExpression": "resolveWheelColorComponents",
+        "sourcePath": "src/features/color/ColorWheel.tsx"
+      },
+      {
         "fromSymbol": "changeAt",
         "toSymbol": "onChange",
         "callExpression": "onChange",
@@ -87066,12 +87313,6 @@
         "fromSymbol": "src/features/color/ColorWheel.tsx",
         "toSymbol": "resolveOklchColor",
         "callExpression": "resolveOklchColor",
-        "sourcePath": "src/features/color/ColorWheel.tsx"
-      },
-      {
-        "fromSymbol": "src/features/color/ColorWheel.tsx",
-        "toSymbol": "changeAt",
-        "callExpression": "changeAt",
         "sourcePath": "src/features/color/ColorWheel.tsx"
       },
       {
@@ -87124,6 +87365,12 @@
       },
       {
         "fromSymbol": "changeAt",
+        "toSymbol": "onChange",
+        "callExpression": "onChange",
+        "sourcePath": "src/features/color/ColorWheelPointerProxy.native.tsx"
+      },
+      {
+        "fromSymbol": "changeAt",
         "toSymbol": "getBoundingClientRect",
         "callExpression": "target.getBoundingClientRect",
         "sourcePath": "src/features/color/ColorWheelPointerProxy.web.tsx"
@@ -87145,6 +87392,30 @@
         "toSymbol": "changeAt",
         "callExpression": "changeAt",
         "sourcePath": "src/features/color/ColorWheelPointerProxy.web.tsx"
+      },
+      {
+        "fromSymbol": "resolveColorPickerGeometry",
+        "toSymbol": "resolveGeometryAtWidth",
+        "callExpression": "resolveGeometryAtWidth",
+        "sourcePath": "src/features/color/resolveColorPickerGeometry.ts"
+      },
+      {
+        "fromSymbol": "resolveColorPickerGeometry",
+        "toSymbol": "resolveLargestGeometry",
+        "callExpression": "resolveLargestGeometry",
+        "sourcePath": "src/features/color/resolveColorPickerGeometry.ts"
+      },
+      {
+        "fromSymbol": "resolveGeometryAtWidth",
+        "toSymbol": "interpolate",
+        "callExpression": "interpolate",
+        "sourcePath": "src/features/color/resolveColorPickerGeometry.ts"
+      },
+      {
+        "fromSymbol": "resolveLargestGeometry",
+        "toSymbol": "resolveGeometryAtWidth",
+        "callExpression": "resolveGeometryAtWidth",
+        "sourcePath": "src/features/color/resolveColorPickerGeometry.ts"
       },
       {
         "fromSymbol": "src/features/form/useFormController.ts",
@@ -95452,6 +95723,11 @@
       },
       {
         "fromSymbol": "ColorWheelProps",
+        "toType": "ColorToneTarget",
+        "sourcePath": "src/types/color.ts"
+      },
+      {
+        "fromSymbol": "ColorWheelProps",
         "toType": "ColorWheelSelection",
         "sourcePath": "src/types/color.ts"
       },
@@ -95474,6 +95750,66 @@
         "fromSymbol": "ColorWheelSelection",
         "toType": "HexColor",
         "sourcePath": "src/types/color.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "GradientColors",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "GradientLocations",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "GradientPoint",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "React",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "ReactNode",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "StyleProp",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProps",
+        "toType": "ViewStyle",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProviderProps",
+        "toType": "GradientRenderer",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProviderProps",
+        "toType": "React",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProviderProps",
+        "toType": "ReactNode",
+        "sourcePath": "src/types/gradient.ts"
+      },
+      {
+        "fromSymbol": "GradientRendererProvider",
+        "toType": "GradientRendererProviderProps",
+        "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx"
+      },
+      {
+        "fromSymbol": "GradientRendererProvider",
+        "toType": "React",
+        "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx"
       },
       {
         "fromSymbol": "MasterDetailProps",
@@ -98069,66 +98405,6 @@
         "fromSymbol": "GradientProps",
         "toType": "ZoraThemeMode",
         "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProps",
-        "toType": "GradientColors",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProps",
-        "toType": "GradientLocations",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProps",
-        "toType": "GradientPoint",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProps",
-        "toType": "React",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProps",
-        "toType": "ReactNode",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProps",
-        "toType": "StyleProp",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProps",
-        "toType": "ViewStyle",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProviderProps",
-        "toType": "GradientRenderer",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProviderProps",
-        "toType": "React",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProviderProps",
-        "toType": "ReactNode",
-        "sourcePath": "src/types/gradient.ts"
-      },
-      {
-        "fromSymbol": "GradientRendererProvider",
-        "toType": "GradientRendererProviderProps",
-        "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx"
-      },
-      {
-        "fromSymbol": "GradientRendererProvider",
-        "toType": "React",
-        "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx"
       },
       {
         "fromSymbol": "createGridInteractionsController",

@@ -7559,7 +7559,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 49,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -7633,7 +7633,7 @@
     "modulePath": "src/features/color/ColorPicker.tsx",
     "sourceLocation": {
       "filePath": "src/features/color/ColorPicker.tsx",
-      "line": 21,
+      "line": 29,
       "column": 14
     },
     "exportPaths": [
@@ -7655,7 +7655,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 54,
+      "line": 56,
       "column": 1
     },
     "exportPaths": [
@@ -7684,9 +7684,23 @@
         "description": null
       },
       {
+        "name": "height",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "hideTabListWhenSingle",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "infoLine",
+        "kind": "property",
+        "type": "string | undefined",
         "required": false,
         "description": null
       },
@@ -7722,6 +7736,13 @@
         "name": "onDismiss",
         "kind": "property",
         "type": "(() => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onInsufficientSpaceChange",
+        "kind": "property",
+        "type": "((insufficient: boolean) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -7892,7 +7913,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 42,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -8056,7 +8077,7 @@
     "modulePath": "src/features/color/ColorWheel.tsx",
     "sourceLocation": {
       "filePath": "src/features/color/ColorWheel.tsx",
-      "line": 22,
+      "line": 21,
       "column": 14
     },
     "exportPaths": [
@@ -8085,6 +8106,7 @@
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "ColorToneTarget",
       "ColorWheelSelection",
       "ZoraThemeMode"
     ],
@@ -8150,6 +8172,13 @@
         "name": "themeId",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "toneTarget",
+        "kind": "property",
+        "type": "ColorToneTarget | undefined",
         "required": false,
         "description": null
       },
@@ -26199,6 +26228,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "compact",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "defaultValue",
         "kind": "property",

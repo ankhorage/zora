@@ -1229,7 +1229,7 @@ Export paths: `src/index.ts`
 
 ## ColorPicker
 
-Source: `src/features/color/ColorPicker.tsx:21:14`
+Source: `src/features/color/ColorPicker.tsx:29:14`
 
 Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
@@ -1239,12 +1239,15 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | activeTab | `ColorPickerTab \| undefined` | no | — |  |
 | harmony | `"monochromatic" \| "analogous" \| "complementary" \| "splitComplementary" \| "triadic" \| "tetradic" \| "square" \| undefined` | no | — |  |
+| height | `number \| undefined` | no | — |  |
 | hideTabListWhenSingle | `boolean \| undefined` | no | — |  |
+| infoLine | `string \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | onActiveTabChange | `((tab: ColorPickerTab) => void) \| undefined` | no | — |  |
 | onDismiss | `(() => void) \| undefined` | no | — |  |
+| onInsufficientSpaceChange | `((insufficient: boolean) => void) \| undefined` | no | — |  |
 | onValueChange | `(value: { readonly primaryColor: HexColor; readonly harmony?: ColorHarmony; readonly tone?: string; }) => void` | yes | — |  |
 | primaryColor | `HexColor` | yes | — |  |
 | tabs | `readonly ColorPickerTab[] \| undefined` | no | — |  |
@@ -1277,7 +1280,7 @@ Export paths: `src/index.ts`
 
 ## ColorWheel
 
-Source: `src/features/color/ColorWheel.tsx:22:14`
+Source: `src/features/color/ColorWheel.tsx:21:14`
 
 Renders a size-owned, filled OKLCH wheel with controlled primary and harmony points.
 
@@ -1294,6 +1297,7 @@ Export paths: `src/index.ts`
 | size | `number \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
+| toneTarget | `ColorToneTarget \| undefined` | no | — |  |
 | value | `HexColor` | yes | — |  |
 
 ## ContentRail
@@ -3484,6 +3488,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| compact | `boolean \| undefined` | no | — |  |
 | defaultValue | `TValue \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
 | errorText | `string \| undefined` | no | — |  |

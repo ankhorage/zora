@@ -124,6 +124,7 @@ graph LR
   module_src_features_color_ColorWheelPointerProxy_tsx["src/features/color/ColorWheelPointerProxy.tsx"]
   module_src_features_color_ColorWheelPointerProxy_web_tsx["src/features/color/ColorWheelPointerProxy.web.tsx"]
   module_src_features_color_public_ts["src/features/color/public.ts"]
+  module_src_features_color_resolveColorPickerGeometry_ts["src/features/color/resolveColorPickerGeometry.ts"]
   module_src_features_color_utils_resolveColorAtHue_ts["src/features/color/utils/resolveColorAtHue.ts"]
   module_src_features_color_utils_resolveColorHue_ts["src/features/color/utils/resolveColorHue.ts"]
   module_src_features_color_utils_resolveOklchColor_ts["src/features/color/utils/resolveOklchColor.ts"]
@@ -965,6 +966,7 @@ graph LR
   module_src_features_color_ColorWheel_tsx --> export_ColorWheel
   export_ColorWheelProps["ColorWheelProps"]
   module_src_types_color_ts --> export_ColorWheelProps
+  export_ColorWheelProps -.-> export_ColorToneTarget
   export_ColorWheelProps -.-> export_ColorWheelSelection
   export_ColorWheelProps -.-> export_ZoraThemeMode
   export_ColorWheelSelection["ColorWheelSelection"]

@@ -1817,7 +1817,7 @@ Edits the 500 base color and previews its canonical 50-to-950 swatch.
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:49:1`
+Source: `src/types/color.ts:51:1`
 
 ### Members
 
@@ -1835,7 +1835,7 @@ Source: `src/types/color.ts:49:1`
 
 Kind: `value`
 Module: `src/features/color/ColorPicker.tsx`
-Source: `src/features/color/ColorPicker.tsx:21:14`
+Source: `src/features/color/ColorPicker.tsx:29:14`
 
 Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
@@ -1843,7 +1843,7 @@ Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:54:1`
+Source: `src/types/color.ts:56:1`
 
 ### Members
 
@@ -1851,12 +1851,15 @@ Source: `src/types/color.ts:54:1`
 | --- | --- | --- | --- | --- |
 | activeTab | property | `ColorPickerTab \| undefined` | no |  |
 | harmony | property | `"monochromatic" \| "analogous" \| "complementary" \| "splitComplementary" \| "triadic" \| "tetradic" \| "square" \| undefined` | no |  |
+| height | property | `number \| undefined` | no |  |
 | hideTabListWhenSingle | property | `boolean \| undefined` | no |  |
+| infoLine | property | `string \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onActiveTabChange | property | `((tab: ColorPickerTab) => void) \| undefined` | no |  |
 | onDismiss | property | `(() => void) \| undefined` | no |  |
+| onInsufficientSpaceChange | property | `((insufficient: boolean) => void) \| undefined` | no |  |
 | onValueChange | property | `(value: { readonly primaryColor: HexColor; readonly harmony?: ColorHarmony; readonly tone?: string; }) => void` | yes |  |
 | primaryColor | property | `HexColor` | yes |  |
 | tabs | property | `readonly ColorPickerTab[] \| undefined` | no |  |
@@ -1899,7 +1902,7 @@ Source: `src/types/color.ts:17:1`
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:42:1`
+Source: `src/types/color.ts:44:1`
 
 ### Members
 
@@ -1945,7 +1948,7 @@ Source: `src/types/color.ts:8:1`
 
 Kind: `value`
 Module: `src/features/color/ColorWheel.tsx`
-Source: `src/features/color/ColorWheel.tsx:22:14`
+Source: `src/features/color/ColorWheel.tsx:21:14`
 
 Renders a size-owned, filled OKLCH wheel with controlled primary and harmony points.
 
@@ -1968,6 +1971,7 @@ Source: `src/types/color.ts:33:1`
 | size | property | `number \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+| toneTarget | property | `ColorToneTarget \| undefined` | no |  |
 | value | property | `HexColor` | yes |  |
 
 ## ColorWheelSelection
@@ -6233,6 +6237,7 @@ Source: `src/types/select.ts:14:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| compact | property | `boolean \| undefined` | no |  |
 | defaultValue | property | `TValue \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | errorText | property | `string \| undefined` | no |  |

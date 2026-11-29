@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.1.0
+
+### Minor Changes
+
+- 29970ea: Add host-constrained ColorPicker sizing and synchronize controlled color input and wheel projection.
+
 ## 28.0.0
 
 ### Major Changes
