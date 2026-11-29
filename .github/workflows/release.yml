@@ -73,7 +73,7 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: '1.4.2'
+          bun-version: '1.4.5'
 
       - name: Setup Node for npm publishing
         uses: actions/setup-node@v7
@@ -294,6 +294,7 @@ jobs:
         id: release
         if: hashFiles('.changeset/config.json') != ''
         env:
+          GITHUB_TOKEN: ${{ steps.release-token.outputs.token }}
           HIGHEST_PUBLISHED_VERSION: ${{ steps.release-baseline.outputs.highest_published_version }}
         run: |
           if [ -z "$(find .changeset -maxdepth 1 -type f -name '*.md' ! -name README.md -print -quit)" ]; then
