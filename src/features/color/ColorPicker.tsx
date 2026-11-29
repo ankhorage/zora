@@ -60,7 +60,13 @@ function ColorPickerInner({
   const enabledTabs = resolveEnabledTabs(tabs);
   const firstTab = enabledTabs.at(0);
   if (!firstTab) throw new Error('ColorPicker requires at least one tab.');
-  const resolvedTab = activeTab && enabledTabs.includes(activeTab) ? activeTab : firstTab;
+  const [uncontrolledTab, setUncontrolledTab] = React.useState<ColorPickerTab>(firstTab);
+  const resolvedTab =
+    activeTab && enabledTabs.includes(activeTab)
+      ? activeTab
+      : enabledTabs.includes(uncontrolledTab)
+        ? uncontrolledTab
+        : firstTab;
   const geometry = resolveColorPickerGeometry({
     height,
     hostHeight: hostBounds && hostBounds.height > 0 ? hostBounds.height : undefined,
@@ -156,8 +162,10 @@ function ColorPickerInner({
                 </View>
                 <Tabs
                   onValueChange={(next) => {
-                    if (isColorPickerTab(next) && enabledTabs.includes(next))
+                    if (isColorPickerTab(next) && enabledTabs.includes(next)) {
+                      setUncontrolledTab(next);
                       onActiveTabChange?.(next);
+                    }
                   }}
                   value={resolvedTab}
                   variant="attached"
