@@ -40,10 +40,46 @@ export function createWebBuildPlugins(paths: WebBuildPluginPaths) {
         },
       ],
     }),
+    createPackageSubpathPlugin({
+      entries: [
+        {
+          packageName: '@ankhorage/surface/bottom-sheet',
+          sourcePath: join(
+            paths.surfacePackageRoot,
+            'src',
+            'features',
+            'bottom-sheet',
+            'browser.ts',
+          ),
+        },
+      ],
+    }),
     createEmbeddedFontPlugin(),
     createWebPackageAliasPlugin(),
     createWebPlatformPlugin(),
   ];
+}
+
+/*** Resolve browser subpaths to source so Bun does not consume prebuilt development artifacts. */
+function createPackageSubpathPlugin(options: {
+  readonly entries: readonly { readonly packageName: string; readonly sourcePath: string }[];
+}) {
+  return {
+    name: 'zora-web-package-subpaths',
+    setup(
+      build: Parameters<
+        NonNullable<Parameters<typeof Bun.build>[0]['plugins']>[number]['setup']
+      >[0],
+    ) {
+      for (const entry of options.entries)
+        build.onResolve(
+          { filter: new RegExp(`^${escapeRegularExpression(entry.packageName)}$`) },
+          () => ({
+            path: entry.sourcePath,
+          }),
+        );
+    },
+  };
 }
 
 interface PackageRootImportPluginOptions {
@@ -308,6 +344,11 @@ function resolveBunLoader(path: string): 'js' | 'jsx' | 'ts' | 'tsx' {
 function toModuleSpecifier(path: string): string {
   const normalized = toPortablePath(path);
   return normalized.startsWith('.') ? normalized : `./${normalized}`;
+}
+
+/*** Escape one package subpath before using it as an exact Bun resolver pattern. */
+function escapeRegularExpression(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 /*** Check a platform candidate without leaking filesystem errors. */
