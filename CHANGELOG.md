@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.1.2
+
+### Patch Changes
+
+- f391ab6: Update dependencies: `@ankhorage/contracts`.
+
 ## 28.1.1
 
 ### Patch Changes
