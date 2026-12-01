@@ -169,10 +169,11 @@ const scopedPropTypeFiles = [
 ] as const;
 
 describe('theme scope structure', () => {
-  it('keeps ZoraProvider lightweight (no extra ResponsiveProvider nesting)', () => {
+  it('owns the ResponsiveProvider composition required by every ZORA application context', () => {
     expect(zoraProviderSource).toMatch(/ThemeProvider/);
     expect(zoraProviderSource).toMatch(/<ZoraThemeRuntimeContext\s+value=/u);
-    expect(zoraProviderSource).not.toMatch(/ResponsiveProvider/);
+    expect(zoraProviderSource).toMatch(/ResponsiveProvider/);
+    expect(zoraProviderSource).toMatch(/<ResponsiveProvider>[\s\S]*?<ThemeProvider/u);
   });
 
   it('delegates nested Surface runtime ownership to the public ThemeScope boundary', () => {

@@ -1,4 +1,4 @@
-import { ThemeProvider, useTheme as useSurfaceTheme } from '@ankhorage/surface';
+import { ResponsiveProvider, ThemeProvider, useTheme as useSurfaceTheme } from '@ankhorage/surface';
 import React from 'react';
 
 import type { ZoraProviderProps } from '../../../../types/provider';
@@ -27,13 +27,15 @@ export function ZoraProvider({
 
   return (
     <ZoraThemeRuntimeContext value={runtimeValue}>
-      <ThemeProvider initialConfig={resolvedConfig} initialMode={mode ?? initialMode}>
-        <ZoraProviderMode mode={mode}>
-          <ZoraRuntimeCapabilities bottomSheet={bottomSheet} toast={toast}>
-            {children}
-          </ZoraRuntimeCapabilities>
-        </ZoraProviderMode>
-      </ThemeProvider>
+      <ResponsiveProvider>
+        <ThemeProvider initialConfig={resolvedConfig} initialMode={mode ?? initialMode}>
+          <ZoraProviderMode mode={mode}>
+            <ZoraRuntimeCapabilities bottomSheet={bottomSheet} toast={toast}>
+              {children}
+            </ZoraRuntimeCapabilities>
+          </ZoraProviderMode>
+        </ThemeProvider>
+      </ResponsiveProvider>
     </ZoraThemeRuntimeContext>
   );
 }
