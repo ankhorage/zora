@@ -1060,8 +1060,34 @@ jobs:
             git push origin "refs/tags/$tag"
           fi
 
-          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --generate-notes --target "$RELEASE_SHA"
+          release_lookup_error="$(mktemp)"
+          if ! gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" >/dev/null 2>"$release_lookup_error"; then
+            if ! grep -Eq 'HTTP 404([^0-9]|$)' "$release_lookup_error"; then
+              cat "$release_lookup_error" >&2
+              exit 1
+            fi
+            release_create_error="$(mktemp)"
+            if ! gh release create "$tag" --repo "$GITHUB_REPOSITORY" --generate-notes --target "$RELEASE_SHA" 2>"$release_create_error"; then
+              if ! grep -Eq '^HTTP 422:' "$release_create_error"; then
+                cat "$release_create_error" >&2
+                exit 1
+              fi
+            fi
+            rm -f "$release_create_error"
+          fi
+          rm -f "$release_lookup_error"
+
+          if ! release_target="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${tag}" --jq .target_commitish)"; then
+            echo "Could not retrieve GitHub release $tag after finalization."
+            exit 1
+          fi
+          if ! release_target_sha="$(git rev-parse -q --verify "${release_target}^{commit}")"; then
+            echo "GitHub release $tag does not target a resolvable commit: $release_target."
+            exit 1
+          fi
+          if [ "$release_target_sha" != "$RELEASE_SHA" ]; then
+            echo "GitHub release $tag targets $release_target_sha, expected $RELEASE_SHA."
+            exit 1
           fi
 
       - name: Create the scoped rollout token
