@@ -156,6 +156,37 @@ test('preloads a following image only after the active image reports readiness',
   });
 });
 
+test('preloads the successor when a previously ready image becomes active', async () => {
+  await withBrowserAsync(async (host, browser) => {
+    const root = createRoot(host);
+    try {
+      await renderCarouselAsync(
+        root,
+        React.createElement(
+          ZoraProvider,
+          undefined,
+          React.createElement(Carousel, {
+            slides: imageSlides,
+            autoPlay: false,
+            showArrows: true,
+            testID: 'carousel',
+            transition: 'none',
+            renderImage,
+          }),
+        ),
+      );
+      await fireLoadAsync(host, browser, '0');
+      await fireLoadAsync(host, browser, '1');
+
+      await clickAsync(host, 'carousel-next');
+
+      expect(renderedImageIndices(host)).toEqual(['1', '2']);
+    } finally {
+      await renderCarouselAsync(root, null);
+    }
+  });
+});
+
 test('keeps outgoing layers mounted through rapid navigation', async () => {
   await withBrowserAsync(async (host, browser) => {
     const root = createRoot(host);
