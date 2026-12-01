@@ -138,7 +138,7 @@ function SelectSheetContent<TValue extends string>({
 }: SelectSheetContentProps<TValue>) {
   React.useEffect(
     () => () => {
-      Promise.resolve().then(() => {
+      void Promise.resolve().then(() => {
         if (isCurrentRequest(requestId)) onRelease();
       });
     },
