@@ -120,7 +120,7 @@ afterAll(() => {
 });
 
 /*** Mounts Select beside the shared sheet content owned by the canonical controller. */
-function mount() {
+function mount(strict = false) {
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
@@ -139,7 +139,19 @@ function mount() {
   return {
     host,
     render: (element: React.ReactNode) =>
-      act(() => Promise.resolve().then(() => root.render(<SheetHost>{element}</SheetHost>))),
+      act(() =>
+        Promise.resolve().then(() =>
+          root.render(
+            strict ? (
+              <React.StrictMode>
+                <SheetHost>{element}</SheetHost>
+              </React.StrictMode>
+            ) : (
+              <SheetHost>{element}</SheetHost>
+            ),
+          ),
+        ),
+      ),
     unmount: () => act(() => Promise.resolve().then(() => root.unmount())),
   };
 }
@@ -259,6 +271,48 @@ test('does not reclaim a native sheet after external dismissal', async () => {
     await act(() => Promise.resolve().then(() => dismissSheet()));
 
     await mounted.render(<Select options={[{ label: 'Beta', value: 'beta' }]} searchable />);
+    expect(mounted.host.querySelector('[data-testid="select-sheet"]')).toBeNull();
+    expect(dismissCalls).toHaveLength(0);
+  } finally {
+    await mounted.unmount();
+    mounted.host.remove();
+  }
+});
+
+test('keeps its active native sheet through StrictMode effect cleanup and setup', async () => {
+  const mounted = mount(true);
+  dismissCalls.length = 0;
+  activeSheet = undefined;
+
+  try {
+    await mounted.render(<Select options={[{ label: 'Alpha', value: 'alpha' }]} searchable />);
+    await act(() => Promise.resolve().then(() => mounted.host.querySelector('button')?.click()));
+
+    expect(mounted.host.querySelector('[data-testid="select-sheet"]')).not.toBeNull();
+    expect(dismissCalls).toHaveLength(0);
+  } finally {
+    await mounted.unmount();
+    mounted.host.remove();
+  }
+});
+
+test('does not reclaim a replacement sheet when its previous Select receives updated props', async () => {
+  const mounted = mount();
+  dismissCalls.length = 0;
+  activeSheet = undefined;
+
+  try {
+    await mounted.render(<Select options={[{ label: 'Alpha', value: 'alpha' }]} searchable />);
+    await act(() => Promise.resolve().then(() => mounted.host.querySelector('button')?.click()));
+
+    await act(() =>
+      Promise.resolve().then(() => {
+        replaceSheet(<div data-testid="other-sheet" />);
+        return mounted.render(<Select options={[{ label: 'Beta', value: 'beta' }]} searchable />);
+      }),
+    );
+
+    expect(mounted.host.querySelector('[data-testid="other-sheet"]')).not.toBeNull();
     expect(mounted.host.querySelector('[data-testid="select-sheet"]')).toBeNull();
     expect(dismissCalls).toHaveLength(0);
   } finally {

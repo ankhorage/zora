@@ -42,6 +42,20 @@ function SelectInner<TValue extends string = string>({
     [],
   );
 
+  const claimSheet = React.useCallback(
+    (requestId: number) => {
+      if (isCurrentSheetRequest(requestId)) ownsSheet.current = true;
+    },
+    [isCurrentSheetRequest],
+  );
+
+  const releaseSheetOwnership = React.useCallback(
+    (requestId: number) => {
+      if (isCurrentSheetRequest(requestId)) ownsSheet.current = false;
+    },
+    [isCurrentSheetRequest],
+  );
+
   const handleSelect = React.useCallback(
     (nextValue: TValue) => {
       select(nextValue);
@@ -65,7 +79,7 @@ function SelectInner<TValue extends string = string>({
   );
 
   React.useEffect(() => {
-    if (!open) return;
+    if (!open || !ownsSheet.current) return;
     ownsSheet.current = true;
     const requestId = sheetRequestId.current + 1;
     sheetRequestId.current = requestId;
@@ -75,9 +89,11 @@ function SelectInner<TValue extends string = string>({
       content: (
         <SelectSheetContent
           key={sheetId}
+          onClaim={claimSheet}
           listData={listData}
           isCurrentRequest={isCurrentSheetRequest}
           onRelease={releaseSheet}
+          onReleaseOwnership={releaseSheetOwnership}
           props={props}
           renderOption={renderOption}
           requestId={requestId}
@@ -88,12 +104,14 @@ function SelectInner<TValue extends string = string>({
       onDismiss: releaseSheet,
     });
   }, [
+    claimSheet,
     isCurrentSheetRequest,
     listData,
     open,
     present,
     props,
     releaseSheet,
+    releaseSheetOwnership,
     renderOption,
     search,
     searchValue,
@@ -110,6 +128,7 @@ function SelectInner<TValue extends string = string>({
   const openSelect = React.useCallback(() => {
     if (disabled || readOnly || passive) return;
 
+    ownsSheet.current = true;
     setOpen(true);
   }, [disabled, passive, readOnly]);
 
@@ -129,21 +148,29 @@ function SelectInner<TValue extends string = string>({
 function SelectSheetContent<TValue extends string>({
   isCurrentRequest,
   listData,
+  onClaim,
   onRelease,
+  onReleaseOwnership,
   props,
   renderOption,
   requestId,
   search,
   searchValue,
 }: SelectSheetContentProps<TValue>) {
-  React.useEffect(
-    () => () => {
+  const mounted = React.useRef(false);
+
+  React.useEffect(() => {
+    mounted.current = true;
+    onClaim(requestId);
+
+    return () => {
+      mounted.current = false;
+      onReleaseOwnership(requestId);
       void Promise.resolve().then(() => {
-        if (isCurrentRequest(requestId)) onRelease();
+        if (!mounted.current && isCurrentRequest(requestId)) onRelease();
       });
-    },
-    [isCurrentRequest, onRelease, requestId],
-  );
+    };
+  }, [isCurrentRequest, onClaim, onRelease, onReleaseOwnership, requestId]);
 
   return (
     <BottomSheetFlatList
@@ -161,7 +188,9 @@ function SelectSheetContent<TValue extends string>({
 interface SelectSheetContentProps<TValue extends string> {
   readonly isCurrentRequest: (requestId: number) => boolean;
   readonly listData: readonly SelectOption<TValue>[];
+  readonly onClaim: (requestId: number) => void;
   readonly onRelease: () => void;
+  readonly onReleaseOwnership: (requestId: number) => void;
   readonly props: SelectProps<TValue>;
   readonly renderOption: (info: ListRenderItemInfo<SelectOption<TValue>>) => React.ReactElement;
   readonly requestId: number;
