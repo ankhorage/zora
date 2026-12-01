@@ -303,6 +303,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'PokerTrainingTable',
       'Timeline',
       'Link',
+      'Video',
     ]);
 
     const expectedContainerNodes = new Set([
@@ -456,6 +457,20 @@ describe('ZORA_COMPONENT_META invariants', () => {
       authoring: { authority: 'instance' },
     });
     expect(ZORA_COMPONENT_META.Image.props.alt?.authoring).toEqual({ authority: 'instance' });
+  });
+
+  test('Video is a direct manifest leaf with canonical video and poster media metadata', () => {
+    expect(ZORA_COMPONENT_META.Video.directManifestNode).toBe(true);
+    expect(ZORA_COMPONENT_META.Video.allowedChildren).toEqual([]);
+    expect(ZORA_COMPONENT_META.Video.props.source).toMatchObject({
+      type: 'media',
+      mediaKinds: ['video'],
+    });
+    expect(ZORA_COMPONENT_META.Video.props.poster).toMatchObject({
+      type: 'media',
+      mediaKinds: ['image'],
+    });
+    expect(ZORA_COMPONENT_META.Video.props.aspectRatio?.default).toBe(16 / 9);
   });
 
   test('RadioGroup is a direct manifest leaf with card presentation and normalized value events', () => {

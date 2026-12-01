@@ -570,4 +570,11 @@ export type {
   ValidateUploadAssetInput,
 } from './features/uploader/public';
 export { Uploader, validateUploadAsset } from './features/uploader/public';
+export type {
+  VideoContentFit,
+  VideoManifestProps,
+  VideoProps,
+  VideoResolvedSource,
+} from './features/video/public';
+export { Video } from './features/video/public';
 export type { ZoraComponentRegistry } from './types/registry';
