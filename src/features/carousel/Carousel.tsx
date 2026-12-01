@@ -94,26 +94,34 @@ export function Carousel({
     [activeSlideKey, nextSlideKey],
   );
 
-  const completeTransition = React.useCallback(
-    (completedSlideKey: string) => {
-      if (!activeSlideKey || completedSlideKey !== activeSlideKey) return;
-      const transitionRetentionKeys = [activeSlideKey, nextSlideKey].filter(
-        (slideKey): slideKey is string => slideKey !== undefined,
-      );
-      setMountedSlideKeys(
-        (current) =>
-          new Set(
-            transitionRetentionKeys.filter(
-              (slideKey) =>
-                slideKey === activeSlideKey ||
-                current.has(slideKey) ||
-                readySlideKeys.has(activeSlideKey),
-            ),
+  const latestTransitionState = React.useRef({ activeSlideKey, nextSlideKey, readySlideKeys });
+
+  // Layout effects flush before any passive effect, so a layer completing synchronously while it
+  // activates already observes the committed keys.
+  React.useLayoutEffect(() => {
+    latestTransitionState.current = { activeSlideKey, nextSlideKey, readySlideKeys };
+  }, [activeSlideKey, nextSlideKey, readySlideKeys]);
+
+  // The identity must never change: layers restart their animation whenever it does.
+  const completeTransition = React.useCallback((completedSlideKey: string) => {
+    const latest = latestTransitionState.current;
+    const currentActiveKey = latest.activeSlideKey;
+    if (!currentActiveKey || completedSlideKey !== currentActiveKey) return;
+    const transitionRetentionKeys = [currentActiveKey, latest.nextSlideKey].filter(
+      (slideKey): slideKey is string => slideKey !== undefined,
+    );
+    setMountedSlideKeys(
+      (current) =>
+        new Set(
+          transitionRetentionKeys.filter(
+            (slideKey) =>
+              slideKey === currentActiveKey ||
+              current.has(slideKey) ||
+              latest.readySlideKeys.has(currentActiveKey),
           ),
-      );
-    },
-    [activeSlideKey, nextSlideKey, readySlideKeys],
-  );
+        ),
+    );
+  }, []);
 
   if (slides.length === 0) return null;
 

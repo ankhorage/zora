@@ -219,6 +219,42 @@ test('keeps outgoing layers mounted through rapid navigation', async () => {
   });
 });
 
+test('does not restart an ongoing fade when the incoming image becomes ready', async () => {
+  await withBrowserAsync(async (host, browser) => {
+    const root = createRoot(host);
+    try {
+      await renderCarouselAsync(
+        root,
+        React.createElement(
+          ZoraProvider,
+          undefined,
+          React.createElement(Carousel, {
+            slides: imageSlides,
+            autoPlay: false,
+            enterDurationMs: 1_000,
+            exitDurationMs: 1_000,
+            showArrows: true,
+            testID: 'carousel',
+            transition: 'fade',
+            renderImage,
+          }),
+        ),
+      );
+      await fireLoadAsync(host, browser, '0');
+      await clickAsync(host, 'carousel-next');
+      await waitAsync(250);
+      const opacityBeforeLoad = layerOpacity(host, '1');
+      expect(opacityBeforeLoad).toBeGreaterThan(0);
+
+      await fireLoadAsync(host, browser, '1');
+
+      expect(layerOpacity(host, '1')).toBeGreaterThanOrEqual(opacityBeforeLoad);
+    } finally {
+      await renderCarouselAsync(root, null);
+    }
+  });
+});
+
 const imageSlides = [
   { key: 'one', source: '/one.jpg' },
   { key: 'two', source: '/two.jpg' },
@@ -252,6 +288,17 @@ function clickAsync(host: HTMLElement, testID: string): Promise<void> {
   const control = host.querySelector<HTMLElement>(`[data-testid="${testID}"]`);
   if (!control) throw new Error(`Missing Carousel control ${testID}`);
   return act(() => Promise.resolve().then(() => control.click()));
+}
+
+/*** Let running animation frames progress while keeping React updates inside the act boundary. */
+function waitAsync(milliseconds: number): Promise<void> {
+  return act(() => new Promise<void>((resolve) => setTimeout(resolve, milliseconds)));
+}
+
+/*** Read the live opacity of the animated layer that wraps a consumer image. */
+function layerOpacity(host: HTMLElement, index: string): number {
+  const layer = host.querySelector<HTMLElement>(`[data-carousel-image="${index}"]`)?.parentElement;
+  return Number.parseFloat(layer?.style.opacity ?? '0') || 0;
 }
 
 /*** Collect mounted consumer image layers in their source order. */
