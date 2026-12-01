@@ -142,12 +142,13 @@ export default nextConfig;
     `'use client';
 import { useEffect } from 'react';
 import { ActivityIndicator } from '@ankhorage/zora/web/activity-indicator';
+import { Carousel } from '@ankhorage/zora/web/carousel';
 import { View } from '@ankhorage/zora/web/view';
 import { ZoraProvider } from '@ankhorage/zora/web/runtime';
 
 export default function Page() {
   useEffect(() => document.documentElement.setAttribute('data-hydrated', 'true'), []);
-  return <main><ZoraProvider mode="light"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="light-loading-region"><ActivityIndicator size="small" testID="light-spinner" /></View></ZoraProvider><ZoraProvider mode="dark"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="dark-loading-region"><ActivityIndicator size="small" testID="dark-spinner" /></View></ZoraProvider><span id="dark-small-label">Dark mode loading</span><ZoraProvider mode="light"><ActivityIndicator size="small" testID="light-small" /><ActivityIndicator aria-label="Publishing results" size="large" testID="light-large" /></ZoraProvider><ZoraProvider mode="dark"><ActivityIndicator aria-labelledby="dark-small-label" size="small" testID="dark-small" /><ActivityIndicator size="large" testID="dark-large" /></ZoraProvider></main>;
+  return <main><ZoraProvider mode="light"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="light-loading-region"><ActivityIndicator size="small" testID="light-spinner" /></View></ZoraProvider><ZoraProvider mode="dark"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="dark-loading-region"><ActivityIndicator size="small" testID="dark-spinner" /></View></ZoraProvider><span id="dark-small-label">Dark mode loading</span><ZoraProvider mode="light"><ActivityIndicator size="small" testID="light-small" /><ActivityIndicator aria-label="Publishing results" size="large" testID="light-large" /><Carousel showArrows showIndicators slides={[{ content: <span data-testid="carousel-slide-one">First carousel slide</span>, key: 'first' }, { content: <span data-testid="carousel-slide-two">Second carousel slide</span>, key: 'second' }]} style={{ height: 160 }} testID="carousel" transition="none" /></ZoraProvider><ZoraProvider mode="dark"><ActivityIndicator aria-labelledby="dark-small-label" size="small" testID="dark-small" /><ActivityIndicator size="large" testID="dark-large" /></ZoraProvider></main>;
 }
 `,
   );
@@ -199,6 +200,10 @@ function assertServerHtml(html: string) {
   assert.match(html, /aria-labelledby="dark-small-label"/);
   assert.match(html, /prefers-reduced-motion: reduce/);
   assert.match(html, /<svg/);
+  assert.match(html, /data-testid="carousel"/);
+  assert.match(html, /data-testid="carousel-next"/);
+  assert.match(html, /First carousel slide/);
+  assert.match(html, /Second carousel slide/);
   assert.doesNotMatch(html, /r-width-/i);
 }
 
@@ -221,6 +226,7 @@ async function assertBrowserMatrixAsync(url: string) {
       await browser.waitForHydrationAsync();
       await assertMeasurementsAsync(browser, viewport.label, 'hydrated', viewport.height);
       await assertIndicatorVariantsAsync(browser, viewport.label, 'hydrated');
+      await assertCarouselNavigationAsync(browser, viewport.label);
       await browser.emulateReducedMotionAsync();
       const animation = await browser.measureAsync('light-spinner');
       assert.equal(animation.animation, 'none', `${viewport.label} reduced motion still animates.`);
@@ -239,6 +245,16 @@ async function assertBrowserMatrixAsync(url: string) {
   } finally {
     browser.close();
   }
+}
+
+/*** Verify the packed Carousel hydrates and changes its interactive active slide in Chromium. */
+async function assertCarouselNavigationAsync(browser: ChromeSession, viewport: string) {
+  assert.deepEqual(await browser.carouselStateAsync(), { first: 'auto', second: 'none' });
+  await browser.clickAsync('carousel-next');
+  await browser.waitForAsync(
+    `(() => document.querySelector('[data-testid="carousel-slide-two"]')?.parentElement && getComputedStyle(document.querySelector('[data-testid="carousel-slide-two"]')?.parentElement).pointerEvents === 'auto')()`,
+  );
+  assert.deepEqual(await browser.carouselStateAsync(), { first: 'none', second: 'auto' });
 }
 
 /*** Assert semantic presentation and fixed bounds for each published spinner size and theme scope. */
@@ -364,6 +380,16 @@ class ChromeSession {
 
   async clearReducedMotionAsync() {
     await this.sendAsync('Emulation.setEmulatedMedia', { features: [] });
+  }
+  async carouselStateAsync(): Promise<{ readonly first: string; readonly second: string }> {
+    return this.evaluateAsync(
+      `(() => { const state = (testId) => { const node = document.querySelector('[data-testid="' + testId + '"]'); if (!node?.parentElement) throw new Error('missing ' + testId); return getComputedStyle(node.parentElement).pointerEvents; }; return { first: state('carousel-slide-one'), second: state('carousel-slide-two') }; })()`,
+    );
+  }
+  async clickAsync(testId: string) {
+    await this.evaluateAsync(
+      `(() => { const node = document.querySelector('[data-testid="${testId}"]'); if (!(node instanceof HTMLElement)) throw new Error('missing ${testId}'); node.click(); })()`,
+    );
   }
   close() {
     this.socket.close();
