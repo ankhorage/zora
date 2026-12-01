@@ -14,6 +14,12 @@ export {
 export type { AppBarMode, AppBarOverflowMenu, AppBarProps } from './features/app-bar/public';
 export { AppBar } from './features/app-bar/public';
 export { AppHeader, type AppHeaderProps } from './features/app-header/public';
+export {
+  Audio,
+  type AudioManifestProps,
+  type AudioProps,
+  type AudioResolvedSource,
+} from './features/audio/public';
 export type {
   AuthFormBaseProps,
   AuthIdentifierKind,
