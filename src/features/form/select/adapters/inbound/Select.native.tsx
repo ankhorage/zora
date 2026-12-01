@@ -6,6 +6,7 @@ import { BottomSheetFlatList, useBottomSheet } from '../../../../bottom-sheet/pu
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
 import { SelectField } from '../../composition/SelectField';
 import { SelectOptionRow } from '../../composition/SelectOptionRow';
+import { SelectSearchInput } from '../../composition/SelectSearchInput';
 import { SelectTrigger } from '../../composition/SelectTrigger';
 import { useSelectController } from '../../composition/useSelectController';
 
@@ -21,10 +22,11 @@ function SelectInner<TValue extends string = string>({
   ...props
 }: SelectProps<TValue>) {
   const { dismiss, present } = useBottomSheet();
-  const { select, selectedOption, value } = useSelectController(props);
+  const { search, searchValue, select, selectedOption, value, visibleOptions } =
+    useSelectController(props);
   const passive = props.interactionPolicy === 'passive';
-  const { disabled, interactionPolicy, options, readOnly, testID } = props;
-  const listData = React.useMemo(() => [...options], [options]);
+  const { disabled, interactionPolicy, readOnly, testID } = props;
+  const listData = React.useMemo(() => [...visibleOptions], [visibleOptions]);
 
   const handleSelect = React.useCallback(
     (nextValue: TValue) => {
@@ -58,11 +60,14 @@ function SelectInner<TValue extends string = string>({
           contentContainerStyle={styles.listContent}
           data={listData}
           keyExtractor={(item: SelectOption<TValue>) => item.value}
+          ListHeaderComponent={
+            <SelectSearchInput onSearchChange={search} props={props} searchValue={searchValue} />
+          }
           renderItem={renderOption}
         />
       ),
     });
-  }, [disabled, listData, passive, present, readOnly, renderOption]);
+  }, [disabled, listData, passive, present, props, readOnly, renderOption, search, searchValue]);
 
   return (
     <SelectField props={props}>

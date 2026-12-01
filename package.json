@@ -1794,6 +1794,32 @@
         }
       },
       {
+        "id": "select.searchChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Search change",
+        "description": "Emitted when the searchable option query changes.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "title": "Value"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "select.valueChange",
         "owner": "@ankhorage/zora",
         "access": [
