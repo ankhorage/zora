@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.1.4
+
+### Patch Changes
+
+- eda740a: Update dependencies: `@ankhorage/contracts`.
+
 ## 28.1.3
 
 ### Patch Changes
