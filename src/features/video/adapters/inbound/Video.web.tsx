@@ -13,7 +13,7 @@ export const Video = withZoraThemeScope(VideoWebInner);
 function VideoWebInner({
   themeId: _themeId,
   mode: _mode,
-  interactionPolicy: _interactionPolicy,
+  interactionPolicy,
   poster,
   aspectRatio = 16 / 9,
   contentFit = 'contain',
@@ -42,6 +42,7 @@ function VideoWebInner({
         {...props}
         aspectRatio={safeAspectRatio}
         contentFit={contentFit}
+        interactionPolicy={interactionPolicy}
         poster={poster}
       />
     );

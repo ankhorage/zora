@@ -107,6 +107,7 @@ await mock.module('../../../typography/public', () => ({
 }));
 
 const { Video } = await import('./Video');
+const { Video: WebVideo } = await import('./Video.web');
 
 afterAll(() => {
   browser.close();
@@ -140,6 +141,46 @@ test('renders themed playback controls and delegates transport to expo-video', a
     expect(calls.seeks).toEqual([-10, 10]);
     expect(player.volume).toBeCloseTo(0.9);
     expect(calls.fullscreen).toBe(1);
+  } finally {
+    await act(() => Promise.resolve().then(() => root.unmount()));
+    host.remove();
+  }
+});
+
+test('keeps playback controls passive after the web adapter loads the video implementation', async () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const initialCalls = { ...calls, seeks: [...calls.seeks] };
+
+  try {
+    await act(() =>
+      Promise.resolve().then(() =>
+        root.render(
+          <WebVideo interactionPolicy="passive" source="https://example.test/video.mp4" />,
+        ),
+      ),
+    );
+
+    await act(() => Promise.resolve());
+
+    const controls = [
+      'Seek video',
+      'Seek back 10 seconds',
+      'Play video',
+      'Seek forward 10 seconds',
+      'Lower volume',
+      'Raise volume',
+      'Enter fullscreen Video player',
+    ];
+    const buttons = controls.map((label) =>
+      host.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`),
+    );
+
+    expect(buttons.every((button) => button?.disabled === true)).toBe(true);
+    for (const button of buttons) button?.click();
+
+    expect(calls).toEqual(initialCalls);
   } finally {
     await act(() => Promise.resolve().then(() => root.unmount()));
     host.remove();
