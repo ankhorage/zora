@@ -67,6 +67,7 @@ import { gridMeta } from '../layout/gridMeta';
 import { screenMeta } from '../layout/screenMeta';
 import { scrollViewMeta } from '../layout/scrollViewMeta';
 import { viewMeta } from '../layout/viewMeta';
+import { linkMeta } from '../link/linkMeta';
 import { flatListMeta } from '../list/flatListMeta';
 import { listItemMeta, listMeta, listSectionMeta } from '../list/meta';
 import { sectionListMeta } from '../list/sectionListMeta';
@@ -157,6 +158,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   IconButton: iconButtonMeta,
   Image: imageMeta,
   KeyboardAvoidingView: keyboardAvoidingViewMeta,
+  Link: linkMeta,
   MasterDetail: masterDetailMeta,
   TextInput: textInputMeta,
   MediaCard: mediaCardMeta,
