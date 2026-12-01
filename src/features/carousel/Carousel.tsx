@@ -48,7 +48,7 @@ export function Carousel({
 }: CarouselProps) {
   const { theme } = useZoraTheme();
   const [width, setWidth] = React.useState(0);
-  const initialIndex = normalizeSlideIndex(defaultIndex ?? index ?? 0, slides.length);
+  const initialIndex = normalizeSlideIndex(index ?? defaultIndex ?? 0, slides.length);
   const [mountedSlideIndices, setMountedSlideIndices] = React.useState<ReadonlySet<number>>(
     () => new Set([initialIndex]),
   );
@@ -86,16 +86,9 @@ export function Carousel({
   const completeTransition = React.useCallback(
     (completedIndex: number) => {
       if (completedIndex !== activeIndex) return;
-      const completedNextIndex = getNextSlideIndex(completedIndex, slides.length, enabledLoop);
-      setMountedSlideIndices(
-        new Set(
-          completedNextIndex === undefined
-            ? [completedIndex]
-            : [completedIndex, completedNextIndex],
-        ),
-      );
+      setMountedSlideIndices(new Set([completedIndex]));
     },
-    [activeIndex, enabledLoop, slides.length],
+    [activeIndex],
   );
 
   if (slides.length === 0) return null;
