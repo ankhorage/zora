@@ -1,5 +1,12 @@
 # Changelog
 
+## 28.5.2
+
+### Patch Changes
+
+- 3634b1a: Allow published web artifacts to consume React 19.3 alongside the Expo 57 native React baseline.
+- 77d4362: Update dependencies: `@ankhorage/surface`, `react-native-enriched-html`.
+
 ## 28.5.1
 
 ### Patch Changes
