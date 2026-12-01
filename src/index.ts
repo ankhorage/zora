@@ -36,6 +36,7 @@ export type {
   GradientRendererProviderProps,
 } from './features/gradient/public';
 export { GradientRendererProvider } from './features/gradient/public';
+export { ZoraWebStyleSheet } from './features/layout/public';
 export type {
   MasterDetailActivePane,
   MasterDetailDesktopMode,
@@ -43,6 +44,12 @@ export type {
   MasterDetailProps,
 } from './features/master-detail/public';
 export { MasterDetail } from './features/master-detail/public';
+export type {
+  PopoverAnchorRenderProps,
+  PopoverPlacement,
+  PopoverProps,
+} from './features/popover/public';
+export { Popover } from './features/popover/public';
 export type {
   ReaderColorScheme,
   ReaderDocumentFormat,
