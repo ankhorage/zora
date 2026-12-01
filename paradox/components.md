@@ -3564,7 +3564,7 @@ Export paths: `src/index.ts`
 
 ## Select
 
-Source: `src/features/form/select/adapters/inbound/Select.web.tsx:14:14`
+Source: `src/features/form/select/adapters/inbound/Select.web.tsx:15:14`
 
 Renders Select with anchored Popover presentation on web.
 
@@ -3573,6 +3573,7 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | compact | `boolean \| undefined` | no | — |  |
+| defaultSearchValue | `string \| undefined` | no | — |  |
 | defaultValue | `TValue \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
 | errorText | `string \| undefined` | no | — |  |
@@ -3585,11 +3586,15 @@ Export paths: `src/index.ts`
 | leadingIcon | `import("@ankhorage/surface").IconSource \| undefined` | no | — |  |
 | leadingMedia | `import("@ankhorage/surface").SurfaceImageSource \| import("./upload").UploadAsset \| null \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onSearchChange | `((value: string) => void) \| undefined` | no | — |  |
 | onValueChange | `((value: TValue) => void) \| undefined` | no | — |  |
 | options | `readonly SelectOption<TValue>[]` | yes | — |  |
 | placeholder | `string \| undefined` | no | — |  |
 | readOnly | `boolean \| undefined` | no | — |  |
 | required | `boolean \| undefined` | no | — |  |
+| searchable | `boolean \| undefined` | no | — |  |
+| searchPlaceholder | `string \| undefined` | no | — |  |
+| searchValue | `string \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 | value | `TValue \| undefined` | no | — |  |

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.5.3",
+      "value": "v28.6.0",
       "color": "cb3837"
     },
     {
@@ -2811,6 +2811,7 @@
         "src/features/bottom-sheet/public.ts",
         "src/features/form/select/composition/SelectField.tsx",
         "src/features/form/select/composition/SelectOptionRow.tsx",
+        "src/features/form/select/composition/SelectSearchInput.tsx",
         "src/features/form/select/composition/SelectTrigger.tsx",
         "src/features/form/select/composition/useSelectController.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
@@ -2834,6 +2835,7 @@
       "dependencies": [
         "src/features/form/select/composition/SelectField.tsx",
         "src/features/form/select/composition/SelectOptionRow.tsx",
+        "src/features/form/select/composition/SelectSearchInput.tsx",
         "src/features/form/select/composition/SelectTrigger.tsx",
         "src/features/form/select/composition/useSelectController.ts",
         "src/features/layout/public.ts",
@@ -2843,6 +2845,16 @@
       ],
       "exports": [
         "Select"
+      ]
+    },
+    {
+      "path": "src/features/form/select/composition/getVisibleSelectOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/select.ts"
+      ],
+      "exports": [
+        "getVisibleSelectOptions"
       ]
     },
     {
@@ -2872,6 +2884,18 @@
       ]
     },
     {
+      "path": "src/features/form/select/composition/SelectSearchInput.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/form/search-input/public.ts",
+        "src/features/layout/public.ts",
+        "src/types/select.ts"
+      ],
+      "exports": [
+        "SelectSearchInput"
+      ]
+    },
+    {
       "path": "src/features/form/select/composition/SelectTrigger.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -2891,6 +2915,7 @@
       "path": "src/features/form/select/composition/useSelectController.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/form/select/composition/getVisibleSelectOptions.ts",
         "src/types/select.ts"
       ],
       "exports": [
@@ -36348,7 +36373,7 @@
       "modulePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-        "line": 14,
+        "line": 15,
         "column": 14
       },
       "exportPaths": [
@@ -36818,6 +36843,13 @@
           "description": null
         },
         {
+          "name": "defaultSearchValue",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "defaultValue",
           "kind": "property",
           "type": "TValue | undefined",
@@ -36902,6 +36934,13 @@
           "description": null
         },
         {
+          "name": "onSearchChange",
+          "kind": "property",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onValueChange",
           "kind": "property",
           "type": "((value: TValue) => void) | undefined",
@@ -36933,6 +36972,27 @@
           "name": "required",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchable",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchPlaceholder",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchValue",
+          "kind": "property",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -46122,7 +46182,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 480,
+        "line": 538,
         "column": 1
       },
       "exportPaths": [
@@ -64101,7 +64161,7 @@
       "modulePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-        "line": 14,
+        "line": 15,
         "column": 14
       },
       "exportPaths": [
@@ -64111,6 +64171,12 @@
         {
           "name": "compact",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "defaultSearchValue",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -64187,6 +64253,12 @@
           "description": null
         },
         {
+          "name": "onSearchChange",
+          "type": "((value: string) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onValueChange",
           "type": "((value: TValue) => void) | undefined",
           "required": false,
@@ -64213,6 +64285,24 @@
         {
           "name": "required",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchable",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchValue",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -73102,7 +73192,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.native.tsx",
-        "line": 18,
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "SelectSheetContent",
+      "description": "Renders and releases the Select-owned sheet content when another request replaces it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "line": 148,
         "column": 1
       }
     },
@@ -73113,7 +73214,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-        "line": 17,
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "getVisibleSelectOptions",
+      "description": "Preserves option identity while limiting a searchable Select to labels matching its query.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/composition/getVisibleSelectOptions.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -73140,6 +73252,17 @@
       }
     },
     {
+      "name": "SelectSearchInput",
+      "description": "Renders the optional controlled search input shared by Select presentations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/composition/SelectSearchInput.tsx",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "SelectTrigger",
       "description": "Renders the shared Select trigger with the resolved option label or placeholder.",
       "see": [],
@@ -73157,7 +73280,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/useSelectController.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       }
     },
@@ -86606,6 +86729,11 @@
         "sourcePath": "src/features/form/radio/utils/resolveRadioOptionColors.ts"
       },
       {
+        "fromPath": "src/features/form/select/composition/getVisibleSelectOptions.ts",
+        "toPath": "src/types/select.ts",
+        "sourcePath": "src/features/form/select/composition/getVisibleSelectOptions.ts"
+      },
+      {
         "fromPath": "src/features/form/select/composition/SelectField.tsx",
         "toPath": "src/types/select.ts",
         "sourcePath": "src/features/form/select/composition/SelectField.tsx"
@@ -86646,6 +86774,21 @@
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
       },
       {
+        "fromPath": "src/features/form/select/composition/SelectSearchInput.tsx",
+        "toPath": "src/types/select.ts",
+        "sourcePath": "src/features/form/select/composition/SelectSearchInput.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectSearchInput.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/form/select/composition/SelectSearchInput.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectSearchInput.tsx",
+        "toPath": "src/features/form/search-input/public.ts",
+        "sourcePath": "src/features/form/select/composition/SelectSearchInput.tsx"
+      },
+      {
         "fromPath": "src/features/form/select/composition/SelectTrigger.tsx",
         "toPath": "src/types/select.ts",
         "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
@@ -86683,6 +86826,11 @@
       {
         "fromPath": "src/features/form/select/composition/useSelectController.ts",
         "toPath": "src/types/select.ts",
+        "sourcePath": "src/features/form/select/composition/useSelectController.ts"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/useSelectController.ts",
+        "toPath": "src/features/form/select/composition/getVisibleSelectOptions.ts",
         "sourcePath": "src/features/form/select/composition/useSelectController.ts"
       },
       {
@@ -89152,6 +89300,11 @@
       },
       {
         "fromPath": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "toPath": "src/features/form/select/composition/SelectSearchInput.tsx",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/adapters/inbound/Select.native.tsx",
         "toPath": "src/features/form/select/composition/SelectTrigger.tsx",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
       },
@@ -89193,6 +89346,11 @@
       {
         "fromPath": "src/features/form/select/adapters/inbound/Select.web.tsx",
         "toPath": "src/features/form/select/composition/SelectOptionRow.tsx",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.web.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/adapters/inbound/Select.web.tsx",
+        "toPath": "src/features/form/select/composition/SelectSearchInput.tsx",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.web.tsx"
       },
       {
@@ -93962,6 +94120,12 @@
       },
       {
         "fromSymbol": "src/features/form/select/composition/useSelectController.ts",
+        "toSymbol": "getVisibleSelectOptions",
+        "callExpression": "getVisibleSelectOptions",
+        "sourcePath": "src/features/form/select/composition/useSelectController.ts"
+      },
+      {
+        "fromSymbol": "src/features/form/select/composition/useSelectController.ts",
         "toSymbol": "setLocalValue",
         "callExpression": "setLocalValue",
         "sourcePath": "src/features/form/select/composition/useSelectController.ts"
@@ -93970,6 +94134,18 @@
         "fromSymbol": "src/features/form/select/composition/useSelectController.ts",
         "toSymbol": "onValueChange",
         "callExpression": "onValueChange",
+        "sourcePath": "src/features/form/select/composition/useSelectController.ts"
+      },
+      {
+        "fromSymbol": "src/features/form/select/composition/useSelectController.ts",
+        "toSymbol": "setLocalSearchValue",
+        "callExpression": "setLocalSearchValue",
+        "sourcePath": "src/features/form/select/composition/useSelectController.ts"
+      },
+      {
+        "fromSymbol": "src/features/form/select/composition/useSelectController.ts",
+        "toSymbol": "onSearchChange",
+        "callExpression": "onSearchChange",
         "sourcePath": "src/features/form/select/composition/useSelectController.ts"
       },
       {
@@ -97034,8 +97210,26 @@
       },
       {
         "fromSymbol": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "toSymbol": "setOpen",
+        "callExpression": "setOpen",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
+      },
+      {
+        "fromSymbol": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "toSymbol": "isCurrentSheetRequest",
+        "callExpression": "isCurrentSheetRequest",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
+      },
+      {
+        "fromSymbol": "src/features/form/select/adapters/inbound/Select.native.tsx",
         "toSymbol": "select",
         "callExpression": "select",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
+      },
+      {
+        "fromSymbol": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "toSymbol": "releaseSheet",
+        "callExpression": "releaseSheet",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
       },
       {
@@ -97048,6 +97242,30 @@
         "fromSymbol": "src/features/form/select/adapters/inbound/Select.native.tsx",
         "toSymbol": "present",
         "callExpression": "present",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
+      },
+      {
+        "fromSymbol": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "toSymbol": "onClaim",
+        "callExpression": "onClaim",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
+      },
+      {
+        "fromSymbol": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "toSymbol": "onReleaseOwnership",
+        "callExpression": "onReleaseOwnership",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
+      },
+      {
+        "fromSymbol": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "toSymbol": "isCurrentRequest",
+        "callExpression": "isCurrentRequest",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
+      },
+      {
+        "fromSymbol": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "toSymbol": "onRelease",
+        "callExpression": "onRelease",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
       },
       {
