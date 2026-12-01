@@ -43,6 +43,7 @@ await mock.module('@ankhorage/surface', () => ({
 }));
 
 await mock.module('react-native', () => ({
+  Platform: { OS: 'web' },
   StyleSheet: { create: <T,>(styles: T) => styles },
   Text: ({ children }: React.PropsWithChildren) => <span>{children}</span>,
   View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
