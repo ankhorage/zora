@@ -115,6 +115,7 @@ import { treeItemMeta, treeViewMeta } from '../tree-view/meta';
 import { headingMeta } from '../typography/headingMeta';
 import { textMeta } from '../typography/textMeta';
 import { uploaderMeta } from '../uploader/uploaderMeta';
+import { videoMeta } from '../video/videoMeta';
 import { finalizeFeatureMetadata } from './finalizeFeatureMetadata';
 
 export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMetadata({
@@ -189,6 +190,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   ToastProvider: toastProviderMeta,
   Toolbar: toolbarMeta,
   Uploader: uploaderMeta,
+  Video: videoMeta,
   BottomSheet: bottomSheetMeta,
   FlatList: flatListMeta,
   SectionList: sectionListMeta,

@@ -52,6 +52,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   'time-picker': ['TimePicker'],
   timeline: ['Timeline'],
   uploader: ['Uploader'],
+  video: ['Video'],
   'bottom-sheet': ['BottomSheet'],
   chess: ['ChessBoard', 'OpeningBook'],
   game: ['Game', 'GameField', 'GameEntity', 'GameInputZone', 'GameMeasurementProbe', 'GameOverlay'],
@@ -128,6 +129,7 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'Reader',
   'ContentRail',
   'MissingElement',
+  'Video',
 ] as const;
 
 export const GAME_ALLOWED_CHILDREN = ['Game', 'GameField'] as const;
