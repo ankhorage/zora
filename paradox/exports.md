@@ -5811,6 +5811,33 @@ Resolves the ordered interval placements visible in both world-space axes.
   - viewport: `GridViewport`
   - returns: `readonly import("@ankhorage/grid-view").GridLaneIntervalPlacement[]`
 
+## RichText
+
+Kind: `value`
+Module: `src/features/rich-text/adapters/inbound/RichText.tsx`
+Source: `src/features/rich-text/adapters/inbound/RichText.tsx:14:14`
+
+## RichTextProps
+
+Kind: `type`
+Module: `src/types/rich-text.ts`
+Source: `src/types/rich-text.ts:4:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| editable | property | `boolean \| undefined` | no |  |
+| html | property | `string` | yes |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onChangeHtml | property | `((html: string) => void) \| undefined` | no |  |
+| onLinkPress | property | `((url: string) => void) \| undefined` | no |  |
+| placeholder | property | `string \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
 ## ScanOverlay
 
 Kind: `value`
@@ -8566,7 +8593,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:246:14`
+Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:248:14`
 
 The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
 
@@ -8586,7 +8613,7 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:121:14`
+Source: `src/features/registry/componentMeta.ts:122:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
@@ -8624,7 +8651,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:173:14`
+Source: `src/constants/authoring.ts:175:14`
 
 ## ZoraBaseProps
 

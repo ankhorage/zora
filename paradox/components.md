@@ -3166,6 +3166,25 @@ Export paths: `src/index.ts`
 | title | `string \| undefined` | no | — |  |
 | unavailableTitle | `string \| undefined` | no | — |  |
 
+## RichText
+
+Source: `src/features/rich-text/adapters/inbound/RichText.tsx:14:14`
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| editable | `boolean \| undefined` | no | — |  |
+| html | `string` | yes | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onChangeHtml | `((html: string) => void) \| undefined` | no | — |  |
+| onLinkPress | `((url: string) => void) \| undefined` | no | — |  |
+| placeholder | `string \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+
 ## ScanOverlay
 
 Source: `src/features/scanner/adapters/inbound/ScanOverlay.tsx:100:14`

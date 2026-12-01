@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.4.0
+
+### Minor Changes
+
+- d9933ef: Add the canonical cross-platform RichText component with normalized HTML display and WYSIWYG editing.
+
 ## 28.3.0
 
 ### Minor Changes

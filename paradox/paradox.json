@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.3.0",
+      "value": "v28.4.0",
       "color": "cb3837"
     },
     {
@@ -5337,6 +5337,7 @@
         "src/features/rating/ratingMeta.ts",
         "src/features/reader/meta.ts",
         "src/features/registry/finalizeFeatureMetadata.ts",
+        "src/features/rich-text/richTextMeta.ts",
         "src/features/scanner/meta.ts",
         "src/features/section/screenSectionMeta.ts",
         "src/features/section/sectionHeaderMeta.ts",
@@ -5536,6 +5537,7 @@
         "src/features/popover-menu/public.ts",
         "src/features/progress/public.ts",
         "src/features/rating/public.ts",
+        "src/features/rich-text/public.ts",
         "src/features/scanner/public.ts",
         "src/features/section/public.ts",
         "src/features/selection/public.ts",
@@ -5570,6 +5572,81 @@
       ],
       "exports": [
         "ZORA_COMPONENT_REGISTRY"
+      ]
+    },
+    {
+      "path": "src/features/rich-text/adapters/inbound/RichText.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/types/rich-text.ts"
+      ],
+      "exports": [
+        "RichText"
+      ]
+    },
+    {
+      "path": "src/features/rich-text/adapters/inbound/RichText.web.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/types/rich-text.ts"
+      ],
+      "exports": [
+        "RichText"
+      ]
+    },
+    {
+      "path": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/public.ts",
+        "src/features/form/text-input/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/rich-text/utils/resolveRichTextHtmlStyle.ts",
+        "src/features/rich-text/utils/sanitizeRichTextHtml.ts",
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/features/toolbar/public.ts",
+        "src/types/rich-text.ts"
+      ],
+      "exports": [
+        "RichTextClient"
+      ]
+    },
+    {
+      "path": "src/features/rich-text/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "RichText",
+        "RichTextProps"
+      ]
+    },
+    {
+      "path": "src/features/rich-text/richTextMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "richTextMeta"
+      ]
+    },
+    {
+      "path": "src/features/rich-text/utils/resolveRichTextHtmlStyle.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveRichTextHtmlStyle"
+      ]
+    },
+    {
+      "path": "src/features/rich-text/utils/sanitizeRichTextHtml.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "sanitizeRichTextHtml"
       ]
     },
     {
@@ -7633,6 +7710,8 @@
         "resolveOAuthProviderLabel",
         "resolveReaderProgress",
         "resolveTimeGridVisibleIntervals",
+        "RichText",
+        "RichTextProps",
         "ScanOverlay",
         "ScanOverlayProps",
         "Screen",
@@ -8196,6 +8275,8 @@
         "resolveOAuthProviderIcon",
         "resolveOAuthProviderLabel",
         "resolveTimeGridVisibleIntervals",
+        "RichText",
+        "RichTextProps",
         "ScanOverlay",
         "ScanOverlayProps",
         "Screen",
@@ -9402,6 +9483,16 @@
       "dependencies": [],
       "exports": [
         "ZoraComponentRegistry"
+      ]
+    },
+    {
+      "path": "src/types/rich-text.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/base.ts"
+      ],
+      "exports": [
+        "RichTextProps"
       ]
     },
     {
@@ -33841,6 +33932,123 @@
       "structuredRows": []
     },
     {
+      "name": "RichText",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/rich-text/adapters/inbound/RichText.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/rich-text/adapters/inbound/RichText.tsx",
+        "line": 14,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "RichTextProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/rich-text.ts",
+      "sourceLocation": {
+        "filePath": "src/types/rich-text.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZoraThemeMode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "editable",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "html",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "kind": "property",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onChangeHtml",
+          "kind": "property",
+          "type": "((html: string) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLinkPress",
+          "kind": "property",
+          "type": "((url: string) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "placeholder",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ScanOverlay",
       "title": null,
       "description": "Camera-agnostic scan frame overlay for barcode and QR scanning flows.\n\n`ScanOverlay` intentionally renders no native camera. Apps provide camera\ncapability separately while ZORA owns the visible scan affordance.",
@@ -45401,7 +45609,7 @@
       "modulePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
-        "line": 246,
+        "line": 248,
         "column": 14
       },
       "exportPaths": [
@@ -45467,7 +45675,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 121,
+        "line": 122,
         "column": 14
       },
       "exportPaths": [
@@ -45599,7 +45807,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 173,
+        "line": 175,
         "column": 14
       },
       "exportPaths": [
@@ -61685,6 +61893,84 @@
       ]
     },
     {
+      "name": "RichText",
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/rich-text/adapters/inbound/RichText.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/rich-text/adapters/inbound/RichText.tsx",
+        "line": 14,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "editable",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onChangeHtml",
+          "type": "((html: string) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLinkPress",
+          "type": "((url: string) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
       "name": "ScanOverlay",
       "description": "Camera-agnostic scan frame overlay for barcode and QR scanning flows.\n\n`ScanOverlay` intentionally renders no native camera. Apps provide camera\ncapability separately while ZORA owns the visible scan affordance.",
       "isReadme": false,
@@ -76373,6 +76659,61 @@
       }
     },
     {
+      "name": "RichTextBoundary",
+      "description": "Defers the upstream DOM-dependent editor until this component has mounted in a browser.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/rich-text/adapters/inbound/RichText.web.tsx",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "RichTextClient",
+      "description": "Applies ZORA theme tokens and controlled HTML updates to the upstream editor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "RichTextToolbar",
+      "description": "Renders the supported rich-text formatting actions with ZORA toolbar controls.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "line": 143,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRichTextHtmlStyle",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/rich-text/utils/resolveRichTextHtmlStyle.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "sanitizeRichTextHtml",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/rich-text/utils/sanitizeRichTextHtml.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "BarcodeScannerViewInner",
       "description": null,
       "see": [],
@@ -79222,6 +79563,11 @@
       },
       {
         "fromPath": "src/readerFree.ts",
+        "toPath": "src/features/rich-text/public.ts",
+        "sourcePath": "src/readerFree.ts"
+      },
+      {
+        "fromPath": "src/readerFree.ts",
         "toPath": "src/features/scanner/public.ts",
         "sourcePath": "src/readerFree.ts"
       },
@@ -79864,6 +80210,11 @@
         "fromPath": "src/types/reader.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/reader.ts"
+      },
+      {
+        "fromPath": "src/types/rich-text.ts",
+        "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/rich-text.ts"
       },
       {
         "fromPath": "src/types/scanner.ts",
@@ -82137,6 +82488,11 @@
       },
       {
         "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/rich-text/richTextMeta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/scanner/meta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
@@ -82647,6 +83003,11 @@
       },
       {
         "fromPath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
+        "toPath": "src/features/rich-text/public.ts",
+        "sourcePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/scanner/public.ts",
         "sourcePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts"
       },
@@ -82749,6 +83110,21 @@
         "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/registry/createZoraComponentRegistry.ts",
         "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/rich-text/public.ts",
+        "toPath": "src/types/rich-text.ts",
+        "sourcePath": "src/features/rich-text/public.ts"
+      },
+      {
+        "fromPath": "src/features/rich-text/public.ts",
+        "toPath": "src/features/rich-text/adapters/inbound/RichText.tsx",
+        "sourcePath": "src/features/rich-text/public.ts"
+      },
+      {
+        "fromPath": "src/features/rich-text/richTextMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/rich-text/richTextMeta.ts"
       },
       {
         "fromPath": "src/features/scanner/meta.ts",
@@ -86944,6 +87320,71 @@
         "fromPath": "src/features/registry/adapters/inbound/ThemeEditorAdapter.tsx",
         "toPath": "src/features/registry/themeRecipeMeta.ts",
         "sourcePath": "src/features/registry/adapters/inbound/ThemeEditorAdapter.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichText.tsx",
+        "toPath": "src/types/rich-text.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichText.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichText.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichText.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichText.tsx",
+        "toPath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichText.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichText.web.tsx",
+        "toPath": "src/types/rich-text.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichText.web.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichText.web.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichText.web.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toPath": "src/types/rich-text.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toPath": "src/features/form/text-input/public.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toPath": "src/features/toolbar/public.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toPath": "src/features/rich-text/utils/resolveRichTextHtmlStyle.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromPath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toPath": "src/features/rich-text/utils/sanitizeRichTextHtml.ts",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
       },
       {
         "fromPath": "src/features/scanner/adapters/inbound/BarcodeScannerView.tsx",
@@ -94452,6 +94893,72 @@
         "sourcePath": "src/features/registry/adapters/inbound/ThemeEditorAdapter.tsx"
       },
       {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichText.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichText.tsx"
+      },
+      {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichText.web.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichText.web.tsx"
+      },
+      {
+        "fromSymbol": "RichTextClient",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toSymbol": "sanitizeRichTextHtml",
+        "callExpression": "sanitizeRichTextHtml",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toSymbol": "resolveRichTextHtmlStyle",
+        "callExpression": "resolveRichTextHtmlStyle",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toSymbol": "onLinkPress",
+        "callExpression": "onLinkPress",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toSymbol": "setLinkEditorVisible",
+        "callExpression": "setLinkEditorVisible",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toSymbol": "setLinkUrl",
+        "callExpression": "setLinkUrl",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toSymbol": "onChangeHtml",
+        "callExpression": "onChangeHtml",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toSymbol": "setSelection",
+        "callExpression": "setSelection",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
+        "fromSymbol": "src/features/rich-text/adapters/inbound/RichTextClient.tsx",
+        "toSymbol": "onLinkEditorVisibilityChange",
+        "callExpression": "onLinkEditorVisibilityChange",
+        "sourcePath": "src/features/rich-text/adapters/inbound/RichTextClient.tsx"
+      },
+      {
         "fromSymbol": "BarcodeScannerViewInner",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
@@ -101938,6 +102445,16 @@
         "fromSymbol": "createZoraComponentRegistry",
         "toType": "Readonly",
         "sourcePath": "src/features/registry/createZoraComponentRegistry.ts"
+      },
+      {
+        "fromSymbol": "RichTextProps",
+        "toType": "InteractionPolicy",
+        "sourcePath": "src/types/rich-text.ts"
+      },
+      {
+        "fromSymbol": "RichTextProps",
+        "toType": "ZoraThemeMode",
+        "sourcePath": "src/types/rich-text.ts"
       },
       {
         "fromSymbol": "BarcodeScannerViewProps",
