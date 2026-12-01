@@ -67,15 +67,18 @@ test('routes generated web artifacts through the published Surface web contract'
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.js').scan())),
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.d.ts').scan())),
   ];
-  const sources = await Promise.all(files.map(async (file) => Bun.file(file).text()));
+  const artifacts = await Promise.all(
+    files.map(async (file) => ({ file, source: await Bun.file(file).text() })),
+  );
 
-  for (const [index, source] of sources.entries()) {
-    const file = files[index] as string;
+  for (const { file, source } of artifacts) {
     expect(source, file).not.toMatch(/(['"])@ankhorage\/surface(?=[/'"])(?!\/web\1)/u);
     expect(source, file).not.toContain('node_modules/@ankhorage/surface');
     expect(source, file).not.toContain('node_modules/react-native-web');
   }
-  expect(sources.some((source) => /from\s+['"]react-native-web['"]/u.test(source))).toBe(true);
+  expect(artifacts.some(({ source }) => /from\s+['"]react-native-web['"]/u.test(source))).toBe(
+    true,
+  );
 });
 
 test('rewrites complete Surface specifiers without changing existing web or unrelated imports', () => {
