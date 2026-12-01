@@ -17,29 +17,35 @@ test('renders no slides or progress with an empty collection', () => {
   expect(html).not.toContain('progress');
 });
 
-test('renders images through the consumer renderer without a Next.js dependency', () => {
+test('renders only the initial active image through the consumer renderer', () => {
   const html = renderCarousel({
-    slides: [{ key: 'one', source: '/original.jpg', alt: 'Image' }],
+    slides: [
+      { key: 'one', source: '/original.jpg', alt: 'Image' },
+      { key: 'two', source: '/deferred.jpg', alt: 'Deferred image' },
+    ],
     renderImage: (slide) =>
       React.createElement('img', {
         src: typeof slide.source === 'string' ? slide.source : '',
         alt: '',
       }),
+    showProgress: false,
     testID: 'carousel',
   });
   expect(html).toContain('/original.jpg');
+  expect(html).not.toContain('/deferred.jpg');
   expect(html).not.toContain('carousel-progress');
 });
 
-test('supports arbitrary React content without requiring image sources', () => {
+test('renders the requested initial content slide without mounting deferred content', () => {
   const html = renderCarousel({
     slides: [
       { key: 'one', content: React.createElement('span', undefined, 'Discover your next idea') },
       { key: 'two', content: React.createElement('span', undefined, 'Create what matters') },
     ],
+    defaultIndex: 1,
     transition: 'none',
   });
-  expect(html).toContain('Discover your next idea');
+  expect(html).not.toContain('Discover your next idea');
   expect(html).toContain('Create what matters');
 });
 
