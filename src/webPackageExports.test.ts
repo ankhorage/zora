@@ -317,6 +317,15 @@ test('SSR-renders ordinary UI from its public web subpaths', async () => {
   expect(markup).toContain('Continue');
 });
 
+/** Verifies that RichText keeps the upstream browser-only implementation outside SSR. */
+test('defers RichText until browser hydration', async () => {
+  const { RichText } = await import('@ankhorage/zora/web/rich-text');
+
+  expect(
+    renderToStaticMarkup(React.createElement(RichText, { html: '<p>Server content</p>' })),
+  ).toBe('');
+});
+
 /** Verifies that the color controls are available through their generated public web entrypoints. */
 test('publishes the independent color controls through canonical web subpaths', async () => {
   const [{ ColorPicker }, { ColorWheel }, { ColorTone }, { ColorHueScale }] = await Promise.all([
