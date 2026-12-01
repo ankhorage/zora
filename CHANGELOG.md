@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.6.1
+
+### Patch Changes
+
+- edf3499: Update dependencies: `@ankhorage/runtime`.
+
 ## 28.6.0
 
 ### Minor Changes
