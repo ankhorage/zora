@@ -11,6 +11,7 @@ const richTextHtmlSanitizer = new FilterXSS({
   whiteList: {
     a: ['href'],
     b: [],
+    br: [],
     del: [],
     em: [],
     h1: alignmentAttributes,
@@ -19,6 +20,7 @@ const richTextHtmlSanitizer = new FilterXSS({
     h4: alignmentAttributes,
     h5: alignmentAttributes,
     h6: alignmentAttributes,
+    html: [],
     i: [],
     li: [],
     ol: alignmentAttributes,
