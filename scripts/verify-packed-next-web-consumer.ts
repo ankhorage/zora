@@ -1,5 +1,13 @@
 import { strict as assert } from 'node:assert';
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -57,7 +65,7 @@ function allocatePort(): number {
 }
 
 /*** Create the smallest standalone Next consumer using only the packed public ZORA API. */
-function writeConsumer(consumerRoot: string, tarballPath: string) {
+function writeConsumer(consumerRoot: string, tarballPath: string, surfaceRange: string) {
   mkdirSync(join(consumerRoot, 'app'));
   writeFileSync(
     join(consumerRoot, 'package.json'),
@@ -68,10 +76,10 @@ function writeConsumer(consumerRoot: string, tarballPath: string) {
         scripts: { build: 'next build', start: 'next start' },
         dependencies: {
           '@ankhorage/zora': `file:${tarballPath}`,
-          '@ankhorage/surface': '9.5.20',
+          '@ankhorage/surface': surfaceRange,
           next: '16.0.0',
-          react: '19.2.3',
-          'react-dom': '19.2.3',
+          react: '19.3.1',
+          'react-dom': '19.3.1',
           'react-native-web': '0.21.4',
         },
         devDependencies: {
@@ -134,12 +142,13 @@ export default nextConfig;
     `'use client';
 import { useEffect } from 'react';
 import { ActivityIndicator } from '@ankhorage/zora/web/activity-indicator';
+import { Carousel } from '@ankhorage/zora/web/carousel';
 import { View } from '@ankhorage/zora/web/view';
 import { ZoraProvider } from '@ankhorage/zora/web/runtime';
 
 export default function Page() {
   useEffect(() => document.documentElement.setAttribute('data-hydrated', 'true'), []);
-  return <main><ZoraProvider mode="light"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="light-loading-region"><ActivityIndicator size="small" testID="light-spinner" /></View></ZoraProvider><ZoraProvider mode="dark"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="dark-loading-region"><ActivityIndicator size="small" testID="dark-spinner" /></View></ZoraProvider><span id="dark-small-label">Dark mode loading</span><ZoraProvider mode="light"><ActivityIndicator size="small" testID="light-small" /><ActivityIndicator aria-label="Publishing results" size="large" testID="light-large" /></ZoraProvider><ZoraProvider mode="dark"><ActivityIndicator aria-labelledby="dark-small-label" size="small" testID="dark-small" /><ActivityIndicator size="large" testID="dark-large" /></ZoraProvider></main>;
+  return <main><ZoraProvider mode="light"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="light-loading-region"><ActivityIndicator size="small" testID="light-spinner" /></View></ZoraProvider><ZoraProvider mode="dark"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="dark-loading-region"><ActivityIndicator size="small" testID="dark-spinner" /></View></ZoraProvider><span id="dark-small-label">Dark mode loading</span><ZoraProvider mode="light"><ActivityIndicator size="small" testID="light-small" /><ActivityIndicator aria-label="Publishing results" size="large" testID="light-large" /><Carousel showArrows showIndicators slides={[{ content: <span data-testid="carousel-slide-one">First carousel slide</span>, key: 'first' }, { content: <span data-testid="carousel-slide-two">Second carousel slide</span>, key: 'second' }]} style={{ height: 160 }} testID="carousel" transition="none" /></ZoraProvider><ZoraProvider mode="dark"><ActivityIndicator aria-labelledby="dark-small-label" size="small" testID="dark-small" /><ActivityIndicator size="large" testID="dark-large" /></ZoraProvider></main>;
 }
 `,
   );
@@ -191,6 +200,10 @@ function assertServerHtml(html: string) {
   assert.match(html, /aria-labelledby="dark-small-label"/);
   assert.match(html, /prefers-reduced-motion: reduce/);
   assert.match(html, /<svg/);
+  assert.match(html, /data-testid="carousel"/);
+  assert.match(html, /data-testid="carousel-next"/);
+  assert.match(html, /First carousel slide/);
+  assert.match(html, /Second carousel slide/);
   assert.doesNotMatch(html, /r-width-/i);
 }
 
@@ -213,6 +226,7 @@ async function assertBrowserMatrixAsync(url: string) {
       await browser.waitForHydrationAsync();
       await assertMeasurementsAsync(browser, viewport.label, 'hydrated', viewport.height);
       await assertIndicatorVariantsAsync(browser, viewport.label, 'hydrated');
+      await assertCarouselNavigationAsync(browser, viewport.label);
       await browser.emulateReducedMotionAsync();
       const animation = await browser.measureAsync('light-spinner');
       assert.equal(animation.animation, 'none', `${viewport.label} reduced motion still animates.`);
@@ -231,6 +245,16 @@ async function assertBrowserMatrixAsync(url: string) {
   } finally {
     browser.close();
   }
+}
+
+/*** Verify the packed Carousel hydrates and changes its interactive active slide in Chromium. */
+async function assertCarouselNavigationAsync(browser: ChromeSession, viewport: string) {
+  assert.deepEqual(await browser.carouselStateAsync(), { first: 'auto', second: 'none' });
+  await browser.clickAsync('carousel-next');
+  await browser.waitForAsync(
+    `(() => document.querySelector('[data-testid="carousel-slide-two"]')?.parentElement && getComputedStyle(document.querySelector('[data-testid="carousel-slide-two"]')?.parentElement).pointerEvents === 'auto')()`,
+  );
+  assert.deepEqual(await browser.carouselStateAsync(), { first: 'none', second: 'auto' });
 }
 
 /*** Assert semantic presentation and fixed bounds for each published spinner size and theme scope. */
@@ -357,6 +381,16 @@ class ChromeSession {
   async clearReducedMotionAsync() {
     await this.sendAsync('Emulation.setEmulatedMedia', { features: [] });
   }
+  async carouselStateAsync(): Promise<{ readonly first: string; readonly second: string }> {
+    return this.evaluateAsync(
+      `(() => { const state = (testId) => { const node = document.querySelector('[data-testid="' + testId + '"]'); if (!node?.parentElement) throw new Error('missing ' + testId); return getComputedStyle(node.parentElement).pointerEvents; }; return { first: state('carousel-slide-one'), second: state('carousel-slide-two') }; })()`,
+    );
+  }
+  async clickAsync(testId: string) {
+    await this.evaluateAsync(
+      `(() => { const node = document.querySelector('[data-testid="${testId}"]'); if (!(node instanceof HTMLElement)) throw new Error('missing ${testId}'); node.click(); })()`,
+    );
+  }
   close() {
     this.socket.close();
     this.process.kill();
@@ -472,6 +506,17 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
+/*** Read the canonical Surface range that the packed consumer must satisfy directly. */
+function readSurfaceRange(packageRoot: string): string {
+  const packageJson = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8')) as {
+    readonly dependencies?: Readonly<Record<string, string>>;
+  };
+  const surfaceRange = packageJson.dependencies?.['@ankhorage/surface'];
+
+  assert.match(surfaceRange ?? '', /^\^\d+\.\d+\.\d+$/);
+  return surfaceRange ?? '';
+}
+
 /*** Verify that the packed consumer resolves Surface through ZORA's published dependency range. */
 function assertPublishedSurfaceGraph(consumerRoot: string): void {
   const consumerPackage = JSON.parse(readFileSync(join(consumerRoot, 'package.json'), 'utf8')) as {
@@ -488,11 +533,6 @@ function assertPublishedSurfaceGraph(consumerRoot: string): void {
   ) as { readonly version?: string };
   const surfaceRange = zoraPackage.dependencies?.['@ankhorage/surface'];
 
-  assert.equal(
-    consumerPackage.dependencies?.['@ankhorage/surface'],
-    '9.5.20',
-    'The Next consumer must use the verified Surface release that provides ReactNativeWebStyleSheet.',
-  );
   assert.match(
     surfaceRange ?? '',
     /^\^\d+\.\d+\.\d+$/,
@@ -503,9 +543,41 @@ function assertPublishedSurfaceGraph(consumerRoot: string): void {
     `Resolved Surface ${surfacePackage.version ?? 'version'} is outside ZORA's published ${surfaceRange} range.`,
   );
   assert.equal(
-    surfacePackage.version,
-    '9.5.20',
-    'The Next consumer did not install the verified Surface SSR release.',
+    consumerPackage.dependencies?.['@ankhorage/surface'],
+    surfaceRange,
+    'The Next consumer must declare the same Surface range as the packed ZORA candidate.',
+  );
+}
+
+/*** Verify the packed web consumer has one React 19.3 runtime accepted by ZORA's public peer contract. */
+function assertPublishedReactGraph(consumerRoot: string): void {
+  const zoraRoot = join(consumerRoot, 'node_modules', '@ankhorage', 'zora');
+  const consumerPackage = JSON.parse(readFileSync(join(consumerRoot, 'package.json'), 'utf8')) as {
+    readonly dependencies?: Readonly<Record<string, string>>;
+  };
+  const zoraPackage = JSON.parse(readFileSync(join(zoraRoot, 'package.json'), 'utf8')) as {
+    readonly peerDependencies?: Readonly<Record<string, string>>;
+  };
+  const reactPackage = JSON.parse(
+    readFileSync(join(consumerRoot, 'node_modules', 'react', 'package.json'), 'utf8'),
+  ) as { readonly version?: string };
+  const reactDomPackage = JSON.parse(
+    readFileSync(join(consumerRoot, 'node_modules', 'react-dom', 'package.json'), 'utf8'),
+  ) as { readonly version?: string };
+  const reactPeer = zoraPackage.peerDependencies?.react;
+
+  assert.equal(consumerPackage.dependencies?.react, '19.3.1');
+  assert.equal(consumerPackage.dependencies?.['react-dom'], '19.3.1');
+  assert.equal(reactPackage.version, '19.3.1');
+  assert.equal(reactDomPackage.version, '19.3.1');
+  assert.ok(
+    reactPeer && Bun.semver.satisfies(reactPackage.version, reactPeer),
+    `React ${reactPackage.version ?? 'version'} is outside ZORA's published ${reactPeer ?? 'missing'} peer range.`,
+  );
+  assert.equal(
+    existsSync(join(zoraRoot, 'node_modules', 'react', 'package.json')),
+    false,
+    'The packed ZORA web consumer must not install a second React runtime.',
   );
 }
 
@@ -522,12 +594,17 @@ try {
   const tarballs = readdirSync(packageRoot).filter((name) => name.endsWith('.tgz'));
   assert.equal(tarballs.length, 1, 'Expected exactly one packed ZORA tarball.');
   mkdirSync(consumerRoot);
-  writeConsumer(consumerRoot, join(packageRoot, tarballs[0] ?? ''));
+  writeConsumer(
+    consumerRoot,
+    join(packageRoot, tarballs[0] ?? ''),
+    readSurfaceRange(repositoryRoot),
+  );
   run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
     TMPDIR: temporaryRoot,
   });
   assertPublishedSurfaceGraph(consumerRoot);
+  assertPublishedReactGraph(consumerRoot);
   run(['bun', 'run', 'build'], consumerRoot);
   const port = allocatePort();
   const server = Bun.spawn(['bun', 'run', 'start', '--', '--port', String(port)], {
