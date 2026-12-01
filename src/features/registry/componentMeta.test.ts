@@ -298,6 +298,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'Progress',
       'ProgressRing',
       'Reader',
+      'RichText',
       'MissingElement',
       'TimePicker',
       'TabletopTable',

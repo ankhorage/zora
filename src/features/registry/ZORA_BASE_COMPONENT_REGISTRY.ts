@@ -67,6 +67,7 @@ import { PaletteItem } from '../palette-item/public';
 import { PopoverMenu } from '../popover-menu/public';
 import { Progress, ProgressRing } from '../progress/public';
 import { Rating } from '../rating/public';
+import { RichText } from '../rich-text/public';
 import { BarcodeScannerView, CameraPermissionView, ScanOverlay } from '../scanner/public';
 import { ScreenSection, SectionHeader } from '../section/public';
 import { SelectableItem } from '../selection/public';
@@ -161,6 +162,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   PopoverMenu,
   Progress,
   ProgressRing,
+  RichText,
   Radio,
   RadioGroup,
   Rating,

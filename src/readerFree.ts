@@ -417,6 +417,7 @@ export {
   createZoraComponentRegistry,
   ZORA_BASE_COMPONENT_REGISTRY,
 } from './features/registry/readerFreeRegistry';
+export { RichText, type RichTextProps } from './features/rich-text/public';
 export type {
   BarcodeScannerViewProps,
   BarcodeScanResult,

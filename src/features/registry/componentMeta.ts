@@ -81,6 +81,7 @@ import { popoverMenuMeta } from '../popover-menu/popoverMenuMeta';
 import { progressMeta, progressRingMeta } from '../progress/progressMeta';
 import { ratingMeta } from '../rating/ratingMeta';
 import { readerMeta } from '../reader/meta';
+import { richTextMeta } from '../rich-text/richTextMeta';
 import { barcodeScannerViewMeta, cameraPermissionViewMeta, scanOverlayMeta } from '../scanner/meta';
 import { screenSectionMeta } from '../section/screenSectionMeta';
 import { sectionHeaderMeta } from '../section/sectionHeaderMeta';
@@ -170,6 +171,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   PopoverMenu: popoverMenuMeta,
   Progress: progressMeta,
   ProgressRing: progressRingMeta,
+  RichText: richTextMeta,
   Radio: radioMeta,
   RadioGroup: radioGroupMeta,
   Rating: ratingMeta,

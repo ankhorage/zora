@@ -7,6 +7,8 @@ import * as ts from 'typescript';
 import { createWebBuildPlugins } from './createWebBuildPlugins';
 import type { WebArtifactManifestEntry, WebArtifactTarget } from './types';
 
+const WEB_RUNTIME_EXTERNALS = new Set(['react-native-enriched-html']);
+
 interface BuildWebArtifactPaths {
   readonly cacheRoot: string;
   readonly sourceRoot: string;
@@ -187,7 +189,7 @@ async function bundleWebArtifactsAsync(
       asset: 'assets/[name]-[hash].[ext]',
     },
     conditions: ['browser', 'import', 'default'],
-    external: ['react', 'react/*', 'react-dom', 'react-dom/*'],
+    external: ['react', 'react/*', 'react-dom', 'react-dom/*', ...WEB_RUNTIME_EXTERNALS],
     plugins: createWebBuildPlugins({
       sourceRoot: paths.sourceRoot,
       surfacePackageRoot: paths.surfacePackageRoot,
@@ -258,7 +260,8 @@ async function validateBundle(bundlePath: string): Promise<void> {
       specifier !== 'react' &&
       !specifier.startsWith('react/') &&
       specifier !== 'react-dom' &&
-      !specifier.startsWith('react-dom/')
+      !specifier.startsWith('react-dom/') &&
+      !WEB_RUNTIME_EXTERNALS.has(specifier)
     ) {
       throw new Error(`ZORA web output leaked runtime dependency "${specifier}" in ${bundlePath}.`);
     }

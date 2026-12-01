@@ -56,7 +56,9 @@
     "expo-audio": "~57.0.5",
     "expo-document-picker": "~57.0.3",
     "expo-image-picker": "~57.0.20",
-    "expo-video": "~57.0.5"
+    "expo-video": "~57.0.5",
+    "react-native-enriched-html": "1.2.0",
+    "xss": "^1.0.17"
   },
   "files": [
     "dist",
@@ -1579,6 +1581,58 @@
           "schema": {
             "type": "object",
             "properties": {}
+          }
+        }
+      },
+      {
+        "id": "richText.changeHtml",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "HTML change",
+        "description": "Emitted when the editor produces normalized HTML.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "html": {
+                "type": "string",
+                "title": "HTML"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "richText.linkPress",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Link press",
+        "description": "Requests host-owned navigation for a rich-text link.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "title": "URL"
+              }
+            }
           }
         }
       },
