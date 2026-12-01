@@ -71,6 +71,17 @@ async function exerciseColorPickerAsync(browser: Chrome, port: number, mode: 'da
   await browser.navigateAsync(`http://127.0.0.1:${port}?mode=${mode}`);
   await browser.waitAsync(`window.colorAcceptance?.read().hydrated === true`);
   await browser.captureScreenshotAsync(resolveScreenshotPath('grid', mode));
+  await browser.clickAsync('[role="button"]', 0.5, 0.5, 'Jewel · Neutral Light');
+  await browser.waitAsync(`document.body.textContent?.includes('Jewel · Neutral Dark') === true`);
+  assert.equal(
+    await browser.evaluateAsync(
+      `[...document.querySelectorAll('[role="button"]')].find((node) => node.textContent?.includes('Jewel · Neutral Dark'))?.textContent`,
+    ),
+    'Jewel · Neutral Dark',
+    'Duplicate tone families did not receive concise human-readable labels.',
+  );
+  await browser.captureScreenshotAsync(resolveScreenshotPath('tone-options', mode));
+  await browser.clickAsync('[role="button"]', 0.5, 0.5, 'Jewel · Neutral Dark');
   await browser.clickAsync('[aria-label^="Select #"]');
   await browser.waitAsync(`window.colorAcceptance.read().gridChanges >= 1`);
   await browser.clickAsync('[role="tab"]', 0.5, 0.5, 'Wheel');
@@ -93,7 +104,7 @@ async function exerciseColorPickerAsync(browser: Chrome, port: number, mode: 'da
 }
 
 /*** Resolves stable visual-evidence paths for one mode and presentation. */
-function resolveScreenshotPath(tab: 'grid' | 'wheel', mode: 'dark' | 'light') {
+function resolveScreenshotPath(tab: 'grid' | 'tone-options' | 'wheel', mode: 'dark' | 'light') {
   return screenshotDirectory ? join(screenshotDirectory, `${tab}-${mode}.png`) : undefined;
 }
 
@@ -151,7 +162,7 @@ function writeConsumer(root: string, tarball: string): void {
   );
   writeFileSync(
     join(root, 'app.tsx'),
-    `import React from 'react'; import { createRoot } from 'react-dom/client'; import { ColorPicker } from '@ankhorage/zora/web/color-picker'; import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider'; import { ZoraProvider } from '@ankhorage/zora/web/runtime'; const CSSGradientRenderer=({children,colors,end={x:0,y:1},start={x:0,y:0},style})=>{const angle=Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI+90;return <div data-testid="css-gradient-renderer" style={{...style,backgroundImage:'linear-gradient('+angle+'deg, '+colors.join(', ')+')'}}>{children}</div>}; function App(){const mode=new URLSearchParams(window.location.search).get('mode')==='light'?'light':'dark';const [value,setValue]=React.useState({primaryColor:'#2563eb',harmony:'triadic',tone:'jewel'});const [activeTab,setActiveTab]=React.useState('grid');const [gridChanges,setGridChanges]=React.useState(0);const [wheelChanges,setWheelChanges]=React.useState(0);return <GradientRendererProvider renderer={CSSGradientRenderer}><ZoraProvider mode={mode}><main style={{height:${HOST_HEIGHT},width:${HOST_WIDTH}}}><ColorPicker activeTab={activeTab} infoLine={activeTab==='grid'?'Grid preset: Default from config':'Triadic: 3 linked points'} onActiveTabChange={setActiveTab} onDismiss={()=>undefined} onValueChange={(next)=>{setValue(next);setGridChanges((count)=>activeTab==='grid'?count+1:count);setWheelChanges((count)=>activeTab==='wheel'?count+1:count)}} primaryColor={value.primaryColor} harmony={value.harmony} tone={value.tone} tones={[{id:'jewel',accent:'Jewel',accentTarget:{lightness:.53,chroma:.18}}]} tabs={['grid','wheel']} width={${HOST_WIDTH}}/></main><output data-testid="state">{JSON.stringify({gridChanges,wheelChanges,triangle:document.querySelector('polygon')!==null})}</output></ZoraProvider></GradientRendererProvider>} const errors=[]; window.addEventListener('error',(event)=>errors.push(String(event.error))); createRoot(document.getElementById('root')).render(<App/>); window.colorAcceptance={read:()=>({...JSON.parse(document.querySelector('[data-testid="state"]')?.textContent??'{}'),errors,hydrated:true})};`,
+    `import React from 'react'; import { createRoot } from 'react-dom/client'; import { ColorPicker } from '@ankhorage/zora/web/color-picker'; import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider'; import { ZoraProvider } from '@ankhorage/zora/web/runtime'; const CSSGradientRenderer=({children,colors,end={x:0,y:1},start={x:0,y:0},style})=>{const angle=Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI+90;return <div data-testid="css-gradient-renderer" style={{...style,backgroundImage:'linear-gradient('+angle+'deg, '+colors.join(', ')+')'}}>{children}</div>}; const tones=[{id:'jewel-on-neutral-light',accent:'Jewel',accentTarget:{lightness:.53,chroma:.18}},{id:'jewel-on-neutral-dark',accent:'Jewel',accentTarget:{lightness:.45,chroma:.16}},{id:'earthy-on-neutral-light',accent:'Earthy',accentTarget:{lightness:.58,chroma:.12}},{id:'earthy-on-neutral-dark',accent:'Earthy',accentTarget:{lightness:.42,chroma:.1}}]; function App(){const mode=new URLSearchParams(window.location.search).get('mode')==='light'?'light':'dark';const [value,setValue]=React.useState({primaryColor:'#2563eb',harmony:'triadic',tone:'jewel-on-neutral-light'});const [activeTab,setActiveTab]=React.useState('grid');const [gridChanges,setGridChanges]=React.useState(0);const [wheelChanges,setWheelChanges]=React.useState(0);return <GradientRendererProvider renderer={CSSGradientRenderer}><ZoraProvider mode={mode}><main style={{height:${HOST_HEIGHT},width:${HOST_WIDTH}}}><ColorPicker activeTab={activeTab} infoLine={activeTab==='grid'?'Grid preset: Default from config':'Triadic: 3 linked points'} onActiveTabChange={setActiveTab} onDismiss={()=>undefined} onValueChange={(next)=>{setValue(next);setGridChanges((count)=>activeTab==='grid'?count+1:count);setWheelChanges((count)=>activeTab==='wheel'?count+1:count)}} primaryColor={value.primaryColor} harmony={value.harmony} tone={value.tone} tones={tones} tabs={['grid','wheel']} width={${HOST_WIDTH}}/></main><output data-testid="state">{JSON.stringify({gridChanges,wheelChanges,triangle:document.querySelector('polygon')!==null})}</output></ZoraProvider></GradientRendererProvider>} const errors=[]; window.addEventListener('error',(event)=>errors.push(String(event.error))); createRoot(document.getElementById('root')).render(<App/>); window.colorAcceptance={read:()=>({...JSON.parse(document.querySelector('[data-testid="state"]')?.textContent??'{}'),errors,hydrated:true})};`,
   );
 }
 

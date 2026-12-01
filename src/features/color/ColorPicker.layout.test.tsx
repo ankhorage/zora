@@ -74,3 +74,63 @@ test('renders the same 8-by-8 Grid geometry in both inherited theme modes', asyn
     }
   }
 });
+
+test('renders duplicate catalog tones with human-readable qualifiers and stable values', async () => {
+  const [{ ColorPicker }, { GradientRendererProvider }, { ZoraProvider }] = (await Promise.all([
+    load('components/color-picker/index.js'),
+    load('components/gradient-renderer-provider/index.js'),
+    load('runtime/ZoraProvider.js'),
+  ])) as [
+    { ColorPicker: typeof ColorPickerComponent },
+    {
+      GradientRendererProvider: React.ComponentType<{
+        readonly children?: React.ReactNode;
+        readonly renderer: React.ComponentType<{ readonly children?: React.ReactNode }>;
+      }>;
+    },
+    {
+      ZoraProvider: React.ComponentType<{
+        readonly children?: React.ReactNode;
+        readonly mode: string;
+      }>;
+    },
+  ];
+
+  for (const [tone, label] of [
+    ['jewel-on-neutral-light', 'Jewel · Neutral Light'],
+    ['jewel-on-neutral-dark', 'Jewel · Neutral Dark'],
+  ]) {
+    const browser = new Window();
+    browser.document.body.innerHTML = renderToStaticMarkup(
+      <GradientRendererProvider renderer={({ children }) => <div>{children}</div>}>
+        <ZoraProvider mode="light">
+          <ColorPicker
+            onDismiss={() => undefined}
+            onValueChange={() => undefined}
+            primaryColor="#2563eb"
+            tone={tone}
+            tones={[
+              {
+                accent: 'Jewel',
+                accentTarget: { chroma: 0.18, lightness: 0.53 },
+                id: 'jewel-on-neutral-light',
+              },
+              {
+                accent: 'Jewel',
+                accentTarget: { chroma: 0.16, lightness: 0.45 },
+                id: 'jewel-on-neutral-dark',
+              },
+            ]}
+            width={560}
+          />
+        </ZoraProvider>
+      </GradientRendererProvider>,
+    );
+    try {
+      expect(browser.document.body.textContent).toContain(label);
+      expect(browser.document.body.textContent).not.toContain(tone);
+    } finally {
+      browser.close();
+    }
+  }
+});
