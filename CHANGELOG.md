@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.5.3
+
+### Patch Changes
+
+- 88218a7: Load only the active Carousel slide initially, preload its next slide after image readiness, and preserve transition layers without restarting fade animations on layout changes.
+
 ## 28.5.2
 
 ### Patch Changes

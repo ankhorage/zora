@@ -204,5 +204,18 @@ Separate the decisions for functions and types: reusable functions belong to Uti
 repo-local type groups belong to `src/types/`; repo-crossing types belong to Contracts. Respect
 release boundaries and obtain approval for additional package changes when they exceed the task.
 
+## Surface consumer ownership
+
+`@ankhorage/zora` is the sole first-party consumer of `@ankhorage/surface`. Applications,
+generators, Runtime packages, and other first-party packages consume Surface behavior only through
+published ZORA APIs and must not import Surface, including a Surface subpath, or declare Surface in
+any dependency section or generated dependency inventory. Surface is a transitive dependency of
+applications through ZORA.
+
+Before delivery, use the repository's existing import and dependency validation to audit production
+sources, generated source templates, materialization paths, and package dependency declarations.
+When a required Surface capability is not exposed by ZORA, add the smallest ZORA-owned integration;
+do not re-export Surface wholesale or introduce a parallel UI system.
+
 This skill defines the target architecture. Do not start migrations or coordinated
 cross-repository changes without an explicitly authorized task.

@@ -48,6 +48,12 @@ export function Carousel({
 }: CarouselProps) {
   const { theme } = useZoraTheme();
   const [width, setWidth] = React.useState(0);
+  const initialIndex = normalizeSlideIndex(index ?? defaultIndex ?? 0, slides.length);
+  const initialSlide = slides.at(initialIndex);
+  const [mountedSlideKeys, setMountedSlideKeys] = React.useState<ReadonlySet<string>>(() =>
+    initialSlide ? new Set([initialSlide.key]) : new Set(),
+  );
+  const [readySlideKeys, setReadySlideKeys] = React.useState<ReadonlySet<string>>(() => new Set());
   const {
     activeIndex,
     controlledWithoutHandler,
@@ -68,6 +74,47 @@ export function Carousel({
     reducedMotion,
   });
 
+  const activeSlide = slides.at(activeIndex);
+  const nextIndex = getNextSlideIndex(activeIndex, slides.length, enabledLoop);
+  const nextSlide = nextIndex === undefined ? undefined : slides.at(nextIndex);
+  const activeSlideKey = activeSlide?.key;
+  const nextSlideKey = nextSlide?.key;
+  const mountedKeys = ensureMountedSlide(
+    ensureMountedSlide(mountedSlideKeys, activeSlideKey),
+    getPreloadedSlideKey(activeSlideKey, nextSlideKey, readySlideKeys),
+  );
+
+  const markSlideLoaded = React.useCallback(
+    (slideKey: string) => {
+      setReadySlideKeys((current) => ensureMountedSlide(current, slideKey));
+      if (slideKey === activeSlideKey) {
+        setMountedSlideKeys((current) => ensureMountedSlide(current, nextSlideKey));
+      }
+    },
+    [activeSlideKey, nextSlideKey],
+  );
+
+  const completeTransition = React.useCallback(
+    (completedSlideKey: string) => {
+      if (!activeSlideKey || completedSlideKey !== activeSlideKey) return;
+      const transitionRetentionKeys = [activeSlideKey, nextSlideKey].filter(
+        (slideKey): slideKey is string => slideKey !== undefined,
+      );
+      setMountedSlideKeys(
+        (current) =>
+          new Set(
+            transitionRetentionKeys.filter(
+              (slideKey) =>
+                slideKey === activeSlideKey ||
+                current.has(slideKey) ||
+                readySlideKeys.has(activeSlideKey),
+            ),
+          ),
+      );
+    },
+    [activeSlideKey, nextSlideKey, readySlideKeys],
+  );
+
   if (slides.length === 0) return null;
 
   const canPrevious = enabledLoop || activeIndex > 0;
@@ -81,26 +128,32 @@ export function Carousel({
       testID={testID}
       style={[{ position: 'relative', overflow: 'hidden', width: '100%', height: '100%' }, style]}
     >
-      {slides.map((slide, slideIndex) => (
-        <CarouselLayer
-          key={slide.key}
-          active={activeIndex === slideIndex}
-          animate={slides.length > 1}
-          animateOnMount={animateOnMount}
-          direction={direction}
-          enterDurationMs={enterDurationMs}
-          exitDurationMs={exitDurationMs}
-          imageStyle={imageStyle}
-          initialScale={initialScale}
-          reducedMotion={shouldReduceMotion}
-          renderImage={renderImage}
-          resizeMode={resizeMode}
-          slide={slide}
-          slideIndex={slideIndex}
-          transition={transition}
-          width={width}
-        />
-      ))}
+      {slides.flatMap((slide, slideIndex) =>
+        mountedKeys.has(slide.key)
+          ? [
+              <CarouselLayer
+                key={slide.key}
+                active={activeIndex === slideIndex}
+                animate={slides.length > 1}
+                animateOnMount={animateOnMount || activeIndex !== initialIndex}
+                direction={direction}
+                enterDurationMs={enterDurationMs}
+                exitDurationMs={exitDurationMs}
+                imageStyle={imageStyle}
+                initialScale={initialScale}
+                onImageLoad={() => markSlideLoaded(slide.key)}
+                onTransitionComplete={completeTransition}
+                reducedMotion={shouldReduceMotion}
+                renderImage={renderImage}
+                resizeMode={resizeMode}
+                slide={slide}
+                slideIndex={slideIndex}
+                transition={transition}
+                width={width}
+              />,
+            ]
+          : [],
+      )}
       <CarouselControls
         activeIndex={activeIndex}
         canNext={canNext}
@@ -145,6 +198,8 @@ interface CarouselLayerProps {
   readonly exitDurationMs?: CarouselProps['exitDurationMs'];
   readonly imageStyle: CarouselProps['imageStyle'];
   readonly initialScale?: CarouselProps['initialScale'];
+  readonly onImageLoad: () => void;
+  readonly onTransitionComplete: (slideKey: string) => void;
   readonly renderImage: CarouselProps['renderImage'];
   readonly resizeMode: CarouselProps['resizeMode'];
   readonly slide: CarouselSlide;
@@ -169,6 +224,8 @@ function CarouselLayer({
   enterDurationMs = 1200,
   exitDurationMs = 800,
   initialScale = 1.06,
+  onImageLoad,
+  onTransitionComplete,
   reducedMotion,
   renderImage,
   resizeMode,
@@ -182,6 +239,11 @@ function CarouselLayer({
   );
   const [offset] = React.useState(() => new Animated.Value(0));
   const hasMounted = React.useRef(false);
+  const widthRef = React.useRef(width);
+
+  React.useEffect(() => {
+    widthRef.current = width;
+  }, [width]);
 
   React.useEffect(() => {
     const firstRender = !hasMounted.current;
@@ -194,17 +256,18 @@ function CarouselLayer({
       opacity.setValue(active ? 1 : 0);
       scale.setValue(1);
       offset.setValue(0);
+      if (active) onTransitionComplete(slide.key);
       return;
     }
     if (transition === 'slide') {
       scale.setValue(1);
       if (active) {
-        offset.setValue(direction * width);
+        offset.setValue(direction * widthRef.current);
         opacity.setValue(1);
       }
       Animated.parallel([
         Animated.timing(offset, {
-          toValue: active ? 0 : -direction * width,
+          toValue: active ? 0 : -direction * widthRef.current,
           duration: Math.max(0, active ? enterDurationMs : exitDurationMs),
           easing: Easing.bezier(0.4, 0, 0.2, 1),
           useNativeDriver: true,
@@ -215,7 +278,9 @@ function CarouselLayer({
           easing: Easing.linear,
           useNativeDriver: true,
         }),
-      ]).start();
+      ]).start(({ finished }) => {
+        if (active && finished) onTransitionComplete(slide.key);
+      });
     } else if (active) {
       opacity.setValue(0);
       scale.setValue(initialScale);
@@ -232,7 +297,9 @@ function CarouselLayer({
           easing: Easing.bezier(0.4, 0, 0.2, 1),
           useNativeDriver: true,
         }),
-      ]).start();
+      ]).start(({ finished }) => {
+        if (finished) onTransitionComplete(slide.key);
+      });
     } else {
       Animated.timing(opacity, {
         toValue: 0,
@@ -259,7 +326,8 @@ function CarouselLayer({
     reducedMotion,
     scale,
     transition,
-    width,
+    onTransitionComplete,
+    slide.key,
   ]);
 
   return (
@@ -271,7 +339,7 @@ function CarouselLayer({
     >
       {slide.source !== undefined ? (
         renderImage ? (
-          renderImage(slide, slideIndex)
+          renderCarouselImage(renderImage(slide, slideIndex), onImageLoad)
         ) : (
           <Image
             accessibilityLabel={slide.alt}
@@ -279,12 +347,53 @@ function CarouselLayer({
             resizeMode={resizeMode}
             source={typeof slide.source === 'string' ? { uri: slide.source } : slide.source}
             style={[StyleSheet.absoluteFill, imageStyle]}
+            onLoad={onImageLoad}
           />
         )
       ) : null}
       {slide.content}
     </Animated.View>
   );
+}
+
+/*** Retain consumer image behavior while observing readiness for adjacent-slide preloading. */
+function renderCarouselImage(image: React.ReactNode, onImageLoad: () => void): React.ReactNode {
+  if (!React.isValidElement<{ onLoad?: (event: unknown) => void }>(image)) return image;
+  const existingOnLoad = image.props.onLoad;
+  return React.cloneElement(image, {
+    onLoad: (event: unknown) => {
+      existingOnLoad?.(event);
+      onImageLoad();
+    },
+  });
+}
+
+/*** Return an immutable mounted-key set containing one requested slide. */
+function ensureMountedSlide(mountedSlideKeys: ReadonlySet<string>, slideKey: string | undefined) {
+  if (!slideKey || mountedSlideKeys.has(slideKey)) return mountedSlideKeys;
+  return new Set([...mountedSlideKeys, slideKey]);
+}
+
+/*** Return the next slide key only after the active slide image is ready. */
+function getPreloadedSlideKey(
+  activeSlideKey: string | undefined,
+  nextSlideKey: string | undefined,
+  readySlideKeys: ReadonlySet<string>,
+) {
+  if (!activeSlideKey || !readySlideKeys.has(activeSlideKey)) return undefined;
+  return nextSlideKey;
+}
+
+/*** Resolve the slide to preload without wrapping when looping is disabled. */
+function getNextSlideIndex(index: number, length: number, loop: boolean): number | undefined {
+  if (length < 2 || (!loop && index === length - 1)) return undefined;
+  return (index + 1) % length;
+}
+
+/*** Clamp the initial server-rendered slide to the available slide collection. */
+function normalizeSlideIndex(index: number, length: number): number {
+  if (length === 0) return 0;
+  return Math.min(Math.max(Math.trunc(index), 0), length - 1);
 }
 
 interface CarouselNavigationProps {

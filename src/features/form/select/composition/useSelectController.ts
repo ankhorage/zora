@@ -1,13 +1,28 @@
 import React from 'react';
 
 import type { SelectProps } from '../../../../types/select';
+import { getVisibleSelectOptions } from './getVisibleSelectOptions';
 
 /*** Resolves controlled or uncontrolled Select value state and the selected option. */
 export function useSelectController<TValue extends string>(props: SelectProps<TValue>) {
-  const { defaultValue, onValueChange, options, value: controlledValue } = props;
+  const {
+    defaultSearchValue,
+    defaultValue,
+    onSearchChange,
+    onValueChange,
+    options,
+    searchValue: controlledSearchValue,
+    value: controlledValue,
+  } = props;
   const [localValue, setLocalValue] = React.useState<TValue | undefined>(defaultValue);
+  const [localSearchValue, setLocalSearchValue] = React.useState(defaultSearchValue ?? '');
   const value = controlledValue ?? localValue;
+  const searchValue = controlledSearchValue ?? localSearchValue;
   const selectedOption = options.find((option) => option.value === value);
+  const visibleOptions = React.useMemo(
+    () => getVisibleSelectOptions(options, props.searchable, searchValue),
+    [options, props.searchable, searchValue],
+  );
 
   const select = React.useCallback(
     (nextValue: TValue) => {
@@ -17,5 +32,13 @@ export function useSelectController<TValue extends string>(props: SelectProps<TV
     [controlledValue, onValueChange],
   );
 
-  return { select, selectedOption, value } as const;
+  const search = React.useCallback(
+    (nextValue: string) => {
+      if (controlledSearchValue === undefined) setLocalSearchValue(nextValue);
+      onSearchChange?.(nextValue);
+    },
+    [controlledSearchValue, onSearchChange],
+  );
+
+  return { search, searchValue, select, selectedOption, value, visibleOptions } as const;
 }
