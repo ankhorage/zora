@@ -219,6 +219,48 @@ test('keeps outgoing layers mounted through rapid navigation', async () => {
   });
 });
 
+test('keeps a running fade progressing when an image reports readiness', async () => {
+  await withBrowserAsync(async (host, browser) => {
+    const root = createRoot(host);
+    try {
+      await renderCarouselAsync(
+        root,
+        React.createElement(
+          ZoraProvider,
+          undefined,
+          React.createElement(Carousel, {
+            slides: imageSlides,
+            autoPlay: false,
+            animateOnMount: true,
+            enterDurationMs: 10_000,
+            exitDurationMs: 10_000,
+            showArrows: true,
+            testID: 'carousel',
+            transition: 'fade',
+            renderImage,
+          }),
+        ),
+      );
+      await clickAsync(host, 'carousel-next');
+      await act(() => new Promise<void>((resolve) => setTimeout(resolve, 300)));
+      const before = layerOpacity(host, '1');
+      expect(before).toBeGreaterThan(0);
+
+      await fireLoadAsync(host, browser, '1');
+
+      expect(layerOpacity(host, '1')).toBeGreaterThanOrEqual(before);
+    } finally {
+      await renderCarouselAsync(root, null);
+    }
+  });
+});
+
+/*** Read the animated opacity of the layer that owns a consumer image. */
+function layerOpacity(host: HTMLElement, index: string): number {
+  const image = host.querySelector<HTMLElement>(`[data-carousel-image="${index}"]`);
+  return Number(image?.parentElement?.style.opacity ?? Number.NaN);
+}
+
 const imageSlides = [
   { key: 'one', source: '/one.jpg' },
   { key: 'two', source: '/two.jpg' },

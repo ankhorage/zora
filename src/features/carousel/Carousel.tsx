@@ -94,26 +94,31 @@ export function Carousel({
     [activeSlideKey, nextSlideKey],
   );
 
-  const completeTransition = React.useCallback(
-    (completedSlideKey: string) => {
-      if (!activeSlideKey || completedSlideKey !== activeSlideKey) return;
-      const transitionRetentionKeys = [activeSlideKey, nextSlideKey].filter(
-        (slideKey): slideKey is string => slideKey !== undefined,
-      );
-      setMountedSlideKeys(
-        (current) =>
-          new Set(
-            transitionRetentionKeys.filter(
-              (slideKey) =>
-                slideKey === activeSlideKey ||
-                current.has(slideKey) ||
-                readySlideKeys.has(activeSlideKey),
-            ),
+  const transitionStateRef = React.useRef({ activeSlideKey, nextSlideKey, readySlideKeys });
+  React.useLayoutEffect(() => {
+    transitionStateRef.current = { activeSlideKey, nextSlideKey, readySlideKeys };
+  }, [activeSlideKey, nextSlideKey, readySlideKeys]);
+
+  // Stable identity: layers run animations from effects, so a changing callback would restart them.
+  const completeTransition = React.useCallback((completedSlideKey: string) => {
+    const {
+      activeSlideKey: currentKey,
+      nextSlideKey: currentNextKey,
+      readySlideKeys: ready,
+    } = transitionStateRef.current;
+    if (!currentKey || completedSlideKey !== currentKey) return;
+    const transitionRetentionKeys = [currentKey, currentNextKey].filter(
+      (slideKey): slideKey is string => slideKey !== undefined,
+    );
+    setMountedSlideKeys(
+      (current) =>
+        new Set(
+          transitionRetentionKeys.filter(
+            (slideKey) => slideKey === currentKey || current.has(slideKey) || ready.has(currentKey),
           ),
-      );
-    },
-    [activeSlideKey, nextSlideKey, readySlideKeys],
-  );
+        ),
+    );
+  }, []);
 
   if (slides.length === 0) return null;
 
