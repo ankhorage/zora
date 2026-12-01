@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.6.0",
+      "value": "v28.6.3",
       "color": "cb3837"
     },
     {
@@ -71080,7 +71080,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 217,
+        "line": 222,
         "column": 1
       }
     },
@@ -71091,7 +71091,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 360,
+        "line": 365,
         "column": 1
       }
     },
@@ -71102,7 +71102,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 372,
+        "line": 377,
         "column": 1
       }
     },
@@ -71113,7 +71113,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 378,
+        "line": 383,
         "column": 1
       }
     },
@@ -71124,7 +71124,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 388,
+        "line": 393,
         "column": 1
       }
     },
@@ -71135,7 +71135,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 394,
+        "line": 399,
         "column": 1
       }
     },
@@ -71146,7 +71146,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 418,
+        "line": 423,
         "column": 1
       }
     },
@@ -71157,7 +71157,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 470,
+        "line": 475,
         "column": 1
       }
     },
@@ -71168,7 +71168,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 518,
+        "line": 523,
         "column": 1
       }
     },

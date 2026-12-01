@@ -1,5 +1,23 @@
 # Changelog
 
+## 28.6.3
+
+### Patch Changes
+
+- 5ee98b5: Update dependencies: `@ankhorage/runtime`.
+
+## 28.6.2
+
+### Patch Changes
+
+- 53bb42c: Fix Carousel fade animations restarting from opacity 0 when image readiness changes by giving layers a stable transition-completion callback.
+
+## 28.6.1
+
+### Patch Changes
+
+- edf3499: Update dependencies: `@ankhorage/runtime`.
+
 ## 28.6.0
 
 ### Minor Changes
