@@ -26434,7 +26434,7 @@
     "modulePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-      "line": 14,
+      "line": 15,
       "column": 14
     },
     "exportPaths": [
@@ -26904,6 +26904,13 @@
         "description": null
       },
       {
+        "name": "defaultSearchValue",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "defaultValue",
         "kind": "property",
         "type": "TValue | undefined",
@@ -26988,6 +26995,13 @@
         "description": null
       },
       {
+        "name": "onSearchChange",
+        "kind": "property",
+        "type": "((value: string) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "onValueChange",
         "kind": "property",
         "type": "((value: TValue) => void) | undefined",
@@ -27019,6 +27033,27 @@
         "name": "required",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "searchable",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "searchPlaceholder",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "searchValue",
+        "kind": "property",
+        "type": "string | undefined",
         "required": false,
         "description": null
       },
@@ -36208,7 +36243,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 480,
+      "line": 538,
       "column": 1
     },
     "exportPaths": [

@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.6.0
+
+### Minor Changes
+
+- 8d3ac96: Add searchable controlled Select options with serializable search-change bindings.
+
 ## 28.5.3
 
 ### Patch Changes

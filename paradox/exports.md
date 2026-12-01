@@ -6261,7 +6261,7 @@ Virtualizes manifest children grouped by explicit section identities and child c
 
 Kind: `value`
 Module: `src/features/form/select/adapters/inbound/Select.web.tsx`
-Source: `src/features/form/select/adapters/inbound/Select.web.tsx:14:14`
+Source: `src/features/form/select/adapters/inbound/Select.web.tsx:15:14`
 
 Renders Select with anchored Popover presentation on web.
 
@@ -6404,6 +6404,7 @@ Source: `src/types/select.ts:14:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | compact | property | `boolean \| undefined` | no |  |
+| defaultSearchValue | property | `string \| undefined` | no |  |
 | defaultValue | property | `TValue \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | errorText | property | `string \| undefined` | no |  |
@@ -6416,11 +6417,15 @@ Source: `src/types/select.ts:14:1`
 | leadingIcon | property | `import("@ankhorage/surface").IconSource \| undefined` | no |  |
 | leadingMedia | property | `import("@ankhorage/surface").SurfaceImageSource \| import("./upload").UploadAsset \| null \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onSearchChange | property | `((value: string) => void) \| undefined` | no |  |
 | onValueChange | property | `((value: TValue) => void) \| undefined` | no |  |
 | options | property | `readonly SelectOption<TValue>[]` | yes |  |
 | placeholder | property | `string \| undefined` | no |  |
 | readOnly | property | `boolean \| undefined` | no |  |
 | required | property | `boolean \| undefined` | no |  |
+| searchable | property | `boolean \| undefined` | no |  |
+| searchPlaceholder | property | `string \| undefined` | no |  |
+| searchValue | property | `string \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | value | property | `TValue \| undefined` | no |  |
@@ -8717,7 +8722,7 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:480:1`
+Source: `src/features/registry/bindableComponentMeta.ts:538:1`
 
 ## ZoraColor
 
