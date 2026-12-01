@@ -330,7 +330,7 @@ function PickerRow({
             compact
             interactionPolicy={interactionPolicy}
             onValueChange={onToneChange}
-            options={tones.map((entry) => ({ label: entry.accent, value: entry.id }))}
+            options={resolveToneOptions(tones)}
             placeholder="Any tone"
             value={tone}
           />
@@ -471,6 +471,36 @@ function resolvePalette(
     ? generateHarmonyRoleColors(primaryColor, harmony).colors.map((role) => role.hex)
     : [];
   return Array.from(new Set([primaryColor, ...roleColors, ...candidates])).slice(0, 64);
+}
+
+/*** Preserves every catalog tone identity with a concise human-readable qualifier. */
+function resolveToneOptions(tones: readonly ColorToneDefinition[]) {
+  const accentCounts = new Map<string, number>();
+  for (const tone of tones) {
+    const accent = tone.accent.trim().toLocaleLowerCase();
+    accentCounts.set(accent, (accentCounts.get(accent) ?? 0) + 1);
+  }
+  return tones.map((tone) => ({
+    label:
+      (accentCounts.get(tone.accent.trim().toLocaleLowerCase()) ?? 0) > 1
+        ? `${tone.accent} · ${resolveToneQualifier(tone)}`
+        : tone.accent,
+    value: tone.id,
+  }));
+}
+
+/*** Converts the consumer-owned catalog identity into its concise display qualifier. */
+function resolveToneQualifier(tone: ColorToneDefinition) {
+  const normalizedAccent = tone.accent.trim().toLocaleLowerCase().replaceAll(' ', '-');
+  const qualifier = tone.id
+    .replace(new RegExp(`^${escapeRegExp(normalizedAccent)}-on-`, 'i'), '')
+    .replaceAll('-', ' ');
+  return qualifier.replace(/\b\w/g, (character) => character.toLocaleUpperCase());
+}
+
+/*** Escapes a catalog-derived literal before it is used to remove an ID prefix. */
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 /*** Rejects empty and legacy tab configurations before they render focusable controls. */
