@@ -14,6 +14,8 @@ export {
   AuthoringSelectionAdapter,
   ThemeEditorAdapter,
 } from './authoring';
+export type { AudioManifestProps, AudioProps, AudioResolvedSource } from './features/audio/public';
+export { Audio } from './features/audio/public';
 export type { CarouselProps, CarouselSlide, CarouselTransition } from './features/carousel/public';
 export { Carousel } from './features/carousel/public';
 export type {

@@ -6,6 +6,7 @@ import { Accordion, AccordionItem } from '../accordion/public';
 import { ActivityIndicator } from '../activity-indicator/public';
 import { AppBar } from '../app-bar/public';
 import { AppHeader } from '../app-header/public';
+import { Audio } from '../audio/public';
 import {
   AuthScreen,
   ForgotPasswordForm,
@@ -90,6 +91,7 @@ import { Toolbar } from '../toolbar/public';
 import { TreeItem, TreeView } from '../tree-view/public';
 import { Heading, Text } from '../typography/public';
 import { Uploader } from '../uploader/public';
+import { Video } from '../video/public';
 
 type ComponentPropsFor<K extends keyof typeof _ZORA_BASE_COMPONENT_REGISTRY> = React.ComponentProps<
   (typeof _ZORA_BASE_COMPONENT_REGISTRY)[K]
@@ -118,6 +120,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   Accordion,
   AccordionItem,
   ActivityIndicator,
+  Audio,
   AppBar,
   AppHeader,
   Avatar,
@@ -179,6 +182,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   Toast,
   Toolbar,
   Uploader,
+  Video,
   BottomSheet,
   FlatList,
   SectionList,

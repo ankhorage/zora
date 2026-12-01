@@ -14,6 +14,12 @@ export {
 export type { AppBarMode, AppBarOverflowMenu, AppBarProps } from './features/app-bar/public';
 export { AppBar } from './features/app-bar/public';
 export { AppHeader, type AppHeaderProps } from './features/app-header/public';
+export {
+  Audio,
+  type AudioManifestProps,
+  type AudioProps,
+  type AudioResolvedSource,
+} from './features/audio/public';
 export type {
   AuthFormBaseProps,
   AuthIdentifierKind,
@@ -571,4 +577,11 @@ export type {
   ValidateUploadAssetInput,
 } from './features/uploader/public';
 export { Uploader, validateUploadAsset } from './features/uploader/public';
+export type {
+  VideoContentFit,
+  VideoManifestProps,
+  VideoProps,
+  VideoResolvedSource,
+} from './features/video/public';
+export { Video } from './features/video/public';
 export type { ZoraComponentRegistry } from './types/registry';

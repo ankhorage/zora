@@ -12,6 +12,7 @@ import { View } from '../../../layout/public';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Toolbar } from '../../../toolbar/public';
 import { resolveRichTextHtmlStyle } from '../../utils/resolveRichTextHtmlStyle';
+import { sanitizeRichTextHtml } from '../../utils/sanitizeRichTextHtml';
 
 interface RichTextSelection {
   readonly start: number;
@@ -31,7 +32,8 @@ export function RichTextClient({
 }: RichTextProps) {
   const { theme } = useZoraTheme();
   const editorRef = React.useRef<EnrichedTextInputInstance>(null);
-  const currentHtml = React.useRef(html);
+  const sanitizedHtml = React.useMemo(() => sanitizeRichTextHtml(html), [html]);
+  const currentHtml = React.useRef(sanitizedHtml);
   const [selection, setSelection] = React.useState<RichTextSelection>({
     start: 0,
     end: 0,
@@ -64,10 +66,10 @@ export function RichTextClient({
   );
 
   React.useEffect(() => {
-    if (html === currentHtml.current) return;
-    editorRef.current?.setValue(html);
-    currentHtml.current = html;
-  }, [html]);
+    if (sanitizedHtml === currentHtml.current) return;
+    editorRef.current?.setValue(sanitizedHtml);
+    currentHtml.current = sanitizedHtml;
+  }, [sanitizedHtml]);
 
   if (!editable) {
     return (
@@ -78,7 +80,7 @@ export function RichTextClient({
         style={contentStyle}
         testID={testID}
       >
-        {html}
+        {sanitizedHtml}
       </EnrichedText>
     );
   }
@@ -116,11 +118,11 @@ export function RichTextClient({
       ) : null}
       <EnrichedTextInput
         cursorColor={theme.semantics.border.focus}
-        defaultValue={html}
+        defaultValue={sanitizedHtml}
         editable={canEdit}
         htmlStyle={htmlStyle}
         onChangeHtml={(event) => {
-          const nextHtml = event.nativeEvent.value;
+          const nextHtml = sanitizeRichTextHtml(event.nativeEvent.value);
           currentHtml.current = nextHtml;
           onChangeHtml?.(nextHtml);
         }}

@@ -14,6 +14,13 @@ describe('RichText authoring metadata', () => {
     expect(nativeSource).toContain('platform text-control history');
     expect(nativeSource).toContain('programmatic undo or redo controls');
     expect(webSource).toContain("await import('./RichTextClient')");
+    expect(clientSource).toContain("from '../../utils/sanitizeRichTextHtml'");
+    expect(clientSource).toContain(
+      'const sanitizedHtml = React.useMemo(() => sanitizeRichTextHtml(html), [html]);',
+    );
+    expect(clientSource).toContain(
+      'const nextHtml = sanitizeRichTextHtml(event.nativeEvent.value);',
+    );
     expect(clientSource).toContain("const passive = interactionPolicy === 'passive';");
     expect(clientSource).toContain('editable={canEdit}');
     expect(clientSource).toContain('selectable={!passive}');
