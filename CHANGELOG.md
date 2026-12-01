@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.2.0
+
+### Minor Changes
+
+- 7b11742: Add the canonical Link component for internal navigation, external URLs, and downloads.
+
 ## 28.1.5
 
 ### Patch Changes

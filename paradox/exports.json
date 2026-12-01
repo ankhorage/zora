@@ -17194,6 +17194,230 @@
     "structuredRows": []
   },
   {
+    "name": "Link",
+    "title": null,
+    "description": "Renders a semantic browser anchor for internal navigation, external URLs, and downloads.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/link/adapters/inbound/Link.web.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/link/adapters/inbound/Link.web.tsx",
+      "line": 14,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkPressEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/link.ts",
+    "sourceLocation": {
+      "filePath": "src/types/link.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "LinkTarget"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "download",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "href",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "LinkTarget | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/link.ts",
+    "sourceLocation": {
+      "filePath": "src/types/link.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "LinkPressEvent",
+      "LinkTarget",
+      "TextVariant",
+      "TextWeight",
+      "ZoraThemeMode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accessibilityLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "children",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "Responsive<\"error\" | \"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"neutral\" | \"success\" | \"warning\" | \"info\" | \"danger\"> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "disabled",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "download",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "href",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onPress",
+        "kind": "property",
+        "type": "((event: LinkPressEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "LinkTarget | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "variant",
+        "kind": "property",
+        "type": "Responsive<TextVariant> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "weight",
+        "kind": "property",
+        "type": "Responsive<TextWeight> | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LinkTarget",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/link.ts",
+    "sourceLocation": {
+      "filePath": "src/types/link.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "List",
     "title": null,
     "description": "List composition built on the Surface list boundary with ZORA item/separator policy.",
@@ -35028,7 +35252,7 @@
     "modulePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
-      "line": 240,
+      "line": 242,
       "column": 14
     },
     "exportPaths": [
@@ -35094,7 +35318,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 118,
+      "line": 119,
       "column": 14
     },
     "exportPaths": [
@@ -35204,7 +35428,7 @@
     "modulePath": "src/features/registry/themeRecipeMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/themeRecipeMeta.ts",
-      "line": 8,
+      "line": 9,
       "column": 14
     },
     "exportPaths": [
@@ -35226,7 +35450,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 167,
+      "line": 169,
       "column": 14
     },
     "exportPaths": [

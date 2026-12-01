@@ -4176,6 +4176,60 @@ Arrange keyed tiles into responsive rows without constructing placeholder grid c
   - zoom: `number` (optional)
   - returns: `TileGridLayout`
 
+## Link
+
+Kind: `value`
+Module: `src/features/link/adapters/inbound/Link.web.tsx`
+Source: `src/features/link/adapters/inbound/Link.web.tsx:14:14`
+
+Renders a semantic browser anchor for internal navigation, external URLs, and downloads.
+
+## LinkPressEvent
+
+Kind: `type`
+Module: `src/types/link.ts`
+Source: `src/types/link.ts:9:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| download | property | `boolean` | yes |  |
+| href | property | `string` | yes |  |
+| target | property | `LinkTarget \| undefined` | no |  |
+
+## LinkProps
+
+Kind: `type`
+Module: `src/types/link.ts`
+Source: `src/types/link.ts:15:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| children | property | `React.ReactNode` | no |  |
+| color | property | `Responsive<"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger"> \| undefined` | no |  |
+| disabled | property | `boolean \| undefined` | no |  |
+| download | property | `boolean \| undefined` | no |  |
+| href | property | `string` | yes |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onPress | property | `((event: LinkPressEvent) => void) \| undefined` | no |  |
+| target | property | `LinkTarget \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| variant | property | `Responsive<TextVariant> \| undefined` | no |  |
+| weight | property | `Responsive<TextWeight> \| undefined` | no |  |
+
+## LinkTarget
+
+Kind: `unknown`
+Module: `src/types/link.ts`
+Source: `src/types/link.ts:7:1`
+
 ## List
 
 Kind: `value`
@@ -8413,7 +8467,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:240:14`
+Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:242:14`
 
 The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
 
@@ -8433,7 +8487,7 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:118:14`
+Source: `src/features/registry/componentMeta.ts:119:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
@@ -8465,13 +8519,13 @@ Source: `src/features/theme/colorModel.ts:11:14`
 
 Kind: `value`
 Module: `src/features/registry/themeRecipeMeta.ts`
-Source: `src/features/registry/themeRecipeMeta.ts:8:14`
+Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 ## ZORA_THEME_TOKEN_FAMILIES
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:167:14`
+Source: `src/constants/authoring.ts:169:14`
 
 ## ZoraBaseProps
 

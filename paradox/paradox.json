@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.1.5",
+      "value": "v28.2.0",
       "color": "cb3837"
     },
     {
@@ -4337,6 +4337,78 @@
       ]
     },
     {
+      "path": "src/features/link/adapters/inbound/Link.native.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "src/features/typography/public.ts",
+        "src/features/typography/utils/resolveTextThemeRecipe.ts",
+        "src/types/link.ts"
+      ],
+      "exports": [
+        "Link"
+      ]
+    },
+    {
+      "path": "src/features/link/adapters/inbound/Link.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "Link"
+      ]
+    },
+    {
+      "path": "src/features/link/adapters/inbound/Link.web.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "src/features/typography/public.ts",
+        "src/features/typography/utils/resolveTextThemeRecipe.ts",
+        "src/types/link.ts"
+      ],
+      "exports": [
+        "Link"
+      ]
+    },
+    {
+      "path": "src/features/link/linkMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/authoring.ts",
+        "src/features/theme/colorModel.ts",
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "linkMeta"
+      ]
+    },
+    {
+      "path": "src/features/link/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "Link",
+        "LinkPressEvent",
+        "LinkProps",
+        "LinkTarget"
+      ]
+    },
+    {
+      "path": "src/features/link/utils/linkThemeRecipeMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/colorModel.ts",
+        "src/types/theme-recipe.ts"
+      ],
+      "exports": [
+        "linkThemeRecipeMeta"
+      ]
+    },
+    {
       "path": "src/features/list/adapters/inbound/FlatList.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -5183,6 +5255,7 @@
         "src/features/layout/screenMeta.ts",
         "src/features/layout/scrollViewMeta.ts",
         "src/features/layout/viewMeta.ts",
+        "src/features/link/linkMeta.ts",
         "src/features/list/flatListMeta.ts",
         "src/features/list/meta.ts",
         "src/features/list/sectionListMeta.ts",
@@ -5331,6 +5404,7 @@
         "src/features/button/utils/themeRecipeMeta.ts",
         "src/features/card/utils/themeRecipeMeta.ts",
         "src/features/form/radio/themeRecipeMeta.ts",
+        "src/features/link/utils/linkThemeRecipeMeta.ts",
         "src/features/typography/utils/headingThemeRecipeMeta.ts",
         "src/features/typography/utils/textThemeRecipeMeta.ts",
         "src/types/theme-recipe.ts"
@@ -5382,6 +5456,7 @@
         "src/features/image/public.ts",
         "src/features/keyboard-avoiding-view/public.ts",
         "src/features/layout/public.ts",
+        "src/features/link/public.ts",
         "src/features/list/public.ts",
         "src/features/master-detail/public.ts",
         "src/features/matrix-grid/public.ts",
@@ -7313,6 +7388,10 @@
         "KeyboardAvoidingViewBehavior",
         "KeyboardAvoidingViewProps",
         "layoutTileGrid",
+        "Link",
+        "LinkPressEvent",
+        "LinkProps",
+        "LinkTarget",
         "List",
         "ListChildrenProps",
         "ListItem",
@@ -7876,6 +7955,10 @@
         "KeyboardAvoidingViewBehavior",
         "KeyboardAvoidingViewProps",
         "layoutTileGrid",
+        "Link",
+        "LinkPressEvent",
+        "LinkProps",
+        "LinkTarget",
         "List",
         "ListChildrenProps",
         "ListItem",
@@ -8903,6 +8986,19 @@
         "ScrollViewProps",
         "ViewProps",
         "ZoraContentWidth"
+      ]
+    },
+    {
+      "path": "src/types/link.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/base.ts",
+        "src/types/text.ts"
+      ],
+      "exports": [
+        "LinkPressEvent",
+        "LinkProps",
+        "LinkTarget"
       ]
     },
     {
@@ -26694,6 +26790,230 @@
           "returnDescription": null
         }
       ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "Link",
+      "title": null,
+      "description": "Renders a semantic browser anchor for internal navigation, external URLs, and downloads.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/link/adapters/inbound/Link.web.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "line": 14,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkPressEvent",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/link.ts",
+      "sourceLocation": {
+        "filePath": "src/types/link.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "LinkTarget"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "download",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "href",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "type": "LinkTarget | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/link.ts",
+      "sourceLocation": {
+        "filePath": "src/types/link.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "LinkPressEvent",
+        "LinkTarget",
+        "TextVariant",
+        "TextWeight",
+        "ZoraThemeMode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accessibilityLabel",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "color",
+          "kind": "property",
+          "type": "Responsive<\"error\" | \"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"neutral\" | \"success\" | \"warning\" | \"info\" | \"danger\"> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "disabled",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "download",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "href",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "kind": "property",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPress",
+          "kind": "property",
+          "type": "((event: LinkPressEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "target",
+          "kind": "property",
+          "type": "LinkTarget | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "variant",
+          "kind": "property",
+          "type": "Responsive<TextVariant> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "weight",
+          "kind": "property",
+          "type": "Responsive<TextWeight> | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LinkTarget",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/link.ts",
+      "sourceLocation": {
+        "filePath": "src/types/link.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
       "members": [],
       "structuredRows": []
     },
@@ -44532,7 +44852,7 @@
       "modulePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
-        "line": 240,
+        "line": 242,
         "column": 14
       },
       "exportPaths": [
@@ -44598,7 +44918,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 118,
+        "line": 119,
         "column": 14
       },
       "exportPaths": [
@@ -44708,7 +45028,7 @@
       "modulePath": "src/features/registry/themeRecipeMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/themeRecipeMeta.ts",
-        "line": 8,
+        "line": 9,
         "column": 14
       },
       "exportPaths": [
@@ -44730,7 +45050,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 167,
+        "line": 169,
         "column": 14
       },
       "exportPaths": [
@@ -57378,6 +57698,114 @@
         {
           "name": "tvParallaxTiltAngle",
           "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "name": "Link",
+      "description": "Renders a semantic browser anchor for internal navigation, external URLs, and downloads.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/link/adapters/inbound/Link.web.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "line": 14,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "color",
+          "type": "Responsive<\"error\" | \"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"neutral\" | \"success\" | \"warning\" | \"info\" | \"danger\"> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "download",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPress",
+          "type": "((event: LinkPressEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "target",
+          "type": "LinkTarget | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "variant",
+          "type": "Responsive<TextVariant> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "weight",
+          "type": "Responsive<TextWeight> | undefined",
           "required": false,
           "description": null
         }
@@ -74081,6 +74509,28 @@
       }
     },
     {
+      "name": "LinkInner",
+      "description": "Connects native link activation to an app-owned route handler or the platform URL boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/link/adapters/inbound/Link.native.tsx",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "LinkInner",
+      "description": "Connects the web anchor to host press handling without replacing browser navigation semantics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
       "name": "FlatListInner",
       "description": "Maps serializable list options to the native virtualized list.",
       "see": [],
@@ -77740,6 +78190,11 @@
       },
       {
         "fromPath": "src/readerFree.ts",
+        "toPath": "src/features/link/public.ts",
+        "sourcePath": "src/readerFree.ts"
+      },
+      {
+        "fromPath": "src/readerFree.ts",
         "toPath": "src/features/list/public.ts",
         "sourcePath": "src/readerFree.ts"
       },
@@ -78267,6 +78722,16 @@
         "fromPath": "src/types/layout.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromPath": "src/types/link.ts",
+        "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromPath": "src/types/link.ts",
+        "toPath": "src/types/text.ts",
+        "sourcePath": "src/types/link.ts"
       },
       {
         "fromPath": "src/types/list.ts",
@@ -79979,6 +80444,31 @@
         "sourcePath": "src/features/layout/viewMeta.ts"
       },
       {
+        "fromPath": "src/features/link/linkMeta.ts",
+        "toPath": "src/constants/authoring.ts",
+        "sourcePath": "src/features/link/linkMeta.ts"
+      },
+      {
+        "fromPath": "src/features/link/linkMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/link/linkMeta.ts"
+      },
+      {
+        "fromPath": "src/features/link/linkMeta.ts",
+        "toPath": "src/features/theme/colorModel.ts",
+        "sourcePath": "src/features/link/linkMeta.ts"
+      },
+      {
+        "fromPath": "src/features/link/public.ts",
+        "toPath": "src/types/link.ts",
+        "sourcePath": "src/features/link/public.ts"
+      },
+      {
+        "fromPath": "src/features/link/public.ts",
+        "toPath": "src/features/link/adapters/inbound/Link.tsx",
+        "sourcePath": "src/features/link/public.ts"
+      },
+      {
         "fromPath": "src/features/list/flatListMeta.ts",
         "toPath": "src/constants/authoring.ts",
         "sourcePath": "src/features/list/flatListMeta.ts"
@@ -80570,6 +81060,11 @@
       },
       {
         "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/link/linkMeta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/list/flatListMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
@@ -80865,6 +81360,11 @@
       },
       {
         "fromPath": "src/features/registry/themeRecipeMeta.ts",
+        "toPath": "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "sourcePath": "src/features/registry/themeRecipeMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/themeRecipeMeta.ts",
         "toPath": "src/features/typography/utils/headingThemeRecipeMeta.ts",
         "sourcePath": "src/features/registry/themeRecipeMeta.ts"
       },
@@ -81071,6 +81571,11 @@
       {
         "fromPath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
+        "toPath": "src/features/link/public.ts",
         "sourcePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts"
       },
       {
@@ -82312,6 +82817,16 @@
         "fromPath": "src/features/layout/utils/resolvePageMaxWidth.ts",
         "toPath": "src/types/layout.ts",
         "sourcePath": "src/features/layout/utils/resolvePageMaxWidth.ts"
+      },
+      {
+        "fromPath": "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "toPath": "src/types/theme-recipe.ts",
+        "sourcePath": "src/features/link/utils/linkThemeRecipeMeta.ts"
+      },
+      {
+        "fromPath": "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "toPath": "src/features/theme/colorModel.ts",
+        "sourcePath": "src/features/link/utils/linkThemeRecipeMeta.ts"
       },
       {
         "fromPath": "src/features/list/utils/resolveListSeparator.ts",
@@ -84702,6 +85217,71 @@
         "fromPath": "src/features/layout/adapters/inbound/View.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
+        "toPath": "src/types/link.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
+        "toPath": "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
+        "toPath": "src/features/typography/utils/resolveTextThemeRecipe.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
+        "toPath": "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.tsx",
+        "toPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "sourcePath": "src/features/link/adapters/inbound/Link.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toPath": "src/types/link.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toPath": "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toPath": "src/features/typography/utils/resolveTextThemeRecipe.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toPath": "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
       },
       {
         "fromPath": "src/features/list/adapters/inbound/FlatList.tsx",
@@ -91796,6 +92376,60 @@
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromSymbol": "src/features/link/adapters/inbound/Link.native.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromSymbol": "LinkInner",
+        "toSymbol": "resolveTextThemeRecipe",
+        "callExpression": "resolveTextThemeRecipe",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromSymbol": "LinkInner",
+        "toSymbol": "useZoraThemeRecipe",
+        "callExpression": "useZoraThemeRecipe",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromSymbol": "src/features/link/adapters/inbound/Link.native.tsx",
+        "toSymbol": "onPress",
+        "callExpression": "onPress",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromSymbol": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromSymbol": "LinkInner",
+        "toSymbol": "resolveTextThemeRecipe",
+        "callExpression": "resolveTextThemeRecipe",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromSymbol": "LinkInner",
+        "toSymbol": "useZoraThemeRecipe",
+        "callExpression": "useZoraThemeRecipe",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromSymbol": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toSymbol": "preventDefault",
+        "callExpression": "event.preventDefault",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromSymbol": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toSymbol": "onPress",
+        "callExpression": "onPress",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
       },
       {
         "fromSymbol": "src/features/list/adapters/inbound/FlatList.tsx",
@@ -99330,6 +99964,56 @@
         "fromSymbol": "ViewProps",
         "toType": "ZoraThemeMode",
         "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "LinkPressEvent",
+        "toType": "LinkTarget",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromSymbol": "LinkProps",
+        "toType": "InteractionPolicy",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromSymbol": "LinkProps",
+        "toType": "LinkPressEvent",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromSymbol": "LinkProps",
+        "toType": "LinkTarget",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromSymbol": "LinkProps",
+        "toType": "React",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromSymbol": "LinkProps",
+        "toType": "ReactNode",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromSymbol": "LinkProps",
+        "toType": "Responsive",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromSymbol": "LinkProps",
+        "toType": "TextVariant",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromSymbol": "LinkProps",
+        "toType": "TextWeight",
+        "sourcePath": "src/types/link.ts"
+      },
+      {
+        "fromSymbol": "LinkProps",
+        "toType": "ZoraThemeMode",
+        "sourcePath": "src/types/link.ts"
       },
       {
         "fromSymbol": "ManifestListProps",

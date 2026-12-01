@@ -2360,6 +2360,32 @@ Export paths: `src/index.ts`
 | tvParallaxShiftDistanceY | `number \| undefined` | no | — |  |
 | tvParallaxTiltAngle | `number \| undefined` | no | — |  |
 
+## Link
+
+Source: `src/features/link/adapters/inbound/Link.web.tsx:14:14`
+
+Renders a semantic browser anchor for internal navigation, external URLs, and downloads.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | `string \| undefined` | no | — |  |
+| children | `React.ReactNode` | no | — |  |
+| color | `Responsive<"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger"> \| undefined` | no | — |  |
+| disabled | `boolean \| undefined` | no | — |  |
+| download | `boolean \| undefined` | no | — |  |
+| href | `string` | yes | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onPress | `((event: LinkPressEvent) => void) \| undefined` | no | — |  |
+| target | `LinkTarget \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+| variant | `Responsive<TextVariant> \| undefined` | no | — |  |
+| weight | `Responsive<TextWeight> \| undefined` | no | — |  |
+
 ## List
 
 Source: `src/features/list/adapters/inbound/List.tsx:77:14`

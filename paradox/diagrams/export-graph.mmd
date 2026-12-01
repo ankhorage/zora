@@ -338,6 +338,12 @@ graph LR
   module_src_features_layout_utils_createScrollGestureLock_ts["src/features/layout/utils/createScrollGestureLock.ts"]
   module_src_features_layout_utils_resolvePageMaxWidth_ts["src/features/layout/utils/resolvePageMaxWidth.ts"]
   module_src_features_layout_viewMeta_ts["src/features/layout/viewMeta.ts"]
+  module_src_features_link_adapters_inbound_Link_native_tsx["src/features/link/adapters/inbound/Link.native.tsx"]
+  module_src_features_link_adapters_inbound_Link_tsx["src/features/link/adapters/inbound/Link.tsx"]
+  module_src_features_link_adapters_inbound_Link_web_tsx["src/features/link/adapters/inbound/Link.web.tsx"]
+  module_src_features_link_linkMeta_ts["src/features/link/linkMeta.ts"]
+  module_src_features_link_public_ts["src/features/link/public.ts"]
+  module_src_features_link_utils_linkThemeRecipeMeta_ts["src/features/link/utils/linkThemeRecipeMeta.ts"]
   module_src_features_list_adapters_inbound_FlatList_tsx["src/features/list/adapters/inbound/FlatList.tsx"]
   module_src_features_list_adapters_inbound_HorizontalListSeparator_tsx["src/features/list/adapters/inbound/HorizontalListSeparator.tsx"]
   module_src_features_list_adapters_inbound_List_tsx["src/features/list/adapters/inbound/List.tsx"]
@@ -599,6 +605,7 @@ graph LR
   module_src_types_image_ts["src/types/image.ts"]
   module_src_types_keyboard_avoiding_view_ts["src/types/keyboard-avoiding-view.ts"]
   module_src_types_layout_ts["src/types/layout.ts"]
+  module_src_types_link_ts["src/types/link.ts"]
   module_src_types_list_ts["src/types/list.ts"]
   module_src_types_manifest_bottom_sheet_ts["src/types/manifest-bottom-sheet.ts"]
   module_src_types_manifest_list_ts["src/types/manifest-list.ts"]
@@ -1367,6 +1374,20 @@ graph LR
   export_layoutTileGrid["layoutTileGrid"]
   module_src_features_grid_view_application_layoutTileGrid_ts --> export_layoutTileGrid
   export_layoutTileGrid -.-> export_TileGridItem
+  export_Link["Link"]
+  module_src_features_link_adapters_inbound_Link_web_tsx --> export_Link
+  export_LinkPressEvent["LinkPressEvent"]
+  module_src_types_link_ts --> export_LinkPressEvent
+  export_LinkPressEvent -.-> export_LinkTarget
+  export_LinkProps["LinkProps"]
+  module_src_types_link_ts --> export_LinkProps
+  export_LinkProps -.-> export_LinkPressEvent
+  export_LinkProps -.-> export_LinkTarget
+  export_LinkProps -.-> export_TextVariant
+  export_LinkProps -.-> export_TextWeight
+  export_LinkProps -.-> export_ZoraThemeMode
+  export_LinkTarget["LinkTarget"]
+  module_src_types_link_ts --> export_LinkTarget
   export_List["List"]
   module_src_features_list_adapters_inbound_List_tsx --> export_List
   export_ListChildrenProps["ListChildrenProps"]
