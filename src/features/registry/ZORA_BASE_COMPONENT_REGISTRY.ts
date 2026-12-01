@@ -6,6 +6,7 @@ import { Accordion, AccordionItem } from '../accordion/public';
 import { ActivityIndicator } from '../activity-indicator/public';
 import { AppBar } from '../app-bar/public';
 import { AppHeader } from '../app-header/public';
+import { Audio } from '../audio/public';
 import {
   AuthScreen,
   ForgotPasswordForm,
@@ -117,6 +118,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   Accordion,
   AccordionItem,
   ActivityIndicator,
+  Audio,
   AppBar,
   AppHeader,
   Avatar,

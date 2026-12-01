@@ -21,6 +21,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
     'SignInForm',
     'SignUpForm',
   ],
+  audio: ['Audio'],
   surface: ['Surface'],
   avatar: ['Avatar', 'AvatarGroup'],
   badge: ['Badge'],
@@ -59,6 +60,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
 
 export const CONTAINER_ALLOWED_CHILDREN = [
   'ActivityIndicator',
+  'Audio',
   'AuthScreen',
   'ForgotPasswordForm',
   'OAuthProviderButton',
