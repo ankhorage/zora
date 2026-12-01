@@ -5140,6 +5140,20 @@ Source: `src/types/tabletop.ts:105:1`
 | pot | property | `number \| undefined` | no |  |
 | tableSize | property | `PokerTrainingTableSize \| undefined` | no |  |
 
+## Popover
+
+Kind: `value`
+Module: `src/features/popover/adapters/inbound/Popover.tsx`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:7:14`
+
+Presents arbitrary anchored content through the ZORA-owned popover boundary.
+
+## PopoverAnchorRenderProps
+
+Kind: `unknown`
+Module: `src/types/popover.ts`
+Source: `src/types/popover.ts:9:1`
+
 ## PopoverMenu
 
 Kind: `value`
@@ -5194,6 +5208,36 @@ Source: `src/types/popover-menu.ts:25:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | trigger | property | `(controls: PopoverAnchorRenderProps) => React.ReactNode` | yes |  |
+
+## PopoverPlacement
+
+Kind: `unknown`
+Module: `src/types/popover.ts`
+Source: `src/types/popover.ts:10:1`
+
+## PopoverProps
+
+Kind: `type`
+Module: `src/types/popover.ts`
+Source: `src/types/popover.ts:12:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| anchor | property | `(controls: PopoverAnchorRenderProps) => React.ReactNode` | yes |  |
+| children | property | `React.ReactNode` | no |  |
+| closeOnOutsidePress | property | `boolean \| undefined` | no |  |
+| defaultOpen | property | `boolean \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| offset | property | `number \| undefined` | no |  |
+| onOpenChange | property | `((open: boolean) => void) \| undefined` | no |  |
+| open | property | `boolean \| undefined` | no |  |
+| placement | property | `PopoverPlacement \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
 
 ## PostAction
 
@@ -9212,3 +9256,16 @@ Source: `src/types/theme.ts:62:1`
 Kind: `unknown`
 Module: `src/types/provider.ts`
 Source: `src/types/provider.ts:7:1`
+
+## ZoraWebStyleSheet
+
+Kind: `function`
+Module: `src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx`
+Source: `src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx:10:1`
+
+Hoists the React Native Web styles required by a server-rendered ZORA application.
+
+### Signatures
+
+- `() => React.JSX.Element | null`
+  - returns: `React.JSX.Element | null`

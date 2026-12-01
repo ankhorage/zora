@@ -14,3 +14,4 @@ export { Screen } from './adapters/inbound/Screen';
 export { ScrollView } from './adapters/inbound/ScrollView';
 export { useScrollGestureLock } from './adapters/inbound/useScrollGestureLock';
 export { View } from './adapters/inbound/View';
+export { ZoraWebStyleSheet } from './adapters/inbound/ZoraWebStyleSheet';

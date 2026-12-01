@@ -334,6 +334,7 @@ graph LR
   module_src_features_layout_adapters_inbound_ScrollView_tsx["src/features/layout/adapters/inbound/ScrollView.tsx"]
   module_src_features_layout_adapters_inbound_useScrollGestureLock_ts["src/features/layout/adapters/inbound/useScrollGestureLock.ts"]
   module_src_features_layout_adapters_inbound_View_tsx["src/features/layout/adapters/inbound/View.tsx"]
+  module_src_features_layout_adapters_inbound_ZoraWebStyleSheet_tsx["src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx"]
   module_src_features_layout_appShellMeta_ts["src/features/layout/appShellMeta.ts"]
   module_src_features_layout_constants_ts["src/features/layout/constants.ts"]
   module_src_features_layout_dividerMeta_ts["src/features/layout/dividerMeta.ts"]
@@ -397,6 +398,8 @@ graph LR
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx["src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"]
   module_src_features_popover_menu_popoverMenuMeta_ts["src/features/popover-menu/popoverMenuMeta.ts"]
   module_src_features_popover_menu_public_ts["src/features/popover-menu/public.ts"]
+  module_src_features_popover_adapters_inbound_Popover_tsx["src/features/popover/adapters/inbound/Popover.tsx"]
+  module_src_features_popover_public_ts["src/features/popover/public.ts"]
   module_src_features_progress_adapters_inbound_Progress_tsx["src/features/progress/adapters/inbound/Progress.tsx"]
   module_src_features_progress_adapters_inbound_ProgressRing_tsx["src/features/progress/adapters/inbound/ProgressRing.tsx"]
   module_src_features_progress_progressMeta_ts["src/features/progress/progressMeta.ts"]
@@ -636,6 +639,7 @@ graph LR
   module_src_types_pagination_ts["src/types/pagination.ts"]
   module_src_types_palette_item_ts["src/types/palette-item.ts"]
   module_src_types_popover_menu_ts["src/types/popover-menu.ts"]
+  module_src_types_popover_ts["src/types/popover.ts"]
   module_src_types_post_card_ts["src/types/post-card.ts"]
   module_src_types_product_card_ts["src/types/product-card.ts"]
   module_src_types_progress_ts["src/types/progress.ts"]
@@ -1560,6 +1564,8 @@ graph LR
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_types_popover_menu_ts
   module_src_features_popover_menu_popoverMenuMeta_ts --> module_src_types_authoring_ts
+  module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_types_popover_ts
   module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_layout_public_ts
   module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -2208,6 +2214,7 @@ graph LR
   module_src_types_pagination_ts --> module_src_types_base_ts
   module_src_types_palette_item_ts --> module_src_types_base_ts
   module_src_types_popover_menu_ts --> module_src_types_base_ts
+  module_src_types_popover_ts --> module_src_types_base_ts
   module_src_types_post_card_ts --> module_src_types_avatar_ts
   module_src_types_post_card_ts --> module_src_types_base_ts
   module_src_types_post_card_ts --> module_src_types_card_ts

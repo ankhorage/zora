@@ -1,5 +1,24 @@
 # Changelog
 
+## 28.5.2
+
+### Patch Changes
+
+- 3634b1a: Allow published web artifacts to consume React 19.3 alongside the Expo 57 native React baseline.
+- 77d4362: Update dependencies: `@ankhorage/surface`, `react-native-enriched-html`.
+
+## 28.5.1
+
+### Patch Changes
+
+- 3cb6327: Clarify duplicate ColorPicker tone labels with their consumer-provided catalog identities.
+
+## 28.5.0
+
+### Minor Changes
+
+- 76aa433: Compose responsive runtime support inside `ZoraProvider` and expose narrow ZORA-owned popover and web stylesheet boundaries so applications consume Surface only transitively.
+
 ## 28.4.0
 
 ### Minor Changes

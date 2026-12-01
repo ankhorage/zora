@@ -334,6 +334,7 @@ graph LR
   module_src_features_layout_adapters_inbound_ScrollView_tsx["src/features/layout/adapters/inbound/ScrollView.tsx"]
   module_src_features_layout_adapters_inbound_useScrollGestureLock_ts["src/features/layout/adapters/inbound/useScrollGestureLock.ts"]
   module_src_features_layout_adapters_inbound_View_tsx["src/features/layout/adapters/inbound/View.tsx"]
+  module_src_features_layout_adapters_inbound_ZoraWebStyleSheet_tsx["src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx"]
   module_src_features_layout_appShellMeta_ts["src/features/layout/appShellMeta.ts"]
   module_src_features_layout_constants_ts["src/features/layout/constants.ts"]
   module_src_features_layout_dividerMeta_ts["src/features/layout/dividerMeta.ts"]
@@ -397,6 +398,8 @@ graph LR
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx["src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"]
   module_src_features_popover_menu_popoverMenuMeta_ts["src/features/popover-menu/popoverMenuMeta.ts"]
   module_src_features_popover_menu_public_ts["src/features/popover-menu/public.ts"]
+  module_src_features_popover_adapters_inbound_Popover_tsx["src/features/popover/adapters/inbound/Popover.tsx"]
+  module_src_features_popover_public_ts["src/features/popover/public.ts"]
   module_src_features_progress_adapters_inbound_Progress_tsx["src/features/progress/adapters/inbound/Progress.tsx"]
   module_src_features_progress_adapters_inbound_ProgressRing_tsx["src/features/progress/adapters/inbound/ProgressRing.tsx"]
   module_src_features_progress_progressMeta_ts["src/features/progress/progressMeta.ts"]
@@ -636,6 +639,7 @@ graph LR
   module_src_types_pagination_ts["src/types/pagination.ts"]
   module_src_types_palette_item_ts["src/types/palette-item.ts"]
   module_src_types_popover_menu_ts["src/types/popover-menu.ts"]
+  module_src_types_popover_ts["src/types/popover.ts"]
   module_src_types_post_card_ts["src/types/post-card.ts"]
   module_src_types_product_card_ts["src/types/product-card.ts"]
   module_src_types_progress_ts["src/types/progress.ts"]
@@ -1597,6 +1601,10 @@ graph LR
   export_PokerTrainingTaskTableData -.-> export_PlayingCardValue
   export_PokerTrainingTaskTableData -.-> export_PokerTrainingPlayer
   export_PokerTrainingTaskTableData -.-> export_PokerTrainingTableSize
+  export_Popover["Popover"]
+  module_src_features_popover_adapters_inbound_Popover_tsx --> export_Popover
+  export_PopoverAnchorRenderProps["PopoverAnchorRenderProps"]
+  module_src_types_popover_ts --> export_PopoverAnchorRenderProps
   export_PopoverMenu["PopoverMenu"]
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> export_PopoverMenu
   export_PopoverMenuAction["PopoverMenuAction"]
@@ -1605,8 +1613,16 @@ graph LR
   module_src_types_popover_menu_ts --> export_PopoverMenuActionIntent
   export_PopoverMenuProps["PopoverMenuProps"]
   module_src_types_popover_menu_ts --> export_PopoverMenuProps
+  export_PopoverMenuProps -.-> export_PopoverAnchorRenderProps
   export_PopoverMenuProps -.-> export_PopoverMenuAction
   export_PopoverMenuProps -.-> export_ZoraThemeMode
+  export_PopoverPlacement["PopoverPlacement"]
+  module_src_types_popover_ts --> export_PopoverPlacement
+  export_PopoverProps["PopoverProps"]
+  module_src_types_popover_ts --> export_PopoverProps
+  export_PopoverProps -.-> export_PopoverAnchorRenderProps
+  export_PopoverProps -.-> export_PopoverPlacement
+  export_PopoverProps -.-> export_ZoraThemeMode
   export_PostAction["PostAction"]
   module_src_types_post_card_ts --> export_PostAction
   export_PostAuthor["PostAuthor"]
@@ -2344,3 +2360,5 @@ graph LR
   module_src_types_theme_ts --> export_ZoraThemeValueOrigin
   export_ZoraToastCapability["ZoraToastCapability"]
   module_src_types_provider_ts --> export_ZoraToastCapability
+  export_ZoraWebStyleSheet["ZoraWebStyleSheet"]
+  module_src_features_layout_adapters_inbound_ZoraWebStyleSheet_tsx --> export_ZoraWebStyleSheet

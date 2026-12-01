@@ -21177,6 +21177,50 @@
     "structuredRows": []
   },
   {
+    "name": "Popover",
+    "title": null,
+    "description": "Presents arbitrary anchored content through the ZORA-owned popover boundary.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
+      "line": 7,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PopoverAnchorRenderProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/popover.ts",
+    "sourceLocation": {
+      "filePath": "src/types/popover.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "PopoverMenu",
     "title": null,
     "description": "Presents a ZORA-styled action list through the Surface PopoverMenu capability.",
@@ -21331,6 +21375,7 @@
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "PopoverAnchorRenderProps",
       "PopoverMenuAction",
       "ZoraThemeMode"
     ],
@@ -21397,6 +21442,146 @@
         "kind": "property",
         "type": "(controls: PopoverAnchorRenderProps) => React.ReactNode",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PopoverPlacement",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/popover.ts",
+    "sourceLocation": {
+      "filePath": "src/types/popover.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PopoverProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/popover.ts",
+    "sourceLocation": {
+      "filePath": "src/types/popover.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PopoverAnchorRenderProps",
+      "PopoverPlacement",
+      "ZoraThemeMode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "anchor",
+        "kind": "property",
+        "type": "(controls: PopoverAnchorRenderProps) => React.ReactNode",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "children",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "closeOnOutsidePress",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "defaultOpen",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "offset",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onOpenChange",
+        "kind": "property",
+        "type": "((open: boolean) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "open",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "placement",
+        "kind": "property",
+        "type": "PopoverPlacement | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
         "description": null
       }
     ],
@@ -37915,6 +38100,35 @@
     ],
     "relatedSymbols": [],
     "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ZoraWebStyleSheet",
+    "title": null,
+    "description": "Hoists the React Native Web styles required by a server-rendered ZORA application.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => React.JSX.Element | null",
+        "parameters": [],
+        "returnType": "React.JSX.Element | null",
+        "returnDescription": null
+      }
+    ],
     "members": [],
     "structuredRows": []
   }
