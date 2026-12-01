@@ -401,6 +401,21 @@ Export paths: `src/index.ts`
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 
+## Audio
+
+Source: `src/features/audio/adapters/inbound/Audio.tsx:15:14`
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| source | `AudioResolvedSource \| null` | yes | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+
 ## AuthoringBindingEditorAdapter
 
 Source: `src/features/registry/adapters/inbound/AuthoringBindingEditorAdapter.tsx:7:1`
@@ -4589,6 +4604,28 @@ Export paths: `src/index.ts`
 | uploadState | `"idle" \| "uploading" \| "removing" \| undefined` | no | — |  |
 | validatePicked | `((asset: UploadAsset) => string \| undefined) \| undefined` | no | — |  |
 | value | `UploadAsset \| null \| undefined` | no | — |  |
+
+## Video
+
+Source: `src/features/video/adapters/inbound/Video.native.tsx:21:14`
+
+Renders Expo-backed video playback through ZORA's portable source and themed controls.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | `string \| undefined` | no | — |  |
+| aspectRatio | `number \| undefined` | no | — |  |
+| contentFit | `VideoContentFit \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| poster | `import("@ankhorage/surface").SurfaceImageSource \| import("./upload").UploadAsset \| null \| undefined` | no | — |  |
+| source | `VideoResolvedSource \| null \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+| volume | `number \| undefined` | no | — |  |
 
 ## View
 

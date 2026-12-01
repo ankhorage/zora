@@ -1,5 +1,16 @@
 # Changelog
 
+## 28.3.0
+
+### Minor Changes
+
+- eb755fb: Add the canonical themed Audio component with Expo SDK 57 playback, seek, progress, and volume controls.
+- 4ebbef2: Add the public Expo-backed `Video` component with portable authored media references and ZORA-themed playback controls.
+
+### Patch Changes
+
+- 9d9746a: Update dependencies: `@ankhorage/surface`.
+
 ## 28.2.0
 
 ### Minor Changes

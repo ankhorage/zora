@@ -267,6 +267,47 @@ Source: `src/types/layout.ts:20:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
+## Audio
+
+Kind: `value`
+Module: `src/features/audio/adapters/inbound/Audio.tsx`
+Source: `src/features/audio/adapters/inbound/Audio.tsx:15:14`
+
+## AudioManifestProps
+
+Kind: `type`
+Module: `src/types/audio.ts`
+Source: `src/types/audio.ts:9:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| source | property | `MediaAssetReference` | yes |  |
+
+## AudioProps
+
+Kind: `type`
+Module: `src/types/audio.ts`
+Source: `src/types/audio.ts:14:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| source | property | `AudioResolvedSource \| null` | yes |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
+## AudioResolvedSource
+
+Kind: `unknown`
+Module: `src/types/audio.ts`
+Source: `src/types/audio.ts:6:1`
+
 ## AuthFormBaseProps
 
 Kind: `type`
@@ -8372,6 +8413,64 @@ Kind: `unknown`
 Module: `src/types/form.ts`
 Source: `src/types/form.ts:7:1`
 
+## Video
+
+Kind: `value`
+Module: `src/features/video/adapters/inbound/Video.native.tsx`
+Source: `src/features/video/adapters/inbound/Video.native.tsx:21:14`
+
+Renders Expo-backed video playback through ZORA's portable source and themed controls.
+
+## VideoContentFit
+
+Kind: `unknown`
+Module: `src/types/video.ts`
+Source: `src/types/video.ts:6:1`
+
+## VideoManifestProps
+
+Kind: `type`
+Module: `src/types/video.ts`
+Source: `src/types/video.ts:9:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| aspectRatio | property | `number \| undefined` | no |  |
+| contentFit | property | `VideoContentFit \| undefined` | no |  |
+| poster | property | `MediaAssetReference \| undefined` | no |  |
+| source | property | `MediaAssetReference` | yes |  |
+| volume | property | `number \| undefined` | no |  |
+
+## VideoProps
+
+Kind: `type`
+Module: `src/types/video.ts`
+Source: `src/types/video.ts:21:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| aspectRatio | property | `number \| undefined` | no |  |
+| contentFit | property | `VideoContentFit \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| poster | property | `import("@ankhorage/surface").SurfaceImageSource \| import("./upload").UploadAsset \| null \| undefined` | no |  |
+| source | property | `VideoResolvedSource \| null \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| volume | property | `number \| undefined` | no |  |
+
+## VideoResolvedSource
+
+Kind: `unknown`
+Module: `src/types/video.ts`
+Source: `src/types/video.ts:18:1`
+
 ## View
 
 Kind: `value`
@@ -8467,7 +8566,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:242:14`
+Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:246:14`
 
 The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
 
@@ -8487,7 +8586,7 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:119:14`
+Source: `src/features/registry/componentMeta.ts:121:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
@@ -8525,7 +8624,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:169:14`
+Source: `src/constants/authoring.ts:173:14`
 
 ## ZoraBaseProps
 

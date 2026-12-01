@@ -19,6 +19,12 @@ graph LR
   module_src_features_app_header_adapters_inbound_AppHeader_tsx["src/features/app-header/adapters/inbound/AppHeader.tsx"]
   module_src_features_app_header_appHeaderMeta_ts["src/features/app-header/appHeaderMeta.ts"]
   module_src_features_app_header_public_ts["src/features/app-header/public.ts"]
+  module_src_features_audio_adapters_inbound_Audio_tsx["src/features/audio/adapters/inbound/Audio.tsx"]
+  module_src_features_audio_audioMeta_ts["src/features/audio/audioMeta.ts"]
+  module_src_features_audio_composition_AudioController_ts["src/features/audio/composition/AudioController.ts"]
+  module_src_features_audio_composition_useAudioController_ts["src/features/audio/composition/useAudioController.ts"]
+  module_src_features_audio_composition_useAudioController_web_ts["src/features/audio/composition/useAudioController.web.ts"]
+  module_src_features_audio_public_ts["src/features/audio/public.ts"]
   module_src_features_auth_adapters_inbound_AuthForm_tsx["src/features/auth/adapters/inbound/AuthForm.tsx"]
   module_src_features_auth_adapters_inbound_AuthFormField_tsx["src/features/auth/adapters/inbound/AuthFormField.tsx"]
   module_src_features_auth_adapters_inbound_AuthScreen_tsx["src/features/auth/adapters/inbound/AuthScreen.tsx"]
@@ -555,12 +561,18 @@ graph LR
   module_src_features_uploader_composition_createUploadPicker_web_ts["src/features/uploader/composition/createUploadPicker.web.ts"]
   module_src_features_uploader_public_ts["src/features/uploader/public.ts"]
   module_src_features_uploader_uploaderMeta_ts["src/features/uploader/uploaderMeta.ts"]
+  module_src_features_video_adapters_inbound_Video_native_tsx["src/features/video/adapters/inbound/Video.native.tsx"]
+  module_src_features_video_adapters_inbound_Video_tsx["src/features/video/adapters/inbound/Video.tsx"]
+  module_src_features_video_adapters_inbound_Video_web_tsx["src/features/video/adapters/inbound/Video.web.tsx"]
+  module_src_features_video_public_ts["src/features/video/public.ts"]
+  module_src_features_video_videoMeta_ts["src/features/video/videoMeta.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_readerFree_ts["src/readerFree.ts"]
   module_src_types_accordion_ts["src/types/accordion.ts"]
   module_src_types_activity_indicator_ts["src/types/activity-indicator.ts"]
   module_src_types_app_bar_ts["src/types/app-bar.ts"]
   module_src_types_app_header_ts["src/types/app-header.ts"]
+  module_src_types_audio_ts["src/types/audio.ts"]
   module_src_types_auth_ts["src/types/auth.ts"]
   module_src_types_authoring_adapters_ts["src/types/authoring-adapters.ts"]
   module_src_types_authoring_ts["src/types/authoring.ts"]
@@ -650,6 +662,7 @@ graph LR
   module_src_types_toolbar_ts["src/types/toolbar.ts"]
   module_src_types_tree_view_ts["src/types/tree-view.ts"]
   module_src_types_upload_ts["src/types/upload.ts"]
+  module_src_types_video_ts["src/types/video.ts"]
   export_Accordion["Accordion"]
   module_src_features_accordion_adapters_inbound_Accordion_tsx --> export_Accordion
   export_AccordionItem["AccordionItem"]
@@ -691,6 +704,16 @@ graph LR
   export_AppShellProps["AppShellProps"]
   module_src_types_layout_ts --> export_AppShellProps
   export_AppShellProps -.-> export_ZoraThemeMode
+  export_Audio["Audio"]
+  module_src_features_audio_adapters_inbound_Audio_tsx --> export_Audio
+  export_AudioManifestProps["AudioManifestProps"]
+  module_src_types_audio_ts --> export_AudioManifestProps
+  export_AudioProps["AudioProps"]
+  module_src_types_audio_ts --> export_AudioProps
+  export_AudioProps -.-> export_AudioResolvedSource
+  export_AudioProps -.-> export_ZoraThemeMode
+  export_AudioResolvedSource["AudioResolvedSource"]
+  module_src_types_audio_ts --> export_AudioResolvedSource
   export_AuthFormBaseProps["AuthFormBaseProps"]
   module_src_types_auth_ts --> export_AuthFormBaseProps
   export_AuthFormBaseProps -.-> export_ZoraThemeMode
@@ -2126,6 +2149,22 @@ graph LR
   export_validateValue -.-> export_ValidationRule
   export_ValidationRule["ValidationRule"]
   module_src_types_form_ts --> export_ValidationRule
+  export_Video["Video"]
+  module_src_features_video_adapters_inbound_Video_native_tsx --> export_Video
+  export_VideoContentFit["VideoContentFit"]
+  module_src_types_video_ts --> export_VideoContentFit
+  export_VideoManifestProps["VideoManifestProps"]
+  module_src_types_video_ts --> export_VideoManifestProps
+  export_VideoManifestProps -.-> export_VideoContentFit
+  export_VideoProps["VideoProps"]
+  module_src_types_video_ts --> export_VideoProps
+  export_VideoProps -.-> export_SurfaceImageSource
+  export_VideoProps -.-> export_UploadAsset
+  export_VideoProps -.-> export_VideoContentFit
+  export_VideoProps -.-> export_VideoResolvedSource
+  export_VideoProps -.-> export_ZoraThemeMode
+  export_VideoResolvedSource["VideoResolvedSource"]
+  module_src_types_video_ts --> export_VideoResolvedSource
   export_View["View"]
   module_src_features_layout_adapters_inbound_View_tsx --> export_View
   export_ViewProps["ViewProps"]
