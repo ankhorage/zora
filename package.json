@@ -1077,6 +1077,40 @@
         }
       },
       {
+        "id": "link.press",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Press",
+        "description": "Requests the host to handle link navigation.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "href": {
+                "type": "string",
+                "title": "URL"
+              },
+              "target": {
+                "type": "string",
+                "title": "Target"
+              },
+              "download": {
+                "type": "boolean",
+                "title": "Download"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "mediaCard.press",
         "owner": "@ankhorage/zora",
         "access": [

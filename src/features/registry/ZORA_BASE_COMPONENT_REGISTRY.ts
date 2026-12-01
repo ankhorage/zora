@@ -56,6 +56,7 @@ import { Icon } from '../icon/public';
 import { Image } from '../image/public';
 import { KeyboardAvoidingView } from '../keyboard-avoiding-view/public';
 import { AppShell, Divider, Grid, Screen, ScrollView, View } from '../layout/public';
+import { Link } from '../link/public';
 import { FlatList, List, ListItem, ListSection, SectionList } from '../list/public';
 import { MasterDetail } from '../master-detail/public';
 import { MatrixGrid } from '../matrix-grid/public';
@@ -149,6 +150,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   IconButton,
   Image,
   KeyboardAvoidingView,
+  Link,
   TextInput,
   MediaCard,
   MetricCard,

@@ -331,6 +331,8 @@ export type {
   ViewProps,
 } from './features/layout/public';
 export { AppShell, Divider, Grid, Screen, ScrollView, View } from './features/layout/public';
+export type { LinkPressEvent, LinkProps, LinkTarget } from './features/link/public';
+export { Link } from './features/link/public';
 export type {
   ManifestListProps,
   ManifestListSection,

@@ -91,6 +91,20 @@ describe('ZORA_COMPONENT_META event metadata', () => {
     expect(event?.payloadFields).toEqual([]);
   });
 
+  test('declares Link navigation metadata with its serializable press payload', () => {
+    const link = ZORA_COMPONENT_META.Link;
+
+    expect(link.props.href).toMatchObject({ type: 'string', category: 'Navigation' });
+    expect(link.props.target?.enum).toEqual(['_self', '_blank', '_parent']);
+    expect(link.props.download).toMatchObject({ type: 'boolean', default: false });
+    expect(link.events?.press).toMatchObject({ eventType: 'link.press' });
+    expect(link.events?.press.payloadFields).toEqual([
+      { path: 'href', type: 'string', label: 'URL' },
+      { path: 'target', type: 'string', label: 'Target' },
+      { path: 'download', type: 'boolean', label: 'Download' },
+    ]);
+  });
+
   test('declares collection item metadata for list rows', () => {
     const event = ZORA_COMPONENT_META.ListItem.events?.itemPress;
     const eventType: ZoraComponentEventPayloadKind = event?.eventType ?? 'collection.itemPress';
@@ -288,6 +302,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'TabletopTable',
       'PokerTrainingTable',
       'Timeline',
+      'Link',
     ]);
 
     const expectedContainerNodes = new Set([
