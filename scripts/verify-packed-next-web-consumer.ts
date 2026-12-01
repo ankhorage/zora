@@ -1,5 +1,13 @@
 import { strict as assert } from 'node:assert';
-import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -57,7 +65,7 @@ function allocatePort(): number {
 }
 
 /*** Create the smallest standalone Next consumer using only the packed public ZORA API. */
-function writeConsumer(consumerRoot: string, tarballPath: string) {
+function writeConsumer(consumerRoot: string, tarballPath: string, surfaceRange: string) {
   mkdirSync(join(consumerRoot, 'app'));
   writeFileSync(
     join(consumerRoot, 'package.json'),
@@ -68,10 +76,10 @@ function writeConsumer(consumerRoot: string, tarballPath: string) {
         scripts: { build: 'next build', start: 'next start' },
         dependencies: {
           '@ankhorage/zora': `file:${tarballPath}`,
-          '@ankhorage/surface': '9.5.20',
+          '@ankhorage/surface': surfaceRange,
           next: '16.0.0',
-          react: '19.2.3',
-          'react-dom': '19.2.3',
+          react: '19.3.1',
+          'react-dom': '19.3.1',
           'react-native-web': '0.21.4',
         },
         devDependencies: {
@@ -472,6 +480,17 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
+/*** Read the canonical Surface range that the packed consumer must satisfy directly. */
+function readSurfaceRange(packageRoot: string): string {
+  const packageJson = JSON.parse(readFileSync(join(packageRoot, 'package.json'), 'utf8')) as {
+    readonly dependencies?: Readonly<Record<string, string>>;
+  };
+  const surfaceRange = packageJson.dependencies?.['@ankhorage/surface'];
+
+  assert.match(surfaceRange ?? '', /^\^\d+\.\d+\.\d+$/);
+  return surfaceRange ?? '';
+}
+
 /*** Verify that the packed consumer resolves Surface through ZORA's published dependency range. */
 function assertPublishedSurfaceGraph(consumerRoot: string): void {
   const consumerPackage = JSON.parse(readFileSync(join(consumerRoot, 'package.json'), 'utf8')) as {
@@ -488,11 +507,6 @@ function assertPublishedSurfaceGraph(consumerRoot: string): void {
   ) as { readonly version?: string };
   const surfaceRange = zoraPackage.dependencies?.['@ankhorage/surface'];
 
-  assert.equal(
-    consumerPackage.dependencies?.['@ankhorage/surface'],
-    '9.5.20',
-    'The Next consumer must use the verified Surface release that provides ReactNativeWebStyleSheet.',
-  );
   assert.match(
     surfaceRange ?? '',
     /^\^\d+\.\d+\.\d+$/,
@@ -503,9 +517,41 @@ function assertPublishedSurfaceGraph(consumerRoot: string): void {
     `Resolved Surface ${surfacePackage.version ?? 'version'} is outside ZORA's published ${surfaceRange} range.`,
   );
   assert.equal(
-    surfacePackage.version,
-    '9.5.20',
-    'The Next consumer did not install the verified Surface SSR release.',
+    consumerPackage.dependencies?.['@ankhorage/surface'],
+    surfaceRange,
+    'The Next consumer must declare the same Surface range as the packed ZORA candidate.',
+  );
+}
+
+/*** Verify the packed web consumer has one React 19.3 runtime accepted by ZORA's public peer contract. */
+function assertPublishedReactGraph(consumerRoot: string): void {
+  const zoraRoot = join(consumerRoot, 'node_modules', '@ankhorage', 'zora');
+  const consumerPackage = JSON.parse(readFileSync(join(consumerRoot, 'package.json'), 'utf8')) as {
+    readonly dependencies?: Readonly<Record<string, string>>;
+  };
+  const zoraPackage = JSON.parse(readFileSync(join(zoraRoot, 'package.json'), 'utf8')) as {
+    readonly peerDependencies?: Readonly<Record<string, string>>;
+  };
+  const reactPackage = JSON.parse(
+    readFileSync(join(consumerRoot, 'node_modules', 'react', 'package.json'), 'utf8'),
+  ) as { readonly version?: string };
+  const reactDomPackage = JSON.parse(
+    readFileSync(join(consumerRoot, 'node_modules', 'react-dom', 'package.json'), 'utf8'),
+  ) as { readonly version?: string };
+  const reactPeer = zoraPackage.peerDependencies?.react;
+
+  assert.equal(consumerPackage.dependencies?.react, '19.3.1');
+  assert.equal(consumerPackage.dependencies?.['react-dom'], '19.3.1');
+  assert.equal(reactPackage.version, '19.3.1');
+  assert.equal(reactDomPackage.version, '19.3.1');
+  assert.ok(
+    reactPeer && Bun.semver.satisfies(reactPackage.version, reactPeer),
+    `React ${reactPackage.version ?? 'version'} is outside ZORA's published ${reactPeer ?? 'missing'} peer range.`,
+  );
+  assert.equal(
+    existsSync(join(zoraRoot, 'node_modules', 'react', 'package.json')),
+    false,
+    'The packed ZORA web consumer must not install a second React runtime.',
   );
 }
 
@@ -522,12 +568,17 @@ try {
   const tarballs = readdirSync(packageRoot).filter((name) => name.endsWith('.tgz'));
   assert.equal(tarballs.length, 1, 'Expected exactly one packed ZORA tarball.');
   mkdirSync(consumerRoot);
-  writeConsumer(consumerRoot, join(packageRoot, tarballs[0] ?? ''));
+  writeConsumer(
+    consumerRoot,
+    join(packageRoot, tarballs[0] ?? ''),
+    readSurfaceRange(repositoryRoot),
+  );
   run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
     TMPDIR: temporaryRoot,
   });
   assertPublishedSurfaceGraph(consumerRoot);
+  assertPublishedReactGraph(consumerRoot);
   run(['bun', 'run', 'build'], consumerRoot);
   const port = allocatePort();
   const server = Bun.spawn(['bun', 'run', 'start', '--', '--port', String(port)], {
