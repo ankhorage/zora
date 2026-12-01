@@ -7,6 +7,7 @@ import { Surface } from '../../../../surface/public';
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
 import { SelectField } from '../../composition/SelectField';
 import { SelectOptionRow } from '../../composition/SelectOptionRow';
+import { SelectSearchInput } from '../../composition/SelectSearchInput';
 import { SelectTrigger } from '../../composition/SelectTrigger';
 import { useSelectController } from '../../composition/useSelectController';
 
@@ -20,8 +21,9 @@ function SelectInner<TValue extends string = string>({
   ...props
 }: SelectProps<TValue>) {
   const [open, setOpen] = React.useState(false);
-  const { select, selectedOption, value } = useSelectController(props);
-  const { interactionPolicy, options, testID } = props;
+  const { search, searchValue, select, selectedOption, value, visibleOptions } =
+    useSelectController(props);
+  const { interactionPolicy, testID } = props;
 
   const selectAndClose = React.useCallback(
     (nextValue: TValue) => {
@@ -50,7 +52,8 @@ function SelectInner<TValue extends string = string>({
       >
         <Surface variant="raised">
           <View gap="xs" p="xs">
-            {options.map((option) => (
+            <SelectSearchInput onSearchChange={search} props={props} searchValue={searchValue} />
+            {visibleOptions.map((option) => (
               <SelectOptionRow
                 interactionPolicy={interactionPolicy}
                 key={option.value}

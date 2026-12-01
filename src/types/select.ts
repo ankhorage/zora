@@ -16,6 +16,16 @@ export interface SelectProps<TValue extends string = string> extends ZoraBasePro
   defaultValue?: TValue;
   options: readonly SelectOption<TValue>[];
   onValueChange?: (value: TValue) => void;
+  /** Enables an inline search control that filters the currently supplied options. */
+  searchable?: boolean;
+  /** Controlled query for the optional inline search control. */
+  searchValue?: string;
+  /** Initial query when the optional inline search control is uncontrolled. */
+  defaultSearchValue?: string;
+  /** Proposes an updated search query for local filtering or remote discovery. */
+  onSearchChange?: (value: string) => void;
+  /** Placeholder rendered by the optional inline search control. */
+  searchPlaceholder?: string;
   label?: string;
   helperText?: string;
   errorText?: string;

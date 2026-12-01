@@ -3,12 +3,29 @@ import { expect, test } from 'bun:test';
 import type { SelectProps } from '../../../types/select';
 import { selectMeta } from './selectMeta';
 
-test('Select is a direct manifest node with valueChange payload', () => {
+test('Select is a direct manifest node with controlled selection and search payloads', () => {
   expect(selectMeta.directManifestNode).toBe(true);
   expect(selectMeta.events.valueChange.eventType).toBe('select.valueChange');
   expect(selectMeta.events.valueChange.payloadFields).toEqual([
     { path: 'value', type: 'string', label: 'Value' },
   ]);
+  expect(selectMeta.events.searchChange).toEqual({
+    label: 'Search change',
+    eventType: 'select.searchChange',
+    description: 'Emitted when the searchable option query changes.',
+    payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+  });
+  expect(selectMeta.bindings.props.options.value).toEqual({
+    type: 'array',
+    itemType: 'object',
+    fields: [
+      { path: '[].value', type: 'string', label: 'Value' },
+      { path: '[].label', type: 'string', label: 'Label' },
+      { path: '[].disabled', type: 'boolean', label: 'Disabled' },
+    ],
+  });
+  expect(selectMeta.bindings.props.searchValue.value.type).toBe('string');
+  expect(selectMeta.bindings.events.searchChange.payload.eventType).toBe('select.searchChange');
 });
 
 test('Select registers the optional leading icon as instance-owned media metadata', () => {
@@ -108,4 +125,17 @@ test('Select supports label emphasis, SVG icons, and leading images', async () =
   expect(selectTrigger).toContain('leadingIcon={props.leadingIcon}');
   expect(selectTrigger).toContain('source={media}');
   expect(selectOptionRow).toContain('source={option.leadingMedia}');
+});
+
+test('Select exposes searchable controlled props through its public contract', () => {
+  const props: SelectProps = {
+    options: [{ label: 'Repository', value: 'repository' }],
+    searchable: true,
+    searchValue: 'repo',
+    onSearchChange: () => undefined,
+  };
+
+  expect(props.searchable).toBe(true);
+  expect(props.searchValue).toBe('repo');
+  expect(props.onSearchChange).toBeDefined();
 });

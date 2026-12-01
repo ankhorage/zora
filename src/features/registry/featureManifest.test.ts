@@ -77,6 +77,16 @@ test('final ownership form and tab components retain bindings in core metadata',
   expect(meta.Tabs?.bindings?.events?.valueChange?.payload?.eventType).toBe('tabs.valueChange');
 });
 
+test('Select retains reactive options and searchable manifest bindings', () => {
+  const select = ZORA_COMPONENT_META.Select;
+  expect(select?.bindings?.props?.options?.value).toMatchObject({
+    type: 'array',
+    itemType: 'object',
+  });
+  expect(select?.bindings?.props?.searchValue?.value.type).toBe('string');
+  expect(select?.bindings?.events?.searchChange?.payload?.eventType).toBe('select.searchChange');
+});
+
 test('existing scalar authoring bindings remain available in core metadata', () => {
   const meta = ZORA_COMPONENT_META;
   expect(meta.Heading?.bindings?.props?.level?.value.type).toBe('number');
