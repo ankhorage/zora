@@ -26,7 +26,7 @@ jobs:
       - name: Create the scoped release token
         id: release-token
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -45,7 +45,7 @@ jobs:
         id: renovate-snapshot-token
         if: vars.ANKHORAGE_PRE_PUBLISH_SNAPSHOT_GATE_ENABLED == 'true'
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -60,7 +60,7 @@ jobs:
           exit 1
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ steps.release-token.outputs.token }}
@@ -231,7 +231,7 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
             bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.21 validate . --enforce-repository-metadata
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.26 validate . --enforce-repository-metadata
           fi
 
       - name: Determine immutable pre-publish release intent
@@ -462,7 +462,7 @@ jobs:
           const expo = declared ?? (major === undefined ? undefined : '~' + major + '.0.0');
           const react = dependencies.react ?? peerDependencies.react;
           const reactNative = dependencies['react-native'] ?? peerDependencies['react-native'];
-          if (expo === undefined && react === undefined && reactNative === undefined) process.exit(0);
+          if (expo === undefined && reactNative === undefined) process.exit(0);
           if (typeof react !== 'string' || typeof reactNative !== 'string') {
             throw new Error(`React Native platform verification requires declared React and React Native versions; received React=${String(react)}, React Native=${String(reactNative)}.`);
           }
@@ -1015,7 +1015,7 @@ jobs:
     steps:
       - name: Create the scoped release token
         id: release-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
@@ -1025,7 +1025,7 @@ jobs:
           permission-workflows: write
 
       - name: Checkout exact release commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.release.outputs.release_sha }}
@@ -1039,14 +1039,23 @@ jobs:
         run: |
           set -euo pipefail
           tag="v${PUBLISHED_PACKAGE_VERSION}"
-          remote_sha="$(git ls-remote --tags origin "refs/tags/$tag" | cut -f1)"
-
-          if [ -n "$remote_sha" ]; then
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            remote_tag_ref="refs/ankhorage/release-tags/$tag"
+            git fetch --no-tags origin "refs/tags/$tag:$remote_tag_ref"
+            if ! remote_sha="$(git rev-parse -q --verify "${remote_tag_ref}^{commit}")"; then
+              echo "Existing tag $tag does not resolve to a commit."
+              exit 1
+            fi
             if [ "$remote_sha" != "$RELEASE_SHA" ]; then
               echo "Existing tag $tag points to $remote_sha, expected $RELEASE_SHA."
               exit 1
             fi
           else
+            lookup_status="$?"
+            if [ "$lookup_status" -ne 2 ]; then
+              echo "Could not inspect existing tag $tag on origin."
+              exit "$lookup_status"
+            fi
             git tag "$tag" "$RELEASE_SHA"
             git push origin "refs/tags/$tag"
           fi
@@ -1057,7 +1066,7 @@ jobs:
 
       - name: Create the scoped rollout token
         id: rollout-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.ANKHORAGE_RENOVATE_SYNC_PRIVATE_KEY }}
