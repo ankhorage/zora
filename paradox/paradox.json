@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.5.2",
+      "value": "v28.5.3",
       "color": "cb3837"
     },
     {
@@ -70990,7 +70990,62 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 162,
+        "line": 217,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderCarouselImage",
+      "description": "Retain consumer image behavior while observing readiness for adjacent-slide preloading.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 360,
+        "column": 1
+      }
+    },
+    {
+      "name": "ensureMountedSlide",
+      "description": "Return an immutable mounted-key set containing one requested slide.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 372,
+        "column": 1
+      }
+    },
+    {
+      "name": "getPreloadedSlideKey",
+      "description": "Return the next slide key only after the active slide image is ready.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 378,
+        "column": 1
+      }
+    },
+    {
+      "name": "getNextSlideIndex",
+      "description": "Resolve the slide to preload without wrapping when looping is disabled.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 388,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeSlideIndex",
+      "description": "Clamp the initial server-rendered slide to the available slide collection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 394,
         "column": 1
       }
     },
@@ -71001,7 +71056,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 309,
+        "line": 418,
         "column": 1
       }
     },
@@ -71012,7 +71067,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 361,
+        "line": 470,
         "column": 1
       }
     },
@@ -71023,7 +71078,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 409,
+        "line": 518,
         "column": 1
       }
     },
@@ -89491,8 +89546,50 @@
       },
       {
         "fromSymbol": "Carousel",
+        "toSymbol": "normalizeSlideIndex",
+        "callExpression": "normalizeSlideIndex",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "Carousel",
         "toSymbol": "useCarouselPlayback",
         "callExpression": "useCarouselPlayback",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "Carousel",
+        "toSymbol": "getNextSlideIndex",
+        "callExpression": "getNextSlideIndex",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "Carousel",
+        "toSymbol": "ensureMountedSlide",
+        "callExpression": "ensureMountedSlide",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "Carousel",
+        "toSymbol": "getPreloadedSlideKey",
+        "callExpression": "getPreloadedSlideKey",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "setReadySlideKeys",
+        "callExpression": "setReadySlideKeys",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "ensureMountedSlide",
+        "callExpression": "ensureMountedSlide",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "setMountedSlideKeys",
+        "callExpression": "setMountedSlideKeys",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
@@ -89502,9 +89599,39 @@
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "markSlideLoaded",
+        "callExpression": "markSlideLoaded",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "onTransitionComplete",
+        "callExpression": "onTransitionComplete",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "CarouselLayer",
+        "toSymbol": "renderCarouselImage",
+        "callExpression": "renderCarouselImage",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
         "fromSymbol": "CarouselLayer",
         "toSymbol": "renderImage",
         "callExpression": "renderImage",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "onLoad",
+        "toSymbol": "existingOnLoad",
+        "callExpression": "existingOnLoad",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "onLoad",
+        "toSymbol": "onImageLoad",
+        "callExpression": "onImageLoad",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
@@ -104629,7 +104756,7 @@
       {
         "fromComponent": "Carousel",
         "toComponent": "CarouselLayer",
-        "jsxElement": "<CarouselLayer\n          key={slide.key}\n          active={activeIndex === slideIndex}\n          animate={slides.length > 1}\n          animateOnMount={animateOnMount}\n          direction={direction}\n          enterDurationMs={enterDurationMs}\n          exitDurationMs={exitDurationMs}\n          imageStyle={imageStyle}\n          initialScale={initialScale}\n          reducedMotion={shouldReduceMotion}\n          renderImage={renderImage}\n          resizeMode={resizeMode}\n          slide={slide}\n          slideIndex={slideIndex}\n          transition={transition}\n          width={width}\n        />",
+        "jsxElement": "<CarouselLayer\n                key={slide.key}\n                active={activeIndex === slideIndex}\n                animate={slides.length > 1}\n                animateOnMount={animateOnMount || activeIndex !== initialIndex}\n                direction={direction}\n                enterDurationMs={enterDurationMs}\n                exitDurationMs={exitDurationMs}\n                imageStyle={imageStyle}\n                initialScale={initialScale}\n                onImageLoad={() => markSlideLoaded(slide.key)}\n                onTransitionComplete={completeTransition}\n                reducedMotion={shouldReduceMotion}\n                renderImage={renderImage}\n                resizeMode={resizeMode}\n                slide={slide}\n                slideIndex={slideIndex}\n                transition={transition}\n                width={width}\n              />",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {

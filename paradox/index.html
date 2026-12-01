@@ -340,7 +340,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/carousel/Carousel.tsx">
       src/features/carousel/Carousel.tsx
-      <small>5 functions</small>
+      <small>10 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/carousel/useCarouselPlayback.ts">
@@ -67669,48 +67669,6 @@ Expansion controls are separate from row selection, including when rendering cus
   module_src_features_layout_adapters_inbound_ZoraWebStyleSheet_tsx --&gt; export_ZoraWebStyleSheet
 </pre>
     </details>
-  </article><article class="item" data-search="Carousel sequence diagrams/sequences/carousel.mmd">
-    <h3>Carousel sequence</h3>
-    <p class="muted"><code>diagrams/sequences/carousel.mmd</code></p>
-    <div class="mermaid">sequenceDiagram
-  participant participant_Carousel as Carousel
-  participant participant_normalizeIndex as normalizeIndex
-  participant participant_useCarouselPlayback as useCarouselPlayback
-  participant participant_useSystemReducedMotion as useSystemReducedMotion
-  participant participant_useTheme as useTheme
-  participant participant_useZoraTheme as useZoraTheme
-  participant_Carousel-&gt;&gt;participant_useZoraTheme: useZoraTheme()
-  participant_useZoraTheme-&gt;&gt;participant_useTheme: useTheme()
-  participant_useTheme--&gt;&gt;participant_useZoraTheme: return
-  participant_useZoraTheme--&gt;&gt;participant_Carousel: return
-  participant_Carousel-&gt;&gt;participant_useCarouselPlayback: useCarouselPlayback()
-  participant_useCarouselPlayback-&gt;&gt;participant_useSystemReducedMotion: useSystemReducedMotion()
-  participant_useSystemReducedMotion--&gt;&gt;participant_useCarouselPlayback: return
-  participant_useCarouselPlayback-&gt;&gt;participant_normalizeIndex: normalizeIndex()
-  participant_normalizeIndex--&gt;&gt;participant_useCarouselPlayback: return
-  participant_useCarouselPlayback--&gt;&gt;participant_Carousel: return
-</div>
-    <details>
-      <summary>View Mermaid source</summary>
-      <pre>sequenceDiagram
-  participant participant_Carousel as Carousel
-  participant participant_normalizeIndex as normalizeIndex
-  participant participant_useCarouselPlayback as useCarouselPlayback
-  participant participant_useSystemReducedMotion as useSystemReducedMotion
-  participant participant_useTheme as useTheme
-  participant participant_useZoraTheme as useZoraTheme
-  participant_Carousel-&gt;&gt;participant_useZoraTheme: useZoraTheme()
-  participant_useZoraTheme-&gt;&gt;participant_useTheme: useTheme()
-  participant_useTheme--&gt;&gt;participant_useZoraTheme: return
-  participant_useZoraTheme--&gt;&gt;participant_Carousel: return
-  participant_Carousel-&gt;&gt;participant_useCarouselPlayback: useCarouselPlayback()
-  participant_useCarouselPlayback-&gt;&gt;participant_useSystemReducedMotion: useSystemReducedMotion()
-  participant_useSystemReducedMotion--&gt;&gt;participant_useCarouselPlayback: return
-  participant_useCarouselPlayback-&gt;&gt;participant_normalizeIndex: normalizeIndex()
-  participant_normalizeIndex--&gt;&gt;participant_useCarouselPlayback: return
-  participant_useCarouselPlayback--&gt;&gt;participant_Carousel: return
-</pre>
-    </details>
   </article><article class="item" data-search="createPokerTrainingTableState sequence diagrams/sequences/create-poker-training-table-state.mmd">
     <h3>createPokerTrainingTableState sequence</h3>
     <p class="muted"><code>diagrams/sequences/create-poker-training-table-state.mmd</code></p>
@@ -68859,19 +68817,39 @@ Expansion controls are separate from row selection, including when rendering cus
 A published web artifact exposes the same API without consumer source imports.</p>
 </article><article class="item" data-search="CarouselLayer src/features/carousel/Carousel.tsx Keep departing slides mounted for an animated overlap without unmounting content.">
     <h3>CarouselLayer</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:162:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:217:1</code></p>
     <p>Keep departing slides mounted for an animated overlap without unmounting content.</p>
+</article><article class="item" data-search="renderCarouselImage src/features/carousel/Carousel.tsx Retain consumer image behavior while observing readiness for adjacent-slide preloading.">
+    <h3>renderCarouselImage</h3>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:360:1</code></p>
+    <p>Retain consumer image behavior while observing readiness for adjacent-slide preloading.</p>
+</article><article class="item" data-search="ensureMountedSlide src/features/carousel/Carousel.tsx Return an immutable mounted-key set containing one requested slide.">
+    <h3>ensureMountedSlide</h3>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:372:1</code></p>
+    <p>Return an immutable mounted-key set containing one requested slide.</p>
+</article><article class="item" data-search="getPreloadedSlideKey src/features/carousel/Carousel.tsx Return the next slide key only after the active slide image is ready.">
+    <h3>getPreloadedSlideKey</h3>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:378:1</code></p>
+    <p>Return the next slide key only after the active slide image is ready.</p>
+</article><article class="item" data-search="getNextSlideIndex src/features/carousel/Carousel.tsx Resolve the slide to preload without wrapping when looping is disabled.">
+    <h3>getNextSlideIndex</h3>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:388:1</code></p>
+    <p>Resolve the slide to preload without wrapping when looping is disabled.</p>
+</article><article class="item" data-search="normalizeSlideIndex src/features/carousel/Carousel.tsx Clamp the initial server-rendered slide to the available slide collection.">
+    <h3>normalizeSlideIndex</h3>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:394:1</code></p>
+    <p>Clamp the initial server-rendered slide to the available slide collection.</p>
 </article><article class="item" data-search="CarouselControls src/features/carousel/Carousel.tsx Render optional previous/next buttons without coupling the slide content to navigation.">
     <h3>CarouselControls</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:309:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:418:1</code></p>
     <p>Render optional previous/next buttons without coupling the slide content to navigation.</p>
 </article><article class="item" data-search="CarouselIndicators src/features/carousel/Carousel.tsx Render accessible selection dots for the currently controlled slide.">
     <h3>CarouselIndicators</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:361:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:470:1</code></p>
     <p>Render accessible selection dots for the currently controlled slide.</p>
 </article><article class="item" data-search="CarouselProgress src/features/carousel/Carousel.tsx Render an optional linear autoplay timer without adding any required UI to slides.">
     <h3>CarouselProgress</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:409:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:518:1</code></p>
     <p>Render an optional linear autoplay timer without adding any required UI to slides.</p>
 </article>
     </section>
