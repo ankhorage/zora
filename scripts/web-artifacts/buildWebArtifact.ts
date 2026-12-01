@@ -7,7 +7,7 @@ import * as ts from 'typescript';
 import { createWebBuildPlugins, rewriteSurfaceWebSpecifiers } from './createWebBuildPlugins';
 import type { WebArtifactManifestEntry, WebArtifactTarget } from './types';
 
-const WEB_RUNTIME_EXTERNALS = new Set(['react-native-enriched-html']);
+const WEB_RUNTIME_EXTERNALS = new Set(['@ankhorage/runtime', 'react-native-enriched-html']);
 
 interface BuildWebArtifactPaths {
   readonly cacheRoot: string;
