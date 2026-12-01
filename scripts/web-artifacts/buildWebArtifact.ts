@@ -265,6 +265,7 @@ function isAllowedRuntimeImport(specifier: string): boolean {
     specifier.startsWith('react/') ||
     specifier === 'react-dom' ||
     specifier.startsWith('react-dom/') ||
+    specifier === 'react-native-web' ||
     specifier === '@ankhorage/surface/web' ||
     WEB_RUNTIME_EXTERNALS.has(specifier)
   );

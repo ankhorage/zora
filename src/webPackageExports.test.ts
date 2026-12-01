@@ -61,18 +61,21 @@ test('publishes every generated web-only artifact through the web package facade
   expect(facade).not.toContain('@ankhorage/surface');
 });
 
-/** Verifies that every emitted web artifact consumes only Surface's browser-safe public contract. */
+/** Verifies that every emitted web artifact consumes only published browser runtime contracts. */
 test('routes generated web artifacts through the published Surface web contract', async () => {
   const files = [
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.js').scan())),
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.d.ts').scan())),
   ];
+  const sources = await Promise.all(files.map(async (file) => Bun.file(file).text()));
 
-  for (const file of files) {
-    const source = await Bun.file(file).text();
+  for (const [index, source] of sources.entries()) {
+    const file = files[index] as string;
     expect(source, file).not.toMatch(/(['"])@ankhorage\/surface(?=[/'"])(?!\/web\1)/u);
     expect(source, file).not.toContain('node_modules/@ankhorage/surface');
+    expect(source, file).not.toContain('node_modules/react-native-web');
   }
+  expect(sources.some((source) => /from\s+['"]react-native-web['"]/u.test(source))).toBe(true);
 });
 
 test('rewrites complete Surface specifiers without changing existing web or unrelated imports', () => {

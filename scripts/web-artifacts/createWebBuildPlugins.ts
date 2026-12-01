@@ -3,7 +3,6 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 
 const require = createRequire(import.meta.url);
-const reactNativeWebEntry = require.resolve('react-native-web');
 const safeAreaPackageRoot = dirname(require.resolve('react-native-safe-area-context/package.json'));
 const safeAreaPackage = require('react-native-safe-area-context/package.json') as {
   readonly module?: string;
@@ -93,7 +92,10 @@ function createWebPackageAliasPlugin() {
         NonNullable<Parameters<typeof Bun.build>[0]['plugins']>[number]['setup']
       >[0],
     ) {
-      build.onResolve({ filter: /^react-native$/ }, () => ({ path: reactNativeWebEntry }));
+      build.onResolve({ filter: /^react-native$/ }, () => ({
+        external: true,
+        path: 'react-native-web',
+      }));
       build.onResolve({ filter: /^react-native-safe-area-context$/ }, () => ({
         path: safeAreaEntry,
       }));
