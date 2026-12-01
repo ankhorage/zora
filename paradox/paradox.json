@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.5.0",
+      "value": "v28.5.1",
       "color": "cb3837"
     },
     {
@@ -71666,13 +71666,46 @@
       }
     },
     {
+      "name": "resolveToneOptions",
+      "description": "Preserves every catalog tone identity with a concise human-readable qualifier.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/ColorPicker.tsx",
+        "line": 477,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveToneQualifier",
+      "description": "Converts the consumer-owned catalog identity into its concise display qualifier.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/ColorPicker.tsx",
+        "line": 493,
+        "column": 1
+      }
+    },
+    {
+      "name": "escapeRegExp",
+      "description": "Escapes a catalog-derived literal before it is used to remove an ID prefix.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/ColorPicker.tsx",
+        "line": 502,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveEnabledTabs",
       "description": "Rejects empty and legacy tab configurations before they render focusable controls.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 477,
+        "line": 507,
         "column": 1
       }
     },
@@ -71683,7 +71716,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 485,
+        "line": 515,
         "column": 1
       }
     },
@@ -89721,6 +89754,12 @@
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
+        "fromSymbol": "PickerRow",
+        "toSymbol": "resolveToneOptions",
+        "callExpression": "resolveToneOptions",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
         "fromSymbol": "src/features/color/ColorPicker.tsx",
         "toSymbol": "onHarmonyChange",
         "callExpression": "onHarmonyChange",
@@ -89748,6 +89787,18 @@
         "fromSymbol": "resolvePalette",
         "toSymbol": "generateHarmonyRoleColors",
         "callExpression": "generateHarmonyRoleColors",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "src/features/color/ColorPicker.tsx",
+        "toSymbol": "resolveToneQualifier",
+        "callExpression": "resolveToneQualifier",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "resolveToneQualifier",
+        "toSymbol": "escapeRegExp",
+        "callExpression": "escapeRegExp",
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {

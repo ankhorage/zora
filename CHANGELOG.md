@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.5.1
+
+### Patch Changes
+
+- 3cb6327: Clarify duplicate ColorPicker tone labels with their consumer-provided catalog identities.
+
 ## 28.5.0
 
 ### Minor Changes
