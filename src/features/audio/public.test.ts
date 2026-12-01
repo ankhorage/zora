@@ -26,7 +26,7 @@ describe('Audio public contract', () => {
         Bun.file('src/features/audio/composition/useAudioController.ts').text(),
       ]);
 
-    expect(packageJson.dependencies['expo-audio']).toMatch(/^~1\.1\./u);
+    expect(packageJson.dependencies['expo-audio']).toMatch(/^~57\.0\./u);
     expect(packageJson.dependencies['expo-asset']).toMatch(/^~57\./u);
     expect(`${rootSource}\n${readerFreeSource}`).toContain("from './features/audio/public'");
     expect(publicSource).toContain('export { Audio }');
