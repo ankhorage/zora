@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.6.2
+
+### Patch Changes
+
+- 53bb42c: Fix Carousel fade animations restarting from opacity 0 when image readiness changes by giving layers a stable transition-completion callback.
+
 ## 28.6.1
 
 ### Patch Changes
