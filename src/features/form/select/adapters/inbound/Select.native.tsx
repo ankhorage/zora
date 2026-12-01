@@ -22,6 +22,7 @@ function SelectInner<TValue extends string = string>({
   ...props
 }: SelectProps<TValue>) {
   const { dismiss, present } = useBottomSheet();
+  const [open, setOpen] = React.useState(false);
   const { search, searchValue, select, selectedOption, value, visibleOptions } =
     useSelectController(props);
   const passive = props.interactionPolicy === 'passive';
@@ -31,6 +32,7 @@ function SelectInner<TValue extends string = string>({
   const handleSelect = React.useCallback(
     (nextValue: TValue) => {
       select(nextValue);
+      setOpen(false);
       dismiss();
     },
     [dismiss, select],
@@ -49,9 +51,8 @@ function SelectInner<TValue extends string = string>({
     [handleSelect, interactionPolicy, testID, value],
   );
 
-  const openSelect = React.useCallback(() => {
-    if (disabled || readOnly || passive) return;
-
+  React.useEffect(() => {
+    if (!open) return;
     present({
       contentMode: 'direct',
       maxDynamicContentSize: SELECT_SHEET_MAX_HEIGHT,
@@ -66,8 +67,15 @@ function SelectInner<TValue extends string = string>({
           renderItem={renderOption}
         />
       ),
+      onDismiss: () => setOpen(false),
     });
-  }, [disabled, listData, passive, present, props, readOnly, renderOption, search, searchValue]);
+  }, [listData, open, present, props, renderOption, search, searchValue]);
+
+  const openSelect = React.useCallback(() => {
+    if (disabled || readOnly || passive) return;
+
+    setOpen(true);
+  }, [disabled, passive, readOnly]);
 
   return (
     <SelectField props={props}>
