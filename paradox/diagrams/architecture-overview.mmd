@@ -1429,6 +1429,8 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_layout_adapters_inbound_View_tsx
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_types_layout_ts
+  module_src_features_layout_adapters_inbound_ZoraWebStyleSheet_tsx["src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx"]
+  package__ankhorage_zora -.-> module_src_features_layout_adapters_inbound_ZoraWebStyleSheet_tsx
   module_src_features_layout_appShellMeta_ts["src/features/layout/appShellMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_layout_appShellMeta_ts
   module_src_features_layout_appShellMeta_ts --> module_src_types_authoring_ts
@@ -1687,6 +1689,12 @@ graph TD
   module_src_features_popover_menu_popoverMenuMeta_ts --> module_src_types_authoring_ts
   module_src_features_popover_menu_public_ts["src/features/popover-menu/public.ts"]
   package__ankhorage_zora -.-> module_src_features_popover_menu_public_ts
+  module_src_features_popover_adapters_inbound_Popover_tsx["src/features/popover/adapters/inbound/Popover.tsx"]
+  package__ankhorage_zora -.-> module_src_features_popover_adapters_inbound_Popover_tsx
+  module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_types_popover_ts
+  module_src_features_popover_public_ts["src/features/popover/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_popover_public_ts
   module_src_features_progress_adapters_inbound_Progress_tsx["src/features/progress/adapters/inbound/Progress.tsx"]
   package__ankhorage_zora -.-> module_src_features_progress_adapters_inbound_Progress_tsx
   module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_layout_public_ts
@@ -2812,6 +2820,9 @@ graph TD
   module_src_types_popover_menu_ts["src/types/popover-menu.ts"]
   package__ankhorage_zora -.-> module_src_types_popover_menu_ts
   module_src_types_popover_menu_ts --> module_src_types_base_ts
+  module_src_types_popover_ts["src/types/popover.ts"]
+  package__ankhorage_zora -.-> module_src_types_popover_ts
+  module_src_types_popover_ts --> module_src_types_base_ts
   module_src_types_post_card_ts["src/types/post-card.ts"]
   package__ankhorage_zora -.-> module_src_types_post_card_ts
   module_src_types_post_card_ts --> module_src_types_avatar_ts
