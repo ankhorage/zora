@@ -85,10 +85,13 @@ async function testFlowCanvasChromiumAsync() {
     await browser.navigateAsync(`http://127.0.0.1:${server.port}`);
     await browser.installDiagnosticsAsync();
     const initial = await browser.waitForStateAsync((state) => state.nodes.length === 2);
+    await browser.assertPathAnchorsAsync(
+      '[data-testid="flow-port-source-out"]',
+      '[data-testid="flow-port-target-in"]',
+    );
     let source = await browser.rectAsync('[data-testid="flow-port-source-out"]');
     let target = await browser.rectAsync('[data-testid="flow-port-target-in"]');
     let canvas = await browser.rectAsync('[data-testid="flow-canvas-viewport"]');
-    await browser.assertPathAnchorsAsync(source, target);
     phase = 'insert';
     await browser.clickAsync(await browser.rectAsync('[aria-label="Insert task"]'));
     phase = 'pan';
@@ -122,10 +125,13 @@ async function testFlowCanvasChromiumAsync() {
         state.viewportChanges === beforeNodeDrag.viewportChanges &&
         state.nodeMoveChanges > beforeNodeDrag.nodeMoveChanges,
     );
+    await browser.assertPathAnchorsAsync(
+      '[data-testid="flow-port-source-out"]',
+      '[data-testid="flow-port-target-in"]',
+    );
     source = await browser.rectAsync('[data-testid="flow-port-source-out"]');
     target = await browser.rectAsync('[data-testid="flow-port-target-in"]');
     canvas = await browser.rectAsync('[data-testid="flow-canvas-viewport"]');
-    await browser.assertPathAnchorsAsync(source, target);
     phase = 'disconnect-initial';
     await browser.clickAsync(await browser.rectAsync('[aria-label="Connection source-target"]'));
     await browser.waitForStateAsync((state) => state.connections === 0);
@@ -344,7 +350,7 @@ class ChromeSession {
     return state;
   }
   /** Edge paths share the node world layer, so they must meet port centers measured from that layer. */
-  async assertPathAnchorsAsync(source: Rect, target: Rect) {
+  async assertPathAnchorsAsync(sourceSelector: string, targetSelector: string) {
     const deadline = Date.now() + 30_000;
     let last: { d: string | null; expected: number[] } = { d: null, expected: [] };
     while (Date.now() < deadline) {
@@ -352,6 +358,8 @@ class ChromeSession {
         '(() => { const path = document.querySelector("svg path"); const box = path?.ownerSVGElement?.getBoundingClientRect(); return path && box ? { d: path.getAttribute("d"), x: box.x, y: box.y } : null; })()',
       );
       if (layer) {
+        const source = await this.rectAsync(sourceSelector);
+        const target = await this.rectAsync(targetSelector);
         const expected = [
           source.x + source.width / 2 - layer.x,
           source.y + source.height / 2 - layer.y,
