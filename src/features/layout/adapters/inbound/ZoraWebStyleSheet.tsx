@@ -11,11 +11,10 @@ export function ZoraWebStyleSheet() {
   const sheet = getReactNativeWebStyleSheet();
   if (sheet === null) return null;
 
-  return (
-    <style id={sheet.id} precedence="react-native-web">
-      {sheet.textContent}
-    </style>
-  );
+  return React.createElement('style', {
+    dangerouslySetInnerHTML: { __html: sheet.textContent },
+    id: sheet.id,
+  });
 }
 
 /*** Reads React Native Web's public stylesheet without changing native rendering. */
