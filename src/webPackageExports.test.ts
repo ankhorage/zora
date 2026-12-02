@@ -117,7 +117,7 @@ test('isolates every generated component web runtime and declaration entrypoint'
 
       expect(Object.keys(artifact).sort(), component).toEqual([exportName]);
       expect(runtimeEntry, component).toBe(
-        `'use client';\nexport { ${exportName} } from './${exportName}.js';\n`,
+        `${exportName === 'ZoraWebStyleSheet' ? '' : "'use client';\n"}export { ${exportName} } from './${exportName}.js';\n`,
       );
       expect(declarationEntry, component).toStartWith(
         `export { ${exportName} } from './${exportName}.js';\n`,

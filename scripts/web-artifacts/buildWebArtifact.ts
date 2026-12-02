@@ -35,12 +35,19 @@ export async function buildWebArtifact(
   const result = await bundleWebArtifactsAsync([...entries, providerEntry], paths);
   const outputs = result.metafile?.outputs;
   if (outputs === undefined) throw new Error('ZORA web build did not produce dependency metadata.');
+  const serverFiles = new Set(
+    targets.filter(isServerCompatibleWebArtifact).flatMap((target) => {
+      const entry = `components/${target.component}/${target.exportName}.js`;
+      return [entry, ...collectReachableChunks(entry, outputs, paths.webDistRoot)];
+    }),
+  );
 
   await Promise.all(
     result.outputs
       .filter((output) => output.path.endsWith('.js'))
       .map(async (output) => {
-        await normalizeClientDirective(output.path);
+        const outputFile = toPortablePath(relative(paths.webDistRoot, output.path));
+        if (!serverFiles.has(outputFile)) await normalizeClientDirective(output.path);
         await validateBundle(output.path);
       }),
   );
@@ -52,7 +59,7 @@ export async function buildWebArtifact(
       const aliasDeclaration = `components/${target.component}/index.d.ts`;
       const outputDirectory = join(paths.webDistRoot, dirname(declaration));
       const declarationFiles = await writeDeclaration(target, outputDirectory);
-      await writeAlias(target, outputDirectory);
+      await writeAlias(target, outputDirectory, isServerCompatibleWebArtifact(target));
       return {
         component: target.component,
         exportName: target.exportName,
@@ -111,7 +118,11 @@ async function writePackageFacade(
 }
 
 /*** Give each selected component one stable directory import and type entry. */
-async function writeAlias(target: WebArtifactTarget, outputDirectory: string): Promise<void> {
+async function writeAlias(
+  target: WebArtifactTarget,
+  outputDirectory: string,
+  serverCompatible: boolean,
+): Promise<void> {
   const typeAlias =
     target.typeExports.length === 0
       ? ''
@@ -119,7 +130,7 @@ async function writeAlias(target: WebArtifactTarget, outputDirectory: string): P
   await Promise.all([
     writeFile(
       join(outputDirectory, 'index.js'),
-      `'use client';\nexport { ${target.exportName} } from './${target.exportName}.js';\n`,
+      `${serverCompatible ? '' : "'use client';\n"}export { ${target.exportName} } from './${target.exportName}.js';\n`,
       'utf8',
     ),
     writeFile(
@@ -128,6 +139,11 @@ async function writeAlias(target: WebArtifactTarget, outputDirectory: string): P
       'utf8',
     ),
   ]);
+}
+
+/*** Preserve the stylesheet as a server component so React Native Web can adopt its DOM node. */
+function isServerCompatibleWebArtifact(target: WebArtifactTarget): boolean {
+  return target.exportName === 'ZoraWebStyleSheet';
 }
 
 /*** Write one bare public entry so provider and components share context modules. */
