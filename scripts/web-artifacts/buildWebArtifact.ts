@@ -7,7 +7,11 @@ import * as ts from 'typescript';
 import { createWebBuildPlugins, rewriteSurfaceWebSpecifiers } from './createWebBuildPlugins';
 import type { WebArtifactManifestEntry, WebArtifactTarget } from './types';
 
-const WEB_RUNTIME_EXTERNALS = new Set(['@ankhorage/runtime', 'react-native-enriched-html']);
+const WEB_RUNTIME_EXTERNALS = new Set([
+  '@ankhorage/runtime',
+  'react-native-enriched-html',
+  'react-native-web',
+]);
 
 interface BuildWebArtifactPaths {
   readonly cacheRoot: string;
@@ -265,7 +269,6 @@ function isAllowedRuntimeImport(specifier: string): boolean {
     specifier.startsWith('react/') ||
     specifier === 'react-dom' ||
     specifier.startsWith('react-dom/') ||
-    specifier === 'react-native-web' ||
     specifier === '@ankhorage/surface/web' ||
     WEB_RUNTIME_EXTERNALS.has(specifier)
   );

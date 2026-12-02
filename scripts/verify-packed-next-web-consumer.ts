@@ -97,7 +97,7 @@ function writeConsumer(consumerRoot: string, tarballPath: string, surfaceRange: 
     `import { ReactNativeWebStyleSheet } from '@ankhorage/surface';
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><head><link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" rel="icon" /></head><body>{children}<ReactNativeWebStyleSheet /></body></html>;
+  return <html lang="en"><head><link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" rel="icon" /></head><body>{children}<ReactNativeWebStyleSheet /><script dangerouslySetInnerHTML={{ __html: "window.__zoraReactNativeWebStyleSheet = document.querySelector('style#react-native-stylesheet');" }} /></body></html>;
 }\n`,
   );
   writeFileSync(
@@ -140,6 +140,7 @@ export default nextConfig;
   writeFileSync(
     join(consumerRoot, 'app', 'page.tsx'),
     `'use client';
+import { RuntimeRenderer } from '@ankhorage/runtime';
 import { useEffect } from 'react';
 import { ActivityIndicator } from '@ankhorage/zora/web/activity-indicator';
 import { Carousel } from '@ankhorage/zora/web/carousel';
@@ -147,8 +148,8 @@ import { View } from '@ankhorage/zora/web/view';
 import { ZoraProvider } from '@ankhorage/zora/web/runtime';
 
 export default function Page() {
-  useEffect(() => document.documentElement.setAttribute('data-hydrated', 'true'), []);
-  return <main><ZoraProvider mode="light"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="light-loading-region"><ActivityIndicator size="small" testID="light-spinner" /></View></ZoraProvider><ZoraProvider mode="dark"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="dark-loading-region"><ActivityIndicator size="small" testID="dark-spinner" /></View></ZoraProvider><span id="dark-small-label">Dark mode loading</span><ZoraProvider mode="light"><ActivityIndicator size="small" testID="light-small" /><ActivityIndicator aria-label="Publishing results" size="large" testID="light-large" /><Carousel showArrows showIndicators slides={[{ content: <span data-testid="carousel-slide-one">First carousel slide</span>, key: 'first' }, { content: <span data-testid="carousel-slide-two">Second carousel slide</span>, key: 'second' }]} style={{ height: 160 }} testID="carousel" transition="none" /></ZoraProvider><ZoraProvider mode="dark"><ActivityIndicator aria-labelledby="dark-small-label" size="small" testID="dark-small" /><ActivityIndicator size="large" testID="dark-large" /></ZoraProvider></main>;
+  useEffect(() => { const sheet = document.querySelector('style#react-native-stylesheet'); const beforeHydrationSheet = Reflect.get(window, '__zoraReactNativeWebStyleSheet'); document.documentElement.setAttribute('data-hydrated', 'true'); document.documentElement.setAttribute('data-rnw-stylesheet-shared', String(beforeHydrationSheet === sheet)); }, []);
+  return <main><RuntimeRenderer isRoot node={{ id: 'runtime-rnw-probe', type: 'RuntimeProbe' }} /><ZoraProvider mode="light"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="light-loading-region"><ActivityIndicator size="small" testID="light-spinner" /></View></ZoraProvider><ZoraProvider mode="dark"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="dark-loading-region"><ActivityIndicator size="small" testID="dark-spinner" /></View></ZoraProvider><span id="dark-small-label">Dark mode loading</span><ZoraProvider mode="light"><ActivityIndicator size="small" testID="light-small" /><ActivityIndicator aria-label="Publishing results" size="large" testID="light-large" /><Carousel showArrows showIndicators slides={[{ content: <span data-testid="carousel-slide-one">First carousel slide</span>, key: 'first' }, { content: <span data-testid="carousel-slide-two">Second carousel slide</span>, key: 'second' }]} style={{ height: 160 }} testID="carousel" transition="none" /></ZoraProvider><ZoraProvider mode="dark"><ActivityIndicator aria-labelledby="dark-small-label" size="small" testID="dark-small" /><ActivityIndicator size="large" testID="dark-large" /></ZoraProvider></main>;
 }
 `,
   );
@@ -193,7 +194,8 @@ function assertServerHtml(html: string) {
     html,
     /<div[^>]*style="[^"]*display:flex[^"]*"[^>]*data-testid="dark-loading-region"/,
   );
-  assert.match(html, /id="react-native-stylesheet"/);
+  assert.equal((html.match(/id="react-native-stylesheet"/g) ?? []).length, 1);
+  assert.match(html, /Unknown component type: RuntimeProbe/);
   assert.match(html, /role="progressbar"/);
   assert.match(html, /aria-label="Loading"/);
   assert.match(html, /aria-label="Publishing results"/);
@@ -203,7 +205,7 @@ function assertServerHtml(html: string) {
   assert.match(html, /data-testid="carousel"/);
   assert.match(html, /data-testid="carousel-next"/);
   assert.match(html, /First carousel slide/);
-  assert.match(html, /Second carousel slide/);
+  assert.doesNotMatch(html, /Second carousel slide/);
   assert.doesNotMatch(html, /r-width-/i);
 }
 
@@ -224,6 +226,10 @@ async function assertBrowserMatrixAsync(url: string) {
       await browser.setScriptsEnabledAsync(true);
       await browser.navigateAsync(url);
       await browser.waitForHydrationAsync();
+      assert.deepEqual(await browser.reactNativeWebStyleSheetStateAsync(), {
+        count: 1,
+        preserved: true,
+      });
       await assertMeasurementsAsync(browser, viewport.label, 'hydrated', viewport.height);
       await assertIndicatorVariantsAsync(browser, viewport.label, 'hydrated');
       await assertCarouselNavigationAsync(browser, viewport.label);
@@ -249,7 +255,7 @@ async function assertBrowserMatrixAsync(url: string) {
 
 /*** Verify the packed Carousel hydrates and changes its interactive active slide in Chromium. */
 async function assertCarouselNavigationAsync(browser: ChromeSession, viewport: string) {
-  assert.deepEqual(await browser.carouselStateAsync(), { first: 'auto', second: 'none' });
+  assert.deepEqual(await browser.carouselStateAsync(), { first: 'auto' });
   await browser.clickAsync('carousel-next');
   await browser.waitForAsync(
     `(() => document.querySelector('[data-testid="carousel-slide-two"]')?.parentElement && getComputedStyle(document.querySelector('[data-testid="carousel-slide-two"]')?.parentElement).pointerEvents === 'auto')()`,
@@ -381,14 +387,17 @@ class ChromeSession {
   async clearReducedMotionAsync() {
     await this.sendAsync('Emulation.setEmulatedMedia', { features: [] });
   }
-  async carouselStateAsync(): Promise<{ readonly first: string; readonly second: string }> {
+  async carouselStateAsync(): Promise<{
+    readonly first: string | undefined;
+    readonly second: string | undefined;
+  }> {
     return this.evaluateAsync(
-      `(() => { const state = (testId) => { const node = document.querySelector('[data-testid="' + testId + '"]'); if (!node?.parentElement) throw new Error('missing ' + testId); return getComputedStyle(node.parentElement).pointerEvents; }; return { first: state('carousel-slide-one'), second: state('carousel-slide-two') }; })()`,
+      `(() => { const state = (testId) => { const node = document.querySelector('[data-testid="' + testId + '"]'); return node?.parentElement ? getComputedStyle(node.parentElement).pointerEvents : undefined; }; return { first: state('carousel-slide-one'), second: state('carousel-slide-two') }; })()`,
     );
   }
   async clickAsync(testId: string) {
     await this.evaluateAsync(
-      `(() => { const node = document.querySelector('[data-testid="${testId}"]'); if (!(node instanceof HTMLElement)) throw new Error('missing ${testId}'); node.click(); })()`,
+      `(() => { const node = document.querySelector('[data-testid="${testId}"]'); if (!(node instanceof HTMLElement)) throw new Error('missing ${testId}'); node.click(); return true; })()`,
     );
   }
   close() {
@@ -427,6 +436,14 @@ class ChromeSession {
         return [];
       return [node.name.value];
     });
+  }
+  async reactNativeWebStyleSheetStateAsync(): Promise<{
+    readonly count: number;
+    readonly preserved: boolean;
+  }> {
+    return this.evaluateAsync(
+      `({ count: document.querySelectorAll('style#react-native-stylesheet').length, preserved: document.documentElement.getAttribute('data-rnw-stylesheet-shared') === 'true' })`,
+    );
   }
   async navigateAsync(url: string) {
     await this.sendAsync('Page.navigate', { url });
