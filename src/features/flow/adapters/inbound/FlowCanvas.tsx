@@ -17,6 +17,7 @@ import type {
   FlowPortAddress,
 } from '../../../../types/flow';
 import type { GridWorldLayerContext } from '../../../../types/grid-view';
+import { getGraphNodePortGeometry } from '../../../graph-node/getGraphNodePortGeometry';
 import { GraphNode } from '../../../graph-node/public';
 import { GridView } from '../../../grid-view/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
@@ -30,7 +31,6 @@ import {
 } from '../../application/getFlowPortAnchor';
 import { flowViewportToGrid, gridViewportToFlow } from '../../application/mapFlowViewport';
 
-const NODE_WIDTH = 224;
 const WORLD_PADDING = 2000;
 
 /** Render the controlled, accessible process-editor canvas shared by React Native and React Native Web. */
@@ -64,7 +64,7 @@ function FlowCanvasInner(props: FlowCanvasProps) {
       props.nodes.map((node) => ({
         height: nodeHeights.get(node.id) ?? getDeterministicFlowNodeHeight(node),
         id: node.id,
-        width: NODE_WIDTH,
+        width: getGraphNodePortGeometry({ ports: node.ports }).width,
         x: node.position.x,
         y: node.position.y,
       })),
@@ -146,7 +146,7 @@ function FlowCanvasInner(props: FlowCanvasProps) {
         style={{
           transform: [{ scale: props.viewport.zoom }],
           transformOrigin: 'top left',
-          width: NODE_WIDTH,
+          width: getGraphNodePortGeometry({ ports: node.ports }).width,
         }}
         onLayout={(event) => setNodeHeight(node.id, event.nativeEvent.layout.height)}
       >
@@ -161,7 +161,7 @@ function FlowCanvasInner(props: FlowCanvasProps) {
           selected={selected}
           testID={`flow-node-${node.id}`}
           title={node.title}
-          width={NODE_WIDTH}
+          width={getGraphNodePortGeometry({ ports: node.ports }).width}
           onMove={(delta) => moveNode(node.id, delta)}
           onPortLayout={(portId, anchor) => setPortAnchor({ nodeId: node.id, portId }, anchor)}
           onPortPress={(portId) => selectPort({ nodeId: node.id, portId })}
@@ -364,9 +364,9 @@ const FlowEdges = React.memo(function FlowEdges(props: {
   const resolve = (address: FlowPortAddress): FlowPoint | undefined => {
     const node = props.nodes.get(address.nodeId);
     if (!node) return undefined;
-    const local =
-      getFlowPortAnchor(props.anchors, address) ?? getDeterministicFlowPortAnchor(node, address);
-    if (!local) return undefined;
+    const deterministic = getDeterministicFlowPortAnchor(node, address);
+    if (!deterministic) return undefined;
+    const local = getFlowPortAnchor(props.anchors, address) ?? deterministic;
     return {
       x: layer.origin.x + (node.position.x + local.x) * layer.pixelsPerUnitX,
       y: layer.origin.y + (node.position.y + local.y) * layer.pixelsPerUnitY,

@@ -8,10 +8,10 @@ import { Icon } from '../../../icon/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
+import { getGraphNodePortGeometry } from '../../getGraphNodePortGeometry';
 
-const DEFAULT_WIDTH = 224;
-const PORT_SIZE = 44;
 const PORT_INSET = 4;
+const PORT_SIZE = 44;
 const DRAG_THRESHOLD = 2;
 
 /*** Presents one generic node with composed content, optional ports and controlled interactions. */
@@ -19,22 +19,20 @@ export const GraphNode = React.memo(withZoraThemeScope(GraphNodeInner));
 
 /*** Render node content in the active ZORA theme scope. */
 function GraphNodeInner(props: GraphNodeProps) {
-  const { onPortLayout, ports = [], width = DEFAULT_WIDTH } = props;
+  const { onPortLayout, ports = [] } = props;
   const { theme } = useZoraTheme();
   const drag = useNodeDrag(props);
   const portsOffsetY = React.useRef(0);
+  const geometry = getGraphNodePortGeometry({ ports, width: props.width });
   const reportPortAnchors = React.useCallback(() => {
     if (!onPortLayout) return;
-    ports.forEach((port, index) =>
-      onPortLayout(port.id, {
-        x:
-          port.direction === 'input'
-            ? PORT_INSET + PORT_SIZE / 2
-            : width - PORT_INSET - PORT_SIZE / 2,
-        y: portsOffsetY.current + index * PORT_SIZE + PORT_SIZE / 2,
-      }),
-    );
-  }, [onPortLayout, ports, width]);
+    getGraphNodePortGeometry({
+      ports,
+      portsTop: portsOffsetY.current,
+      width: props.width,
+    }).ports.forEach((port) => onPortLayout(port.id, port.anchor));
+  }, [onPortLayout, ports, props.width]);
+  React.useLayoutEffect(reportPortAnchors, [reportPortAnchors]);
   const unavailable = props.readOnly === true || props.disabled === true;
   const hasDefaultHeader =
     props.title !== undefined ||
@@ -51,7 +49,7 @@ function GraphNodeInner(props: GraphNodeProps) {
         shadowColor: theme.semantics.neutral.text,
         shadowOpacity: props.selected ? 0.16 : 0.08,
         shadowRadius: props.selected ? 10 : 6,
-        width,
+        width: geometry.width,
       }}
       testID={props.testID ? `${props.testID}-frame` : undefined}
     >
