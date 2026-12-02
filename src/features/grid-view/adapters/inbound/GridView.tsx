@@ -81,6 +81,7 @@ export function GridView({
   const viewportOriginRef = React.useRef<ViewportOrigin>({ x: 0, y: 0 });
   const focusRevealProposalRef = React.useRef<FocusRevealProposal | undefined>(undefined);
   const focusRevealViewportRef = React.useRef<GridViewport | undefined>(undefined);
+  const activeItemGesturesRef = React.useRef(0);
   const [activeItemGestures, setActiveItemGestures] = React.useState(0);
   const [isPinching, setIsPinching] = React.useState(false);
   const constraints = React.useMemo(
@@ -93,6 +94,16 @@ export function GridView({
     [constraints, height, sourceViewport, width],
   );
   const viewportRef = React.useRef(viewport);
+  const restoreNativeScrollPosition = React.useCallback(
+    (axis?: GridScrollAxis) => {
+      const position = createScrollMapping(viewportRef.current, constraints);
+      if (axis !== 'y')
+        horizontalScrollRef.current?.scrollTo({ animated: false, x: position.horizontal.position });
+      if (axis !== 'x')
+        verticalScrollRef.current?.scrollTo({ animated: false, y: position.vertical.position });
+    },
+    [constraints],
+  );
   const visibleItems = React.useMemo(
     () => getVisibleGridItems(items, viewport, overscanPixels),
     [items, overscanPixels, viewport],
@@ -113,10 +124,12 @@ export function GridView({
   const viewportInteractive = interactive && viewportInteraction === 'enabled';
   const scrollLock = React.useMemo(
     () =>
-      createScrollGestureLock(parentScrollLock, (delta) =>
-        setActiveItemGestures((count) => count + delta),
-      ),
-    [parentScrollLock],
+      createScrollGestureLock(parentScrollLock, (delta) => {
+        activeItemGesturesRef.current += delta;
+        setActiveItemGestures(activeItemGesturesRef.current);
+        if (delta === 1) restoreNativeScrollPosition();
+      }),
+    [parentScrollLock, restoreNativeScrollPosition],
   );
 
   const publish = React.useCallback(
@@ -176,8 +189,12 @@ export function GridView({
     };
   }, []);
 
-  /** Routes native scroll events to the arbiter unless a pinch owns the gesture. */
+  /** Routes native scroll events to the arbiter unless a pinch or an item gesture owns the scroll. */
   const handleNativeScroll = (axis: GridScrollAxis, offset: number) => {
+    if (activeItemGesturesRef.current > 0) {
+      restoreNativeScrollPosition(axis);
+      return;
+    }
     if (!pinchGestureRef.current) scrollSyncRef.current?.scrolled(axis, offset);
   };
 

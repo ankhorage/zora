@@ -5,6 +5,8 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 
 import type { GridScrollAxis } from '../../../../types/grid-view';
+import type { ScrollGestureLock } from '../../../../types/layout';
+import { ScrollGestureLockContext } from '../../../layout/adapters/inbound/ScrollGestureLockContext';
 
 type NativeScrollEvent = Readonly<{
   nativeEvent: Readonly<{ contentOffset: { x: number; y: number } }>;
@@ -31,6 +33,7 @@ Object.assign(globalThis, {
 
 const scrollHandlers = new Map<string, NativeScrollProps>();
 const nativeRequests: (readonly [GridScrollAxis, number, boolean])[] = [];
+let itemScrollLock: ScrollGestureLock | undefined;
 const ScrollView = React.forwardRef<
   { scrollTo: (request: ScrollRequest) => void },
   React.PropsWithChildren<NativeScrollProps>
@@ -70,6 +73,7 @@ const { GridView } = await import('./GridView');
 
 beforeEach(() => {
   jest.useFakeTimers();
+  itemScrollLock = undefined;
   nativeRequests.length = 0;
   scrollHandlers.clear();
 });
@@ -195,6 +199,69 @@ test('positions a controlled initial viewport without publishing a synthetic pan
     host.remove();
   }
 });
+
+test('restores a native scroll frame and suppresses its viewport proposal while an item gesture owns the grid', async () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const published: GridViewport[] = [];
+
+  try {
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        root.render(
+          <GridView
+            contentHeight={1000}
+            contentWidth={1000}
+            height={100}
+            items={[{ height: 20, id: 'item', width: 20, x: 0, y: 0 }]}
+            renderItem={() => <ItemGestureOwner />}
+            testID="grid"
+            viewportConstraints={{ world: { height: 1000, width: 1000, x: 0, y: 0 } }}
+            width={100}
+            onViewportChange={(next) => published.push(next)}
+          />,
+        );
+      }),
+    );
+    let release: (() => void) | undefined;
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        release = itemScrollLock?.acquire();
+      }),
+    );
+    if (!release)
+      throw new Error('Expected the rendered item to receive GridView scroll ownership.');
+
+    await dispatchNativeScrollAsync('grid-vertical-scroll', 24, []);
+
+    expect(published).toEqual([]);
+    expect(nativeRequests).toEqual([
+      ['x', 0, false],
+      ['y', 0, false],
+      ['y', 0, false],
+    ]);
+
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        release();
+      }),
+    );
+  } finally {
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        root.unmount();
+      }),
+    );
+    host.remove();
+  }
+});
+
+/*** Acquires the GridView-provided lock so the test can model a native item responder gesture. */
+function ItemGestureOwner() {
+  itemScrollLock = React.useContext(ScrollGestureLockContext);
+  return null;
+}
 
 /*** Delivers one physical native scroll frame through the mounted GridView boundary. */
 async function dispatchNativeScrollAsync(
