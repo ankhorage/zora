@@ -77,6 +77,7 @@ export function GridView({
   const viewportOriginRef = React.useRef<ViewportOrigin>({ x: 0, y: 0 });
   const focusRevealProposalRef = React.useRef<FocusRevealProposal | undefined>(undefined);
   const focusRevealViewportRef = React.useRef<GridViewport | undefined>(undefined);
+  const [isItemTouchActive, setIsItemTouchActive] = React.useState(false);
   const [isPinching, setIsPinching] = React.useState(false);
   const constraints = React.useMemo(
     () => viewportConstraints ?? createContentConstraints(contentWidth, contentHeight),
@@ -345,7 +346,7 @@ export function GridView({
         disableScrollViewPanResponder
         testID={testID ? `${testID}-horizontal-scroll` : undefined}
         horizontal
-        scrollEnabled={viewportInteractive && !isPinching}
+        scrollEnabled={viewportInteractive && !isItemTouchActive && !isPinching}
         scrollEventThrottle={16}
         showsHorizontalScrollIndicator
         style={{ height, width }}
@@ -361,7 +362,7 @@ export function GridView({
           ref={verticalScrollRef}
           disableScrollViewPanResponder
           testID={testID ? `${testID}-vertical-scroll` : undefined}
-          scrollEnabled={viewportInteractive && !isPinching}
+          scrollEnabled={viewportInteractive && !isItemTouchActive && !isPinching}
           scrollEventThrottle={16}
           showsVerticalScrollIndicator
           style={{ height, width: scrollMapping.horizontal.contentSize }}
@@ -425,6 +426,9 @@ export function GridView({
               return (
                 <NativeView
                   key={item.id}
+                  onTouchCancel={() => setIsItemTouchActive(false)}
+                  onTouchEnd={() => setIsItemTouchActive(false)}
+                  onTouchStart={() => setIsItemTouchActive(true)}
                   style={{
                     height: item.height * viewport.pixelsPerUnitY,
                     left: position.x + scrollMapping.horizontal.origin,
