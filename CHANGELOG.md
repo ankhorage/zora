@@ -1,5 +1,12 @@
 # Changelog
 
+## 28.6.10
+
+### Patch Changes
+
+- b3575e1: Fix the `metadata` entrypoint and its runtime import graph for native Node ESM consumers.
+- 66b2316: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`.
+
 ## 28.6.9
 
 ### Patch Changes
