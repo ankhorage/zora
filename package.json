@@ -50,7 +50,7 @@
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/reader": "^0.1.4",
     "@ankhorage/runtime": "^5.7.9",
-    "@ankhorage/surface": "^9.8.6",
+    "@ankhorage/surface": "^9.8.7",
     "@ankhorage/utility": "^1.11.0",
     "expo-asset": "~57.0.21",
     "expo-audio": "~57.0.5",
