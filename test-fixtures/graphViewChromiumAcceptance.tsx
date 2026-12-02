@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 
 import { GraphView } from '@ankhorage/zora/web/graph-view';
 import type { GraphViewController, GraphViewElementEvent } from '@ankhorage/zora/web/graph-view';
+import { GraphNode } from '../web-dist/components/graph-node/index.js';
 
 interface ScenarioState {
   readonly controllerChanges: number;
@@ -20,6 +21,7 @@ interface ProgressiveScenarioState {
   readonly layoutCompletions: number;
   readonly measurement: ReturnType<NonNullable<GraphViewController['measureNodes']>>;
   readonly readyCount: number;
+  readonly richNodeCount: number;
   readonly repositoryIds: readonly string[];
 }
 
@@ -170,6 +172,7 @@ function InteractionScenario() {
       narrowMeasurement:
         narrowController?.measureNodes?.(narrowNodes.map((node) => node.id)) ?? null,
       readyCount,
+      richNodeCount: document.querySelectorAll('[data-testid^="graph-view-node-"]').length,
       selected: selectedNodeIds.includes('src'),
       selectedNodeIds,
       viewport: controller?.getViewport() ?? null,
@@ -199,6 +202,11 @@ function InteractionScenario() {
           setController(nextController);
           setReadyCount((count) => count + 1);
         }}
+        renderNode={({ node, selected }) => (
+          <GraphNode selected={selected} testID={`graph-view-node-${node.id}`}>
+            <span>{node.label}</span>
+          </GraphNode>
+        )}
         selectedNodeIds={selectedNodeIds}
         sizeNodesToLabels
         style={{ height: 720, width: 960 }}

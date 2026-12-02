@@ -20,7 +20,8 @@ export interface GraphNodePort {
 
 /** Generic, cross-platform node presentation shared by graph and canvas hosts. */
 export interface GraphNodeProps extends ZoraBaseProps {
-  readonly title: string;
+  /** Optional default header title. Omit all header props to compose the entire card body. */
+  readonly title?: string;
   readonly description?: string;
   /** Leading icon source, rendered with the ZORA Icon. */
   readonly icon?: IconProps;

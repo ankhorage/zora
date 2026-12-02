@@ -36,6 +36,11 @@ function GraphNodeInner(props: GraphNodeProps) {
     );
   }, [onPortLayout, ports, width]);
   const unavailable = props.readOnly === true || props.disabled === true;
+  const hasDefaultHeader =
+    props.title !== undefined ||
+    props.description !== undefined ||
+    props.icon !== undefined ||
+    props.badge !== undefined;
 
   return (
     <View
@@ -57,44 +62,48 @@ function GraphNodeInner(props: GraphNodeProps) {
         style={{ borderWidth: 0, elevation: 0, shadowOpacity: 0 }}
       >
         <View accessible={false} collapsable={false} {...drag.handlers}>
-          <Pressable
-            aria-selected={props.selected === true}
-            accessibilityHint={props.onMove ? 'Select this node. Drag to move it.' : undefined}
-            accessibilityLabel={props.title}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: unavailable, selected: props.selected === true }}
-            disabled={props.onPress === undefined || unavailable}
-            style={{ alignItems: 'flex-start', flexDirection: 'row', gap: 8 }}
-            testID={props.testID}
-            onPress={drag.press}
-          >
-            {props.icon ? (
-              <View
-                accessible={false}
-                style={{
-                  alignItems: 'center',
-                  backgroundColor: theme.semantics.brand.softBg,
-                  borderRadius: 10,
-                  height: 36,
-                  justifyContent: 'center',
-                  width: 36,
-                }}
-              >
-                <Icon color={theme.semantics.brand.onSoftText} size={20} {...props.icon} />
-              </View>
-            ) : null}
-            <View style={{ flex: 1, minWidth: 0 }}>
-              <Text ellipsizeMode="tail" numberOfLines={1} variant="body" weight="bold">
-                {props.title}
-              </Text>
-              {props.description ? (
-                <Text ellipsizeMode="tail" emphasis="muted" numberOfLines={2} variant="bodySmall">
-                  {props.description}
-                </Text>
+          {hasDefaultHeader ? (
+            <Pressable
+              aria-selected={props.selected === true}
+              accessibilityHint={props.onMove ? 'Select this node. Drag to move it.' : undefined}
+              accessibilityLabel={props.title}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: unavailable, selected: props.selected === true }}
+              disabled={props.onPress === undefined || unavailable}
+              style={{ alignItems: 'flex-start', flexDirection: 'row', gap: 8 }}
+              testID={props.testID}
+              onPress={drag.press}
+            >
+              {props.icon ? (
+                <View
+                  accessible={false}
+                  style={{
+                    alignItems: 'center',
+                    backgroundColor: theme.semantics.brand.softBg,
+                    borderRadius: 10,
+                    height: 36,
+                    justifyContent: 'center',
+                    width: 36,
+                  }}
+                >
+                  <Icon color={theme.semantics.brand.onSoftText} size={20} {...props.icon} />
+                </View>
               ) : null}
-            </View>
-            {props.badge ? <Badge size="s">{props.badge}</Badge> : null}
-          </Pressable>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                {props.title ? (
+                  <Text ellipsizeMode="tail" numberOfLines={1} variant="body" weight="bold">
+                    {props.title}
+                  </Text>
+                ) : null}
+                {props.description ? (
+                  <Text ellipsizeMode="tail" emphasis="muted" numberOfLines={2} variant="bodySmall">
+                    {props.description}
+                  </Text>
+                ) : null}
+              </View>
+              {props.badge ? <Badge size="s">{props.badge}</Badge> : null}
+            </Pressable>
+          ) : null}
           {props.children}
         </View>
       </Card>

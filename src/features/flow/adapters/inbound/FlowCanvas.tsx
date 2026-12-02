@@ -22,11 +22,15 @@ import { GridView } from '../../../grid-view/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { createFlowEditorController } from '../../application/createFlowEditorController';
-import { getFlowPortAnchor, getFlowPortAnchorKey } from '../../application/getFlowPortAnchor';
+import {
+  getDeterministicFlowNodeHeight,
+  getDeterministicFlowPortAnchor,
+  getFlowPortAnchor,
+  getFlowPortAnchorKey,
+} from '../../application/getFlowPortAnchor';
 import { flowViewportToGrid, gridViewportToFlow } from '../../application/mapFlowViewport';
 
 const NODE_WIDTH = 224;
-const ESTIMATED_NODE_HEIGHT = 96;
 const WORLD_PADDING = 2000;
 
 /** Render the controlled, accessible process-editor canvas shared by React Native and React Native Web. */
@@ -58,7 +62,7 @@ function FlowCanvasInner(props: FlowCanvasProps) {
   const items = React.useMemo(
     (): readonly GridRectItem[] =>
       props.nodes.map((node) => ({
-        height: nodeHeights.get(node.id) ?? ESTIMATED_NODE_HEIGHT,
+        height: nodeHeights.get(node.id) ?? getDeterministicFlowNodeHeight(node),
         id: node.id,
         width: NODE_WIDTH,
         x: node.position.x,
@@ -358,9 +362,11 @@ const FlowEdges = React.memo(function FlowEdges(props: {
   const { theme } = useZoraTheme();
   const { layer } = props;
   const resolve = (address: FlowPortAddress): FlowPoint | undefined => {
-    const local = getFlowPortAnchor(props.anchors, address);
     const node = props.nodes.get(address.nodeId);
-    if (!local || !node) return undefined;
+    if (!node) return undefined;
+    const local =
+      getFlowPortAnchor(props.anchors, address) ?? getDeterministicFlowPortAnchor(node, address);
+    if (!local) return undefined;
     return {
       x: layer.origin.x + (node.position.x + local.x) * layer.pixelsPerUnitX,
       y: layer.origin.y + (node.position.y + local.y) * layer.pixelsPerUnitY,
@@ -385,6 +391,7 @@ const FlowEdges = React.memo(function FlowEdges(props: {
             source={edge.source}
             stroke={theme.colors.primary}
             target={edge.target}
+            testID={`flow-edge-${edge.connection.id}`}
           />
         ))}
       </Svg>
@@ -407,6 +414,7 @@ const FlowEdgePath = React.memo(function FlowEdgePath(props: {
   readonly source: FlowPoint | undefined;
   readonly stroke: string;
   readonly target: FlowPoint | undefined;
+  readonly testID: string;
 }) {
   if (!props.source || !props.target) return null;
   const controlDistance = Math.max(48, Math.abs(props.target.x - props.source.x) / 2);
@@ -416,6 +424,7 @@ const FlowEdgePath = React.memo(function FlowEdgePath(props: {
       fill="none"
       stroke={props.stroke}
       strokeWidth={3}
+      testID={props.testID}
     />
   );
 });

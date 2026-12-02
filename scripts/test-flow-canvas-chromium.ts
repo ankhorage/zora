@@ -84,7 +84,8 @@ async function testFlowCanvasChromiumAsync() {
     browser = await ChromeSession.createAsync(await dynamicPortAsync());
     await browser.navigateAsync(`http://127.0.0.1:${server.port}`);
     await browser.installDiagnosticsAsync();
-    const initial = await browser.waitForStateAsync((state) => state.nodes.length === 2);
+    const initial = await browser.waitForStateAsync((state) => state.nodes.length === 4);
+    await browser.assertVisibleOffscreenEdgeAsync();
     await browser.assertPathAnchorsAsync(
       '[data-testid="flow-port-source-out"]',
       '[data-testid="flow-port-target-in"]',
@@ -380,6 +381,26 @@ class ChromeSession {
       await this.evaluateAsync('new Promise((resolve) => requestAnimationFrame(resolve))');
     }
     throw new Error(`Edge did not use measured port centers: ${JSON.stringify(last)}`);
+  }
+  /*** Require a virtualized edge to cross the visible viewport before either endpoint mounts. */
+  async assertVisibleOffscreenEdgeAsync() {
+    const visible = await this.evaluateAsync<boolean>(
+      `(() => {
+        const path = document.querySelector('[data-testid="flow-edge-offscreen-crossing"]');
+        const viewport = document.querySelector('[data-testid="flow-canvas-viewport"]');
+        if (!(path instanceof SVGPathElement) || !(viewport instanceof HTMLElement)) return false;
+        const length = path.getTotalLength();
+        if (!Number.isFinite(length) || length <= 0) return false;
+        const point = path.getPointAtLength(length / 2);
+        const svg = path.ownerSVGElement?.getBoundingClientRect();
+        const bounds = viewport.getBoundingClientRect();
+        if (!svg) return false;
+        const x = svg.x + point.x;
+        const y = svg.y + point.y;
+        return x >= bounds.x && x <= bounds.right && y >= bounds.y && y <= bounds.bottom;
+      })()`,
+    );
+    assert(visible, 'Virtualized offscreen endpoints did not render an edge through the viewport.');
   }
   async screenshotAsync(path: string) {
     mkdirSync(resolve(path, '..'), { recursive: true });

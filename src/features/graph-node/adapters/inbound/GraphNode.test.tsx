@@ -38,6 +38,13 @@ test('renders composed ZORA content without ports', async () => {
   expect(markup).not.toContain('Connect');
 });
 
+test('renders arbitrary children without the default title anatomy', async () => {
+  const markup = await renderNode({ children: <span>fully-composed-node</span> });
+
+  expect(markup).toContain('fully-composed-node');
+  expect(markup).not.toContain('role="button"');
+});
+
 test('renders optional ports that stay controlled by the host', async () => {
   const markup = await renderNode({
     ports: [

@@ -38,6 +38,18 @@ const initialNodes = [
     position: { x: 420, y: 160 },
     title: 'Target',
   },
+  {
+    id: 'offscreen-source',
+    ports: [{ direction: 'output' as const, id: 'out', label: 'Offscreen output' }],
+    position: { x: -600, y: 220 },
+    title: 'Offscreen source',
+  },
+  {
+    id: 'offscreen-target',
+    ports: [{ direction: 'input' as const, id: 'in', label: 'Offscreen input' }],
+    position: { x: 1200, y: 220 },
+    title: 'Offscreen target',
+  },
 ];
 
 /*** Host the public FlowCanvas boundary with caller-owned state for Chromium acceptance. */
@@ -53,6 +65,11 @@ function FlowCanvasChromiumAcceptance() {
       id: 'source-target',
       source: { nodeId: 'source', portId: 'out' },
       target: { nodeId: 'target', portId: 'in' },
+    },
+    {
+      id: 'offscreen-crossing',
+      source: { nodeId: 'offscreen-source', portId: 'out' },
+      target: { nodeId: 'offscreen-target', portId: 'in' },
     },
   ]);
   const [events, setEvents] = useState<readonly string[]>([]);

@@ -149,6 +149,53 @@ test('reconciles the published viewport with late native animation frames after 
   }
 });
 
+test('positions a controlled initial viewport without publishing a synthetic pan', async () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const published: GridViewport[] = [];
+
+  try {
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        root.render(
+          <GridView
+            contentHeight={1000}
+            contentWidth={1000}
+            height={100}
+            items={[]}
+            renderItem={() => null}
+            testID="grid"
+            viewport={{
+              height: 100,
+              offsetX: 120,
+              offsetY: 240,
+              pixelsPerUnitX: 1,
+              pixelsPerUnitY: 1,
+              width: 100,
+            }}
+            viewportConstraints={{ world: { height: 1000, width: 1000, x: 0, y: 0 } }}
+            width={100}
+            onViewportChange={(next) => published.push(next)}
+          />,
+        );
+      }),
+    );
+    expect(nativeRequests).toEqual([
+      ['x', 120, false],
+      ['y', 240, false],
+    ]);
+    expect(published).toEqual([]);
+  } finally {
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        root.unmount();
+      }),
+    );
+    host.remove();
+  }
+});
+
 /*** Delivers one physical native scroll frame through the mounted GridView boundary. */
 async function dispatchNativeScrollAsync(
   testID: string,
