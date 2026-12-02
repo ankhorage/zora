@@ -120,3 +120,41 @@ test('projects the same Runtime children through host-owned compact pane state',
   expect(markup).toContain('data-scroll="workspace-detail"');
   expect(markup).not.toContain('data-scroll="workspace-master"');
 });
+
+test('renders non-scrolling bounded panes when masterScroll and detailScroll are false', () => {
+  runtimeEnvironment.breakpoint = 'md';
+  const markup = renderWorkspace({
+    ...workspaceNode,
+    children: [
+      {
+        ...workspaceNode.children[0],
+        props: { ...workspaceNode.children[0].props, masterScroll: false, detailScroll: false },
+      },
+    ],
+  });
+
+  expect(markup).toContain('Master content');
+  expect(markup).toContain('Detail content');
+  expect(markup).not.toContain('data-scroll="workspace-master"');
+  expect(markup).not.toContain('data-scroll="workspace-detail"');
+  expect(markup).toContain('data-view="workspace-master"');
+  expect(markup).toContain('data-view="workspace-detail"');
+});
+
+test('keeps the compact detail pane bounded without scrolling', () => {
+  runtimeEnvironment.breakpoint = 'base';
+  const markup = renderWorkspace({
+    ...workspaceNode,
+    children: [
+      {
+        ...workspaceNode.children[0],
+        props: { ...workspaceNode.children[0].props, activePane: 'detail', detailScroll: false },
+      },
+    ],
+  });
+
+  expect(markup).not.toContain('Master content');
+  expect(markup).toContain('Detail content');
+  expect(markup).toContain('data-view="workspace-detail"');
+  expect(markup).not.toContain('data-scroll="workspace-detail"');
+});
