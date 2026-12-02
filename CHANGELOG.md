@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.7.0
+
+### Minor Changes
+
+- 20dfe81: Add `masterScroll` and `detailScroll` to `MasterDetail` so panes can opt out of scrolling and host bounded content that owns its own scrolling.
+
 ## 28.6.11
 
 ### Patch Changes

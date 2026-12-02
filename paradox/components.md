@@ -2475,8 +2475,10 @@ Export paths: `src/index.ts`
 | activePane | `MasterDetailActivePane \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
 | desktopMode | `MasterDetailDesktopMode \| undefined` | no | — |  |
+| detailScroll | `boolean \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
+| masterScroll | `boolean \| undefined` | no | — |  |
 | masterWidth | `MasterDetailMasterWidth \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
