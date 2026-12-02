@@ -217,8 +217,10 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.ankh === undefined ? 1 : 0)"; then
             if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
               bun ./dist/cli/bin/repository.js package sync .
+              bun ./dist/cli/bin/repository.js package sync .
               bun ./dist/cli/bin/repository.js package status .
             else
+              bun ./node_modules/.bin/ankhorage-repository package sync .
               bun ./node_modules/.bin/ankhorage-repository package sync .
               bun ./node_modules/.bin/ankhorage-repository package status .
             fi
@@ -231,7 +233,7 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
             bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.26 validate . --enforce-repository-metadata
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.28 validate . --enforce-repository-metadata
           fi
 
       - name: Determine immutable pre-publish release intent
