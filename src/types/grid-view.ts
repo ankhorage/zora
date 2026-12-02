@@ -124,6 +124,8 @@ export interface GridScrollSync {
   readonly isCurrent: (position: GridScrollPosition) => boolean;
   /** Moves native scrolling to a viewport-derived position. */
   readonly request: (position: GridScrollPosition, animated: boolean) => void;
+  /** Restores one native axis after a descendant gesture displaced it without publishing a pan. */
+  readonly restore: (axis: GridScrollAxis, offset: number, target: number) => void;
   /** Routes one native scroll event. */
   readonly scrolled: (axis: GridScrollAxis, offset: number) => void;
   /** Hands an axis to the user, adopting the native offset at the start of their drag. */

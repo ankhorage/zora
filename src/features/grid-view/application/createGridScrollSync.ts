@@ -121,6 +121,19 @@ export function createGridScrollSync({
       }
       position = next;
     },
+    restore: (axis, offset, target) => {
+      release(axis);
+      echoTails.delete(axis);
+      position = withAxis(position, axis, offset);
+      if (isSameOffset(offset, target)) return;
+      pending.set(axis, {
+        animated: false,
+        expiresAt: now() + IMMEDIATE_SCROLL_WINDOW_MS,
+        target,
+      });
+      scrollTo(axis, target, false);
+      position = withAxis(position, axis, target);
+    },
     scrolled,
     dragBegan: (axis, offset) => {
       const hadTail = echoTails.delete(axis);

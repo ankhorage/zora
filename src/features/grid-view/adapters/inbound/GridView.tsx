@@ -93,16 +93,6 @@ export function GridView({
     [constraints, height, sourceViewport, width],
   );
   const viewportRef = React.useRef(viewport);
-  const restoreNativeScrollPosition = React.useCallback(
-    (axis?: GridScrollAxis) => {
-      const position = createScrollMapping(viewportRef.current, constraints);
-      if (axis !== 'y')
-        horizontalScrollRef.current?.scrollTo({ animated: false, x: position.horizontal.position });
-      if (axis !== 'x')
-        verticalScrollRef.current?.scrollTo({ animated: false, y: position.vertical.position });
-    },
-    [constraints],
-  );
   const visibleItems = React.useMemo(
     () => getVisibleGridItems(items, viewport, overscanPixels),
     [items, overscanPixels, viewport],
@@ -189,7 +179,12 @@ export function GridView({
   /** Routes native scroll events to the arbiter unless a pinch or an item gesture owns the scroll. */
   const handleNativeScroll = (axis: GridScrollAxis, offset: number) => {
     if (scrollLock.isActive?.()) {
-      restoreNativeScrollPosition(axis);
+      const mapping = createScrollMapping(viewportRef.current, constraints);
+      scrollSyncRef.current?.restore(
+        axis,
+        offset,
+        axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
+      );
       return;
     }
     if (!pinchGestureRef.current) scrollSyncRef.current?.scrolled(axis, offset);
