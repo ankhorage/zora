@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.7.4
+
+### Patch Changes
+
+- 99bf9ce: Render the React Native Web stylesheet with hydration-stable markup while preserving live rule insertion.
+
 ## 28.7.3
 
 ### Patch Changes
