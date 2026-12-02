@@ -54,6 +54,9 @@ export function Carousel({
     initialSlide ? new Set([initialSlide.key]) : new Set(),
   );
   const [readySlideKeys, setReadySlideKeys] = React.useState<ReadonlySet<string>>(() => new Set());
+  const [completedSlideKeys, setCompletedSlideKeys] = React.useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
   const {
     activeIndex,
     controlledWithoutHandler,
@@ -100,13 +103,17 @@ export function Carousel({
   }, [activeSlideKey, nextSlideKey, readySlideKeys]);
 
   // Stable identity: layers run animations from effects, so a changing callback would restart them.
-  const completeTransition = React.useCallback((completedSlideKey: string) => {
+  const completeTransition = React.useCallback((completedSlideKey: string, immediate: boolean) => {
     const {
       activeSlideKey: currentKey,
       nextSlideKey: currentNextKey,
       readySlideKeys: ready,
     } = transitionStateRef.current;
     if (!currentKey || completedSlideKey !== currentKey) return;
+    if (!immediate && !ready.has(currentKey)) {
+      setCompletedSlideKeys((current) => ensureMountedSlide(current, currentKey));
+      return;
+    }
     const transitionRetentionKeys = [currentKey, currentNextKey].filter(
       (slideKey): slideKey is string => slideKey !== undefined,
     );
@@ -118,7 +125,22 @@ export function Carousel({
           ),
         ),
     );
+    setCompletedSlideKeys((current) => {
+      if (!current.has(currentKey)) return current;
+      return new Set([...current].filter((slideKey) => slideKey !== currentKey));
+    });
   }, []);
+
+  React.useLayoutEffect(() => {
+    if (
+      !activeSlideKey ||
+      !completedSlideKeys.has(activeSlideKey) ||
+      !readySlideKeys.has(activeSlideKey)
+    ) {
+      return;
+    }
+    completeTransition(activeSlideKey, false);
+  }, [activeSlideKey, completedSlideKeys, completeTransition, readySlideKeys]);
 
   if (slides.length === 0) return null;
 
@@ -204,7 +226,7 @@ interface CarouselLayerProps {
   readonly imageStyle: CarouselProps['imageStyle'];
   readonly initialScale?: CarouselProps['initialScale'];
   readonly onImageLoad: () => void;
-  readonly onTransitionComplete: (slideKey: string) => void;
+  readonly onTransitionComplete: (slideKey: string, immediate: boolean) => void;
   readonly renderImage: CarouselProps['renderImage'];
   readonly resizeMode: CarouselProps['resizeMode'];
   readonly slide: CarouselSlide;
@@ -261,7 +283,7 @@ function CarouselLayer({
       opacity.setValue(active ? 1 : 0);
       scale.setValue(1);
       offset.setValue(0);
-      if (active) onTransitionComplete(slide.key);
+      if (active) onTransitionComplete(slide.key, true);
       return;
     }
     if (transition === 'slide') {
@@ -284,7 +306,7 @@ function CarouselLayer({
           useNativeDriver: true,
         }),
       ]).start(({ finished }) => {
-        if (active && finished) onTransitionComplete(slide.key);
+        if (active && finished) onTransitionComplete(slide.key, false);
       });
     } else if (active) {
       opacity.setValue(0);
@@ -303,7 +325,7 @@ function CarouselLayer({
           useNativeDriver: true,
         }),
       ]).start(({ finished }) => {
-        if (finished) onTransitionComplete(slide.key);
+        if (finished) onTransitionComplete(slide.key, false);
       });
     } else {
       Animated.timing(opacity, {

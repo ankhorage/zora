@@ -7,6 +7,7 @@ import { Surface } from '../../../../surface/public';
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
 import { SelectField } from '../../composition/SelectField';
 import { SelectOptionRow } from '../../composition/SelectOptionRow';
+import { SelectOptionsList } from '../../composition/SelectOptionsList';
 import { SelectSearchInput } from '../../composition/SelectSearchInput';
 import { SelectTrigger } from '../../composition/SelectTrigger';
 import { useSelectController } from '../../composition/useSelectController';
@@ -53,16 +54,18 @@ function SelectInner<TValue extends string = string>({
         <Surface variant="raised">
           <View gap="xs" p="xs">
             <SelectSearchInput onSearchChange={search} props={props} searchValue={searchValue} />
-            {visibleOptions.map((option) => (
-              <SelectOptionRow
-                interactionPolicy={interactionPolicy}
-                key={option.value}
-                onSelect={selectAndClose}
-                option={option}
-                selected={value === option.value}
-                testID={testID}
-              />
-            ))}
+            <SelectOptionsList searchable={props.searchable}>
+              {visibleOptions.map((option) => (
+                <SelectOptionRow
+                  interactionPolicy={interactionPolicy}
+                  key={option.value}
+                  onSelect={selectAndClose}
+                  option={option}
+                  selected={value === option.value}
+                  testID={testID}
+                />
+              ))}
+            </SelectOptionsList>
           </View>
         </Surface>
       </Popover>
