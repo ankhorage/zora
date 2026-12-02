@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.6.5
+
+### Patch Changes
+
+- 3fd03a2: Update dependencies: `@ankhorage/reader`.
+
 ## 28.6.4
 
 ### Patch Changes
