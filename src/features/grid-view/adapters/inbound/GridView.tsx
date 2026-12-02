@@ -342,6 +342,7 @@ export function GridView({
     >
       <NativeScrollView
         ref={horizontalScrollRef}
+        disableScrollViewPanResponder
         testID={testID ? `${testID}-horizontal-scroll` : undefined}
         horizontal
         scrollEnabled={viewportInteractive && !isPinching}
@@ -358,6 +359,7 @@ export function GridView({
       >
         <NativeScrollView
           ref={verticalScrollRef}
+          disableScrollViewPanResponder
           testID={testID ? `${testID}-vertical-scroll` : undefined}
           scrollEnabled={viewportInteractive && !isPinching}
           scrollEventThrottle={16}
