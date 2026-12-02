@@ -1,7 +1,16 @@
 import { strict as assert } from 'node:assert';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-color-picker-chromium-'));
@@ -22,6 +31,7 @@ async function testPackedColorPickerChromiumAsync() {
   const packageRoot = join(temporaryRoot, 'package');
   const consumerRoot = join(temporaryRoot, 'consumer');
   createIsolatedPackageSource();
+  const candidateDependencies = readCandidateDependencies(packageSourceRoot);
   mkdirSync(packageRoot);
   mkdirSync(consumerRoot);
   run(['bun', 'install', '--frozen-lockfile'], packageSourceRoot, {
@@ -30,11 +40,12 @@ async function testPackedColorPickerChromiumAsync() {
   });
   run(['bun', 'run', 'build'], packageSourceRoot);
   const tarball = pack(packageRoot, packageSourceRoot);
-  writeConsumer(consumerRoot, tarball);
+  writeConsumer(consumerRoot, tarball, candidateDependencies);
   run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
     TMPDIR: temporaryRoot,
   });
+  assertSharedOwnerIdentities(consumerRoot);
   const build = await Bun.build({
     entrypoints: [join(consumerRoot, 'app.tsx')],
     format: 'esm',
@@ -120,6 +131,17 @@ async function exerciseColorPickerAsync(browser: Chrome, port: number, mode: 'da
   await browser.captureScreenshotAsync(resolveScreenshotPath('grid', mode));
   await browser.clickAsync('[aria-label="Copy color hex value"]');
   await browser.waitAsync(`document.body.textContent?.includes('Color hex copied.') === true`);
+  const clipboardState = await browser.evaluateAsync(`window.colorAcceptance.read()`);
+  assert.equal(
+    clipboardState.clipboard,
+    '#2563eb',
+    'The clipboard writer did not receive the color HEX.',
+  );
+  assert.equal(
+    clipboardState.clipboardWrites,
+    1,
+    'The clipboard writer was not invoked exactly once.',
+  );
   await browser.clickAsync('[role="button"]', 0.5, 0.5, 'Jewel · Neutral Light');
   await browser.waitAsync(`document.body.textContent?.includes('Jewel · Neutral Dark') === true`);
   assert.equal(
@@ -183,6 +205,43 @@ function createIsolatedPackageSource(): void {
   });
 }
 
+/*** Read the candidate's declared owner dependency ranges for the packed consumer. */
+function readCandidateDependencies(root: string): Readonly<Record<string, string>> {
+  const packageJson = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+    readonly dependencies?: Readonly<Record<string, unknown>>;
+  };
+  const dependencies = packageJson.dependencies;
+  if (!dependencies) throw new Error('Expected the ZORA candidate to declare dependencies.');
+  const ownerDependencies = ['@ankhorage/runtime', '@ankhorage/surface'].map((dependency) => {
+    const version = dependencies[dependency];
+    if (typeof version !== 'string')
+      throw new Error(`Expected the ZORA candidate to declare ${dependency}.`);
+    return [dependency, version] as const;
+  });
+  return Object.fromEntries(ownerDependencies);
+}
+
+/*** Confirm ZORA and its packed consumer resolve the same published owner package identities. */
+function assertSharedOwnerIdentities(root: string): void {
+  const consumerRequire = createRequire(join(root, 'package.json'));
+  const zoraPackage = consumerRequire.resolve('@ankhorage/zora/package.json');
+  const zoraRequire = createRequire(zoraPackage);
+  for (const dependency of ['@ankhorage/runtime', '@ankhorage/surface']) {
+    const consumerPackage = consumerRequire.resolve(`${dependency}/package.json`);
+    const zoraPackage = zoraRequire.resolve(`${dependency}/package.json`);
+    assert.equal(
+      zoraPackage,
+      consumerPackage,
+      `Expected one installed ${dependency} identity for the packed consumer and ZORA.`,
+    );
+    assert.equal(
+      dirname(zoraPackage),
+      dirname(consumerPackage),
+      `Expected one installed ${dependency} package root.`,
+    );
+  }
+}
+
 function pack(packageRoot: string, packageSourceRoot: string): string {
   run(
     ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageRoot],
@@ -194,7 +253,11 @@ function pack(packageRoot: string, packageSourceRoot: string): string {
   return join(packageRoot, tarballs[0] as string);
 }
 
-function writeConsumer(root: string, tarball: string): void {
+function writeConsumer(
+  root: string,
+  tarball: string,
+  candidateDependencies: Readonly<Record<string, string>>,
+): void {
   writeFileSync(
     join(root, 'package.json'),
     JSON.stringify({
@@ -203,8 +266,7 @@ function writeConsumer(root: string, tarball: string): void {
       type: 'module',
       dependencies: {
         '@ankhorage/zora': `file:${tarball}`,
-        '@ankhorage/runtime': '5.8.0',
-        '@ankhorage/surface': '9.8.8',
+        ...candidateDependencies,
         react: '19.2.3',
         'react-dom': '19.2.3',
         'react-native': '0.86.3',
@@ -215,7 +277,7 @@ function writeConsumer(root: string, tarball: string): void {
   );
   writeFileSync(
     join(root, 'app.tsx'),
-    `import React from 'react'; import { createRoot } from 'react-dom/client'; import { ClipboardWriterProvider } from '@ankhorage/runtime'; import { Popover } from '@ankhorage/surface/web'; import { ColorPicker } from '@ankhorage/zora/web/color-picker'; import { Dialog } from '@ankhorage/zora/web/dialog'; import { Select } from '@ankhorage/zora/web/select'; import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider'; import { ZoraProvider } from '@ankhorage/zora/web/runtime'; const CSSGradientRenderer=({children,colors,end={x:0,y:1},start={x:0,y:0},style})=>{const angle=Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI+90;return <div data-testid="css-gradient-renderer" style={{...style,backgroundImage:'linear-gradient('+angle+'deg, '+colors.join(', ')+')'}}>{children}</div>}; const tones=[{id:'jewel-on-neutral-light',accent:'Jewel',accentTarget:{lightness:.53,chroma:.18}},{id:'jewel-on-neutral-dark',accent:'Jewel',accentTarget:{lightness:.45,chroma:.16}},{id:'earthy-on-neutral-light',accent:'Earthy',accentTarget:{lightness:.58,chroma:.12}},{id:'earthy-on-neutral-dark',accent:'Earthy',accentTarget:{lightness:.42,chroma:.1}}]; const options=Array.from({length:25},(_,index)=>({label:'Option '+index,value:'option-'+index})); function App(){const params=new URLSearchParams(window.location.search);const mode=params.get('mode')==='light'?'light':'dark';const nested=params.get('nested');const [value,setValue]=React.useState({primaryColor:'#2563eb',harmony:'triadic',tone:'jewel-on-neutral-light'});const [activeTab,setActiveTab]=React.useState('grid');const [gridChanges,setGridChanges]=React.useState(0);const [wheelChanges,setWheelChanges]=React.useState(0);const [dialogValue,setDialogValue]=React.useState('option-0');const [popoverValue,setPopoverValue]=React.useState('option-0');const [clipboard,setClipboard]=React.useState('');const picker=<ColorPicker activeTab={activeTab} infoLine={activeTab==='grid'?'Grid preset: Default from config':'Triadic: 3 linked points'} onActiveTabChange={setActiveTab} onDismiss={()=>undefined} onValueChange={(next)=>{setValue(next);setGridChanges((count)=>activeTab==='grid'?count+1:count);setWheelChanges((count)=>activeTab==='wheel'?count+1:count)}} primaryColor={value.primaryColor} harmony={value.harmony} tone={value.tone} tones={tones} tabs={['grid','wheel']} width={${HOST_WIDTH}}/>;const overlays=nested==='dialog'?<Dialog onDismiss={()=>undefined} testID="dialog" title="Dialog" visible><Select options={options} onValueChange={setDialogValue} testID="dialog-select" value={dialogValue}/></Dialog>:nested==='popover'?<Popover defaultOpen testID="outer-popover" anchor={()=><button>Popover</button>}><div style={{height:220,overflow:'hidden',width:360}}><Select options={options} onValueChange={setPopoverValue} testID="popover-select" value={popoverValue}/></div></Popover>:null;return <ClipboardWriterProvider writer={{writeTextAsync:async(text)=>{setClipboard(text);return 'written'}}}><GradientRendererProvider renderer={CSSGradientRenderer}><ZoraProvider mode={mode}><main style={{height:${HOST_HEIGHT},width:${HOST_WIDTH}}}>{picker}</main>{overlays}<output data-testid="state">{JSON.stringify({clipboard,dialogValue,gridChanges,wheelChanges,triangle:document.querySelector('polygon')!==null})}</output></ZoraProvider></GradientRendererProvider></ClipboardWriterProvider>} const errors=[]; window.addEventListener('error',(event)=>errors.push(String(event.error))); createRoot(document.getElementById('root')).render(<App/>); window.colorAcceptance={read:()=>({...JSON.parse(document.querySelector('[data-testid="state"]')?.textContent??'{}'),errors,hydrated:true})};`,
+    `import React from 'react'; import { createRoot } from 'react-dom/client'; import { ClipboardWriterProvider } from '@ankhorage/runtime'; import { Popover } from '@ankhorage/surface/web'; import { ColorPicker } from '@ankhorage/zora/web/color-picker'; import { Dialog } from '@ankhorage/zora/web/dialog'; import { Select } from '@ankhorage/zora/web/select'; import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider'; import { ZoraProvider } from '@ankhorage/zora/web/runtime'; const CSSGradientRenderer=({children,colors,end={x:0,y:1},start={x:0,y:0},style})=>{const angle=Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI+90;return <div data-testid="css-gradient-renderer" style={{...style,backgroundImage:'linear-gradient('+angle+'deg, '+colors.join(', ')+')'}}>{children}</div>}; const tones=[{id:'jewel-on-neutral-light',accent:'Jewel',accentTarget:{lightness:.53,chroma:.18}},{id:'jewel-on-neutral-dark',accent:'Jewel',accentTarget:{lightness:.45,chroma:.16}},{id:'earthy-on-neutral-light',accent:'Earthy',accentTarget:{lightness:.58,chroma:.12}},{id:'earthy-on-neutral-dark',accent:'Earthy',accentTarget:{lightness:.42,chroma:.1}}]; const options=Array.from({length:25},(_,index)=>({label:'Option '+index,value:'option-'+index})); function App(){const params=new URLSearchParams(window.location.search);const mode=params.get('mode')==='light'?'light':'dark';const nested=params.get('nested');const [value,setValue]=React.useState({primaryColor:'#2563eb',harmony:'triadic',tone:'jewel-on-neutral-light'});const [activeTab,setActiveTab]=React.useState('grid');const [gridChanges,setGridChanges]=React.useState(0);const [wheelChanges,setWheelChanges]=React.useState(0);const [dialogValue,setDialogValue]=React.useState('option-0');const [popoverValue,setPopoverValue]=React.useState('option-0');const [clipboard,setClipboard]=React.useState('');const [clipboardWrites,setClipboardWrites]=React.useState(0);const picker=<ColorPicker activeTab={activeTab} infoLine={activeTab==='grid'?'Grid preset: Default from config':'Triadic: 3 linked points'} onActiveTabChange={setActiveTab} onDismiss={()=>undefined} onValueChange={(next)=>{setValue(next);setGridChanges((count)=>activeTab==='grid'?count+1:count);setWheelChanges((count)=>activeTab==='wheel'?count+1:count)}} primaryColor={value.primaryColor} harmony={value.harmony} tone={value.tone} tones={tones} tabs={['grid','wheel']} width={${HOST_WIDTH}}/>;const overlays=nested==='dialog'?<Dialog onDismiss={()=>undefined} testID="dialog" title="Dialog" visible><Select options={options} onValueChange={setDialogValue} testID="dialog-select" value={dialogValue}/></Dialog>:nested==='popover'?<Popover defaultOpen testID="outer-popover" anchor={()=><button>Popover</button>}><div style={{height:220,overflow:'hidden',width:360}}><Select options={options} onValueChange={setPopoverValue} testID="popover-select" value={popoverValue}/></div></Popover>:null;return <ClipboardWriterProvider writer={{writeTextAsync:async(text)=>{setClipboard(text);setClipboardWrites((count)=>count+1);return 'written'}}}><GradientRendererProvider renderer={CSSGradientRenderer}><ZoraProvider mode={mode}><main style={{height:${HOST_HEIGHT},width:${HOST_WIDTH}}}>{picker}</main>{overlays}<output data-testid="state">{JSON.stringify({clipboard,clipboardWrites,dialogValue,gridChanges,wheelChanges,triangle:document.querySelector('polygon')!==null})}</output></ZoraProvider></GradientRendererProvider></ClipboardWriterProvider>} const errors=[]; window.addEventListener('error',(event)=>errors.push(String(event.error))); createRoot(document.getElementById('root')).render(<App/>); window.colorAcceptance={read:()=>({...JSON.parse(document.querySelector('[data-testid="state"]')?.textContent??'{}'),errors,hydrated:true})};`,
   );
 }
 
