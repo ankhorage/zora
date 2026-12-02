@@ -18,12 +18,14 @@ function MasterDetailInner({
   desktopMode = 'split',
   children,
   masterWidth = 30,
+  masterScroll = true,
+  detailScroll = true,
   testID,
 }: MasterDetailProps) {
   const presentation = resolveMasterDetailPresentation(useBreakpoint(), activePane, desktopMode);
   const [master, detail] = React.Children.toArray(children);
-  const masterPane = <MasterPane master={master} testID={testID} />;
-  const detailPane = <DetailPane detail={detail} testID={testID} />;
+  const masterPane = <MasterPane master={master} scroll={masterScroll} testID={testID} />;
+  const detailPane = <DetailPane detail={detail} scroll={detailScroll} testID={testID} />;
 
   if (presentation === 'master') return masterPane;
   if (presentation === 'detail') return detailPane;
@@ -40,36 +42,49 @@ function MasterDetailInner({
   );
 }
 
-/*** Provides the independently bounded master-list scroll region. */
+/*** Provides the independently bounded master pane, scrolling unless the host owns its scrolling. */
 function MasterPane({
   master,
+  scroll,
   testID,
-}: Pick<MasterDetailProps, 'testID'> & { master?: React.ReactNode }) {
+}: Pick<MasterDetailProps, 'testID'> & { master?: React.ReactNode; scroll: boolean }) {
   return (
-    <ScrollView
-      flex={1}
-      minHeight={0}
-      minWidth={0}
-      testID={testID ? `${testID}-master` : undefined}
-    >
+    <PaneRegion scroll={scroll} testID={testID ? `${testID}-master` : undefined}>
       {master}
-    </ScrollView>
+    </PaneRegion>
   );
 }
 
-/*** Provides the independently bounded detail scroll region. */
+/*** Provides the independently bounded detail pane, scrolling unless the host owns its scrolling. */
 function DetailPane({
   detail,
+  scroll,
   testID,
-}: Pick<MasterDetailProps, 'testID'> & { detail?: React.ReactNode }) {
+}: Pick<MasterDetailProps, 'testID'> & { detail?: React.ReactNode; scroll: boolean }) {
   return (
-    <ScrollView
-      flex={1}
-      minHeight={0}
-      minWidth={0}
-      testID={testID ? `${testID}-detail` : undefined}
-    >
+    <PaneRegion scroll={scroll} testID={testID ? `${testID}-detail` : undefined}>
       {detail}
+    </PaneRegion>
+  );
+}
+
+/*** Fills the available area with a scroll region, or a bounded flex container when not scrolling. */
+function PaneRegion({
+  children,
+  scroll,
+  testID,
+}: React.PropsWithChildren<{ scroll: boolean; testID?: string }>) {
+  if (!scroll) {
+    return (
+      <View flex={1} minHeight={0} minWidth={0} testID={testID}>
+        {children}
+      </View>
+    );
+  }
+
+  return (
+    <ScrollView flex={1} minHeight={0} minWidth={0} testID={testID}>
+      {children}
     </ScrollView>
   );
 }

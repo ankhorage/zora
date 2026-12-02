@@ -18401,6 +18401,13 @@
         "description": null
       },
       {
+        "name": "detailScroll",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "interactionPolicy",
         "kind": "property",
         "type": "InteractionPolicy | undefined",
@@ -18409,6 +18416,13 @@
       },
       {
         "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "masterScroll",
         "kind": "property",
         "type": "boolean | undefined",
         "required": false,

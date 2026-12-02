@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.6.9",
+      "value": "v28.7.1",
       "color": "cb3837"
     },
     {
@@ -28340,6 +28340,13 @@
           "description": null
         },
         {
+          "name": "detailScroll",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "interactionPolicy",
           "kind": "property",
           "type": "InteractionPolicy | undefined",
@@ -28348,6 +28355,13 @@
         },
         {
           "name": "inverted",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "masterScroll",
           "kind": "property",
           "type": "boolean | undefined",
           "required": false,
@@ -59213,6 +59227,12 @@
           "description": null
         },
         {
+          "name": "detailScroll",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "interactionPolicy",
           "type": "InteractionPolicy | undefined",
           "required": false,
@@ -59220,6 +59240,12 @@
         },
         {
           "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "masterScroll",
           "type": "boolean | undefined",
           "required": false,
           "description": null
@@ -76421,23 +76447,34 @@
     },
     {
       "name": "MasterPane",
-      "description": "Provides the independently bounded master-list scroll region.",
+      "description": "Provides the independently bounded master pane, scrolling unless the host owns its scrolling.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/master-detail/adapters/inbound/MasterDetail.tsx",
-        "line": 44,
+        "line": 46,
         "column": 1
       }
     },
     {
       "name": "DetailPane",
-      "description": "Provides the independently bounded detail scroll region.",
+      "description": "Provides the independently bounded detail pane, scrolling unless the host owns its scrolling.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/master-detail/adapters/inbound/MasterDetail.tsx",
-        "line": 61,
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "PaneRegion",
+      "description": "Fills the available area with a scroll region, or a bounded flex container when not scrolling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/master-detail/adapters/inbound/MasterDetail.tsx",
+        "line": 72,
         "column": 1
       }
     },

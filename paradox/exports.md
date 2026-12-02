@@ -4472,8 +4472,10 @@ Source: `src/types/master-detail.ts:19:1`
 | activePane | property | `MasterDetailActivePane \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | desktopMode | property | `MasterDetailDesktopMode \| undefined` | no |  |
+| detailScroll | property | `boolean \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
+| masterScroll | property | `boolean \| undefined` | no |  |
 | masterWidth | property | `MasterDetailMasterWidth \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |

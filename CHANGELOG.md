@@ -1,5 +1,30 @@
 # Changelog
 
+## 28.7.1
+
+### Patch Changes
+
+- 321e4b2: Update dependencies: `@ankhorage/surface`.
+
+## 28.7.0
+
+### Minor Changes
+
+- 20dfe81: Add `masterScroll` and `detailScroll` to `MasterDetail` so panes can opt out of scrolling and host bounded content that owns its own scrolling.
+
+## 28.6.11
+
+### Patch Changes
+
+- c42f183: Update dependencies: `@ankhorage/runtime`, `@ankhorage/surface`.
+
+## 28.6.10
+
+### Patch Changes
+
+- b3575e1: Fix the `metadata` entrypoint and its runtime import graph for native Node ESM consumers.
+- 66b2316: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`.
+
 ## 28.6.9
 
 ### Patch Changes
