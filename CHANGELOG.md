@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.8.0
+
+### Minor Changes
+
+- 3daadc0: Add a controlled Runtime authoring overlay for generic rendered-node selection and highlighting.
+
 ## 28.7.4
 
 ### Patch Changes

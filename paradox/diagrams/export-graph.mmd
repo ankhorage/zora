@@ -451,6 +451,7 @@ graph LR
   module_src_features_section_public_ts["src/features/section/public.ts"]
   module_src_features_section_screenSectionMeta_ts["src/features/section/screenSectionMeta.ts"]
   module_src_features_section_sectionHeaderMeta_ts["src/features/section/sectionHeaderMeta.ts"]
+  module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx["src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx"]
   module_src_features_selection_adapters_inbound_SelectableItem_tsx["src/features/selection/adapters/inbound/SelectableItem.tsx"]
   module_src_features_selection_adapters_inbound_SelectionProvider_tsx["src/features/selection/adapters/inbound/SelectionProvider.tsx"]
   module_src_features_selection_application_resolveSelectionEventIntent_ts["src/features/selection/application/resolveSelectionEventIntent.ts"]
@@ -1062,6 +1063,11 @@ graph LR
   export_createPokerTrainingTableState -.-> export_PokerTrainingTaskTableData
   export_CreatePokerTrainingTableStateOptions["CreatePokerTrainingTableStateOptions"]
   module_src_types_tabletop_ts --> export_CreatePokerTrainingTableStateOptions
+  export_createRuntimeAuthoringOverlayAdapter["createRuntimeAuthoringOverlayAdapter"]
+  module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx --> export_createRuntimeAuthoringOverlayAdapter
+  export_createRuntimeAuthoringOverlayAdapter -.-> export_CreateRuntimeAuthoringOverlayAdapterOptions
+  export_CreateRuntimeAuthoringOverlayAdapterOptions["CreateRuntimeAuthoringOverlayAdapterOptions"]
+  module_src_types_selection_ts --> export_CreateRuntimeAuthoringOverlayAdapterOptions
   export_createTabletopColorScheme["createTabletopColorScheme"]
   module_src_features_tabletop_utils_createTabletopColorScheme_ts --> export_createTabletopColorScheme
   export_createTabletopColorScheme -.-> export_TabletopColorScheme
@@ -1738,6 +1744,11 @@ graph LR
   export_RichTextProps["RichTextProps"]
   module_src_types_rich_text_ts --> export_RichTextProps
   export_RichTextProps -.-> export_ZoraThemeMode
+  export_RuntimeAuthoringOverlay["RuntimeAuthoringOverlay"]
+  module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx --> export_RuntimeAuthoringOverlay
+  export_RuntimeAuthoringOverlay -.-> export_RuntimeAuthoringOverlayProps
+  export_RuntimeAuthoringOverlayProps["RuntimeAuthoringOverlayProps"]
+  module_src_types_selection_ts --> export_RuntimeAuthoringOverlayProps
   export_ScanOverlay["ScanOverlay"]
   module_src_features_scanner_adapters_inbound_ScanOverlay_tsx --> export_ScanOverlay
   export_ScanOverlayProps["ScanOverlayProps"]

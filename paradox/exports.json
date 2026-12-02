@@ -8984,6 +8984,74 @@
     "structuredRows": []
   },
   {
+    "name": "createRuntimeAuthoringOverlayAdapter",
+    "title": null,
+    "description": "Creates ZORA's visual and input adapter for Runtime's generic authoring-overlay hook.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
+      "line": 36,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CreateRuntimeAuthoringOverlayAdapterOptions"
+    ],
+    "signatures": [
+      {
+        "label": "({\n  mode,\n}: CreateRuntimeAuthoringOverlayAdapterOptions) => RuntimeAuthoringOverlayAdapter",
+        "parameters": [
+          {
+            "name": "{\n  mode,\n}",
+            "type": "CreateRuntimeAuthoringOverlayAdapterOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "RuntimeAuthoringOverlayAdapter",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CreateRuntimeAuthoringOverlayAdapterOptions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/selection.ts",
+    "sourceLocation": {
+      "filePath": "src/types/selection.ts",
+      "line": 63,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "RuntimeAuthoringMode",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "createTabletopColorScheme",
     "title": null,
     "description": "Creates the theme-derived color palette used by tabletop primitives.\n\nUse `createTabletopColorScheme` when custom components need to align with the\nsame card, table, seat, token, and contrast-aware foreground colors as the\nbuilt-in tabletop components.",
@@ -24382,6 +24450,95 @@
     "structuredRows": []
   },
   {
+    "name": "RuntimeAuthoringOverlay",
+    "title": null,
+    "description": "Provides controlled, single-node selection to Runtime-rendered content without creating a second renderer tree.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "RuntimeAuthoringOverlayProps"
+    ],
+    "signatures": [
+      {
+        "label": "({\n  children,\n  mode,\n  onSelectionChange,\n  selectedComponentId,\n}: RuntimeAuthoringOverlayProps) => React.JSX.Element",
+        "parameters": [
+          {
+            "name": "{\n  children,\n  mode,\n  onSelectionChange,\n  selectedComponentId,\n}",
+            "type": "RuntimeAuthoringOverlayProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "React.JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "RuntimeAuthoringOverlayProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/selection.ts",
+    "sourceLocation": {
+      "filePath": "src/types/selection.ts",
+      "line": 55,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "children",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "RuntimeAuthoringMode",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "onSelectionChange",
+        "kind": "property",
+        "type": "((componentId: string | undefined) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectedComponentId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ScanOverlay",
     "title": null,
     "description": "Camera-agnostic scan frame overlay for barcode and QR scanning flows.\n\n`ScanOverlay` intentionally renders no native camera. Apps provide camera\ncapability separately while ZORA owns the visible scan affordance.",
@@ -26492,7 +26649,7 @@
     "modulePath": "src/types/selection.ts",
     "sourceLocation": {
       "filePath": "src/types/selection.ts",
-      "line": 45,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -26582,7 +26739,7 @@
     "modulePath": "src/types/selection.ts",
     "sourceLocation": {
       "filePath": "src/types/selection.ts",
-      "line": 34,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -26686,7 +26843,7 @@
     "modulePath": "src/types/selection.ts",
     "sourceLocation": {
       "filePath": "src/types/selection.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -26746,7 +26903,7 @@
     "modulePath": "src/types/selection.ts",
     "sourceLocation": {
       "filePath": "src/types/selection.ts",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -26820,7 +26977,7 @@
     "modulePath": "src/types/selection.ts",
     "sourceLocation": {
       "filePath": "src/types/selection.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -34852,7 +35009,7 @@
     "modulePath": "src/types/selection.ts",
     "sourceLocation": {
       "filePath": "src/types/selection.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [

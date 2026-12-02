@@ -2217,6 +2217,36 @@ Source: `src/types/tabletop.ts:121:1`
 | --- | --- | --- | --- | --- |
 | defaultStackBigBlinds | property | `number \| undefined` | no |  |
 
+## createRuntimeAuthoringOverlayAdapter
+
+Kind: `function`
+Module: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx`
+Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:36:1`
+
+Creates ZORA's visual and input adapter for Runtime's generic authoring-overlay hook.
+
+### Signatures
+
+- `({
+  mode,
+}: CreateRuntimeAuthoringOverlayAdapterOptions) => RuntimeAuthoringOverlayAdapter`
+  - {
+  mode,
+}: `CreateRuntimeAuthoringOverlayAdapterOptions`
+  - returns: `RuntimeAuthoringOverlayAdapter`
+
+## CreateRuntimeAuthoringOverlayAdapterOptions
+
+Kind: `type`
+Module: `src/types/selection.ts`
+Source: `src/types/selection.ts:63:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| mode | property | `RuntimeAuthoringMode` | yes |  |
+
 ## createTabletopColorScheme
 
 Kind: `function`
@@ -5884,6 +5914,45 @@ Source: `src/types/rich-text.ts:4:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
+## RuntimeAuthoringOverlay
+
+Kind: `function`
+Module: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx`
+Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:17:1`
+
+Provides controlled, single-node selection to Runtime-rendered content without creating a second renderer tree.
+
+### Signatures
+
+- `({
+  children,
+  mode,
+  onSelectionChange,
+  selectedComponentId,
+}: RuntimeAuthoringOverlayProps) => React.JSX.Element`
+  - {
+  children,
+  mode,
+  onSelectionChange,
+  selectedComponentId,
+}: `RuntimeAuthoringOverlayProps`
+  - returns: `React.JSX.Element`
+
+## RuntimeAuthoringOverlayProps
+
+Kind: `type`
+Module: `src/types/selection.ts`
+Source: `src/types/selection.ts:55:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| children | property | `React.ReactNode` | yes |  |
+| mode | property | `RuntimeAuthoringMode` | yes |  |
+| onSelectionChange | property | `((componentId: string \| undefined) => void) \| undefined` | no |  |
+| selectedComponentId | property | `string \| undefined` | no |  |
+
 ## ScanOverlay
 
 Kind: `value`
@@ -6279,7 +6348,7 @@ Adds selection behavior to arbitrary child content via render props.
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:45:1`
+Source: `src/types/selection.ts:46:1`
 
 ### Members
 
@@ -6299,7 +6368,7 @@ Source: `src/types/selection.ts:45:1`
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:34:1`
+Source: `src/types/selection.ts:35:1`
 
 ### Members
 
@@ -6324,7 +6393,7 @@ Source: `node_modules/@ankhorage/utility/dist/selection/types.d.ts:1:1`
 
 Kind: `unknown`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:7:1`
+Source: `src/types/selection.ts:8:1`
 
 ## SelectionProvider
 
@@ -6360,7 +6429,7 @@ Provides selection state for building selectable lists and grids.
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:11:1`
+Source: `src/types/selection.ts:12:1`
 
 ### Members
 
@@ -6378,7 +6447,7 @@ Source: `src/types/selection.ts:11:1`
 
 Kind: `unknown`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:9:1`
+Source: `src/types/selection.ts:10:1`
 
 ## SelectOption
 
@@ -8366,7 +8435,7 @@ Accesses selection state provided by `SelectionProvider`.
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:21:1`
+Source: `src/types/selection.ts:22:1`
 
 ### Members
 
