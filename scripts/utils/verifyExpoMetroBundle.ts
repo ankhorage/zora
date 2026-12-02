@@ -78,4 +78,16 @@ export async function verifyExpoMetroBundleAsync(
     bundle.includes('node_modules/@ankhorage/zora/src/features/flow/public'),
     'Metro bundle did not consume the installed packed @ankhorage/zora/flow public module.',
   );
+  assert(
+    bundle.includes('node_modules/@ankhorage/zora/src/features/theme/public'),
+    'Metro bundle did not consume the installed packed @ankhorage/zora/theme public module.',
+  );
+  assert(
+    !bundle.includes('node_modules/@ankhorage/zora/src/features/reader/'),
+    'FlowCanvas and theme imports must not reach ZORA Reader modules.',
+  );
+  assert(
+    !bundle.includes('node_modules/@ankhorage/reader/'),
+    'FlowCanvas and theme imports must not reach @ankhorage/reader modules.',
+  );
 }

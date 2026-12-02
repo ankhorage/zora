@@ -2,8 +2,8 @@ import { useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ZoraProvider } from '@ankhorage/zora';
 import { FlowCanvas } from '@ankhorage/zora/flow';
+import { ZoraProvider } from '@ankhorage/zora/theme';
 
 const initialNodes = [
   {
