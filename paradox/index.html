@@ -1255,7 +1255,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/master-detail/adapters/inbound/MasterDetail.tsx">
       src/features/master-detail/adapters/inbound/MasterDetail.tsx
-      <small>3 functions</small>
+      <small>4 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/master-detail/application/resolveMasterDetailPresentation.ts">
@@ -25250,6 +25250,12 @@ consumers do not need to import lower-level Surface typography directly.</p>
             <td>no</td>
             <td></td>
           </tr><tr>
+            <td><code>detailScroll</code></td>
+            <td>property</td>
+            <td><code>boolean | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>interactionPolicy</code></td>
             <td>property</td>
             <td><code>InteractionPolicy | undefined</code></td>
@@ -25257,6 +25263,12 @@ consumers do not need to import lower-level Surface typography directly.</p>
             <td></td>
           </tr><tr>
             <td><code>inverted</code></td>
+            <td>property</td>
+            <td><code>boolean | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>masterScroll</code></td>
             <td>property</td>
             <td><code>boolean | undefined</code></td>
             <td>no</td>
@@ -43991,7 +44003,7 @@ responsive sizes, and theme-aware emphasis while preserving header semantics.</p
             </tr>
       </tbody>
     </table>
-  </article><article class="item" id="component-masterdetail" data-search="MasterDetail src/features/master-detail/adapters/inbound/MasterDetail.tsx  activePane MasterDetailActivePane | undefined children React.ReactNode desktopMode MasterDetailDesktopMode | undefined interactionPolicy InteractionPolicy | undefined inverted boolean | undefined masterWidth MasterDetailMasterWidth | undefined mode ZoraThemeMode | undefined testID string | undefined themeId string | undefined">
+  </article><article class="item" id="component-masterdetail" data-search="MasterDetail src/features/master-detail/adapters/inbound/MasterDetail.tsx  activePane MasterDetailActivePane | undefined children React.ReactNode desktopMode MasterDetailDesktopMode | undefined detailScroll boolean | undefined interactionPolicy InteractionPolicy | undefined inverted boolean | undefined masterScroll boolean | undefined masterWidth MasterDetailMasterWidth | undefined mode ZoraThemeMode | undefined testID string | undefined themeId string | undefined">
     <h3>MasterDetail</h3>
     <p class="muted"><code>src/features/master-detail/adapters/inbound/MasterDetail.tsx:10:14</code></p>
     
@@ -44016,12 +44028,22 @@ responsive sizes, and theme-aware emphasis while preserving header semantics.</p
               <td>no</td>
               <td></td>
             </tr><tr>
+              <td><code>detailScroll</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
               <td><code>interactionPolicy</code></td>
               <td><code>InteractionPolicy | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
               <td><code>inverted</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>masterScroll</code></td>
               <td><code>boolean | undefined</code></td>
               <td>no</td>
               <td></td>
@@ -71861,14 +71883,18 @@ so echoes of GridView&#39;s own scrollTo calls never become viewport pans.</p>
     <h3>MasterDetailInner</h3>
     <p class="muted"><code>src/features/master-detail/adapters/inbound/MasterDetail.tsx:13:1</code></p>
     <p>Projects the first two children into a desktop split or one compact route pane.</p>
-</article><article class="item" data-search="MasterPane src/features/master-detail/adapters/inbound/MasterDetail.tsx Provides the independently bounded master-list scroll region.">
+</article><article class="item" data-search="MasterPane src/features/master-detail/adapters/inbound/MasterDetail.tsx Provides the independently bounded master pane, scrolling unless the host owns its scrolling.">
     <h3>MasterPane</h3>
-    <p class="muted"><code>src/features/master-detail/adapters/inbound/MasterDetail.tsx:44:1</code></p>
-    <p>Provides the independently bounded master-list scroll region.</p>
-</article><article class="item" data-search="DetailPane src/features/master-detail/adapters/inbound/MasterDetail.tsx Provides the independently bounded detail scroll region.">
+    <p class="muted"><code>src/features/master-detail/adapters/inbound/MasterDetail.tsx:46:1</code></p>
+    <p>Provides the independently bounded master pane, scrolling unless the host owns its scrolling.</p>
+</article><article class="item" data-search="DetailPane src/features/master-detail/adapters/inbound/MasterDetail.tsx Provides the independently bounded detail pane, scrolling unless the host owns its scrolling.">
     <h3>DetailPane</h3>
-    <p class="muted"><code>src/features/master-detail/adapters/inbound/MasterDetail.tsx:61:1</code></p>
-    <p>Provides the independently bounded detail scroll region.</p>
+    <p class="muted"><code>src/features/master-detail/adapters/inbound/MasterDetail.tsx:59:1</code></p>
+    <p>Provides the independently bounded detail pane, scrolling unless the host owns its scrolling.</p>
+</article><article class="item" data-search="PaneRegion src/features/master-detail/adapters/inbound/MasterDetail.tsx Fills the available area with a scroll region, or a bounded flex container when not scrolling.">
+    <h3>PaneRegion</h3>
+    <p class="muted"><code>src/features/master-detail/adapters/inbound/MasterDetail.tsx:72:1</code></p>
+    <p>Fills the available area with a scroll region, or a bounded flex container when not scrolling.</p>
 </article>
     </section>
   </section><section id="view-src-features-master-detail-application-resolvemasterdetailpresentation-ts" class="view" data-view="src/features/master-detail/application/resolveMasterDetailPresentation.ts" hidden>

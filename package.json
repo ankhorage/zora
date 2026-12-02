@@ -1,7 +1,7 @@
 {
   "name": "@ankhorage/zora",
   "type": "module",
-  "version": "28.6.9",
+  "version": "28.7.1",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "homepage": "https://github.com/ankhorage/zora#readme",
   "bugs": {
@@ -44,13 +44,13 @@
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/color-theory": "^0.3.4",
-    "@ankhorage/contracts": "^27.1.0",
+    "@ankhorage/contracts": "^28.0.0",
     "@ankhorage/game": "^0.1.4",
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/reader": "^0.1.4",
-    "@ankhorage/runtime": "^5.7.9",
-    "@ankhorage/surface": "^9.8.8",
+    "@ankhorage/runtime": "^5.8.1",
+    "@ankhorage/surface": "^9.8.10",
     "@ankhorage/utility": "^1.11.0",
     "expo-asset": "~57.0.21",
     "expo-audio": "~57.0.5",
@@ -181,7 +181,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "rm -rf dist web-dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun scripts/build-capabilities.ts && bun scripts/build-web-components.ts",
+    "build": "rm -rf dist web-dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun scripts/build-capabilities.ts && bun scripts/build-web-components.ts && bun scripts/normalize-node-esm-imports.ts",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
     "docs": "paradox",

@@ -104,7 +104,7 @@ function writeConsumer(consumerRoot: string, tarballPath: string): void {
   );
   writeFileSync(
     join(consumerRoot, 'acceptance.mjs'),
-    "import assert from 'node:assert/strict';\nimport { compileZoraTheme } from '@ankhorage/zora/theme';\nassert.equal(typeof compileZoraTheme, 'function');\n",
+    "import assert from 'node:assert/strict';\nimport { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';\nimport { compileZoraTheme } from '@ankhorage/zora/theme';\nassert.equal(typeof compileZoraTheme, 'function');\nassert.ok(Object.keys(ZORA_COMPONENT_META).length > 0);\n",
   );
   writeFileSync(
     join(consumerRoot, 'app.json'),

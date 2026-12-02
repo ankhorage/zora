@@ -22,4 +22,8 @@ export interface MasterDetailProps extends ZoraBaseProps {
   activePane?: MasterDetailActivePane;
   desktopMode?: MasterDetailDesktopMode;
   masterWidth?: MasterDetailMasterWidth;
+  /** Scrolls the master pane. Set false for bounded content that owns its own scrolling. */
+  masterScroll?: boolean;
+  /** Scrolls the detail pane. Set false for bounded content, such as a nested app, that owns its own scrolling. */
+  detailScroll?: boolean;
 }
