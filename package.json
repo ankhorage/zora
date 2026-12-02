@@ -98,6 +98,13 @@
       "import": "./dist/features/bottom-sheet/public.js",
       "default": "./dist/features/bottom-sheet/public.js"
     },
+    "./graph-node": {
+      "react-native": "./src/features/graph-node/public.ts",
+      "browser": "./src/features/graph-node/public.ts",
+      "types": "./dist/features/graph-node/public.d.ts",
+      "import": "./dist/features/graph-node/public.js",
+      "default": "./dist/features/graph-node/public.js"
+    },
     "./flow": {
       "react-native": "./src/features/flow/public.ts",
       "browser": "./src/features/flow/public.ts",

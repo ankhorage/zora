@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { ZoraProvider } from '../src/features/theme/runtime';
 import { FlowCanvas } from '@ankhorage/zora/flow';
 
 type FlowState = Readonly<{
@@ -133,4 +134,8 @@ function FlowCanvasChromiumAcceptance() {
 document.body.style.margin = '0';
 const host = document.createElement('div');
 document.body.append(host);
-createRoot(host).render(<FlowCanvasChromiumAcceptance />);
+createRoot(host).render(
+  <ZoraProvider>
+    <FlowCanvasChromiumAcceptance />
+  </ZoraProvider>,
+);

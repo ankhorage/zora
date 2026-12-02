@@ -88,7 +88,7 @@ async function testFlowCanvasChromiumAsync() {
     let source = await browser.rectAsync('[data-testid="flow-port-source-out"]');
     let target = await browser.rectAsync('[data-testid="flow-port-target-in"]');
     let canvas = await browser.rectAsync('[data-testid="flow-canvas-viewport"]');
-    await browser.assertPathAnchorsAsync(source, target, canvas, initial.viewport);
+    await browser.assertPathAnchorsAsync(source, target);
     phase = 'insert';
     await browser.clickAsync(await browser.rectAsync('[aria-label="Insert task"]'));
     phase = 'pan';
@@ -125,7 +125,7 @@ async function testFlowCanvasChromiumAsync() {
     source = await browser.rectAsync('[data-testid="flow-port-source-out"]');
     target = await browser.rectAsync('[data-testid="flow-port-target-in"]');
     canvas = await browser.rectAsync('[data-testid="flow-canvas-viewport"]');
-    await browser.assertPathAnchorsAsync(source, target, canvas, moved.viewport);
+    await browser.assertPathAnchorsAsync(source, target);
     phase = 'disconnect-initial';
     await browser.clickAsync(await browser.rectAsync('[aria-label="Connection source-target"]'));
     await browser.waitForStateAsync((state) => state.connections === 0);
@@ -343,36 +343,35 @@ class ChromeSession {
     assert(state !== null, 'FlowCanvas controlled host state is unavailable.');
     return state;
   }
-  async assertPathAnchorsAsync(
-    source: Rect,
-    target: Rect,
-    canvas: Rect,
-    viewport: FlowState['viewport'],
-  ) {
-    const expected = [
-      (source.x + source.width / 2 - canvas.x - viewport.pan.x) / viewport.zoom,
-      (source.y + source.height / 2 - canvas.y - viewport.pan.y) / viewport.zoom,
-      (target.x + target.width / 2 - canvas.x - viewport.pan.x) / viewport.zoom,
-      (target.y + target.height / 2 - canvas.y - viewport.pan.y) / viewport.zoom,
-    ];
+  /** Edge paths share the node world layer, so they must meet port centers measured from that layer. */
+  async assertPathAnchorsAsync(source: Rect, target: Rect) {
     const deadline = Date.now() + 30_000;
-    let d: string | null = null;
+    let last: { d: string | null; expected: number[] } = { d: null, expected: [] };
     while (Date.now() < deadline) {
-      d = await this.evaluateAsync<string | null>(
-        'document.querySelector("svg path")?.getAttribute("d") ?? null',
+      const layer = await this.evaluateAsync<{ d: string | null; x: number; y: number } | null>(
+        '(() => { const path = document.querySelector("svg path"); const box = path?.ownerSVGElement?.getBoundingClientRect(); return path && box ? { d: path.getAttribute("d"), x: box.x, y: box.y } : null; })()',
       );
-      const values = d?.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
-      if (
-        values.length >= 8 &&
-        Math.abs(values[0]! - expected[0]!) < 2 &&
-        Math.abs(values[1]! - expected[1]!) < 2 &&
-        Math.abs(values.at(-2)! - expected[2]!) < 2 &&
-        Math.abs(values.at(-1)! - expected[3]!) < 2
-      )
-        return;
+      if (layer) {
+        const expected = [
+          source.x + source.width / 2 - layer.x,
+          source.y + source.height / 2 - layer.y,
+          target.x + target.width / 2 - layer.x,
+          target.y + target.height / 2 - layer.y,
+        ];
+        last = { d: layer.d, expected };
+        const values = layer.d?.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+        if (
+          values.length >= 8 &&
+          Math.abs(values[0]! - expected[0]!) < 2 &&
+          Math.abs(values[1]! - expected[1]!) < 2 &&
+          Math.abs(values.at(-2)! - expected[2]!) < 2 &&
+          Math.abs(values.at(-1)! - expected[3]!) < 2
+        )
+          return;
+      }
       await this.evaluateAsync('new Promise((resolve) => requestAnimationFrame(resolve))');
     }
-    throw new Error(`Edge did not use measured port centers: ${JSON.stringify({ d, expected })}`);
+    throw new Error(`Edge did not use measured port centers: ${JSON.stringify(last)}`);
   }
   async screenshotAsync(path: string) {
     mkdirSync(resolve(path, '..'), { recursive: true });

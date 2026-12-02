@@ -59,6 +59,7 @@ const View = React.forwardRef<
 });
 
 await mock.module('react-native', () => ({
+  Platform: { OS: 'ios' },
   Pressable: ({ children }: React.PropsWithChildren) => <button>{children}</button>,
   ScrollView,
   Text: ({ children }: React.PropsWithChildren) => <span>{children}</span>,

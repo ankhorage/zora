@@ -8,6 +8,17 @@ import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
 
+/** Pixel mapping handed to a world layer so it can draw in the same coordinates as the items. */
+export interface GridWorldLayerContext {
+  /** Pixel position of world coordinate (0, 0) inside the layer. */
+  readonly origin: { readonly x: number; readonly y: number };
+  readonly pixelsPerUnitX: number;
+  readonly pixelsPerUnitY: number;
+  /** Pixel size of the scrollable layer. */
+  readonly width: number;
+  readonly height: number;
+}
+
 /** The renderer owns presentation only; world geometry comes from grid-view. */
 export interface GridViewProps extends ZoraBaseProps {
   items: readonly GridRectItem[];
@@ -37,6 +48,13 @@ export interface GridViewProps extends ZoraBaseProps {
   revealPaddingPixels?: number;
   /** Keeps the rendered viewport fixed while preserving interaction within rendered items. */
   viewportInteraction?: 'enabled' | 'locked';
+  /** Shows or hides the built-in pan and zoom buttons while keeping scroll and pinch interaction. */
+  viewportControls?: 'visible' | 'hidden';
+  /**
+   * Renders content in world coordinates beneath the items, scrolling and zooming with them.
+   * The layer is not virtualized and does not receive touches outside its own children.
+   */
+  renderWorldLayer?: (layer: GridWorldLayerContext) => React.ReactNode;
   onViewportChange?: (viewport: GridViewport) => void;
   onVisibleItemIdsChange?: (ids: readonly string[]) => void;
   renderItem: (item: GridRectItem) => React.ReactNode;

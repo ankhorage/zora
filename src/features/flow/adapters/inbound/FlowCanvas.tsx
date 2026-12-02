@@ -1,35 +1,49 @@
+import {
+  type GridPoint,
+  type GridRect,
+  type GridRectItem,
+  type GridViewport,
+  type GridViewportConstraints,
+  viewportToWorld,
+} from '@ankhorage/grid-view';
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import type { FlowCanvasProps, FlowPoint, FlowPortAddress } from '../../../../types/flow';
+import type {
+  FlowCanvasProps,
+  FlowNodeData,
+  FlowPoint,
+  FlowPortAddress,
+} from '../../../../types/flow';
+import type { GridWorldLayerContext } from '../../../../types/grid-view';
+import { GraphNode } from '../../../graph-node/public';
+import { GridView } from '../../../grid-view/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { createFlowEditorController } from '../../application/createFlowEditorController';
 import { getFlowPortAnchor, getFlowPortAnchorKey } from '../../application/getFlowPortAnchor';
-import { FlowNode } from './FlowNode';
+import { flowViewportToGrid, gridViewportToFlow } from '../../application/mapFlowViewport';
+
+const NODE_WIDTH = 224;
+const ESTIMATED_NODE_HEIGHT = 96;
+const WORLD_PADDING = 2000;
 
 /** Render the controlled, accessible process-editor canvas shared by React Native and React Native Web. */
 export const FlowCanvas = withZoraThemeScope(FlowCanvasInner);
 
-/** Compose controlled flow interactions into the themed canvas boundary. */
+/** Compose controlled flow interactions on the canonical GridView viewport. */
 function FlowCanvasInner(props: FlowCanvasProps) {
   const propsRef = React.useRef(props);
   const controllerRef = React.useRef(createFlowEditorController(props));
   const pendingSourceRef = React.useRef<FlowPortAddress | null>(null);
-  const zoomRef = React.useRef(props.viewport.zoom);
   React.useLayoutEffect(() => {
     propsRef.current = props;
     controllerRef.current = createFlowEditorController(props);
-    zoomRef.current = props.viewport.zoom;
   }, [props]);
-  const [portAnchors, setPortAnchors] = React.useState<ReadonlyMap<string, FlowPoint>>(new Map());
-  const canvasRef = React.useRef<View>(null);
-  const panStart = React.useRef<{
-    readonly x: number;
-    readonly y: number;
-    readonly pan: FlowPoint;
-  } | null>(null);
+  const [localAnchors, setLocalAnchors] = React.useState<ReadonlyMap<string, FlowPoint>>(new Map());
+  const [nodeHeights, setNodeHeights] = React.useState<ReadonlyMap<string, number>>(new Map());
+  const [size, setSize] = React.useState({ height: 0, width: 0 });
   const { theme } = useZoraTheme();
   const selectedNodeIdSet = React.useMemo(
     () => new Set(props.selectedNodeIds ?? []),
@@ -37,6 +51,27 @@ function FlowCanvasInner(props: FlowCanvasProps) {
   );
   const minZoom = props.minZoom ?? 0.5;
   const maxZoom = props.maxZoom ?? 2;
+  const gridViewport = React.useMemo(
+    () => flowViewportToGrid(props.viewport, size),
+    [props.viewport, size],
+  );
+  const items = React.useMemo(
+    (): readonly GridRectItem[] =>
+      props.nodes.map((node) => ({
+        height: nodeHeights.get(node.id) ?? ESTIMATED_NODE_HEIGHT,
+        id: node.id,
+        width: NODE_WIDTH,
+        x: node.position.x,
+        y: node.position.y,
+      })),
+    [nodeHeights, props.nodes],
+  );
+  const world = React.useMemo(() => createWorldBounds(items, gridViewport), [gridViewport, items]);
+  const constraints = React.useMemo((): GridViewportConstraints => ({ world }), [world]);
+  const nodeById = React.useMemo(
+    () => new Map(props.nodes.map((node) => [node.id, node])),
+    [props.nodes],
+  );
   const selectPort = React.useCallback((address: FlowPortAddress) => {
     const { current } = propsRef;
     const port = current.nodes
@@ -64,38 +99,31 @@ function FlowCanvasInner(props: FlowCanvasProps) {
   );
   const setPortAnchor = React.useCallback((address: FlowPortAddress, anchor: FlowPoint) => {
     const key = getFlowPortAnchorKey(address);
-    setPortAnchors((current) => {
+    setLocalAnchors((current) => {
       const previous = current.get(key);
       if (previous?.x === anchor.x && previous.y === anchor.y) return current;
-      const next = new Map(current);
-      next.set(key, anchor);
-      return next;
+      return new Map(current).set(key, anchor);
     });
   }, []);
-  const updatePan = React.useCallback(
-    (event: { readonly nativeEvent: { readonly pageX: number; readonly pageY: number } }) => {
-      const start = panStart.current;
-      if (!start) return;
-      const { current } = propsRef;
-      controllerRef.current.setViewport({
-        ...current.viewport,
-        pan: {
-          x: start.pan.x + event.nativeEvent.pageX - start.x,
-          y: start.pan.y + event.nativeEvent.pageY - start.y,
-        },
-      });
-    },
+  const setNodeHeight = React.useCallback((nodeId: string, height: number) => {
+    setNodeHeights((current) =>
+      current.get(nodeId) === height ? current : new Map(current).set(nodeId, height),
+    );
+  }, []);
+  const publishViewport = React.useCallback(
+    (next: GridViewport) => controllerRef.current.setViewport(gridViewportToFlow(next)),
     [],
   );
-  const moveNode = React.useCallback(
-    (nodeId: string, delta: { readonly x: number; readonly y: number }) =>
-      controllerRef.current.moveNode(nodeId, delta),
-    [],
-  );
-  const selectNode = React.useCallback(
-    (nodeId: string) => controllerRef.current.selectNode(nodeId),
-    [],
-  );
+  const viewportRef = React.useRef(gridViewport);
+  React.useLayoutEffect(() => {
+    viewportRef.current = gridViewport;
+  }, [gridViewport]);
+  const moveNode = React.useCallback((nodeId: string, delta: GridPoint) => {
+    const grid = viewportRef.current;
+    const origin = viewportToWorld({ x: 0, y: 0 }, grid);
+    const target = viewportToWorld(delta, grid);
+    controllerRef.current.moveNode(nodeId, { x: target.x - origin.x, y: target.y - origin.y });
+  }, []);
   const disconnect = React.useCallback(
     (connectionId: string) => propsRef.current.onDisconnect?.(connectionId),
     [],
@@ -105,6 +133,41 @@ function FlowCanvasInner(props: FlowCanvasProps) {
     () => controllerRef.current.deleteNodes(propsRef.current.selectedNodeIds ?? []),
     [],
   );
+  const renderNode = (item: GridRectItem) => {
+    const node = nodeById.get(item.id);
+    if (!node) return null;
+    const selected = selectedNodeIdSet.has(node.id);
+    return (
+      <View
+        style={{
+          transform: [{ scale: props.viewport.zoom }],
+          transformOrigin: 'top left',
+          width: NODE_WIDTH,
+        }}
+        onLayout={(event) => setNodeHeight(node.id, event.nativeEvent.layout.height)}
+      >
+        <GraphNode
+          description={node.description}
+          disabled={node.disabled}
+          ports={node.ports.map((port) => ({
+            ...port,
+            testID: `flow-port-${node.id}-${port.id}`,
+          }))}
+          readOnly={props.readOnly === true}
+          selected={selected}
+          testID={`flow-node-${node.id}`}
+          title={node.title}
+          width={NODE_WIDTH}
+          onMove={(delta) => moveNode(node.id, delta)}
+          onPortLayout={(portId, anchor) => setPortAnchor({ nodeId: node.id, portId }, anchor)}
+          onPortPress={(portId) => selectPort({ nodeId: node.id, portId })}
+          onPress={() => controllerRef.current.selectNode(node.id)}
+        >
+          {props.renderNode?.(node, { selected })}
+        </GraphNode>
+      </View>
+    );
+  };
 
   return (
     <View
@@ -131,67 +194,41 @@ function FlowCanvasInner(props: FlowCanvasProps) {
         onZoomOut={() => setZoom(props.viewport.zoom - 0.1)}
       />
       <View
-        ref={canvasRef}
+        onLayout={(event) =>
+          setSize({
+            height: Math.round(event.nativeEvent.layout.height),
+            width: Math.round(event.nativeEvent.layout.width),
+          })
+        }
         testID={props.testID ? `${props.testID}-viewport` : undefined}
         style={{ backgroundColor: theme.semantics.surface.default, flex: 1, minHeight: 300 }}
       >
-        <View
-          accessible={false}
-          collapsable={false}
-          onResponderGrant={(event) => {
-            panStart.current = {
-              pan: propsRef.current.viewport.pan,
-              x: event.nativeEvent.pageX,
-              y: event.nativeEvent.pageY,
-            };
-          }}
-          onResponderMove={updatePan}
-          onResponderRelease={() => {
-            panStart.current = null;
-          }}
-          onResponderTerminate={() => {
-            panStart.current = null;
-          }}
-          onStartShouldSetResponder={() => true}
-          style={{ bottom: 0, left: 0, position: 'absolute', right: 0, top: 0, zIndex: 0 }}
-          testID={props.testID ? `${props.testID}-background` : undefined}
-        />
-        <View
-          pointerEvents="box-none"
-          style={{
-            flex: 1,
-            minHeight: 300,
-            zIndex: 1,
-            transform: [
-              { translateX: props.viewport.pan.x },
-              { translateY: props.viewport.pan.y },
-              { scale: props.viewport.zoom },
-            ],
-          }}
-        >
-          <FlowEdges
-            anchors={portAnchors}
-            connections={props.connections}
-            readOnly={props.readOnly === true}
-            onDisconnect={disconnect}
+        {size.width > 0 && size.height > 0 ? (
+          <GridView
+            contentHeight={world.height}
+            contentWidth={world.width}
+            height={size.height}
+            items={items}
+            renderItem={renderNode}
+            renderWorldLayer={(layer) => (
+              <FlowEdges
+                anchors={localAnchors}
+                connections={props.connections}
+                layer={layer}
+                nodes={nodeById}
+                readOnly={props.readOnly === true}
+                onDisconnect={disconnect}
+              />
+            )}
+            testID={props.testID ? `${props.testID}-grid` : undefined}
+            viewport={gridViewport}
+            viewportConstraints={constraints}
+            viewportControls="hidden"
+            width={size.width}
+            zoomLimits={{ maxX: maxZoom, maxY: maxZoom, minX: minZoom, minY: minZoom }}
+            onViewportChange={publishViewport}
           />
-          {props.nodes.map((node) => (
-            <FlowNode
-              key={node.id}
-              node={node}
-              readOnly={props.readOnly === true}
-              selected={selectedNodeIdSet.has(node.id)}
-              canvasRef={canvasRef}
-              zoomRef={zoomRef}
-              onMove={moveNode}
-              onNodePress={selectNode}
-              onPortPress={selectPort}
-              onPortLayout={setPortAnchor}
-            >
-              {props.renderNode?.(node, { selected: selectedNodeIdSet.has(node.id) })}
-            </FlowNode>
-          ))}
-        </View>
+        ) : null}
       </View>
       <FlowPalette
         items={props.paletteItems}
@@ -200,6 +237,23 @@ function FlowCanvasInner(props: FlowCanvasProps) {
       />
     </View>
   );
+}
+
+/** Bound the world to the nodes plus generous space and always include the supplied viewport. */
+function createWorldBounds(items: readonly GridRectItem[], viewport: GridViewport): GridRect {
+  const visibleWidth = viewport.width / viewport.pixelsPerUnitX;
+  const visibleHeight = viewport.height / viewport.pixelsPerUnitY;
+  let minX = viewport.offsetX;
+  let minY = viewport.offsetY;
+  let maxX = viewport.offsetX + visibleWidth;
+  let maxY = viewport.offsetY + visibleHeight;
+  for (const item of items) {
+    minX = Math.min(minX, item.x - WORLD_PADDING);
+    minY = Math.min(minY, item.y - WORLD_PADDING);
+    maxX = Math.max(maxX, item.x + item.width + WORLD_PADDING);
+    maxY = Math.max(maxY, item.y + item.height + WORLD_PADDING);
+  }
+  return { height: maxY - minY, width: maxX - minX, x: minX, y: minY };
 }
 
 interface FlowToolbarProps {
@@ -292,49 +346,58 @@ function FlowControl(props: {
   );
 }
 
-/** Render visual Bezier edges joined to the exact fixed anchors of their port controls. */
+/** Render Bezier edges in the same world coordinates as the nodes they join. */
 const FlowEdges = React.memo(function FlowEdges(props: {
   readonly anchors: ReadonlyMap<string, FlowPoint>;
   readonly connections: FlowCanvasProps['connections'];
+  readonly layer: GridWorldLayerContext;
+  readonly nodes: ReadonlyMap<string, FlowNodeData>;
   readonly readOnly: boolean;
   readonly onDisconnect: FlowCanvasProps['onDisconnect'];
 }) {
   const { theme } = useZoraTheme();
+  const { layer } = props;
+  const resolve = (address: FlowPortAddress): FlowPoint | undefined => {
+    const local = getFlowPortAnchor(props.anchors, address);
+    const node = props.nodes.get(address.nodeId);
+    if (!local || !node) return undefined;
+    return {
+      x: layer.origin.x + (node.position.x + local.x) * layer.pixelsPerUnitX,
+      y: layer.origin.y + (node.position.y + local.y) * layer.pixelsPerUnitY,
+    };
+  };
+  const edges = props.connections.map((connection) => ({
+    connection,
+    source: resolve(connection.source),
+    target: resolve(connection.target),
+  }));
   return (
     <>
       <Svg
-        height="100%"
+        height={layer.height}
         pointerEvents="none"
-        style={{ bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 }}
-        width="100%"
+        style={{ left: 0, position: 'absolute', top: 0 }}
+        width={layer.width}
       >
-        {props.connections.map((connection) => {
-          const source = getFlowPortAnchor(props.anchors, connection.source);
-          const target = getFlowPortAnchor(props.anchors, connection.target);
-          return (
-            <FlowEdgePath
-              key={connection.id}
-              source={source}
-              stroke={theme.colors.primary}
-              target={target}
-            />
-          );
-        })}
-      </Svg>
-      {props.connections.map((connection) => {
-        const source = getFlowPortAnchor(props.anchors, connection.source);
-        const target = getFlowPortAnchor(props.anchors, connection.target);
-        return (
-          <FlowEdgeControl
-            key={connection.id}
-            connection={connection}
-            onDisconnect={props.onDisconnect}
-            readOnly={props.readOnly}
-            source={source}
-            target={target}
+        {edges.map((edge) => (
+          <FlowEdgePath
+            key={edge.connection.id}
+            source={edge.source}
+            stroke={theme.colors.primary}
+            target={edge.target}
           />
-        );
-      })}
+        ))}
+      </Svg>
+      {edges.map((edge) => (
+        <FlowEdgeControl
+          key={edge.connection.id}
+          connection={edge.connection}
+          onDisconnect={props.onDisconnect}
+          readOnly={props.readOnly}
+          source={edge.source}
+          target={edge.target}
+        />
+      ))}
     </>
   );
 });

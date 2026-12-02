@@ -11,4 +11,3 @@ export type {
   FlowViewport,
 } from '../../types/flow';
 export { FlowCanvas } from './adapters/inbound/FlowCanvas';
-export { FlowNode } from './adapters/inbound/FlowNode';

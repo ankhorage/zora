@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { ZoraProvider } from '../src/features/theme/runtime';
 import { FlowCanvas } from '@ankhorage/zora/flow';
 
 type GraphSize = 25 | 200 | 1000;
@@ -70,5 +71,7 @@ function FlowCanvasBenchmark() {
 
 document.body.style.margin = '0';
 createRoot(document.body.appendChild(document.createElement('div'))).render(
-  <FlowCanvasBenchmark />,
+  <ZoraProvider>
+    <FlowCanvasBenchmark />
+  </ZoraProvider>,
 );

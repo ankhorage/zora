@@ -223,7 +223,12 @@ class BenchmarkBrowser {
     await this.sendAsync('Page.navigate', { url });
     const initial = await this.waitForStateAsync((state) => state.firstNode !== undefined);
     const initialRenderMs = performance.now() - renderStart;
-    const node = await this.rectAsync('[data-testid="flow-node-node-0"]');
+    let node = await this.rectAsync('[data-testid="flow-node-node-0"]');
+    const scrollDeadline = Date.now() + 10_000;
+    while (node.x > 1000 && Date.now() < scrollDeadline) {
+      await Bun.sleep(16);
+      node = await this.rectAsync('[data-testid="flow-node-node-0"]');
+    }
     const nodeDragStart = performance.now();
     await this.dragAsync(node, 32, 18);
     await this.waitForStateAsync(

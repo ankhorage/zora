@@ -11,6 +11,7 @@ import {
 } from '@ankhorage/grid-view';
 import React from 'react';
 import {
+  Platform,
   Pressable as NativePressable,
   ScrollView as NativeScrollView,
   Text as NativeText,
@@ -56,6 +57,8 @@ export function GridView({
   renderItem,
   testID,
   viewportInteraction = 'enabled',
+  viewportControls = 'visible',
+  renderWorldLayer,
 }: GridViewProps) {
   const [uncontrolledViewport, setUncontrolledViewport] = React.useState(() =>
     createInitialViewport(width, height, zoom, defaultViewport),
@@ -67,6 +70,7 @@ export function GridView({
   const gridRef = React.useRef<ReactNativeComponentInstance<typeof NativeView>>(null);
   const panRef = React.useRef<(displacement: GridPoint) => void>(() => undefined);
   const scrollSyncRef = React.useRef<GridScrollSync | undefined>(undefined);
+  const dragPanRef = React.useRef<GridPoint | undefined>(undefined);
   const pinchGestureRef = React.useRef<PinchGesture | undefined>(undefined);
   const pinchMeasurementRef = React.useRef(0);
   const pinchSessionRef = React.useRef(0);
@@ -373,6 +377,44 @@ export function GridView({
               width: scrollMapping.horizontal.contentSize,
             }}
           >
+            {Platform.OS === 'web' && viewportInteractive ? (
+              <NativeView
+                accessible={false}
+                onResponderGrant={(event) => {
+                  dragPanRef.current = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
+                }}
+                onResponderMove={(event) => {
+                  const previous = dragPanRef.current;
+                  if (!previous) return;
+                  const next = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
+                  dragPanRef.current = next;
+                  pan({ x: next.x - previous.x, y: next.y - previous.y });
+                }}
+                onResponderRelease={() => {
+                  dragPanRef.current = undefined;
+                }}
+                onResponderTerminate={() => {
+                  dragPanRef.current = undefined;
+                }}
+                onStartShouldSetResponder={() => true}
+                style={fillStyle}
+                testID={testID ? `${testID}-background` : undefined}
+              />
+            ) : null}
+            {renderWorldLayer ? (
+              <NativeView pointerEvents="box-none" style={fillStyle}>
+                {renderWorldLayer({
+                  height: scrollMapping.vertical.contentSize,
+                  origin: {
+                    x: scrollMapping.horizontal.origin,
+                    y: scrollMapping.vertical.origin,
+                  },
+                  pixelsPerUnitX: viewport.pixelsPerUnitX,
+                  pixelsPerUnitY: viewport.pixelsPerUnitY,
+                  width: scrollMapping.horizontal.contentSize,
+                })}
+              </NativeView>
+            ) : null}
             {visibleItems.map((item) => {
               const position = worldToViewport(
                 { x: item.x, y: item.y },
@@ -396,7 +438,7 @@ export function GridView({
           </NativeView>
         </NativeScrollView>
       </NativeScrollView>
-      {viewportInteractive ? (
+      {viewportInteractive && viewportControls === 'visible' ? (
         <NativeView accessibilityLabel="Viewport controls" style={controlsStyle}>
           <NativePressable
             accessibilityLabel="Pan left"
@@ -446,6 +488,7 @@ export function GridView({
   );
 }
 
+const fillStyle = { bottom: 0, left: 0, position: 'absolute' as const, right: 0, top: 0 };
 const controlsStyle = { bottom: 8, gap: 4, position: 'absolute' as const, right: 8 };
 
 /*** Builds the initial world position and independent scales for uncontrolled rendering. */
