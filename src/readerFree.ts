@@ -433,6 +433,8 @@ export {
   type SectionHeaderProps,
 } from './features/section/public';
 export type {
+  CreateRuntimeAuthoringOverlayAdapterOptions,
+  RuntimeAuthoringOverlayProps,
   SelectableItemProps,
   SelectableItemState,
   SelectionIntent,
@@ -441,7 +443,13 @@ export type {
   SelectionTrigger,
   UseSelectionResult,
 } from './features/selection/public';
-export { SelectableItem, SelectionProvider, useSelection } from './features/selection/public';
+export {
+  createRuntimeAuthoringOverlayAdapter,
+  RuntimeAuthoringOverlay,
+  SelectableItem,
+  SelectionProvider,
+  useSelection,
+} from './features/selection/public';
 export {
   Skeleton,
   SkeletonCard,

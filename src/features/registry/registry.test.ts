@@ -4,6 +4,7 @@ import type { ZoraComponentRegistry } from '../../types/registry';
 
 const NON_RUNTIME_COMPONENT_EXPORTS = new Set([
   'GradientRendererProvider',
+  'RuntimeAuthoringOverlay',
   'SelectionProvider',
   'ToastProvider',
   'ZoraPluginCompositionError',
