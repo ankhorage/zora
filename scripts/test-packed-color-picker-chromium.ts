@@ -83,7 +83,7 @@ async function exerciseNestedOverlaysAsync(browser: Chrome, port: number, mode: 
   assert(dialogOverlay.visible, 'Select inside Dialog was not viewport constrained.');
   assert(dialogOverlay.topmost, 'Select inside Dialog was covered by another overlay.');
   assert.notEqual(dialogOverlay.color, '', 'Select inside Dialog did not inherit a theme color.');
-  await browser.scrollAsync('[data-testid="dialog-select-option-option-0"]');
+  await browser.scrollAsync('[data-testid="dialog-select-option-option-0"]', 1200);
   await browser.waitAsync(
     `(()=>{let node=document.querySelector('[data-testid="dialog-select-option-option-0"]');while(node&&node.scrollHeight<=node.clientHeight)node=node.parentElement;return node?.scrollTop>0})()`,
   );
@@ -97,14 +97,14 @@ async function exerciseNestedOverlaysAsync(browser: Chrome, port: number, mode: 
     `document.querySelector('[data-testid="popover-select-popover-content"]') !== null`,
   );
   const popoverOverlay = await browser.evaluateAsync(
-    `(()=>{const parent=document.querySelector('[data-testid="outer-popover-content"]');const select=document.querySelector('[data-testid="popover-select-popover-content"]');if(!parent||!select)return null;const s=select.getBoundingClientRect(),point={x:s.left+Math.min(8,s.width/2),y:s.top+Math.min(8,s.height/2)};return {color:getComputedStyle(select).color,portal:!parent.contains(select),scrollable:select.scrollHeight>select.clientHeight,visible:s.bottom<=innerHeight&&s.top>=0,topmost:select.contains(document.elementFromPoint(point.x,point.y))};})()`,
+    `(()=>{const parent=document.querySelector('[data-testid="outer-popover-content"]');const select=document.querySelector('[data-testid="popover-select-popover-content"]');if(!parent||!select)return null;const s=select.getBoundingClientRect(),point={x:s.left+Math.min(8,s.width/2),y:s.top+Math.min(8,s.height/2)};return {color:getComputedStyle(select).color,portal:!parent.contains(select),scrollable:[...select.querySelectorAll('*')].some((node)=>node.scrollHeight>node.clientHeight),visible:s.bottom<=innerHeight&&s.top>=0,topmost:select.contains(document.elementFromPoint(point.x,point.y))};})()`,
   );
   assert(popoverOverlay?.portal, 'Select inside Popover was not portaled through the shared host.');
   assert(popoverOverlay.visible, 'Select inside Popover was not viewport constrained.');
   assert(popoverOverlay.topmost, 'Select inside Popover was covered by another overlay.');
   assert(popoverOverlay.scrollable, 'Select options inside Popover were not scroll constrained.');
   assert.notEqual(popoverOverlay.color, '', 'Select inside Popover did not inherit a theme color.');
-  await browser.scrollAsync('[data-testid="popover-select-option-option-0"]');
+  await browser.scrollAsync('[data-testid="popover-select-option-option-0"]', 1200);
   await browser.waitAsync(
     `(()=>{let node=document.querySelector('[data-testid="popover-select-option-option-0"]');while(node&&node.scrollHeight<=node.clientHeight)node=node.parentElement;return node?.scrollTop>0})()`,
   );
@@ -203,8 +203,8 @@ function writeConsumer(root: string, tarball: string): void {
       type: 'module',
       dependencies: {
         '@ankhorage/zora': `file:${tarball}`,
-        '@ankhorage/runtime': '5.7.9',
-        '@ankhorage/surface': '9.8.7',
+        '@ankhorage/runtime': '5.8.0',
+        '@ankhorage/surface': '9.8.8',
         react: '19.2.3',
         'react-dom': '19.2.3',
         'react-native': '0.86.3',
@@ -298,14 +298,14 @@ class Chrome {
         pointerType: 'mouse',
       });
   }
-  async scrollAsync(selector: string) {
+  async scrollAsync(selector: string, deltaY = 480) {
     const point = await this.resolvePointAsync(selector, 0.5, 0.5);
     await this.sendAsync('Input.dispatchMouseEvent', {
       type: 'mouseWheel',
       x: point.x,
       y: point.y,
       deltaX: 0,
-      deltaY: 480,
+      deltaY,
     });
   }
   async dragAsync(selector: string, startX: number, startY: number, endX: number, endY: number) {
