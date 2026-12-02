@@ -81,7 +81,6 @@ export function GridView({
   const viewportOriginRef = React.useRef<ViewportOrigin>({ x: 0, y: 0 });
   const focusRevealProposalRef = React.useRef<FocusRevealProposal | undefined>(undefined);
   const focusRevealViewportRef = React.useRef<GridViewport | undefined>(undefined);
-  const activeItemGesturesRef = React.useRef(0);
   const [activeItemGestures, setActiveItemGestures] = React.useState(0);
   const [isPinching, setIsPinching] = React.useState(false);
   const constraints = React.useMemo(
@@ -124,12 +123,10 @@ export function GridView({
   const viewportInteractive = interactive && viewportInteraction === 'enabled';
   const scrollLock = React.useMemo(
     () =>
-      createScrollGestureLock(parentScrollLock, (delta) => {
-        activeItemGesturesRef.current += delta;
-        setActiveItemGestures(activeItemGesturesRef.current);
-        if (delta === 1) restoreNativeScrollPosition();
-      }),
-    [parentScrollLock, restoreNativeScrollPosition],
+      createScrollGestureLock(parentScrollLock, (delta) =>
+        setActiveItemGestures((count) => count + delta),
+      ),
+    [parentScrollLock],
   );
 
   const publish = React.useCallback(
@@ -191,7 +188,7 @@ export function GridView({
 
   /** Routes native scroll events to the arbiter unless a pinch or an item gesture owns the scroll. */
   const handleNativeScroll = (axis: GridScrollAxis, offset: number) => {
-    if (activeItemGesturesRef.current > 0) {
+    if (scrollLock.isActive?.()) {
       restoreNativeScrollPosition(axis);
       return;
     }

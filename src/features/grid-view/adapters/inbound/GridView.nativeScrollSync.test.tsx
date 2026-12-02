@@ -236,11 +236,7 @@ test('restores a native scroll frame and suppresses its viewport proposal while 
     await dispatchNativeScrollAsync('grid-vertical-scroll', 24, []);
 
     expect(published).toEqual([]);
-    expect(nativeRequests).toEqual([
-      ['x', 0, false],
-      ['y', 0, false],
-      ['y', 0, false],
-    ]);
+    expect(nativeRequests).toEqual([['y', 0, false]]);
 
     await React.act(() =>
       Promise.resolve().then(() => {
