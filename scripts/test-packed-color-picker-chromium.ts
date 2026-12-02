@@ -3,8 +3,6 @@ import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } fr
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { createWebConsumerPlugins } from './web-artifacts/createWebConsumerPlugins';
-
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-color-picker-chromium-'));
 const packageSourceRoot = join(temporaryRoot, 'package-source');
@@ -42,7 +40,6 @@ async function testPackedColorPickerChromiumAsync() {
     format: 'esm',
     naming: 'app.js',
     outdir: consumerRoot,
-    plugins: createWebConsumerPlugins(consumerRoot),
     target: 'browser',
   });
   assert(build.success, build.logs.map(({ message }) => message).join('\n'));
@@ -206,8 +203,8 @@ function writeConsumer(root: string, tarball: string): void {
       type: 'module',
       dependencies: {
         '@ankhorage/zora': `file:${tarball}`,
-        '@ankhorage/runtime': '^5.7.5',
-        '@ankhorage/surface': '9.8.6',
+        '@ankhorage/runtime': '5.7.9',
+        '@ankhorage/surface': '9.8.7',
         react: '19.2.3',
         'react-dom': '19.2.3',
         'react-native': '0.86.3',
