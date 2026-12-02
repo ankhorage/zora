@@ -1,0 +1,83 @@
+import { COMPONENT_THEME_AUTHORING } from '../../constants/authoring';
+import type { ZoraComponentMeta } from '../../types/authoring';
+import { ZORA_COLORS } from '../theme/colorModel';
+
+export const linkMeta = {
+  name: 'Link',
+  category: 'component',
+  description: 'A semantic link for app-owned routes, external URLs, and downloads.',
+  directManifestNode: true,
+  allowedChildren: [],
+  blueprint: { label: 'Link', defaultProps: { children: 'Link', href: '/' } },
+  events: {
+    press: {
+      label: 'Press',
+      eventType: 'link.press',
+      description: 'Requests the host to handle link navigation.',
+      payloadFields: [
+        { path: 'href', type: 'string', label: 'URL' },
+        { path: 'target', type: 'string', label: 'Target' },
+        { path: 'download', type: 'boolean', label: 'Download' },
+      ],
+    },
+  },
+  props: {
+    children: {
+      type: 'string',
+      category: 'Content',
+      label: 'Label',
+      default: 'Link',
+      authoring: { authority: 'instance' },
+    },
+    href: {
+      type: 'string',
+      category: 'Navigation',
+      label: 'URL',
+      default: '/',
+      authoring: { authority: 'instance' },
+    },
+    target: {
+      type: 'enum',
+      category: 'Navigation',
+      label: 'Target',
+      enum: ['_self', '_blank', '_parent'],
+      default: '_self',
+      authoring: { authority: 'instance' },
+    },
+    download: {
+      type: 'boolean',
+      category: 'Navigation',
+      label: 'Download',
+      default: false,
+      authoring: { authority: 'instance' },
+    },
+    disabled: {
+      type: 'boolean',
+      category: 'State',
+      label: 'Disabled',
+      default: false,
+      authoring: { authority: 'instance' },
+    },
+    variant: {
+      type: 'enum',
+      category: 'Typography',
+      label: 'Variant',
+      enum: ['body', 'lead', 'bodySmall', 'caption', 'label', 'eyebrow', 'code'],
+      authoring: COMPONENT_THEME_AUTHORING,
+    },
+    color: {
+      type: 'enum',
+      category: 'Style',
+      label: 'Color',
+      enum: ZORA_COLORS,
+      authoring: COMPONENT_THEME_AUTHORING,
+    },
+    weight: {
+      type: 'enum',
+      category: 'Typography',
+      label: 'Weight',
+      enum: ['regular', 'medium', 'semiBold', 'bold'],
+      authoring: COMPONENT_THEME_AUTHORING,
+    },
+  },
+} as const satisfies ZoraComponentMeta;

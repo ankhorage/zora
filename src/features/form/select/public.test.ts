@@ -3,12 +3,29 @@ import { expect, test } from 'bun:test';
 import type { SelectProps } from '../../../types/select';
 import { selectMeta } from './selectMeta';
 
-test('Select is a direct manifest node with valueChange payload', () => {
+test('Select is a direct manifest node with controlled selection and search payloads', () => {
   expect(selectMeta.directManifestNode).toBe(true);
   expect(selectMeta.events.valueChange.eventType).toBe('select.valueChange');
   expect(selectMeta.events.valueChange.payloadFields).toEqual([
     { path: 'value', type: 'string', label: 'Value' },
   ]);
+  expect(selectMeta.events.searchChange).toEqual({
+    label: 'Search change',
+    eventType: 'select.searchChange',
+    description: 'Emitted when the searchable option query changes.',
+    payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+  });
+  expect(selectMeta.bindings.props.options.value).toEqual({
+    type: 'array',
+    itemType: 'object',
+    fields: [
+      { path: '[].value', type: 'string', label: 'Value' },
+      { path: '[].label', type: 'string', label: 'Label' },
+      { path: '[].disabled', type: 'boolean', label: 'Disabled' },
+    ],
+  });
+  expect(selectMeta.bindings.props.searchValue.value.type).toBe('string');
+  expect(selectMeta.bindings.events.searchChange.payload.eventType).toBe('select.searchChange');
 });
 
 test('Select registers the optional leading icon as instance-owned media metadata', () => {
@@ -18,6 +35,25 @@ test('Select registers the optional leading icon as instance-owned media metadat
     label: 'Leading SVG icon',
     mediaKinds: ['image'],
     authoring: { authority: 'instance' },
+  });
+});
+
+test('Select registers leading images for the trigger and individual options', () => {
+  expect(selectMeta.props.leadingMedia).toEqual({
+    type: 'media',
+    category: 'Content',
+    label: 'Leading image',
+    mediaKinds: ['image'],
+    authoring: { authority: 'instance' },
+  });
+  expect(selectMeta.props.options.itemSchema).toContainEqual({
+    key: 'leadingMedia',
+    schema: {
+      type: 'media',
+      category: 'Content',
+      label: 'Leading image',
+      mediaKinds: ['image'],
+    },
   });
 });
 
@@ -52,10 +88,12 @@ test('Select uses web Popover and native BottomSheetFlatList presentation', asyn
   expect(web).toContain("import { Popover } from '@ankhorage/surface';");
   expect(native).toContain('<BottomSheetFlatList');
   expect(native).toContain("contentMode: 'direct'");
+  expect(web).toContain('leadingMedia={selectedOption?.leadingMedia}');
+  expect(native).toContain('leadingMedia={selectedOption?.leadingMedia}');
   expect(`${neutral}\n${web}\n${native}`).not.toContain('@react-native-picker/picker');
 });
 
-test('Select supports default weight, bold emphasis, SVG icons, and their combination', async () => {
+test('Select supports label emphasis, SVG icons, and leading images', async () => {
   const props: SelectProps = {
     options: [{ label: 'Workspace', value: 'workspace' }],
   };
@@ -69,11 +107,35 @@ test('Select supports default weight, bold emphasis, SVG icons, and their combin
     { ...props, leadingIcon: svgIcon },
     { ...props, labelWeight: 'bold', leadingIcon: svgIcon },
   ] satisfies readonly SelectProps[];
+  const imageSource = { uri: 'https://cdn.example.test/atlas-option.png' } as const;
+  const mediaConfigurations = [
+    { ...props, leadingMedia: imageSource },
+    { ...props, options: [{ label: 'Workspace', value: 'workspace', leadingMedia: imageSource }] },
+  ] satisfies readonly SelectProps[];
   const selectTrigger = await Bun.file(
     'src/features/form/select/composition/SelectTrigger.tsx',
   ).text();
+  const selectOptionRow = await Bun.file(
+    'src/features/form/select/composition/SelectOptionRow.tsx',
+  ).text();
 
   expect(configurations).toHaveLength(4);
+  expect(mediaConfigurations).toHaveLength(2);
   expect(selectTrigger).toContain("labelWeight={props.labelWeight ?? 'semiBold'}");
   expect(selectTrigger).toContain('leadingIcon={props.leadingIcon}');
+  expect(selectTrigger).toContain('source={media}');
+  expect(selectOptionRow).toContain('source={option.leadingMedia}');
+});
+
+test('Select exposes searchable controlled props through its public contract', () => {
+  const props: SelectProps = {
+    options: [{ label: 'Repository', value: 'repository' }],
+    searchable: true,
+    searchValue: 'repo',
+    onSearchChange: () => undefined,
+  };
+
+  expect(props.searchable).toBe(true);
+  expect(props.searchValue).toBe('repo');
+  expect(props.onSearchChange).toBeDefined();
 });

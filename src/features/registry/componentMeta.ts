@@ -4,6 +4,7 @@ import { accordionMeta } from '../accordion/accordionMeta';
 import { activityIndicatorMeta } from '../activity-indicator/activityIndicatorMeta';
 import { appBarMeta } from '../app-bar/appBarMeta';
 import { appHeaderMeta } from '../app-header/appHeaderMeta';
+import { audioMeta } from '../audio/audioMeta';
 import { authScreenMeta } from '../auth/authScreenMeta';
 import { forgotPasswordFormMeta } from '../auth/forgotPasswordFormMeta';
 import { oauthProviderButtonMeta } from '../auth/oauthProviderButtonMeta';
@@ -67,6 +68,7 @@ import { gridMeta } from '../layout/gridMeta';
 import { screenMeta } from '../layout/screenMeta';
 import { scrollViewMeta } from '../layout/scrollViewMeta';
 import { viewMeta } from '../layout/viewMeta';
+import { linkMeta } from '../link/linkMeta';
 import { flatListMeta } from '../list/flatListMeta';
 import { listItemMeta, listMeta, listSectionMeta } from '../list/meta';
 import { sectionListMeta } from '../list/sectionListMeta';
@@ -79,6 +81,7 @@ import { popoverMenuMeta } from '../popover-menu/popoverMenuMeta';
 import { progressMeta, progressRingMeta } from '../progress/progressMeta';
 import { ratingMeta } from '../rating/ratingMeta';
 import { readerMeta } from '../reader/meta';
+import { richTextMeta } from '../rich-text/richTextMeta';
 import { barcodeScannerViewMeta, cameraPermissionViewMeta, scanOverlayMeta } from '../scanner/meta';
 import { screenSectionMeta } from '../section/screenSectionMeta';
 import { sectionHeaderMeta } from '../section/sectionHeaderMeta';
@@ -113,12 +116,14 @@ import { treeItemMeta, treeViewMeta } from '../tree-view/meta';
 import { headingMeta } from '../typography/headingMeta';
 import { textMeta } from '../typography/textMeta';
 import { uploaderMeta } from '../uploader/uploaderMeta';
+import { videoMeta } from '../video/videoMeta';
 import { finalizeFeatureMetadata } from './finalizeFeatureMetadata';
 
 export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMetadata({
   Accordion: accordionMeta,
   AccordionItem: accordionItemMeta,
   ActivityIndicator: activityIndicatorMeta,
+  Audio: audioMeta,
   View: viewMeta,
   ScrollView: scrollViewMeta,
   Grid: gridMeta,
@@ -157,6 +162,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   IconButton: iconButtonMeta,
   Image: imageMeta,
   KeyboardAvoidingView: keyboardAvoidingViewMeta,
+  Link: linkMeta,
   MasterDetail: masterDetailMeta,
   TextInput: textInputMeta,
   MediaCard: mediaCardMeta,
@@ -165,6 +171,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   PopoverMenu: popoverMenuMeta,
   Progress: progressMeta,
   ProgressRing: progressRingMeta,
+  RichText: richTextMeta,
   Radio: radioMeta,
   RadioGroup: radioGroupMeta,
   Rating: ratingMeta,
@@ -185,6 +192,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   ToastProvider: toastProviderMeta,
   Toolbar: toolbarMeta,
   Uploader: uploaderMeta,
+  Video: videoMeta,
   BottomSheet: bottomSheetMeta,
   FlatList: flatListMeta,
   SectionList: sectionListMeta,

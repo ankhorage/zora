@@ -1,159 +1,517 @@
+import {
+  COLOR_HARMONY_CATALOG,
+  type ColorHarmony,
+  generateHarmonyRoleColors,
+  type HexColor,
+} from '@ankhorage/color-theory';
+import { Pressable } from '@ankhorage/surface';
 import React from 'react';
+import { View as NativeView } from 'react-native';
 
-import type { ColorPickerProps, ColorPickerTab, ColorPickerValue } from '../../types/color';
+import type { ColorPickerProps, ColorPickerTab, ColorToneDefinition } from '../../types/color';
 import { IconButton } from '../button/public';
-import { View } from '../layout/public';
-import { Tab, TabList, TabPanel, Tabs } from '../tabs/public';
+import { Card } from '../card/public';
+import { Select } from '../form/select/public';
+import { Gradient } from '../gradient/public';
+import { Icon } from '../icon/public';
+import { Divider, View } from '../layout/public';
 import { withZoraThemeScope } from '../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
-import { Text } from '../typography/public';
-import { ColorHueScale } from './ColorHueScale';
-import { ColorTone } from './ColorTone';
+import { Heading, Text } from '../typography/public';
+import { ColorHexField } from './ColorHexField';
 import { ColorWheel } from './ColorWheel';
+import { resolveColorPickerGeometry } from './resolveColorPickerGeometry';
+import { resolveOklchColor } from './utils/resolveOklchColor';
 
-/*** Composes independently usable color controls into an ordered, consumer-configured picker. */
+const DEFAULT_TABS: readonly ColorPickerTab[] = ['grid', 'wheel'];
+
+/*** Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation. */
 export const ColorPicker = withZoraThemeScope(ColorPickerInner);
 
-/*** Coordinates persistent controlled color selections across independently usable picker tabs. */
+/*** Coordinates the shared colour, tone and harmony state across both picker presentations. */
 function ColorPickerInner({
   themeId: _themeId,
   mode: _mode,
   inverted: _inverted,
-  tabs,
-  value,
+  tabs = DEFAULT_TABS,
+  primaryColor,
+  harmony,
+  tone,
+  tones = [],
+  width = 560,
+  height,
+  infoLine,
+  onInsufficientSpaceChange,
+  activeTab,
   onValueChange,
-  onSelectionChange,
+  onActiveTabChange,
   onDismiss,
   hideTabListWhenSingle = true,
   wheel,
-  tone,
-  hue,
+  interactionPolicy,
   testID,
 }: ColorPickerProps) {
   const { theme } = useZoraTheme();
-  if (tabs.length === 0) throw new Error('ColorPicker requires at least one tab.');
-  if (!tabs.includes(value.tab)) throw new Error('ColorPicker value must be configured in tabs.');
-  const previewColor = resolvePickerPreviewColor(value);
+  const [hostBounds, setHostBounds] = React.useState<{
+    readonly height: number;
+    readonly width: number;
+  }>();
+  const enabledTabs = resolveEnabledTabs(tabs);
+  const firstTab = enabledTabs.at(0);
+  if (!firstTab) throw new Error('ColorPicker requires at least one tab.');
+  const [uncontrolledTab, setUncontrolledTab] = React.useState<ColorPickerTab>(firstTab);
+  const resolvedTab =
+    activeTab && enabledTabs.includes(activeTab)
+      ? activeTab
+      : enabledTabs.includes(uncontrolledTab)
+        ? uncontrolledTab
+        : firstTab;
+  const geometry = resolveColorPickerGeometry({
+    height,
+    hostHeight: hostBounds && hostBounds.height > 0 ? hostBounds.height : undefined,
+    hostWidth: hostBounds && hostBounds.width > 0 ? hostBounds.width : undefined,
+    showTabs: enabledTabs.length > 1 || !hideTabListWhenSingle,
+    width,
+  });
+  const selectedTone = tones.find((entry) => entry.id === tone);
+  const emit = (next: {
+    readonly harmony?: ColorHarmony;
+    readonly primaryColor?: HexColor;
+    readonly tone?: string;
+  }) =>
+    onValueChange({
+      primaryColor: next.primaryColor ?? primaryColor,
+      ...(Object.hasOwn(next, 'harmony') ? { harmony: next.harmony } : harmony ? { harmony } : {}),
+      ...(Object.hasOwn(next, 'tone') ? { tone: next.tone } : tone ? { tone } : {}),
+    });
+  const settings = (children: React.ReactNode) => (
+    <PickerRow
+      geometry={geometry}
+      tone={tone}
+      tones={tones}
+      harmony={harmony}
+      interactionPolicy={interactionPolicy}
+      onHarmonyChange={(next) => emit({ harmony: next })}
+      onToneChange={(next) => emit({ tone: next })}
+    >
+      {children}
+    </PickerRow>
+  );
+  React.useEffect(() => {
+    if (activeTab && activeTab !== resolvedTab) onActiveTabChange?.(resolvedTab);
+  }, [activeTab, onActiveTabChange, resolvedTab]);
+  React.useEffect(() => {
+    onInsufficientSpaceChange?.(geometry.insufficientSpace);
+  }, [geometry.insufficientSpace, onInsufficientSpaceChange]);
+  return (
+    <NativeView
+      onLayout={(event) =>
+        setHostBounds({
+          height: event.nativeEvent.layout.height,
+          width: event.nativeEvent.layout.width,
+        })
+      }
+      style={{
+        alignSelf: 'stretch',
+        flexShrink: 1,
+        height: height ?? '100%',
+        maxHeight: '100%',
+        maxWidth: '100%',
+        width: '100%',
+      }}
+    >
+      {!geometry.insufficientSpace ? (
+        <View
+          alignSelf="center"
+          borderColor={theme.semantics.action.primary.base}
+          borderWidth={geometry.border}
+          radius="l"
+          testID={testID}
+          width={geometry.width}
+        >
+          <Gradient
+            colors={[theme.semantics.surface.raised, theme.semantics.neutral.surface]}
+            end={{ x: 0, y: 1 }}
+            radius="l"
+            start={{ x: 0, y: 0 }}
+          >
+            <View
+              gap={geometry.footerGap}
+              pb={geometry.footerInset}
+              pt={geometry.padding}
+              px={geometry.padding}
+            >
+              <View gap={geometry.mainGap}>
+                <View
+                  align="center"
+                  direction="row"
+                  justify="space-between"
+                  minHeight={geometry.headerHeight}
+                >
+                  <Heading level={2}>Color</Heading>
+                  <View align="center" direction="row" gap="s">
+                    <View
+                      bg={primaryColor}
+                      borderColor={theme.semantics.border.default}
+                      borderWidth={1}
+                      height={36 * geometry.scale}
+                      radius="s"
+                      width={52 * geometry.scale}
+                    />
+                    {onDismiss ? (
+                      <IconButton iconName="close" label="Close color picker" onPress={onDismiss} />
+                    ) : null}
+                  </View>
+                </View>
+                {enabledTabs.length > 1 || !hideTabListWhenSingle ? (
+                  <ColorPickerTabSelector
+                    activeTab={resolvedTab}
+                    geometry={geometry}
+                    interactionPolicy={interactionPolicy}
+                    tabs={enabledTabs}
+                    onChange={(next) => {
+                      setUncontrolledTab(next);
+                      onActiveTabChange?.(next);
+                    }}
+                  />
+                ) : null}
+                {resolvedTab === 'grid'
+                  ? settings(
+                      <ColorGrid
+                        disabled={interactionPolicy === 'passive'}
+                        harmony={harmony}
+                        onSelect={(color) => emit({ primaryColor: color })}
+                        palette={resolvePalette(selectedTone, primaryColor, harmony)}
+                        primaryIndicatorColor={theme.semantics.action.primary.base}
+                        selectionBorderColor={theme.semantics.content.default}
+                        selected={primaryColor}
+                        size={geometry.stage}
+                      />,
+                    )
+                  : settings(
+                      <ColorWheel
+                        {...wheel}
+                        harmony={harmony ?? null}
+                        interactionPolicy={interactionPolicy}
+                        onChange={(next) =>
+                          emit({ primaryColor: next.color, harmony: next.harmony ?? undefined })
+                        }
+                        size={geometry.stage}
+                        toneTarget={selectedTone?.accentTarget}
+                        value={primaryColor}
+                      />,
+                    )}
+                <View height={geometry.infoLineHeight} justify="center">
+                  {infoLine ? (
+                    <Text accessibilityLabel={infoLine} numberOfLines={1} variant="caption">
+                      {infoLine}
+                    </Text>
+                  ) : null}
+                </View>
+              </View>
+              <View gap={geometry.footerGap}>
+                <Divider />
+                <View height={geometry.footerHeight} justify="center">
+                  <ColorHexField
+                    disabled={interactionPolicy === 'passive'}
+                    onChange={(color) => emit({ primaryColor: color })}
+                    value={primaryColor}
+                  />
+                </View>
+              </View>
+            </View>
+          </Gradient>
+        </View>
+      ) : (
+        <View
+          accessibilityLabel="Color picker needs more space"
+          testID={testID ? `${testID}-insufficient-space` : undefined}
+        />
+      )}
+    </NativeView>
+  );
+}
 
+/*** Renders the ColorPicker's primary-accent tab choices without inheriting generic panel surfaces. */
+function ColorPickerTabSelector({
+  activeTab,
+  geometry,
+  interactionPolicy,
+  tabs,
+  onChange,
+}: {
+  readonly activeTab: ColorPickerTab;
+  readonly geometry: ReturnType<typeof resolveColorPickerGeometry>;
+  readonly interactionPolicy?: ColorPickerProps['interactionPolicy'];
+  readonly tabs: readonly ColorPickerTab[];
+  readonly onChange: (tab: ColorPickerTab) => void;
+}) {
+  const { theme } = useZoraTheme();
   return (
     <View
-      alignSelf="center"
-      bg={theme.semantics.surface.raised}
       borderColor={theme.semantics.border.default}
       borderWidth={1}
-      flexShrink={1}
-      gap="s"
-      maxWidth={400}
-      p="m"
-      radius="l"
-      testID={testID}
-      width="100%"
+      direction="row"
+      overflow="hidden"
+      radius="m"
     >
-      <View align="center" direction="row" justify="space-between">
-        <Text variant="lead" weight="semiBold">
-          Color
-        </Text>
-        <View align="center" direction="row" gap="s">
-          <View
-            bg={previewColor}
-            borderColor={theme.semantics.border.default}
-            borderWidth={1}
-            height={38}
-            radius="s"
-            width={38}
-          />
-          {onDismiss ? (
-            <IconButton iconName="close" label="Close color picker" onPress={onDismiss} />
-          ) : null}
-        </View>
-      </View>
-      <Tabs
-        defaultValue={value.tab}
-        onValueChange={(nextValue) => {
-          if (isColorPickerTab(nextValue) && tabs.includes(nextValue))
-            onValueChange({ ...value, tab: nextValue });
-        }}
-        testID={testID ? `${testID}-tabs` : undefined}
-        value={value.tab}
-        variant="attached"
-      >
-        {tabs.length > 1 || !hideTabListWhenSingle ? (
-          <View
-            borderColor={theme.semantics.border.default}
-            borderWidth={1}
-            overflow="hidden"
-            radius="m"
+      {tabs.map((tab) => {
+        const selected = tab === activeTab;
+        return (
+          <Pressable
+            accessibilityLabel={`${tab === 'grid' ? 'Grid' : 'Wheel'} color picker tab`}
+            accessibilityRole="tab"
+            accessibilityState={{ selected }}
+            disabled={interactionPolicy === 'passive'}
+            key={tab}
+            onPress={() => onChange(tab)}
+            style={{ flex: 1 }}
           >
-            <TabList fill>
-              {tabs.map((tab) => (
-                <Tab key={tab} label={tab} value={tab} />
-              ))}
-            </TabList>
-          </View>
-        ) : null}
-        {tabs.map((tab) => (
-          <TabPanel key={tab} value={tab}>
-            {resolveTabContent(tab, value, wheel, tone, hue, onValueChange, onSelectionChange)}
-          </TabPanel>
-        ))}
-      </Tabs>
+            <View
+              align="center"
+              bg={selected ? theme.semantics.action.primary.base : 'transparent'}
+              direction="row"
+              gap="xs"
+              height={geometry.tabHeight - geometry.border * 2}
+              justify="center"
+              radius="s"
+            >
+              <Icon
+                color={selected ? theme.semantics.action.primary.onSolidText : undefined}
+                name={tab === 'grid' ? 'grid' : 'color-palette'}
+                size={16 * geometry.scale}
+              />
+              <Text
+                style={selected ? { color: theme.semantics.action.primary.onSolidText } : undefined}
+                variant="label"
+                weight="medium"
+              >
+                {tab === 'grid' ? 'Grid' : 'Wheel'}
+              </Text>
+            </View>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
 
-/*** Check whether a Surface tab value belongs to the configured picker vocabulary. */
+/*** Keeps the settings rail identical while the stage changes presentation. */
+function PickerRow({
+  children,
+  geometry,
+  tone,
+  tones,
+  harmony,
+  interactionPolicy,
+  onToneChange,
+  onHarmonyChange,
+}: {
+  readonly children: React.ReactNode;
+  readonly geometry: ReturnType<typeof resolveColorPickerGeometry>;
+  readonly tone?: string;
+  readonly tones: readonly ColorToneDefinition[];
+  readonly harmony?: ColorHarmony;
+  readonly interactionPolicy?: ColorPickerProps['interactionPolicy'];
+  readonly onToneChange: (tone?: string) => void;
+  readonly onHarmonyChange: (harmony?: ColorHarmony) => void;
+}) {
+  return (
+    <View align="flex-start" direction="row" gap={geometry.gap}>
+      <View gap={geometry.cardGap} width={geometry.rail}>
+        <SettingCard
+          geometry={geometry}
+          icon="diamond"
+          interactionPolicy={interactionPolicy}
+          label="Tone"
+          onClear={tone ? () => onToneChange(undefined) : undefined}
+        >
+          <Select
+            compact
+            interactionPolicy={interactionPolicy}
+            onValueChange={onToneChange}
+            options={resolveToneOptions(tones)}
+            placeholder="Any tone"
+            value={tone}
+          />
+        </SettingCard>
+        <SettingCard
+          geometry={geometry}
+          icon="color-palette"
+          interactionPolicy={interactionPolicy}
+          label="Harmony"
+          onClear={harmony ? () => onHarmonyChange(undefined) : undefined}
+        >
+          <Select
+            compact
+            interactionPolicy={interactionPolicy}
+            onValueChange={onHarmonyChange}
+            options={COLOR_HARMONY_CATALOG.map((entry) => ({
+              label: entry.label,
+              value: entry.id,
+            }))}
+            placeholder="None"
+            value={harmony}
+          />
+        </SettingCard>
+      </View>
+      {children}
+    </View>
+  );
+}
+
+/*** Renders one compact, geometry-owned Tone or Harmony setting control. */
+function SettingCard({
+  children,
+  geometry,
+  icon,
+  interactionPolicy,
+  label,
+  onClear,
+}: {
+  readonly children: React.ReactNode;
+  readonly geometry: ReturnType<typeof resolveColorPickerGeometry>;
+  readonly icon: 'color-palette' | 'diamond';
+  readonly interactionPolicy?: ColorPickerProps['interactionPolicy'];
+  readonly label: string;
+  readonly onClear?: () => void;
+}) {
+  return (
+    <Card compact minHeight={geometry.cardHeight} padding="s" radius="m" tone="subtle">
+      <View align="center" direction="row" gap="xs" justify="space-between">
+        <View align="center" direction="row" gap="xs">
+          <Icon name={icon} size={20 * geometry.scale} />
+          <Text numberOfLines={1} variant="label" weight="medium">
+            {label}
+          </Text>
+        </View>
+        {onClear ? (
+          <IconButton
+            disabled={interactionPolicy === 'passive'}
+            iconName="close"
+            label={`Clear ${label}`}
+            onPress={onClear}
+            size="s"
+          />
+        ) : null}
+      </View>
+      {children}
+    </Card>
+  );
+}
+
+/*** Renders all 64 deterministic OKLCH candidates without scrolling or virtualisation. */
+function ColorGrid({
+  palette,
+  primaryIndicatorColor,
+  selectionBorderColor,
+  selected,
+  size,
+  onSelect,
+  disabled = false,
+  harmony,
+}: {
+  readonly palette: readonly HexColor[];
+  readonly primaryIndicatorColor: string;
+  readonly selectionBorderColor: string;
+  readonly selected: HexColor;
+  readonly size: number;
+  readonly onSelect: (color: HexColor) => void;
+  readonly disabled?: boolean;
+  readonly harmony?: ColorHarmony;
+}) {
+  const gap = Math.max(3, Math.round(size / 68));
+  const cell = (size - 7 * gap) / 8;
+  const harmonyColors = new Set(
+    harmony ? generateHarmonyRoleColors(selected, harmony).colors.map((role) => role.hex) : [],
+  );
+  return (
+    <View accessibilityLabel="Color grid" direction="row" gap={gap} width={size} wrap="wrap">
+      {palette.map((color) => (
+        <Pressable
+          accessibilityLabel={`Select ${color}`}
+          bg={color}
+          borderColor={
+            color === selected
+              ? selectionBorderColor
+              : harmonyColors.has(color)
+                ? primaryIndicatorColor
+                : 'transparent'
+          }
+          borderWidth={color === selected ? 3 : harmonyColors.has(color) ? 1 : 0}
+          disabled={disabled}
+          height={cell}
+          key={color}
+          onPress={() => onSelect(color)}
+          radius="s"
+          width={cell}
+        />
+      ))}
+    </View>
+  );
+}
+
+/*** Samples hue, chroma and lightness deterministically into the 8-by-8 grid. */
+function resolvePalette(
+  tone: ColorToneDefinition | undefined,
+  primaryColor: HexColor,
+  harmony: ColorHarmony | undefined,
+): readonly HexColor[] {
+  const target = tone?.accentTarget;
+  const candidates = Array.from({ length: 64 }, (_, index) =>
+    resolveOklchColor(
+      {
+        chroma: target?.chroma ?? 0.08 + (index % 8) * 0.018,
+        lightness: target?.lightness ?? 0.35 + Math.floor(index / 8) * 0.065,
+      },
+      (index * 137.508) % 360,
+    ),
+  );
+  const roleColors = harmony
+    ? generateHarmonyRoleColors(primaryColor, harmony).colors.map((role) => role.hex)
+    : [];
+  return Array.from(new Set([primaryColor, ...roleColors, ...candidates])).slice(0, 64);
+}
+
+/*** Preserves every catalog tone identity with a concise human-readable qualifier. */
+function resolveToneOptions(tones: readonly ColorToneDefinition[]) {
+  const accentCounts = new Map<string, number>();
+  for (const tone of tones) {
+    const accent = tone.accent.trim().toLocaleLowerCase();
+    accentCounts.set(accent, (accentCounts.get(accent) ?? 0) + 1);
+  }
+  return tones.map((tone) => ({
+    label:
+      (accentCounts.get(tone.accent.trim().toLocaleLowerCase()) ?? 0) > 1
+        ? `${tone.accent} · ${resolveToneQualifier(tone)}`
+        : tone.accent,
+    value: tone.id,
+  }));
+}
+
+/*** Converts the consumer-owned catalog identity into its concise display qualifier. */
+function resolveToneQualifier(tone: ColorToneDefinition) {
+  const normalizedAccent = tone.accent.trim().toLocaleLowerCase().replaceAll(' ', '-');
+  const qualifier = tone.id
+    .replace(new RegExp(`^${escapeRegExp(normalizedAccent)}-on-`, 'i'), '')
+    .replaceAll('-', ' ');
+  return qualifier.replace(/\b\w/g, (character) => character.toLocaleUpperCase());
+}
+
+/*** Escapes a catalog-derived literal before it is used to remove an ID prefix. */
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/*** Rejects empty and legacy tab configurations before they render focusable controls. */
+function resolveEnabledTabs(tabs: readonly ColorPickerTab[]) {
+  if (tabs.length === 0) throw new Error('ColorPicker requires at least one tab.');
+  if (tabs.some((tab) => !isColorPickerTab(tab)))
+    throw new Error('ColorPicker supports only Grid and Wheel tabs.');
+  return tabs;
+}
+
+/*** Narrows a Surface tab value to the new ColorPicker vocabulary. */
 function isColorPickerTab(value: string): value is ColorPickerTab {
-  return value === 'wheel' || value === 'tone' || value === 'hue';
-}
-
-/*** Resolves the visible active-tab color without introducing a second picker state. */
-function resolvePickerPreviewColor(value: ColorPickerValue) {
-  if (value.tab === 'hue') return value.hue;
-  if (value.tab === 'tone') return value.tone?.colors.at(0) ?? value.wheel.color;
-  return value.wheel.color;
-}
-
-/*** Resolve the configured control for one picker tab without adding fallback feature modes. */
-function resolveTabContent(
-  tab: ColorPickerTab,
-  value: ColorPickerValue,
-  wheel: ColorPickerProps['wheel'],
-  tone: ColorPickerProps['tone'],
-  hue: ColorPickerProps['hue'],
-  onValueChange: (value: ColorPickerValue) => void,
-  onSelectionChange: ColorPickerProps['onSelectionChange'],
-) {
-  if (tab === 'wheel')
-    return wheel ? (
-      <ColorWheel
-        {...wheel}
-        harmony={value.wheel.harmony}
-        onChange={(next) => {
-          onValueChange({ ...value, wheel: next });
-          onSelectionChange?.({ mode: 'wheel', value: next });
-        }}
-        value={value.wheel.color}
-      />
-    ) : null;
-  if (tab === 'tone')
-    return tone ? (
-      <ColorTone
-        {...tone}
-        onChange={(next) => {
-          onValueChange({ ...value, tone: next });
-          onSelectionChange?.({ mode: 'tone', value: next });
-        }}
-        value={value.tone}
-      />
-    ) : null;
-  return hue ? (
-    <ColorHueScale
-      {...hue}
-      onChange={(next) => {
-        onValueChange({ ...value, hue: next });
-        onSelectionChange?.({ mode: 'hue', value: next });
-      }}
-      value={value.hue}
-    />
-  ) : null;
+  return value === 'grid' || value === 'wheel';
 }

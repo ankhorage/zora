@@ -14,14 +14,14 @@ export {
   AuthoringSelectionAdapter,
   ThemeEditorAdapter,
 } from './authoring';
+export type { AudioManifestProps, AudioProps, AudioResolvedSource } from './features/audio/public';
+export { Audio } from './features/audio/public';
 export type { CarouselProps, CarouselSlide, CarouselTransition } from './features/carousel/public';
 export { Carousel } from './features/carousel/public';
 export type {
   ColorHueScaleProps,
   ColorPickerProps,
-  ColorPickerSelection,
   ColorPickerTab,
-  ColorPickerValue,
   ColorToneDefinition,
   ColorToneProps,
   ColorToneSelection,
@@ -31,12 +31,25 @@ export type {
 } from './features/color/public';
 export { ColorHueScale, ColorPicker, ColorTone, ColorWheel } from './features/color/public';
 export type {
+  GradientRenderer,
+  GradientRendererProps,
+  GradientRendererProviderProps,
+} from './features/gradient/public';
+export { GradientRendererProvider } from './features/gradient/public';
+export { ZoraWebStyleSheet } from './features/layout/public';
+export type {
   MasterDetailActivePane,
   MasterDetailDesktopMode,
   MasterDetailMasterWidth,
   MasterDetailProps,
 } from './features/master-detail/public';
 export { MasterDetail } from './features/master-detail/public';
+export type {
+  PopoverAnchorRenderProps,
+  PopoverPlacement,
+  PopoverProps,
+} from './features/popover/public';
+export { Popover } from './features/popover/public';
 export type {
   ReaderColorScheme,
   ReaderDocumentFormat,

@@ -15,12 +15,19 @@ function load(path: string) {
   return import(pathToFileURL(join(webDistRoot, path)).href);
 }
 
-test('keeps the selected hue grid inside the responsive picker surface in both theme modes', async () => {
-  const [{ ColorPicker }, { ZoraProvider }] = (await Promise.all([
+test('renders the same 8-by-8 Grid geometry in both inherited theme modes', async () => {
+  const [{ ColorPicker }, { GradientRendererProvider }, { ZoraProvider }] = (await Promise.all([
     load('components/color-picker/index.js'),
+    load('components/gradient-renderer-provider/index.js'),
     load('runtime/ZoraProvider.js'),
   ])) as [
     { ColorPicker: typeof ColorPickerComponent },
+    {
+      GradientRendererProvider: React.ComponentType<{
+        readonly children?: React.ReactNode;
+        readonly renderer: React.ComponentType<{ readonly children?: React.ReactNode }>;
+      }>;
+    },
     {
       ZoraProvider: React.ComponentType<{
         readonly children?: React.ReactNode;
@@ -31,21 +38,17 @@ test('keeps the selected hue grid inside the responsive picker surface in both t
 
   const markupFor = (mode: 'dark' | 'light') =>
     renderToStaticMarkup(
-      <ZoraProvider mode={mode}>
-        <ColorPicker
-          hue={{}}
-          onDismiss={() => undefined}
-          onValueChange={() => undefined}
-          tabs={['wheel', 'tone', 'hue']}
-          testID={`picker-${mode}`}
-          value={{
-            hue: '#2563eb',
-            tab: 'hue',
-            tone: null,
-            wheel: { color: '#2563eb', harmony: null },
-          }}
-        />
-      </ZoraProvider>,
+      <GradientRendererProvider renderer={({ children }) => <div>{children}</div>}>
+        <ZoraProvider mode={mode}>
+          <ColorPicker
+            onDismiss={() => undefined}
+            onValueChange={() => undefined}
+            primaryColor="#2563eb"
+            testID={`picker-${mode}`}
+            width={560}
+          />
+        </ZoraProvider>
+      </GradientRendererProvider>,
     );
 
   for (const mode of ['dark', 'light'] as const) {
@@ -53,18 +56,79 @@ test('keeps the selected hue grid inside the responsive picker surface in both t
     browser.document.body.innerHTML = markupFor(mode);
     try {
       const picker = browser.document.querySelector(`[data-testid="picker-${mode}"]`);
-      const scale = browser.document.querySelector('[aria-label^="Color scale previews"]');
-      const swatches = scale?.querySelectorAll('[role="button"]') ?? [];
+      const grid = browser.document.querySelector('[aria-label="Color grid"]');
+      const swatches = grid?.querySelectorAll('[role="button"]') ?? [];
 
-      expect(picker?.getAttribute('style')).toContain('width:100%');
-      expect(picker?.getAttribute('style')).toContain('max-width:400px');
+      expect(picker?.getAttribute('style')).toContain('width:560px');
       expect(browser.document.querySelector('[aria-label="Close color picker"]')).not.toBeNull();
       expect(browser.document.querySelectorAll('[aria-label="Color hex value"]')).toHaveLength(1);
-      expect(scale?.getAttribute('style')).toContain('flex-wrap:wrap');
-      expect(swatches).toHaveLength(11);
+      expect(grid?.getAttribute('style')).toContain('flex-wrap:wrap');
+      expect(swatches).toHaveLength(64);
       expect(
-        Array.from(swatches).every((swatch) => swatch.getAttribute('style')?.includes('width:18%')),
+        Array.from(swatches).every((swatch) =>
+          swatch.getAttribute('style')?.includes('width:38.125px'),
+        ),
       ).toBe(true);
+    } finally {
+      browser.close();
+    }
+  }
+});
+
+test('renders duplicate catalog tones with human-readable qualifiers and stable values', async () => {
+  const [{ ColorPicker }, { GradientRendererProvider }, { ZoraProvider }] = (await Promise.all([
+    load('components/color-picker/index.js'),
+    load('components/gradient-renderer-provider/index.js'),
+    load('runtime/ZoraProvider.js'),
+  ])) as [
+    { ColorPicker: typeof ColorPickerComponent },
+    {
+      GradientRendererProvider: React.ComponentType<{
+        readonly children?: React.ReactNode;
+        readonly renderer: React.ComponentType<{ readonly children?: React.ReactNode }>;
+      }>;
+    },
+    {
+      ZoraProvider: React.ComponentType<{
+        readonly children?: React.ReactNode;
+        readonly mode: string;
+      }>;
+    },
+  ];
+
+  for (const [tone, label] of [
+    ['jewel-on-neutral-light', 'Jewel · Neutral Light'],
+    ['jewel-on-neutral-dark', 'Jewel · Neutral Dark'],
+  ]) {
+    const browser = new Window();
+    browser.document.body.innerHTML = renderToStaticMarkup(
+      <GradientRendererProvider renderer={({ children }) => <div>{children}</div>}>
+        <ZoraProvider mode="light">
+          <ColorPicker
+            onDismiss={() => undefined}
+            onValueChange={() => undefined}
+            primaryColor="#2563eb"
+            tone={tone}
+            tones={[
+              {
+                accent: 'Jewel',
+                accentTarget: { chroma: 0.18, lightness: 0.53 },
+                id: 'jewel-on-neutral-light',
+              },
+              {
+                accent: 'Jewel',
+                accentTarget: { chroma: 0.16, lightness: 0.45 },
+                id: 'jewel-on-neutral-dark',
+              },
+            ]}
+            width={560}
+          />
+        </ZoraProvider>
+      </GradientRendererProvider>,
+    );
+    try {
+      expect(browser.document.body.textContent).toContain(label);
+      expect(browser.document.body.textContent).not.toContain(tone);
     } finally {
       browser.close();
     }

@@ -21,6 +21,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
     'SignInForm',
     'SignUpForm',
   ],
+  audio: ['Audio'],
   surface: ['Surface'],
   avatar: ['Avatar', 'AvatarGroup'],
   badge: ['Badge'],
@@ -36,8 +37,10 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   icon: ['Icon'],
   image: ['Image'],
   'keyboard-avoiding-view': ['KeyboardAvoidingView'],
+  link: ['Link'],
   'master-detail': ['MasterDetail'],
   'content-rail': ['ContentRail'],
+  'rich-text': ['RichText'],
   layout: ['Divider', 'Grid', 'Screen', 'ScrollView', 'View'],
   section: ['ScreenSection', 'SectionHeader'],
   list: ['FlatList', 'SectionList'],
@@ -50,6 +53,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   'time-picker': ['TimePicker'],
   timeline: ['Timeline'],
   uploader: ['Uploader'],
+  video: ['Video'],
   'bottom-sheet': ['BottomSheet'],
   chess: ['ChessBoard', 'OpeningBook'],
   game: ['Game', 'GameField', 'GameEntity', 'GameInputZone', 'GameMeasurementProbe', 'GameOverlay'],
@@ -58,6 +62,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
 
 export const CONTAINER_ALLOWED_CHILDREN = [
   'ActivityIndicator',
+  'Audio',
   'AuthScreen',
   'ForgotPasswordForm',
   'OAuthProviderButton',
@@ -105,12 +110,14 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'Image',
   'Hero',
   'KeyboardAvoidingView',
+  'Link',
   'MasterDetail',
   'Button',
   'ButtonGroup',
   'RadioGroup',
   'ThemeModeToggle',
   'TextInput',
+  'RichText',
   'TimePicker',
   'Timeline',
   'Form',
@@ -124,6 +131,7 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'Reader',
   'ContentRail',
   'MissingElement',
+  'Video',
 ] as const;
 
 export const GAME_ALLOWED_CHILDREN = ['Game', 'GameField'] as const;

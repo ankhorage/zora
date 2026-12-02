@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceDevtoolsVersion": "2.11.1",
+  "sourceDevtoolsVersion": "2.12.19",
   "skills": {
     "ankhorage-coding-rules": {
       "files": {
@@ -14,7 +14,7 @@
         ".agents/skills/ankhorage-project-structure/references/architecture-profiles.md": "sha256:3d477baa978507e2c73d8f112a7665a4488cda49dbb2c501dcd8f32fa30f7372",
         ".agents/skills/ankhorage-project-structure/references/hexagonal-architecture.md": "sha256:f3c3140005614f2a007c6f3e43d15b23483d2afe6d3347144e1204d680c18ad8",
         ".agents/skills/ankhorage-project-structure/references/hexagonal-invariants.md": "sha256:c18af5db73e843931d71182d0b5dd7a09cfbf506aa1793724072e3c677aec5c5",
-        ".agents/skills/ankhorage-project-structure/SKILL.md": "sha256:20d554d11861b1542593b4826a120344e22c1d4bbba0fe7ef25f9eb1c061a340"
+        ".agents/skills/ankhorage-project-structure/SKILL.md": "sha256:7042f80b99038f3776b348e037b061cb642302efffed4f87b27380d5b1e0d60b"
       }
     },
     "zora-designer": {

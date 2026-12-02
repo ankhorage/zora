@@ -6,6 +6,7 @@ import { BottomSheetFlatList, useBottomSheet } from '../../../../bottom-sheet/pu
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
 import { SelectField } from '../../composition/SelectField';
 import { SelectOptionRow } from '../../composition/SelectOptionRow';
+import { SelectSearchInput } from '../../composition/SelectSearchInput';
 import { SelectTrigger } from '../../composition/SelectTrigger';
 import { useSelectController } from '../../composition/useSelectController';
 
@@ -21,17 +22,47 @@ function SelectInner<TValue extends string = string>({
   ...props
 }: SelectProps<TValue>) {
   const { dismiss, present } = useBottomSheet();
-  const { select, selectedOption, value } = useSelectController(props);
+  const [open, setOpen] = React.useState(false);
+  const ownsSheet = React.useRef(false);
+  const sheetRequestId = React.useRef(0);
+  const sheetId = React.useId();
+  const { search, searchValue, select, selectedOption, value, visibleOptions } =
+    useSelectController(props);
   const passive = props.interactionPolicy === 'passive';
-  const { disabled, interactionPolicy, options, readOnly, testID } = props;
-  const listData = React.useMemo(() => [...options], [options]);
+  const { disabled, interactionPolicy, readOnly, testID } = props;
+  const listData = React.useMemo(() => [...visibleOptions], [visibleOptions]);
+
+  const releaseSheet = React.useCallback(() => {
+    ownsSheet.current = false;
+    setOpen(false);
+  }, []);
+
+  const isCurrentSheetRequest = React.useCallback(
+    (requestId: number) => sheetRequestId.current === requestId,
+    [],
+  );
+
+  const claimSheet = React.useCallback(
+    (requestId: number) => {
+      if (isCurrentSheetRequest(requestId)) ownsSheet.current = true;
+    },
+    [isCurrentSheetRequest],
+  );
+
+  const releaseSheetOwnership = React.useCallback(
+    (requestId: number) => {
+      if (isCurrentSheetRequest(requestId)) ownsSheet.current = false;
+    },
+    [isCurrentSheetRequest],
+  );
 
   const handleSelect = React.useCallback(
     (nextValue: TValue) => {
       select(nextValue);
+      releaseSheet();
       dismiss();
     },
-    [dismiss, select],
+    [dismiss, releaseSheet, select],
   );
 
   const renderOption = React.useCallback(
@@ -47,28 +78,124 @@ function SelectInner<TValue extends string = string>({
     [handleSelect, interactionPolicy, testID, value],
   );
 
-  const openSelect = React.useCallback(() => {
-    if (disabled || readOnly || passive) return;
-
+  React.useEffect(() => {
+    if (!open || !ownsSheet.current) return;
+    ownsSheet.current = true;
+    const requestId = sheetRequestId.current + 1;
+    sheetRequestId.current = requestId;
     present({
       contentMode: 'direct',
       maxDynamicContentSize: SELECT_SHEET_MAX_HEIGHT,
       content: (
-        <BottomSheetFlatList
-          contentContainerStyle={styles.listContent}
-          data={listData}
-          keyExtractor={(item) => item.value}
-          renderItem={renderOption}
+        <SelectSheetContent
+          key={sheetId}
+          onClaim={claimSheet}
+          listData={listData}
+          isCurrentRequest={isCurrentSheetRequest}
+          onRelease={releaseSheet}
+          onReleaseOwnership={releaseSheetOwnership}
+          props={props}
+          renderOption={renderOption}
+          requestId={requestId}
+          search={search}
+          searchValue={searchValue}
         />
       ),
+      onDismiss: releaseSheet,
     });
-  }, [disabled, listData, passive, present, readOnly, renderOption]);
+  }, [
+    claimSheet,
+    isCurrentSheetRequest,
+    listData,
+    open,
+    present,
+    props,
+    releaseSheet,
+    releaseSheetOwnership,
+    renderOption,
+    search,
+    searchValue,
+    sheetId,
+  ]);
+
+  React.useEffect(
+    () => () => {
+      if (ownsSheet.current) dismiss();
+    },
+    [dismiss],
+  );
+
+  const openSelect = React.useCallback(() => {
+    if (disabled || readOnly || passive) return;
+
+    ownsSheet.current = true;
+    setOpen(true);
+  }, [disabled, passive, readOnly]);
 
   return (
     <SelectField props={props}>
-      <SelectTrigger displayLabel={selectedOption?.label} onPress={openSelect} props={props} />
+      <SelectTrigger
+        displayLabel={selectedOption?.label}
+        leadingMedia={selectedOption?.leadingMedia}
+        onPress={openSelect}
+        props={props}
+      />
     </SelectField>
   );
+}
+
+/*** Renders and releases the Select-owned sheet content when another request replaces it. */
+function SelectSheetContent<TValue extends string>({
+  isCurrentRequest,
+  listData,
+  onClaim,
+  onRelease,
+  onReleaseOwnership,
+  props,
+  renderOption,
+  requestId,
+  search,
+  searchValue,
+}: SelectSheetContentProps<TValue>) {
+  const mounted = React.useRef(false);
+
+  React.useEffect(() => {
+    mounted.current = true;
+    onClaim(requestId);
+
+    return () => {
+      mounted.current = false;
+      onReleaseOwnership(requestId);
+      void Promise.resolve().then(() => {
+        if (!mounted.current && isCurrentRequest(requestId)) onRelease();
+      });
+    };
+  }, [isCurrentRequest, onClaim, onRelease, onReleaseOwnership, requestId]);
+
+  return (
+    <BottomSheetFlatList
+      contentContainerStyle={styles.listContent}
+      data={listData}
+      keyExtractor={(item: SelectOption<TValue>) => item.value}
+      ListHeaderComponent={
+        <SelectSearchInput onSearchChange={search} props={props} searchValue={searchValue} />
+      }
+      renderItem={renderOption}
+    />
+  );
+}
+
+interface SelectSheetContentProps<TValue extends string> {
+  readonly isCurrentRequest: (requestId: number) => boolean;
+  readonly listData: readonly SelectOption<TValue>[];
+  readonly onClaim: (requestId: number) => void;
+  readonly onRelease: () => void;
+  readonly onReleaseOwnership: (requestId: number) => void;
+  readonly props: SelectProps<TValue>;
+  readonly renderOption: (info: ListRenderItemInfo<SelectOption<TValue>>) => React.ReactElement;
+  readonly requestId: number;
+  readonly search: (value: string) => void;
+  readonly searchValue: string;
 }
 
 const styles = StyleSheet.create({

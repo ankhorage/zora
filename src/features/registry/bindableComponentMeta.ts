@@ -177,7 +177,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
   Select: {
     name: 'Select',
     category: 'component',
-    description: 'Captures one selected string value.',
+    description: 'Captures one selected string value with optional searchable options.',
     directManifestNode: true,
     allowedChildren: [],
     bindings: {
@@ -196,6 +196,35 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           acceptsFallback: true,
           acceptsTransforms: true,
         },
+        options: {
+          label: 'Options',
+          description: 'Reactive serializable options rendered by the select.',
+          value: {
+            type: 'array',
+            itemType: 'object',
+            fields: [
+              { path: '[].value', type: 'string', label: 'Value' },
+              { path: '[].label', type: 'string', label: 'Label' },
+              { path: '[].disabled', type: 'boolean', label: 'Disabled' },
+            ],
+          },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
+        searchValue: {
+          label: 'Search value',
+          description: 'Current query for the searchable option list.',
+          value: { type: 'string' },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
+        searchable: {
+          label: 'Searchable',
+          description: 'Whether the option list exposes a search control.',
+          value: { type: 'boolean' },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
       },
       events: {
         valueChange: {
@@ -206,6 +235,14 @@ export const ZORA_BINDABLE_COMPONENT_META = {
             fields: [{ path: 'value', type: 'string', label: 'Value' }],
           },
         },
+        searchChange: {
+          label: 'Search change',
+          description: 'Runs when the searchable option query changes.',
+          payload: {
+            eventType: 'select.searchChange',
+            fields: [{ path: 'value', type: 'string', label: 'Value' }],
+          },
+        },
       },
     },
     events: {
@@ -213,6 +250,12 @@ export const ZORA_BINDABLE_COMPONENT_META = {
         label: 'Value change',
         eventType: 'select.valueChange',
         description: 'Emitted when the selected value changes.',
+        payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+      },
+      searchChange: {
+        label: 'Search change',
+        eventType: 'select.searchChange',
+        description: 'Emitted when the searchable option query changes.',
         payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
       },
     },
@@ -227,6 +270,21 @@ export const ZORA_BINDABLE_COMPONENT_META = {
         type: 'boolean',
         category: 'State',
         label: 'Disabled',
+      },
+      options: {
+        type: 'array',
+        category: 'Content',
+        label: 'Options',
+      },
+      searchable: {
+        type: 'boolean',
+        category: 'Behavior',
+        label: 'Searchable',
+      },
+      searchValue: {
+        type: 'string',
+        category: 'State',
+        label: 'Search value',
       },
     },
   },

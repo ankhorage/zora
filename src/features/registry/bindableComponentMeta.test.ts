@@ -23,6 +23,12 @@ describe('ZORA bindable component metadata', () => {
     expect(select.directManifestNode).toBe(true);
     expect(select.directManifestNode).toBe(ZORA_COMPONENT_META.Select.directManifestNode);
     expect(select.bindings.events.valueChange.payload.eventType).toBe('select.valueChange');
+    expect(select.bindings.props.options.value).toMatchObject({
+      type: 'array',
+      itemType: 'object',
+    });
+    expect(select.bindings.props.searchValue.value.type).toBe('string');
+    expect(select.bindings.events.searchChange.payload.eventType).toBe('select.searchChange');
   });
 
   it('does not duplicate controlled component event ownership', () => {

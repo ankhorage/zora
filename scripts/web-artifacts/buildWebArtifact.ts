@@ -7,6 +7,8 @@ import * as ts from 'typescript';
 import { createWebBuildPlugins } from './createWebBuildPlugins';
 import type { WebArtifactManifestEntry, WebArtifactTarget } from './types';
 
+const WEB_RUNTIME_EXTERNALS = new Set(['react-native-enriched-html']);
+
 interface BuildWebArtifactPaths {
   readonly cacheRoot: string;
   readonly sourceRoot: string;
@@ -69,6 +71,7 @@ export async function buildWebArtifact(
     createProviderDeclaration(),
     'utf8',
   );
+  await writePackageFacade(targets, paths.webDistRoot);
   return {
     schemaVersion: 2,
     runtime: {
@@ -81,6 +84,27 @@ export async function buildWebArtifact(
     },
     artifacts,
   };
+}
+
+/*** Write the explicit browser-only package facade from the generated component artifacts. */
+async function writePackageFacade(
+  targets: readonly WebArtifactTarget[],
+  webDistRoot: string,
+): Promise<void> {
+  const source = [
+    "export { ZoraProvider, useZoraTheme } from './runtime/ZoraProvider.js';",
+    ...targets
+      .filter(({ sourceKind }) => sourceKind === 'web-artifact')
+      .map(
+        ({ component, exportName }) =>
+          `export { ${exportName} } from './components/${component}/index.js';`,
+      ),
+    '',
+  ].join('\n');
+  await Promise.all([
+    writeFile(join(webDistRoot, 'index.js'), source, 'utf8'),
+    writeFile(join(webDistRoot, 'index.d.ts'), source, 'utf8'),
+  ]);
 }
 
 /*** Give each selected component one stable directory import and type entry. */
@@ -165,7 +189,7 @@ async function bundleWebArtifactsAsync(
       asset: 'assets/[name]-[hash].[ext]',
     },
     conditions: ['browser', 'import', 'default'],
-    external: ['react', 'react/*', 'react-dom', 'react-dom/*'],
+    external: ['react', 'react/*', 'react-dom', 'react-dom/*', ...WEB_RUNTIME_EXTERNALS],
     plugins: createWebBuildPlugins({
       sourceRoot: paths.sourceRoot,
       surfacePackageRoot: paths.surfacePackageRoot,
@@ -236,7 +260,8 @@ async function validateBundle(bundlePath: string): Promise<void> {
       specifier !== 'react' &&
       !specifier.startsWith('react/') &&
       specifier !== 'react-dom' &&
-      !specifier.startsWith('react-dom/')
+      !specifier.startsWith('react-dom/') &&
+      !WEB_RUNTIME_EXTERNALS.has(specifier)
     ) {
       throw new Error(`ZORA web output leaked runtime dependency "${specifier}" in ${bundlePath}.`);
     }

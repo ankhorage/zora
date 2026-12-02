@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant___type as __type
+  participant participant_getReactNativeWebStyleSheet as getReactNativeWebStyleSheet
+  participant participant_ZoraWebStyleSheet as ZoraWebStyleSheet
+  participant_ZoraWebStyleSheet->>participant_getReactNativeWebStyleSheet: getReactNativeWebStyleSheet()
+  participant_getReactNativeWebStyleSheet->>participant___type: (StyleSheet.getSheet as () => ReactNativeWebStyleSheet)
+  participant___type-->>participant_getReactNativeWebStyleSheet: return
+  participant_getReactNativeWebStyleSheet-->>participant_ZoraWebStyleSheet: return

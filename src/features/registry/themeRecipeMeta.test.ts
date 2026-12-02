@@ -11,6 +11,7 @@ describe('ZORA_THEME_RECIPE_META', () => {
       'Button',
       'Card',
       'Heading',
+      'Link',
       'RadioGroup',
       'Text',
     ]);

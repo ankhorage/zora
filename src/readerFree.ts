@@ -14,6 +14,12 @@ export {
 export type { AppBarMode, AppBarOverflowMenu, AppBarProps } from './features/app-bar/public';
 export { AppBar } from './features/app-bar/public';
 export { AppHeader, type AppHeaderProps } from './features/app-header/public';
+export {
+  Audio,
+  type AudioManifestProps,
+  type AudioProps,
+  type AudioResolvedSource,
+} from './features/audio/public';
 export type {
   AuthFormBaseProps,
   AuthIdentifierKind,
@@ -331,6 +337,8 @@ export type {
   ViewProps,
 } from './features/layout/public';
 export { AppShell, Divider, Grid, Screen, ScrollView, View } from './features/layout/public';
+export type { LinkPressEvent, LinkProps, LinkTarget } from './features/link/public';
+export { Link } from './features/link/public';
 export type {
   ManifestListProps,
   ManifestListSection,
@@ -409,6 +417,7 @@ export {
   createZoraComponentRegistry,
   ZORA_BASE_COMPONENT_REGISTRY,
 } from './features/registry/readerFreeRegistry';
+export { RichText, type RichTextProps } from './features/rich-text/public';
 export type {
   BarcodeScannerViewProps,
   BarcodeScanResult,
@@ -568,4 +577,11 @@ export type {
   ValidateUploadAssetInput,
 } from './features/uploader/public';
 export { Uploader, validateUploadAsset } from './features/uploader/public';
+export type {
+  VideoContentFit,
+  VideoManifestProps,
+  VideoProps,
+  VideoResolvedSource,
+} from './features/video/public';
+export { Video } from './features/video/public';
 export type { ZoraComponentRegistry } from './types/registry';

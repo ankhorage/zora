@@ -11,6 +11,11 @@ const chromiumCommand =
   (process.platform === 'darwin'
     ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
     : 'google-chrome');
+const screenshotDirectory = process.env.COLOR_PICKER_SCREENSHOT_DIRECTORY;
+const HOST_HEIGHT = 640;
+const HOST_WIDTH = 560;
+const VIEWPORT_HEIGHT = 720;
+const VIEWPORT_WIDTH = 640;
 
 /*** Exercise the packed public color controls with real Chromium pointer and keyboard input. */
 async function testPackedColorPickerChromiumAsync() {
@@ -49,56 +54,58 @@ async function testPackedColorPickerChromiumAsync() {
   });
   const browser = await Chrome.createAsync();
   try {
-    await browser.navigateAsync(`http://127.0.0.1:${server.port}`);
-    await browser.waitAsync(`window.colorAcceptance?.read().hydrated === true`);
-    await browser.captureScreenshotAsync(process.env.COLOR_PICKER_SCREENSHOT_PATH);
-    await browser.clickAsync('svg[aria-label="Color wheel"]', 0.2, 0.5);
-    await browser.dragAsync('svg[aria-label="Color wheel"]', 0.2, 0.5, 0.5, 0.2);
-    await browser.keyAsync('[role="slider"]', 'ArrowRight');
-    await browser.waitAsync(`window.colorAcceptance.read().wheelChanges >= 3`);
-    await browser.keyAsync('button', 'Enter', 'triadic');
-    await browser.waitAsync(`document.querySelector('polygon') !== null`);
-    await browser.clickAsync('[role="tab"]', 0.5, 0.5, 'tone');
-    await browser.clickAsync('[aria-label="Jewel"]');
-    await browser.clickAsync('svg[aria-label="Tone color plane"]', 0.7, 0.3);
-    await browser.dragAsync('svg[aria-label="Tone color plane"]', 0.7, 0.3, 0.4, 0.6);
-    await browser.waitAsync(`window.colorAcceptance.read().toneChanges >= 3`);
-    await browser.clickAsync('button', 0.5, 0.5, 'Add color');
-    await browser.clickAsync('button', 0.5, 0.5, 'Add color');
-    await browser.clickAsync('button', 0.5, 0.5, 'Add color');
-    await browser.waitAsync(`window.colorAcceptance.read().toneColors === 4`);
-    await browser.clickAsync('button', 0.5, 0.5, 'Remove color');
-    await browser.clickAsync('[data-testid="external-tone"]');
-    await browser.keyAsync('[role="slider"]', 'ArrowUp');
-    await browser.waitAsync(`window.colorAcceptance.read().toneColors === 1`);
-    await browser.clickAsync('[role="tab"]', 0.5, 0.5, 'hue');
-    await browser.clickAsync('[aria-label^="Use generated 950 preview"]');
-    await browser.clickAsync('[role="tab"]', 0.5, 0.5, 'wheel');
-    const state = await browser.evaluateAsync(`window.colorAcceptance.read()`);
-    assert(
-      state.wheelChanges >= 3,
-      'Wheel click, pointer, and keyboard updates were not controlled.',
-    );
-    assert.equal(
-      await browser.evaluateAsync(`document.querySelector('polygon') !== null`),
-      true,
-      'Triadic harmony did not render its triangle.',
-    );
-    assert.equal(state.toneColors, 1, 'External controlled removal left a stale tone edit index.');
-    assert.notEqual(
-      state.hue,
-      '#2563eb',
-      'Hue 950 preview did not become the controlled 500 base.',
-    );
-    assert.equal(state.errors.length, 0, state.errors.join('\n'));
-    await browser.captureScreenshotAsync(process.env.COLOR_PICKER_SCREENSHOT_PATH);
+    await browser.setViewportAsync(VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+    for (const mode of ['dark', 'light'] as const)
+      await exerciseColorPickerAsync(browser, server.port, mode);
     console.log(
-      'Packed ColorPicker Chromium acceptance passed: wheel drag/keyboard, triadic triangle, bounded tone single/multi, external removal, hue 500 promotion, and tab persistence.',
+      'Packed ColorPicker Chromium acceptance passed: production CSS gradients, canonical dark/light themes, controlled Grid and Wheel input, triadic overlay, and tab persistence.',
     );
   } finally {
     browser.close();
     server.stop();
   }
+}
+
+/*** Exercises one canonical theme and records its Grid and Wheel renderings at a fixed host size. */
+async function exerciseColorPickerAsync(browser: Chrome, port: number, mode: 'dark' | 'light') {
+  await browser.navigateAsync(`http://127.0.0.1:${port}?mode=${mode}`);
+  await browser.waitAsync(`window.colorAcceptance?.read().hydrated === true`);
+  await browser.captureScreenshotAsync(resolveScreenshotPath('grid', mode));
+  await browser.clickAsync('[role="button"]', 0.5, 0.5, 'Jewel · Neutral Light');
+  await browser.waitAsync(`document.body.textContent?.includes('Jewel · Neutral Dark') === true`);
+  assert.equal(
+    await browser.evaluateAsync(
+      `[...document.querySelectorAll('[role="button"]')].find((node) => node.textContent?.includes('Jewel · Neutral Dark'))?.textContent`,
+    ),
+    'Jewel · Neutral Dark',
+    'Duplicate tone families did not receive concise human-readable labels.',
+  );
+  await browser.captureScreenshotAsync(resolveScreenshotPath('tone-options', mode));
+  await browser.clickAsync('[role="button"]', 0.5, 0.5, 'Jewel · Neutral Dark');
+  await browser.clickAsync('[aria-label^="Select #"]');
+  await browser.waitAsync(`window.colorAcceptance.read().gridChanges >= 1`);
+  await browser.clickAsync('[role="tab"]', 0.5, 0.5, 'Wheel');
+  await browser.clickAsync('svg[aria-label="Color wheel"]', 0.2, 0.5);
+  await browser.dragAsync('svg[aria-label="Color wheel"]', 0.2, 0.5, 0.5, 0.2);
+  await browser.keyAsync('[role="slider"]', 'ArrowRight');
+  await browser.waitAsync(`window.colorAcceptance.read().wheelChanges >= 3`);
+  const state = await browser.evaluateAsync(`window.colorAcceptance.read()`);
+  assert(
+    state.gridChanges >= 1 && state.wheelChanges >= 3,
+    'Grid and Wheel actions were not controlled.',
+  );
+  assert.equal(
+    await browser.evaluateAsync(`document.querySelector('polygon') !== null`),
+    true,
+    'Triadic harmony did not render its triangle.',
+  );
+  assert.equal(state.errors.length, 0, state.errors.join('\n'));
+  await browser.captureScreenshotAsync(resolveScreenshotPath('wheel', mode));
+}
+
+/*** Resolves stable visual-evidence paths for one mode and presentation. */
+function resolveScreenshotPath(tab: 'grid' | 'tone-options' | 'wheel', mode: 'dark' | 'light') {
+  return screenshotDirectory ? join(screenshotDirectory, `${tab}-${mode}.png`) : undefined;
 }
 
 function run(command: readonly string[], cwd: string, env: Record<string, string> = {}) {
@@ -155,7 +162,7 @@ function writeConsumer(root: string, tarball: string): void {
   );
   writeFileSync(
     join(root, 'app.tsx'),
-    `import React from 'react'; import { createRoot } from 'react-dom/client'; import { ColorPicker } from '@ankhorage/zora/web/color-picker'; import { ZoraProvider } from '@ankhorage/zora/web/runtime'; const initial={tab:'wheel',wheel:{color:'#2563eb',harmony:null},tone:null,hue:'#2563eb'}; function App(){const [value,setValue]=React.useState(initial);const [wheelChanges,setWheelChanges]=React.useState(0);const [toneChanges,setToneChanges]=React.useState(0);return <ZoraProvider mode="dark"><ColorPicker onDismiss={()=>undefined} tabs={['wheel','tone','hue']} value={value} onValueChange={setValue} onSelectionChange={(event)=>{if(event.mode==='wheel')setWheelChanges((count)=>count+1);if(event.mode==='tone')setToneChanges((count)=>count+1)}} wheel={{harmonies:['triadic']}} tone={{tones:[{id:'jewel',accent:'Jewel',accentTarget:{lightness:.53,chroma:.18}}],selectionMode:'multiple'}} hue={{}}/><button data-testid="external-tone" onClick={()=>setValue((current)=>({...current,tone:{toneId:'jewel',colors:['#2563eb']}}))}>External tone</button><output data-testid="state">{JSON.stringify({hue:value.hue,toneColors:value.tone?.colors.length??0,wheelChanges,toneChanges,triangle:document.querySelector('polygon')!==null})}</output></ZoraProvider>} const errors=[]; window.addEventListener('error',(event)=>errors.push(String(event.error))); createRoot(document.getElementById('root')).render(<App/>); window.colorAcceptance={read:()=>({...JSON.parse(document.querySelector('[data-testid="state"]')?.textContent??'{}'),errors,hydrated:true})};`,
+    `import React from 'react'; import { createRoot } from 'react-dom/client'; import { ColorPicker } from '@ankhorage/zora/web/color-picker'; import { GradientRendererProvider } from '@ankhorage/zora/web/gradient-renderer-provider'; import { ZoraProvider } from '@ankhorage/zora/web/runtime'; const CSSGradientRenderer=({children,colors,end={x:0,y:1},start={x:0,y:0},style})=>{const angle=Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI+90;return <div data-testid="css-gradient-renderer" style={{...style,backgroundImage:'linear-gradient('+angle+'deg, '+colors.join(', ')+')'}}>{children}</div>}; const tones=[{id:'jewel-on-neutral-light',accent:'Jewel',accentTarget:{lightness:.53,chroma:.18}},{id:'jewel-on-neutral-dark',accent:'Jewel',accentTarget:{lightness:.45,chroma:.16}},{id:'earthy-on-neutral-light',accent:'Earthy',accentTarget:{lightness:.58,chroma:.12}},{id:'earthy-on-neutral-dark',accent:'Earthy',accentTarget:{lightness:.42,chroma:.1}}]; function App(){const mode=new URLSearchParams(window.location.search).get('mode')==='light'?'light':'dark';const [value,setValue]=React.useState({primaryColor:'#2563eb',harmony:'triadic',tone:'jewel-on-neutral-light'});const [activeTab,setActiveTab]=React.useState('grid');const [gridChanges,setGridChanges]=React.useState(0);const [wheelChanges,setWheelChanges]=React.useState(0);return <GradientRendererProvider renderer={CSSGradientRenderer}><ZoraProvider mode={mode}><main style={{height:${HOST_HEIGHT},width:${HOST_WIDTH}}}><ColorPicker activeTab={activeTab} infoLine={activeTab==='grid'?'Grid preset: Default from config':'Triadic: 3 linked points'} onActiveTabChange={setActiveTab} onDismiss={()=>undefined} onValueChange={(next)=>{setValue(next);setGridChanges((count)=>activeTab==='grid'?count+1:count);setWheelChanges((count)=>activeTab==='wheel'?count+1:count)}} primaryColor={value.primaryColor} harmony={value.harmony} tone={value.tone} tones={tones} tabs={['grid','wheel']} width={${HOST_WIDTH}}/></main><output data-testid="state">{JSON.stringify({gridChanges,wheelChanges,triangle:document.querySelector('polygon')!==null})}</output></ZoraProvider></GradientRendererProvider>} const errors=[]; window.addEventListener('error',(event)=>errors.push(String(event.error))); createRoot(document.getElementById('root')).render(<App/>); window.colorAcceptance={read:()=>({...JSON.parse(document.querySelector('[data-testid="state"]')?.textContent??'{}'),errors,hydrated:true})};`,
   );
 }
 
@@ -201,6 +208,14 @@ class Chrome {
   }
   async navigateAsync(url: string) {
     await this.sendAsync('Page.navigate', { url });
+  }
+  async setViewportAsync(width: number, height: number) {
+    await this.sendAsync('Emulation.setDeviceMetricsOverride', {
+      deviceScaleFactor: 1,
+      height,
+      mobile: false,
+      width,
+    });
   }
   async evaluateAsync(expression: string): Promise<any> {
     const result = await this.sendAsync('Runtime.evaluate', {
@@ -281,7 +296,7 @@ class Chrome {
     text?: string,
   ): Promise<{ x: number; y: number }> {
     const rect = await this.evaluateAsync(
-      `(()=>{const candidates=[...document.querySelectorAll(${JSON.stringify(selector)})];const element=${text ? `candidates.find((node)=>node.textContent?.trim()===${JSON.stringify(text)})` : 'candidates[0]'};if(!element)return null;const r=element.getBoundingClientRect();return {x:r.x+r.width*${x},y:r.y+r.height*${y}}})()`,
+      `(()=>{const candidates=[...document.querySelectorAll(${JSON.stringify(selector)})];const element=${text ? `candidates.find((node)=>node.textContent?.includes(${JSON.stringify(text)}))` : 'candidates[0]'};if(!element)return null;const r=element.getBoundingClientRect();return {x:r.x+r.width*${x},y:r.y+r.height*${y}}})()`,
     );
     assert(rect, `Missing ${text ?? selector}`);
     return rect;

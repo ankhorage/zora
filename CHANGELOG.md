@@ -1,5 +1,180 @@
 # Changelog
 
+## 28.6.9
+
+### Patch Changes
+
+- 1362115: Update dependencies: `@ankhorage/surface`.
+
+## 28.6.8
+
+### Patch Changes
+
+- 9a18733: Update dependencies: `@ankhorage/contracts`.
+
+## 28.6.7
+
+### Patch Changes
+
+- f3649b4: Update dependencies: `@ankhorage/surface`.
+
+## 28.6.6
+
+### Patch Changes
+
+- 6c134d2: Update dependencies: `@ankhorage/runtime`.
+
+## 28.6.5
+
+### Patch Changes
+
+- 3fd03a2: Update dependencies: `@ankhorage/reader`.
+
+## 28.6.4
+
+### Patch Changes
+
+- 797ad01: Update dependencies: `@ankhorage/runtime`.
+
+## 28.6.3
+
+### Patch Changes
+
+- 5ee98b5: Update dependencies: `@ankhorage/runtime`.
+
+## 28.6.2
+
+### Patch Changes
+
+- 53bb42c: Fix Carousel fade animations restarting from opacity 0 when image readiness changes by giving layers a stable transition-completion callback.
+
+## 28.6.1
+
+### Patch Changes
+
+- edf3499: Update dependencies: `@ankhorage/runtime`.
+
+## 28.6.0
+
+### Minor Changes
+
+- 8d3ac96: Add searchable controlled Select options with serializable search-change bindings.
+
+## 28.5.3
+
+### Patch Changes
+
+- 88218a7: Load only the active Carousel slide initially, preload its next slide after image readiness, and preserve transition layers without restarting fade animations on layout changes.
+
+## 28.5.2
+
+### Patch Changes
+
+- 3634b1a: Allow published web artifacts to consume React 19.3 alongside the Expo 57 native React baseline.
+- 77d4362: Update dependencies: `@ankhorage/surface`, `react-native-enriched-html`.
+
+## 28.5.1
+
+### Patch Changes
+
+- 3cb6327: Clarify duplicate ColorPicker tone labels with their consumer-provided catalog identities.
+
+## 28.5.0
+
+### Minor Changes
+
+- 76aa433: Compose responsive runtime support inside `ZoraProvider` and expose narrow ZORA-owned popover and web stylesheet boundaries so applications consume Surface only transitively.
+
+## 28.4.0
+
+### Minor Changes
+
+- d9933ef: Add the canonical cross-platform RichText component with normalized HTML display and WYSIWYG editing.
+
+## 28.3.0
+
+### Minor Changes
+
+- eb755fb: Add the canonical themed Audio component with Expo SDK 57 playback, seek, progress, and volume controls.
+- 4ebbef2: Add the public Expo-backed `Video` component with portable authored media references and ZORA-themed playback controls.
+
+### Patch Changes
+
+- 9d9746a: Update dependencies: `@ankhorage/surface`.
+
+## 28.2.0
+
+### Minor Changes
+
+- 7b11742: Add the canonical Link component for internal navigation, external URLs, and downloads.
+
+## 28.1.5
+
+### Patch Changes
+
+- c009f03: Update dependencies: `@ankhorage/runtime`.
+
+## 28.1.4
+
+### Patch Changes
+
+- eda740a: Update dependencies: `@ankhorage/contracts`.
+
+## 28.1.3
+
+### Patch Changes
+
+- 9c5a568: Update dependencies: `@ankhorage/runtime`.
+
+## 28.1.2
+
+### Patch Changes
+
+- f391ab6: Update dependencies: `@ankhorage/contracts`.
+
+## 28.1.1
+
+### Patch Changes
+
+- 86349f4: Update dependencies: `@ankhorage/contracts`, `@ankhorage/graph`, `@ankhorage/runtime`, `@ankhorage/surface`.
+
+## 28.1.0
+
+### Minor Changes
+
+- 29970ea: Add host-constrained ColorPicker sizing and synchronize controlled color input and wheel projection.
+
+## 28.0.0
+
+### Major Changes
+
+- fc1cdd9: Replace ColorPicker's Wheel/Tone/Hue controlled value contract with the Grid/Wheel primaryColor, harmony and tone contract.
+
+## 27.11.3
+
+### Patch Changes
+
+- 311cb6b: Update dependencies: `@ankhorage/runtime`.
+
+## 27.11.2
+
+### Patch Changes
+
+- f79ca47: Update dependencies: `@ankhorage/runtime`.
+
+## 27.11.1
+
+### Patch Changes
+
+- 7185f0a: Update dependencies: `@ankhorage/utility`.
+- 1cf63a5: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`.
+
+## 27.11.0
+
+### Minor Changes
+
+- acf0ab6: Add the `@ankhorage/zora/web` browser-only package facade.
+
 ## 27.10.6
 
 ### Patch Changes

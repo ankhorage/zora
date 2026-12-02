@@ -6,6 +6,7 @@ import { Accordion, AccordionItem } from '../accordion/public';
 import { ActivityIndicator } from '../activity-indicator/public';
 import { AppBar } from '../app-bar/public';
 import { AppHeader } from '../app-header/public';
+import { Audio } from '../audio/public';
 import {
   AuthScreen,
   ForgotPasswordForm,
@@ -56,6 +57,7 @@ import { Icon } from '../icon/public';
 import { Image } from '../image/public';
 import { KeyboardAvoidingView } from '../keyboard-avoiding-view/public';
 import { AppShell, Divider, Grid, Screen, ScrollView, View } from '../layout/public';
+import { Link } from '../link/public';
 import { FlatList, List, ListItem, ListSection, SectionList } from '../list/public';
 import { MasterDetail } from '../master-detail/public';
 import { MatrixGrid } from '../matrix-grid/public';
@@ -65,6 +67,7 @@ import { PaletteItem } from '../palette-item/public';
 import { PopoverMenu } from '../popover-menu/public';
 import { Progress, ProgressRing } from '../progress/public';
 import { Rating } from '../rating/public';
+import { RichText } from '../rich-text/public';
 import { BarcodeScannerView, CameraPermissionView, ScanOverlay } from '../scanner/public';
 import { ScreenSection, SectionHeader } from '../section/public';
 import { SelectableItem } from '../selection/public';
@@ -88,6 +91,7 @@ import { Toolbar } from '../toolbar/public';
 import { TreeItem, TreeView } from '../tree-view/public';
 import { Heading, Text } from '../typography/public';
 import { Uploader } from '../uploader/public';
+import { Video } from '../video/public';
 
 type ComponentPropsFor<K extends keyof typeof _ZORA_BASE_COMPONENT_REGISTRY> = React.ComponentProps<
   (typeof _ZORA_BASE_COMPONENT_REGISTRY)[K]
@@ -116,6 +120,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   Accordion,
   AccordionItem,
   ActivityIndicator,
+  Audio,
   AppBar,
   AppHeader,
   Avatar,
@@ -149,6 +154,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   IconButton,
   Image,
   KeyboardAvoidingView,
+  Link,
   TextInput,
   MediaCard,
   MetricCard,
@@ -156,6 +162,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   PopoverMenu,
   Progress,
   ProgressRing,
+  RichText,
   Radio,
   RadioGroup,
   Rating,
@@ -175,6 +182,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   Toast,
   Toolbar,
   Uploader,
+  Video,
   BottomSheet,
   FlatList,
   SectionList,
