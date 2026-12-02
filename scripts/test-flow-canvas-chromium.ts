@@ -5,6 +5,21 @@ import { join, resolve } from 'node:path';
 import { assert } from './utils/assert';
 
 type Rect = Readonly<{ height: number; width: number; x: number; y: number }>;
+type OffscreenEdgeGeometry = Readonly<{
+  readonly crossesViewport: boolean;
+  readonly frame: number;
+  readonly nativeScrollOffsets: Readonly<{
+    readonly horizontal: Readonly<{ readonly left: number; readonly top: number }> | null;
+    readonly vertical: Readonly<{ readonly left: number; readonly top: number }> | null;
+  }>;
+  readonly path: Readonly<{
+    readonly d: string | null;
+    readonly exists: boolean;
+    readonly midpoint: Readonly<{ readonly x: number; readonly y: number }> | null;
+  }>;
+  readonly svgBounds: Rect | null;
+  readonly viewportBounds: Rect | null;
+}>;
 type FlowState = Readonly<{
   connections: number;
   events: readonly string[];
@@ -384,23 +399,77 @@ class ChromeSession {
   }
   /*** Require a virtualized edge to cross the visible viewport before either endpoint mounts. */
   async assertVisibleOffscreenEdgeAsync() {
-    const visible = await this.evaluateAsync<boolean>(
-      `(() => {
+    const attempts: OffscreenEdgeGeometry[] = [];
+    for (let frame = 0; frame <= 12; frame += 1) {
+      const geometry = await this.evaluateAsync<OffscreenEdgeGeometry>(
+        `(() => {
+        const toRect = (element) => {
+          if (!(element instanceof Element)) return null;
+          const { x, y, width, height, right, bottom } = element.getBoundingClientRect();
+          return { x, y, width, height, right, bottom };
+        };
         const path = document.querySelector('[data-testid="flow-edge-offscreen-crossing"]');
         const viewport = document.querySelector('[data-testid="flow-canvas-viewport"]');
-        if (!(path instanceof SVGPathElement) || !(viewport instanceof HTMLElement)) return false;
+        const horizontal = document.querySelector('[data-testid="flow-canvas-grid-horizontal-scroll"]');
+        const vertical = document.querySelector('[data-testid="flow-canvas-grid-vertical-scroll"]');
+        const svg = path instanceof SVGPathElement ? path.ownerSVGElement : null;
+        const svgBounds = toRect(svg);
+        const viewportBounds = toRect(viewport);
+        const record = (geometry) => {
+          const previous = window.flowOffscreenEdgeDiagnostics ?? [];
+          window.flowOffscreenEdgeDiagnostics = [...previous, geometry];
+          return geometry;
+        };
+        const nativeScrollOffsets = {
+          horizontal: horizontal instanceof HTMLElement ? { left: horizontal.scrollLeft, top: horizontal.scrollTop } : null,
+          vertical: vertical instanceof HTMLElement ? { left: vertical.scrollLeft, top: vertical.scrollTop } : null,
+        };
+        if (!(path instanceof SVGPathElement) || !svgBounds || !viewportBounds) {
+          return record({
+            crossesViewport: false,
+            frame: ${frame},
+            nativeScrollOffsets,
+            path: { d: null, exists: path instanceof SVGPathElement, midpoint: null },
+            svgBounds,
+            viewportBounds,
+          });
+        }
         const length = path.getTotalLength();
-        if (!Number.isFinite(length) || length <= 0) return false;
+        if (!Number.isFinite(length) || length <= 0) {
+          return record({
+            crossesViewport: false,
+            frame: ${frame},
+            nativeScrollOffsets,
+            path: { d: path.getAttribute('d'), exists: true, midpoint: null },
+            svgBounds,
+            viewportBounds,
+          });
+        }
         const point = path.getPointAtLength(length / 2);
-        const svg = path.ownerSVGElement?.getBoundingClientRect();
-        const bounds = viewport.getBoundingClientRect();
-        if (!svg) return false;
-        const x = svg.x + point.x;
-        const y = svg.y + point.y;
-        return x >= bounds.x && x <= bounds.right && y >= bounds.y && y <= bounds.bottom;
+        const midpoint = { x: svgBounds.x + point.x, y: svgBounds.y + point.y };
+        return record({
+          crossesViewport:
+            midpoint.x >= viewportBounds.x &&
+            midpoint.x <= viewportBounds.right &&
+            midpoint.y >= viewportBounds.y &&
+            midpoint.y <= viewportBounds.bottom,
+          frame: ${frame},
+          nativeScrollOffsets,
+          path: { d: path.getAttribute('d'), exists: true, midpoint },
+          svgBounds,
+          viewportBounds,
+        });
       })()`,
+      );
+      attempts.push(geometry);
+      if (geometry.crossesViewport) return;
+      if (frame < 12) {
+        await this.evaluateAsync('new Promise((resolve) => requestAnimationFrame(resolve))');
+      }
+    }
+    throw new Error(
+      `Virtualized offscreen endpoints did not render an edge through the viewport: ${JSON.stringify(attempts)}`,
     );
-    assert(visible, 'Virtualized offscreen endpoints did not render an edge through the viewport.');
   }
   async screenshotAsync(path: string) {
     mkdirSync(resolve(path, '..'), { recursive: true });
@@ -432,6 +501,7 @@ class ChromeSession {
       consoleErrors: this.consoleErrors,
       diagnostics: await this.evaluateAsync('window.flowDiagnostics ?? []'),
       exceptions: this.exceptions,
+      offscreenEdgeGeometry: await this.evaluateAsync('window.flowOffscreenEdgeDiagnostics ?? []'),
       phase,
       state: await this.evaluateAsync('window.flowAcceptance?.read() ?? null'),
     };
