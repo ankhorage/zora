@@ -1,5 +1,12 @@
 # Changelog
 
+## 28.7.3
+
+### Patch Changes
+
+- 9e40f10: Keep web Select options in a viewport-bounded scroll container so wheel scrolling, pointer input and selection work inside Dialog and Popover.
+- 9e40f10: Use the published `@ankhorage/surface/web` and consumer `react-native-web` contracts for browser artifacts.
+
 ## 28.7.2
 
 ### Patch Changes

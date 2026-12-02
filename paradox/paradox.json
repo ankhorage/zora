@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.7.2",
+      "value": "v28.7.3",
       "color": "cb3837"
     },
     {
@@ -2835,6 +2835,7 @@
       "dependencies": [
         "src/features/form/select/composition/SelectField.tsx",
         "src/features/form/select/composition/SelectOptionRow.tsx",
+        "src/features/form/select/composition/SelectOptionsList.tsx",
         "src/features/form/select/composition/SelectSearchInput.tsx",
         "src/features/form/select/composition/SelectTrigger.tsx",
         "src/features/form/select/composition/useSelectController.ts",
@@ -2881,6 +2882,16 @@
       ],
       "exports": [
         "SelectOptionRow"
+      ]
+    },
+    {
+      "path": "src/features/form/select/composition/SelectOptionsList.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/public.ts"
+      ],
+      "exports": [
+        "SelectOptionsList"
       ]
     },
     {
@@ -36387,7 +36398,7 @@
       "modulePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-        "line": 15,
+        "line": 16,
         "column": 14
       },
       "exportPaths": [
@@ -64187,7 +64198,7 @@
       "modulePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-        "line": 15,
+        "line": 16,
         "column": 14
       },
       "exportPaths": [
@@ -71106,7 +71117,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 222,
+        "line": 244,
         "column": 1
       }
     },
@@ -71117,7 +71128,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 365,
+        "line": 387,
         "column": 1
       }
     },
@@ -71128,7 +71139,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 377,
+        "line": 399,
         "column": 1
       }
     },
@@ -71139,7 +71150,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 383,
+        "line": 405,
         "column": 1
       }
     },
@@ -71150,7 +71161,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 393,
+        "line": 415,
         "column": 1
       }
     },
@@ -71161,7 +71172,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 399,
+        "line": 421,
         "column": 1
       }
     },
@@ -71172,7 +71183,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 423,
+        "line": 445,
         "column": 1
       }
     },
@@ -71183,7 +71194,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 475,
+        "line": 497,
         "column": 1
       }
     },
@@ -71194,7 +71205,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 523,
+        "line": 545,
         "column": 1
       }
     },
@@ -73240,7 +73251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-        "line": 18,
+        "line": 19,
         "column": 1
       }
     },
@@ -73274,6 +73285,17 @@
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectOptionRow.tsx",
         "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "SelectOptionsList",
+      "description": "Renders Select options in a viewport-bounded scroll container so wheel, pointer and selection work inside any overlay host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/composition/SelectOptionsList.tsx",
+        "line": 13,
         "column": 1
       }
     },
@@ -86811,6 +86833,11 @@
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
       },
       {
+        "fromPath": "src/features/form/select/composition/SelectOptionsList.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/form/select/composition/SelectOptionsList.tsx"
+      },
+      {
         "fromPath": "src/features/form/select/composition/SelectSearchInput.tsx",
         "toPath": "src/types/select.ts",
         "sourcePath": "src/features/form/select/composition/SelectSearchInput.tsx"
@@ -89387,6 +89414,11 @@
       },
       {
         "fromPath": "src/features/form/select/adapters/inbound/Select.web.tsx",
+        "toPath": "src/features/form/select/composition/SelectOptionsList.tsx",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.web.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/adapters/inbound/Select.web.tsx",
         "toPath": "src/features/form/select/composition/SelectSearchInput.tsx",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.web.tsx"
       },
@@ -89785,6 +89817,18 @@
         "fromSymbol": "src/features/carousel/Carousel.tsx",
         "toSymbol": "setMountedSlideKeys",
         "callExpression": "setMountedSlideKeys",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "setCompletedSlideKeys",
+        "callExpression": "setCompletedSlideKeys",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "completeTransition",
+        "callExpression": "completeTransition",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
@@ -94148,6 +94192,12 @@
         "toSymbol": "onSelect",
         "callExpression": "onSelect",
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
+      },
+      {
+        "fromSymbol": "SelectOptionsList",
+        "toSymbol": "useWindowDimensions",
+        "callExpression": "useWindowDimensions",
+        "sourcePath": "src/features/form/select/composition/SelectOptionsList.tsx"
       },
       {
         "fromSymbol": "SelectTrigger",

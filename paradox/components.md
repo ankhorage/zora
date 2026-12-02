@@ -3566,7 +3566,7 @@ Export paths: `src/index.ts`
 
 ## Select
 
-Source: `src/features/form/select/adapters/inbound/Select.web.tsx:15:14`
+Source: `src/features/form/select/adapters/inbound/Select.web.tsx:16:14`
 
 Renders Select with anchored Popover presentation on web.
 

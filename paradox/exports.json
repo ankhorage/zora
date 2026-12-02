@@ -26448,7 +26448,7 @@
     "modulePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-      "line": 15,
+      "line": 16,
       "column": 14
     },
     "exportPaths": [
