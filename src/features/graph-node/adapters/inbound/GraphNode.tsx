@@ -5,6 +5,7 @@ import type { GraphNodePoint, GraphNodeProps } from '../../../../types/graph-nod
 import { Badge } from '../../../badge/public';
 import { Card } from '../../../card/public';
 import { Icon } from '../../../icon/public';
+import { useScrollGestureLock } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
@@ -184,6 +185,7 @@ function GraphNodeInner(props: GraphNodeProps) {
 
 /*** Translate responder events into controlled screen-pixel move and press callbacks. */
 function useNodeDrag(props: GraphNodeProps) {
+  const scrollLock = useScrollGestureLock();
   const propsRef = React.useRef(props);
   React.useLayoutEffect(() => {
     propsRef.current = props;
@@ -191,11 +193,13 @@ function useNodeDrag(props: GraphNodeProps) {
   const cancelled = React.useRef(false);
   const moved = React.useRef(false);
   const handledByPointer = React.useRef(false);
+  const releaseScrollLock = React.useRef<(() => void) | undefined>(undefined);
   const start = React.useRef<GraphNodePoint | null>(null);
   const interactive = props.onMove !== undefined;
   const handlers = interactive
     ? {
         onResponderGrant: (event: ResponderEvent) => {
+          releaseScrollLock.current = scrollLock.acquire();
           cancelled.current = false;
           moved.current = false;
           start.current = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
@@ -214,6 +218,8 @@ function useNodeDrag(props: GraphNodeProps) {
           onMove?.(delta);
         },
         onResponderRelease: () => {
+          releaseScrollLock.current?.();
+          releaseScrollLock.current = undefined;
           start.current = null;
           handledByPointer.current = true;
           const { onPress, readOnly } = propsRef.current;
@@ -221,6 +227,8 @@ function useNodeDrag(props: GraphNodeProps) {
           onPress?.();
         },
         onResponderTerminate: () => {
+          releaseScrollLock.current?.();
+          releaseScrollLock.current = undefined;
           cancelled.current = true;
           start.current = null;
         },
@@ -229,6 +237,13 @@ function useNodeDrag(props: GraphNodeProps) {
           !propsRef.current.readOnly && !propsRef.current.disabled,
       }
     : undefined;
+  React.useEffect(
+    () => () => {
+      releaseScrollLock.current?.();
+      releaseScrollLock.current = undefined;
+    },
+    [],
+  );
   const press = () => {
     if (handledByPointer.current) {
       handledByPointer.current = false;
