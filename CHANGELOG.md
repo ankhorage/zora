@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.6.11
+
+### Patch Changes
+
+- c42f183: Update dependencies: `@ankhorage/runtime`, `@ankhorage/surface`.
+
 ## 28.6.10
 
 ### Patch Changes
