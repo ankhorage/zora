@@ -1,5 +1,15 @@
 # Changelog
 
+## 28.10.0
+
+### Minor Changes
+
+- b4627f3: Expose Calendar as a serializable manifest component with controlled day, week, and month views backed by GridView and TimeGrid.
+
+### Patch Changes
+
+- 485580d: Enable reactive manifest bindings for DataTable rows.
+
 ## 28.9.0
 
 ### Minor Changes

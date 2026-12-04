@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.9.0",
+      "value": "v28.10.0",
       "color": "cb3837"
     },
     {
@@ -1138,8 +1138,10 @@
         "src/features/grid-view/public.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/time-grid/public.ts",
         "src/features/typography/public.ts",
-        "src/types/calendar.ts"
+        "src/types/calendar.ts",
+        "src/types/temporal.ts"
       ],
       "exports": [
         "Calendar"
@@ -1182,9 +1184,13 @@
       "dependencies": [],
       "exports": [
         "Calendar",
+        "CalendarDateChangeEvent",
         "CalendarDensity",
+        "CalendarEventActivateEvent",
+        "CalendarManifestProps",
         "CalendarProps",
         "CalendarView",
+        "CalendarViewChangeEvent",
         "CalendarWeekStart",
         "TemporalAllDayEvent",
         "TemporalAllDayRange",
@@ -8835,12 +8841,17 @@
       "path": "src/types/calendar.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/base.ts"
+        "src/types/base.ts",
+        "src/types/temporal.ts"
       ],
       "exports": [
+        "CalendarDateChangeEvent",
         "CalendarDensity",
+        "CalendarEventActivateEvent",
+        "CalendarManifestProps",
         "CalendarProps",
         "CalendarView",
+        "CalendarViewChangeEvent",
         "CalendarWeekStart"
       ]
     },
@@ -14068,7 +14079,7 @@
     {
       "name": "Calendar",
       "title": null,
-      "description": "Renders a locale-aware, accessible month calendar using canonical GridView geometry.",
+      "description": "Renders controlled month, week, and day Calendar views through GridView and TimeGrid.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -14076,7 +14087,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 17,
+        "line": 25,
         "column": 14
       },
       "exportPaths": [
@@ -14098,7 +14109,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 3,
+        "line": 4,
         "column": 1
       },
       "exportPaths": [
@@ -14120,7 +14131,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 8,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -14128,15 +14139,31 @@
       ],
       "relatedSymbols": [
         "CalendarDensity",
+        "CalendarView",
         "CalendarWeekStart",
+        "TemporalEvent",
         "ZoraThemeMode"
       ],
       "signatures": [],
       "members": [
         {
+          "name": "defaultDisplayedDate",
+          "kind": "property",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "defaultDisplayedMonth",
           "kind": "property",
           "type": "Date | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "defaultView",
+          "kind": "property",
+          "type": "CalendarView | undefined",
           "required": false,
           "description": null
         },
@@ -14155,9 +14182,23 @@
           "description": null
         },
         {
+          "name": "displayedDate",
+          "kind": "property",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "displayedMonth",
           "kind": "property",
           "type": "Date | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "events",
+          "kind": "property",
+          "type": "readonly TemporalEvent[] | undefined",
           "required": false,
           "description": null
         },
@@ -14211,6 +14252,13 @@
           "description": null
         },
         {
+          "name": "onDateChange",
+          "kind": "property",
+          "type": "((event: CalendarDateChangeEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onDisplayedMonthChange",
           "kind": "property",
           "type": "((month: Date) => void) | undefined",
@@ -14218,9 +14266,23 @@
           "description": null
         },
         {
+          "name": "onEventActivate",
+          "kind": "property",
+          "type": "((event: CalendarEventActivateEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onSelectedDateChange",
           "kind": "property",
           "type": "((date: Date) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onViewChange",
+          "kind": "property",
+          "type": "((event: CalendarViewChangeEvent) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -14246,9 +14308,16 @@
           "description": null
         },
         {
+          "name": "timeZone",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "view",
           "kind": "property",
-          "type": "\"month\" | undefined",
+          "type": "CalendarView | undefined",
           "required": false,
           "description": null
         },
@@ -14273,7 +14342,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 4,
+        "line": 5,
         "column": 1
       },
       "exportPaths": [
@@ -14295,7 +14364,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 5,
+        "line": 6,
         "column": 1
       },
       "exportPaths": [
@@ -51916,14 +51985,14 @@
     },
     {
       "name": "Calendar",
-      "description": "Renders a locale-aware, accessible month calendar using canonical GridView geometry.",
+      "description": "Renders controlled month, week, and day Calendar views through GridView and TimeGrid.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 17,
+        "line": 25,
         "column": 14
       },
       "exportPaths": [
@@ -51931,8 +52000,20 @@
       ],
       "props": [
         {
+          "name": "defaultDisplayedDate",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "defaultDisplayedMonth",
           "type": "Date | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "defaultView",
+          "type": "CalendarView | undefined",
           "required": false,
           "description": null
         },
@@ -51949,8 +52030,20 @@
           "description": null
         },
         {
+          "name": "displayedDate",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "displayedMonth",
           "type": "Date | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "events",
+          "type": "readonly TemporalEvent[] | undefined",
           "required": false,
           "description": null
         },
@@ -51997,14 +52090,32 @@
           "description": null
         },
         {
+          "name": "onDateChange",
+          "type": "((event: CalendarDateChangeEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onDisplayedMonthChange",
           "type": "((month: Date) => void) | undefined",
           "required": false,
           "description": null
         },
         {
+          "name": "onEventActivate",
+          "type": "((event: CalendarEventActivateEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onSelectedDateChange",
           "type": "((date: Date) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onViewChange",
+          "type": "((event: CalendarViewChangeEvent) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -52027,8 +52138,14 @@
           "description": null
         },
         {
+          "name": "timeZone",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "view",
-          "type": "\"month\" | undefined",
+          "type": "CalendarView | undefined",
           "required": false,
           "description": null
         },
@@ -70941,45 +71058,177 @@
     },
     {
       "name": "CalendarInner",
-      "description": "Connects controlled Calendar state to the shared month grid presentation.",
+      "description": "Connects serializable manifest state and the DatePicker-compatible code API to Calendar views.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 20,
+        "line": 28,
         "column": 1
       }
     },
     {
-      "name": "selectCell",
-      "description": null,
+      "name": "CalendarMonth",
+      "description": "Renders the canonical GridView month geometry with stable event activation.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 133,
-        "column": 17
+        "line": 166,
+        "column": 1
+      }
+    },
+    {
+      "name": "CalendarTimeView",
+      "description": "Renders day and week event lanes through the existing TimeGrid foundation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 283,
+        "column": 1
       }
     },
     {
       "name": "createWeekdayLabels",
-      "description": "Produces the ordered weekday labels for one local calendar week.",
+      "description": "Produces weekday labels for one local calendar week.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 161,
+        "line": 330,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWeek",
+      "description": "Creates the visible local dates for a week view.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 339,
+        "column": 1
+      }
+    },
+    {
+      "name": "createEventsByDate",
+      "description": "Indexes events by each displayed local date they intersect in the Calendar timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 345,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTimeGridIntervals",
+      "description": "Maps timed events into TimeGrid lane-local minute coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 359,
+        "column": 1
+      }
+    },
+    {
+      "name": "eventIntersectsDate",
+      "description": "Reports whether an event overlaps one local Calendar date.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 387,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTemporalTimedEvent",
+      "description": "Narrows a serializable Calendar event to the instant-based timed variant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 405,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTimedEnd",
+      "description": "Resolves the exclusive timed end, including the existing duration alternative.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 410,
+        "column": 1
+      }
+    },
+    {
+      "name": "getZonedDateTimeParts",
+      "description": "Reads a UTC instant as a local date and wall-clock time in an IANA timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 420,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseDurationMinutes",
+      "description": "Parses the bounded hour-and-minute duration form used for Calendar placement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 442,
+        "column": 1
+      }
+    },
+    {
+      "name": "addDaysToDate",
+      "description": "Adds a date-only duration without introducing a timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 448,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseCalendarDate",
+      "description": "Parses a local YYYY-MM-DD date without UTC conversion.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 458,
+        "column": 1
+      }
+    },
+    {
+      "name": "addDays",
+      "description": "Moves a local calendar day.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 467,
         "column": 1
       }
     },
     {
       "name": "addMonths",
-      "description": "Moves a local month without carrying a day-of-month overflow into the target month.",
+      "description": "Moves a local month without day overflow.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 175,
+        "line": 471,
         "column": 1
       }
     },
@@ -70990,7 +71239,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 180,
+        "line": 478,
+        "column": 1
+      }
+    },
+    {
+      "name": "startOfLocalDay",
+      "description": "Normalizes a value to its local calendar date.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 482,
         "column": 1
       }
     },
@@ -71001,51 +71261,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 185,
-        "column": 1
-      }
-    },
-    {
-      "name": "compareLocalDates",
-      "description": "Compares local calendar dates using their canonical date-only identifiers.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 193,
-        "column": 1
-      }
-    },
-    {
-      "name": "monthIntersectsRange",
-      "description": "Reports whether a candidate month contains at least one date inside the configured range.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 198,
+        "line": 486,
         "column": 1
       }
     },
     {
       "name": "isSameLocalDay",
-      "description": "Reports whether two values identify the same local calendar day.",
+      "description": "Compares local calendar dates using their canonical date-only identifiers.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 212,
+        "line": 490,
         "column": 1
       }
     },
     {
-      "name": "formatMonthLabel",
-      "description": "Formats a display month with the caller's locale.",
+      "name": "formatViewLabel",
+      "description": "Formats the controlled view title.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 217,
+        "line": 494,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatDayLabel",
+      "description": "Formats a compact lane label for day and week views.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 503,
+        "column": 1
+      }
+    },
+    {
+      "name": "withTestId",
+      "description": "Resolves a test identifier suffix only when a test root is provided.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 507,
         "column": 1
       }
     },
@@ -80842,6 +81102,11 @@
         "sourcePath": "src/types/calendar.ts"
       },
       {
+        "fromPath": "src/types/calendar.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
         "fromPath": "src/types/card.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/card.ts"
@@ -86268,6 +86533,11 @@
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toPath": "src/features/button/public.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
@@ -86284,6 +86554,11 @@
       {
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/time-grid/public.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -93314,14 +93589,128 @@
       },
       {
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "parseCalendarDate",
+        "callExpression": "parseCalendarDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "startOfLocalDay",
+        "callExpression": "startOfLocalDay",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarInner",
+        "toSymbol": "parseCalendarDate",
+        "callExpression": "parseCalendarDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarInner",
+        "toSymbol": "startOfLocalDay",
+        "callExpression": "startOfLocalDay",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "setUncontrolledDate",
+        "callExpression": "setUncontrolledDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "onDisplayedMonthChange",
+        "callExpression": "onDisplayedMonthChange",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toSymbol": "startOfLocalMonth",
         "callExpression": "startOfLocalMonth",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "onDateChange",
+        "callExpression": "onDateChange",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "formatCalendarDate",
+        "callExpression": "formatCalendarDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "setUncontrolledView",
+        "callExpression": "setUncontrolledView",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "onViewChange",
+        "callExpression": "onViewChange",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "setDisplayedDate",
+        "callExpression": "setDisplayedDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "addMonths",
+        "callExpression": "addMonths",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "addDays",
+        "callExpression": "addDays",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "navigate",
+        "callExpression": "navigate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
         "fromSymbol": "CalendarInner",
-        "toSymbol": "startOfLocalMonth",
-        "callExpression": "startOfLocalMonth",
+        "toSymbol": "withTestId",
+        "callExpression": "withTestId",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarInner",
+        "toSymbol": "formatViewLabel",
+        "callExpression": "formatViewLabel",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "setView",
+        "callExpression": "setView",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "withTestId",
+        "callExpression": "withTestId",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "onEventActivate",
+        "callExpression": "onEventActivate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "onSelectedDateChange",
+        "callExpression": "props.onSelectedDateChange",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -93332,44 +93721,14 @@
       },
       {
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "createEventsByDate",
+        "callExpression": "createEventsByDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarMonth",
         "toSymbol": "createWeekdayLabels",
         "callExpression": "createWeekdayLabels",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "setUncontrolledDisplayedMonth",
-        "callExpression": "setUncontrolledDisplayedMonth",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "onDisplayedMonthChange",
-        "callExpression": "onDisplayedMonthChange",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "CalendarInner",
-        "toSymbol": "addMonths",
-        "callExpression": "addMonths",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "CalendarInner",
-        "toSymbol": "monthIntersectsRange",
-        "callExpression": "monthIntersectsRange",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "setDisplayedMonth",
-        "callExpression": "setDisplayedMonth",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "CalendarInner",
-        "toSymbol": "formatMonthLabel",
-        "callExpression": "formatMonthLabel",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -93385,33 +93744,129 @@
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
-        "fromSymbol": "selectCell",
-        "toSymbol": "setDisplayedMonth",
-        "callExpression": "setDisplayedMonth",
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "onSelectDate",
+        "callExpression": "onSelectDate",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
-        "fromSymbol": "selectCell",
-        "toSymbol": "onSelectedDateChange",
-        "callExpression": "onSelectedDateChange",
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "activateEvent",
+        "callExpression": "activateEvent",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
-        "fromSymbol": "compareLocalDates",
+        "fromSymbol": "CalendarMonth",
+        "toSymbol": "withTestId",
+        "callExpression": "withTestId",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarTimeView",
+        "toSymbol": "createWeek",
+        "callExpression": "createWeek",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarTimeView",
+        "toSymbol": "createTimeGridIntervals",
+        "callExpression": "createTimeGridIntervals",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "formatDayLabel",
+        "callExpression": "formatDayLabel",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarTimeView",
+        "toSymbol": "withTestId",
+        "callExpression": "withTestId",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "createWeek",
+        "toSymbol": "addDays",
+        "callExpression": "addDays",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "eventIntersectsDate",
+        "callExpression": "eventIntersectsDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "isTemporalTimedEvent",
+        "callExpression": "isTemporalTimedEvent",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "getZonedDateTimeParts",
+        "callExpression": "getZonedDateTimeParts",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "resolveTimedEnd",
+        "callExpression": "resolveTimedEnd",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "eventIntersectsDate",
+        "toSymbol": "isTemporalTimedEvent",
+        "callExpression": "isTemporalTimedEvent",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "eventIntersectsDate",
+        "toSymbol": "addDaysToDate",
+        "callExpression": "addDaysToDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "eventIntersectsDate",
+        "toSymbol": "getZonedDateTimeParts",
+        "callExpression": "getZonedDateTimeParts",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "eventIntersectsDate",
+        "toSymbol": "resolveTimedEnd",
+        "callExpression": "resolveTimedEnd",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "resolveTimedEnd",
+        "toSymbol": "parseDurationMinutes",
+        "callExpression": "parseDurationMinutes",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "addDaysToDate",
         "toSymbol": "formatCalendarDate",
         "callExpression": "formatCalendarDate",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
-        "fromSymbol": "monthIntersectsRange",
-        "toSymbol": "startOfLocalMonth",
-        "callExpression": "startOfLocalMonth",
+        "fromSymbol": "addDaysToDate",
+        "toSymbol": "addDays",
+        "callExpression": "addDays",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
-        "fromSymbol": "monthIntersectsRange",
-        "toSymbol": "compareLocalDates",
-        "callExpression": "compareLocalDates",
+        "fromSymbol": "addDaysToDate",
+        "toSymbol": "parseCalendarDate",
+        "callExpression": "parseCalendarDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "addDaysToDate",
+        "toSymbol": "parseDurationMinutes",
+        "callExpression": "parseDurationMinutes",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -100870,7 +101325,27 @@
       },
       {
         "fromSymbol": "CalendarProps",
+        "toType": "CalendarDateChangeEvent",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarProps",
         "toType": "CalendarDensity",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarProps",
+        "toType": "CalendarEventActivateEvent",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarProps",
+        "toType": "CalendarView",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarProps",
+        "toType": "CalendarViewChangeEvent",
         "sourcePath": "src/types/calendar.ts"
       },
       {
@@ -100881,6 +101356,11 @@
       {
         "fromSymbol": "CalendarProps",
         "toType": "InteractionPolicy",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarProps",
+        "toType": "TemporalEvent",
         "sourcePath": "src/types/calendar.ts"
       },
       {

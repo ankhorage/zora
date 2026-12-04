@@ -4073,7 +4073,7 @@
   {
     "name": "Calendar",
     "title": null,
-    "description": "Renders a locale-aware, accessible month calendar using canonical GridView geometry.",
+    "description": "Renders controlled month, week, and day Calendar views through GridView and TimeGrid.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -4081,7 +4081,7 @@
     "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
     "sourceLocation": {
       "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-      "line": 17,
+      "line": 25,
       "column": 14
     },
     "exportPaths": [
@@ -4103,7 +4103,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 3,
+      "line": 4,
       "column": 1
     },
     "exportPaths": [
@@ -4125,7 +4125,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 8,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -4133,15 +4133,31 @@
     ],
     "relatedSymbols": [
       "CalendarDensity",
+      "CalendarView",
       "CalendarWeekStart",
+      "TemporalEvent",
       "ZoraThemeMode"
     ],
     "signatures": [],
     "members": [
       {
+        "name": "defaultDisplayedDate",
+        "kind": "property",
+        "type": "`${number}-${number}-${number}` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "defaultDisplayedMonth",
         "kind": "property",
         "type": "Date | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "defaultView",
+        "kind": "property",
+        "type": "CalendarView | undefined",
         "required": false,
         "description": null
       },
@@ -4160,9 +4176,23 @@
         "description": null
       },
       {
+        "name": "displayedDate",
+        "kind": "property",
+        "type": "`${number}-${number}-${number}` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "displayedMonth",
         "kind": "property",
         "type": "Date | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "events",
+        "kind": "property",
+        "type": "readonly TemporalEvent[] | undefined",
         "required": false,
         "description": null
       },
@@ -4216,6 +4246,13 @@
         "description": null
       },
       {
+        "name": "onDateChange",
+        "kind": "property",
+        "type": "((event: CalendarDateChangeEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "onDisplayedMonthChange",
         "kind": "property",
         "type": "((month: Date) => void) | undefined",
@@ -4223,9 +4260,23 @@
         "description": null
       },
       {
+        "name": "onEventActivate",
+        "kind": "property",
+        "type": "((event: CalendarEventActivateEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "onSelectedDateChange",
         "kind": "property",
         "type": "((date: Date) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onViewChange",
+        "kind": "property",
+        "type": "((event: CalendarViewChangeEvent) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -4251,9 +4302,16 @@
         "description": null
       },
       {
+        "name": "timeZone",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "view",
         "kind": "property",
-        "type": "\"month\" | undefined",
+        "type": "CalendarView | undefined",
         "required": false,
         "description": null
       },
@@ -4278,7 +4336,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -4300,7 +4358,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 5,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [

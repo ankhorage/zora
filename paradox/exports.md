@@ -981,30 +981,34 @@ Source: `src/types/button.ts:10:1`
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:17:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:25:14`
 
-Renders a locale-aware, accessible month calendar using canonical GridView geometry.
+Renders controlled month, week, and day Calendar views through GridView and TimeGrid.
 
 ## CalendarDensity
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:3:1`
+Source: `src/types/calendar.ts:4:1`
 
 ## CalendarProps
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:8:1`
+Source: `src/types/calendar.ts:36:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| defaultDisplayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | defaultDisplayedMonth | property | `Date \| undefined` | no |  |
+| defaultView | property | `CalendarView \| undefined` | no |  |
 | density | property | `CalendarDensity \| undefined` | no |  |
 | disabledDates | property | `readonly Date[] \| undefined` | no |  |
+| displayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | displayedMonth | property | `Date \| undefined` | no |  |
+| events | property | `readonly TemporalEvent[] \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | isDateDisabled | property | `((date: Date) => boolean) \| undefined` | no |  |
@@ -1012,25 +1016,29 @@ Source: `src/types/calendar.ts:8:1`
 | maxDate | property | `Date \| undefined` | no |  |
 | minDate | property | `Date \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onDateChange | property | `((event: CalendarDateChangeEvent) => void) \| undefined` | no |  |
 | onDisplayedMonthChange | property | `((month: Date) => void) \| undefined` | no |  |
+| onEventActivate | property | `((event: CalendarEventActivateEvent) => void) \| undefined` | no |  |
 | onSelectedDateChange | property | `((date: Date) => void) \| undefined` | no |  |
+| onViewChange | property | `((event: CalendarViewChangeEvent) => void) \| undefined` | no |  |
 | selectedDate | property | `Date \| null \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
-| view | property | `"month" \| undefined` | no |  |
+| timeZone | property | `string \| undefined` | no |  |
+| view | property | `CalendarView \| undefined` | no |  |
 | weekStartsOn | property | `CalendarWeekStart \| undefined` | no |  |
 
 ## CalendarView
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:4:1`
+Source: `src/types/calendar.ts:5:1`
 
 ## CalendarWeekStart
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:5:1`
+Source: `src/types/calendar.ts:6:1`
 
 ## CameraPermissionStatus
 

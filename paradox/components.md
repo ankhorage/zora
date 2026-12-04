@@ -767,18 +767,22 @@ Export paths: `src/index.ts`
 
 ## Calendar
 
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:17:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:25:14`
 
-Renders a locale-aware, accessible month calendar using canonical GridView geometry.
+Renders controlled month, week, and day Calendar views through GridView and TimeGrid.
 
 Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| defaultDisplayedDate | ``${number}-${number}-${number}` \| undefined` | no | — |  |
 | defaultDisplayedMonth | `Date \| undefined` | no | — |  |
+| defaultView | `CalendarView \| undefined` | no | — |  |
 | density | `CalendarDensity \| undefined` | no | — |  |
 | disabledDates | `readonly Date[] \| undefined` | no | — |  |
+| displayedDate | ``${number}-${number}-${number}` \| undefined` | no | — |  |
 | displayedMonth | `Date \| undefined` | no | — |  |
+| events | `readonly TemporalEvent[] \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
 | isDateDisabled | `((date: Date) => boolean) \| undefined` | no | — |  |
@@ -786,12 +790,16 @@ Export paths: `src/index.ts`
 | maxDate | `Date \| undefined` | no | — |  |
 | minDate | `Date \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onDateChange | `((event: CalendarDateChangeEvent) => void) \| undefined` | no | — |  |
 | onDisplayedMonthChange | `((month: Date) => void) \| undefined` | no | — |  |
+| onEventActivate | `((event: CalendarEventActivateEvent) => void) \| undefined` | no | — |  |
 | onSelectedDateChange | `((date: Date) => void) \| undefined` | no | — |  |
+| onViewChange | `((event: CalendarViewChangeEvent) => void) \| undefined` | no | — |  |
 | selectedDate | `Date \| null \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
-| view | `"month" \| undefined` | no | — |  |
+| timeZone | `string \| undefined` | no | — |  |
+| view | `CalendarView \| undefined` | no | — |  |
 | weekStartsOn | `CalendarWeekStart \| undefined` | no | — |  |
 
 ## CameraPermissionView
