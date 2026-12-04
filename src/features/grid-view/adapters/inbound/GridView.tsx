@@ -177,12 +177,6 @@ export function GridView({
 
   /** Routes native scroll events to the arbiter unless a pinch or an item gesture owns the scroll. */
   const handleNativeScroll = (axis: GridScrollAxis, offset: number) => {
-    console.log('[flow-diagnostic] native-scroll', {
-      activeItemGesture: scrollLock.isActive?.() === true,
-      axis,
-      offset,
-      pinching: pinchGestureRef.current !== undefined,
-    });
     if (scrollLock.isActive?.()) {
       const mapping = createScrollMapping(viewportRef.current, constraints);
       scrollSyncRef.current?.restore(
@@ -197,11 +191,6 @@ export function GridView({
 
   /*** Keeps locked native lifecycle signals under the same restore ownership as their scroll frames. */
   const handleNativeScrollBegan = (axis: GridScrollAxis, offset: number) => {
-    console.log('[flow-diagnostic] native-scroll-began', {
-      activeItemGesture: scrollLock.isActive?.() === true,
-      axis,
-      offset,
-    });
     if (scrollLock.isActive?.()) {
       const mapping = createScrollMapping(viewportRef.current, constraints);
       scrollSyncRef.current?.restore(
@@ -216,11 +205,6 @@ export function GridView({
 
   /*** Keeps locked native completion signals from settling a descendant gesture as a viewport pan. */
   const handleNativeScrollEnded = (axis: GridScrollAxis, offset: number) => {
-    console.log('[flow-diagnostic] native-scroll-ended', {
-      activeItemGesture: scrollLock.isActive?.() === true,
-      axis,
-      offset,
-    });
     if (scrollLock.isActive?.()) {
       const mapping = createScrollMapping(viewportRef.current, constraints);
       scrollSyncRef.current?.restore(
@@ -408,6 +392,7 @@ export function GridView({
         <NativeScrollView
           ref={horizontalScrollRef}
           disableScrollViewPanResponder
+          nestedScrollEnabled
           testID={testID ? `${testID}-horizontal-scroll` : undefined}
           horizontal
           scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
@@ -425,6 +410,7 @@ export function GridView({
           <NativeScrollView
             ref={verticalScrollRef}
             disableScrollViewPanResponder
+            nestedScrollEnabled
             testID={testID ? `${testID}-vertical-scroll` : undefined}
             scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
             scrollEventThrottle={16}
