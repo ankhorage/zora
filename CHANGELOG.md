@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.8.1
+
+### Patch Changes
+
+- 59667d7: Prevent runtime authoring selection wrappers from nesting interactive web controls.
+
 ## 28.8.0
 
 ### Minor Changes
