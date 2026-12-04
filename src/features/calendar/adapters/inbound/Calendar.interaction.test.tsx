@@ -1,13 +1,13 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { expect, test } from 'bun:test';
 import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 import {
   composeRuntimeCapabilityExecutor,
   createRuntimeMemoryStateAdapter,
   RuntimeRenderer,
 } from '@ankhorage/runtime';
+import { expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';

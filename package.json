@@ -425,6 +425,81 @@
         }
       },
       {
+        "id": "calendar.dateChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Date change",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "title": "Date"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "calendar.eventActivate",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Activate event",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "eventId": {
+                "type": "string",
+                "title": "Event ID"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "calendar.viewChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "View change",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "view": {
+                "type": "string",
+                "title": "View"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "card.press",
         "owner": "@ankhorage/zora",
         "access": [

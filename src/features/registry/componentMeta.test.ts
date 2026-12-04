@@ -256,6 +256,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'ChipGroup',
       'DataTable',
       'DatePicker',
+      'Calendar',
       'Pagination',
       'Rating',
       'SearchInput',

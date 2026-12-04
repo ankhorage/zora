@@ -11,8 +11,8 @@ import type {
 import { Button } from '../../../button/public';
 import { GridView } from '../../../grid-view/public';
 import { View } from '../../../layout/public';
-import { TimeGrid } from '../../../time-grid/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
@@ -469,7 +469,10 @@ function addDays(date: Date, count: number): Date {
 }
 /*** Moves a local month without day overflow. */
 function addMonths(month: Date, count: number): Date {
-  return new Date(month.getFullYear(), month.getMonth() + count, 1);
+  const year = month.getFullYear();
+  const targetMonth = month.getMonth() + count;
+  const lastDay = new Date(year, targetMonth + 1, 0).getDate();
+  return new Date(year, targetMonth, Math.min(month.getDate(), lastDay));
 }
 /*** Normalizes a value to the first local day of its month. */
 function startOfLocalMonth(value: Date): Date {
