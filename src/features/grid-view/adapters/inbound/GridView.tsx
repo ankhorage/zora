@@ -145,7 +145,7 @@ export function GridView({
       ),
     );
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     viewportRef.current = viewport;
   }, [viewport]);
 
@@ -550,6 +550,7 @@ export function GridView({
 
 const fillStyle = { bottom: 0, left: 0, position: 'absolute' as const, right: 0, top: 0 };
 const controlsStyle = { bottom: 8, gap: 4, position: 'absolute' as const, right: 8 };
+const VIEWPORT_NUMERIC_TOLERANCE = Number.EPSILON * 1024;
 
 /*** Builds the initial world position and independent scales for uncontrolled rendering. */
 function createInitialViewport(
@@ -642,13 +643,18 @@ function createScrollAxisMapping({
 /*** Compares canonical viewport fields without treating equal proposals as state changes. */
 function areViewportsEqual(left: GridViewport, right: GridViewport): boolean {
   return (
-    left.width === right.width &&
-    left.height === right.height &&
-    left.offsetX === right.offsetX &&
-    left.offsetY === right.offsetY &&
-    left.pixelsPerUnitX === right.pixelsPerUnitX &&
-    left.pixelsPerUnitY === right.pixelsPerUnitY
+    areViewportValuesEqual(left.width, right.width) &&
+    areViewportValuesEqual(left.height, right.height) &&
+    areViewportValuesEqual(left.offsetX, right.offsetX) &&
+    areViewportValuesEqual(left.offsetY, right.offsetY) &&
+    areViewportValuesEqual(left.pixelsPerUnitX, right.pixelsPerUnitX) &&
+    areViewportValuesEqual(left.pixelsPerUnitY, right.pixelsPerUnitY)
   );
+}
+
+/*** Treats machine-scale arithmetic residue as unchanged without rounding real viewport movement. */
+function areViewportValuesEqual(left: number, right: number): boolean {
+  return Math.abs(left - right) <= VIEWPORT_NUMERIC_TOLERANCE;
 }
 
 /*** Skips a rejected controlled focus proposal until its focus or incoming viewport changes. */

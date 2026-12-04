@@ -1,9 +1,13 @@
 import { useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { LogBox, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FlowCanvas } from '@ankhorage/zora/flow';
 import { ZoraProvider } from '@ankhorage/zora/theme';
+
+LogBox.ignoreLogs([
+  '[Reanimated] Reduced motion setting is enabled on this device. This warning is visible only in the development mode.',
+]);
 
 const initialNodes = [
   {
