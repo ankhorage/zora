@@ -62,7 +62,7 @@ function RuntimeAuthoringOverlayNode({
   return (
     <Pressable
       accessibilityLabel={`Select ${component.node.type}`}
-      accessibilityRole="button"
+      accessibilityRole="none"
       accessibilityState={{ selected }}
       interactionPolicy={mode === 'edit' ? 'enabled' : 'passive'}
       onPress={handlePress}
