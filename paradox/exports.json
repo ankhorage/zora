@@ -15390,7 +15390,7 @@
     "modulePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
     "sourceLocation": {
       "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-      "line": 39,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -15401,10 +15401,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  items,\n  contentWidth,\n  contentHeight,\n  width,\n  height,\n  viewport: controlledViewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  zoom = 1,\n  overscanPixels = 160,\n  focusedItemId,\n  revealPaddingPixels = 8,\n  interactionPolicy,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  testID,\n  viewportInteraction = 'enabled',\n}: GridViewProps) => React.JSX.Element",
+        "label": "({\n  items,\n  contentWidth,\n  contentHeight,\n  width,\n  height,\n  viewport: controlledViewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  zoom = 1,\n  overscanPixels = 160,\n  focusedItemId,\n  revealPaddingPixels = 8,\n  interactionPolicy,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  testID,\n  viewportInteraction = 'enabled',\n  viewportControls = 'visible',\n  renderWorldLayer,\n}: GridViewProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  items,\n  contentWidth,\n  contentHeight,\n  width,\n  height,\n  viewport: controlledViewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  zoom = 1,\n  overscanPixels = 160,\n  focusedItemId,\n  revealPaddingPixels = 8,\n  interactionPolicy,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  testID,\n  viewportInteraction = 'enabled',\n}",
+            "name": "{\n  items,\n  contentWidth,\n  contentHeight,\n  width,\n  height,\n  viewport: controlledViewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  zoom = 1,\n  overscanPixels = 160,\n  focusedItemId,\n  revealPaddingPixels = 8,\n  interactionPolicy,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  testID,\n  viewportInteraction = 'enabled',\n  viewportControls = 'visible',\n  renderWorldLayer,\n}",
             "type": "GridViewProps",
             "required": true,
             "description": null
@@ -15428,7 +15428,7 @@
     "modulePath": "src/types/grid-view.ts",
     "sourceLocation": {
       "filePath": "src/types/grid-view.ts",
-      "line": 12,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -15531,6 +15531,13 @@
         "description": null
       },
       {
+        "name": "renderWorldLayer",
+        "kind": "property",
+        "type": "((layer: GridWorldLayerContext) => React.ReactNode) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "revealPaddingPixels",
         "kind": "property",
         "type": "number | undefined",
@@ -15562,6 +15569,13 @@
         "name": "viewportConstraints",
         "kind": "property",
         "type": "GridViewportConstraints | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "viewportControls",
+        "kind": "property",
+        "type": "\"visible\" | \"hidden\" | undefined",
         "required": false,
         "description": null
       },
@@ -32851,7 +32865,7 @@
     "modulePath": "src/types/grid-view.ts",
     "sourceLocation": {
       "filePath": "src/types/grid-view.ts",
-      "line": 46,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
@@ -32881,7 +32895,7 @@
     "modulePath": "src/types/grid-view.ts",
     "sourceLocation": {
       "filePath": "src/types/grid-view.ts",
-      "line": 51,
+      "line": 69,
       "column": 1
     },
     "exportPaths": [

@@ -1,5 +1,15 @@
 # Changelog
 
+## 28.11.0
+
+### Minor Changes
+
+- 2b720d4: Add the controlled React Native and React Native Web FlowCanvas public API, rendered through the canonical GridView, and the generic `@ankhorage/zora/graph-node` GraphNode presentation. Expose the canonical ZORA theme runtime through `@ankhorage/zora/theme` for consumer-specific entrypoint selection. GridView gains the reusable `renderWorldLayer` and `viewportControls` props.
+
+### Patch Changes
+
+- 2b720d4: Restore native GridView scrolling and prevent programmatic or locked-gesture scroll restoration from publishing viewport pan proposals.
+
 ## 28.10.1
 
 ### Patch Changes

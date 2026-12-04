@@ -3,9 +3,15 @@ sequenceDiagram
   participant participant_createScrollAxisMapping as createScrollAxisMapping
   participant participant_createScrollMapping as createScrollMapping
   participant participant_GridView as GridView
+  participant participant_renderWorldLayer as renderWorldLayer
+  participant participant_useScrollGestureLock as useScrollGestureLock
+  participant_GridView->>participant_useScrollGestureLock: useScrollGestureLock()
+  participant_useScrollGestureLock-->>participant_GridView: return
   participant_GridView->>participant_createScrollMapping: createScrollMapping()
   participant_createScrollMapping->>participant_constrainViewport: constrainViewport()
   participant_constrainViewport-->>participant_createScrollMapping: return
   participant_createScrollMapping->>participant_createScrollAxisMapping: createScrollAxisMapping()
   participant_createScrollAxisMapping-->>participant_createScrollMapping: return
   participant_createScrollMapping-->>participant_GridView: return
+  participant_GridView->>participant_renderWorldLayer: renderWorldLayer()
+  participant_renderWorldLayer-->>participant_GridView: return

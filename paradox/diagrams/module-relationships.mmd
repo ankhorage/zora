@@ -178,6 +178,11 @@ graph LR
   module_src_features_explorer_application_shouldRequestExplorerPage_ts["src/features/explorer/application/shouldRequestExplorerPage.ts"]
   module_src_features_explorer_meta_ts["src/features/explorer/meta.ts"]
   module_src_features_explorer_public_ts["src/features/explorer/public.ts"]
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx["src/features/flow/adapters/inbound/FlowCanvas.tsx"]
+  module_src_features_flow_application_createFlowEditorController_ts["src/features/flow/application/createFlowEditorController.ts"]
+  module_src_features_flow_application_getFlowPortAnchor_ts["src/features/flow/application/getFlowPortAnchor.ts"]
+  module_src_features_flow_application_mapFlowViewport_ts["src/features/flow/application/mapFlowViewport.ts"]
+  module_src_features_flow_public_ts["src/features/flow/public.ts"]
   module_src_features_form_adapters_inbound_Form_tsx["src/features/form/adapters/inbound/Form.tsx"]
   module_src_features_form_adapters_inbound_FormActions_tsx["src/features/form/adapters/inbound/FormActions.tsx"]
   module_src_features_form_adapters_inbound_FormError_tsx["src/features/form/adapters/inbound/FormError.tsx"]
@@ -260,6 +265,9 @@ graph LR
   module_src_features_gradient_adapters_inbound_GradientRendererContext_tsx["src/features/gradient/adapters/inbound/GradientRendererContext.tsx"]
   module_src_features_gradient_gradientMeta_ts["src/features/gradient/gradientMeta.ts"]
   module_src_features_gradient_public_ts["src/features/gradient/public.ts"]
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx["src/features/graph-node/adapters/inbound/GraphNode.tsx"]
+  module_src_features_graph_node_getGraphNodePortGeometry_ts["src/features/graph-node/getGraphNodePortGeometry.ts"]
+  module_src_features_graph_node_public_ts["src/features/graph-node/public.ts"]
   module_src_features_graph_view_adapters_inbound_web_artifact_bindGraphEvents_ts["src/features/graph-view/adapters/inbound/web-artifact/bindGraphEvents.ts"]
   module_src_features_graph_view_adapters_inbound_web_artifact_compactGraphSpacing_ts["src/features/graph-view/adapters/inbound/web-artifact/compactGraphSpacing.ts"]
   module_src_features_graph_view_adapters_inbound_web_artifact_createGraphController_ts["src/features/graph-view/adapters/inbound/web-artifact/createGraphController.ts"]
@@ -509,6 +517,7 @@ graph LR
   module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx["src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx"]
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx["src/features/theme/composition/ZoraThemeRuntimeContext.tsx"]
   module_src_features_theme_mode_toggle_public_ts["src/features/theme/mode-toggle/public.ts"]
+  module_src_features_theme_node_ts["src/features/theme/node.ts"]
   module_src_features_theme_public_ts["src/features/theme/public.ts"]
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
   module_src_features_theme_ThemeModeToggle_meta_ts["src/features/theme/ThemeModeToggle.meta.ts"]
@@ -615,10 +624,12 @@ graph LR
   module_src_types_dialog_ts["src/types/dialog.ts"]
   module_src_types_empty_state_ts["src/types/empty-state.ts"]
   module_src_types_explorer_ts["src/types/explorer.ts"]
+  module_src_types_flow_ts["src/types/flow.ts"]
   module_src_types_form_ts["src/types/form.ts"]
   module_src_types_gamePresentation_ts["src/types/gamePresentation.ts"]
   module_src_types_gameRuntime_ts["src/types/gameRuntime.ts"]
   module_src_types_gradient_ts["src/types/gradient.ts"]
+  module_src_types_graph_node_ts["src/types/graph-node.ts"]
   module_src_types_graph_view_spacing_ts["src/types/graph-view-spacing.ts"]
   module_src_types_graph_view_ts["src/types/graph-view.ts"]
   module_src_types_graphViewRuntime_ts["src/types/graphViewRuntime.ts"]
@@ -1131,6 +1142,20 @@ graph LR
   module_src_features_explorer_application_resolveExplorerSelection_ts --> module_src_types_explorer_ts
   module_src_features_explorer_application_shouldRequestExplorerPage_ts --> module_src_types_explorer_ts
   module_src_features_explorer_meta_ts --> module_src_types_authoring_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_flow_application_createFlowEditorController_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_flow_application_getFlowPortAnchor_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_flow_application_mapFlowViewport_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_graph_node_getGraphNodePortGeometry_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_graph_node_public_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_grid_view_public_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_types_flow_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_types_grid_view_ts
+  module_src_features_flow_application_createFlowEditorController_ts --> module_src_types_flow_ts
+  module_src_features_flow_application_getFlowPortAnchor_ts --> module_src_features_graph_node_getGraphNodePortGeometry_ts
+  module_src_features_flow_application_getFlowPortAnchor_ts --> module_src_types_flow_ts
+  module_src_features_flow_application_mapFlowViewport_ts --> module_src_types_flow_ts
   module_src_features_form_adapters_inbound_Form_tsx --> module_src_features_form_adapters_inbound_FormActions_tsx
   module_src_features_form_adapters_inbound_Form_tsx --> module_src_features_layout_public_ts
   module_src_features_form_adapters_inbound_Form_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -1309,6 +1334,16 @@ graph LR
   module_src_features_gradient_adapters_inbound_GradientRendererContext_tsx --> module_src_types_gradient_ts
   module_src_features_gradient_gradientMeta_ts --> module_src_constants_authoring_ts
   module_src_features_gradient_gradientMeta_ts --> module_src_types_authoring_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_badge_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_card_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_graph_node_getGraphNodePortGeometry_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_icon_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_layout_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_typography_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_types_graph_node_ts
+  module_src_features_graph_node_getGraphNodePortGeometry_ts --> module_src_types_graph_node_ts
   module_src_features_graph_view_adapters_inbound_web_artifact_bindGraphEvents_ts --> module_src_features_selection_application_resolveSelectionEventIntent_ts
   module_src_features_graph_view_adapters_inbound_web_artifact_bindGraphEvents_ts --> module_src_types_graph_view_ts
   module_src_features_graph_view_adapters_inbound_web_artifact_compactGraphSpacing_ts --> module_src_features_graph_view_adapters_inbound_web_artifact_createGraphSpacingEvaluator_ts
@@ -1392,6 +1427,9 @@ graph LR
   module_src_features_grid_rulers_application_resolveGridRulerMarks_ts --> module_src_types_grid_rulers_ts
   module_src_features_grid_rulers_meta_ts --> module_src_types_authoring_ts
   module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_features_grid_view_application_createGridScrollSync_ts
+  module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_features_layout_adapters_inbound_ScrollGestureLockContext_ts
+  module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_features_layout_adapters_inbound_useScrollGestureLock_ts
+  module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_features_layout_utils_createScrollGestureLock_ts
   module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_types_grid_view_ts
   module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_types_react_native_ts
   module_src_features_grid_view_adapters_inbound_TileGrid_tsx --> module_src_features_grid_view_adapters_inbound_GridView_tsx
@@ -2199,11 +2237,14 @@ graph LR
   module_src_types_empty_state_ts --> module_src_types_button_ts
   module_src_types_empty_state_ts --> module_src_types_theme_ts
   module_src_types_explorer_ts --> module_src_types_base_ts
+  module_src_types_flow_ts --> module_src_types_base_ts
   module_src_types_form_ts --> module_src_types_base_ts
   module_src_types_form_ts --> module_src_types_text_input_ts
   module_src_types_gamePresentation_ts --> module_src_types_base_ts
   module_src_types_gradient_ts --> module_src_types_base_ts
   module_src_types_gradient_ts --> module_src_types_layout_ts
+  module_src_types_graph_node_ts --> module_src_types_base_ts
+  module_src_types_graph_node_ts --> module_src_types_icon_ts
   module_src_types_graphViewRuntime_ts --> module_src_types_graph_view_ts
   module_src_types_grid_interactions_ts --> module_src_types_base_ts
   module_src_types_grid_rulers_ts --> module_src_types_base_ts

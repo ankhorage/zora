@@ -811,6 +811,30 @@ graph TD
   module_src_features_explorer_meta_ts --> module_src_types_authoring_ts
   module_src_features_explorer_public_ts["src/features/explorer/public.ts"]
   package__ankhorage_zora -.-> module_src_features_explorer_public_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx["src/features/flow/adapters/inbound/FlowCanvas.tsx"]
+  package__ankhorage_zora -.-> module_src_features_flow_adapters_inbound_FlowCanvas_tsx
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_flow_application_createFlowEditorController_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_flow_application_getFlowPortAnchor_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_flow_application_mapFlowViewport_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_graph_node_getGraphNodePortGeometry_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_graph_node_public_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_grid_view_public_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_types_flow_ts
+  module_src_features_flow_adapters_inbound_FlowCanvas_tsx --> module_src_types_grid_view_ts
+  module_src_features_flow_application_createFlowEditorController_ts["src/features/flow/application/createFlowEditorController.ts"]
+  package__ankhorage_zora -.-> module_src_features_flow_application_createFlowEditorController_ts
+  module_src_features_flow_application_createFlowEditorController_ts --> module_src_types_flow_ts
+  module_src_features_flow_application_getFlowPortAnchor_ts["src/features/flow/application/getFlowPortAnchor.ts"]
+  package__ankhorage_zora -.-> module_src_features_flow_application_getFlowPortAnchor_ts
+  module_src_features_flow_application_getFlowPortAnchor_ts --> module_src_features_graph_node_getGraphNodePortGeometry_ts
+  module_src_features_flow_application_getFlowPortAnchor_ts --> module_src_types_flow_ts
+  module_src_features_flow_application_mapFlowViewport_ts["src/features/flow/application/mapFlowViewport.ts"]
+  package__ankhorage_zora -.-> module_src_features_flow_application_mapFlowViewport_ts
+  module_src_features_flow_application_mapFlowViewport_ts --> module_src_types_flow_ts
+  module_src_features_flow_public_ts["src/features/flow/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_flow_public_ts
   module_src_features_form_adapters_inbound_Form_tsx["src/features/form/adapters/inbound/Form.tsx"]
   package__ankhorage_zora -.-> module_src_features_form_adapters_inbound_Form_tsx
   module_src_features_form_adapters_inbound_Form_tsx --> module_src_features_form_adapters_inbound_FormActions_tsx
@@ -1153,6 +1177,22 @@ graph TD
   module_src_features_gradient_gradientMeta_ts --> module_src_types_authoring_ts
   module_src_features_gradient_public_ts["src/features/gradient/public.ts"]
   package__ankhorage_zora -.-> module_src_features_gradient_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx["src/features/graph-node/adapters/inbound/GraphNode.tsx"]
+  package__ankhorage_zora -.-> module_src_features_graph_node_adapters_inbound_GraphNode_tsx
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_badge_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_card_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_graph_node_getGraphNodePortGeometry_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_icon_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_layout_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_features_typography_public_ts
+  module_src_features_graph_node_adapters_inbound_GraphNode_tsx --> module_src_types_graph_node_ts
+  module_src_features_graph_node_getGraphNodePortGeometry_ts["src/features/graph-node/getGraphNodePortGeometry.ts"]
+  package__ankhorage_zora -.-> module_src_features_graph_node_getGraphNodePortGeometry_ts
+  module_src_features_graph_node_getGraphNodePortGeometry_ts --> module_src_types_graph_node_ts
+  module_src_features_graph_node_public_ts["src/features/graph-node/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_graph_node_public_ts
   module_src_features_graph_view_adapters_inbound_web_artifact_bindGraphEvents_ts["src/features/graph-view/adapters/inbound/web-artifact/bindGraphEvents.ts"]
   package__ankhorage_zora -.-> module_src_features_graph_view_adapters_inbound_web_artifact_bindGraphEvents_ts
   module_src_features_graph_view_adapters_inbound_web_artifact_bindGraphEvents_ts --> module_src_features_selection_application_resolveSelectionEventIntent_ts
@@ -1334,6 +1374,9 @@ graph TD
   module_src_features_grid_view_adapters_inbound_GridView_tsx["src/features/grid-view/adapters/inbound/GridView.tsx"]
   package__ankhorage_zora -.-> module_src_features_grid_view_adapters_inbound_GridView_tsx
   module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_features_grid_view_application_createGridScrollSync_ts
+  module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_features_layout_adapters_inbound_ScrollGestureLockContext_ts
+  module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_features_layout_adapters_inbound_useScrollGestureLock_ts
+  module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_features_layout_utils_createScrollGestureLock_ts
   module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_types_grid_view_ts
   module_src_features_grid_view_adapters_inbound_GridView_tsx --> module_src_types_react_native_ts
   module_src_features_grid_view_adapters_inbound_TileGrid_tsx["src/features/grid-view/adapters/inbound/TileGrid.tsx"]
@@ -2336,6 +2379,8 @@ graph TD
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --> module_src_types_theme_ts
   module_src_features_theme_mode_toggle_public_ts["src/features/theme/mode-toggle/public.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_mode_toggle_public_ts
+  module_src_features_theme_node_ts["src/features/theme/node.ts"]
+  package__ankhorage_zora -.-> module_src_features_theme_node_ts
   module_src_features_theme_public_ts["src/features/theme/public.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_public_ts
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
@@ -2752,6 +2797,9 @@ graph TD
   module_src_types_explorer_ts["src/types/explorer.ts"]
   package__ankhorage_zora -.-> module_src_types_explorer_ts
   module_src_types_explorer_ts --> module_src_types_base_ts
+  module_src_types_flow_ts["src/types/flow.ts"]
+  package__ankhorage_zora -.-> module_src_types_flow_ts
+  module_src_types_flow_ts --> module_src_types_base_ts
   module_src_types_form_ts["src/types/form.ts"]
   package__ankhorage_zora -.-> module_src_types_form_ts
   module_src_types_form_ts --> module_src_types_base_ts
@@ -2765,6 +2813,10 @@ graph TD
   package__ankhorage_zora -.-> module_src_types_gradient_ts
   module_src_types_gradient_ts --> module_src_types_base_ts
   module_src_types_gradient_ts --> module_src_types_layout_ts
+  module_src_types_graph_node_ts["src/types/graph-node.ts"]
+  package__ankhorage_zora -.-> module_src_types_graph_node_ts
+  module_src_types_graph_node_ts --> module_src_types_base_ts
+  module_src_types_graph_node_ts --> module_src_types_icon_ts
   module_src_types_graph_view_spacing_ts["src/types/graph-view-spacing.ts"]
   package__ankhorage_zora -.-> module_src_types_graph_view_spacing_ts
   module_src_types_graph_view_ts["src/types/graph-view.ts"]

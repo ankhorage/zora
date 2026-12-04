@@ -2102,7 +2102,7 @@ Export paths: `src/index.ts`
 
 ## GridView
 
-Source: `src/features/grid-view/adapters/inbound/GridView.tsx:39:1`
+Source: `src/features/grid-view/adapters/inbound/GridView.tsx:43:1`
 
 Renders a controlled or uncontrolled, virtualized 2D world through the canonical grid viewport engine.
 
@@ -2125,11 +2125,13 @@ Export paths: `src/index.ts`
 | onVisibleItemIdsChange | `(ids: readonly string[]) => void \| undefined` | no | — |  |
 | overscanPixels | `number \| undefined` | no | `160` |  |
 | renderItem | `(item: GridRectItem) => React.ReactNode` | yes | — |  |
+| renderWorldLayer | `(layer: GridWorldLayerContext) => React.ReactNode \| undefined` | no | — |  |
 | revealPaddingPixels | `number \| undefined` | no | `8` |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
 | viewport | `GridViewport \| undefined` | no | — |  |
 | viewportConstraints | `GridViewportConstraints \| undefined` | no | — |  |
+| viewportControls | `'visible' \| 'hidden' \| undefined` | no | `'visible'` |  |
 | viewportInteraction | `'enabled' \| 'locked' \| undefined` | no | `'enabled'` |  |
 | width | `number` | yes | — |  |
 | zoom | `number \| undefined` | no | `1` |  |

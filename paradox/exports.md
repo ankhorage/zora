@@ -3780,7 +3780,7 @@ Source: `src/types/grid-rulers.ts:13:1`
 
 Kind: `function`
 Module: `src/features/grid-view/adapters/inbound/GridView.tsx`
-Source: `src/features/grid-view/adapters/inbound/GridView.tsx:39:1`
+Source: `src/features/grid-view/adapters/inbound/GridView.tsx:43:1`
 
 Renders a controlled or uncontrolled, virtualized 2D world through the canonical grid viewport engine.
 
@@ -3806,6 +3806,8 @@ Renders a controlled or uncontrolled, virtualized 2D world through the canonical
   renderItem,
   testID,
   viewportInteraction = 'enabled',
+  viewportControls = 'visible',
+  renderWorldLayer,
 }: GridViewProps) => React.JSX.Element`
   - {
   items,
@@ -3827,6 +3829,8 @@ Renders a controlled or uncontrolled, virtualized 2D world through the canonical
   renderItem,
   testID,
   viewportInteraction = 'enabled',
+  viewportControls = 'visible',
+  renderWorldLayer,
 }: `GridViewProps`
   - returns: `React.JSX.Element`
 
@@ -3834,7 +3838,7 @@ Renders a controlled or uncontrolled, virtualized 2D world through the canonical
 
 Kind: `type`
 Module: `src/types/grid-view.ts`
-Source: `src/types/grid-view.ts:12:1`
+Source: `src/types/grid-view.ts:23:1`
 
 ### Members
 
@@ -3853,11 +3857,13 @@ Source: `src/types/grid-view.ts:12:1`
 | onVisibleItemIdsChange | property | `((ids: readonly string[]) => void) \| undefined` | no |  |
 | overscanPixels | property | `number \| undefined` | no |  |
 | renderItem | property | `(item: GridRectItem) => React.ReactNode` | yes |  |
+| renderWorldLayer | property | `((layer: GridWorldLayerContext) => React.ReactNode) \| undefined` | no |  |
 | revealPaddingPixels | property | `number \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | viewport | property | `GridViewport \| undefined` | no |  |
 | viewportConstraints | property | `GridViewportConstraints \| undefined` | no |  |
+| viewportControls | property | `"visible" \| "hidden" \| undefined` | no |  |
 | viewportInteraction | property | `"enabled" \| "locked" \| undefined` | no |  |
 | width | property | `number` | yes |  |
 | zoom | property | `number \| undefined` | no |  |
@@ -7843,7 +7849,7 @@ Composes a responsive, virtualized tile presentation over the generic GridView r
 
 Kind: `type`
 Module: `src/types/grid-view.ts`
-Source: `src/types/grid-view.ts:46:1`
+Source: `src/types/grid-view.ts:64:1`
 
 ### Members
 
@@ -7855,7 +7861,7 @@ Source: `src/types/grid-view.ts:46:1`
 
 Kind: `type`
 Module: `src/types/grid-view.ts`
-Source: `src/types/grid-view.ts:51:1`
+Source: `src/types/grid-view.ts:69:1`
 
 ### Members
 
