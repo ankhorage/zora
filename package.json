@@ -193,7 +193,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.12.21",
+    "@ankhorage/devtools": "^2.12.22",
     "@ankhorage/paradox": "^0.6.2",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
     "@react-native-vector-icons/fontawesome5": "^14.0.0",
