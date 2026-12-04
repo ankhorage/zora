@@ -1,6 +1,12 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
+import {
+  composeRuntimeCapabilityExecutor,
+  createRuntimeMemoryStateAdapter,
+  RuntimeRenderer,
+} from '@ankhorage/runtime';
 import { expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
@@ -69,6 +75,95 @@ test('selects adjacent days through the locked GridView in regular and compact c
 
       expect(selections).toEqual(['2024-03-01', '2024-03-02']);
       expect(displayedMonths).toEqual(['2024-03-01', '2024-03-01']);
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
+test('renders a Calendar manifest and reactively updates its controlled date and events', async () => {
+  const [{ Calendar }, { ZoraProvider }] = (await Promise.all([
+    import(pathToFileURL(join(webDistRoot, 'components', 'calendar', 'index.js')).href),
+    import(pathToFileURL(join(webDistRoot, 'runtime/ZoraProvider.js')).href),
+  ])) as [{ Calendar: typeof CalendarComponent }, { ZoraProvider: typeof ZoraProviderComponent }];
+  const node = {
+    id: 'calendar',
+    type: 'Calendar',
+    props: { testID: 'manifest-calendar', view: 'month' },
+  } as const satisfies UiNode;
+  const bindings = {
+    calendar: {
+      componentId: 'calendar',
+      events: {
+        dateChange: [
+          {
+            target: {
+              capability: 'state.set',
+              input: {
+                path: { kind: 'literal', value: 'calendar.date' },
+                value: { capability: 'calendar.dateChange', path: 'payload.date' },
+              },
+            },
+          },
+        ],
+      },
+      props: {
+        displayedDate: {
+          value: { kind: 'state', path: { kind: 'literal', value: 'calendar.date' } },
+        },
+        events: { value: { kind: 'state', path: { kind: 'literal', value: 'calendar.events' } } },
+      },
+    },
+  } as const satisfies ComponentDataBindingRegistry;
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: {
+      calendar: {
+        date: '2026-12-04',
+        events: [
+          {
+            id: 'zurich',
+            title: 'Zurich',
+            range: {
+              allDay: false,
+              start: '2026-12-04T09:00:00Z',
+              end: '2026-12-04T10:00:00Z',
+              timeZone: 'Europe/Zurich',
+            },
+          },
+        ],
+      },
+    },
+  });
+  const executeCapability = composeRuntimeCapabilityExecutor({ stateAdapter });
+  await withBrowserAsync(async (host) => {
+    const root = createRoot(host);
+    const render = () =>
+      root.render(
+        <ZoraProvider mode="light">
+          <RuntimeRenderer
+            dataBindings={bindings}
+            executeCapability={executeCapability}
+            isRoot
+            node={node}
+            registry={{ Calendar }}
+            resolveEventCapability={({ eventName }) =>
+              eventName === 'dateChange' ? 'calendar.dateChange' : undefined
+            }
+            stateAdapter={stateAdapter}
+          />
+        </ZoraProvider>,
+      );
+    try {
+      await interactAsync(render);
+      expect(host.textContent).toContain('Zurich');
+      const next = host.querySelector<HTMLButtonElement>('[data-testid="manifest-calendar-next"]');
+      if (!next) throw new Error('Missing manifest Calendar next navigation');
+      await interactAsync(() => next.click());
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(stateAdapter.get<string>('calendar.date')).toEqual({ data: '2027-01-04', ok: true });
+      stateAdapter.set('calendar.events', []);
+      await interactAsync(render);
+      expect(host.textContent).not.toContain('Zurich');
     } finally {
       await interactAsync(() => root.unmount());
     }

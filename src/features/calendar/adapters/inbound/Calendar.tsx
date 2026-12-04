@@ -1,48 +1,189 @@
 import type { GridRectItem } from '@ankhorage/grid-view';
 import React from 'react';
 
-import type { CalendarProps } from '../../../../types/calendar';
+import type { CalendarProps, CalendarView } from '../../../../types/calendar';
+import type {
+  TemporalDate,
+  TemporalEvent,
+  TemporalTimedEvent,
+  TemporalTimeZone,
+} from '../../../../types/temporal';
 import { Button } from '../../../button/public';
 import { GridView } from '../../../grid-view/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 6;
+const MINUTES_PER_DAY = 24 * 60;
 
-/*** Renders a locale-aware, accessible month calendar using canonical GridView geometry. */
+/*** Renders controlled month, week, and day Calendar views through GridView and TimeGrid. */
 export const Calendar = withZoraThemeScope(CalendarInner);
 
-/*** Connects controlled Calendar state to the shared month grid presentation. */
-function CalendarInner({
-  defaultDisplayedMonth,
-  density = 'regular',
-  disabledDates = [],
-  displayedMonth: controlledDisplayedMonth,
-  interactionPolicy,
-  isDateDisabled,
-  locale,
-  maxDate,
-  minDate,
-  onDisplayedMonthChange,
-  onSelectedDateChange,
-  selectedDate,
-  testID,
-  weekStartsOn = 0,
-}: CalendarProps) {
-  const [uncontrolledDisplayedMonth, setUncontrolledDisplayedMonth] = React.useState(() =>
-    startOfLocalMonth(defaultDisplayedMonth ?? selectedDate ?? minDate ?? new Date()),
+/*** Connects serializable manifest state and the DatePicker-compatible code API to Calendar views. */
+function CalendarInner(props: CalendarProps) {
+  const {
+    defaultDisplayedDate,
+    defaultDisplayedMonth,
+    defaultView = 'month',
+    density = 'regular',
+    displayedDate: controlledDisplayedDate,
+    displayedMonth: controlledDisplayedMonth,
+    events = [],
+    locale,
+    onDateChange,
+    onDisplayedMonthChange,
+    onEventActivate,
+    onViewChange,
+    timeZone,
+    view: controlledView,
+    weekStartsOn = 0,
+  } = props;
+  const [uncontrolledDate, setUncontrolledDate] = React.useState(
+    () =>
+      parseCalendarDate(defaultDisplayedDate) ??
+      startOfLocalDay(defaultDisplayedMonth ?? props.selectedDate ?? props.minDate ?? new Date()),
   );
-  const displayedMonth = startOfLocalMonth(controlledDisplayedMonth ?? uncontrolledDisplayedMonth);
-  const cellSize = density === 'compact' ? 42 : 48;
-  const gridWidth = cellSize * GRID_COLUMNS;
-  const gridHeight = cellSize * GRID_ROWS;
+  const [uncontrolledView, setUncontrolledView] = React.useState<CalendarView>(defaultView);
+  const displayedDate =
+    parseCalendarDate(controlledDisplayedDate) ??
+    startOfLocalDay(controlledDisplayedMonth ?? uncontrolledDate);
+  const view = controlledView ?? uncontrolledView;
+  const setDisplayedDate = React.useCallback(
+    (value: Date) => {
+      const next = startOfLocalDay(value);
+      if (controlledDisplayedDate === undefined && controlledDisplayedMonth === undefined)
+        setUncontrolledDate(next);
+      onDisplayedMonthChange?.(startOfLocalMonth(next));
+      onDateChange?.({ date: formatCalendarDate(next) });
+    },
+    [controlledDisplayedDate, controlledDisplayedMonth, onDateChange, onDisplayedMonthChange],
+  );
+  const setView = React.useCallback(
+    (next: CalendarView) => {
+      if (controlledView === undefined) setUncontrolledView(next);
+      onViewChange?.({ view: next });
+    },
+    [controlledView, onViewChange],
+  );
+  const navigate = React.useCallback(
+    (offset: number) =>
+      setDisplayedDate(
+        view === 'month'
+          ? addMonths(displayedDate, offset)
+          : addDays(displayedDate, offset * (view === 'week' ? 7 : 1)),
+      ),
+    [displayedDate, setDisplayedDate, view],
+  );
+  return (
+    <View
+      accessibilityLabel="Calendar"
+      gap={density === 'compact' ? 's' : 'm'}
+      testID={props.testID}
+    >
+      <View align="center" direction="row" justify="space-between">
+        <Button
+          interactionPolicy={props.interactionPolicy}
+          onPress={() => navigate(-1)}
+          size="s"
+          testID={withTestId(props.testID, 'previous')}
+          variant="ghost"
+        >
+          Previous
+        </Button>
+        <Text accessibilityRole="header" align="center" variant="label" weight="semiBold">
+          {formatViewLabel(displayedDate, locale, view)}
+        </Text>
+        <Button
+          interactionPolicy={props.interactionPolicy}
+          onPress={() => navigate(1)}
+          size="s"
+          testID={withTestId(props.testID, 'next')}
+          variant="ghost"
+        >
+          Next
+        </Button>
+      </View>
+      <View direction="row" justify="space-between">
+        {(['day', 'week', 'month'] as const).map((candidate) => (
+          <Button
+            key={candidate}
+            interactionPolicy={props.interactionPolicy}
+            onPress={() => setView(candidate)}
+            size="s"
+            testID={withTestId(props.testID, `view-${candidate}`)}
+            variant={view === candidate ? 'solid' : 'ghost'}
+          >
+            {candidate}
+          </Button>
+        ))}
+        <Button
+          interactionPolicy={props.interactionPolicy}
+          onPress={() => setDisplayedDate(new Date())}
+          size="s"
+          testID={withTestId(props.testID, 'today')}
+          variant="ghost"
+        >
+          Today
+        </Button>
+      </View>
+      {view === 'month' ? (
+        <CalendarMonth
+          {...props}
+          activateEvent={(id) => onEventActivate?.({ eventId: id })}
+          cellSize={density === 'compact' ? 42 : 48}
+          displayedDate={displayedDate}
+          events={events}
+          timeZone={timeZone}
+          weekStartsOn={weekStartsOn}
+          onSelectDate={(date) => {
+            setDisplayedDate(date);
+            props.onSelectedDateChange?.(date);
+          }}
+        />
+      ) : (
+        <CalendarTimeView
+          activateEvent={(id) => onEventActivate?.({ eventId: id })}
+          displayedDate={displayedDate}
+          events={events}
+          interactionPolicy={props.interactionPolicy}
+          locale={locale}
+          testID={props.testID}
+          timeZone={timeZone}
+          view={view}
+          weekStartsOn={weekStartsOn}
+        />
+      )}
+    </View>
+  );
+}
+
+/*** Renders the canonical GridView month geometry with stable event activation. */
+function CalendarMonth({
+  activateEvent,
+  cellSize,
+  displayedDate,
+  events,
+  onSelectDate,
+  timeZone,
+  weekStartsOn,
+  ...props
+}: Omit<CalendarProps, 'displayedDate'> & {
+  readonly activateEvent: (eventId: string) => void;
+  readonly cellSize: number;
+  readonly displayedDate: Date;
+  readonly events: readonly TemporalEvent[];
+  readonly onSelectDate: (date: Date) => void;
+  readonly timeZone: TemporalTimeZone | undefined;
+  readonly weekStartsOn: number;
+}) {
   const cells = React.useMemo(
-    () => createCalendarMonth(displayedMonth, weekStartsOn),
-    [displayedMonth, weekStartsOn],
+    () => createCalendarMonth(displayedDate, weekStartsOn),
+    [displayedDate, weekStartsOn],
   );
   const gridItems = React.useMemo<readonly GridRectItem[]>(
     () =>
@@ -57,51 +198,22 @@ function CalendarInner({
   );
   const cellsById = React.useMemo(() => new Map(cells.map((cell) => [cell.id, cell])), [cells]);
   const disabledDateIds = React.useMemo(
-    () => new Set(disabledDates.map(formatCalendarDate)),
-    [disabledDates],
+    () => new Set((props.disabledDates ?? []).map(formatCalendarDate)),
+    [props.disabledDates],
   );
-  const weekdays = React.useMemo(
-    () => createWeekdayLabels(locale, weekStartsOn),
-    [locale, weekStartsOn],
+  const eventsByDate = React.useMemo(
+    () =>
+      createEventsByDate(
+        events,
+        cells.map((cell) => cell.date),
+        timeZone,
+      ),
+    [cells, events, timeZone],
   );
-  const setDisplayedMonth = React.useCallback(
-    (month: Date) => {
-      const nextMonth = startOfLocalMonth(month);
-      if (controlledDisplayedMonth === undefined) setUncontrolledDisplayedMonth(nextMonth);
-      onDisplayedMonthChange?.(nextMonth);
-    },
-    [controlledDisplayedMonth, onDisplayedMonthChange],
-  );
-  const previousMonth = addMonths(displayedMonth, -1);
-  const nextMonth = addMonths(displayedMonth, 1);
-
   return (
-    <View accessibilityLabel="Calendar" gap={density === 'compact' ? 's' : 'm'} testID={testID}>
-      <View align="center" direction="row" justify="space-between">
-        <Button
-          disabled={!monthIntersectsRange(previousMonth, minDate, maxDate)}
-          interactionPolicy={interactionPolicy}
-          onPress={() => setDisplayedMonth(previousMonth)}
-          size="s"
-          variant="ghost"
-        >
-          Previous
-        </Button>
-        <Text accessibilityRole="header" align="center" variant="label" weight="semiBold">
-          {formatMonthLabel(displayedMonth, locale)}
-        </Text>
-        <Button
-          disabled={!monthIntersectsRange(nextMonth, minDate, maxDate)}
-          interactionPolicy={interactionPolicy}
-          onPress={() => setDisplayedMonth(nextMonth)}
-          size="s"
-          variant="ghost"
-        >
-          Next
-        </Button>
-      </View>
+    <>
       <View direction="row">
-        {weekdays.map((weekday) => (
+        {createWeekdayLabels(props.locale, weekStartsOn).map((weekday) => (
           <View key={weekday.id} width={cellSize}>
             <Text align="center" emphasis="muted" variant="caption" weight="semiBold">
               {weekday.label}
@@ -110,110 +222,288 @@ function CalendarInner({
         ))}
       </View>
       <GridView
-        contentHeight={gridHeight}
-        contentWidth={gridWidth}
-        height={gridHeight}
-        interactionPolicy={interactionPolicy}
+        contentHeight={cellSize * GRID_ROWS}
+        contentWidth={cellSize * GRID_COLUMNS}
+        height={cellSize * GRID_ROWS}
+        interactionPolicy={props.interactionPolicy}
         items={gridItems}
         overscanPixels={0}
         renderItem={(item) => {
           const cell = cellsById.get(item.id);
           if (!cell) return null;
           const selected =
-            selectedDate !== null &&
-            selectedDate !== undefined &&
-            isSameLocalDay(selectedDate, cell.date);
+            props.selectedDate !== null &&
+            props.selectedDate !== undefined &&
+            isSameLocalDay(props.selectedDate, cell.date);
           const disabled = isCalendarDateDisabled({
             date: cell.date,
             disabledDateIds,
-            isDateDisabled,
-            maxDate,
-            minDate,
+            isDateDisabled: props.isDateDisabled,
+            maxDate: props.maxDate,
+            minDate: props.minDate,
           });
-          const selectCell = () => {
-            if (!cell.inDisplayedMonth) setDisplayedMonth(cell.date);
-            onSelectedDateChange?.(cell.date);
-          };
+          const event = eventsByDate.get(cell.id)?.[0];
           return (
-            <Button
-              accessibilityState={{ disabled, selected }}
-              color={selected ? 'primary' : 'neutral'}
-              disabled={disabled}
-              interactionPolicy={interactionPolicy}
-              onPress={selectCell}
-              size="s"
-              testID={testID ? `${testID}-day-${cell.id}` : undefined}
-              variant={selected ? 'solid' : cell.inDisplayedMonth ? 'ghost' : 'outline'}
-            >
-              {cell.date.getDate()}
-            </Button>
+            <View gap="xxs">
+              <Button
+                accessibilityState={{ disabled, selected }}
+                color={selected ? 'primary' : 'neutral'}
+                disabled={disabled}
+                interactionPolicy={props.interactionPolicy}
+                onPress={() => onSelectDate(cell.date)}
+                size="s"
+                testID={withTestId(props.testID, `day-${cell.id}`)}
+                variant={selected ? 'solid' : cell.inDisplayedMonth ? 'ghost' : 'outline'}
+              >
+                {cell.date.getDate()}
+              </Button>
+              {props.density !== 'compact' && event ? (
+                <Button
+                  interactionPolicy={props.interactionPolicy}
+                  onPress={() => activateEvent(event.id)}
+                  size="s"
+                  testID={withTestId(props.testID, `event-${event.id}`)}
+                  variant="outline"
+                >
+                  {event.title}
+                </Button>
+              ) : null}
+            </View>
           );
         }}
-        testID={testID ? `${testID}-grid` : undefined}
+        testID={withTestId(props.testID, 'grid')}
         viewportInteraction="locked"
-        width={gridWidth}
+        width={cellSize * GRID_COLUMNS}
       />
-    </View>
+    </>
   );
 }
 
-/*** Produces the ordered weekday labels for one local calendar week. */
+/*** Renders day and week event lanes through the existing TimeGrid foundation. */
+function CalendarTimeView({
+  activateEvent,
+  displayedDate,
+  events,
+  interactionPolicy,
+  locale,
+  testID,
+  timeZone,
+  view,
+  weekStartsOn,
+}: {
+  readonly activateEvent: (eventId: string) => void;
+  readonly displayedDate: Date;
+  readonly events: readonly TemporalEvent[];
+  readonly interactionPolicy: CalendarProps['interactionPolicy'];
+  readonly locale: string | undefined;
+  readonly testID: string | undefined;
+  readonly timeZone: TemporalTimeZone | undefined;
+  readonly view: Exclude<CalendarView, 'month'>;
+  readonly weekStartsOn: number;
+}) {
+  const dates = view === 'day' ? [displayedDate] : createWeek(displayedDate, weekStartsOn);
+  const eventById = new Map(events.map((event) => [event.id, event]));
+  return (
+    <TimeGrid
+      contentWidth={MINUTES_PER_DAY}
+      height={Math.min(56 * dates.length, 336)}
+      interactionPolicy={interactionPolicy}
+      intervals={createTimeGridIntervals(events, dates, timeZone)}
+      lanes={dates.map((date) => ({ height: 56, id: formatCalendarDate(date) }))}
+      onIntervalPress={(interval) => activateEvent(interval.id)}
+      overscanPixels={0}
+      renderInterval={(interval) => (
+        <Text variant="caption">{eventById.get(interval.id)?.title}</Text>
+      )}
+      renderLaneLabel={(lane) => (
+        <Text variant="caption">
+          {formatDayLabel(parseCalendarDate(lane.id) ?? displayedDate, locale)}
+        </Text>
+      )}
+      testID={withTestId(testID, view)}
+      width={320}
+    />
+  );
+}
+
+/*** Produces weekday labels for one local calendar week. */
 function createWeekdayLabels(locale: string | undefined, weekStartsOn: number) {
   const formatter = new Intl.DateTimeFormat(locale, { weekday: 'short' });
-  const sunday = new Date(2023, 0, 1);
-  return Array.from({ length: GRID_COLUMNS }, (_, index) => {
-    const day = new Date(
-      sunday.getFullYear(),
-      sunday.getMonth(),
-      sunday.getDate() + ((weekStartsOn + index) % GRID_COLUMNS),
+  return Array.from({ length: GRID_COLUMNS }, (_, index) => ({
+    id: String(index),
+    label: formatter.format(addDays(new Date(2023, 0, 1), (weekStartsOn + index) % GRID_COLUMNS)),
+  }));
+}
+
+/*** Creates the visible local dates for a week view. */
+function createWeek(date: Date, weekStartsOn: number): readonly Date[] {
+  const first = addDays(date, -((date.getDay() - weekStartsOn + GRID_COLUMNS) % GRID_COLUMNS));
+  return Array.from({ length: GRID_COLUMNS }, (_, index) => addDays(first, index));
+}
+
+/*** Indexes events by each displayed local date they intersect in the Calendar timezone. */
+function createEventsByDate(
+  events: readonly TemporalEvent[],
+  dates: readonly Date[],
+  timeZone: TemporalTimeZone | undefined,
+): ReadonlyMap<string, readonly TemporalEvent[]> {
+  return new Map(
+    dates.map((date) => [
+      formatCalendarDate(date),
+      events.filter((event) => eventIntersectsDate(event, formatCalendarDate(date), timeZone)),
+    ]),
+  );
+}
+
+/*** Maps timed events into TimeGrid lane-local minute coordinates. */
+function createTimeGridIntervals(
+  events: readonly TemporalEvent[],
+  dates: readonly Date[],
+  timeZone: TemporalTimeZone | undefined,
+) {
+  return dates.flatMap((date) =>
+    events.flatMap((event) => {
+      const dateId = formatCalendarDate(date);
+      if (!isTemporalTimedEvent(event)) return [];
+      if (!eventIntersectsDate(event, dateId, timeZone)) return [];
+      const zone = timeZone ?? event.range.timeZone;
+      const start = getZonedDateTimeParts(event.range.start, zone);
+      const end = getZonedDateTimeParts(resolveTimedEnd(event), zone);
+      const startMinute = start.date === dateId ? start.hour * 60 + start.minute : 0;
+      const endMinute = end.date === dateId ? end.hour * 60 + end.minute : MINUTES_PER_DAY;
+      return [
+        {
+          extent: Math.max(1, endMinute - startMinute),
+          id: event.id,
+          laneId: dateId,
+          start: startMinute,
+        },
+      ];
+    }),
+  );
+}
+
+/*** Reports whether an event overlaps one local Calendar date. */
+function eventIntersectsDate(
+  event: TemporalEvent,
+  date: TemporalDate,
+  timeZone: TemporalTimeZone | undefined,
+): boolean {
+  if (!isTemporalTimedEvent(event))
+    return (
+      event.range.start <= date &&
+      date < (event.range.end ?? addDaysToDate(event.range.start, event.range.duration))
     );
-    return { id: String(index), label: formatter.format(day) };
-  });
+  const zone = timeZone ?? event.range.timeZone;
+  return (
+    getZonedDateTimeParts(event.range.start, zone).date <= date &&
+    date <= getZonedDateTimeParts(resolveTimedEnd(event), zone).date
+  );
 }
 
-/*** Moves a local month without carrying a day-of-month overflow into the target month. */
+/*** Narrows a serializable Calendar event to the instant-based timed variant. */
+function isTemporalTimedEvent(event: TemporalEvent): event is TemporalTimedEvent {
+  return event.range.allDay === false;
+}
+
+/*** Resolves the exclusive timed end, including the existing duration alternative. */
+function resolveTimedEnd(event: TemporalTimedEvent): string {
+  return (
+    event.range.end ??
+    new Date(
+      Date.parse(event.range.start) + parseDurationMinutes(event.range.duration) * 60_000,
+    ).toISOString()
+  );
+}
+
+/*** Reads a UTC instant as a local date and wall-clock time in an IANA timezone. */
+function getZonedDateTimeParts(
+  instant: string,
+  timeZone: TemporalTimeZone,
+): { date: TemporalDate; hour: number; minute: number } {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    day: '2-digit',
+    hour: '2-digit',
+    hourCycle: 'h23',
+    minute: '2-digit',
+    month: '2-digit',
+    timeZone,
+    year: 'numeric',
+  }).formatToParts(new Date(instant));
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return {
+    date: `${values.year}-${values.month}-${values.day}` as TemporalDate,
+    hour: Number(values.hour),
+    minute: Number(values.minute),
+  };
+}
+
+/*** Parses the bounded hour-and-minute duration form used for Calendar placement. */
+function parseDurationMinutes(duration: string | undefined): number {
+  const match = /^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(duration ?? 'PT60M');
+  return match ? Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0) : 60;
+}
+
+/*** Adds a date-only duration without introducing a timezone. */
+function addDaysToDate(start: TemporalDate, duration: string | undefined): TemporalDate {
+  return formatCalendarDate(
+    addDays(
+      parseCalendarDate(start) ?? new Date(),
+      Math.max(1, Math.ceil(parseDurationMinutes(duration) / MINUTES_PER_DAY)),
+    ),
+  );
+}
+
+/*** Parses a local YYYY-MM-DD date without UTC conversion. */
+function parseCalendarDate(value: string | undefined): Date | undefined {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  const [year, month, day] = value.split('-').map(Number);
+  return year === undefined || month === undefined || day === undefined
+    ? undefined
+    : new Date(year, month - 1, day);
+}
+
+/*** Moves a local calendar day. */
+function addDays(date: Date, count: number): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + count);
+}
+/*** Moves a local month without day overflow. */
 function addMonths(month: Date, count: number): Date {
-  return new Date(month.getFullYear(), month.getMonth() + count, 1);
+  const year = month.getFullYear();
+  const targetMonth = month.getMonth() + count;
+  const lastDay = new Date(year, targetMonth + 1, 0).getDate();
+  return new Date(year, targetMonth, Math.min(month.getDate(), lastDay));
 }
-
 /*** Normalizes a value to the first local day of its month. */
 function startOfLocalMonth(value: Date): Date {
   return new Date(value.getFullYear(), value.getMonth(), 1);
 }
-
+/*** Normalizes a value to its local calendar date. */
+function startOfLocalDay(value: Date): Date {
+  return new Date(value.getFullYear(), value.getMonth(), value.getDate());
+}
 /*** Formats a Date as a timezone-independent local calendar identifier. */
-function formatCalendarDate(value: Date): string {
-  const year = String(value.getFullYear()).padStart(4, '0');
-  const month = String(value.getMonth() + 1).padStart(2, '0');
-  const day = String(value.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+function formatCalendarDate(value: Date): TemporalDate {
+  return `${String(value.getFullYear()).padStart(4, '0')}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}` as TemporalDate;
 }
-
 /*** Compares local calendar dates using their canonical date-only identifiers. */
-function compareLocalDates(left: Date, right: Date): number {
-  return formatCalendarDate(left).localeCompare(formatCalendarDate(right));
-}
-
-/*** Reports whether a candidate month contains at least one date inside the configured range. */
-function monthIntersectsRange(
-  month: Date,
-  minDate: Date | undefined,
-  maxDate: Date | undefined,
-): boolean {
-  const first = startOfLocalMonth(month);
-  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
-  return (
-    (!minDate || compareLocalDates(last, minDate) >= 0) &&
-    (!maxDate || compareLocalDates(first, maxDate) <= 0)
-  );
-}
-
-/*** Reports whether two values identify the same local calendar day. */
 function isSameLocalDay(left: Date, right: Date): boolean {
   return formatCalendarDate(left) === formatCalendarDate(right);
 }
-
-/*** Formats a display month with the caller's locale. */
-function formatMonthLabel(value: Date, locale: string | undefined): string {
-  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(value);
+/*** Formats the controlled view title. */
+function formatViewLabel(value: Date, locale: string | undefined, view: CalendarView): string {
+  return new Intl.DateTimeFormat(
+    locale,
+    view === 'month'
+      ? { month: 'long', year: 'numeric' }
+      : { day: 'numeric', month: 'short', year: 'numeric' },
+  ).format(value);
+}
+/*** Formats a compact lane label for day and week views. */
+function formatDayLabel(value: Date, locale: string | undefined): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', weekday: 'short' }).format(value);
+}
+/*** Resolves a test identifier suffix only when a test root is provided. */
+function withTestId(testID: string | undefined, suffix: string): string | undefined {
+  return testID === undefined ? undefined : `${testID}-${suffix}`;
 }

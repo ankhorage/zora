@@ -1,7 +1,11 @@
 export type {
+  CalendarDateChangeEvent,
   CalendarDensity,
+  CalendarEventActivateEvent,
+  CalendarManifestProps,
   CalendarProps,
   CalendarView,
+  CalendarViewChangeEvent,
   CalendarWeekStart,
 } from '../../types/calendar';
 export type {

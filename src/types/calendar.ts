@@ -1,25 +1,50 @@
 import type { ZoraBaseProps } from './base';
+import type { TemporalDate, TemporalEvent, TemporalTimeZone } from './temporal';
 
 export type CalendarDensity = 'regular' | 'compact';
-export type CalendarView = 'month';
+export type CalendarView = 'day' | 'month' | 'week';
 export type CalendarWeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-/** Public Calendar state uses local calendar dates, never UTC instants. */
-export interface CalendarProps extends ZoraBaseProps {
-  /** The only currently implemented Calendar presentation. */
-  view?: CalendarView;
-  density?: CalendarDensity;
-  /** A local date within the controlled month to display. */
-  displayedMonth?: Date;
-  /** Initial local month when displayedMonth is not controlled. */
-  defaultDisplayedMonth?: Date;
-  onDisplayedMonthChange?: (month: Date) => void;
-  selectedDate?: Date | null;
-  onSelectedDateChange?: (date: Date) => void;
-  locale?: string;
-  weekStartsOn?: CalendarWeekStart;
-  minDate?: Date;
-  maxDate?: Date;
-  disabledDates?: readonly Date[];
-  isDateDisabled?: (date: Date) => boolean;
+/** Serializable payload for a controlled Calendar date. */
+export interface CalendarDateChangeEvent {
+  readonly date: TemporalDate;
+}
+
+/** Serializable payload for a controlled Calendar view. */
+export interface CalendarViewChangeEvent {
+  readonly view: CalendarView;
+}
+
+/** Serializable payload emitted when an event is activated. */
+export interface CalendarEventActivateEvent {
+  readonly eventId: string;
+}
+
+/** Serializable props accepted by a direct Calendar manifest node. */
+export interface CalendarManifestProps {
+  readonly view?: CalendarView;
+  readonly displayedDate?: TemporalDate;
+  readonly defaultDisplayedDate?: TemporalDate;
+  readonly events?: readonly TemporalEvent[];
+  readonly timeZone?: TemporalTimeZone;
+  readonly locale?: string;
+  readonly weekStartsOn?: CalendarWeekStart;
+  readonly density?: CalendarDensity;
+}
+
+/** Code API retaining DatePicker's local-Date compatibility alongside manifest data. */
+export interface CalendarProps extends ZoraBaseProps, CalendarManifestProps {
+  readonly displayedMonth?: Date;
+  readonly defaultDisplayedMonth?: Date;
+  readonly onDisplayedMonthChange?: (month: Date) => void;
+  readonly selectedDate?: Date | null;
+  readonly onSelectedDateChange?: (date: Date) => void;
+  readonly onDateChange?: (event: CalendarDateChangeEvent) => void;
+  readonly defaultView?: CalendarView;
+  readonly onViewChange?: (event: CalendarViewChangeEvent) => void;
+  readonly onEventActivate?: (event: CalendarEventActivateEvent) => void;
+  readonly minDate?: Date;
+  readonly maxDate?: Date;
+  readonly disabledDates?: readonly Date[];
+  readonly isDateDisabled?: (date: Date) => boolean;
 }
