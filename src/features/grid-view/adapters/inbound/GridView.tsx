@@ -395,7 +395,9 @@ export function GridView({
           disableScrollViewPanResponder
           testID={testID ? `${testID}-horizontal-scroll` : undefined}
           horizontal
-          scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
+          scrollEnabled={
+            Platform.OS === 'web' && viewportInteractive && activeItemGestures === 0 && !isPinching
+          }
           scrollEventThrottle={16}
           showsHorizontalScrollIndicator
           style={{ height, width }}
@@ -411,7 +413,12 @@ export function GridView({
             ref={verticalScrollRef}
             disableScrollViewPanResponder
             testID={testID ? `${testID}-vertical-scroll` : undefined}
-            scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
+            scrollEnabled={
+              Platform.OS === 'web' &&
+              viewportInteractive &&
+              activeItemGestures === 0 &&
+              !isPinching
+            }
             scrollEventThrottle={16}
             showsVerticalScrollIndicator
             style={{ height, width: scrollMapping.horizontal.contentSize }}
@@ -429,7 +436,7 @@ export function GridView({
                 width: scrollMapping.horizontal.contentSize,
               }}
             >
-              {Platform.OS === 'web' && viewportInteractive ? (
+              {viewportInteractive ? (
                 <NativeView
                   accessible={false}
                   onResponderGrant={(event) => {

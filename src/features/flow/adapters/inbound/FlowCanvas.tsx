@@ -70,7 +70,7 @@ function FlowCanvasInner(props: FlowCanvasProps) {
       })),
     [nodeHeights, props.nodes],
   );
-  const [world, setWorld] = React.useState(() => createWorldBounds(items, gridViewport));
+  const world = React.useMemo(() => createWorldBounds(items, gridViewport), [gridViewport, items]);
   const constraints = React.useMemo((): GridViewportConstraints => ({ world }), [world]);
   const nodeById = React.useMemo(
     () => new Map(props.nodes.map((node) => [node.id, node])),
@@ -122,33 +122,12 @@ function FlowCanvasInner(props: FlowCanvasProps) {
   React.useLayoutEffect(() => {
     viewportRef.current = gridViewport;
   }, [gridViewport]);
-  const moveNode = React.useCallback(
-    (nodeId: string, delta: GridPoint) => {
-      const grid = viewportRef.current;
-      const origin = viewportToWorld({ x: 0, y: 0 }, grid);
-      const target = viewportToWorld(delta, grid);
-      const worldDelta = { x: target.x - origin.x, y: target.y - origin.y };
-      const movedItems = items.map((item) =>
-        item.id === nodeId ? { ...item, x: item.x + worldDelta.x, y: item.y + worldDelta.y } : item,
-      );
-      const required = createWorldBounds(movedItems, grid);
-      setWorld((current) => expandWorldBounds(current, required));
-      controllerRef.current.moveNode(nodeId, worldDelta);
-    },
-    [items],
-  );
-  const updateSize = React.useCallback(
-    (nextSize: { height: number; width: number }) => {
-      setSize(nextSize);
-      setWorld((current) =>
-        expandWorldBounds(
-          current,
-          createWorldBounds(items, flowViewportToGrid(props.viewport, nextSize)),
-        ),
-      );
-    },
-    [items, props.viewport],
-  );
+  const moveNode = React.useCallback((nodeId: string, delta: GridPoint) => {
+    const grid = viewportRef.current;
+    const origin = viewportToWorld({ x: 0, y: 0 }, grid);
+    const target = viewportToWorld(delta, grid);
+    controllerRef.current.moveNode(nodeId, { x: target.x - origin.x, y: target.y - origin.y });
+  }, []);
   const disconnect = React.useCallback(
     (connectionId: string) => propsRef.current.onDisconnect?.(connectionId),
     [],
@@ -220,7 +199,7 @@ function FlowCanvasInner(props: FlowCanvasProps) {
       />
       <View
         onLayout={(event) =>
-          updateSize({
+          setSize({
             height: Math.round(event.nativeEvent.layout.height),
             width: Math.round(event.nativeEvent.layout.width),
           })
@@ -264,7 +243,7 @@ function FlowCanvasInner(props: FlowCanvasProps) {
   );
 }
 
-/*** Bound the initial world to the nodes plus generous space and always include the supplied viewport. */
+/** Bound the world to the nodes plus generous space and always include the supplied viewport. */
 function createWorldBounds(items: readonly GridRectItem[], viewport: GridViewport): GridRect {
   const visibleWidth = viewport.width / viewport.pixelsPerUnitX;
   const visibleHeight = viewport.height / viewport.pixelsPerUnitY;
@@ -279,22 +258,6 @@ function createWorldBounds(items: readonly GridRectItem[], viewport: GridViewpor
     maxY = Math.max(maxY, item.y + item.height + WORLD_PADDING);
   }
   return { height: maxY - minY, width: maxX - minX, x: minX, y: minY };
-}
-
-/*** Expand a retained flow world without rebasing its origin when nodes move inside its existing bounds. */
-function expandWorldBounds(current: GridRect, required: GridRect): GridRect {
-  const x = Math.min(current.x, required.x);
-  const y = Math.min(current.y, required.y);
-  const maxX = Math.max(current.x + current.width, required.x + required.width);
-  const maxY = Math.max(current.y + current.height, required.y + required.height);
-  if (
-    x === current.x &&
-    y === current.y &&
-    maxX === current.x + current.width &&
-    maxY === current.y + current.height
-  )
-    return current;
-  return { height: maxY - y, width: maxX - x, x, y };
 }
 
 interface FlowToolbarProps {
