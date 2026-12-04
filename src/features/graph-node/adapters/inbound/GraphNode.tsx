@@ -139,6 +139,18 @@ function GraphNodeInner(props: GraphNodeProps) {
                     width: PORT_SIZE,
                   }}
                   testID={port.testID}
+                  onPressIn={() =>
+                    console.log('[flow-diagnostic] port-press-in', {
+                      node: props.title,
+                      port: port.id,
+                    })
+                  }
+                  onPressOut={() =>
+                    console.log('[flow-diagnostic] port-press-out', {
+                      node: props.title,
+                      port: port.id,
+                    })
+                  }
                   onPress={() => props.onPortPress?.(port.id)}
                 >
                   <View
