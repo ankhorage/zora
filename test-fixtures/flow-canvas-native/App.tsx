@@ -32,14 +32,13 @@ export default function App() {
   const [nodes, setNodes] = useState(initialNodes);
   const [selectedNodeIds, setSelectedNodeIds] = useState<readonly string[]>([]);
   const [viewport, setViewport] = useState({ pan: { x: 0, y: 0 }, zoom: 1 });
-  const [history, setHistory] = useState<readonly string[]>([]);
+  const [event, setEvent] = useState('none');
   const sourcePositionRef = useRef(initialNodes[0]!.position);
   const [sourceUnchangedOnViewportChange, setSourceUnchangedOnViewportChange] = useState(true);
   const [undoCount, setUndoCount] = useState(0);
   const [redoCount, setRedoCount] = useState(0);
-  const record = (event: string) => setHistory((current) => [...current, event]);
+  const record = (nextEvent: string) => setEvent(nextEvent);
   const source = nodes.find((node) => node.id === 'source');
-  const observedEvents = history.filter((event, index) => history.indexOf(event) === index);
 
   return (
     <ZoraProvider>
@@ -65,9 +64,7 @@ export default function App() {
           <Text testID="flow-connection-state">connections={connections.length}</Text>
           <Text testID="flow-undo-state">undo-count={undoCount}</Text>
           <Text testID="flow-redo-state">redo-count={redoCount}</Text>
-          {observedEvents.map((event, index) => (
-            <Text key={`${event}-${index}`}>event={event}</Text>
-          ))}
+          <Text testID="flow-event-state">event={event}</Text>
         </View>
         <FlowCanvas
           canRedo
