@@ -293,6 +293,7 @@ test('publishes SSR-safe ordinary UI through canonical web subpaths', async () =
         "export { DataTable } from '@ankhorage/zora/web/data-table';",
         "export { Dialog } from '@ankhorage/zora/web/dialog';",
         "export { MetricCard } from '@ankhorage/zora/web/metric-card';",
+        "export { Popover } from '@ankhorage/zora/web/popover';",
         "export { PopoverMenu } from '@ankhorage/zora/web/popover-menu';",
         "export { Select } from '@ankhorage/zora/web/select';",
         "export { TextInput } from '@ankhorage/zora/web/text-input';",

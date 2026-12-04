@@ -1,4 +1,4 @@
-import { Popover as SurfacePopover } from '@ankhorage/surface';
+import { Button as SurfaceButton, Popover as SurfacePopover } from '@ankhorage/surface';
 
 import type { PopoverProps } from '../../../../types/popover';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
@@ -11,7 +11,22 @@ function PopoverInner({
   inverted: _inverted,
   mode: _mode,
   themeId: _themeId,
+  anchor,
+  disabled,
+  triggerLabel,
   ...props
 }: PopoverProps) {
-  return <SurfacePopover {...props} />;
+  return (
+    <SurfacePopover
+      {...props}
+      anchor={
+        anchor ??
+        (({ toggle }) => (
+          <SurfaceButton disabled={disabled} onPress={toggle}>
+            {triggerLabel}
+          </SurfaceButton>
+        ))
+      }
+    />
+  );
 }
