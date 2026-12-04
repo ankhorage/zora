@@ -71,10 +71,6 @@ function FlowCanvasInner(props: FlowCanvasProps) {
     [nodeHeights, props.nodes],
   );
   const [world, setWorld] = React.useState(() => createWorldBounds(items, gridViewport));
-  React.useLayoutEffect(() => {
-    const required = createWorldBounds(items, gridViewport);
-    setWorld((current) => expandWorldBounds(current, required));
-  }, [gridViewport, items]);
   const constraints = React.useMemo((): GridViewportConstraints => ({ world }), [world]);
   const nodeById = React.useMemo(
     () => new Map(props.nodes.map((node) => [node.id, node])),
@@ -126,12 +122,33 @@ function FlowCanvasInner(props: FlowCanvasProps) {
   React.useLayoutEffect(() => {
     viewportRef.current = gridViewport;
   }, [gridViewport]);
-  const moveNode = React.useCallback((nodeId: string, delta: GridPoint) => {
-    const grid = viewportRef.current;
-    const origin = viewportToWorld({ x: 0, y: 0 }, grid);
-    const target = viewportToWorld(delta, grid);
-    controllerRef.current.moveNode(nodeId, { x: target.x - origin.x, y: target.y - origin.y });
-  }, []);
+  const moveNode = React.useCallback(
+    (nodeId: string, delta: GridPoint) => {
+      const grid = viewportRef.current;
+      const origin = viewportToWorld({ x: 0, y: 0 }, grid);
+      const target = viewportToWorld(delta, grid);
+      const worldDelta = { x: target.x - origin.x, y: target.y - origin.y };
+      const movedItems = items.map((item) =>
+        item.id === nodeId ? { ...item, x: item.x + worldDelta.x, y: item.y + worldDelta.y } : item,
+      );
+      const required = createWorldBounds(movedItems, grid);
+      setWorld((current) => expandWorldBounds(current, required));
+      controllerRef.current.moveNode(nodeId, worldDelta);
+    },
+    [items],
+  );
+  const updateSize = React.useCallback(
+    (nextSize: { height: number; width: number }) => {
+      setSize(nextSize);
+      setWorld((current) =>
+        expandWorldBounds(
+          current,
+          createWorldBounds(items, flowViewportToGrid(props.viewport, nextSize)),
+        ),
+      );
+    },
+    [items, props.viewport],
+  );
   const disconnect = React.useCallback(
     (connectionId: string) => propsRef.current.onDisconnect?.(connectionId),
     [],
@@ -203,7 +220,7 @@ function FlowCanvasInner(props: FlowCanvasProps) {
       />
       <View
         onLayout={(event) =>
-          setSize({
+          updateSize({
             height: Math.round(event.nativeEvent.layout.height),
             width: Math.round(event.nativeEvent.layout.width),
           })
