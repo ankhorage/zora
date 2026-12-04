@@ -132,24 +132,36 @@ test('keeps a vertical animation pending while the user drags horizontally', () 
   sync.dragBegan('x', 120);
   sync.scrolled('y', 80);
   sync.scrolled('y', 199.7);
+  sync.scrolled('x', 140);
 
-  expect(userScrolls).toEqual([['x', 120]]);
+  expect(userScrolls).toEqual([['x', 20]]);
 });
 
-test('adopts the native offset reported when a drag interrupts an animation', () => {
+test('uses a native drag-begin offset as the baseline when it interrupts an animation', () => {
   const { sync, userScrolls } = createRecordedSync();
   sync.request({ x: 0, y: 200 }, true);
   sync.scrolled('y', 40);
 
   sync.dragBegan('y', 55);
 
-  expect(userScrolls).toEqual([['y', 15]]);
+  expect(userScrolls).toEqual([]);
   expect(jest.getTimerCount()).toBe(0);
   sync.scrolled('y', 70);
-  expect(userScrolls).toEqual([
-    ['y', 15],
-    ['y', 15],
-  ]);
+  expect(userScrolls).toEqual([['y', 15]]);
+});
+
+test('does not publish a viewport pan from a descendant gesture terminal offset at native drag begin', () => {
+  const { sync, userScrolls } = createRecordedSync(false);
+
+  sync.request({ x: 2000, y: 2000 }, false);
+  sync.scrolled('x', 2000);
+  sync.scrolled('y', 2000);
+  sync.dragBegan('x', 1995);
+  sync.dragBegan('y', 2004.6666666666665);
+  sync.scrollEnded('x', 1995);
+  sync.scrollEnded('y', 2004.6666666666665);
+
+  expect(userScrolls).toEqual([]);
 });
 
 test('adopts the final native offset when an unreachable animation ends short', () => {

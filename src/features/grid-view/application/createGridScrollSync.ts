@@ -167,7 +167,11 @@ export function createGridScrollSync({
       release(axis);
       echoTails.delete(axis);
       userGestures.add(axis);
-      adopt(axis, offset);
+      // Native scroll-begin can arrive after a descendant responder releases and already
+      // includes that responder's terminal displacement. It establishes the scroll baseline;
+      // only subsequent scroll frames are user viewport movement.
+      observedPosition = withAxis(observedPosition, axis, offset);
+      expectedPosition = withAxis(expectedPosition, axis, offset);
     },
     scrollEnded: (axis, offset) => {
       const pendingScroll = pending.get(axis);
