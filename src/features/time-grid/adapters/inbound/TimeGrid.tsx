@@ -1,4 +1,9 @@
-import { getLaneIntervalPlacement, type GridViewport } from '@ankhorage/grid-view';
+import {
+  getLaneIntervalPlacement,
+  getVisibleGridItems,
+  type GridLaneIntervalPlacement,
+  type GridViewport,
+} from '@ankhorage/grid-view';
 import React from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -10,6 +15,7 @@ import { TimeGridKeyboardProxy } from './TimeGridKeyboardProxy';
 
 /*** Presents virtualized variable-height interval lanes through ZORA's shared GridView renderer. */
 export function TimeGrid({
+  contentHeight: requestedContentHeight,
   contentWidth,
   focusedIntervalId,
   height,
@@ -20,12 +26,15 @@ export function TimeGrid({
   onIntervalPress,
   onViewportChange,
   onVisibleIntervalIdsChange,
+  orientation = 'horizontal',
   overscanPixels,
   renderInterval,
   renderLaneLabel,
+  renderWorldLayer,
   revealPaddingPixels,
   selectedIntervalIds = [],
   testID,
+  viewportControls,
   width,
   zoom,
 }: TimeGridProps) {
@@ -49,18 +58,29 @@ export function TimeGrid({
     [intervals],
   );
   const selectedIds = React.useMemo(() => new Set(selectedIntervalIds), [selectedIntervalIds]);
-  const contentHeight = React.useMemo(
+  const laneExtent = React.useMemo(
     () => lanes.reduce((total, lane) => total + lane.height, 0),
     [lanes],
   );
+  const contentHeight = orientation === 'vertical' ? (requestedContentHeight ?? 0) : laneExtent;
+  const resolvedContentWidth = orientation === 'vertical' ? laneExtent : contentWidth;
+  const placements = React.useMemo(
+    () =>
+      orientation === 'vertical'
+        ? createVerticalPlacements(lanes, intervals)
+        : intervals.map((interval) => getLaneIntervalPlacement(lanes, interval)),
+    [intervals, lanes, orientation],
+  );
   const visibleIntervals = React.useMemo(
-    () => resolveTimeGridVisibleIntervals(lanes, intervals, viewport, overscanPixels),
-    [intervals, lanes, overscanPixels, viewport],
+    () =>
+      orientation === 'vertical'
+        ? getVisibleGridItems(placements, viewport, overscanPixels)
+        : resolveTimeGridVisibleIntervals(lanes, intervals, viewport, overscanPixels),
+    [intervals, lanes, orientation, overscanPixels, placements, viewport],
   );
   const focusedPlacement = React.useMemo(() => {
-    const focusedInterval = intervals.find((interval) => interval.id === focusedIntervalId);
-    return focusedInterval ? getLaneIntervalPlacement(lanes, focusedInterval) : undefined;
-  }, [focusedIntervalId, intervals, lanes]);
+    return placements.find((interval) => interval.id === focusedIntervalId);
+  }, [focusedIntervalId, placements]);
   const gridItems = React.useMemo(
     () =>
       focusedPlacement && !visibleIntervals.some((interval) => interval.id === focusedPlacement.id)
@@ -71,12 +91,12 @@ export function TimeGrid({
   const labelIntervals = React.useMemo(
     () =>
       lanes.map((lane) => ({
-        extent: contentWidth,
+        extent: resolvedContentWidth,
         id: `lane-label-${lane.id}`,
         laneId: lane.id,
         start: 0,
       })),
-    [contentWidth, lanes],
+    [lanes, resolvedContentWidth],
   );
   const visibleLabels = React.useMemo(
     () => resolveTimeGridVisibleIntervals(lanes, labelIntervals, viewport, overscanPixels),
@@ -97,22 +117,14 @@ export function TimeGrid({
 
   const resolveNextFocusId = React.useCallback(
     (intervalId: string, direction: 'down' | 'left' | 'right' | 'up') => {
-      const allIntervals = resolveTimeGridVisibleIntervals(lanes, intervals, {
-        height: contentHeight,
-        offsetX: 0,
-        offsetY: 0,
-        pixelsPerUnitX: 1,
-        pixelsPerUnitY: 1,
-        width: contentWidth,
-      });
-      return resolveTimeGridNextFocusId(allIntervals, intervalId, direction);
+      return resolveTimeGridNextFocusId(placements, intervalId, direction);
     },
-    [contentHeight, contentWidth, intervals, lanes],
+    [placements],
   );
 
   return (
     <View style={{ flexDirection: 'row', height, width }} testID={testID}>
-      {renderLaneLabel ? (
+      {orientation === 'horizontal' && renderLaneLabel ? (
         <View
           accessibilityElementsHidden
           pointerEvents="none"
@@ -139,7 +151,7 @@ export function TimeGrid({
       ) : null}
       <GridView
         contentHeight={contentHeight}
-        contentWidth={contentWidth}
+        contentWidth={resolvedContentWidth}
         focusedItemId={focusedIntervalId}
         height={height}
         interactionPolicy={interactionPolicy}
@@ -179,12 +191,43 @@ export function TimeGrid({
           );
         }}
         revealPaddingPixels={revealPaddingPixels}
+        renderWorldLayer={renderWorldLayer}
         testID={testID === undefined ? undefined : `${testID}-viewport`}
+        viewportControls={viewportControls}
         width={width}
         zoom={zoom}
       />
     </View>
   );
+}
+
+/*** Maps date lanes and time intervals into a conventional vertical-time world. */
+function createVerticalPlacements(
+  lanes: TimeGridProps['lanes'],
+  intervals: TimeGridProps['intervals'],
+): readonly GridLaneIntervalPlacement[] {
+  const offsets = new Map<string, number>();
+  lanes.reduce((offset, lane) => {
+    offsets.set(lane.id, offset);
+    return offset + lane.height;
+  }, 0);
+  return intervals.flatMap((interval) => {
+    const x = offsets.get(interval.laneId);
+    const laneIndex = lanes.findIndex((candidate) => candidate.id === interval.laneId);
+    const lane = lanes.find((candidate) => candidate.id === interval.laneId);
+    return x === undefined || lane === undefined || laneIndex < 0
+      ? []
+      : [
+          {
+            ...interval,
+            height: interval.extent,
+            laneIndex,
+            width: lane.height,
+            x,
+            y: interval.start,
+          },
+        ];
+  });
 }
 
 /*** Maps desktop arrow keys to the platform-neutral interval navigation directions. */
