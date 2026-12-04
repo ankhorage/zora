@@ -2,7 +2,12 @@ import type { GridRectItem } from '@ankhorage/grid-view';
 import React from 'react';
 
 import type { CalendarProps, CalendarView } from '../../../../types/calendar';
-import type { TemporalDate, TemporalEvent, TemporalTimeZone } from '../../../../types/temporal';
+import type {
+  TemporalDate,
+  TemporalEvent,
+  TemporalTimedEvent,
+  TemporalTimeZone,
+} from '../../../../types/temporal';
 import { Button } from '../../../button/public';
 import { GridView } from '../../../grid-view/public';
 import { View } from '../../../layout/public';
@@ -167,7 +172,7 @@ function CalendarMonth({
   timeZone,
   weekStartsOn,
   ...props
-}: CalendarProps & {
+}: Omit<CalendarProps, 'displayedDate'> & {
   readonly activateEvent: (eventId: string) => void;
   readonly cellSize: number;
   readonly displayedDate: Date;
@@ -359,7 +364,8 @@ function createTimeGridIntervals(
   return dates.flatMap((date) =>
     events.flatMap((event) => {
       const dateId = formatCalendarDate(date);
-      if (event.range.allDay || !eventIntersectsDate(event, dateId, timeZone)) return [];
+      if (!isTemporalTimedEvent(event)) return [];
+      if (!eventIntersectsDate(event, dateId, timeZone)) return [];
       const zone = timeZone ?? event.range.timeZone;
       const start = getZonedDateTimeParts(event.range.start, zone);
       const end = getZonedDateTimeParts(resolveTimedEnd(event), zone);
@@ -383,7 +389,7 @@ function eventIntersectsDate(
   date: TemporalDate,
   timeZone: TemporalTimeZone | undefined,
 ): boolean {
-  if (event.range.allDay)
+  if (!isTemporalTimedEvent(event))
     return (
       event.range.start <= date &&
       date < (event.range.end ?? addDaysToDate(event.range.start, event.range.duration))
@@ -395,8 +401,13 @@ function eventIntersectsDate(
   );
 }
 
+/*** Narrows a serializable Calendar event to the instant-based timed variant. */
+function isTemporalTimedEvent(event: TemporalEvent): event is TemporalTimedEvent {
+  return event.range.allDay === false;
+}
+
 /*** Resolves the exclusive timed end, including the existing duration alternative. */
-function resolveTimedEnd(event: Extract<TemporalEvent, { range: { allDay: false } }>): string {
+function resolveTimedEnd(event: TemporalTimedEvent): string {
   return (
     event.range.end ??
     new Date(
