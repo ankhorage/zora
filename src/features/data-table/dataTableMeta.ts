@@ -28,6 +28,13 @@ export const dataTableMeta = {
   },
   bindings: {
     props: {
+      rows: {
+        label: 'Rows',
+        description: 'Reactive serializable rows rendered by the data table.',
+        value: { type: 'array', itemType: 'object' },
+        acceptsFallback: true,
+        acceptsTransforms: true,
+      },
       sort: {
         value: {
           type: 'object',
