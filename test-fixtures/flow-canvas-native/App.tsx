@@ -81,6 +81,11 @@ export default function App() {
           onConnect={(source, target) => {
             setConnections([{ id: 'source-target', source, target }]);
             record('connect');
+            console.log('[flow-diagnostic] fixture-connect', { source, target });
+          }}
+          onConnectionRejected={(source, target, rejection) => {
+            record(`connect-rejected:${rejection}`);
+            console.log('[flow-diagnostic] fixture-connect-rejected', { rejection, source, target });
           }}
           onDisconnect={(id) => {
             setConnections((current) => current.filter((connection) => connection.id !== id));

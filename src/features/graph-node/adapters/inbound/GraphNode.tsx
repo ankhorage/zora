@@ -199,6 +199,7 @@ function useNodeDrag(props: GraphNodeProps) {
   const handlers = interactive
     ? {
         onResponderGrant: (event: ResponderEvent) => {
+          console.log('[flow-diagnostic] node-responder-grant', propsRef.current.title);
           releaseScrollLock.current = scrollLock.acquire();
           cancelled.current = false;
           moved.current = false;
@@ -218,6 +219,10 @@ function useNodeDrag(props: GraphNodeProps) {
           onMove?.(delta);
         },
         onResponderRelease: () => {
+          console.log('[flow-diagnostic] node-responder-release', {
+            moved: moved.current,
+            title: propsRef.current.title,
+          });
           releaseScrollLock.current?.();
           releaseScrollLock.current = undefined;
           start.current = null;
@@ -227,6 +232,7 @@ function useNodeDrag(props: GraphNodeProps) {
           onPress?.();
         },
         onResponderTerminate: () => {
+          console.log('[flow-diagnostic] node-responder-terminate', propsRef.current.title);
           releaseScrollLock.current?.();
           releaseScrollLock.current = undefined;
           cancelled.current = true;

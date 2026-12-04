@@ -81,13 +81,26 @@ function FlowCanvasInner(props: FlowCanvasProps) {
     const port = current.nodes
       .find((node) => node.id === address.nodeId)
       ?.ports.find((item) => item.id === address.portId);
+    console.log('[flow-diagnostic] port-press', address, {
+      direction: port?.direction,
+      pendingSource: pendingSourceRef.current,
+      readOnly: current.readOnly === true,
+    });
     if (!port || current.readOnly) return;
     const pendingSource = pendingSourceRef.current;
     if (pendingSource === null) {
-      if (port.direction === 'output') pendingSourceRef.current = address;
+      if (port.direction === 'output') {
+        pendingSourceRef.current = address;
+        console.log('[flow-diagnostic] pending-source-set', address);
+      }
       return;
     }
     const rejection = controllerRef.current.connect(pendingSource, address);
+    console.log('[flow-diagnostic] pending-source-resolved', {
+      rejection,
+      source: pendingSource,
+      target: address,
+    });
     if (rejection) current.onConnectionRejected?.(pendingSource, address, rejection);
     pendingSourceRef.current = null;
   }, []);
