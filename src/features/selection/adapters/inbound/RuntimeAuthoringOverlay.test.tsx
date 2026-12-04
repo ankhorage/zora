@@ -48,7 +48,7 @@ describe('RuntimeAuthoringOverlay', () => {
     expect(selected).toEqual(['replacement']);
   });
 
-  test('uses Runtime identity, hit testing and one stable wrapper in both modes', async () => {
+  test('uses Runtime identity and a nonsemantic selection wrapper in both modes', async () => {
     const { createRuntimeAuthoringOverlayAdapter } = await loadOverlay();
     const edit = createRuntimeAuthoringOverlayAdapter({ mode: 'edit' });
     const preview = createRuntimeAuthoringOverlayAdapter({ mode: 'preview' });
@@ -62,6 +62,25 @@ describe('RuntimeAuthoringOverlay', () => {
     expect(isValidElement(editNode) && isValidElement(previewNode) && editNode.type).toBe(
       previewNode.type,
     );
+    expect(readWrappedNode(editNode).props.accessibilityRole).toBe('none');
+    expect(readWrappedNode(previewNode).props.accessibilityRole).toBe('none');
+  });
+
+  test('selects the hit target only in edit mode', async () => {
+    const { createRuntimeAuthoringOverlayAdapter } = await loadOverlay();
+    const selected = globalThis as typeof globalThis & {
+      runtimeAuthoringOverlaySelections?: string[];
+    };
+    selected.runtimeAuthoringOverlaySelections = [];
+    const args = { isRoot: false, node, rendered: <target /> };
+    const editNode = createRuntimeAuthoringOverlayAdapter({ mode: 'edit' }).wrapNode(args);
+    const previewNode = createRuntimeAuthoringOverlayAdapter({ mode: 'preview' }).wrapNode(args);
+
+    readWrappedNode(editNode).props.onPress({});
+    readWrappedNode(previewNode).props.onPress({});
+
+    expect(selected.runtimeAuthoringOverlaySelections).toEqual(['target-button']);
+    delete selected.runtimeAuthoringOverlaySelections;
   });
 });
 
@@ -77,6 +96,24 @@ function readProvider(element: ReactElement): ReactElement<{
     readonly disabled: boolean;
     readonly onSelectionChange: (ids: readonly string[]) => void;
     readonly selectedIds: readonly string[];
+  }>;
+}
+
+/*** Renders the stable wrapper with inert controls so its semantic role can be asserted without mounting. */
+function readWrappedNode(element: ReactElement): ReactElement<{
+  readonly accessibilityRole: string;
+  readonly onPress: (event: unknown) => void;
+}> {
+  if (typeof element.type !== 'function') {
+    throw new Error('Runtime authoring adapter must wrap each identified node.');
+  }
+  return element.type({
+    ...element.props,
+    component: { componentId: node.id, node },
+    select: () => true,
+  }) as ReactElement<{
+    readonly accessibilityRole: string;
+    readonly onPress: (event: unknown) => void;
   }>;
 }
 
@@ -100,7 +137,7 @@ async function loadOverlay(): Promise<LoadedOverlay> {
             () => ({
               loader: 'js',
               contents: `export const Pressable='Pressable', View='View', SelectionProvider='SelectionProvider',
-                useSelection=()=>({isSelected:()=>false,select:()=>undefined}),
+                useSelection=()=>({isSelected:()=>false,select:(id)=>globalThis.runtimeAuthoringOverlaySelections?.push(id)}),
                 useZoraTheme=()=>({theme:{semantics:{highlight:'highlight'}}});`,
             }),
           );
