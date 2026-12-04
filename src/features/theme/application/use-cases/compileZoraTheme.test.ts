@@ -10,7 +10,7 @@ import {
   compileZoraTheme,
   type ZoraComputedTheme,
   type ZoraThemeSelectionTarget,
-} from '../../public';
+} from '../../node';
 
 const baseConfig: ThemeConfig = {
   id: 'compiler-test',

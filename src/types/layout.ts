@@ -35,4 +35,6 @@ export interface ScreenProps extends ZoraBaseProps {
 export interface ScrollGestureLock {
   /** Suspends scrolling until the returned release function runs; releasing twice is harmless. */
   readonly acquire: () => () => void;
+  /** Reports whether this container currently has an active descendant gesture. */
+  readonly isActive?: () => boolean;
 }

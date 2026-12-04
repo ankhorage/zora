@@ -89,6 +89,7 @@ function writeConsumer(consumerRoot: string, tarballPath: string): void {
       {
         extends: 'expo/tsconfig.base',
         compilerOptions: {
+          lib: ['esnext'],
           noEmit: true,
           skipLibCheck: false,
           strict: true,
