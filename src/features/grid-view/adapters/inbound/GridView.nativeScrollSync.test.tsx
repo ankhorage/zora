@@ -12,6 +12,7 @@ type NativeScrollEvent = Readonly<{
   nativeEvent: Readonly<{ contentOffset: { x: number; y: number } }>;
 }>;
 type NativeScrollProps = Readonly<{
+  onScrollBeginDrag?: (event: NativeScrollEvent) => void;
   onMomentumScrollEnd?: (event: NativeScrollEvent) => void;
   onScroll?: (event: NativeScrollEvent) => void;
   testID?: string;
@@ -37,13 +38,14 @@ let itemScrollLock: ScrollGestureLock | undefined;
 const ScrollView = React.forwardRef<
   { scrollTo: (request: ScrollRequest) => void },
   React.PropsWithChildren<NativeScrollProps>
->(function ScrollView({ children, onMomentumScrollEnd, onScroll, testID }, ref) {
+>(function ScrollView({ children, onMomentumScrollEnd, onScroll, onScrollBeginDrag, testID }, ref) {
   React.useEffect(() => {
-    if (testID !== undefined) scrollHandlers.set(testID, { onMomentumScrollEnd, onScroll, testID });
+    if (testID !== undefined)
+      scrollHandlers.set(testID, { onMomentumScrollEnd, onScroll, onScrollBeginDrag, testID });
     return () => {
       if (testID !== undefined) scrollHandlers.delete(testID);
     };
-  }, [onMomentumScrollEnd, onScroll, testID]);
+  }, [onMomentumScrollEnd, onScroll, onScrollBeginDrag, testID]);
   React.useImperativeHandle(ref, () => ({
     scrollTo: ({ animated = false, x, y }) => {
       if (x !== undefined) nativeRequests.push(['x', x, animated]);
@@ -257,6 +259,70 @@ test('restores a native scroll frame and suppresses its viewport proposal while 
   }
 });
 
+test('retains restore ownership through delayed native lifecycle events after an item gesture releases', async () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const published: GridViewport[] = [];
+
+  try {
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        root.render(
+          <GridView
+            contentHeight={1000}
+            contentWidth={1000}
+            height={100}
+            items={[{ height: 20, id: 'item', width: 20, x: 0, y: 0 }]}
+            renderItem={() => <ItemGestureOwner />}
+            testID="grid"
+            viewportConstraints={{ world: { height: 1000, width: 1000, x: 0, y: 0 } }}
+            width={100}
+            onViewportChange={(next) => published.push(next)}
+          />,
+        );
+      }),
+    );
+    let release: (() => void) | undefined;
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        release = itemScrollLock?.acquire();
+      }),
+    );
+    if (!release)
+      throw new Error('Expected the rendered item to receive GridView scroll ownership.');
+
+    await dispatchNativeScrollAsync('grid-vertical-scroll', 24, []);
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        release();
+      }),
+    );
+    await dispatchNativeScrollBeganAsync('grid-vertical-scroll', 24);
+    await dispatchNativeScrollEndAsync('grid-vertical-scroll', 24, []);
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        jest.advanceTimersByTime(1000);
+      }),
+    );
+    await dispatchNativeScrollAsync('grid-vertical-scroll', 0, []);
+
+    expect(published).toEqual([]);
+    expect(nativeRequests).toEqual([
+      ['y', 0, false],
+      ['y', 0, false],
+      ['y', 0, false],
+    ]);
+  } finally {
+    await React.act(() =>
+      Promise.resolve().then(() => {
+        root.unmount();
+      }),
+    );
+    host.remove();
+  }
+});
+
 /*** Acquires the GridView-provided lock so the test can model a native item responder gesture. */
 function ItemGestureOwner() {
   itemScrollLock = React.useContext(ScrollGestureLockContext);
@@ -272,6 +338,17 @@ async function dispatchNativeScrollAsync(
   const handler = scrollHandlers.get(testID)?.onScroll;
   if (!handler) throw new Error(`Missing native scroll handler for ${testID}.`);
   physicalOffsets.push(offset);
+  await React.act(() =>
+    Promise.resolve().then(() => {
+      handler(createNativeScrollEvent(offset));
+    }),
+  );
+}
+
+/** Delivers the native drag-begin signal for an axis without treating it as a user gesture in the harness. */
+async function dispatchNativeScrollBeganAsync(testID: string, offset: number): Promise<void> {
+  const handler = scrollHandlers.get(testID)?.onScrollBeginDrag;
+  if (!handler) throw new Error(`Missing native scroll-begin handler for ${testID}.`);
   await React.act(() =>
     Promise.resolve().then(() => {
       handler(createNativeScrollEvent(offset));

@@ -190,6 +190,34 @@ export function GridView({
     if (!pinchGestureRef.current) scrollSyncRef.current?.scrolled(axis, offset);
   };
 
+  /*** Keeps locked native lifecycle signals under the same restore ownership as their scroll frames. */
+  const handleNativeScrollBegan = (axis: GridScrollAxis, offset: number) => {
+    if (scrollLock.isActive?.()) {
+      const mapping = createScrollMapping(viewportRef.current, constraints);
+      scrollSyncRef.current?.restore(
+        axis,
+        offset,
+        axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
+      );
+      return;
+    }
+    scrollSyncRef.current?.dragBegan(axis, offset);
+  };
+
+  /*** Keeps locked native completion signals from settling a descendant gesture as a viewport pan. */
+  const handleNativeScrollEnded = (axis: GridScrollAxis, offset: number) => {
+    if (scrollLock.isActive?.()) {
+      const mapping = createScrollMapping(viewportRef.current, constraints);
+      scrollSyncRef.current?.restore(
+        axis,
+        offset,
+        axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
+      );
+      return;
+    }
+    scrollSyncRef.current?.scrollEnded(axis, offset);
+  };
+
   const refreshViewportOrigin = React.useCallback(() => {
     gridRef.current?.measureInWindow((x, y) => {
       viewportOriginRef.current = { x, y };
@@ -372,11 +400,11 @@ export function GridView({
           showsHorizontalScrollIndicator
           style={{ height, width }}
           onMomentumScrollEnd={(event) =>
-            scrollSyncRef.current?.scrollEnded('x', event.nativeEvent.contentOffset.x)
+            handleNativeScrollEnded('x', event.nativeEvent.contentOffset.x)
           }
           onScroll={(event) => handleNativeScroll('x', event.nativeEvent.contentOffset.x)}
           onScrollBeginDrag={(event) =>
-            scrollSyncRef.current?.dragBegan('x', event.nativeEvent.contentOffset.x)
+            handleNativeScrollBegan('x', event.nativeEvent.contentOffset.x)
           }
         >
           <NativeScrollView
@@ -388,11 +416,11 @@ export function GridView({
             showsVerticalScrollIndicator
             style={{ height, width: scrollMapping.horizontal.contentSize }}
             onMomentumScrollEnd={(event) =>
-              scrollSyncRef.current?.scrollEnded('y', event.nativeEvent.contentOffset.y)
+              handleNativeScrollEnded('y', event.nativeEvent.contentOffset.y)
             }
             onScroll={(event) => handleNativeScroll('y', event.nativeEvent.contentOffset.y)}
             onScrollBeginDrag={(event) =>
-              scrollSyncRef.current?.dragBegan('y', event.nativeEvent.contentOffset.y)
+              handleNativeScrollBegan('y', event.nativeEvent.contentOffset.y)
             }
           >
             <NativeView

@@ -70,7 +70,11 @@ function FlowCanvasInner(props: FlowCanvasProps) {
       })),
     [nodeHeights, props.nodes],
   );
-  const world = React.useMemo(() => createWorldBounds(items, gridViewport), [gridViewport, items]);
+  const [world, setWorld] = React.useState(() => createWorldBounds(items, gridViewport));
+  React.useLayoutEffect(() => {
+    const required = createWorldBounds(items, gridViewport);
+    setWorld((current) => expandWorldBounds(current, required));
+  }, [gridViewport, items]);
   const constraints = React.useMemo((): GridViewportConstraints => ({ world }), [world]);
   const nodeById = React.useMemo(
     () => new Map(props.nodes.map((node) => [node.id, node])),
@@ -243,7 +247,7 @@ function FlowCanvasInner(props: FlowCanvasProps) {
   );
 }
 
-/** Bound the world to the nodes plus generous space and always include the supplied viewport. */
+/*** Bound the initial world to the nodes plus generous space and always include the supplied viewport. */
 function createWorldBounds(items: readonly GridRectItem[], viewport: GridViewport): GridRect {
   const visibleWidth = viewport.width / viewport.pixelsPerUnitX;
   const visibleHeight = viewport.height / viewport.pixelsPerUnitY;
@@ -258,6 +262,22 @@ function createWorldBounds(items: readonly GridRectItem[], viewport: GridViewpor
     maxY = Math.max(maxY, item.y + item.height + WORLD_PADDING);
   }
   return { height: maxY - minY, width: maxX - minX, x: minX, y: minY };
+}
+
+/*** Expand a retained flow world without rebasing its origin when nodes move inside its existing bounds. */
+function expandWorldBounds(current: GridRect, required: GridRect): GridRect {
+  const x = Math.min(current.x, required.x);
+  const y = Math.min(current.y, required.y);
+  const maxX = Math.max(current.x + current.width, required.x + required.width);
+  const maxY = Math.max(current.y + current.height, required.y + required.height);
+  if (
+    x === current.x &&
+    y === current.y &&
+    maxX === current.x + current.width &&
+    maxY === current.y + current.height
+  )
+    return current;
+  return { height: maxY - y, width: maxX - x, x, y };
 }
 
 interface FlowToolbarProps {

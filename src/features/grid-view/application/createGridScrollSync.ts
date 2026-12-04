@@ -69,6 +69,21 @@ export function createGridScrollSync({
       adopt(axis, offset);
     }
   };
+  /*** Restores a locked native axis and retains ownership until its target echo is observed. */
+  const restore = (axis: GridScrollAxis, offset: number, target: number) => {
+    release(axis);
+    echoTails.delete(axis);
+    position = withAxis(position, axis, offset);
+    if (isSameOffset(offset, target)) return;
+    pending.set(axis, {
+      animated: false,
+      expiresAt: Number.POSITIVE_INFINITY,
+      restoring: true,
+      target,
+    });
+    scrollTo(axis, target, false);
+    position = withAxis(position, axis, target);
+  };
   const scrolled = (axis: GridScrollAxis, offset: number) => {
     const tail = echoTails.get(axis);
     if (tail) {
@@ -83,6 +98,11 @@ export function createGridScrollSync({
       echoTails.delete(axis);
     }
     let pendingScroll = pending.get(axis);
+    if (pendingScroll?.restoring) {
+      if (isSameOffset(offset, pendingScroll.target)) release(axis);
+      else restore(axis, offset, pendingScroll.target);
+      return;
+    }
     if (pendingScroll?.animated && now() > pendingScroll.expiresAt) {
       // A native scroll may deliver its first frame after the initial deadline.
       // Without an explicit drag/end, that is still an echo of our scrollTo.
@@ -121,26 +141,26 @@ export function createGridScrollSync({
       }
       position = next;
     },
-    restore: (axis, offset, target) => {
-      release(axis);
-      echoTails.delete(axis);
-      position = withAxis(position, axis, offset);
-      if (isSameOffset(offset, target)) return;
-      pending.set(axis, {
-        animated: false,
-        expiresAt: now() + IMMEDIATE_SCROLL_WINDOW_MS,
-        target,
-      });
-      scrollTo(axis, target, false);
-      position = withAxis(position, axis, target);
-    },
+    restore,
     scrolled,
     dragBegan: (axis, offset) => {
+      const pendingScroll = pending.get(axis);
+      if (pendingScroll?.restoring) {
+        if (isSameOffset(offset, pendingScroll.target)) release(axis);
+        else restore(axis, offset, pendingScroll.target);
+        return;
+      }
       const hadTail = echoTails.delete(axis);
       if (pending.has(axis) || inFlight.has(axis)) settle(axis, offset);
       else if (hadTail) adopt(axis, offset);
     },
     scrollEnded: (axis, offset) => {
+      const pendingScroll = pending.get(axis);
+      if (pendingScroll?.restoring) {
+        if (isSameOffset(offset, pendingScroll.target)) release(axis);
+        else restore(axis, offset, pendingScroll.target);
+        return;
+      }
       scrolled(axis, offset);
       echoTails.delete(axis);
       if (pending.has(axis)) settle(axis, offset);

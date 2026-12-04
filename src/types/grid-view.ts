@@ -103,6 +103,8 @@ export interface GridPendingScroll {
   readonly animated: boolean;
   readonly expiresAt: number;
   readonly target: number;
+  /** Keeps ownership until the native offset returns to its locked-gesture restore target. */
+  readonly restoring?: boolean;
 }
 
 /** Native capabilities and clock used by the programmatic-versus-user scroll arbiter. */
