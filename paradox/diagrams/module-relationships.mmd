@@ -402,6 +402,7 @@ graph LR
   module_src_features_popover_menu_popoverMenuMeta_ts["src/features/popover-menu/popoverMenuMeta.ts"]
   module_src_features_popover_menu_public_ts["src/features/popover-menu/public.ts"]
   module_src_features_popover_adapters_inbound_Popover_tsx["src/features/popover/adapters/inbound/Popover.tsx"]
+  module_src_features_popover_popoverMeta_ts["src/features/popover/popoverMeta.ts"]
   module_src_features_popover_public_ts["src/features/popover/public.ts"]
   module_src_features_progress_adapters_inbound_Progress_tsx["src/features/progress/adapters/inbound/Progress.tsx"]
   module_src_features_progress_adapters_inbound_ProgressRing_tsx["src/features/progress/adapters/inbound/ProgressRing.tsx"]
@@ -1579,6 +1580,8 @@ graph LR
   module_src_features_popover_menu_popoverMenuMeta_ts --> module_src_types_authoring_ts
   module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_types_popover_ts
+  module_src_features_popover_popoverMeta_ts --> module_src_constants_authoring_ts
+  module_src_features_popover_popoverMeta_ts --> module_src_types_authoring_ts
   module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_layout_public_ts
   module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -1704,6 +1707,7 @@ graph LR
   module_src_features_registry_componentMeta_ts --> module_src_features_pagination_paginationMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_palette_item_paletteItemMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_popover_menu_popoverMenuMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_popover_popoverMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_progress_progressMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_rating_ratingMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_reader_meta_ts
@@ -1797,6 +1801,7 @@ graph LR
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_pagination_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_palette_item_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_popover_menu_public_ts
+  module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_popover_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_progress_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_rating_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_rich_text_public_ts

@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.9.0
+
+### Minor Changes
+
+- 8c59b33: Expose Popover as a controlled declarative manifest component.
+
 ## 28.8.3
 
 ### Patch Changes
