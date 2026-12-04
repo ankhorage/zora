@@ -64,6 +64,7 @@ import { MatrixGrid } from '../matrix-grid/public';
 import { MissingElement } from '../missing-element/public';
 import { Pagination } from '../pagination/public';
 import { PaletteItem } from '../palette-item/public';
+import { Popover } from '../popover/public';
 import { PopoverMenu } from '../popover-menu/public';
 import { Progress, ProgressRing } from '../progress/public';
 import { Rating } from '../rating/public';
@@ -159,6 +160,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   MediaCard,
   MetricCard,
   Pagination,
+  Popover,
   PopoverMenu,
   Progress,
   ProgressRing,

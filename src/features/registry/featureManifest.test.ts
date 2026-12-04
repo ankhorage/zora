@@ -69,6 +69,17 @@ test('final ownership data components retain bindings in core metadata', () => {
   expect(meta.Rating?.bindings?.props?.value?.value.type).toBe('number');
 });
 
+test('Popover retains declarative manifest bindings and nested Select support', () => {
+  const meta = ZORA_COMPONENT_META;
+  expect(meta.Popover?.bindings?.props?.open?.value.type).toBe('boolean');
+  expect(meta.Popover?.bindings?.events?.openChange?.payload?.fields).toContainEqual({
+    label: 'Open',
+    path: 'open',
+    type: 'boolean',
+  });
+  expect(meta.Popover?.allowedChildren).toContain('Select');
+});
+
 test('final ownership form and tab components retain bindings in core metadata', () => {
   const meta = ZORA_COMPONENT_META;
   expect(meta.SearchInput?.bindings?.props?.value?.value.type).toBe('string');

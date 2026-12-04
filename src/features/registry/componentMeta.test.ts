@@ -341,6 +341,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'TabList',
       'TabPanel',
       'Toolbar',
+      'Popover',
     ]);
 
     for (const [key, meta] of Object.entries(ZORA_COMPONENT_META)) {

@@ -77,6 +77,7 @@ import { matrixGridMeta } from '../matrix-grid/meta';
 import { missingElementMeta } from '../missing-element/missingElementMeta';
 import { paginationMeta } from '../pagination/paginationMeta';
 import { paletteItemMeta } from '../palette-item/paletteItemMeta';
+import { popoverMeta } from '../popover/popoverMeta';
 import { popoverMenuMeta } from '../popover-menu/popoverMenuMeta';
 import { progressMeta, progressRingMeta } from '../progress/progressMeta';
 import { ratingMeta } from '../rating/ratingMeta';
@@ -168,6 +169,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   MediaCard: mediaCardMeta,
   MetricCard: metricCardMeta,
   Pagination: paginationMeta,
+  Popover: popoverMeta,
   PopoverMenu: popoverMenuMeta,
   Progress: progressMeta,
   ProgressRing: progressRingMeta,

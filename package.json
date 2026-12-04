@@ -1277,6 +1277,32 @@
         }
       },
       {
+        "id": "popover.openChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Open change",
+        "description": "Emitted when the popover requests a controlled open-state change.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "open": {
+                "type": "boolean",
+                "title": "Open"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "productCard.press",
         "owner": "@ankhorage/zora",
         "access": [
