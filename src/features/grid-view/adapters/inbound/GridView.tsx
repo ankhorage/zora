@@ -160,8 +160,7 @@ export function GridView({
   // Declared before the viewport-sync effect so the arbiter exists when that effect runs.
   React.useEffect(() => {
     const scrollSync = createGridScrollSync({
-      onProgrammaticScroll: (axis, displacement) =>
-        panRef.current(axis === 'x' ? { x: -displacement, y: 0 } : { x: 0, y: -displacement }),
+      acceptUnownedScroll: Platform.OS === 'web',
       onUserScroll: (axis, displacement) =>
         panRef.current(axis === 'x' ? { x: -displacement, y: 0 } : { x: 0, y: -displacement }),
       scrollTo: (axis, offset, animated) => {
@@ -395,9 +394,7 @@ export function GridView({
           disableScrollViewPanResponder
           testID={testID ? `${testID}-horizontal-scroll` : undefined}
           horizontal
-          scrollEnabled={
-            Platform.OS === 'web' && viewportInteractive && activeItemGestures === 0 && !isPinching
-          }
+          scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
           scrollEventThrottle={16}
           showsHorizontalScrollIndicator
           style={{ height, width }}
@@ -413,12 +410,7 @@ export function GridView({
             ref={verticalScrollRef}
             disableScrollViewPanResponder
             testID={testID ? `${testID}-vertical-scroll` : undefined}
-            scrollEnabled={
-              Platform.OS === 'web' &&
-              viewportInteractive &&
-              activeItemGestures === 0 &&
-              !isPinching
-            }
+            scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
             scrollEventThrottle={16}
             showsVerticalScrollIndicator
             style={{ height, width: scrollMapping.horizontal.contentSize }}
@@ -436,7 +428,7 @@ export function GridView({
                 width: scrollMapping.horizontal.contentSize,
               }}
             >
-              {viewportInteractive ? (
+              {Platform.OS === 'web' && viewportInteractive ? (
                 <NativeView
                   accessible={false}
                   onResponderGrant={(event) => {

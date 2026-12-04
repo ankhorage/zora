@@ -92,7 +92,7 @@ afterAll(() => {
   }
 });
 
-test('reconciles the published viewport with late native animation frames after watchdog fallback', async () => {
+test('keeps late native animation frames out of viewport proposals after watchdog fallback', async () => {
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
@@ -134,15 +134,14 @@ test('reconciles the published viewport with late native animation frames after 
         jest.advanceTimersByTime(700);
       }),
     );
-    expect(published.map((viewport) => viewport.offsetY)).toEqual([200, 40]);
+    expect(published.map((viewport) => viewport.offsetY)).toEqual([200]);
 
     await dispatchNativeScrollAsync('grid-vertical-scroll', 100, physicalOffsets);
     await dispatchNativeScrollAsync('grid-vertical-scroll', 200, physicalOffsets);
     await dispatchNativeScrollEndAsync('grid-vertical-scroll', 200, physicalOffsets);
 
     expect(physicalOffsets).toEqual([40, 100, 200, 200]);
-    expect(published.map((viewport) => viewport.offsetY)).toEqual([200, 40, 100, 200]);
-    expect(published.at(-1)?.offsetY).toBe(physicalOffsets.at(-1));
+    expect(published.map((viewport) => viewport.offsetY)).toEqual([200]);
     expect(nativeRequests).toEqual([['y', 200, true]]);
     expect(jest.getTimerCount()).toBe(0);
   } finally {

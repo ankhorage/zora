@@ -24,17 +24,16 @@ function advance(milliseconds: number) {
 }
 
 /*** Creates a controller whose native requests and user scrolls are recorded. */
-function createRecordedSync() {
-  const programmaticScrolls: UserScroll[] = [];
+function createRecordedSync(acceptUnownedScroll = true) {
   const requests: ScrollRequest[] = [];
   const userScrolls: UserScroll[] = [];
   const sync = createGridScrollSync({
+    acceptUnownedScroll,
     now: () => clock,
-    onProgrammaticScroll: (axis, displacement) => programmaticScrolls.push([axis, displacement]),
     onUserScroll: (axis, displacement) => userScrolls.push([axis, displacement]),
     scrollTo: (axis, offset, animated) => requests.push([axis, offset, animated]),
   });
-  return { programmaticScrolls, requests, sync, userScrolls };
+  return { requests, sync, userScrolls };
 }
 
 test('adopts native scrolling as user input when nothing was requested', () => {
@@ -134,7 +133,7 @@ test('keeps a vertical animation pending while the user drags horizontally', () 
   sync.scrolled('y', 80);
   sync.scrolled('y', 199.7);
 
-  expect(userScrolls).toEqual([['x', -180]]);
+  expect(userScrolls).toEqual([['x', 120]]);
 });
 
 test('adopts the native offset reported when a drag interrupts an animation', () => {
@@ -144,11 +143,11 @@ test('adopts the native offset reported when a drag interrupts an animation', ()
 
   sync.dragBegan('y', 55);
 
-  expect(userScrolls).toEqual([['y', -145]]);
+  expect(userScrolls).toEqual([['y', 15]]);
   expect(jest.getTimerCount()).toBe(0);
   sync.scrolled('y', 70);
   expect(userScrolls).toEqual([
-    ['y', -145],
+    ['y', 15],
     ['y', 15],
   ]);
 });
@@ -201,8 +200,8 @@ test('suppresses late animation echoes even after fallback reconciles a stalled 
   ]);
 });
 
-test('converges the logical position when a delayed animation resumes after fallback', () => {
-  const { programmaticScrolls, sync, userScrolls } = createRecordedSync();
+test('converges the logical position when a delayed browser animation resumes after fallback', () => {
+  const { sync, userScrolls } = createRecordedSync();
   sync.request({ x: 0, y: 200 }, true);
   sync.scrolled('y', 40);
 
@@ -213,10 +212,6 @@ test('converges the logical position when a delayed animation resumes after fall
   sync.scrollEnded('y', 200);
 
   expect(userScrolls).toEqual([['y', -160]]);
-  expect(programmaticScrolls).toEqual([
-    ['y', 60],
-    ['y', 100],
-  ]);
 });
 
 test('retargeting discards residual echo ownership from an earlier animation', () => {
@@ -275,6 +270,28 @@ test('returns control to the user once the programmatic scroll window expires', 
   sync.scrolled('y', 90);
 
   expect(userScrolls).toEqual([['y', -110]]);
+});
+
+test('keeps restoration ownership through delayed lifecycle events without blocking the next drag', () => {
+  const { requests, sync, userScrolls } = createRecordedSync(false);
+
+  sync.restore('y', 24, 0);
+  sync.scrolled('y', 0);
+  sync.dragBegan('y', 24);
+  sync.scrollEnded('y', 24);
+  sync.scrolled('y', 0);
+
+  expect(userScrolls).toEqual([]);
+  expect(requests).toEqual([
+    ['y', 0, false],
+    ['y', 0, false],
+    ['y', 0, false],
+  ]);
+
+  sync.dragBegan('y', 0);
+  sync.scrolled('y', 16);
+
+  expect(userScrolls).toEqual([['y', 16]]);
 });
 
 test('cancels every pending settle timer on dispose', () => {

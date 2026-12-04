@@ -113,8 +113,8 @@ export interface GridScrollSyncOptions {
   readonly scrollTo: (axis: GridScrollAxis, offset: number, animated: boolean) => void;
   /** Reports a genuine user scroll as the pixel displacement of the native offset. */
   readonly onUserScroll: (axis: GridScrollAxis, displacement: number) => void;
-  /** Reconciles a late programmatic native frame without classifying it as a user pan. */
-  readonly onProgrammaticScroll: (axis: GridScrollAxis, displacement: number) => void;
+  /** Enables browser scroll events that lack native drag lifecycle signals. */
+  readonly acceptUnownedScroll?: boolean;
   readonly now?: () => number;
   readonly schedule?: (callback: () => void, delay: number) => ReturnType<typeof setTimeout>;
   readonly cancel?: (handle: ReturnType<typeof setTimeout>) => void;
@@ -132,7 +132,7 @@ export interface GridScrollSync {
   readonly scrolled: (axis: GridScrollAxis, offset: number) => void;
   /** Hands an axis to the user, adopting the native offset at the start of their drag. */
   readonly dragBegan: (axis: GridScrollAxis, offset: number) => void;
-  /** Adopts the final native offset when a programmatic or momentum scroll ends. */
+  /** Adopts the final native offset after a genuine user gesture ends. */
   readonly scrollEnded: (axis: GridScrollAxis, offset: number) => void;
   /** Cancels every pending settle timer. */
   readonly dispose: () => void;
