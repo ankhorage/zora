@@ -130,6 +130,7 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'PostCard',
   'ChatListItem',
   'MessageBubble',
+  'Progress',
   'ProgressRing',
   'Reader',
   'ContentRail',
