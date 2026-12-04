@@ -78,7 +78,20 @@ await mock.module('../../../card/public', () => ({
     </div>
   ),
 }));
-await mock.module('../../../empty-state/public', () => ({ EmptyState: View }));
+await mock.module('../../../empty-state/public', () => ({
+  EmptyState: ({
+    description,
+    title,
+  }: {
+    description?: React.ReactNode;
+    title?: React.ReactNode;
+  }) => (
+    <div data-testid="empty-state">
+      {title}
+      {description}
+    </div>
+  ),
+}));
 await mock.module('../../../form/checkbox/public', () => ({
   Checkbox: ({
     accessibilityLabel,
@@ -226,6 +239,44 @@ test('keeps controlled selection visibly disabled in passive mode', async () => 
     expect(checkbox?.disabled).toBe(true);
     checkbox?.click();
     expect(changes).toEqual([]);
+  } finally {
+    await mounted.unmount();
+    mounted.host.remove();
+  }
+});
+
+test('renders reactive row replacements while retaining supported loading and empty presentations', async () => {
+  const mounted = mount();
+  const columns = [{ accessor: 'name' as const, header: 'Company', id: 'company' }];
+
+  try {
+    await mounted.render(<DataTable columns={columns} loading rowKey="id" rows={[]} />);
+    expect(mounted.host.textContent).not.toContain('No data');
+
+    await mounted.render(
+      <DataTable columns={columns} rowKey="id" rows={[{ id: 'acme', name: 'Acme' }]} />,
+    );
+    expect(mounted.host.textContent).toContain('Acme');
+
+    await mounted.render(
+      <DataTable columns={columns} rowKey="id" rows={[{ id: 'zora', name: 'ZORA' }]} />,
+    );
+    expect(mounted.host.textContent).not.toContain('Acme');
+    expect(mounted.host.textContent).toContain('ZORA');
+
+    await mounted.render(
+      <DataTable
+        columns={columns}
+        emptyDescription="The request could not be completed."
+        emptyTitle="Unable to load companies"
+        rowKey="id"
+        rows={[]}
+      />,
+    );
+    expect(mounted.host.querySelector('[data-testid="empty-state"]')?.textContent).toContain(
+      'Unable to load companies',
+    );
+    expect(mounted.host.textContent).toContain('The request could not be completed.');
   } finally {
     await mounted.unmount();
     mounted.host.remove();

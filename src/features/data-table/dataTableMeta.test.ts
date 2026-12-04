@@ -9,7 +9,14 @@ test('describes serializable controlled selection and row activation manifest ev
         rowActivate: { payload: { eventType: 'dataTable.rowActivate' } },
         selectionChange: { payload: { eventType: 'dataTable.selectionChange' } },
       },
-      props: { selectedRowIds: { value: { type: 'array' } } },
+      props: {
+        rows: {
+          acceptsFallback: true,
+          acceptsTransforms: true,
+          value: { itemType: 'object', type: 'array' },
+        },
+        selectedRowIds: { value: { type: 'array' } },
+      },
     },
     events: {
       rowActivate: { payloadFields: [{ path: 'rowId', type: 'string' }] },
