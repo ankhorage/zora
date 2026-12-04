@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.8.3
+
+### Patch Changes
+
+- 722a468: Update dependencies: `@ankhorage/surface`.
+
 ## 28.8.2
 
 ### Patch Changes
