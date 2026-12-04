@@ -49,7 +49,7 @@
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/reader": "^0.1.4",
-    "@ankhorage/runtime": "^5.8.2",
+    "@ankhorage/runtime": "^5.8.3",
     "@ankhorage/surface": "^9.8.10",
     "@ankhorage/utility": "^1.11.0",
     "expo-asset": "~57.0.21",
