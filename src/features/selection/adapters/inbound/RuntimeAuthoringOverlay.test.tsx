@@ -48,7 +48,7 @@ describe('RuntimeAuthoringOverlay', () => {
     expect(selected).toEqual(['replacement']);
   });
 
-  test('uses Runtime identity and a nonsemantic selection wrapper in both modes', async () => {
+  test('uses Runtime identity and decorates the rendered target in both modes', async () => {
     const { createRuntimeAuthoringOverlayAdapter } = await loadOverlay();
     const edit = createRuntimeAuthoringOverlayAdapter({ mode: 'edit' });
     const preview = createRuntimeAuthoringOverlayAdapter({ mode: 'preview' });
@@ -62,8 +62,20 @@ describe('RuntimeAuthoringOverlay', () => {
     expect(isValidElement(editNode) && isValidElement(previewNode) && editNode.type).toBe(
       previewNode.type,
     );
-    expect(readWrappedNode(editNode).props.accessibilityRole).toBe('none');
-    expect(readWrappedNode(previewNode).props.accessibilityRole).toBe('none');
+    expect(readDecoration(editNode).type).toBe('SelectionDecoration');
+    expect(readDecoration(previewNode).type).toBe('SelectionDecoration');
+    expect(readDecoration(editNode).props.interactionPolicy).toBe('enabled');
+    expect(readDecoration(previewNode).props.interactionPolicy).toBe('passive');
+  });
+
+  test('keeps the rendered target as the direct decoration child', async () => {
+    const { createRuntimeAuthoringOverlayAdapter } = await loadOverlay();
+    const args = { isRoot: false, node, rendered: <target /> };
+    const editNode = createRuntimeAuthoringOverlayAdapter({ mode: 'edit' }).wrapNode(args);
+    const previewNode = createRuntimeAuthoringOverlayAdapter({ mode: 'preview' }).wrapNode(args);
+
+    expect(readDecoration(editNode).props.children).toBe(args.rendered);
+    expect(readDecoration(previewNode).props.children).toBe(args.rendered);
   });
 
   test('selects the hit target only in edit mode', async () => {
@@ -76,8 +88,8 @@ describe('RuntimeAuthoringOverlay', () => {
     const editNode = createRuntimeAuthoringOverlayAdapter({ mode: 'edit' }).wrapNode(args);
     const previewNode = createRuntimeAuthoringOverlayAdapter({ mode: 'preview' }).wrapNode(args);
 
-    readWrappedNode(editNode).props.onPress({});
-    readWrappedNode(previewNode).props.onPress({});
+    readDecoration(editNode).props.onPress({});
+    readDecoration(previewNode).props.onPress({});
 
     expect(selected.runtimeAuthoringOverlaySelections).toEqual(['target-button']);
     delete selected.runtimeAuthoringOverlaySelections;
@@ -99,9 +111,10 @@ function readProvider(element: ReactElement): ReactElement<{
   }>;
 }
 
-/*** Renders the stable wrapper with inert controls so its semantic role can be asserted without mounting. */
-function readWrappedNode(element: ReactElement): ReactElement<{
-  readonly accessibilityRole: string;
+/*** Renders the direct decoration with inert controls so selection behavior can be asserted without mounting. */
+function readDecoration(element: ReactElement): ReactElement<{
+  readonly children: ReactElement;
+  readonly interactionPolicy: 'enabled' | 'passive';
   readonly onPress: (event: unknown) => void;
 }> {
   if (typeof element.type !== 'function') {
@@ -112,7 +125,8 @@ function readWrappedNode(element: ReactElement): ReactElement<{
     component: { componentId: node.id, node },
     select: () => true,
   }) as ReactElement<{
-    readonly accessibilityRole: string;
+    readonly children: ReactElement;
+    readonly interactionPolicy: 'enabled' | 'passive';
     readonly onPress: (event: unknown) => void;
   }>;
 }
@@ -136,7 +150,7 @@ async function loadOverlay(): Promise<LoadedOverlay> {
             { filter: /.*/u, namespace: 'inert-runtime-authoring-overlay-controls' },
             () => ({
               loader: 'js',
-              contents: `export const Pressable='Pressable', View='View', SelectionProvider='SelectionProvider',
+              contents: `export const SelectionDecoration='SelectionDecoration', SelectionProvider='SelectionProvider',
                 useSelection=()=>({isSelected:()=>false,select:(id)=>globalThis.runtimeAuthoringOverlaySelections?.push(id)}),
                 useZoraTheme=()=>({theme:{semantics:{highlight:'highlight'}}});`,
             }),

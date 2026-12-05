@@ -15,7 +15,64 @@ const browserKeys = [
   'IS_REACT_ACT_ENVIRONMENT',
 ] as const;
 const webDistRoot = join(import.meta.dir, '../../../../../web-dist');
-const load = (path: string) => import(pathToFileURL(join(webDistRoot, path)).href);
+const load = async (path: string) => {
+  const artifact = await loadBrowserArtifact();
+  return path === 'components/matrix-grid/MatrixGrid.js'
+    ? {
+        MatrixGrid: artifact.MatrixGrid,
+      }
+    : {
+        ZoraProvider: artifact.ZoraProvider,
+      };
+};
+
+interface BrowserArtifact {
+  readonly MatrixGrid: React.ComponentType<unknown>;
+  readonly ZoraProvider: React.ComponentType<{ readonly children: React.ReactNode }>;
+}
+
+/*** Load the generated MatrixGrid and provider through the same browser-conditioned module graph. */
+let browserArtifact: Promise<BrowserArtifact> | undefined;
+
+function loadBrowserArtifact() {
+  browserArtifact ??= buildBrowserArtifact();
+  return browserArtifact;
+}
+
+/*** Bundle existing generated artifacts with browser dependency resolution for Bun's DOM assertions. */
+async function buildBrowserArtifact() {
+  const entryPath = join(webDistRoot, '.matrix-grid-browser-entry.mjs');
+  const outputPath = join(webDistRoot, '.matrix-grid-browser-test.mjs');
+  await Bun.write(
+    entryPath,
+    "export { MatrixGrid } from './components/matrix-grid/MatrixGrid.js';\nexport { ZoraProvider } from './runtime/ZoraProvider.js';\n",
+  );
+  const build = await Bun.build({
+    entrypoints: [entryPath],
+    conditions: ['browser', 'import', 'default'],
+    external: ['react', 'react/*', 'react-dom', 'react-dom/*', 'react-native-web'],
+    format: 'esm',
+    minifyWhitespace: true,
+    outfile: outputPath,
+    plugins: [
+      {
+        name: 'matrix-grid-browser-react-native-alias',
+        setup(builder) {
+          builder.onResolve({ filter: /^react-native$/u }, () => ({
+            external: true,
+            path: 'react-native-web',
+          }));
+        },
+      },
+    ],
+    target: 'browser',
+    write: true,
+  });
+  if (!build.success || !build.outputs[0])
+    throw new Error(build.logs.map((log) => log.message).join('\n'));
+  await Bun.write(outputPath, build.outputs[0]);
+  return (await import(pathToFileURL(outputPath).href)) as BrowserArtifact;
+}
 
 /*** Mount MatrixGrid through React Native Web and restore the ambient DOM after each assertion. */
 async function withMatrixDom(assertion: (host: HTMLElement, browser: Window) => Promise<void>) {
