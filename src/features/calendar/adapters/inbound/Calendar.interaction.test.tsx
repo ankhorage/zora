@@ -150,6 +150,7 @@ test('renders responsive day columns, a time axis, and activatable event cards i
                   title: 'Planning',
                 },
               ]}
+              locale="en-US"
               onEventActivate={({ eventId }) => activations.push(eventId)}
               testID="direct-week-calendar"
               timeZone="Europe/Zurich"
@@ -183,7 +184,7 @@ test('renders a Calendar manifest and reactively updates its controlled date and
   const node = {
     id: 'calendar',
     type: 'Calendar',
-    props: { testID: 'manifest-calendar', view: 'week' },
+    props: { locale: 'en-US', testID: 'manifest-calendar', view: 'week' },
   } as const satisfies UiNode;
   const bindings = {
     calendar: {
