@@ -16,12 +16,56 @@ import type { ZoraProvider as ZoraProviderComponent } from '../../../theme/runti
 import type { Calendar as CalendarComponent } from './Calendar';
 
 const webDistRoot = join(import.meta.dir, '../../../../../web-dist');
+let browserArtifact: Promise<BrowserArtifact> | undefined;
+
+interface BrowserArtifact {
+  readonly Calendar: typeof CalendarComponent;
+  readonly ZoraProvider: typeof ZoraProviderComponent;
+}
+
+/*** Load the generated Calendar and provider through one browser-conditioned module graph. */
+async function loadCalendar() {
+  browserArtifact ??= buildBrowserArtifact();
+  return browserArtifact;
+}
+
+/*** Bundle existing generated artifacts with browser dependency resolution for Bun's DOM assertions. */
+async function buildBrowserArtifact(): Promise<BrowserArtifact> {
+  const entryPath = join(webDistRoot, '.calendar-browser-entry.mjs');
+  const outputPath = join(webDistRoot, '.calendar-browser-test.mjs');
+  await Bun.write(
+    entryPath,
+    "export { Calendar } from './components/calendar/index.js';\nexport { ZoraProvider } from './runtime/ZoraProvider.js';\n",
+  );
+  const build = await Bun.build({
+    entrypoints: [entryPath],
+    conditions: ['browser', 'import', 'default'],
+    external: ['react', 'react/*', 'react-dom', 'react-dom/*', 'react-native-web'],
+    format: 'esm',
+    minifyWhitespace: true,
+    outfile: outputPath,
+    plugins: [
+      {
+        name: 'calendar-browser-react-native-alias',
+        setup(builder) {
+          builder.onResolve({ filter: /^react-native$/u }, () => ({
+            external: true,
+            path: 'react-native-web',
+          }));
+        },
+      },
+    ],
+    target: 'browser',
+    write: true,
+  });
+  if (!build.success || !build.outputs[0])
+    throw new Error(build.logs.map((log) => log.message).join('\n'));
+  await Bun.write(outputPath, build.outputs[0]);
+  return (await import(pathToFileURL(outputPath).href)) as BrowserArtifact;
+}
 
 test('selects adjacent days through the locked GridView in regular and compact calendars', async () => {
-  const [{ Calendar }, { ZoraProvider }] = (await Promise.all([
-    import(pathToFileURL(join(webDistRoot, 'components', 'calendar', 'index.js')).href),
-    import(pathToFileURL(join(webDistRoot, 'runtime/ZoraProvider.js')).href),
-  ])) as [{ Calendar: typeof CalendarComponent }, { ZoraProvider: typeof ZoraProviderComponent }];
+  const { Calendar, ZoraProvider } = await loadCalendar();
 
   await withBrowserAsync(async (host) => {
     const selections: string[] = [];
@@ -82,10 +126,7 @@ test('selects adjacent days through the locked GridView in regular and compact c
 });
 
 test('renders responsive day columns, a time axis, and activatable event cards in a direct week Calendar', async () => {
-  const [{ Calendar }, { ZoraProvider }] = (await Promise.all([
-    import(pathToFileURL(join(webDistRoot, 'components', 'calendar', 'index.js')).href),
-    import(pathToFileURL(join(webDistRoot, 'runtime/ZoraProvider.js')).href),
-  ])) as [{ Calendar: typeof CalendarComponent }, { ZoraProvider: typeof ZoraProviderComponent }];
+  const { Calendar, ZoraProvider } = await loadCalendar();
 
   await withBrowserAsync(async (host) => {
     const activations: string[] = [];
@@ -126,7 +167,7 @@ test('renders responsive day columns, a time axis, and activatable event cards i
       );
       if (!grid || !event) throw new Error('Missing responsive week Calendar grid or event card');
 
-      expect(host.textContent).toContain('30 Mon');
+      expect(host.textContent).toContain('Mon 30');
       expect(host.textContent).toContain('Planning');
       expect(grid.getAttribute('style')).not.toContain('width: 320px');
       await interactAsync(() => event.click());
@@ -138,10 +179,7 @@ test('renders responsive day columns, a time axis, and activatable event cards i
 });
 
 test('renders a Calendar manifest and reactively updates its controlled date and events', async () => {
-  const [{ Calendar }, { ZoraProvider }] = (await Promise.all([
-    import(pathToFileURL(join(webDistRoot, 'components', 'calendar', 'index.js')).href),
-    import(pathToFileURL(join(webDistRoot, 'runtime/ZoraProvider.js')).href),
-  ])) as [{ Calendar: typeof CalendarComponent }, { ZoraProvider: typeof ZoraProviderComponent }];
+  const { Calendar, ZoraProvider } = await loadCalendar();
   const node = {
     id: 'calendar',
     type: 'Calendar',
@@ -212,7 +250,7 @@ test('renders a Calendar manifest and reactively updates its controlled date and
     try {
       await interactAsync(render);
       expect(host.textContent).toContain('Zurich');
-      expect(host.textContent).toContain('4 Fri');
+      expect(host.textContent).toContain('Fri 4');
       expect(
         host.querySelector('[data-testid="manifest-calendar-week-grid-viewport"]'),
       ).not.toBeNull();

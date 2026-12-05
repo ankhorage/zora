@@ -15,7 +15,12 @@ const browserKeys = [
   'IS_REACT_ACT_ENVIRONMENT',
 ] as const;
 const webDistRoot = join(import.meta.dir, '../../../../../web-dist');
-const load = (path: string) => import(pathToFileURL(join(webDistRoot, path)).href);
+let browserArtifact: Promise<BrowserArtifact> | undefined;
+
+interface BrowserArtifact {
+  readonly MatrixGrid: MatrixGridComponent;
+  readonly ZoraProvider: ZoraProviderComponent;
+}
 
 interface MatrixCell {
   readonly columnId: string;
@@ -37,6 +42,47 @@ type MatrixGridComponent = React.ComponentType<{
   readonly width: number;
 }>;
 type ZoraProviderComponent = React.ComponentType<{ readonly children: React.ReactNode }>;
+
+/*** Load the generated MatrixGrid and provider through one browser-conditioned module graph. */
+async function loadMatrixGrid() {
+  browserArtifact ??= buildBrowserArtifact();
+  return browserArtifact;
+}
+
+/*** Bundle existing generated artifacts with browser dependency resolution for Bun's DOM assertions. */
+async function buildBrowserArtifact(): Promise<BrowserArtifact> {
+  const entryPath = join(webDistRoot, '.matrix-grid-protected-focus-entry.mjs');
+  const outputPath = join(webDistRoot, '.matrix-grid-protected-focus-test.mjs');
+  await Bun.write(
+    entryPath,
+    "export { MatrixGrid } from './components/matrix-grid/MatrixGrid.js';\nexport { ZoraProvider } from './runtime/ZoraProvider.js';\n",
+  );
+  const build = await Bun.build({
+    entrypoints: [entryPath],
+    conditions: ['browser', 'import', 'default'],
+    external: ['react', 'react/*', 'react-dom', 'react-dom/*', 'react-native-web'],
+    format: 'esm',
+    minifyWhitespace: true,
+    outfile: outputPath,
+    plugins: [
+      {
+        name: 'matrix-grid-protected-focus-browser-react-native-alias',
+        setup(builder) {
+          builder.onResolve({ filter: /^react-native$/u }, () => ({
+            external: true,
+            path: 'react-native-web',
+          }));
+        },
+      },
+    ],
+    target: 'browser',
+    write: true,
+  });
+  if (!build.success || !build.outputs[0])
+    throw new Error(build.logs.map((log) => log.message).join('\n'));
+  await Bun.write(outputPath, build.outputs[0]);
+  return (await import(pathToFileURL(outputPath).href)) as BrowserArtifact;
+}
 
 /*** Mount MatrixGrid through React Native Web and restore the ambient DOM after each assertion. */
 async function withMatrixDom(assertion: (host: HTMLElement, browser: Window) => Promise<void>) {
@@ -63,17 +109,6 @@ async function withMatrixDom(assertion: (host: HTMLElement, browser: Window) => 
       else Reflect.deleteProperty(globalThis, key);
     }
   }
-}
-
-/*** Load the compiled MatrixGrid and provider used by React Native Web interaction tests. */
-async function loadMatrixGrid() {
-  const { MatrixGrid } = (await load('components/matrix-grid/MatrixGrid.js')) as {
-    MatrixGrid: MatrixGridComponent;
-  };
-  const { ZoraProvider } = (await load('runtime/ZoraProvider.js')) as {
-    ZoraProvider: ZoraProviderComponent;
-  };
-  return { MatrixGrid, ZoraProvider };
 }
 
 test('retains focus when protected terminal cells block all four arrow directions', async () => {
