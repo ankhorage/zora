@@ -40,14 +40,21 @@ await mock.module('react-native', () => ({
     accessibilityLabel,
     accessibilityRole,
     children,
+    disabled,
     onPress,
   }: {
     accessibilityLabel?: string;
     accessibilityRole?: string;
     children?: React.ReactNode;
-    onPress?: () => void;
+    disabled?: boolean;
+    onPress?: (event: { stopPropagation: () => void }) => void;
   }) => (
-    <button aria-label={accessibilityLabel} onClick={onPress} role={accessibilityRole}>
+    <button
+      aria-label={accessibilityLabel}
+      disabled={disabled}
+      onClick={(event) => onPress?.(event)}
+      role={accessibilityRole}
+    >
       {children}
     </button>
   ),
@@ -121,7 +128,11 @@ await mock.module('../../../image/public', () => ({
   Image: ({ alt, source }: { alt?: string; source?: string }) => <img alt={alt} src={source} />,
 }));
 await mock.module('../../../layout/public', () => ({ View }));
-await mock.module('../../../popover-menu/public', () => ({ PopoverMenu: View }));
+await mock.module('../../../popover-menu/public', () => ({
+  PopoverMenu: ({ trigger }: { trigger: (input: { toggle: () => void }) => React.ReactNode }) => (
+    <>{trigger({ toggle: () => undefined })}</>
+  ),
+}));
 await mock.module('../../../skeleton/public', () => ({ SkeletonList: View }));
 await mock.module('../../../theme/adapters/inbound/withZoraThemeScope', () => ({
   withZoraThemeScope: <P,>(Component: React.ComponentType<P>) => Component,
@@ -212,6 +223,7 @@ test('uses stable row identities for controlled checkbox and all-visible selecti
       />,
     );
     expect(all?.getAttribute('aria-checked')).toBe('true');
+    expect(mounted.host.querySelector('[aria-label="Activate row acme"]')).toBeNull();
     expect(mounted.host.textContent).not.toContain('Actions');
     expect(mounted.host.innerHTML).not.toContain('min-width: 720px');
     expect(mounted.host.innerHTML).not.toContain('min-width: 140px');
@@ -374,6 +386,37 @@ test('uses desktop stable row ids and the controlled callback in mobile cards', 
     const companyLink = mounted.host.querySelector<HTMLButtonElement>('[role="link"]');
     companyLink?.click();
     expect(openedUrls).toEqual(['https://acme.test']);
+    expect(activationEvents).toEqual([{ rowId: 'company-acme' }]);
+  } finally {
+    mobilePresentation = false;
+    await mounted.unmount();
+    mounted.host.remove();
+  }
+});
+
+test('keeps mobile row activation and row actions independent', async () => {
+  mobilePresentation = true;
+  const mounted = mount();
+  const activationEvents: { rowId: string }[] = [];
+
+  try {
+    await mounted.render(
+      <DataTable
+        columns={[{ accessor: 'name', header: 'Company', id: 'company' }]}
+        onRowActivate={(event) => activationEvents.push(event)}
+        rowActions={() => [{ id: 'archive', onPress: () => undefined, title: 'Archive' }]}
+        rowKey="id"
+        rows={[{ id: 'acme', name: 'Acme' }]}
+      />,
+    );
+
+    mounted.host.querySelector<HTMLButtonElement>('[aria-label="Row actions"]')?.click();
+    expect(activationEvents).toEqual([]);
+
+    const row = mounted.host.querySelector<HTMLDivElement>('[aria-label="Activate row acme"]');
+    expect(row?.getAttribute('role')).toBe('button');
+    row?.click();
+    expect(activationEvents).toEqual([{ rowId: 'acme' }]);
   } finally {
     mobilePresentation = false;
     await mounted.unmount();

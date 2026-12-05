@@ -152,7 +152,13 @@ function renderPortableCell<TRow extends object>(
       const label = resolveCellString(resolveCellField(row, cell.label ?? cell.href)) ?? href;
       const externalUrl = href ? resolveExternalWebsiteUrl(href) : undefined;
       return externalUrl ? (
-        <Pressable accessibilityRole="link" onPress={() => openExternalUrl(externalUrl)}>
+        <Pressable
+          accessibilityRole="link"
+          onPress={(event) => {
+            event.stopPropagation();
+            openExternalUrl(externalUrl);
+          }}
+        >
           <Text color="primary" variant={cell.variant ?? 'bodySmall'} weight="medium">
             {label}
           </Text>
@@ -482,13 +488,28 @@ function DataTableDesktop<TRow extends object>({
                         />
                       </View>
                     ) : null}
-                    <Pressable
-                      accessibilityLabel={`Activate row ${currentRowId}`}
-                      accessibilityRole="button"
-                      disabled={interactionPolicy === 'passive'}
-                      onPress={() => onRowActivate?.({ rowId: currentRowId })}
-                      style={{ flexGrow: 1, flexShrink: 1 }}
-                    >
+                    {onRowActivate ? (
+                      <Pressable
+                        accessibilityLabel={`Activate row ${currentRowId}`}
+                        accessibilityRole="button"
+                        disabled={interactionPolicy === 'passive'}
+                        onPress={() => onRowActivate({ rowId: currentRowId })}
+                        style={{ flexGrow: 1, flexShrink: 1 }}
+                      >
+                        <View direction="row">
+                          {columns.map((column) => (
+                            <View
+                              key={column.id}
+                              px={padding.px}
+                              py={padding.py}
+                              style={resolveCellStyle(column)}
+                            >
+                              {renderTableCell(column, row, rowIndex)}
+                            </View>
+                          ))}
+                        </View>
+                      </Pressable>
+                    ) : (
                       <View direction="row">
                         {columns.map((column) => (
                           <View
@@ -501,7 +522,7 @@ function DataTableDesktop<TRow extends object>({
                           </View>
                         ))}
                       </View>
-                    </Pressable>
+                    )}
                     {hasRowActions ? (
                       <View
                         px={padding.px}
@@ -553,39 +574,45 @@ function DataTableMobile<TRow extends object>({
           ? renderCell(primaryColumn, row, rowIndex)
           : `Row ${rowIndex + 1}`;
         const actions = renderRowActions({ row, rowActions, rowIndex, testID, interactionPolicy });
+        const card = (
+          <Card
+            actions={onRowActivate ? undefined : actions}
+            accessibilityLabel={onRowActivate ? `Activate row ${currentRowId}` : undefined}
+            compact
+            interactionPolicy={interactionPolicy}
+            onPress={onRowActivate ? () => onRowActivate({ rowId: currentRowId }) : undefined}
+            testID={testID ? `${testID}-card-${rowIndex}` : undefined}
+            title={title}
+            tone={active ? 'subtle' : undefined}
+          >
+            <View gap="s">
+              {detailColumns.map((column) => (
+                <View gap="xxs" key={column.id}>
+                  <Text emphasis="muted" variant="caption" weight="semiBold">
+                    {column.header}
+                  </Text>
+                  {column.renderCell || column.cell ? (
+                    renderCell(column, row, rowIndex)
+                  ) : (
+                    <Text variant="bodySmall">
+                      {renderDefaultCell(resolveAccessorValue(row, column))}
+                    </Text>
+                  )}
+                </View>
+              ))}
+            </View>
+          </Card>
+        );
         return (
           <View gap="s" key={currentRowId}>
-            <Card
-              actions={actions}
-              accessibilityLabel={onRowActivate ? `Activate row ${currentRowId}` : undefined}
-              compact
-              interactionPolicy={interactionPolicy}
-              onPress={
-                onRowActivate && actions === null
-                  ? () => onRowActivate({ rowId: currentRowId })
-                  : undefined
-              }
-              testID={testID ? `${testID}-card-${rowIndex}` : undefined}
-              title={title}
-              tone={active ? 'subtle' : undefined}
-            >
-              <View gap="s">
-                {detailColumns.map((column) => (
-                  <View gap="xxs" key={column.id}>
-                    <Text emphasis="muted" variant="caption" weight="semiBold">
-                      {column.header}
-                    </Text>
-                    {column.renderCell || column.cell ? (
-                      renderCell(column, row, rowIndex)
-                    ) : (
-                      <Text variant="bodySmall">
-                        {renderDefaultCell(resolveAccessorValue(row, column))}
-                      </Text>
-                    )}
-                  </View>
-                ))}
+            {onRowActivate && actions ? (
+              <View align="flex-start" direction="row" gap="xs">
+                <View flex={1}>{card}</View>
+                {actions}
               </View>
-            </Card>
+            ) : (
+              card
+            )}
             {selectionEnabled ? (
               <Checkbox
                 accessibilityLabel={`Select row ${currentRowId}`}
