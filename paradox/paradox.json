@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.12.0",
+      "value": "v28.12.1",
       "color": "cb3837"
     },
     {
@@ -1013,6 +1013,7 @@
       "dependencies": [
         "src/features/button/utils/resolveButtonThemeRecipe.ts",
         "src/features/button/utils/themeRecipeMeta.ts",
+        "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
         "src/types/button.ts"
@@ -5987,9 +5988,7 @@
       "path": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/layout/public.ts",
         "src/features/selection/adapters/inbound/SelectionProvider.tsx",
-        "src/features/theme/composition/useZoraTheme.ts",
         "src/types/selection.ts"
       ],
       "exports": [
@@ -7220,6 +7219,7 @@
       "path": "src/features/typography/adapters/inbound/Heading.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/layout/adapters/inbound/View.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
@@ -7237,6 +7237,7 @@
       "path": "src/features/typography/adapters/inbound/Text.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/layout/adapters/inbound/View.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
@@ -13621,7 +13622,7 @@
       "modulePath": "src/features/button/adapters/inbound/Button.tsx",
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/Button.tsx",
-        "line": 16,
+        "line": 17,
         "column": 14
       },
       "exportPaths": [
@@ -14213,6 +14214,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -15421,6 +15429,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -16772,6 +16787,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -19264,7 +19286,7 @@
       "modulePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
       "sourceLocation": {
         "filePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
-        "line": 36,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -20899,6 +20921,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -25328,6 +25357,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "kind": "property",
           "type": "StyleProp<ViewStyle>",
@@ -25878,7 +25914,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 20,
+        "line": 21,
         "column": 14
       },
       "exportPaths": [
@@ -25900,7 +25936,7 @@
       "modulePath": "src/types/heading.ts",
       "sourceLocation": {
         "filePath": "src/types/heading.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -25922,7 +25958,7 @@
       "modulePath": "src/types/heading.ts",
       "sourceLocation": {
         "filePath": "src/types/heading.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -25944,7 +25980,7 @@
       "modulePath": "src/types/heading.ts",
       "sourceLocation": {
         "filePath": "src/types/heading.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -25966,7 +26002,7 @@
       "modulePath": "src/types/heading.ts",
       "sourceLocation": {
         "filePath": "src/types/heading.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -25988,7 +26024,7 @@
       "modulePath": "src/types/heading.ts",
       "sourceLocation": {
         "filePath": "src/types/heading.ts",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -26123,6 +26159,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "import(\"@ankhorage/surface/dist/types/selectionDecoration\").SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "size",
           "kind": "property",
           "type": "Responsive<HeadingSize> | undefined",
@@ -26178,7 +26221,7 @@
       "modulePath": "src/types/heading.ts",
       "sourceLocation": {
         "filePath": "src/types/heading.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -26200,7 +26243,7 @@
       "modulePath": "src/types/heading.ts",
       "sourceLocation": {
         "filePath": "src/types/heading.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -28658,7 +28701,7 @@
       "modulePath": "src/types/master-detail.ts",
       "sourceLocation": {
         "filePath": "src/types/master-detail.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       },
       "exportPaths": [
@@ -28680,7 +28723,7 @@
       "modulePath": "src/types/master-detail.ts",
       "sourceLocation": {
         "filePath": "src/types/master-detail.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -28702,7 +28745,7 @@
       "modulePath": "src/types/master-detail.ts",
       "sourceLocation": {
         "filePath": "src/types/master-detail.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -28724,7 +28767,7 @@
       "modulePath": "src/types/master-detail.ts",
       "sourceLocation": {
         "filePath": "src/types/master-detail.ts",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -28798,6 +28841,13 @@
           "name": "mode",
           "kind": "property",
           "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "import(\"@ankhorage/surface/dist/types/selectionDecoration\").SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -33491,6 +33541,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "size",
           "kind": "property",
           "type": "ControlSize | undefined",
@@ -34764,7 +34821,7 @@
       "modulePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
       "sourceLocation": {
         "filePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
-        "line": 17,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -34956,7 +35013,7 @@
       "modulePath": "src/features/layout/adapters/inbound/Screen.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Screen.tsx",
-        "line": 53,
+        "line": 55,
         "column": 14
       },
       "exportPaths": [
@@ -35028,6 +35085,13 @@
           "name": "scroll",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "import(\"@ankhorage/surface/dist/types/selectionDecoration\").SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -39228,6 +39292,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "kind": "property",
           "type": "StyleProp<ViewStyle>",
@@ -39741,6 +39812,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -42390,7 +42468,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 19,
+        "line": 20,
         "column": 14
       },
       "exportPaths": [
@@ -42412,7 +42490,7 @@
       "modulePath": "src/types/text.ts",
       "sourceLocation": {
         "filePath": "src/types/text.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -42434,7 +42512,7 @@
       "modulePath": "src/types/text.ts",
       "sourceLocation": {
         "filePath": "src/types/text.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -42456,7 +42534,7 @@
       "modulePath": "src/types/text.ts",
       "sourceLocation": {
         "filePath": "src/types/text.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -42568,7 +42646,7 @@
       "modulePath": "src/types/text.ts",
       "sourceLocation": {
         "filePath": "src/types/text.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -42702,6 +42780,13 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "import(\"@ankhorage/surface/dist/types/selectionDecoration\").SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "kind": "property",
           "type": "StyleProp<TextStyle>",
@@ -42757,7 +42842,7 @@
       "modulePath": "src/types/text.ts",
       "sourceLocation": {
         "filePath": "src/types/text.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -42779,7 +42864,7 @@
       "modulePath": "src/types/text.ts",
       "sourceLocation": {
         "filePath": "src/types/text.ts",
-        "line": 18,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -46364,6 +46449,13 @@
           "name": "rowGap",
           "kind": "property",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "kind": "property",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -51755,7 +51847,7 @@
       "modulePath": "src/features/button/adapters/inbound/Button.tsx",
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/Button.tsx",
-        "line": 16,
+        "line": 17,
         "column": 14
       },
       "exportPaths": [
@@ -52101,6 +52193,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -52863,6 +52961,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -53799,6 +53903,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -55557,6 +55667,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -57793,6 +57909,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "type": "StyleProp<ViewStyle>",
           "required": false,
@@ -58294,7 +58416,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 20,
+        "line": 21,
         "column": 14
       },
       "exportPaths": [
@@ -58400,6 +58522,12 @@
         {
           "name": "selectable",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "import(\"@ankhorage/surface/dist/types/selectionDecoration\").SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -59876,6 +60004,12 @@
         {
           "name": "mode",
           "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "import(\"@ankhorage/surface/dist/types/selectionDecoration\").SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -62454,6 +62588,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "size",
           "type": "ControlSize | undefined",
           "required": false,
@@ -63052,7 +63192,7 @@
       "modulePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
       "sourceLocation": {
         "filePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
-        "line": 17,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -63160,7 +63300,7 @@
       "modulePath": "src/features/layout/adapters/inbound/Screen.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Screen.tsx",
-        "line": 53,
+        "line": 55,
         "column": 14
       },
       "exportPaths": [
@@ -63200,6 +63340,12 @@
         {
           "name": "scroll",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "import(\"@ankhorage/surface/dist/types/selectionDecoration\").SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -66134,6 +66280,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "type": "StyleProp<ViewStyle>",
           "required": false,
@@ -66532,6 +66684,12 @@
         {
           "name": "rowGap",
           "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -67506,7 +67664,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 19,
+        "line": 20,
         "column": 14
       },
       "exportPaths": [
@@ -67612,6 +67770,12 @@
         {
           "name": "selectable",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "import(\"@ankhorage/surface/dist/types/selectionDecoration\").SelectionDecoration | undefined",
           "required": false,
           "description": null
         },
@@ -70252,6 +70416,12 @@
           "description": null
         },
         {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "style",
           "type": "StyleProp<ViewStyle>",
           "required": false,
@@ -71219,7 +71389,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/Button.tsx",
-        "line": 18,
+        "line": 19,
         "column": 1
       }
     },
@@ -77687,7 +77857,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/master-detail/adapters/inbound/MasterDetail.tsx",
-        "line": 46,
+        "line": 69,
         "column": 1
       }
     },
@@ -77698,7 +77868,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/master-detail/adapters/inbound/MasterDetail.tsx",
-        "line": 59,
+        "line": 90,
         "column": 1
       }
     },
@@ -77709,7 +77879,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/master-detail/adapters/inbound/MasterDetail.tsx",
-        "line": 72,
+        "line": 111,
         "column": 1
       }
     },
@@ -78677,7 +78847,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
-        "line": 17,
+        "line": 16,
         "column": 1
       }
     },
@@ -78688,18 +78858,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
-        "line": 36,
+        "line": 35,
         "column": 1
       }
     },
     {
       "name": "RuntimeAuthoringOverlayNode",
-      "description": "Wraps one rendered target node with edit-mode selection input while retaining its subtree across modes.",
+      "description": "Attaches selection directly to the rendered node's ZORA-owned host boundary without a layout wrapper.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
-        "line": 48,
+        "line": 47,
         "column": 1
       }
     },
@@ -78710,7 +78880,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
-        "line": 57,
+        "line": 55,
         "column": 9
       }
     },
@@ -80162,7 +80332,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 35,
+        "line": 36,
         "column": 1
       }
     },
@@ -80173,7 +80343,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 46,
+        "line": 47,
         "column": 1
       }
     },
@@ -80184,7 +80354,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 34,
+        "line": 35,
         "column": 1
       }
     },
@@ -80195,7 +80365,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -87268,6 +87438,11 @@
       },
       {
         "fromPath": "src/features/button/adapters/inbound/Button.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/button/adapters/inbound/Button.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/Button.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "sourcePath": "src/features/button/adapters/inbound/Button.tsx"
       },
@@ -89823,16 +89998,6 @@
       },
       {
         "fromPath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
-        "toPath": "src/features/layout/public.ts",
-        "sourcePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx"
-      },
-      {
-        "fromPath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
-        "toPath": "src/features/theme/composition/useZoraTheme.ts",
-        "sourcePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx"
-      },
-      {
-        "fromPath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx",
         "toPath": "src/features/selection/adapters/inbound/SelectionProvider.tsx",
         "sourcePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx"
       },
@@ -90498,6 +90663,11 @@
       },
       {
         "fromPath": "src/features/typography/adapters/inbound/Heading.tsx",
+        "toPath": "src/features/layout/adapters/inbound/View.tsx",
+        "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
+      },
+      {
+        "fromPath": "src/features/typography/adapters/inbound/Heading.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
       },
@@ -90534,6 +90704,11 @@
       {
         "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
         "toPath": "src/types/text.ts",
+        "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
+      },
+      {
+        "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
+        "toPath": "src/features/layout/adapters/inbound/View.tsx",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
       },
       {
@@ -98245,12 +98420,6 @@
       },
       {
         "fromSymbol": "RuntimeAuthoringOverlayNode",
-        "toSymbol": "useZoraTheme",
-        "callExpression": "useZoraTheme",
-        "sourcePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx"
-      },
-      {
-        "fromSymbol": "RuntimeAuthoringOverlayNode",
         "toSymbol": "useSelection",
         "callExpression": "useSelection",
         "sourcePath": "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx"
@@ -101832,6 +102001,11 @@
       },
       {
         "fromSymbol": "MasterDetailProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/master-detail.ts"
+      },
+      {
+        "fromSymbol": "MasterDetailProps",
         "toType": "ZoraThemeMode",
         "sourcePath": "src/types/master-detail.ts"
       },
@@ -102577,6 +102751,11 @@
       },
       {
         "fromSymbol": "ButtonProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/button.ts"
+      },
+      {
+        "fromSymbol": "ButtonProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/button.ts"
       },
@@ -102883,6 +103062,11 @@
       {
         "fromSymbol": "CardProps",
         "toType": "Responsive",
+        "sourcePath": "src/types/card.ts"
+      },
+      {
+        "fromSymbol": "CardProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/card.ts"
       },
       {
@@ -103767,6 +103951,11 @@
       },
       {
         "fromSymbol": "CheckboxProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/checkbox.ts"
+      },
+      {
+        "fromSymbol": "CheckboxProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/checkbox.ts"
       },
@@ -104117,6 +104306,11 @@
       },
       {
         "fromSymbol": "RadioProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/radio.ts"
+      },
+      {
+        "fromSymbol": "RadioProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/radio.ts"
       },
@@ -104238,6 +104432,11 @@
       {
         "fromSymbol": "SwitchProps",
         "toType": "Responsive",
+        "sourcePath": "src/types/switch.ts"
+      },
+      {
+        "fromSymbol": "SwitchProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/switch.ts"
       },
       {
@@ -105037,6 +105236,11 @@
       },
       {
         "fromSymbol": "DividerProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "DividerProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/layout.ts"
       },
@@ -105102,6 +105306,11 @@
       },
       {
         "fromSymbol": "GridProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "GridProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/layout.ts"
       },
@@ -105133,6 +105342,11 @@
       {
         "fromSymbol": "ScreenProps",
         "toType": "ReactNode",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "ScreenProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -105358,6 +105572,11 @@
       {
         "fromSymbol": "ViewProps",
         "toType": "Responsive",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "ViewProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -106227,6 +106446,11 @@
       },
       {
         "fromSymbol": "SurfaceProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/surface.ts"
+      },
+      {
+        "fromSymbol": "SurfaceProps",
         "toType": "SpaceValue",
         "sourcePath": "src/types/surface.ts"
       },
@@ -107032,6 +107256,11 @@
       },
       {
         "fromSymbol": "HeadingProps",
+        "toType": "SelectionDecoration",
+        "sourcePath": "src/types/heading.ts"
+      },
+      {
+        "fromSymbol": "HeadingProps",
         "toType": "StyleProp",
         "sourcePath": "src/types/heading.ts"
       },
@@ -107068,6 +107297,11 @@
       {
         "fromSymbol": "TextProps",
         "toType": "Responsive",
+        "sourcePath": "src/types/text.ts"
+      },
+      {
+        "fromSymbol": "TextProps",
+        "toType": "SelectionDecoration",
         "sourcePath": "src/types/text.ts"
       },
       {

@@ -852,7 +852,7 @@ Source: `src/types/breadcrumbs.ts:16:1`
 
 Kind: `value`
 Module: `src/features/button/adapters/inbound/Button.tsx`
-Source: `src/features/button/adapters/inbound/Button.tsx:16:14`
+Source: `src/features/button/adapters/inbound/Button.tsx:17:14`
 
 Theme-aware action control for primary, secondary, destructive, and neutral actions.
 
@@ -967,6 +967,7 @@ Source: `src/types/button.ts:10:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ZoraControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -1217,6 +1218,7 @@ Source: `src/types/card.ts:8:1`
 | radius | property | `string \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle>` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -1561,6 +1563,7 @@ Source: `src/types/checkbox.ts:6:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -2229,7 +2232,7 @@ Source: `src/types/tabletop.ts:121:1`
 
 Kind: `function`
 Module: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx`
-Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:36:1`
+Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:35:1`
 
 Creates ZORA's visual and input adapter for Runtime's generic authoring-overlay hook.
 
@@ -2654,6 +2657,7 @@ Source: `src/types/layout.ts:16:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle>` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -3715,6 +3719,7 @@ Source: `src/types/layout.ts:18:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle>` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -3886,7 +3891,7 @@ Source: `src/features/form/utils/validation.ts:11:1`
 
 Kind: `value`
 Module: `src/features/typography/adapters/inbound/Heading.tsx`
-Source: `src/features/typography/adapters/inbound/Heading.tsx:20:14`
+Source: `src/features/typography/adapters/inbound/Heading.tsx:21:14`
 
 Structured title primitive for accessible page, section, and card headings.
 
@@ -3897,31 +3902,31 @@ responsive sizes, and theme-aware emphasis while preserving header semantics.
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:15:1`
+Source: `src/types/heading.ts:16:1`
 
 ## HeadingColor
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:12:1`
+Source: `src/types/heading.ts:13:1`
 
 ## HeadingEmphasis
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:13:1`
+Source: `src/types/heading.ts:14:1`
 
 ## HeadingLevel
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:8:1`
+Source: `src/types/heading.ts:9:1`
 
 ## HeadingProps
 
 Kind: `type`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:19:1`
+Source: `src/types/heading.ts:20:1`
 
 ### Members
 
@@ -3944,6 +3949,7 @@ Source: `src/types/heading.ts:19:1`
 | nativeID | property | `string \| undefined` | no |  |
 | numberOfLines | property | `number \| undefined` | no |  |
 | selectable | property | `boolean \| undefined` | no |  |
+| selectionDecoration | property | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no |  |
 | size | property | `Responsive<HeadingSize> \| undefined` | no |  |
 | style | property | `StyleProp<TextStyle>` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -3955,13 +3961,13 @@ Source: `src/types/heading.ts:19:1`
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:10:1`
+Source: `src/types/heading.ts:11:1`
 
 ## HeadingWeight
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:17:1`
+Source: `src/types/heading.ts:18:1`
 
 ## Hero
 
@@ -4490,25 +4496,25 @@ Source: `src/features/master-detail/adapters/inbound/MasterDetail.tsx:10:14`
 
 Kind: `unknown`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:6:1`
+Source: `src/types/master-detail.ts:7:1`
 
 ## MasterDetailDesktopMode
 
 Kind: `unknown`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:9:1`
+Source: `src/types/master-detail.ts:10:1`
 
 ## MasterDetailMasterWidth
 
 Kind: `unknown`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:12:1`
+Source: `src/types/master-detail.ts:13:1`
 
 ## MasterDetailProps
 
 Kind: `type`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:19:1`
+Source: `src/types/master-detail.ts:20:1`
 
 ### Members
 
@@ -4523,6 +4529,7 @@ Source: `src/types/master-detail.ts:19:1`
 | masterScroll | property | `boolean \| undefined` | no |  |
 | masterWidth | property | `MasterDetailMasterWidth \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| selectionDecoration | property | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
@@ -5608,6 +5615,7 @@ Source: `src/types/radio.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -5935,7 +5943,7 @@ Source: `src/types/rich-text.ts:4:1`
 
 Kind: `function`
 Module: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx`
-Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:17:1`
+Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:16:1`
 
 Provides controlled, single-node selection to Runtime-rendered content without creating a second renderer tree.
 
@@ -6004,7 +6012,7 @@ Source: `src/types/scanner.ts:13:1`
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/Screen.tsx`
-Source: `src/features/layout/adapters/inbound/Screen.tsx:53:14`
+Source: `src/features/layout/adapters/inbound/Screen.tsx:55:14`
 
 Screen content boundary with independent width policy and scroll ownership.
 
@@ -6024,6 +6032,7 @@ Source: `src/types/layout.ts:27:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | scroll | property | `boolean \| undefined` | no |  |
+| selectionDecoration | property | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | width | property | `ZoraContentWidth \| undefined` | no |  |
@@ -6937,6 +6946,7 @@ Source: `src/types/surface.ts:6:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle>` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -7026,6 +7036,7 @@ Source: `src/types/switch.ts:5:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -7607,7 +7618,7 @@ Source: `src/types/temporal.ts:75:1`
 
 Kind: `value`
 Module: `src/features/typography/adapters/inbound/Text.tsx`
-Source: `src/features/typography/adapters/inbound/Text.tsx:19:14`
+Source: `src/features/typography/adapters/inbound/Text.tsx:20:14`
 
 Structured copy primitive for theme-aware app text.
 
@@ -7618,19 +7629,19 @@ consumers do not need to import lower-level Surface typography directly.
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:20:1`
+Source: `src/types/text.ts:21:1`
 
 ## TextColor
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:15:1`
+Source: `src/types/text.ts:16:1`
 
 ## TextEmphasis
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:16:1`
+Source: `src/types/text.ts:17:1`
 
 ## TextInput
 
@@ -7666,7 +7677,7 @@ Source: `src/types/text-input.ts:6:1`
 
 Kind: `type`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:22:1`
+Source: `src/types/text.ts:23:1`
 
 ### Members
 
@@ -7689,6 +7700,7 @@ Source: `src/types/text.ts:22:1`
 | nativeID | property | `string \| undefined` | no |  |
 | numberOfLines | property | `number \| undefined` | no |  |
 | selectable | property | `boolean \| undefined` | no |  |
+| selectionDecoration | property | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<TextStyle>` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | text | property | `string \| undefined` | no |  |
@@ -7700,13 +7712,13 @@ Source: `src/types/text.ts:22:1`
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:13:1`
+Source: `src/types/text.ts:14:1`
 
 ## TextWeight
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:18:1`
+Source: `src/types/text.ts:19:1`
 
 ## ThemeEditorAdapter
 
@@ -8716,6 +8728,7 @@ Source: `src/types/layout.ts:13:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle>` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |

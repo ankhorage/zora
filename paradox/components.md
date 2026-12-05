@@ -666,7 +666,7 @@ Export paths: `src/index.ts`
 
 ## Button
 
-Source: `src/features/button/adapters/inbound/Button.tsx:16:14`
+Source: `src/features/button/adapters/inbound/Button.tsx:17:14`
 
 Theme-aware action control for primary, secondary, destructive, and neutral actions.
 
@@ -734,6 +734,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ZoraControlSize \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
@@ -899,6 +900,7 @@ Export paths: `src/index.ts`
 | radius | `string \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle>` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
@@ -1094,6 +1096,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
@@ -1497,6 +1500,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle>` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
@@ -2022,6 +2026,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle>` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
@@ -2140,7 +2145,7 @@ Export paths: `src/index.ts`
 
 ## Heading
 
-Source: `src/features/typography/adapters/inbound/Heading.tsx:20:14`
+Source: `src/features/typography/adapters/inbound/Heading.tsx:21:14`
 
 Structured title primitive for accessible page, section, and card headings.
 
@@ -2168,6 +2173,7 @@ Export paths: `src/index.ts`
 | nativeID | `string \| undefined` | no | — |  |
 | numberOfLines | `number \| undefined` | no | — |  |
 | selectable | `boolean \| undefined` | no | — |  |
+| selectionDecoration | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no | — |  |
 | size | `Responsive<HeadingSize> \| undefined` | no | — |  |
 | style | `StyleProp<TextStyle>` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
@@ -2492,6 +2498,7 @@ Export paths: `src/index.ts`
 | masterScroll | `boolean \| undefined` | no | — |  |
 | masterWidth | `MasterDetailMasterWidth \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| selectionDecoration | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 
@@ -3093,6 +3100,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
@@ -3226,7 +3234,7 @@ Export paths: `src/index.ts`
 
 ## RuntimeAuthoringOverlay
 
-Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:17:1`
+Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:16:1`
 
 Provides controlled, single-node selection to Runtime-rendered content without creating a second renderer tree.
 
@@ -3263,7 +3271,7 @@ Export paths: `src/index.ts`
 
 ## Screen
 
-Source: `src/features/layout/adapters/inbound/Screen.tsx:53:14`
+Source: `src/features/layout/adapters/inbound/Screen.tsx:55:14`
 
 Screen content boundary with independent width policy and scroll ownership.
 
@@ -3277,6 +3285,7 @@ Export paths: `src/index.ts`
 | inverted | `boolean \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | scroll | `boolean \| undefined` | no | — |  |
+| selectionDecoration | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 | width | `ZoraContentWidth \| undefined` | no | — |  |
@@ -3891,6 +3900,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle>` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
@@ -3966,6 +3976,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | size | `ControlSize \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
@@ -4169,7 +4180,7 @@ Export paths: `src/index.ts`
 
 ## Text
 
-Source: `src/features/typography/adapters/inbound/Text.tsx:19:14`
+Source: `src/features/typography/adapters/inbound/Text.tsx:20:14`
 
 Structured copy primitive for theme-aware app text.
 
@@ -4197,6 +4208,7 @@ Export paths: `src/index.ts`
 | nativeID | `string \| undefined` | no | — |  |
 | numberOfLines | `number \| undefined` | no | — |  |
 | selectable | `boolean \| undefined` | no | — |  |
+| selectionDecoration | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<TextStyle>` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | text | `string \| undefined` | no | — |  |
@@ -4770,6 +4782,7 @@ Export paths: `src/index.ts`
 | radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
 | right | `Responsive<number> \| undefined` | no | — |  |
 | rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle>` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |

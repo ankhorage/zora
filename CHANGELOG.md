@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.12.1
+
+### Patch Changes
+
+- 7309ad6: Preserve rendered Runtime node flex layout and scroll bounds in the authoring overlay.
+
 ## 28.12.0
 
 ### Minor Changes
