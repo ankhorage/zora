@@ -4,15 +4,15 @@ import type { ZoraBaseProps } from './base';
 
 export type ColorPickerTab = 'grid' | 'wheel';
 
-/** A consumer-owned OKLCH target from the published Templates tone catalog. */
+/** A consumer-owned OKLCH target from a tone catalog. */
 export interface ColorToneTarget {
   readonly lightness: number;
   readonly chroma: number;
 }
 
 /**
- * Structural boundary for a Templates tone-pair entry. ZORA intentionally owns
- * neither the catalog nor its classifications.
+ * Structural boundary for a consumer-owned tone-pair entry. ZORA intentionally
+ * owns neither the catalog nor its classifications.
  */
 export interface ColorToneDefinition {
   readonly id: string;
