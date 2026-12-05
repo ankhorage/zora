@@ -11,6 +11,10 @@ export { zoraDefaultTheme } from '#zora/theme/zoraDefaultTheme';
 export type {
   ZoraComputedTheme,
   ZoraComputedThemeMode,
+  ZoraColor,
+  ZoraEmphasis,
+  ZoraPaletteColor,
+  ZoraStatusColor,
   ZoraTheme,
   ZoraThemeCompilationDiagnostic,
   ZoraThemeCompilationDiagnosticCode,

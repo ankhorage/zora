@@ -15,4 +15,4 @@ export type {
   ZoraThemeSelectionTarget,
   ZoraThemeSwatchRole,
   ZoraThemeValueOrigin,
-} from '#zora/types/theme';
+} from '#zora/types/themeNode';

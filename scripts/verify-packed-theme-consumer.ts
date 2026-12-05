@@ -100,6 +100,25 @@ function writeConsumer(consumerRoot: string, tarballPath: string): void {
     )}\n`,
   );
   writeFileSync(
+    join(consumerRoot, 'tsconfig.node-next.json'),
+    `${JSON.stringify(
+      {
+        compilerOptions: {
+          lib: ['esnext'],
+          module: 'NodeNext',
+          moduleResolution: 'NodeNext',
+          noEmit: true,
+          skipLibCheck: false,
+          strict: true,
+          types: [],
+        },
+        include: ['index.mts'],
+      },
+      null,
+      2,
+    )}\n`,
+  );
+  writeFileSync(
     join(consumerRoot, 'index.mts'),
     "import { compileZoraTheme } from '@ankhorage/zora/theme';\nvoid compileZoraTheme;\n",
   );
@@ -139,7 +158,7 @@ try {
   });
   run(['node', 'acceptance.mjs'], consumerRoot);
   run(['bun', 'acceptance.mjs'], consumerRoot);
-  run(['bunx', 'tsc', '--noEmit'], consumerRoot);
+  run(['bunx', 'tsc', '--project', 'tsconfig.node-next.json'], consumerRoot);
   run(['bunx', 'expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'], consumerRoot);
   console.log(
     'Packed ZORA theme consumer Expo TypeScript, Node ESM, Bun, and Metro iOS resolution passed.',

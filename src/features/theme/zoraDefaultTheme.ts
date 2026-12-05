@@ -1,4 +1,4 @@
-import type { ZoraTheme } from '#zora/types/theme';
+import type { ZoraTheme } from '#zora/types/themeNode';
 
 export const zoraDefaultTheme: ZoraTheme = {
   id: 'zora',
