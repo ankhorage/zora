@@ -14,9 +14,14 @@ export function GradientRendererProvider({ children, renderer }: GradientRendere
   return <GradientRendererContext value={renderer}>{children}</GradientRendererContext>;
 }
 
+/*** Resolves the optional host-owned renderer while composing a portal boundary. */
+export function useOptionalGradientRenderer(): GradientRenderer | undefined {
+  return use(GradientRendererContext) ?? undefined;
+}
+
 /*** Resolves the host-owned gradient renderer for a Gradient instance. */
 export function useGradientRenderer(): GradientRenderer {
-  const renderer = use(GradientRendererContext);
+  const renderer = useOptionalGradientRenderer();
 
   if (!renderer) {
     throw new Error(
