@@ -8334,7 +8334,7 @@ Rendering, pagination and navigation remain owned by @ankhorage/reader.</p>
   </article><article class="item" id="symbol-zorabindablecomponenttype" data-search="ZoraBindableComponentType  unknown src/features/registry/bindableComponentMeta.ts ">
     <h4>ZoraBindableComponentType</h4>
     
-    <p class="muted">unknown • <code>src/features/registry/bindableComponentMeta.ts:538:1</code></p>
+    <p class="muted">unknown • <code>src/features/registry/bindableComponentMeta.ts:547:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -17309,6 +17309,12 @@ consumers do not need to import lower-level Surface typography directly.</p>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
     <tbody>
       <tr>
+            <td><code>activeRowId</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>columns</code></td>
             <td>property</td>
             <td><code>readonly DataTableColumn&lt;TRow&gt;[]</code></td>
@@ -40402,7 +40408,7 @@ A published web artifact exposes the same API without consumer source imports.</
             </tr>
       </tbody>
     </table>
-  </article><article class="item" id="component-datatable" data-search="DataTable src/features/data-table/adapters/inbound/DataTable.tsx Displays structured tabular data with responsive columns and optional controlled row selection. columns readonly DataTableColumn&lt;TRow&gt;[] density DataTableDensity | undefined emptyDescription React.ReactNode emptyTitle React.ReactNode interactionPolicy InteractionPolicy | undefined inverted boolean | undefined loading boolean | undefined loadingRows number | undefined mode ZoraThemeMode | undefined onRowActivate ((event: DataTableRowActivateEvent) =&gt; void) | undefined onSelectedRowIdsChange ((selectedRowIds: readonly string[]) =&gt; void) | undefined onSelectionChange ((event: DataTableSelectionChangeEvent) =&gt; void) | undefined onSortChange ((sort: DataTableSortState) =&gt; void) | undefined rowActions ((row: TRow, index: number) =&gt; readonly DataTableRowAction&lt;TRow&gt;[]) | undefined rowId ((row: TRow, index: number) =&gt; string) | undefined rowKey keyof TRow | undefined rows readonly TRow[] selectedRowIds readonly string[] | undefined sort DataTableSortState | undefined testID string | undefined themeId string | undefined">
+  </article><article class="item" id="component-datatable" data-search="DataTable src/features/data-table/adapters/inbound/DataTable.tsx Displays structured tabular data with responsive columns and optional controlled row selection. activeRowId string | undefined columns readonly DataTableColumn&lt;TRow&gt;[] density DataTableDensity | undefined emptyDescription React.ReactNode emptyTitle React.ReactNode interactionPolicy InteractionPolicy | undefined inverted boolean | undefined loading boolean | undefined loadingRows number | undefined mode ZoraThemeMode | undefined onRowActivate ((event: DataTableRowActivateEvent) =&gt; void) | undefined onSelectedRowIdsChange ((selectedRowIds: readonly string[]) =&gt; void) | undefined onSelectionChange ((event: DataTableSelectionChangeEvent) =&gt; void) | undefined onSortChange ((sort: DataTableSortState) =&gt; void) | undefined rowActions ((row: TRow, index: number) =&gt; readonly DataTableRowAction&lt;TRow&gt;[]) | undefined rowId ((row: TRow, index: number) =&gt; string) | undefined rowKey keyof TRow | undefined rows readonly TRow[] selectedRowIds readonly string[] | undefined sort DataTableSortState | undefined testID string | undefined themeId string | undefined">
     <h3>DataTable</h3>
     <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:30:14</code></p>
     <p>Displays structured tabular data with responsive columns and optional controlled row selection.</p>
@@ -40412,6 +40418,11 @@ A published web artifact exposes the same API without consumer source imports.</
       <thead><tr><th>Prop</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
       <tbody>
         <tr>
+              <td><code>activeRowId</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
               <td><code>columns</code></td>
               <td><code>readonly DataTableColumn&lt;TRow&gt;[]</code></td>
               <td>yes</td>
@@ -70516,55 +70527,55 @@ trainer panels should match the built-in book surface and selected-move states.<
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createCellContext src/features/data-table/adapters/inbound/DataTable.tsx ">
     <h3>createCellContext</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:175:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:181:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="renderCell src/features/data-table/adapters/inbound/DataTable.tsx ">
     <h3>renderCell</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:188:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:194:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="renderTableCell src/features/data-table/adapters/inbound/DataTable.tsx ">
     <h3>renderTableCell</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:199:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:205:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveNextSortDirection src/features/data-table/adapters/inbound/DataTable.tsx ">
     <h3>resolveNextSortDirection</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:214:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:220:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveNextSelectedRowIds src/features/data-table/adapters/inbound/DataTable.tsx Applies a single row checkbox change to controlled DataTable selection.">
     <h3>resolveNextSelectedRowIds</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:221:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:227:1</code></p>
     <p>Applies a single row checkbox change to controlled DataTable selection.</p>
 </article><article class="item" data-search="resolveNextVisibleSelection src/features/data-table/adapters/inbound/DataTable.tsx Applies the header checkbox change to the currently visible DataTable rows.">
     <h3>resolveNextVisibleSelection</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:232:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:238:1</code></p>
     <p>Applies the header checkbox change to the currently visible DataTable rows.</p>
 </article><article class="item" data-search="emitSelectionChange src/features/data-table/adapters/inbound/DataTable.tsx ">
     <h3>emitSelectionChange</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:244:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:250:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="mapRowActions src/features/data-table/adapters/inbound/DataTable.tsx Maps row-scoped DataTable actions into the shared PopoverMenu action contract.">
     <h3>mapRowActions</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:254:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:260:1</code></p>
     <p>Maps row-scoped DataTable actions into the shared PopoverMenu action contract.</p>
 </article><article class="item" data-search="renderRowActions src/features/data-table/adapters/inbound/DataTable.tsx Renders the row action trigger and anchored PopoverMenu when actions exist.">
     <h3>renderRowActions</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:270:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:276:1</code></p>
     <p>Renders the row action trigger and anchored PopoverMenu when actions exist.</p>
 </article><article class="item" data-search="DataTableHeader src/features/data-table/adapters/inbound/DataTable.tsx ">
     <h3>DataTableHeader</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:308:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:314:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="DataTableDesktop src/features/data-table/adapters/inbound/DataTable.tsx ">
     <h3>DataTableDesktop</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:393:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:399:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="DataTableMobile src/features/data-table/adapters/inbound/DataTable.tsx ">
     <h3>DataTableMobile</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:525:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:546:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="DataTableInner src/features/data-table/adapters/inbound/DataTable.tsx ">
     <h3>DataTableInner</h3>
-    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:624:1</code></p>
+    <p class="muted"><code>src/features/data-table/adapters/inbound/DataTable.tsx:639:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

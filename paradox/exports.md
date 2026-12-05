@@ -2416,6 +2416,7 @@ Source: `src/types/data-table.ts:85:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| activeRowId | property | `string \| undefined` | no |  |
 | columns | property | `readonly DataTableColumn<TRow>[]` | yes |  |
 | density | property | `DataTableDensity \| undefined` | no |  |
 | emptyDescription | property | `React.ReactNode` | no |  |
@@ -8821,7 +8822,7 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:538:1`
+Source: `src/features/registry/bindableComponentMeta.ts:547:1`
 
 ## ZoraColor
 

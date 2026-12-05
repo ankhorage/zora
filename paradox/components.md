@@ -1362,6 +1362,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| activeRowId | `string \| undefined` | no | — |  |
 | columns | `readonly DataTableColumn<TRow>[]` | yes | — |  |
 | density | `DataTableDensity \| undefined` | no | — |  |
 | emptyDescription | `React.ReactNode` | no | — |  |

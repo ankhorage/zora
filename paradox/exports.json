@@ -9574,6 +9574,13 @@
     "signatures": [],
     "members": [
       {
+        "name": "activeRowId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "columns",
         "kind": "property",
         "type": "readonly DataTableColumn<TRow>[]",
@@ -36527,7 +36534,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 538,
+      "line": 547,
       "column": 1
     },
     "exportPaths": [

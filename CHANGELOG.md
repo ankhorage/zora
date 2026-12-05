@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.12.0
+
+### Minor Changes
+
+- 5630ebf: Enable accessible full-row DataTable activation with independent active-row state.
+
 ## 28.11.2
 
 ### Patch Changes

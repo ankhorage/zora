@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.11.2",
+      "value": "v28.12.0",
       "color": "cb3837"
     },
     {
@@ -19785,6 +19785,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "activeRowId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "columns",
           "kind": "property",
@@ -46739,7 +46746,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 538,
+        "line": 547,
         "column": 1
       },
       "exportPaths": [
@@ -54887,6 +54894,12 @@
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "activeRowId",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "columns",
           "type": "readonly DataTableColumn<TRow>[]",
@@ -73329,7 +73342,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 175,
+        "line": 181,
         "column": 1
       }
     },
@@ -73340,7 +73353,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 188,
+        "line": 194,
         "column": 1
       }
     },
@@ -73351,7 +73364,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 199,
+        "line": 205,
         "column": 1
       }
     },
@@ -73362,7 +73375,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 214,
+        "line": 220,
         "column": 1
       }
     },
@@ -73373,7 +73386,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 221,
+        "line": 227,
         "column": 1
       }
     },
@@ -73384,7 +73397,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 232,
+        "line": 238,
         "column": 1
       }
     },
@@ -73395,7 +73408,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 244,
+        "line": 250,
         "column": 1
       }
     },
@@ -73406,7 +73419,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 254,
+        "line": 260,
         "column": 1
       }
     },
@@ -73417,7 +73430,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 270,
+        "line": 276,
         "column": 1
       }
     },
@@ -73428,7 +73441,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 308,
+        "line": 314,
         "column": 1
       }
     },
@@ -73439,7 +73452,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 393,
+        "line": 399,
         "column": 1
       }
     },
@@ -73450,7 +73463,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 525,
+        "line": 546,
         "column": 1
       }
     },
@@ -73461,7 +73474,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 624,
+        "line": 639,
         "column": 1
       }
     },
@@ -95766,14 +95779,14 @@
       },
       {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "renderTableCell",
-        "callExpression": "renderTableCell",
+        "toSymbol": "onRowActivate",
+        "callExpression": "onRowActivate",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "onRowActivate",
-        "callExpression": "onRowActivate",
+        "toSymbol": "renderTableCell",
+        "callExpression": "renderTableCell",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
