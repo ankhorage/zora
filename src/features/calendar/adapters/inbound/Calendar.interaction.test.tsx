@@ -81,6 +81,62 @@ test('selects adjacent days through the locked GridView in regular and compact c
   });
 });
 
+test('renders responsive day columns, a time axis, and activatable event cards in a direct week Calendar', async () => {
+  const [{ Calendar }, { ZoraProvider }] = (await Promise.all([
+    import(pathToFileURL(join(webDistRoot, 'components', 'calendar', 'index.js')).href),
+    import(pathToFileURL(join(webDistRoot, 'runtime/ZoraProvider.js')).href),
+  ])) as [{ Calendar: typeof CalendarComponent }, { ZoraProvider: typeof ZoraProviderComponent }];
+
+  await withBrowserAsync(async (host) => {
+    const activations: string[] = [];
+    const root = createRoot(host);
+    try {
+      await interactAsync(() =>
+        root.render(
+          <ZoraProvider mode="light">
+            <Calendar
+              defaultDisplayedDate="2026-12-04"
+              defaultView="week"
+              events={[
+                {
+                  id: 'planning',
+                  range: {
+                    allDay: false,
+                    end: '2026-11-30T01:00:00Z',
+                    start: '2026-11-30T00:00:00Z',
+                    timeZone: 'Europe/Zurich',
+                  },
+                  title: 'Planning',
+                },
+              ]}
+              onEventActivate={({ eventId }) => activations.push(eventId)}
+              testID="direct-week-calendar"
+              timeZone="Europe/Zurich"
+              weekStartsOn={1}
+            />
+          </ZoraProvider>,
+        ),
+      );
+
+      const grid = host.querySelector<HTMLElement>(
+        '[data-testid="direct-week-calendar-week-grid-viewport"]',
+      );
+      const event = host.querySelector<HTMLButtonElement>(
+        '[data-testid="direct-week-calendar-week-grid-interval-2026-11-30:planning"]',
+      );
+      if (!grid || !event) throw new Error('Missing responsive week Calendar grid or event card');
+
+      expect(host.textContent).toContain('30 Mon');
+      expect(host.textContent).toContain('Planning');
+      expect(grid.getAttribute('style')).not.toContain('width: 320px');
+      await interactAsync(() => event.click());
+      expect(activations).toEqual(['planning']);
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
 test('renders a Calendar manifest and reactively updates its controlled date and events', async () => {
   const [{ Calendar }, { ZoraProvider }] = (await Promise.all([
     import(pathToFileURL(join(webDistRoot, 'components', 'calendar', 'index.js')).href),
@@ -89,7 +145,7 @@ test('renders a Calendar manifest and reactively updates its controlled date and
   const node = {
     id: 'calendar',
     type: 'Calendar',
-    props: { testID: 'manifest-calendar', view: 'month' },
+    props: { testID: 'manifest-calendar', view: 'week' },
   } as const satisfies UiNode;
   const bindings = {
     calendar: {
@@ -125,8 +181,8 @@ test('renders a Calendar manifest and reactively updates its controlled date and
             title: 'Zurich',
             range: {
               allDay: false,
-              start: '2026-12-04T09:00:00Z',
-              end: '2026-12-04T10:00:00Z',
+              start: '2026-12-04T00:00:00Z',
+              end: '2026-12-04T01:00:00Z',
               timeZone: 'Europe/Zurich',
             },
           },
@@ -156,11 +212,15 @@ test('renders a Calendar manifest and reactively updates its controlled date and
     try {
       await interactAsync(render);
       expect(host.textContent).toContain('Zurich');
+      expect(host.textContent).toContain('4 Fri');
+      expect(
+        host.querySelector('[data-testid="manifest-calendar-week-grid-viewport"]'),
+      ).not.toBeNull();
       const next = host.querySelector<HTMLButtonElement>('[data-testid="manifest-calendar-next"]');
       if (!next) throw new Error('Missing manifest Calendar next navigation');
       await interactAsync(() => next.click());
       await new Promise((resolve) => setTimeout(resolve, 0));
-      expect(stateAdapter.get<string>('calendar.date')).toEqual({ data: '2027-01-04', ok: true });
+      expect(stateAdapter.get<string>('calendar.date')).toEqual({ data: '2026-12-11', ok: true });
       stateAdapter.set('calendar.events', []);
       await interactAsync(render);
       expect(host.textContent).not.toContain('Zurich');
@@ -185,6 +245,7 @@ function formatDate(value: Date): string {
 /*** Mounts an isolated browser surface and restores global DOM bindings after a test. */
 async function withBrowserAsync(testBrowser: (host: HTMLElement) => Promise<void>): Promise<void> {
   const browserWindow = new Window();
+  Object.defineProperty(browserWindow, 'innerWidth', { configurable: true, value: 1024 });
   const keys = ['window', 'document', 'Node', 'navigator', 'IS_REACT_ACT_ENVIRONMENT'] as const;
   const previous = keys.map(
     (key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const,
