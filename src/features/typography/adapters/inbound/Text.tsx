@@ -3,6 +3,7 @@ import React from 'react';
 import { Platform, Text as ReactNativeText, type TextStyle } from 'react-native';
 
 import type { TextProps } from '../../../../types/text';
+import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
@@ -67,6 +68,7 @@ function TextInner({
   accessibilityRole,
   accessibilityLiveRegion,
   nativeID,
+  selectionDecoration,
   testID,
   interactionPolicy: _interactionPolicy,
 }: TextProps) {
@@ -88,7 +90,7 @@ function TextInner({
 
   if (content === null || content === undefined) return null;
 
-  return (
+  const rendered = (
     <ReactNativeText
       accessibilityHint={accessibilityHint}
       accessibilityLabel={accessibilityLabel}
@@ -103,5 +105,11 @@ function TextInner({
     >
       {content}
     </ReactNativeText>
+  );
+
+  return selectionDecoration === undefined ? (
+    rendered
+  ) : (
+    <View selectionDecoration={selectionDecoration}>{rendered}</View>
   );
 }

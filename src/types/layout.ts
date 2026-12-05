@@ -28,6 +28,8 @@ export interface ScreenProps extends ZoraBaseProps {
   children?: React.ReactNode;
   footer?: React.ReactNode;
   scroll?: boolean;
+  /** Internal authoring selection decoration applied to the bounded screen content host. */
+  selectionDecoration?: SurfaceViewProps['selectionDecoration'];
   width?: ZoraContentWidth;
 }
 

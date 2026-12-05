@@ -13,6 +13,7 @@ function ScreenInner({
   children,
   footer,
   scroll = true,
+  selectionDecoration,
   width = 'default',
   testID,
 }: ScreenProps) {
@@ -26,6 +27,7 @@ function ScreenInner({
       minWidth={scroll ? undefined : 0}
       px={{ base: 16, md: 24, lg: 32 }}
       py="xl"
+      selectionDecoration={selectionDecoration}
       testID={testID}
       width="100%"
     >

@@ -2,15 +2,14 @@ import type {
   RuntimeAuthoringOverlayAdapter,
   RuntimeAuthoringOverlayNodeArgs,
 } from '@ankhorage/runtime';
-import { Pressable } from '@ankhorage/surface';
+import type { ViewProps as SurfaceViewProps } from '@ankhorage/surface';
+import { SelectionDecoration } from '@ankhorage/surface/authoring-controls';
 import React from 'react';
 
 import type {
   CreateRuntimeAuthoringOverlayAdapterOptions,
   RuntimeAuthoringOverlayProps,
 } from '../../../../types/selection';
-import { View } from '../../../layout/public';
-import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { SelectionProvider, useSelection } from './SelectionProvider';
 
 /*** Provides controlled, single-node selection to Runtime-rendered content without creating a second renderer tree. */
@@ -44,14 +43,13 @@ export function createRuntimeAuthoringOverlayAdapter({
   };
 }
 
-/*** Wraps one rendered target node with edit-mode selection input while retaining its subtree across modes. */
+/*** Attaches selection directly to the rendered node's ZORA-owned host boundary without a layout wrapper. */
 function RuntimeAuthoringOverlayNode({
   component,
   mode,
   rendered,
   select,
 }: RuntimeAuthoringOverlayNodeArgs & { readonly mode: 'edit' | 'preview' }) {
-  const { theme } = useZoraTheme();
   const selection = useSelection();
   const selected = selection.isSelected(component.componentId);
   const handlePress = (event: unknown) => {
@@ -59,36 +57,16 @@ function RuntimeAuthoringOverlayNode({
     selection.select(component.componentId);
   };
 
+  if (!React.isValidElement(rendered)) return rendered;
+  const target = rendered as React.ReactElement<Pick<SurfaceViewProps, 'selectionDecoration'>>;
+
   return (
-    <Pressable
-      accessibilityLabel={`Select ${component.node.type}`}
-      accessibilityRole="none"
-      accessibilityState={{ selected }}
+    <SelectionDecoration
       interactionPolicy={mode === 'edit' ? 'enabled' : 'passive'}
       onPress={handlePress}
-      style={styles.wrapper}
-      testID={`runtime-authoring-node-${component.componentId}`}
+      selected={selected}
     >
-      {rendered}
-      {selected ? (
-        <View
-          borderColor={theme.semantics.highlight}
-          borderWidth={2}
-          pointerEvents="none"
-          style={styles.highlight}
-        />
-      ) : null}
-    </Pressable>
+      {target}
+    </SelectionDecoration>
   );
 }
-
-const styles = {
-  highlight: {
-    bottom: 0,
-    left: 0,
-    position: 'absolute' as const,
-    right: 0,
-    top: 0,
-  },
-  wrapper: { display: 'contents' as const },
-};
