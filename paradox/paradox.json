@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.11.0",
+      "value": "v28.11.1",
       "color": "cb3837"
     },
     {
@@ -10081,7 +10081,8 @@
       "path": "src/types/time-grid.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/base.ts"
+        "src/types/base.ts",
+        "src/types/grid-view.ts"
       ],
       "exports": [
         "TimeGridInterval",
@@ -14266,7 +14267,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 25,
+        "line": 31,
         "column": 14
       },
       "exportPaths": [
@@ -43260,7 +43261,7 @@
       "modulePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 12,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -43271,10 +43272,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
+          "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  width,\n  zoom,\n}",
+              "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}",
               "type": "TimeGridProps",
               "required": true,
               "description": null
@@ -43298,7 +43299,7 @@
       "modulePath": "src/types/time-grid.ts",
       "sourceLocation": {
         "filePath": "src/types/time-grid.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -43320,7 +43321,7 @@
       "modulePath": "src/types/time-grid.ts",
       "sourceLocation": {
         "filePath": "src/types/time-grid.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -43342,7 +43343,7 @@
       "modulePath": "src/types/time-grid.ts",
       "sourceLocation": {
         "filePath": "src/types/time-grid.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -43355,6 +43356,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "contentHeight",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "contentWidth",
           "kind": "property",
@@ -43440,6 +43448,13 @@
           "description": null
         },
         {
+          "name": "orientation",
+          "kind": "property",
+          "type": "\"horizontal\" | \"vertical\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "overscanPixels",
           "kind": "property",
           "type": "number | undefined",
@@ -43457,6 +43472,13 @@
           "name": "renderLaneLabel",
           "kind": "property",
           "type": "((lane: TimeGridLane) => React.ReactNode) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "renderWorldLayer",
+          "kind": "property",
+          "type": "((layer: GridWorldLayerContext) => React.ReactNode) | undefined",
           "required": false,
           "description": null
         },
@@ -43485,6 +43507,13 @@
           "name": "themeId",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportControls",
+          "kind": "property",
+          "type": "\"visible\" | \"hidden\" | undefined",
           "required": false,
           "description": null
         },
@@ -46602,7 +46631,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 178,
+        "line": 179,
         "column": 14
       },
       "exportPaths": [
@@ -52185,7 +52214,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 25,
+        "line": 31,
         "column": 14
       },
       "exportPaths": [
@@ -68890,13 +68919,19 @@
       "modulePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 12,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "contentHeight",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "contentWidth",
           "type": "number",
@@ -68970,6 +69005,13 @@
           "description": null
         },
         {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical' | undefined",
+          "required": false,
+          "defaultValue": "'horizontal'",
+          "description": null
+        },
+        {
           "name": "overscanPixels",
           "type": "number | undefined",
           "required": false,
@@ -68984,6 +69026,12 @@
         {
           "name": "renderLaneLabel",
           "type": "(lane: TimeGridLane) => React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "renderWorldLayer",
+          "type": "(layer: GridWorldLayerContext) => React.ReactNode | undefined",
           "required": false,
           "description": null
         },
@@ -69009,6 +69057,12 @@
         {
           "name": "themeId",
           "type": "ZoraThemeId | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportControls",
+          "type": "'hidden' | 'visible' | undefined",
           "required": false,
           "description": null
         },
@@ -71269,7 +71323,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 28,
+        "line": 34,
         "column": 1
       }
     },
@@ -71280,7 +71334,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 166,
+        "line": 172,
         "column": 1
       }
     },
@@ -71291,7 +71345,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 283,
+        "line": 289,
+        "column": 1
+      }
+    },
+    {
+      "name": "CalendarTimeGridGeometry",
+      "description": "Draws the fixed Calendar time axis, weekday headers, and hourly world geometry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 385,
         "column": 1
       }
     },
@@ -71302,7 +71367,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 330,
+        "line": 471,
         "column": 1
       }
     },
@@ -71313,7 +71378,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 339,
+        "line": 480,
         "column": 1
       }
     },
@@ -71324,7 +71389,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 345,
+        "line": 486,
         "column": 1
       }
     },
@@ -71335,7 +71400,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 359,
+        "line": 500,
         "column": 1
       }
     },
@@ -71346,7 +71411,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 387,
+        "line": 528,
         "column": 1
       }
     },
@@ -71357,7 +71422,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 405,
+        "line": 546,
         "column": 1
       }
     },
@@ -71368,7 +71433,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 410,
+        "line": 551,
         "column": 1
       }
     },
@@ -71379,7 +71444,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 420,
+        "line": 561,
         "column": 1
       }
     },
@@ -71390,7 +71455,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 442,
+        "line": 583,
         "column": 1
       }
     },
@@ -71401,7 +71466,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 448,
+        "line": 589,
         "column": 1
       }
     },
@@ -71412,7 +71477,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 458,
+        "line": 599,
         "column": 1
       }
     },
@@ -71423,7 +71488,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 467,
+        "line": 608,
         "column": 1
       }
     },
@@ -71434,7 +71499,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 471,
+        "line": 612,
         "column": 1
       }
     },
@@ -71445,7 +71510,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 478,
+        "line": 619,
         "column": 1
       }
     },
@@ -71456,7 +71521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 482,
+        "line": 623,
         "column": 1
       }
     },
@@ -71467,7 +71532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 486,
+        "line": 627,
         "column": 1
       }
     },
@@ -71478,7 +71543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 490,
+        "line": 631,
         "column": 1
       }
     },
@@ -71489,7 +71554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 494,
+        "line": 635,
         "column": 1
       }
     },
@@ -71500,7 +71565,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 503,
+        "line": 644,
+        "column": 1
+      }
+    },
+    {
+      "name": "getBrowserViewportWidth",
+      "description": "Reads the browser viewport only when native layout measurement is not yet available.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 648,
         "column": 1
       }
     },
@@ -71511,7 +71587,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 507,
+        "line": 657,
         "column": 1
       }
     },
@@ -79585,7 +79661,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 12,
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "createVerticalPlacements",
+      "description": "Maps date lanes and time intervals into a conventional vertical-time world.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
+        "line": 205,
         "column": 1
       }
     },
@@ -79596,7 +79683,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 191,
+        "line": 234,
         "column": 1
       }
     },
@@ -82208,6 +82295,11 @@
       {
         "fromPath": "src/types/time-grid.ts",
         "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/time-grid.ts"
+      },
+      {
+        "fromPath": "src/types/time-grid.ts",
+        "toPath": "src/types/grid-view.ts",
         "sourcePath": "src/types/time-grid.ts"
       },
       {
@@ -94683,26 +94775,44 @@
       },
       {
         "fromSymbol": "CalendarTimeView",
+        "toSymbol": "useWindowDimensions",
+        "callExpression": "useWindowDimensions",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toSymbol": "createWeek",
         "callExpression": "createWeek",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
         "fromSymbol": "CalendarTimeView",
+        "toSymbol": "getBrowserViewportWidth",
+        "callExpression": "getBrowserViewportWidth",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toSymbol": "createTimeGridIntervals",
         "callExpression": "createTimeGridIntervals",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "formatDayLabel",
-        "callExpression": "formatDayLabel",
+        "toSymbol": "setMeasuredWidth",
+        "callExpression": "setMeasuredWidth",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
         "fromSymbol": "CalendarTimeView",
         "toSymbol": "withTestId",
         "callExpression": "withTestId",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "formatDayLabel",
+        "callExpression": "formatDayLabel",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -98607,14 +98717,26 @@
       },
       {
         "fromSymbol": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "toSymbol": "resolveTimeGridVisibleIntervals",
-        "callExpression": "resolveTimeGridVisibleIntervals",
+        "toSymbol": "createVerticalPlacements",
+        "callExpression": "createVerticalPlacements",
         "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
       },
       {
         "fromSymbol": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
         "toSymbol": "getLaneIntervalPlacement",
         "callExpression": "getLaneIntervalPlacement",
+        "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
+        "toSymbol": "getVisibleGridItems",
+        "callExpression": "getVisibleGridItems",
+        "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
+        "toSymbol": "resolveTimeGridVisibleIntervals",
+        "callExpression": "resolveTimeGridVisibleIntervals",
         "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
       },
       {
@@ -106561,6 +106683,11 @@
       },
       {
         "fromSymbol": "TimeGridProps",
+        "toType": "GridWorldLayerContext",
+        "sourcePath": "src/types/time-grid.ts"
+      },
+      {
+        "fromSymbol": "TimeGridProps",
         "toType": "InteractionPolicy",
         "sourcePath": "src/types/time-grid.ts"
       },
@@ -107555,7 +107682,7 @@
       {
         "fromComponent": "TimeGrid",
         "toComponent": "GridView",
-        "jsxElement": "<GridView\n        contentHeight={contentHeight}\n        contentWidth={contentWidth}\n        focusedItemId={focusedIntervalId}\n        height={height}\n        interactionPolicy={interactionPolicy}\n        items={gridItems}\n        onViewportChange={handleViewportChange}\n        onVisibleItemIdsChange={onVisibleIntervalIdsChange}\n        overscanPixels={overscanPixels}\n        renderItem={(placement) => {\n          const interval = intervalById.get(placement.id);\n          if (!interval) return null;\n          const selected = selectedIds.has(interval.id);\n          return (\n            <TimeGridKeyboardProxy\n              onKeyDown={(key) => {\n                const direction = resolveKeyboardDirection(key);\n                const nextId =\n                  direction === undefined ? undefined : resolveNextFocusId(interval.id, direction);\n                if (!nextId) return false;\n                onFocusedIntervalIdChange?.(nextId);\n                return true;\n              }}\n            >\n              <Pressable\n                accessibilityLabel={`Interval ${interval.id}`}\n                accessibilityRole=\"button\"\n                disabled={interactionPolicy === 'passive'}\n                onPress={() => {\n                  onFocusedIntervalIdChange?.(interval.id);\n                  onIntervalPress?.(interval);\n                }}\n                style={{ flex: 1 }}\n                testID={testID === undefined ? undefined : `${testID}-interval-${interval.id}`}\n              >\n                {renderInterval(interval, selected)}\n              </Pressable>\n            </TimeGridKeyboardProxy>\n          );\n        }}\n        revealPaddingPixels={revealPaddingPixels}\n        testID={testID === undefined ? undefined : `${testID}-viewport`}\n        width={width}\n        zoom={zoom}\n      />",
+        "jsxElement": "<GridView\n        contentHeight={contentHeight}\n        contentWidth={resolvedContentWidth}\n        focusedItemId={focusedIntervalId}\n        height={height}\n        interactionPolicy={interactionPolicy}\n        items={gridItems}\n        onViewportChange={handleViewportChange}\n        onVisibleItemIdsChange={onVisibleIntervalIdsChange}\n        overscanPixels={overscanPixels}\n        renderItem={(placement) => {\n          const interval = intervalById.get(placement.id);\n          if (!interval) return null;\n          const selected = selectedIds.has(interval.id);\n          return (\n            <TimeGridKeyboardProxy\n              onKeyDown={(key) => {\n                const direction = resolveKeyboardDirection(key);\n                const nextId =\n                  direction === undefined ? undefined : resolveNextFocusId(interval.id, direction);\n                if (!nextId) return false;\n                onFocusedIntervalIdChange?.(nextId);\n                return true;\n              }}\n            >\n              <Pressable\n                accessibilityLabel={`Interval ${interval.id}`}\n                accessibilityRole=\"button\"\n                disabled={interactionPolicy === 'passive'}\n                onPress={() => {\n                  onFocusedIntervalIdChange?.(interval.id);\n                  onIntervalPress?.(interval);\n                }}\n                style={{ flex: 1 }}\n                testID={testID === undefined ? undefined : `${testID}-interval-${interval.id}`}\n              >\n                {renderInterval(interval, selected)}\n              </Pressable>\n            </TimeGridKeyboardProxy>\n          );\n        }}\n        revealPaddingPixels={revealPaddingPixels}\n        renderWorldLayer={renderWorldLayer}\n        testID={testID === undefined ? undefined : `${testID}-viewport`}\n        viewportControls={viewportControls}\n        width={width}\n        zoom={zoom}\n      />",
         "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
       },
       {

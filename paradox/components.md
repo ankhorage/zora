@@ -767,7 +767,7 @@ Export paths: `src/index.ts`
 
 ## Calendar
 
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:25:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:31:14`
 
 Renders controlled month, week, and day Calendar views through GridView and TimeGrid.
 
@@ -4465,7 +4465,7 @@ Export paths: `src/index.ts`
 
 ## TimeGrid
 
-Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:12:1`
+Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:17:1`
 
 Presents virtualized variable-height interval lanes through ZORA's shared GridView renderer.
 
@@ -4473,6 +4473,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| contentHeight | `number \| undefined` | no | — |  |
 | contentWidth | `number` | yes | — |  |
 | focusedIntervalId | `string \| undefined` | no | — |  |
 | height | `number` | yes | — |  |
@@ -4485,13 +4486,16 @@ Export paths: `src/index.ts`
 | onIntervalPress | `(interval: TimeGridInterval) => void \| undefined` | no | — |  |
 | onViewportChange | `(viewport: GridViewport) => void \| undefined` | no | — |  |
 | onVisibleIntervalIdsChange | `(ids: readonly string[]) => void \| undefined` | no | — |  |
+| orientation | `'horizontal' \| 'vertical' \| undefined` | no | `'horizontal'` |  |
 | overscanPixels | `number \| undefined` | no | — |  |
 | renderInterval | `(interval: TimeGridInterval, selected: boolean) => React.ReactNode` | yes | — |  |
 | renderLaneLabel | `(lane: TimeGridLane) => React.ReactNode \| undefined` | no | — |  |
+| renderWorldLayer | `(layer: GridWorldLayerContext) => React.ReactNode \| undefined` | no | — |  |
 | revealPaddingPixels | `number \| undefined` | no | — |  |
 | selectedIntervalIds | `readonly string[] \| undefined` | no | `[]` |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
+| viewportControls | `'hidden' \| 'visible' \| undefined` | no | — |  |
 | width | `number` | yes | — |  |
 | zoom | `number \| undefined` | no | — |  |
 

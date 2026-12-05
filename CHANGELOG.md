@@ -1,5 +1,13 @@
 # Changelog
 
+## 28.11.1
+
+### Patch Changes
+
+- 2640384: Align Color Theory, Contracts, and Surface dependencies on their compatible published releases.
+- fe0a067: Allow the existing Progress component in canonical container child metadata.
+- 2ea96cb: Render responsive Calendar day and week time grids with weekday columns, a time axis, and event cards.
+
 ## 28.11.0
 
 ### Minor Changes

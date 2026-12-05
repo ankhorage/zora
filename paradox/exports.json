@@ -4081,7 +4081,7 @@
     "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
     "sourceLocation": {
       "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-      "line": 25,
+      "line": 31,
       "column": 14
     },
     "exportPaths": [
@@ -33075,7 +33075,7 @@
     "modulePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
     "sourceLocation": {
       "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-      "line": 12,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -33086,10 +33086,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
+        "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  width,\n  zoom,\n}",
+            "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}",
             "type": "TimeGridProps",
             "required": true,
             "description": null
@@ -33113,7 +33113,7 @@
     "modulePath": "src/types/time-grid.ts",
     "sourceLocation": {
       "filePath": "src/types/time-grid.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -33135,7 +33135,7 @@
     "modulePath": "src/types/time-grid.ts",
     "sourceLocation": {
       "filePath": "src/types/time-grid.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -33157,7 +33157,7 @@
     "modulePath": "src/types/time-grid.ts",
     "sourceLocation": {
       "filePath": "src/types/time-grid.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -33170,6 +33170,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "contentHeight",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "contentWidth",
         "kind": "property",
@@ -33255,6 +33262,13 @@
         "description": null
       },
       {
+        "name": "orientation",
+        "kind": "property",
+        "type": "\"horizontal\" | \"vertical\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "overscanPixels",
         "kind": "property",
         "type": "number | undefined",
@@ -33272,6 +33286,13 @@
         "name": "renderLaneLabel",
         "kind": "property",
         "type": "((lane: TimeGridLane) => React.ReactNode) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "renderWorldLayer",
+        "kind": "property",
+        "type": "((layer: GridWorldLayerContext) => React.ReactNode) | undefined",
         "required": false,
         "description": null
       },
@@ -33300,6 +33321,13 @@
         "name": "themeId",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "viewportControls",
+        "kind": "property",
+        "type": "\"visible\" | \"hidden\" | undefined",
         "required": false,
         "description": null
       },
@@ -36417,7 +36445,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 178,
+      "line": 179,
       "column": 14
     },
     "exportPaths": [

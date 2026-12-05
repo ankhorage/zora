@@ -981,7 +981,7 @@ Source: `src/types/button.ts:10:1`
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:25:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:31:14`
 
 Renders controlled month, week, and day Calendar views through GridView and TimeGrid.
 
@@ -7894,13 +7894,14 @@ Source: `src/types/grid-view.ts:69:1`
 
 Kind: `function`
 Module: `src/features/time-grid/adapters/inbound/TimeGrid.tsx`
-Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:12:1`
+Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:17:1`
 
 Presents virtualized variable-height interval lanes through ZORA's shared GridView renderer.
 
 ### Signatures
 
 - `({
+  contentHeight: requestedContentHeight,
   contentWidth,
   focusedIntervalId,
   height,
@@ -7911,16 +7912,20 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   onIntervalPress,
   onViewportChange,
   onVisibleIntervalIdsChange,
+  orientation = 'horizontal',
   overscanPixels,
   renderInterval,
   renderLaneLabel,
+  renderWorldLayer,
   revealPaddingPixels,
   selectedIntervalIds = [],
   testID,
+  viewportControls,
   width,
   zoom,
 }: TimeGridProps) => React.JSX.Element`
   - {
+  contentHeight: requestedContentHeight,
   contentWidth,
   focusedIntervalId,
   height,
@@ -7931,12 +7936,15 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   onIntervalPress,
   onViewportChange,
   onVisibleIntervalIdsChange,
+  orientation = 'horizontal',
   overscanPixels,
   renderInterval,
   renderLaneLabel,
+  renderWorldLayer,
   revealPaddingPixels,
   selectedIntervalIds = [],
   testID,
+  viewportControls,
   width,
   zoom,
 }: `TimeGridProps`
@@ -7946,24 +7954,25 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
 
 Kind: `unknown`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:10:1`
+Source: `src/types/time-grid.ts:11:1`
 
 ## TimeGridLane
 
 Kind: `unknown`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:7:1`
+Source: `src/types/time-grid.ts:8:1`
 
 ## TimeGridProps
 
 Kind: `type`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:16:1`
+Source: `src/types/time-grid.ts:17:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| contentHeight | property | `number \| undefined` | no |  |
 | contentWidth | property | `number` | yes |  |
 | focusedIntervalId | property | `string \| undefined` | no |  |
 | height | property | `number` | yes |  |
@@ -7976,13 +7985,16 @@ Source: `src/types/time-grid.ts:16:1`
 | onIntervalPress | property | `((interval: TimeGridInterval) => void) \| undefined` | no |  |
 | onViewportChange | property | `((viewport: GridViewport) => void) \| undefined` | no |  |
 | onVisibleIntervalIdsChange | property | `((ids: readonly string[]) => void) \| undefined` | no |  |
+| orientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
 | overscanPixels | property | `number \| undefined` | no |  |
 | renderInterval | property | `(interval: TimeGridInterval, selected: boolean) => React.ReactNode` | yes |  |
 | renderLaneLabel | property | `((lane: TimeGridLane) => React.ReactNode) \| undefined` | no |  |
+| renderWorldLayer | property | `((layer: GridWorldLayerContext) => React.ReactNode) \| undefined` | no |  |
 | revealPaddingPixels | property | `number \| undefined` | no |  |
 | selectedIntervalIds | property | `readonly string[] \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+| viewportControls | property | `"visible" \| "hidden" \| undefined` | no |  |
 | width | property | `number` | yes |  |
 | zoom | property | `number \| undefined` | no |  |
 
@@ -8787,7 +8799,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:178:14`
+Source: `src/constants/authoring.ts:179:14`
 
 ## ZoraBaseProps
 

@@ -290,7 +290,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/calendar/adapters/inbound/Calendar.tsx">
       src/features/calendar/adapters/inbound/Calendar.tsx
-      <small>23 functions</small>
+      <small>25 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/calendar/application/createCalendarMonth.ts">
@@ -1725,7 +1725,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/time-grid/adapters/inbound/TimeGrid.tsx">
       src/features/time-grid/adapters/inbound/TimeGrid.tsx
-      <small>2 functions</small>
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/time-grid/adapters/inbound/TimeGridKeyboardProxy.native.tsx">
@@ -5528,10 +5528,10 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>ZoraColor</code>, <code>ZoraComputedTheme</code>, <code>ZoraComputedThemeMode</code>, <code>ZoraEmphasis</code>, <code>ZoraPaletteColor</code>, <code>ZoraStatusColor</code>, <code>ZoraTheme</code>, <code>ZoraThemeCompilationDiagnostic</code>, <code>ZoraThemeCompilationDiagnosticCode</code>, <code>ZoraThemeCompilationOptions</code>, <code>ZoraThemeId</code>, <code>ZoraThemeMode</code>, <code>ZoraThemeProvenanceEntry</code>, <code>ZoraThemeSelectionResult</code>, <code>ZoraThemeSelectionTarget</code>, <code>ZoraThemeSwatchRole</code>, <code>ZoraThemeValueOrigin</code></p>
-  </article><article class="item" data-search="src/types/time-grid.ts src/types/base.ts TimeGridInterval TimeGridLane TimeGridProps">
+  </article><article class="item" data-search="src/types/time-grid.ts src/types/base.ts src/types/grid-view.ts TimeGridInterval TimeGridLane TimeGridProps">
     <h3>src/types/time-grid.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types/base.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/types/base.ts</code>, <code>src/types/grid-view.ts</code></p>
     <p><strong>Exports:</strong> <code>TimeGridInterval</code>, <code>TimeGridLane</code>, <code>TimeGridProps</code></p>
   </article><article class="item" data-search="src/types/time-picker.ts src/types/base.ts TimePickerProps TimePickerValue">
     <h3>src/types/time-picker.ts</h3>
@@ -5803,7 +5803,7 @@ their platform adapters use Popover instead.</p>
               <article class="item" id="symbol-zora-theme-token-families" data-search="ZORA_THEME_TOKEN_FAMILIES  value src/constants/authoring.ts ">
     <h4>ZORA_THEME_TOKEN_FAMILIES</h4>
     
-    <p class="muted">value • <code>src/constants/authoring.ts:178:14</code></p>
+    <p class="muted">value • <code>src/constants/authoring.ts:179:14</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -6228,7 +6228,7 @@ variant, and size recipes across React Native and React Native Web.</p>
               <article class="item" id="symbol-calendar" data-search="Calendar  value src/features/calendar/adapters/inbound/Calendar.tsx Renders controlled month, week, and day Calendar views through GridView and TimeGrid.">
     <h4>Calendar</h4>
     
-    <p class="muted">value • <code>src/features/calendar/adapters/inbound/Calendar.tsx:25:14</code></p>
+    <p class="muted">value • <code>src/features/calendar/adapters/inbound/Calendar.tsx:31:14</code></p>
     <p>Renders controlled month, week, and day Calendar views through GridView and TimeGrid.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -9371,10 +9371,10 @@ This function is pure and does not mount React or reproduce owner algorithms.</p
             </section>
             <section>
               <h3>src/features/time-grid/adapters/inbound/TimeGrid.tsx</h3>
-              <article class="item" id="symbol-timegrid" data-search="TimeGrid  function src/features/time-grid/adapters/inbound/TimeGrid.tsx Presents virtualized variable-height interval lanes through ZORA&#39;s shared GridView renderer. TimeGridProps ({&#10;  contentWidth,&#10;  focusedIntervalId,&#10;  height,&#10;  interactionPolicy,&#10;  intervals,&#10;  lanes,&#10;  onFocusedIntervalIdChange,&#10;  onIntervalPress,&#10;  onViewportChange,&#10;  onVisibleIntervalIdsChange,&#10;  overscanPixels,&#10;  renderInterval,&#10;  renderLaneLabel,&#10;  revealPaddingPixels,&#10;  selectedIntervalIds = [],&#10;  testID,&#10;  width,&#10;  zoom,&#10;}: TimeGridProps) =&gt; React.JSX.Element">
+              <article class="item" id="symbol-timegrid" data-search="TimeGrid  function src/features/time-grid/adapters/inbound/TimeGrid.tsx Presents virtualized variable-height interval lanes through ZORA&#39;s shared GridView renderer. TimeGridProps ({&#10;  contentHeight: requestedContentHeight,&#10;  contentWidth,&#10;  focusedIntervalId,&#10;  height,&#10;  interactionPolicy,&#10;  intervals,&#10;  lanes,&#10;  onFocusedIntervalIdChange,&#10;  onIntervalPress,&#10;  onViewportChange,&#10;  onVisibleIntervalIdsChange,&#10;  orientation = &#39;horizontal&#39;,&#10;  overscanPixels,&#10;  renderInterval,&#10;  renderLaneLabel,&#10;  renderWorldLayer,&#10;  revealPaddingPixels,&#10;  selectedIntervalIds = [],&#10;  testID,&#10;  viewportControls,&#10;  width,&#10;  zoom,&#10;}: TimeGridProps) =&gt; React.JSX.Element">
     <h4>TimeGrid</h4>
     
-    <p class="muted">function • <code>src/features/time-grid/adapters/inbound/TimeGrid.tsx:12:1</code></p>
+    <p class="muted">function • <code>src/features/time-grid/adapters/inbound/TimeGrid.tsx:17:1</code></p>
     <p>Presents virtualized variable-height interval lanes through ZORA&#39;s shared GridView renderer.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -9382,6 +9382,7 @@ This function is pure and does not mount React or reproduce owner algorithms.</p
     <div>
         <h5>Signature</h5>
         <pre>({
+  contentHeight: requestedContentHeight,
   contentWidth,
   focusedIntervalId,
   height,
@@ -9392,12 +9393,15 @@ This function is pure and does not mount React or reproduce owner algorithms.</p
   onIntervalPress,
   onViewportChange,
   onVisibleIntervalIdsChange,
+  orientation = &#39;horizontal&#39;,
   overscanPixels,
   renderInterval,
   renderLaneLabel,
+  renderWorldLayer,
   revealPaddingPixels,
   selectedIntervalIds = [],
   testID,
+  viewportControls,
   width,
   zoom,
 }: TimeGridProps) =&gt; React.JSX.Element</pre>
@@ -9406,6 +9410,7 @@ This function is pure and does not mount React or reproduce owner algorithms.</p
                 <tbody>
                   <tr>
                         <td><code>{
+  contentHeight: requestedContentHeight,
   contentWidth,
   focusedIntervalId,
   height,
@@ -9416,12 +9421,15 @@ This function is pure and does not mount React or reproduce owner algorithms.</p
   onIntervalPress,
   onViewportChange,
   onVisibleIntervalIdsChange,
+  orientation = &#39;horizontal&#39;,
   overscanPixels,
   renderInterval,
   renderLaneLabel,
+  renderWorldLayer,
   revealPaddingPixels,
   selectedIntervalIds = [],
   testID,
+  viewportControls,
   width,
   zoom,
 }</code></td>
@@ -33907,7 +33915,7 @@ consumers do not need to import lower-level Surface typography directly.</p>
               <article class="item" id="symbol-timegridinterval" data-search="TimeGridInterval  unknown src/types/time-grid.ts ">
     <h4>TimeGridInterval</h4>
     
-    <p class="muted">unknown • <code>src/types/time-grid.ts:10:1</code></p>
+    <p class="muted">unknown • <code>src/types/time-grid.ts:11:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -33917,7 +33925,7 @@ consumers do not need to import lower-level Surface typography directly.</p>
   </article><article class="item" id="symbol-timegridlane" data-search="TimeGridLane  unknown src/types/time-grid.ts ">
     <h4>TimeGridLane</h4>
     
-    <p class="muted">unknown • <code>src/types/time-grid.ts:7:1</code></p>
+    <p class="muted">unknown • <code>src/types/time-grid.ts:8:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -33927,7 +33935,7 @@ consumers do not need to import lower-level Surface typography directly.</p>
   </article><article class="item" id="symbol-timegridprops" data-search="TimeGridProps  type src/types/time-grid.ts  TimeGridInterval TimeGridLane ZoraThemeMode">
     <h4>TimeGridProps</h4>
     
-    <p class="muted">type • <code>src/types/time-grid.ts:16:1</code></p>
+    <p class="muted">type • <code>src/types/time-grid.ts:17:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -33937,6 +33945,12 @@ consumers do not need to import lower-level Surface typography directly.</p>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
     <tbody>
       <tr>
+            <td><code>contentHeight</code></td>
+            <td>property</td>
+            <td><code>number | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>contentWidth</code></td>
             <td>property</td>
             <td><code>number</code></td>
@@ -34009,6 +34023,12 @@ consumers do not need to import lower-level Surface typography directly.</p>
             <td>no</td>
             <td></td>
           </tr><tr>
+            <td><code>orientation</code></td>
+            <td>property</td>
+            <td><code>&quot;horizontal&quot; | &quot;vertical&quot; | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>overscanPixels</code></td>
             <td>property</td>
             <td><code>number | undefined</code></td>
@@ -34024,6 +34044,12 @@ consumers do not need to import lower-level Surface typography directly.</p>
             <td><code>renderLaneLabel</code></td>
             <td>property</td>
             <td><code>((lane: TimeGridLane) =&gt; React.ReactNode) | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>renderWorldLayer</code></td>
+            <td>property</td>
+            <td><code>((layer: GridWorldLayerContext) =&gt; React.ReactNode) | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr><tr>
@@ -34048,6 +34074,12 @@ consumers do not need to import lower-level Surface typography directly.</p>
             <td><code>themeId</code></td>
             <td>property</td>
             <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>viewportControls</code></td>
+            <td>property</td>
+            <td><code>&quot;visible&quot; | &quot;hidden&quot; | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr><tr>
@@ -38220,7 +38252,7 @@ variant, and size recipes across React Native and React Native Web.</p>
     </table>
   </article><article class="item" id="component-calendar" data-search="Calendar src/features/calendar/adapters/inbound/Calendar.tsx Renders controlled month, week, and day Calendar views through GridView and TimeGrid. defaultDisplayedDate `${number}-${number}-${number}` | undefined defaultDisplayedMonth Date | undefined defaultView CalendarView | undefined density CalendarDensity | undefined disabledDates readonly Date[] | undefined displayedDate `${number}-${number}-${number}` | undefined displayedMonth Date | undefined events readonly TemporalEvent[] | undefined interactionPolicy InteractionPolicy | undefined inverted boolean | undefined isDateDisabled ((date: Date) =&gt; boolean) | undefined locale string | undefined maxDate Date | undefined minDate Date | undefined mode ZoraThemeMode | undefined onDateChange ((event: CalendarDateChangeEvent) =&gt; void) | undefined onDisplayedMonthChange ((month: Date) =&gt; void) | undefined onEventActivate ((event: CalendarEventActivateEvent) =&gt; void) | undefined onSelectedDateChange ((date: Date) =&gt; void) | undefined onViewChange ((event: CalendarViewChangeEvent) =&gt; void) | undefined selectedDate Date | null | undefined testID string | undefined themeId string | undefined timeZone string | undefined view CalendarView | undefined weekStartsOn CalendarWeekStart | undefined">
     <h3>Calendar</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:25:14</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:31:14</code></p>
     <p>Renders controlled month, week, and day Calendar views through GridView and TimeGrid.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -51836,9 +51868,9 @@ Use `TextInput` for single-line, multiline, and password form controls with ZORA
             </tr>
       </tbody>
     </table>
-  </article><article class="item" id="component-timegrid" data-search="TimeGrid src/features/time-grid/adapters/inbound/TimeGrid.tsx Presents virtualized variable-height interval lanes through ZORA&#39;s shared GridView renderer. contentWidth number focusedIntervalId string | undefined height number interactionPolicy InteractionPolicy | undefined intervals readonly TimeGridInterval[] inverted boolean | undefined lanes readonly TimeGridLane[] mode ZoraThemeMode | undefined onFocusedIntervalIdChange (id: string) =&gt; void | undefined onIntervalPress (interval: TimeGridInterval) =&gt; void | undefined onViewportChange (viewport: GridViewport) =&gt; void | undefined onVisibleIntervalIdsChange (ids: readonly string[]) =&gt; void | undefined overscanPixels number | undefined renderInterval (interval: TimeGridInterval, selected: boolean) =&gt; React.ReactNode renderLaneLabel (lane: TimeGridLane) =&gt; React.ReactNode | undefined revealPaddingPixels number | undefined selectedIntervalIds readonly string[] | undefined testID string | undefined themeId ZoraThemeId | undefined width number zoom number | undefined">
+  </article><article class="item" id="component-timegrid" data-search="TimeGrid src/features/time-grid/adapters/inbound/TimeGrid.tsx Presents virtualized variable-height interval lanes through ZORA&#39;s shared GridView renderer. contentHeight number | undefined contentWidth number focusedIntervalId string | undefined height number interactionPolicy InteractionPolicy | undefined intervals readonly TimeGridInterval[] inverted boolean | undefined lanes readonly TimeGridLane[] mode ZoraThemeMode | undefined onFocusedIntervalIdChange (id: string) =&gt; void | undefined onIntervalPress (interval: TimeGridInterval) =&gt; void | undefined onViewportChange (viewport: GridViewport) =&gt; void | undefined onVisibleIntervalIdsChange (ids: readonly string[]) =&gt; void | undefined orientation &#39;horizontal&#39; | &#39;vertical&#39; | undefined overscanPixels number | undefined renderInterval (interval: TimeGridInterval, selected: boolean) =&gt; React.ReactNode renderLaneLabel (lane: TimeGridLane) =&gt; React.ReactNode | undefined renderWorldLayer (layer: GridWorldLayerContext) =&gt; React.ReactNode | undefined revealPaddingPixels number | undefined selectedIntervalIds readonly string[] | undefined testID string | undefined themeId ZoraThemeId | undefined viewportControls &#39;hidden&#39; | &#39;visible&#39; | undefined width number zoom number | undefined">
     <h3>TimeGrid</h3>
-    <p class="muted"><code>src/features/time-grid/adapters/inbound/TimeGrid.tsx:12:1</code></p>
+    <p class="muted"><code>src/features/time-grid/adapters/inbound/TimeGrid.tsx:17:1</code></p>
     <p>Presents virtualized variable-height interval lanes through ZORA&#39;s shared GridView renderer.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -51846,6 +51878,11 @@ Use `TextInput` for single-line, multiline, and password form controls with ZORA
       <thead><tr><th>Prop</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
       <tbody>
         <tr>
+              <td><code>contentHeight</code></td>
+              <td><code>number | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
               <td><code>contentWidth</code></td>
               <td><code>number</code></td>
               <td>yes</td>
@@ -51906,6 +51943,11 @@ Use `TextInput` for single-line, multiline, and password form controls with ZORA
               <td>no</td>
               <td></td>
             </tr><tr>
+              <td><code>orientation</code></td>
+              <td><code>&#39;horizontal&#39; | &#39;vertical&#39; | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
               <td><code>overscanPixels</code></td>
               <td><code>number | undefined</code></td>
               <td>no</td>
@@ -51918,6 +51960,11 @@ Use `TextInput` for single-line, multiline, and password form controls with ZORA
             </tr><tr>
               <td><code>renderLaneLabel</code></td>
               <td><code>(lane: TimeGridLane) =&gt; React.ReactNode | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>renderWorldLayer</code></td>
+              <td><code>(layer: GridWorldLayerContext) =&gt; React.ReactNode | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
@@ -51938,6 +51985,11 @@ Use `TextInput` for single-line, multiline, and password form controls with ZORA
             </tr><tr>
               <td><code>themeId</code></td>
               <td><code>ZoraThemeId | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>viewportControls</code></td>
+              <td><code>&#39;hidden&#39; | &#39;visible&#39; | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
@@ -56004,6 +56056,7 @@ Expansion controls are separate from row selection, including when rendering cus
   module_src_types_time_grid_ts[&quot;src/types/time-grid.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_types_time_grid_ts
   module_src_types_time_grid_ts --&gt; module_src_types_base_ts
+  module_src_types_time_grid_ts --&gt; module_src_types_grid_view_ts
   module_src_types_time_picker_ts[&quot;src/types/time-picker.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_types_time_picker_ts
   module_src_types_time_picker_ts --&gt; module_src_types_base_ts
@@ -59033,6 +59086,7 @@ Expansion controls are separate from row selection, including when rendering cus
   module_src_types_time_grid_ts[&quot;src/types/time-grid.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_types_time_grid_ts
   module_src_types_time_grid_ts --&gt; module_src_types_base_ts
+  module_src_types_time_grid_ts --&gt; module_src_types_grid_view_ts
   module_src_types_time_picker_ts[&quot;src/types/time-picker.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_types_time_picker_ts
   module_src_types_time_picker_ts --&gt; module_src_types_base_ts
@@ -61384,6 +61438,7 @@ Expansion controls are separate from row selection, including when rendering cus
   module_src_types_theme_mode_toggle_ts --&gt; module_src_types_base_ts
   module_src_types_theme_mode_toggle_ts --&gt; module_src_types_icon_button_ts
   module_src_types_time_grid_ts --&gt; module_src_types_base_ts
+  module_src_types_time_grid_ts --&gt; module_src_types_grid_view_ts
   module_src_types_time_picker_ts --&gt; module_src_types_base_ts
   module_src_types_timeline_ts --&gt; module_src_types_base_ts
   module_src_types_timeline_ts --&gt; module_src_types_image_ts
@@ -63719,6 +63774,7 @@ Expansion controls are separate from row selection, including when rendering cus
   module_src_types_theme_mode_toggle_ts --&gt; module_src_types_base_ts
   module_src_types_theme_mode_toggle_ts --&gt; module_src_types_icon_button_ts
   module_src_types_time_grid_ts --&gt; module_src_types_base_ts
+  module_src_types_time_grid_ts --&gt; module_src_types_grid_view_ts
   module_src_types_time_picker_ts --&gt; module_src_types_base_ts
   module_src_types_timeline_ts --&gt; module_src_types_base_ts
   module_src_types_timeline_ts --&gt; module_src_types_image_ts
@@ -69471,95 +69527,103 @@ Expansion controls are separate from row selection, including when rendering cus
       <h2>src/features/calendar/adapters/inbound/Calendar.tsx</h2>
       <article class="item" data-search="CalendarInner src/features/calendar/adapters/inbound/Calendar.tsx Connects serializable manifest state and the DatePicker-compatible code API to Calendar views.">
     <h3>CalendarInner</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:28:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:34:1</code></p>
     <p>Connects serializable manifest state and the DatePicker-compatible code API to Calendar views.</p>
 </article><article class="item" data-search="CalendarMonth src/features/calendar/adapters/inbound/Calendar.tsx Renders the canonical GridView month geometry with stable event activation.">
     <h3>CalendarMonth</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:166:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:172:1</code></p>
     <p>Renders the canonical GridView month geometry with stable event activation.</p>
 </article><article class="item" data-search="CalendarTimeView src/features/calendar/adapters/inbound/Calendar.tsx Renders day and week event lanes through the existing TimeGrid foundation.">
     <h3>CalendarTimeView</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:283:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:289:1</code></p>
     <p>Renders day and week event lanes through the existing TimeGrid foundation.</p>
+</article><article class="item" data-search="CalendarTimeGridGeometry src/features/calendar/adapters/inbound/Calendar.tsx Draws the fixed Calendar time axis, weekday headers, and hourly world geometry.">
+    <h3>CalendarTimeGridGeometry</h3>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:385:1</code></p>
+    <p>Draws the fixed Calendar time axis, weekday headers, and hourly world geometry.</p>
 </article><article class="item" data-search="createWeekdayLabels src/features/calendar/adapters/inbound/Calendar.tsx Produces weekday labels for one local calendar week.">
     <h3>createWeekdayLabels</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:330:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:471:1</code></p>
     <p>Produces weekday labels for one local calendar week.</p>
 </article><article class="item" data-search="createWeek src/features/calendar/adapters/inbound/Calendar.tsx Creates the visible local dates for a week view.">
     <h3>createWeek</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:339:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:480:1</code></p>
     <p>Creates the visible local dates for a week view.</p>
 </article><article class="item" data-search="createEventsByDate src/features/calendar/adapters/inbound/Calendar.tsx Indexes events by each displayed local date they intersect in the Calendar timezone.">
     <h3>createEventsByDate</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:345:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:486:1</code></p>
     <p>Indexes events by each displayed local date they intersect in the Calendar timezone.</p>
 </article><article class="item" data-search="createTimeGridIntervals src/features/calendar/adapters/inbound/Calendar.tsx Maps timed events into TimeGrid lane-local minute coordinates.">
     <h3>createTimeGridIntervals</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:359:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:500:1</code></p>
     <p>Maps timed events into TimeGrid lane-local minute coordinates.</p>
 </article><article class="item" data-search="eventIntersectsDate src/features/calendar/adapters/inbound/Calendar.tsx Reports whether an event overlaps one local Calendar date.">
     <h3>eventIntersectsDate</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:387:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:528:1</code></p>
     <p>Reports whether an event overlaps one local Calendar date.</p>
 </article><article class="item" data-search="isTemporalTimedEvent src/features/calendar/adapters/inbound/Calendar.tsx Narrows a serializable Calendar event to the instant-based timed variant.">
     <h3>isTemporalTimedEvent</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:405:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:546:1</code></p>
     <p>Narrows a serializable Calendar event to the instant-based timed variant.</p>
 </article><article class="item" data-search="resolveTimedEnd src/features/calendar/adapters/inbound/Calendar.tsx Resolves the exclusive timed end, including the existing duration alternative.">
     <h3>resolveTimedEnd</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:410:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:551:1</code></p>
     <p>Resolves the exclusive timed end, including the existing duration alternative.</p>
 </article><article class="item" data-search="getZonedDateTimeParts src/features/calendar/adapters/inbound/Calendar.tsx Reads a UTC instant as a local date and wall-clock time in an IANA timezone.">
     <h3>getZonedDateTimeParts</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:420:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:561:1</code></p>
     <p>Reads a UTC instant as a local date and wall-clock time in an IANA timezone.</p>
 </article><article class="item" data-search="parseDurationMinutes src/features/calendar/adapters/inbound/Calendar.tsx Parses the bounded hour-and-minute duration form used for Calendar placement.">
     <h3>parseDurationMinutes</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:442:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:583:1</code></p>
     <p>Parses the bounded hour-and-minute duration form used for Calendar placement.</p>
 </article><article class="item" data-search="addDaysToDate src/features/calendar/adapters/inbound/Calendar.tsx Adds a date-only duration without introducing a timezone.">
     <h3>addDaysToDate</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:448:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:589:1</code></p>
     <p>Adds a date-only duration without introducing a timezone.</p>
 </article><article class="item" data-search="parseCalendarDate src/features/calendar/adapters/inbound/Calendar.tsx Parses a local YYYY-MM-DD date without UTC conversion.">
     <h3>parseCalendarDate</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:458:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:599:1</code></p>
     <p>Parses a local YYYY-MM-DD date without UTC conversion.</p>
 </article><article class="item" data-search="addDays src/features/calendar/adapters/inbound/Calendar.tsx Moves a local calendar day.">
     <h3>addDays</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:467:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:608:1</code></p>
     <p>Moves a local calendar day.</p>
 </article><article class="item" data-search="addMonths src/features/calendar/adapters/inbound/Calendar.tsx Moves a local month without day overflow.">
     <h3>addMonths</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:471:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:612:1</code></p>
     <p>Moves a local month without day overflow.</p>
 </article><article class="item" data-search="startOfLocalMonth src/features/calendar/adapters/inbound/Calendar.tsx Normalizes a value to the first local day of its month.">
     <h3>startOfLocalMonth</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:478:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:619:1</code></p>
     <p>Normalizes a value to the first local day of its month.</p>
 </article><article class="item" data-search="startOfLocalDay src/features/calendar/adapters/inbound/Calendar.tsx Normalizes a value to its local calendar date.">
     <h3>startOfLocalDay</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:482:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:623:1</code></p>
     <p>Normalizes a value to its local calendar date.</p>
 </article><article class="item" data-search="formatCalendarDate src/features/calendar/adapters/inbound/Calendar.tsx Formats a Date as a timezone-independent local calendar identifier.">
     <h3>formatCalendarDate</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:486:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:627:1</code></p>
     <p>Formats a Date as a timezone-independent local calendar identifier.</p>
 </article><article class="item" data-search="isSameLocalDay src/features/calendar/adapters/inbound/Calendar.tsx Compares local calendar dates using their canonical date-only identifiers.">
     <h3>isSameLocalDay</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:490:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:631:1</code></p>
     <p>Compares local calendar dates using their canonical date-only identifiers.</p>
 </article><article class="item" data-search="formatViewLabel src/features/calendar/adapters/inbound/Calendar.tsx Formats the controlled view title.">
     <h3>formatViewLabel</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:494:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:635:1</code></p>
     <p>Formats the controlled view title.</p>
 </article><article class="item" data-search="formatDayLabel src/features/calendar/adapters/inbound/Calendar.tsx Formats a compact lane label for day and week views.">
     <h3>formatDayLabel</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:503:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:644:1</code></p>
     <p>Formats a compact lane label for day and week views.</p>
+</article><article class="item" data-search="getBrowserViewportWidth src/features/calendar/adapters/inbound/Calendar.tsx Reads the browser viewport only when native layout measurement is not yet available.">
+    <h3>getBrowserViewportWidth</h3>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:648:1</code></p>
+    <p>Reads the browser viewport only when native layout measurement is not yet available.</p>
 </article><article class="item" data-search="withTestId src/features/calendar/adapters/inbound/Calendar.tsx Resolves a test identifier suffix only when a test root is provided.">
     <h3>withTestId</h3>
-    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:507:1</code></p>
+    <p class="muted"><code>src/features/calendar/adapters/inbound/Calendar.tsx:657:1</code></p>
     <p>Resolves a test identifier suffix only when a test root is provided.</p>
 </article>
     </section>
@@ -74017,11 +74081,15 @@ This function is pure and does not mount React or reproduce owner algorithms.</p
       <h2>src/features/time-grid/adapters/inbound/TimeGrid.tsx</h2>
       <article class="item" data-search="TimeGrid src/features/time-grid/adapters/inbound/TimeGrid.tsx Presents virtualized variable-height interval lanes through ZORA&#39;s shared GridView renderer.">
     <h3>TimeGrid</h3>
-    <p class="muted"><code>src/features/time-grid/adapters/inbound/TimeGrid.tsx:12:1</code></p>
+    <p class="muted"><code>src/features/time-grid/adapters/inbound/TimeGrid.tsx:17:1</code></p>
     <p>Presents virtualized variable-height interval lanes through ZORA&#39;s shared GridView renderer.</p>
+</article><article class="item" data-search="createVerticalPlacements src/features/time-grid/adapters/inbound/TimeGrid.tsx Maps date lanes and time intervals into a conventional vertical-time world.">
+    <h3>createVerticalPlacements</h3>
+    <p class="muted"><code>src/features/time-grid/adapters/inbound/TimeGrid.tsx:205:1</code></p>
+    <p>Maps date lanes and time intervals into a conventional vertical-time world.</p>
 </article><article class="item" data-search="resolveKeyboardDirection src/features/time-grid/adapters/inbound/TimeGrid.tsx Maps desktop arrow keys to the platform-neutral interval navigation directions.">
     <h3>resolveKeyboardDirection</h3>
-    <p class="muted"><code>src/features/time-grid/adapters/inbound/TimeGrid.tsx:191:1</code></p>
+    <p class="muted"><code>src/features/time-grid/adapters/inbound/TimeGrid.tsx:234:1</code></p>
     <p>Maps desktop arrow keys to the platform-neutral interval navigation directions.</p>
 </article>
     </section>
