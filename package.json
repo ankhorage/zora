@@ -146,11 +146,14 @@
       "default": "./dist/capabilities/index.js"
     },
     "./theme": {
-      "types": "./dist/features/theme/public.d.ts",
       "bun": "./src/features/theme/node.ts",
       "react-native": "./src/features/theme/public.ts",
       "browser": "./src/features/theme/public.ts",
-      "node": "./dist/features/theme/node.js",
+      "node": {
+        "types": "./dist/features/theme/node.d.ts",
+        "default": "./dist/features/theme/node.js"
+      },
+      "types": "./dist/features/theme/public.d.ts",
       "import": "./dist/features/theme/public.js",
       "default": "./dist/features/theme/public.js"
     },

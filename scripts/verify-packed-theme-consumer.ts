@@ -118,6 +118,25 @@ function writeConsumer(consumerRoot: string, tarballPath: string): void {
     )}\n`,
   );
   writeFileSync(
+    join(consumerRoot, 'tsconfig.node-next.json'),
+    `${JSON.stringify(
+      {
+        compilerOptions: {
+          lib: ['esnext'],
+          module: 'NodeNext',
+          moduleResolution: 'NodeNext',
+          noEmit: true,
+          skipLibCheck: false,
+          strict: true,
+          types: [],
+        },
+        include: ['index.mts'],
+      },
+      null,
+      2,
+    )}\n`,
+  );
+  writeFileSync(
     join(consumerRoot, 'index.mts'),
     "import type { HexColor } from '@ankhorage/color-theory';\nimport type { ThemeConfig } from '@ankhorage/contracts';\nimport type { SurfaceContrastDiagnostic } from '@ankhorage/surface';\nimport { compileZoraTheme } from '@ankhorage/zora/theme';\nimport type { ColorPickerProps } from '@ankhorage/zora';\n\ndeclare const color: HexColor;\nconst zoraColor: ColorPickerProps['primaryColor'] = color;\nconst surfaceColor: SurfaceContrastDiagnostic['foreground'] = zoraColor;\nconst canonicalColor: HexColor = surfaceColor;\nconst themeConfig: Partial<ThemeConfig> = {};\n\nvoid [canonicalColor, compileZoraTheme, themeConfig];\n",
   );
@@ -158,6 +177,7 @@ try {
   run(['node', 'acceptance.mjs'], consumerRoot);
   run(['bun', 'acceptance.mjs'], consumerRoot);
   run(['bunx', 'tsc', '--noEmit'], consumerRoot);
+  run(['bunx', 'tsc', '--project', 'tsconfig.node-next.json'], consumerRoot);
   run(['bunx', 'expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'], consumerRoot);
   console.log(
     'Packed ZORA color-boundary consumer Expo TypeScript, Node ESM, Bun, and Metro iOS resolution passed.',
