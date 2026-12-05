@@ -66,6 +66,16 @@ describe('RuntimeAuthoringOverlay', () => {
     expect(readWrappedNode(previewNode).props.accessibilityRole).toBe('none');
   });
 
+  test('keeps the selection boundary out of the rendered node layout contract', async () => {
+    const { createRuntimeAuthoringOverlayAdapter } = await loadOverlay();
+    const args = { isRoot: false, node, rendered: <target /> };
+    const editNode = createRuntimeAuthoringOverlayAdapter({ mode: 'edit' }).wrapNode(args);
+    const previewNode = createRuntimeAuthoringOverlayAdapter({ mode: 'preview' }).wrapNode(args);
+
+    expect(readWrappedNode(editNode).props.style).toEqual({ display: 'contents' });
+    expect(readWrappedNode(previewNode).props.style).toEqual({ display: 'contents' });
+  });
+
   test('selects the hit target only in edit mode', async () => {
     const { createRuntimeAuthoringOverlayAdapter } = await loadOverlay();
     const selected = globalThis as typeof globalThis & {
@@ -103,6 +113,7 @@ function readProvider(element: ReactElement): ReactElement<{
 function readWrappedNode(element: ReactElement): ReactElement<{
   readonly accessibilityRole: string;
   readonly onPress: (event: unknown) => void;
+  readonly style: { readonly display: string };
 }> {
   if (typeof element.type !== 'function') {
     throw new Error('Runtime authoring adapter must wrap each identified node.');
@@ -114,6 +125,7 @@ function readWrappedNode(element: ReactElement): ReactElement<{
   }) as ReactElement<{
     readonly accessibilityRole: string;
     readonly onPress: (event: unknown) => void;
+    readonly style: { readonly display: string };
   }>;
 }
 

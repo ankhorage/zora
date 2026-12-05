@@ -90,5 +90,5 @@ const styles = {
     right: 0,
     top: 0,
   },
-  wrapper: { position: 'relative' as const },
+  wrapper: { display: 'contents' as const },
 };
