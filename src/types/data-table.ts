@@ -89,6 +89,8 @@ export interface DataTableProps<TRow extends object> extends ZoraBaseProps {
   rowKey?: keyof TRow;
   /** Controlled identifiers for rows selected with the optional checkbox column. */
   selectedRowIds?: readonly string[];
+  /** Controlled stable row identity whose activation state is visibly presented. */
+  activeRowId?: string;
   /** Receives the next controlled selection after a row or visible-row toggle. */
   onSelectedRowIdsChange?: (selectedRowIds: readonly string[]) => void;
   /** Emits the serializable controlled selection payload used by AppManifest events. */

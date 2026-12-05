@@ -63,15 +63,19 @@ await mock.module('../../../button/public', () => ({
 }));
 await mock.module('../../../card/public', () => ({
   Card: ({
+    accessibilityLabel,
     actions,
     children,
+    onPress,
     title,
   }: {
+    accessibilityLabel?: string;
     actions?: React.ReactNode;
     children?: React.ReactNode;
+    onPress?: () => void;
     title?: React.ReactNode;
   }) => (
-    <div>
+    <div aria-label={accessibilityLabel} onClick={onPress} role={onPress ? 'button' : undefined}>
       {title}
       {actions}
       {children}
@@ -358,7 +362,7 @@ test('uses desktop stable row ids and the controlled callback in mobile cards', 
       '{"selectedRowIds":["company-acme","company-zora"]}',
     );
 
-    const activation = mounted.host.querySelector<HTMLButtonElement>(
+    const activation = mounted.host.querySelector<HTMLElement>(
       '[aria-label="Activate row company-acme"]',
     );
     activation?.click();
