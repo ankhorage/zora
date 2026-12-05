@@ -38,6 +38,7 @@ await mock.module('@ankhorage/surface', () => ({
   resolveResponsive: <T,>(value: T) => value,
   useResponsiveRuntime: () => ({ breakpoint: undefined }),
   useTheme: () => ({ theme: {} }),
+  View: ({ children }: React.PropsWithChildren) => <>{children}</>,
 }));
 await mock.module('../../../layout/public', () => ({ Divider: () => null }));
 

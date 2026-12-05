@@ -8,10 +8,10 @@ const safeAreaPackage = require('react-native-safe-area-context/package.json') a
   readonly module?: string;
 };
 const safeAreaEntry = join(safeAreaPackageRoot, safeAreaPackage.module ?? 'lib/module/index.js');
+const SURFACE_AUTHORING_CONTROLS_SPECIFIER = '@ankhorage/surface/authoring-controls';
 const SURFACE_WEB_SPECIFIER = '@ankhorage/surface/web';
 const SURFACE_WEB_IMPORTS = [
   '@ankhorage/surface',
-  '@ankhorage/surface/authoring-controls',
   '@ankhorage/surface/bottom-sheet',
   '@ankhorage/surface/color',
   '@ankhorage/surface/theme',
@@ -55,6 +55,9 @@ function createSurfaceWebBoundaryPlugin() {
       >[0],
     ) {
       build.onResolve({ filter: /^@ankhorage\/surface(?:\/.+)?$/ }, (args) => {
+        if (args.path === SURFACE_AUTHORING_CONTROLS_SPECIFIER) {
+          return { external: true, path: SURFACE_AUTHORING_CONTROLS_SPECIFIER };
+        }
         const path = resolveSurfaceWebSpecifier(args.path);
         return path === undefined ? undefined : { path, external: true };
       });

@@ -3,7 +3,7 @@ import React from 'react';
 import { Platform, Text as ReactNativeText, type TextStyle } from 'react-native';
 
 import type { HeadingProps } from '../../../../types/heading';
-import { View } from '../../../layout/public';
+import { View } from '../../../layout/adapters/inbound/View';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
