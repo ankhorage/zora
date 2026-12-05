@@ -158,6 +158,7 @@ try {
   });
   run(['node', 'acceptance.mjs'], consumerRoot);
   run(['bun', 'acceptance.mjs'], consumerRoot);
+  run(['bunx', 'tsc', '--noEmit'], consumerRoot);
   run(['bunx', 'tsc', '--project', 'tsconfig.node-next.json'], consumerRoot);
   run(['bunx', 'expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'], consumerRoot);
   console.log(

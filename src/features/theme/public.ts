@@ -9,9 +9,9 @@ export { compileZoraTheme } from '#zora/theme/application/use-cases/compileZoraT
 export { createZoraThemeConfig } from '#zora/theme/application/use-cases/createZoraThemeConfig';
 export { zoraDefaultTheme } from '#zora/theme/zoraDefaultTheme';
 export type {
+  ZoraColor,
   ZoraComputedTheme,
   ZoraComputedThemeMode,
-  ZoraColor,
   ZoraEmphasis,
   ZoraPaletteColor,
   ZoraStatusColor,
