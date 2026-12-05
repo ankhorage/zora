@@ -8,6 +8,7 @@ const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-theme-consumer-'))
 const skipBuild = process.argv.includes('--skip-build');
 const reactTypesVersion = readDevelopmentDependencyVersion('@types/react');
 const expoVersion = readInstalledPackageVersion('expo');
+const packageDependencies = readPackageDependencies();
 const peerDependencies = readPeerDependencies();
 const typescriptVersion = readDevelopmentDependencyVersion('typescript');
 
@@ -31,6 +32,18 @@ function readInstalledPackageVersion(dependency: string): string {
     throw new Error(`Expected installed ${dependency} package metadata.`);
   }
   return packageJson.version;
+}
+
+/** Read the ZORA package dependencies required at the consumer boundary. */
+function readPackageDependencies(): Readonly<Record<string, string>> {
+  const packageJson = JSON.parse(readFileSync(join(repositoryRoot, 'package.json'), 'utf8')) as {
+    readonly dependencies?: Readonly<Record<string, unknown>>;
+  };
+  const dependencies = packageJson.dependencies;
+  if (!dependencies) throw new Error('Expected declared ZORA package dependencies.');
+  if (Object.values(dependencies).some((version) => typeof version !== 'string'))
+    throw new Error('Expected ZORA package dependency ranges to be strings.');
+  return dependencies as Readonly<Record<string, string>>;
 }
 
 /*** Read the ZORA peer contract required to typecheck its public declarations. */
@@ -62,7 +75,7 @@ function run(
   assert.equal(result.exitCode, 0, `${command.join(' ')} failed:\n${output}`);
 }
 
-/*** Create a strict Expo and Node ESM consumer that uses only ZORA's public theme subpath. */
+/*** Create a strict Expo and Node ESM consumer for ZORA's public color boundaries. */
 function writeConsumer(consumerRoot: string, tarballPath: string): void {
   writeFileSync(
     join(consumerRoot, 'package.json'),
@@ -71,7 +84,12 @@ function writeConsumer(consumerRoot: string, tarballPath: string): void {
         name: 'zora-packed-theme-consumer-acceptance',
         private: true,
         type: 'module',
-        dependencies: { '@ankhorage/zora': `file:${tarballPath}` },
+        dependencies: {
+          '@ankhorage/color-theory': packageDependencies['@ankhorage/color-theory'],
+          '@ankhorage/contracts': packageDependencies['@ankhorage/contracts'],
+          '@ankhorage/surface': packageDependencies['@ankhorage/surface'],
+          '@ankhorage/zora': `file:${tarballPath}`,
+        },
         devDependencies: {
           ...peerDependencies,
           '@types/react': reactTypesVersion,
@@ -100,8 +118,27 @@ function writeConsumer(consumerRoot: string, tarballPath: string): void {
     )}\n`,
   );
   writeFileSync(
+    join(consumerRoot, 'tsconfig.node-next.json'),
+    `${JSON.stringify(
+      {
+        compilerOptions: {
+          lib: ['esnext'],
+          module: 'NodeNext',
+          moduleResolution: 'NodeNext',
+          noEmit: true,
+          skipLibCheck: false,
+          strict: true,
+          types: [],
+        },
+        include: ['index.mts'],
+      },
+      null,
+      2,
+    )}\n`,
+  );
+  writeFileSync(
     join(consumerRoot, 'index.mts'),
-    "import { compileZoraTheme } from '@ankhorage/zora/theme';\nvoid compileZoraTheme;\n",
+    "import type { HexColor } from '@ankhorage/color-theory';\nimport type { ThemeConfig } from '@ankhorage/contracts';\nimport type { SurfaceContrastDiagnostic } from '@ankhorage/surface';\nimport { compileZoraTheme } from '@ankhorage/zora/theme';\nimport type { ColorPickerProps } from '@ankhorage/zora';\n\ndeclare const color: HexColor;\nconst zoraColor: ColorPickerProps['primaryColor'] = color;\nconst surfaceColor: SurfaceContrastDiagnostic['foreground'] = zoraColor;\nconst canonicalColor: HexColor = surfaceColor;\nconst themeConfig: Partial<ThemeConfig> = {};\n\nvoid [canonicalColor, compileZoraTheme, themeConfig];\n",
   );
   writeFileSync(
     join(consumerRoot, 'acceptance.mjs'),
@@ -140,9 +177,10 @@ try {
   run(['node', 'acceptance.mjs'], consumerRoot);
   run(['bun', 'acceptance.mjs'], consumerRoot);
   run(['bunx', 'tsc', '--noEmit'], consumerRoot);
+  run(['bunx', 'tsc', '--project', 'tsconfig.node-next.json'], consumerRoot);
   run(['bunx', 'expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'], consumerRoot);
   console.log(
-    'Packed ZORA theme consumer Expo TypeScript, Node ESM, Bun, and Metro iOS resolution passed.',
+    'Packed ZORA color-boundary consumer Expo TypeScript, Node ESM, Bun, and Metro iOS resolution passed.',
   );
 } finally {
   rmSync(temporaryRoot, { force: true, recursive: true });

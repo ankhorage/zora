@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.11.0",
+      "value": "v28.12.0",
       "color": "cb3837"
     },
     {
@@ -6593,7 +6593,7 @@
       "path": "src/features/theme/application/use-cases/compileZoraTheme.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/theme.ts"
+        "src/types/themeNode.ts"
       ],
       "exports": [
         "compileZoraTheme"
@@ -6604,7 +6604,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/theme/zoraDefaultTheme.ts",
-        "src/types/theme.ts"
+        "src/types/themeNode.ts"
       ],
       "exports": [
         "createZoraThemeConfig"
@@ -6727,11 +6727,15 @@
         "useZoraTheme",
         "withZoraThemeScope",
         "ZoraBaseProps",
+        "ZoraColor",
         "ZoraComputedTheme",
         "ZoraComputedThemeMode",
         "zoraDefaultTheme",
+        "ZoraEmphasis",
+        "ZoraPaletteColor",
         "ZoraProvider",
         "ZoraProviderProps",
+        "ZoraStatusColor",
         "ZoraTheme",
         "ZoraThemeCompilationDiagnostic",
         "ZoraThemeCompilationDiagnosticCode",
@@ -6809,7 +6813,7 @@
       "path": "src/features/theme/zoraDefaultTheme.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/theme.ts"
+        "src/types/themeNode.ts"
       ],
       "exports": [
         "zoraDefaultTheme"
@@ -10056,7 +10060,9 @@
     {
       "path": "src/types/theme.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/types/themeNode.ts"
+      ],
       "exports": [
         "ZoraColor",
         "ZoraComputedTheme",
@@ -10078,10 +10084,31 @@
       ]
     },
     {
+      "path": "src/types/themeNode.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ZoraComputedTheme",
+        "ZoraComputedThemeMode",
+        "ZoraTheme",
+        "ZoraThemeCompilationDiagnostic",
+        "ZoraThemeCompilationDiagnosticCode",
+        "ZoraThemeCompilationOptions",
+        "ZoraThemeId",
+        "ZoraThemeMode",
+        "ZoraThemeProvenanceEntry",
+        "ZoraThemeSelectionResult",
+        "ZoraThemeSelectionTarget",
+        "ZoraThemeSwatchRole",
+        "ZoraThemeValueOrigin"
+      ]
+    },
+    {
       "path": "src/types/time-grid.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/base.ts"
+        "src/types/base.ts",
+        "src/types/grid-view.ts"
       ],
       "exports": [
         "TimeGridInterval",
@@ -14266,7 +14293,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 25,
+        "line": 31,
         "column": 14
       },
       "exportPaths": [
@@ -19758,6 +19785,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "activeRowId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "columns",
           "kind": "property",
@@ -43260,7 +43294,7 @@
       "modulePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 12,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -43271,10 +43305,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
+          "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  width,\n  zoom,\n}",
+              "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}",
               "type": "TimeGridProps",
               "required": true,
               "description": null
@@ -43298,7 +43332,7 @@
       "modulePath": "src/types/time-grid.ts",
       "sourceLocation": {
         "filePath": "src/types/time-grid.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -43320,7 +43354,7 @@
       "modulePath": "src/types/time-grid.ts",
       "sourceLocation": {
         "filePath": "src/types/time-grid.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -43342,7 +43376,7 @@
       "modulePath": "src/types/time-grid.ts",
       "sourceLocation": {
         "filePath": "src/types/time-grid.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -43355,6 +43389,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "contentHeight",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "contentWidth",
           "kind": "property",
@@ -43440,6 +43481,13 @@
           "description": null
         },
         {
+          "name": "orientation",
+          "kind": "property",
+          "type": "\"horizontal\" | \"vertical\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "overscanPixels",
           "kind": "property",
           "type": "number | undefined",
@@ -43457,6 +43505,13 @@
           "name": "renderLaneLabel",
           "kind": "property",
           "type": "((lane: TimeGridLane) => React.ReactNode) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "renderWorldLayer",
+          "kind": "property",
+          "type": "((layer: GridWorldLayerContext) => React.ReactNode) | undefined",
           "required": false,
           "description": null
         },
@@ -43485,6 +43540,13 @@
           "name": "themeId",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportControls",
+          "kind": "property",
+          "type": "\"visible\" | \"hidden\" | undefined",
           "required": false,
           "description": null
         },
@@ -46602,7 +46664,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 178,
+        "line": 179,
         "column": 14
       },
       "exportPaths": [
@@ -46684,7 +46746,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 538,
+        "line": 547,
         "column": 1
       },
       "exportPaths": [
@@ -46706,7 +46768,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 90,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -47417,10 +47479,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 80,
+        "filePath": "src/types/themeNode.ts",
+        "line": 61,
         "column": 1
       },
       "exportPaths": [
@@ -47479,10 +47541,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 71,
+        "filePath": "src/types/themeNode.ts",
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -47574,7 +47636,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 91,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -47596,7 +47658,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 88,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -47732,7 +47794,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 89,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -47751,10 +47813,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 23,
+        "filePath": "src/types/themeNode.ts",
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -47809,10 +47871,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 54,
+        "filePath": "src/types/themeNode.ts",
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -47870,10 +47932,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 51,
+        "filePath": "src/types/themeNode.ts",
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -47892,10 +47954,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 42,
+        "filePath": "src/types/themeNode.ts",
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -47925,10 +47987,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 19,
+        "filePath": "src/types/themeNode.ts",
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -47947,10 +48009,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 21,
+        "filePath": "src/types/themeNode.ts",
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -47969,10 +48031,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 64,
+        "filePath": "src/types/themeNode.ts",
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -48402,10 +48464,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 46,
+        "filePath": "src/types/themeNode.ts",
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -48441,10 +48503,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 34,
+        "filePath": "src/types/themeNode.ts",
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -48499,10 +48561,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 31,
+        "filePath": "src/types/themeNode.ts",
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -48543,10 +48605,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 62,
+        "filePath": "src/types/themeNode.ts",
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -52185,7 +52247,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 25,
+        "line": 31,
         "column": 14
       },
       "exportPaths": [
@@ -54832,6 +54894,12 @@
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "activeRowId",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "columns",
           "type": "readonly DataTableColumn<TRow>[]",
@@ -68890,13 +68958,19 @@
       "modulePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 12,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "contentHeight",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "contentWidth",
           "type": "number",
@@ -68970,6 +69044,13 @@
           "description": null
         },
         {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical' | undefined",
+          "required": false,
+          "defaultValue": "'horizontal'",
+          "description": null
+        },
+        {
           "name": "overscanPixels",
           "type": "number | undefined",
           "required": false,
@@ -68984,6 +69065,12 @@
         {
           "name": "renderLaneLabel",
           "type": "(lane: TimeGridLane) => React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "renderWorldLayer",
+          "type": "(layer: GridWorldLayerContext) => React.ReactNode | undefined",
           "required": false,
           "description": null
         },
@@ -69009,6 +69096,12 @@
         {
           "name": "themeId",
           "type": "ZoraThemeId | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportControls",
+          "type": "'hidden' | 'visible' | undefined",
           "required": false,
           "description": null
         },
@@ -71269,7 +71362,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 28,
+        "line": 34,
         "column": 1
       }
     },
@@ -71280,7 +71373,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 166,
+        "line": 172,
         "column": 1
       }
     },
@@ -71291,7 +71384,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 283,
+        "line": 289,
+        "column": 1
+      }
+    },
+    {
+      "name": "CalendarTimeGridGeometry",
+      "description": "Draws the fixed Calendar time axis, weekday headers, and hourly world geometry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 385,
         "column": 1
       }
     },
@@ -71302,7 +71406,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 330,
+        "line": 471,
         "column": 1
       }
     },
@@ -71313,7 +71417,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 339,
+        "line": 480,
         "column": 1
       }
     },
@@ -71324,7 +71428,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 345,
+        "line": 486,
         "column": 1
       }
     },
@@ -71335,7 +71439,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 359,
+        "line": 500,
         "column": 1
       }
     },
@@ -71346,7 +71450,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 387,
+        "line": 528,
         "column": 1
       }
     },
@@ -71357,7 +71461,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 405,
+        "line": 546,
         "column": 1
       }
     },
@@ -71368,7 +71472,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 410,
+        "line": 551,
         "column": 1
       }
     },
@@ -71379,7 +71483,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 420,
+        "line": 561,
         "column": 1
       }
     },
@@ -71390,7 +71494,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 442,
+        "line": 583,
         "column": 1
       }
     },
@@ -71401,7 +71505,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 448,
+        "line": 589,
         "column": 1
       }
     },
@@ -71412,7 +71516,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 458,
+        "line": 599,
         "column": 1
       }
     },
@@ -71423,7 +71527,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 467,
+        "line": 608,
         "column": 1
       }
     },
@@ -71434,7 +71538,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 471,
+        "line": 612,
         "column": 1
       }
     },
@@ -71445,7 +71549,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 478,
+        "line": 619,
         "column": 1
       }
     },
@@ -71456,7 +71560,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 482,
+        "line": 623,
         "column": 1
       }
     },
@@ -71467,7 +71571,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 486,
+        "line": 627,
         "column": 1
       }
     },
@@ -71478,7 +71582,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 490,
+        "line": 631,
         "column": 1
       }
     },
@@ -71489,7 +71593,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 494,
+        "line": 635,
         "column": 1
       }
     },
@@ -71500,7 +71604,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 503,
+        "line": 644,
+        "column": 1
+      }
+    },
+    {
+      "name": "getBrowserViewportWidth",
+      "description": "Reads the browser viewport only when native layout measurement is not yet available.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 648,
         "column": 1
       }
     },
@@ -71511,7 +71626,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 507,
+        "line": 657,
         "column": 1
       }
     },
@@ -73227,7 +73342,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 175,
+        "line": 181,
         "column": 1
       }
     },
@@ -73238,7 +73353,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 188,
+        "line": 194,
         "column": 1
       }
     },
@@ -73249,7 +73364,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 199,
+        "line": 205,
         "column": 1
       }
     },
@@ -73260,7 +73375,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 214,
+        "line": 220,
         "column": 1
       }
     },
@@ -73271,7 +73386,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 221,
+        "line": 227,
         "column": 1
       }
     },
@@ -73282,7 +73397,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 232,
+        "line": 238,
         "column": 1
       }
     },
@@ -73293,7 +73408,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 244,
+        "line": 250,
         "column": 1
       }
     },
@@ -73304,7 +73419,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 254,
+        "line": 260,
         "column": 1
       }
     },
@@ -73315,7 +73430,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 270,
+        "line": 276,
         "column": 1
       }
     },
@@ -73326,7 +73441,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 308,
+        "line": 314,
         "column": 1
       }
     },
@@ -73337,7 +73452,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 393,
+        "line": 399,
         "column": 1
       }
     },
@@ -73348,7 +73463,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 525,
+        "line": 546,
         "column": 1
       }
     },
@@ -73359,7 +73474,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 624,
+        "line": 639,
         "column": 1
       }
     },
@@ -79585,7 +79700,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 12,
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "createVerticalPlacements",
+      "description": "Maps date lanes and time intervals into a conventional vertical-time world.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
+        "line": 205,
         "column": 1
       }
     },
@@ -79596,7 +79722,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 191,
+        "line": 234,
         "column": 1
       }
     },
@@ -82206,8 +82332,18 @@
         "sourcePath": "src/types/theme-mode-toggle.ts"
       },
       {
+        "fromPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
+        "sourcePath": "src/types/theme.ts"
+      },
+      {
         "fromPath": "src/types/time-grid.ts",
         "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/time-grid.ts"
+      },
+      {
+        "fromPath": "src/types/time-grid.ts",
+        "toPath": "src/types/grid-view.ts",
         "sourcePath": "src/types/time-grid.ts"
       },
       {
@@ -85367,7 +85503,7 @@
       },
       {
         "fromPath": "src/features/theme/node.ts",
-        "toPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
         "sourcePath": "src/features/theme/node.ts"
       },
       {
@@ -85432,7 +85568,7 @@
       },
       {
         "fromPath": "src/features/theme/zoraDefaultTheme.ts",
-        "toPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
         "sourcePath": "src/features/theme/zoraDefaultTheme.ts"
       },
       {
@@ -90107,7 +90243,7 @@
       },
       {
         "fromPath": "src/features/theme/application/use-cases/compileZoraTheme.ts",
-        "toPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
         "sourcePath": "src/features/theme/application/use-cases/compileZoraTheme.ts"
       },
       {
@@ -90117,7 +90253,7 @@
       },
       {
         "fromPath": "src/features/theme/application/use-cases/createZoraThemeConfig.ts",
-        "toPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
         "sourcePath": "src/features/theme/application/use-cases/createZoraThemeConfig.ts"
       },
       {
@@ -94683,26 +94819,44 @@
       },
       {
         "fromSymbol": "CalendarTimeView",
+        "toSymbol": "useWindowDimensions",
+        "callExpression": "useWindowDimensions",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toSymbol": "createWeek",
         "callExpression": "createWeek",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
         "fromSymbol": "CalendarTimeView",
+        "toSymbol": "getBrowserViewportWidth",
+        "callExpression": "getBrowserViewportWidth",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toSymbol": "createTimeGridIntervals",
         "callExpression": "createTimeGridIntervals",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "formatDayLabel",
-        "callExpression": "formatDayLabel",
+        "toSymbol": "setMeasuredWidth",
+        "callExpression": "setMeasuredWidth",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
         "fromSymbol": "CalendarTimeView",
         "toSymbol": "withTestId",
         "callExpression": "withTestId",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "formatDayLabel",
+        "callExpression": "formatDayLabel",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -95625,14 +95779,14 @@
       },
       {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "renderTableCell",
-        "callExpression": "renderTableCell",
+        "toSymbol": "onRowActivate",
+        "callExpression": "onRowActivate",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "onRowActivate",
-        "callExpression": "onRowActivate",
+        "toSymbol": "renderTableCell",
+        "callExpression": "renderTableCell",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -98607,14 +98761,26 @@
       },
       {
         "fromSymbol": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "toSymbol": "resolveTimeGridVisibleIntervals",
-        "callExpression": "resolveTimeGridVisibleIntervals",
+        "toSymbol": "createVerticalPlacements",
+        "callExpression": "createVerticalPlacements",
         "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
       },
       {
         "fromSymbol": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
         "toSymbol": "getLaneIntervalPlacement",
         "callExpression": "getLaneIntervalPlacement",
+        "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
+        "toSymbol": "getVisibleGridItems",
+        "callExpression": "getVisibleGridItems",
+        "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
+        "toSymbol": "resolveTimeGridVisibleIntervals",
+        "callExpression": "resolveTimeGridVisibleIntervals",
         "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
       },
       {
@@ -106561,6 +106727,11 @@
       },
       {
         "fromSymbol": "TimeGridProps",
+        "toType": "GridWorldLayerContext",
+        "sourcePath": "src/types/time-grid.ts"
+      },
+      {
+        "fromSymbol": "TimeGridProps",
         "toType": "InteractionPolicy",
         "sourcePath": "src/types/time-grid.ts"
       },
@@ -107167,112 +107338,112 @@
       {
         "fromSymbol": "ZoraComputedTheme",
         "toType": "ThemeConfig",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedTheme",
         "toType": "ZoraComputedThemeMode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedTheme",
         "toType": "ZoraThemeCompilationDiagnostic",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedTheme",
         "toType": "ZoraThemeProvenanceEntry",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "GeneratedThemeModeColors",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "SurfaceTheme",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "ZoraThemeCompilationDiagnostic",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "ZoraThemeMode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "ZoraThemeProvenanceEntry",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "ZoraThemeSelectionResult",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationDiagnostic",
         "toType": "ZoraThemeCompilationDiagnosticCode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationDiagnostic",
         "toType": "ZoraThemeMode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationOptions",
         "toType": "Partial",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationOptions",
         "toType": "ZoraThemeMode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationOptions",
         "toType": "ZoraThemeSelectionTarget",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeProvenanceEntry",
         "toType": "ZoraThemeValueOrigin",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionResult",
         "toType": "ColorSwatchSelectionResult",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionResult",
         "toType": "ZoraThemeSelectionTarget",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionTarget",
         "toType": "ColorContrastContext",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionTarget",
         "toType": "ColorSelectionTarget",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionTarget",
         "toType": "ColorSwatchTiePolicy",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionTarget",
         "toType": "GeneratedThemeSwatches",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       }
     ],
     "componentComposition": [
@@ -107555,7 +107726,7 @@
       {
         "fromComponent": "TimeGrid",
         "toComponent": "GridView",
-        "jsxElement": "<GridView\n        contentHeight={contentHeight}\n        contentWidth={contentWidth}\n        focusedItemId={focusedIntervalId}\n        height={height}\n        interactionPolicy={interactionPolicy}\n        items={gridItems}\n        onViewportChange={handleViewportChange}\n        onVisibleItemIdsChange={onVisibleIntervalIdsChange}\n        overscanPixels={overscanPixels}\n        renderItem={(placement) => {\n          const interval = intervalById.get(placement.id);\n          if (!interval) return null;\n          const selected = selectedIds.has(interval.id);\n          return (\n            <TimeGridKeyboardProxy\n              onKeyDown={(key) => {\n                const direction = resolveKeyboardDirection(key);\n                const nextId =\n                  direction === undefined ? undefined : resolveNextFocusId(interval.id, direction);\n                if (!nextId) return false;\n                onFocusedIntervalIdChange?.(nextId);\n                return true;\n              }}\n            >\n              <Pressable\n                accessibilityLabel={`Interval ${interval.id}`}\n                accessibilityRole=\"button\"\n                disabled={interactionPolicy === 'passive'}\n                onPress={() => {\n                  onFocusedIntervalIdChange?.(interval.id);\n                  onIntervalPress?.(interval);\n                }}\n                style={{ flex: 1 }}\n                testID={testID === undefined ? undefined : `${testID}-interval-${interval.id}`}\n              >\n                {renderInterval(interval, selected)}\n              </Pressable>\n            </TimeGridKeyboardProxy>\n          );\n        }}\n        revealPaddingPixels={revealPaddingPixels}\n        testID={testID === undefined ? undefined : `${testID}-viewport`}\n        width={width}\n        zoom={zoom}\n      />",
+        "jsxElement": "<GridView\n        contentHeight={contentHeight}\n        contentWidth={resolvedContentWidth}\n        focusedItemId={focusedIntervalId}\n        height={height}\n        interactionPolicy={interactionPolicy}\n        items={gridItems}\n        onViewportChange={handleViewportChange}\n        onVisibleItemIdsChange={onVisibleIntervalIdsChange}\n        overscanPixels={overscanPixels}\n        renderItem={(placement) => {\n          const interval = intervalById.get(placement.id);\n          if (!interval) return null;\n          const selected = selectedIds.has(interval.id);\n          return (\n            <TimeGridKeyboardProxy\n              onKeyDown={(key) => {\n                const direction = resolveKeyboardDirection(key);\n                const nextId =\n                  direction === undefined ? undefined : resolveNextFocusId(interval.id, direction);\n                if (!nextId) return false;\n                onFocusedIntervalIdChange?.(nextId);\n                return true;\n              }}\n            >\n              <Pressable\n                accessibilityLabel={`Interval ${interval.id}`}\n                accessibilityRole=\"button\"\n                disabled={interactionPolicy === 'passive'}\n                onPress={() => {\n                  onFocusedIntervalIdChange?.(interval.id);\n                  onIntervalPress?.(interval);\n                }}\n                style={{ flex: 1 }}\n                testID={testID === undefined ? undefined : `${testID}-interval-${interval.id}`}\n              >\n                {renderInterval(interval, selected)}\n              </Pressable>\n            </TimeGridKeyboardProxy>\n          );\n        }}\n        revealPaddingPixels={revealPaddingPixels}\n        renderWorldLayer={renderWorldLayer}\n        testID={testID === undefined ? undefined : `${testID}-viewport`}\n        viewportControls={viewportControls}\n        width={width}\n        zoom={zoom}\n      />",
         "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
       },
       {

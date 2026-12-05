@@ -12,7 +12,7 @@ import type {
   ZoraThemeProvenanceEntry,
   ZoraThemeSelectionResult,
   ZoraThemeSelectionTarget,
-} from '#zora/types/theme';
+} from '#zora/types/themeNode';
 
 const CONTRACTS_OWNER = '@ankhorage/contracts';
 const COLOR_THEORY_OWNER = '@ankhorage/color-theory';

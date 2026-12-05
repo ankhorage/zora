@@ -1,5 +1,6 @@
 import type { GridRectItem } from '@ankhorage/grid-view';
 import React from 'react';
+import { useWindowDimensions, View as NativeView } from 'react-native';
 
 import type { CalendarProps, CalendarView } from '../../../../types/calendar';
 import type {
@@ -20,6 +21,11 @@ import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 6;
 const MINUTES_PER_DAY = 24 * 60;
+const TIME_AXIS_WIDTH = 56;
+const TIME_GRID_HEADER_HEIGHT = 36;
+const MINIMUM_DAY_WIDTH = 96;
+const MINIMUM_TIME_GRID_HEIGHT = 360;
+const MAXIMUM_TIME_GRID_HEIGHT = 720;
 
 /*** Renders controlled month, week, and day Calendar views through GridView and TimeGrid. */
 export const Calendar = withZoraThemeScope(CalendarInner);
@@ -301,28 +307,163 @@ function CalendarTimeView({
   readonly view: Exclude<CalendarView, 'month'>;
   readonly weekStartsOn: number;
 }) {
-  const dates = view === 'day' ? [displayedDate] : createWeek(displayedDate, weekStartsOn);
-  const eventById = new Map(events.map((event) => [event.id, event]));
+  const { height: windowHeight, width: windowWidth } = useWindowDimensions();
+  const [measuredWidth, setMeasuredWidth] = React.useState(0);
+  const dates = React.useMemo(
+    () => (view === 'day' ? [displayedDate] : createWeek(displayedDate, weekStartsOn)),
+    [displayedDate, view, weekStartsOn],
+  );
+  const width = measuredWidth || windowWidth || getBrowserViewportWidth();
+  const contentWidth = Math.max(width, TIME_AXIS_WIDTH + dates.length * MINIMUM_DAY_WIDTH);
+  const dayWidth = (contentWidth - TIME_AXIS_WIDTH) / dates.length;
+  const height = Math.max(
+    MINIMUM_TIME_GRID_HEIGHT,
+    Math.min(MAXIMUM_TIME_GRID_HEIGHT, windowHeight - 180),
+  );
+  const intervals = React.useMemo(
+    () => createTimeGridIntervals(events, dates, timeZone),
+    [dates, events, timeZone],
+  );
+  const eventByIntervalId = React.useMemo(
+    () =>
+      new Map(
+        intervals.flatMap((interval) => {
+          const event = events.find((candidate) => interval.id.endsWith(`:${candidate.id}`));
+          return event ? [[interval.id, event] as const] : [];
+        }),
+      ),
+    [events, intervals],
+  );
   return (
-    <TimeGrid
-      contentWidth={MINUTES_PER_DAY}
-      height={Math.min(56 * dates.length, 336)}
-      interactionPolicy={interactionPolicy}
-      intervals={createTimeGridIntervals(events, dates, timeZone)}
-      lanes={dates.map((date) => ({ height: 56, id: formatCalendarDate(date) }))}
-      onIntervalPress={(interval) => activateEvent(interval.id)}
-      overscanPixels={0}
-      renderInterval={(interval) => (
-        <Text variant="caption">{eventById.get(interval.id)?.title}</Text>
-      )}
-      renderLaneLabel={(lane) => (
-        <Text variant="caption">
-          {formatDayLabel(parseCalendarDate(lane.id) ?? displayedDate, locale)}
-        </Text>
-      )}
+    <NativeView
+      onLayout={(event) => setMeasuredWidth(event.nativeEvent.layout.width)}
+      style={{ height, width: '100%' }}
       testID={withTestId(testID, view)}
-      width={320}
-    />
+    >
+      {width > 0 ? (
+        <TimeGrid
+          contentHeight={TIME_GRID_HEADER_HEIGHT + MINUTES_PER_DAY}
+          contentWidth={contentWidth}
+          height={height}
+          interactionPolicy={interactionPolicy}
+          intervals={intervals}
+          lanes={[
+            { height: TIME_AXIS_WIDTH, id: 'time-axis' },
+            ...dates.map((date) => ({ height: dayWidth, id: formatCalendarDate(date) })),
+          ]}
+          onIntervalPress={(interval) => {
+            const event = eventByIntervalId.get(interval.id);
+            if (event) activateEvent(event.id);
+          }}
+          orientation="vertical"
+          overscanPixels={0}
+          renderInterval={(interval) => (
+            <View bg="subtle" borderColor="primary" borderWidth={1} gap="xxs" p="xs" radius="s">
+              <Text numberOfLines={1} variant="caption" weight="semiBold">
+                {eventByIntervalId.get(interval.id)?.title}
+              </Text>
+            </View>
+          )}
+          renderWorldLayer={(layer) => (
+            <CalendarTimeGridGeometry
+              dates={dates}
+              dayWidth={dayWidth}
+              layer={layer}
+              locale={locale}
+            />
+          )}
+          testID={withTestId(testID, `${view}-grid`)}
+          viewportControls="hidden"
+          width={width}
+        />
+      ) : null}
+    </NativeView>
+  );
+}
+
+/*** Draws the fixed Calendar time axis, weekday headers, and hourly world geometry. */
+function CalendarTimeGridGeometry({
+  dates,
+  dayWidth,
+  layer,
+  locale,
+}: {
+  readonly dates: readonly Date[];
+  readonly dayWidth: number;
+  readonly layer: {
+    readonly origin: { readonly x: number; readonly y: number };
+    readonly pixelsPerUnitX: number;
+    readonly pixelsPerUnitY: number;
+    readonly width: number;
+    readonly height: number;
+  };
+  readonly locale: string | undefined;
+}) {
+  const hourFormatter = new Intl.DateTimeFormat(locale, { hour: 'numeric' });
+  return (
+    <NativeView pointerEvents="none" style={{ height: layer.height, width: layer.width }}>
+      {dates.map((date, index) => (
+        <React.Fragment key={formatCalendarDate(date)}>
+          <NativeView
+            style={{
+              borderLeftWidth: 1,
+              height: layer.height - layer.origin.y,
+              left: layer.origin.x + (TIME_AXIS_WIDTH + index * dayWidth) * layer.pixelsPerUnitX,
+              position: 'absolute',
+              top: layer.origin.y,
+              width: dayWidth * layer.pixelsPerUnitX,
+            }}
+          >
+            <Text align="center" variant="caption" weight="semiBold">
+              {formatDayLabel(date, locale)}
+            </Text>
+          </NativeView>
+          {index === dates.length - 1 ? (
+            <NativeView
+              style={{
+                borderLeftWidth: 1,
+                height: layer.height - layer.origin.y,
+                left:
+                  layer.origin.x +
+                  (TIME_AXIS_WIDTH + (index + 1) * dayWidth) * layer.pixelsPerUnitX,
+                position: 'absolute',
+                top: layer.origin.y,
+              }}
+            />
+          ) : null}
+        </React.Fragment>
+      ))}
+      {Array.from({ length: 25 }, (_, hour) => {
+        const top = layer.origin.y + (TIME_GRID_HEADER_HEIGHT + hour * 60) * layer.pixelsPerUnitY;
+        return (
+          <React.Fragment key={hour}>
+            <NativeView
+              style={{
+                borderTopWidth: 1,
+                left: layer.origin.x + TIME_AXIS_WIDTH * layer.pixelsPerUnitX,
+                position: 'absolute',
+                top,
+                width: layer.width - TIME_AXIS_WIDTH * layer.pixelsPerUnitX,
+              }}
+            />
+            {hour < 24 ? (
+              <Text
+                align="right"
+                style={{
+                  left: layer.origin.x,
+                  position: 'absolute',
+                  top,
+                  width: TIME_AXIS_WIDTH * layer.pixelsPerUnitX - 6,
+                }}
+                variant="caption"
+              >
+                {hourFormatter.format(new Date(2023, 0, 1, hour))}
+              </Text>
+            ) : null}
+          </React.Fragment>
+        );
+      })}
+    </NativeView>
   );
 }
 
@@ -374,9 +515,9 @@ function createTimeGridIntervals(
       return [
         {
           extent: Math.max(1, endMinute - startMinute),
-          id: event.id,
+          id: `${dateId}:${event.id}`,
           laneId: dateId,
-          start: startMinute,
+          start: TIME_GRID_HEADER_HEIGHT + startMinute,
         },
       ];
     }),
@@ -502,6 +643,15 @@ function formatViewLabel(value: Date, locale: string | undefined, view: Calendar
 /*** Formats a compact lane label for day and week views. */
 function formatDayLabel(value: Date, locale: string | undefined): string {
   return new Intl.DateTimeFormat(locale, { day: 'numeric', weekday: 'short' }).format(value);
+}
+/*** Reads the browser viewport only when native layout measurement is not yet available. */
+function getBrowserViewportWidth(): number {
+  const browserWindow = Reflect.get(globalThis, 'window');
+  return typeof browserWindow === 'object' &&
+    'innerWidth' in browserWindow &&
+    typeof browserWindow.innerWidth === 'number'
+    ? Math.max(0, browserWindow.innerWidth)
+    : 0;
 }
 /*** Resolves a test identifier suffix only when a test root is provided. */
 function withTestId(testID: string | undefined, suffix: string): string | undefined {

@@ -1,7 +1,7 @@
 {
   "name": "@ankhorage/zora",
   "type": "module",
-  "version": "28.11.0",
+  "version": "28.12.0",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "homepage": "https://github.com/ankhorage/zora#readme",
   "bugs": {
@@ -43,14 +43,14 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/color-theory": "^0.3.4",
-    "@ankhorage/contracts": "^28.1.0",
+    "@ankhorage/color-theory": "^0.4.0",
+    "@ankhorage/contracts": "^28.1.1",
     "@ankhorage/game": "^0.1.4",
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/reader": "^0.1.4",
     "@ankhorage/runtime": "^5.8.4",
-    "@ankhorage/surface": "^9.8.12",
+    "@ankhorage/surface": "^9.8.14",
     "@ankhorage/utility": "^1.11.0",
     "expo-asset": "~57.0.21",
     "expo-audio": "~57.0.5",
@@ -146,11 +146,14 @@
       "default": "./dist/capabilities/index.js"
     },
     "./theme": {
-      "types": "./dist/features/theme/public.d.ts",
       "bun": "./src/features/theme/node.ts",
       "react-native": "./src/features/theme/public.ts",
       "browser": "./src/features/theme/public.ts",
-      "node": "./dist/features/theme/node.js",
+      "node": {
+        "types": "./dist/features/theme/node.d.ts",
+        "default": "./dist/features/theme/node.js"
+      },
+      "types": "./dist/features/theme/public.d.ts",
       "import": "./dist/features/theme/public.js",
       "default": "./dist/features/theme/public.js"
     },

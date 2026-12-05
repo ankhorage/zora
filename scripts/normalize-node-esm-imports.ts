@@ -14,32 +14,37 @@ type Replacement = Readonly<{
 
 /*** Normalize emitted relative module specifiers for Node's strict ESM resolver. */
 async function normalizeNodeEsmImports(): Promise<void> {
-  const emittedFiles = (await Promise.all(emittedRoots.map(collectJavaScriptFiles))).flat();
-  await Promise.all(emittedFiles.map(normalizeJavaScriptFile));
+  const emittedFiles = (await Promise.all(emittedRoots.map(collectEmittedModuleFiles))).flat();
+  await Promise.all(emittedFiles.map(normalizeEmittedModuleFile));
 }
 
-/*** Recursively collect JavaScript modules from one emitted package directory. */
-async function collectJavaScriptFiles(directory: string): Promise<readonly string[]> {
+/*** Recursively collect emitted JavaScript and declaration modules from one package directory. */
+async function collectEmittedModuleFiles(directory: string): Promise<readonly string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
   const paths = await Promise.all(
     entries.map(async (entry) => {
       const path = join(directory, entry.name);
-      if (entry.isDirectory()) return collectJavaScriptFiles(path);
-      return entry.isFile() && extname(entry.name) === '.js' ? [path] : [];
+      if (entry.isDirectory()) return collectEmittedModuleFiles(path);
+      return entry.isFile() && isEmittedModuleFile(entry.name) ? [path] : [];
     }),
   );
   return paths.flat();
 }
 
+/*** Return whether a generated package artifact can contain module specifiers. */
+function isEmittedModuleFile(filename: string): boolean {
+  return filename.endsWith('.js') || filename.endsWith('.d.ts');
+}
+
 /*** Rewrite every emitted relative module specifier to an explicit JavaScript target. */
-async function normalizeJavaScriptFile(path: string): Promise<void> {
+async function normalizeEmittedModuleFile(path: string): Promise<void> {
   const contents = await readFile(path, 'utf8');
   const sourceFile = ts.createSourceFile(
     path,
     contents,
     ts.ScriptTarget.Latest,
     true,
-    ts.ScriptKind.JS,
+    path.endsWith('.d.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS,
   );
   const replacements = await collectSpecifierReplacements(path, sourceFile);
   if (replacements.length === 0) return;
@@ -109,15 +114,27 @@ async function resolveNodeEsmSpecifier(emittedPath: string, specifier: string): 
   ) {
     return specifier;
   }
-  const fileTarget = `${resolve(dirname(emittedPath), specifier)}.js`;
-  if (await pathExists(fileTarget)) return `${specifier}.js`;
+  const resolvedSpecifier = resolve(dirname(emittedPath), specifier);
+  const fileTarget = `${resolvedSpecifier}.js`;
+  if (
+    (await pathExists(fileTarget)) ||
+    (emittedPath.endsWith('.d.ts') && (await pathExists(`${resolvedSpecifier}.d.ts`)))
+  ) {
+    return `${specifier}.js`;
+  }
   if (extname(specifier) !== '') {
     throw new Error(
       `Cannot resolve emitted relative module specifier ${specifier} from ${emittedPath}.`,
     );
   }
-  const indexTarget = join(resolve(dirname(emittedPath), specifier), 'index.js');
-  if (await pathExists(indexTarget)) return `${specifier}/index.js`;
+  const indexTarget = join(resolvedSpecifier, 'index.js');
+  if (
+    (await pathExists(indexTarget)) ||
+    (emittedPath.endsWith('.d.ts') && (await pathExists(join(resolvedSpecifier, 'index.d.ts'))))
+  ) {
+    return `${specifier}/index.js`;
+  }
+  if (emittedPath.endsWith('.d.ts')) return specifier;
   throw new Error(
     `Cannot resolve emitted relative module specifier ${specifier} from ${emittedPath}.`,
   );

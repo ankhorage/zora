@@ -4081,7 +4081,7 @@
     "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
     "sourceLocation": {
       "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-      "line": 25,
+      "line": 31,
       "column": 14
     },
     "exportPaths": [
@@ -9573,6 +9573,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "activeRowId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "columns",
         "kind": "property",
@@ -33075,7 +33082,7 @@
     "modulePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
     "sourceLocation": {
       "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-      "line": 12,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -33086,10 +33093,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
+        "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  width,\n  zoom,\n}",
+            "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}",
             "type": "TimeGridProps",
             "required": true,
             "description": null
@@ -33113,7 +33120,7 @@
     "modulePath": "src/types/time-grid.ts",
     "sourceLocation": {
       "filePath": "src/types/time-grid.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -33135,7 +33142,7 @@
     "modulePath": "src/types/time-grid.ts",
     "sourceLocation": {
       "filePath": "src/types/time-grid.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -33157,7 +33164,7 @@
     "modulePath": "src/types/time-grid.ts",
     "sourceLocation": {
       "filePath": "src/types/time-grid.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -33170,6 +33177,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "contentHeight",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "contentWidth",
         "kind": "property",
@@ -33255,6 +33269,13 @@
         "description": null
       },
       {
+        "name": "orientation",
+        "kind": "property",
+        "type": "\"horizontal\" | \"vertical\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "overscanPixels",
         "kind": "property",
         "type": "number | undefined",
@@ -33272,6 +33293,13 @@
         "name": "renderLaneLabel",
         "kind": "property",
         "type": "((lane: TimeGridLane) => React.ReactNode) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "renderWorldLayer",
+        "kind": "property",
+        "type": "((layer: GridWorldLayerContext) => React.ReactNode) | undefined",
         "required": false,
         "description": null
       },
@@ -33300,6 +33328,13 @@
         "name": "themeId",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "viewportControls",
+        "kind": "property",
+        "type": "\"visible\" | \"hidden\" | undefined",
         "required": false,
         "description": null
       },
@@ -36417,7 +36452,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 178,
+      "line": 179,
       "column": 14
     },
     "exportPaths": [
@@ -36499,7 +36534,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 538,
+      "line": 547,
       "column": 1
     },
     "exportPaths": [
@@ -36521,7 +36556,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 90,
+      "line": 42,
       "column": 1
     },
     "exportPaths": [
@@ -37232,10 +37267,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 80,
+      "filePath": "src/types/themeNode.ts",
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -37294,10 +37329,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 71,
+      "filePath": "src/types/themeNode.ts",
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -37389,7 +37424,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 91,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -37411,7 +37446,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 88,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -37547,7 +37582,7 @@
     "modulePath": "src/types/theme.ts",
     "sourceLocation": {
       "filePath": "src/types/theme.ts",
-      "line": 89,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -37566,10 +37601,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 23,
+      "filePath": "src/types/themeNode.ts",
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -37624,10 +37659,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 54,
+      "filePath": "src/types/themeNode.ts",
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -37685,10 +37720,10 @@
     "see": [],
     "security": [],
     "kind": "unknown",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 51,
+      "filePath": "src/types/themeNode.ts",
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -37707,10 +37742,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 42,
+      "filePath": "src/types/themeNode.ts",
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -37740,10 +37775,10 @@
     "see": [],
     "security": [],
     "kind": "unknown",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 19,
+      "filePath": "src/types/themeNode.ts",
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -37762,10 +37797,10 @@
     "see": [],
     "security": [],
     "kind": "unknown",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 21,
+      "filePath": "src/types/themeNode.ts",
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -37784,10 +37819,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 64,
+      "filePath": "src/types/themeNode.ts",
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -38217,10 +38252,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 46,
+      "filePath": "src/types/themeNode.ts",
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -38256,10 +38291,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 34,
+      "filePath": "src/types/themeNode.ts",
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -38314,10 +38349,10 @@
     "see": [],
     "security": [],
     "kind": "unknown",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 31,
+      "filePath": "src/types/themeNode.ts",
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -38358,10 +38393,10 @@
     "see": [],
     "security": [],
     "kind": "unknown",
-    "modulePath": "src/types/theme.ts",
+    "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
-      "filePath": "src/types/theme.ts",
-      "line": 62,
+      "filePath": "src/types/themeNode.ts",
+      "line": 46,
       "column": 1
     },
     "exportPaths": [

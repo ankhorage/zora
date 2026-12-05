@@ -981,7 +981,7 @@ Source: `src/types/button.ts:10:1`
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:25:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:31:14`
 
 Renders controlled month, week, and day Calendar views through GridView and TimeGrid.
 
@@ -2416,6 +2416,7 @@ Source: `src/types/data-table.ts:85:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| activeRowId | property | `string \| undefined` | no |  |
 | columns | property | `readonly DataTableColumn<TRow>[]` | yes |  |
 | density | property | `DataTableDensity \| undefined` | no |  |
 | emptyDescription | property | `React.ReactNode` | no |  |
@@ -7894,13 +7895,14 @@ Source: `src/types/grid-view.ts:69:1`
 
 Kind: `function`
 Module: `src/features/time-grid/adapters/inbound/TimeGrid.tsx`
-Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:12:1`
+Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:17:1`
 
 Presents virtualized variable-height interval lanes through ZORA's shared GridView renderer.
 
 ### Signatures
 
 - `({
+  contentHeight: requestedContentHeight,
   contentWidth,
   focusedIntervalId,
   height,
@@ -7911,16 +7913,20 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   onIntervalPress,
   onViewportChange,
   onVisibleIntervalIdsChange,
+  orientation = 'horizontal',
   overscanPixels,
   renderInterval,
   renderLaneLabel,
+  renderWorldLayer,
   revealPaddingPixels,
   selectedIntervalIds = [],
   testID,
+  viewportControls,
   width,
   zoom,
 }: TimeGridProps) => React.JSX.Element`
   - {
+  contentHeight: requestedContentHeight,
   contentWidth,
   focusedIntervalId,
   height,
@@ -7931,12 +7937,15 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   onIntervalPress,
   onViewportChange,
   onVisibleIntervalIdsChange,
+  orientation = 'horizontal',
   overscanPixels,
   renderInterval,
   renderLaneLabel,
+  renderWorldLayer,
   revealPaddingPixels,
   selectedIntervalIds = [],
   testID,
+  viewportControls,
   width,
   zoom,
 }: `TimeGridProps`
@@ -7946,24 +7955,25 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
 
 Kind: `unknown`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:10:1`
+Source: `src/types/time-grid.ts:11:1`
 
 ## TimeGridLane
 
 Kind: `unknown`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:7:1`
+Source: `src/types/time-grid.ts:8:1`
 
 ## TimeGridProps
 
 Kind: `type`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:16:1`
+Source: `src/types/time-grid.ts:17:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| contentHeight | property | `number \| undefined` | no |  |
 | contentWidth | property | `number` | yes |  |
 | focusedIntervalId | property | `string \| undefined` | no |  |
 | height | property | `number` | yes |  |
@@ -7976,13 +7986,16 @@ Source: `src/types/time-grid.ts:16:1`
 | onIntervalPress | property | `((interval: TimeGridInterval) => void) \| undefined` | no |  |
 | onViewportChange | property | `((viewport: GridViewport) => void) \| undefined` | no |  |
 | onVisibleIntervalIdsChange | property | `((ids: readonly string[]) => void) \| undefined` | no |  |
+| orientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
 | overscanPixels | property | `number \| undefined` | no |  |
 | renderInterval | property | `(interval: TimeGridInterval, selected: boolean) => React.ReactNode` | yes |  |
 | renderLaneLabel | property | `((lane: TimeGridLane) => React.ReactNode) \| undefined` | no |  |
+| renderWorldLayer | property | `((layer: GridWorldLayerContext) => React.ReactNode) \| undefined` | no |  |
 | revealPaddingPixels | property | `number \| undefined` | no |  |
 | selectedIntervalIds | property | `readonly string[] \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+| viewportControls | property | `"visible" \| "hidden" \| undefined` | no |  |
 | width | property | `number` | yes |  |
 | zoom | property | `number \| undefined` | no |  |
 
@@ -8787,7 +8800,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:178:14`
+Source: `src/constants/authoring.ts:179:14`
 
 ## ZoraBaseProps
 
@@ -8809,13 +8822,13 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:538:1`
+Source: `src/features/registry/bindableComponentMeta.ts:547:1`
 
 ## ZoraColor
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:90:1`
+Source: `src/types/theme.ts:42:1`
 
 ## ZoraComponentBlueprint
 
@@ -9008,8 +9021,8 @@ Source: `src/types/authoring.ts:74:1`
 ## ZoraComputedTheme
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:80:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:61:1`
 
 ### Members
 
@@ -9024,8 +9037,8 @@ Source: `src/types/theme.ts:80:1`
 ## ZoraComputedThemeMode
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:71:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:53:1`
 
 ### Members
 
@@ -9048,13 +9061,13 @@ Source: `src/features/theme/zoraDefaultTheme.ts:3:14`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:91:1`
+Source: `src/types/theme.ts:43:1`
 
 ## ZoraPaletteColor
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:88:1`
+Source: `src/types/theme.ts:40:1`
 
 ## ZoraProvider
 
@@ -9108,13 +9121,13 @@ Source: `src/types/provider.ts:9:1`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:89:1`
+Source: `src/types/theme.ts:41:1`
 
 ## ZoraTheme
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:23:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:15:1`
 
 ### Members
 
@@ -9129,8 +9142,8 @@ Source: `src/types/theme.ts:23:1`
 ## ZoraThemeCompilationDiagnostic
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:54:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:39:1`
 
 ### Members
 
@@ -9145,14 +9158,14 @@ Source: `src/types/theme.ts:54:1`
 ## ZoraThemeCompilationDiagnosticCode
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:51:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:37:1`
 
 ## ZoraThemeCompilationOptions
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:42:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:30:1`
 
 ### Members
 
@@ -9163,20 +9176,20 @@ Source: `src/types/theme.ts:42:1`
 ## ZoraThemeId
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:19:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:13:1`
 
 ## ZoraThemeMode
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:21:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:14:1`
 
 ## ZoraThemeProvenanceEntry
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:64:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:47:1`
 
 ### Members
 
@@ -9299,8 +9312,8 @@ Source: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx:11:1`
 ## ZoraThemeSelectionResult
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:46:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:33:1`
 
 ### Members
 
@@ -9312,8 +9325,8 @@ Source: `src/types/theme.ts:46:1`
 ## ZoraThemeSelectionTarget
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:34:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:23:1`
 
 ### Members
 
@@ -9328,8 +9341,8 @@ Source: `src/types/theme.ts:34:1`
 ## ZoraThemeSwatchRole
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:31:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:22:1`
 
 ## ZoraThemeTokenFamily
 
@@ -9340,8 +9353,8 @@ Source: `src/types/theme-recipe.ts:1:1`
 ## ZoraThemeValueOrigin
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:62:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:46:1`
 
 ## ZoraToastCapability
 

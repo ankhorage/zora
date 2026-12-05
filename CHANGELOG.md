@@ -1,5 +1,25 @@
 # Changelog
 
+## 28.12.0
+
+### Minor Changes
+
+- 5630ebf: Enable accessible full-row DataTable activation with independent active-row state.
+
+## 28.11.2
+
+### Patch Changes
+
+- 9cf97bf: Restore strict NodeNext declaration compatibility for the theme entrypoint.
+
+## 28.11.1
+
+### Patch Changes
+
+- 2640384: Align Color Theory, Contracts, and Surface dependencies on their compatible published releases.
+- fe0a067: Allow the existing Progress component in canonical container child metadata.
+- 2ea96cb: Render responsive Calendar day and week time grids with weekday columns, a time axis, and event cards.
+
 ## 28.11.0
 
 ### Minor Changes
