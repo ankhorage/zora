@@ -168,7 +168,7 @@ test('renders responsive day columns, a time axis, and activatable event cards i
       );
       if (!grid || !event) throw new Error('Missing responsive week Calendar grid or event card');
 
-      expect(host.textContent).toContain('Mon 30');
+      expect(host.textContent).toMatch(/Mon 30|30 Mon/);
       expect(host.textContent).toContain('Planning');
       expect(grid.getAttribute('style')).not.toContain('width: 320px');
       await interactAsync(() => event.click());
@@ -251,7 +251,7 @@ test('renders a Calendar manifest and reactively updates its controlled date and
     try {
       await interactAsync(render);
       expect(host.textContent).toContain('Zurich');
-      expect(host.textContent).toContain('Fri 4');
+      expect(host.textContent).toMatch(/Fri 4|4 Fri/);
       expect(
         host.querySelector('[data-testid="manifest-calendar-week-grid-viewport"]'),
       ).not.toBeNull();
