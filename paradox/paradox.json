@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.11.1",
+      "value": "v28.11.2",
       "color": "cb3837"
     },
     {
@@ -6593,7 +6593,7 @@
       "path": "src/features/theme/application/use-cases/compileZoraTheme.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/theme.ts"
+        "src/types/themeNode.ts"
       ],
       "exports": [
         "compileZoraTheme"
@@ -6604,7 +6604,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/theme/zoraDefaultTheme.ts",
-        "src/types/theme.ts"
+        "src/types/themeNode.ts"
       ],
       "exports": [
         "createZoraThemeConfig"
@@ -6727,11 +6727,15 @@
         "useZoraTheme",
         "withZoraThemeScope",
         "ZoraBaseProps",
+        "ZoraColor",
         "ZoraComputedTheme",
         "ZoraComputedThemeMode",
         "zoraDefaultTheme",
+        "ZoraEmphasis",
+        "ZoraPaletteColor",
         "ZoraProvider",
         "ZoraProviderProps",
+        "ZoraStatusColor",
         "ZoraTheme",
         "ZoraThemeCompilationDiagnostic",
         "ZoraThemeCompilationDiagnosticCode",
@@ -6809,7 +6813,7 @@
       "path": "src/features/theme/zoraDefaultTheme.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/theme.ts"
+        "src/types/themeNode.ts"
       ],
       "exports": [
         "zoraDefaultTheme"
@@ -10056,7 +10060,9 @@
     {
       "path": "src/types/theme.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/types/themeNode.ts"
+      ],
       "exports": [
         "ZoraColor",
         "ZoraComputedTheme",
@@ -10064,6 +10070,26 @@
         "ZoraEmphasis",
         "ZoraPaletteColor",
         "ZoraStatusColor",
+        "ZoraTheme",
+        "ZoraThemeCompilationDiagnostic",
+        "ZoraThemeCompilationDiagnosticCode",
+        "ZoraThemeCompilationOptions",
+        "ZoraThemeId",
+        "ZoraThemeMode",
+        "ZoraThemeProvenanceEntry",
+        "ZoraThemeSelectionResult",
+        "ZoraThemeSelectionTarget",
+        "ZoraThemeSwatchRole",
+        "ZoraThemeValueOrigin"
+      ]
+    },
+    {
+      "path": "src/types/themeNode.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ZoraComputedTheme",
+        "ZoraComputedThemeMode",
         "ZoraTheme",
         "ZoraThemeCompilationDiagnostic",
         "ZoraThemeCompilationDiagnosticCode",
@@ -46735,7 +46761,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 90,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -47446,10 +47472,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 80,
+        "filePath": "src/types/themeNode.ts",
+        "line": 61,
         "column": 1
       },
       "exportPaths": [
@@ -47508,10 +47534,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 71,
+        "filePath": "src/types/themeNode.ts",
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -47603,7 +47629,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 91,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -47625,7 +47651,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 88,
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -47761,7 +47787,7 @@
       "modulePath": "src/types/theme.ts",
       "sourceLocation": {
         "filePath": "src/types/theme.ts",
-        "line": 89,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -47780,10 +47806,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 23,
+        "filePath": "src/types/themeNode.ts",
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -47838,10 +47864,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 54,
+        "filePath": "src/types/themeNode.ts",
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -47899,10 +47925,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 51,
+        "filePath": "src/types/themeNode.ts",
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -47921,10 +47947,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 42,
+        "filePath": "src/types/themeNode.ts",
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -47954,10 +47980,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 19,
+        "filePath": "src/types/themeNode.ts",
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -47976,10 +48002,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 21,
+        "filePath": "src/types/themeNode.ts",
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -47998,10 +48024,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 64,
+        "filePath": "src/types/themeNode.ts",
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -48431,10 +48457,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 46,
+        "filePath": "src/types/themeNode.ts",
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -48470,10 +48496,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 34,
+        "filePath": "src/types/themeNode.ts",
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -48528,10 +48554,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 31,
+        "filePath": "src/types/themeNode.ts",
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -48572,10 +48598,10 @@
       "see": [],
       "security": [],
       "kind": "unknown",
-      "modulePath": "src/types/theme.ts",
+      "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
-        "filePath": "src/types/theme.ts",
-        "line": 62,
+        "filePath": "src/types/themeNode.ts",
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -82293,6 +82319,11 @@
         "sourcePath": "src/types/theme-mode-toggle.ts"
       },
       {
+        "fromPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
+        "sourcePath": "src/types/theme.ts"
+      },
+      {
         "fromPath": "src/types/time-grid.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/time-grid.ts"
@@ -85459,7 +85490,7 @@
       },
       {
         "fromPath": "src/features/theme/node.ts",
-        "toPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
         "sourcePath": "src/features/theme/node.ts"
       },
       {
@@ -85524,7 +85555,7 @@
       },
       {
         "fromPath": "src/features/theme/zoraDefaultTheme.ts",
-        "toPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
         "sourcePath": "src/features/theme/zoraDefaultTheme.ts"
       },
       {
@@ -90199,7 +90230,7 @@
       },
       {
         "fromPath": "src/features/theme/application/use-cases/compileZoraTheme.ts",
-        "toPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
         "sourcePath": "src/features/theme/application/use-cases/compileZoraTheme.ts"
       },
       {
@@ -90209,7 +90240,7 @@
       },
       {
         "fromPath": "src/features/theme/application/use-cases/createZoraThemeConfig.ts",
-        "toPath": "src/types/theme.ts",
+        "toPath": "src/types/themeNode.ts",
         "sourcePath": "src/features/theme/application/use-cases/createZoraThemeConfig.ts"
       },
       {
@@ -107294,112 +107325,112 @@
       {
         "fromSymbol": "ZoraComputedTheme",
         "toType": "ThemeConfig",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedTheme",
         "toType": "ZoraComputedThemeMode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedTheme",
         "toType": "ZoraThemeCompilationDiagnostic",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedTheme",
         "toType": "ZoraThemeProvenanceEntry",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "GeneratedThemeModeColors",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "SurfaceTheme",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "ZoraThemeCompilationDiagnostic",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "ZoraThemeMode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "ZoraThemeProvenanceEntry",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraComputedThemeMode",
         "toType": "ZoraThemeSelectionResult",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationDiagnostic",
         "toType": "ZoraThemeCompilationDiagnosticCode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationDiagnostic",
         "toType": "ZoraThemeMode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationOptions",
         "toType": "Partial",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationOptions",
         "toType": "ZoraThemeMode",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeCompilationOptions",
         "toType": "ZoraThemeSelectionTarget",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeProvenanceEntry",
         "toType": "ZoraThemeValueOrigin",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionResult",
         "toType": "ColorSwatchSelectionResult",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionResult",
         "toType": "ZoraThemeSelectionTarget",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionTarget",
         "toType": "ColorContrastContext",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionTarget",
         "toType": "ColorSelectionTarget",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionTarget",
         "toType": "ColorSwatchTiePolicy",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       },
       {
         "fromSymbol": "ZoraThemeSelectionTarget",
         "toType": "GeneratedThemeSwatches",
-        "sourcePath": "src/types/theme.ts"
+        "sourcePath": "src/types/themeNode.ts"
       }
     ],
     "componentComposition": [

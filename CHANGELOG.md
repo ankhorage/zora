@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.11.2
+
+### Patch Changes
+
+- 9cf97bf: Restore strict NodeNext declaration compatibility for the theme entrypoint.
+
 ## 28.11.1
 
 ### Patch Changes

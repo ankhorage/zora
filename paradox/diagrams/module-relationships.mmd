@@ -683,6 +683,7 @@ graph LR
   module_src_types_theme_mode_toggle_ts["src/types/theme-mode-toggle.ts"]
   module_src_types_theme_recipe_ts["src/types/theme-recipe.ts"]
   module_src_types_theme_ts["src/types/theme.ts"]
+  module_src_types_themeNode_ts["src/types/themeNode.ts"]
   module_src_types_time_grid_ts["src/types/time-grid.ts"]
   module_src_types_time_picker_ts["src/types/time-picker.ts"]
   module_src_types_timeline_ts["src/types/timeline.ts"]
@@ -2022,9 +2023,9 @@ graph LR
   module_src_features_theme_adapters_inbound_ZoraThemeScope_tsx --> module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx
   module_src_features_theme_adapters_inbound_ZoraThemeScope_tsx --> module_src_features_theme_utils_resolveZoraScopedThemeId_ts
   module_src_features_theme_adapters_inbound_ZoraThemeScope_tsx --> module_src_types_theme_ts
-  module_src_features_theme_application_use_cases_compileZoraTheme_ts --> module_src_types_theme_ts
+  module_src_features_theme_application_use_cases_compileZoraTheme_ts --> module_src_types_themeNode_ts
   module_src_features_theme_application_use_cases_createZoraThemeConfig_ts --> module_src_features_theme_zoraDefaultTheme_ts
-  module_src_features_theme_application_use_cases_createZoraThemeConfig_ts --> module_src_types_theme_ts
+  module_src_features_theme_application_use_cases_createZoraThemeConfig_ts --> module_src_types_themeNode_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --> module_src_features_theme_utils_resolveZoraThemeRecipe_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --> module_src_types_theme_recipe_ts
@@ -2036,7 +2037,7 @@ graph LR
   module_src_features_theme_utils_resolveThemeModeToggleState_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveZoraScopedThemeId_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts --> module_src_types_theme_recipe_ts
-  module_src_features_theme_zoraDefaultTheme_ts --> module_src_types_theme_ts
+  module_src_features_theme_zoraDefaultTheme_ts --> module_src_types_themeNode_ts
   module_src_features_time_grid_adapters_inbound_TimeGrid_tsx --> module_src_features_grid_view_public_ts
   module_src_features_time_grid_adapters_inbound_TimeGrid_tsx --> module_src_features_time_grid_adapters_inbound_TimeGridKeyboardProxy_tsx
   module_src_features_time_grid_adapters_inbound_TimeGrid_tsx --> module_src_features_time_grid_application_resolveTimeGridNextFocusId_ts
@@ -2318,6 +2319,7 @@ graph LR
   module_src_types_text_ts --> module_src_types_theme_ts
   module_src_types_theme_mode_toggle_ts --> module_src_types_base_ts
   module_src_types_theme_mode_toggle_ts --> module_src_types_icon_button_ts
+  module_src_types_theme_ts --> module_src_types_themeNode_ts
   module_src_types_time_grid_ts --> module_src_types_base_ts
   module_src_types_time_grid_ts --> module_src_types_grid_view_ts
   module_src_types_time_picker_ts --> module_src_types_base_ts

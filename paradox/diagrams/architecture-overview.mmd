@@ -2351,11 +2351,11 @@ graph TD
   module_src_features_theme_adapters_inbound_ZoraThemeScope_tsx --> module_src_types_theme_ts
   module_src_features_theme_application_use_cases_compileZoraTheme_ts["src/features/theme/application/use-cases/compileZoraTheme.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_application_use_cases_compileZoraTheme_ts
-  module_src_features_theme_application_use_cases_compileZoraTheme_ts --> module_src_types_theme_ts
+  module_src_features_theme_application_use_cases_compileZoraTheme_ts --> module_src_types_themeNode_ts
   module_src_features_theme_application_use_cases_createZoraThemeConfig_ts["src/features/theme/application/use-cases/createZoraThemeConfig.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_application_use_cases_createZoraThemeConfig_ts
   module_src_features_theme_application_use_cases_createZoraThemeConfig_ts --> module_src_features_theme_zoraDefaultTheme_ts
-  module_src_features_theme_application_use_cases_createZoraThemeConfig_ts --> module_src_types_theme_ts
+  module_src_features_theme_application_use_cases_createZoraThemeConfig_ts --> module_src_types_themeNode_ts
   module_src_features_theme_colorModel_ts["src/features/theme/colorModel.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_colorModel_ts
   module_src_features_theme_composition_useZoraTheme_ts["src/features/theme/composition/useZoraTheme.ts"]
@@ -2399,7 +2399,7 @@ graph TD
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts --> module_src_types_theme_recipe_ts
   module_src_features_theme_zoraDefaultTheme_ts["src/features/theme/zoraDefaultTheme.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_zoraDefaultTheme_ts
-  module_src_features_theme_zoraDefaultTheme_ts --> module_src_types_theme_ts
+  module_src_features_theme_zoraDefaultTheme_ts --> module_src_types_themeNode_ts
   module_src_features_time_grid_adapters_inbound_TimeGrid_tsx["src/features/time-grid/adapters/inbound/TimeGrid.tsx"]
   package__ankhorage_zora -.-> module_src_features_time_grid_adapters_inbound_TimeGrid_tsx
   module_src_features_time_grid_adapters_inbound_TimeGrid_tsx --> module_src_features_grid_view_public_ts
@@ -2996,6 +2996,9 @@ graph TD
   package__ankhorage_zora -.-> module_src_types_theme_recipe_ts
   module_src_types_theme_ts["src/types/theme.ts"]
   package__ankhorage_zora -.-> module_src_types_theme_ts
+  module_src_types_theme_ts --> module_src_types_themeNode_ts
+  module_src_types_themeNode_ts["src/types/themeNode.ts"]
+  package__ankhorage_zora -.-> module_src_types_themeNode_ts
   module_src_types_time_grid_ts["src/types/time-grid.ts"]
   package__ankhorage_zora -.-> module_src_types_time_grid_ts
   module_src_types_time_grid_ts --> module_src_types_base_ts

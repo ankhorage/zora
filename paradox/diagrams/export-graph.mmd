@@ -683,6 +683,7 @@ graph LR
   module_src_types_theme_mode_toggle_ts["src/types/theme-mode-toggle.ts"]
   module_src_types_theme_recipe_ts["src/types/theme-recipe.ts"]
   module_src_types_theme_ts["src/types/theme.ts"]
+  module_src_types_themeNode_ts["src/types/themeNode.ts"]
   module_src_types_time_grid_ts["src/types/time-grid.ts"]
   module_src_types_time_picker_ts["src/types/time-picker.ts"]
   module_src_types_timeline_ts["src/types/timeline.ts"]
@@ -2306,12 +2307,12 @@ graph LR
   export_ZoraComponentSlotMeta["ZoraComponentSlotMeta"]
   module_src_types_authoring_ts --> export_ZoraComponentSlotMeta
   export_ZoraComputedTheme["ZoraComputedTheme"]
-  module_src_types_theme_ts --> export_ZoraComputedTheme
+  module_src_types_themeNode_ts --> export_ZoraComputedTheme
   export_ZoraComputedTheme -.-> export_ZoraComputedThemeMode
   export_ZoraComputedTheme -.-> export_ZoraThemeCompilationDiagnostic
   export_ZoraComputedTheme -.-> export_ZoraThemeProvenanceEntry
   export_ZoraComputedThemeMode["ZoraComputedThemeMode"]
-  module_src_types_theme_ts --> export_ZoraComputedThemeMode
+  module_src_types_themeNode_ts --> export_ZoraComputedThemeMode
   export_ZoraComputedThemeMode -.-> export_ZoraThemeCompilationDiagnostic
   export_ZoraComputedThemeMode -.-> export_ZoraThemeMode
   export_ZoraComputedThemeMode -.-> export_ZoraThemeProvenanceEntry
@@ -2333,23 +2334,23 @@ graph LR
   export_ZoraStatusColor["ZoraStatusColor"]
   module_src_types_theme_ts --> export_ZoraStatusColor
   export_ZoraTheme["ZoraTheme"]
-  module_src_types_theme_ts --> export_ZoraTheme
+  module_src_types_themeNode_ts --> export_ZoraTheme
   export_ZoraThemeCompilationDiagnostic["ZoraThemeCompilationDiagnostic"]
-  module_src_types_theme_ts --> export_ZoraThemeCompilationDiagnostic
+  module_src_types_themeNode_ts --> export_ZoraThemeCompilationDiagnostic
   export_ZoraThemeCompilationDiagnostic -.-> export_ZoraThemeCompilationDiagnosticCode
   export_ZoraThemeCompilationDiagnostic -.-> export_ZoraThemeMode
   export_ZoraThemeCompilationDiagnosticCode["ZoraThemeCompilationDiagnosticCode"]
-  module_src_types_theme_ts --> export_ZoraThemeCompilationDiagnosticCode
+  module_src_types_themeNode_ts --> export_ZoraThemeCompilationDiagnosticCode
   export_ZoraThemeCompilationOptions["ZoraThemeCompilationOptions"]
-  module_src_types_theme_ts --> export_ZoraThemeCompilationOptions
+  module_src_types_themeNode_ts --> export_ZoraThemeCompilationOptions
   export_ZoraThemeCompilationOptions -.-> export_ZoraThemeMode
   export_ZoraThemeCompilationOptions -.-> export_ZoraThemeSelectionTarget
   export_ZoraThemeId["ZoraThemeId"]
-  module_src_types_theme_ts --> export_ZoraThemeId
+  module_src_types_themeNode_ts --> export_ZoraThemeId
   export_ZoraThemeMode["ZoraThemeMode"]
-  module_src_types_theme_ts --> export_ZoraThemeMode
+  module_src_types_themeNode_ts --> export_ZoraThemeMode
   export_ZoraThemeProvenanceEntry["ZoraThemeProvenanceEntry"]
-  module_src_types_theme_ts --> export_ZoraThemeProvenanceEntry
+  module_src_types_themeNode_ts --> export_ZoraThemeProvenanceEntry
   export_ZoraThemeProvenanceEntry -.-> export_ZoraThemeValueOrigin
   export_ZoraThemeRecipeBooleanFieldMeta["ZoraThemeRecipeBooleanFieldMeta"]
   module_src_types_theme_recipe_ts --> export_ZoraThemeRecipeBooleanFieldMeta
@@ -2375,16 +2376,16 @@ graph LR
   module_src_features_theme_adapters_inbound_ZoraThemeScope_tsx --> export_ZoraThemeScopeProps
   export_ZoraThemeScopeProps -.-> export_ZoraThemeMode
   export_ZoraThemeSelectionResult["ZoraThemeSelectionResult"]
-  module_src_types_theme_ts --> export_ZoraThemeSelectionResult
+  module_src_types_themeNode_ts --> export_ZoraThemeSelectionResult
   export_ZoraThemeSelectionResult -.-> export_ZoraThemeSelectionTarget
   export_ZoraThemeSelectionTarget["ZoraThemeSelectionTarget"]
-  module_src_types_theme_ts --> export_ZoraThemeSelectionTarget
+  module_src_types_themeNode_ts --> export_ZoraThemeSelectionTarget
   export_ZoraThemeSwatchRole["ZoraThemeSwatchRole"]
-  module_src_types_theme_ts --> export_ZoraThemeSwatchRole
+  module_src_types_themeNode_ts --> export_ZoraThemeSwatchRole
   export_ZoraThemeTokenFamily["ZoraThemeTokenFamily"]
   module_src_types_theme_recipe_ts --> export_ZoraThemeTokenFamily
   export_ZoraThemeValueOrigin["ZoraThemeValueOrigin"]
-  module_src_types_theme_ts --> export_ZoraThemeValueOrigin
+  module_src_types_themeNode_ts --> export_ZoraThemeValueOrigin
   export_ZoraToastCapability["ZoraToastCapability"]
   module_src_types_provider_ts --> export_ZoraToastCapability
   export_ZoraWebStyleSheet["ZoraWebStyleSheet"]

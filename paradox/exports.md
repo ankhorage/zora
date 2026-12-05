@@ -8827,7 +8827,7 @@ Source: `src/features/registry/bindableComponentMeta.ts:538:1`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:90:1`
+Source: `src/types/theme.ts:42:1`
 
 ## ZoraComponentBlueprint
 
@@ -9020,8 +9020,8 @@ Source: `src/types/authoring.ts:74:1`
 ## ZoraComputedTheme
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:80:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:61:1`
 
 ### Members
 
@@ -9036,8 +9036,8 @@ Source: `src/types/theme.ts:80:1`
 ## ZoraComputedThemeMode
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:71:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:53:1`
 
 ### Members
 
@@ -9060,13 +9060,13 @@ Source: `src/features/theme/zoraDefaultTheme.ts:3:14`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:91:1`
+Source: `src/types/theme.ts:43:1`
 
 ## ZoraPaletteColor
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:88:1`
+Source: `src/types/theme.ts:40:1`
 
 ## ZoraProvider
 
@@ -9120,13 +9120,13 @@ Source: `src/types/provider.ts:9:1`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:89:1`
+Source: `src/types/theme.ts:41:1`
 
 ## ZoraTheme
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:23:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:15:1`
 
 ### Members
 
@@ -9141,8 +9141,8 @@ Source: `src/types/theme.ts:23:1`
 ## ZoraThemeCompilationDiagnostic
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:54:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:39:1`
 
 ### Members
 
@@ -9157,14 +9157,14 @@ Source: `src/types/theme.ts:54:1`
 ## ZoraThemeCompilationDiagnosticCode
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:51:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:37:1`
 
 ## ZoraThemeCompilationOptions
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:42:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:30:1`
 
 ### Members
 
@@ -9175,20 +9175,20 @@ Source: `src/types/theme.ts:42:1`
 ## ZoraThemeId
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:19:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:13:1`
 
 ## ZoraThemeMode
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:21:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:14:1`
 
 ## ZoraThemeProvenanceEntry
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:64:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:47:1`
 
 ### Members
 
@@ -9311,8 +9311,8 @@ Source: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx:11:1`
 ## ZoraThemeSelectionResult
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:46:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:33:1`
 
 ### Members
 
@@ -9324,8 +9324,8 @@ Source: `src/types/theme.ts:46:1`
 ## ZoraThemeSelectionTarget
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:34:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:23:1`
 
 ### Members
 
@@ -9340,8 +9340,8 @@ Source: `src/types/theme.ts:34:1`
 ## ZoraThemeSwatchRole
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:31:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:22:1`
 
 ## ZoraThemeTokenFamily
 
@@ -9352,8 +9352,8 @@ Source: `src/types/theme-recipe.ts:1:1`
 ## ZoraThemeValueOrigin
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:62:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:46:1`
 
 ## ZoraToastCapability
 
