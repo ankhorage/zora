@@ -41,29 +41,59 @@ Architectural invariants:
 
 ## Task authority and scope
 
-The user's explicit requirements and acceptance criteria define the
-authorized scope. Scope is frozen unless the user explicitly changes it.
+Feature implementation is the default task mode. The user's current explicit
+request defines the authorized scope.
 
 - Implement exactly the requested outcome. Never invent requirements.
 - No unsolicited features, refactoring, redesign, migrations,
   abstractions, compatibility layers, or architectural improvements.
 - Change only files necessary for the task, including relevant tests,
   documentation sources, and release metadata.
-- Existing defects, architecture debt, and reviewer suggestions do not
-  authorize additional work.
+- Previous tasks, conversations, reviews, acceptance criteria, available tools,
+  installed skills, and existing scripts do not authorize additional work.
 - Repository rules and skills define HOW authorized work is implemented,
   never WHAT additional work may be performed.
 - Never weaken mandatory quality, security, or validation requirements.
 
-If correct implementation requires work outside scope, STOP.
-Explain the blocker and wait for explicit user instructions.
-Never independently expand scope or improvise workarounds.
+If correct implementation requires work outside scope, STOP. Explain the
+blocker and wait for explicit user instructions.
 
 STOP always means graceful stop: cease implementation, preserve and
 remotely hand off task work, document blockers, and safely clean up
 according to the delivery rules below.
 
 Do not stop for unrelated cosmetic issues or optional improvements.
+
+## Agent governance and self-modification
+
+Agents are consumers of governance policy, not its owners.
+
+Never independently modify, remove, weaken, replace, override, or circumvent:
+
+- `AGENTS.md` and `AGENTS.override.md`
+- Global and project-level agent instructions
+- Agent governance policies
+- Skill instructions and activation policies
+- Managed instruction generators
+- Governance validation tests
+- Managed-file ownership manifests and integrity hashes
+- Plugin activation settings
+- CI requirements and repository protection rules
+
+Changes require explicit authorization for the specific governance change in the
+current task. Ordinary implementation, bug fixing, review, validation, CI
+failure, release preparation, or task completion never constitutes such
+authorization.
+
+If a governance rule prevents implementation, report the conflict. Do not
+rewrite the rule. Never introduce alternative instruction files or overrides to
+circumvent governance.
+
+Canonical synchronization of unchanged, published governance through the
+existing Devtools mechanism remains permitted.
+
+Once the requested implementation and mandatory validation are complete,
+deliver the result and STOP.
 
 ## Architecture and dependencies
 
@@ -127,16 +157,18 @@ Never independently modify database structures or existing data.
 
 ## Security
 
-All security findings (P0–P3) are hard blockers.
+Preserve existing security controls and mandatory security checks. Do not
+introduce security regressions.
 
-On detection:
-
-- STOP implementation immediately and perform graceful handoff.
-- Report all findings as a prioritized P0–P3 list with evidence.
-- Do not fix, bypass, merge, or deploy.
-- Wait for explicit user instructions.
-
-This includes pre-existing security vulnerabilities.
+- Correct task-introduced security regressions within the authorized scope.
+- Report security problems that directly prevent safe implementation as blockers.
+- Report unrelated pre-existing findings separately; do not expand the task to
+  investigate or correct them.
+- Do not ignore or bypass serious imminent security risks.
+- Do not modify unrelated authentication, authorization, RLS, database,
+  infrastructure, or security architecture.
+- Do not initiate a security audit or security-hardening campaign during
+  ordinary feature implementation.
 
 ## Repository instructions and skills
 
@@ -170,36 +202,19 @@ Do not generate unrelated documentation or examples.
 
 ## Testing, validation and review
 
-- Create new unit tests only.
-- Never introduce new E2E, smoke, integration, browser, simulator,
-  performance, or other non-unit tests without explicit authorization.
-- Existing tests of all types may be executed, corrected, and extended
-  with directly relevant assertions within the authorized task.
-- Never weaken assertions to conceal regressions.
-- Run applicable mandatory CI checks without weakening or bypassing them.
-- Do not invent additional test matrices or acceptance criteria.
-- Recommend additional non-unit tests in the final handoff if useful.
-  Their non-creation is not a blocker.
+For ordinary feature implementation, additional agent-initiated validation is limited to applicable build, typecheck, lint, Knip, formatting, relevant unit tests, Changeset validation when applicable, and existing required CI checks.
+This list is exhaustive. The existence of a package script does not make it mandatory, and do not duplicate CI workloads locally without an actual requirement.
 
-Run existing mandatory build, typecheck, lint, Knip, formatting,
-and other quality checks.
+Without task-specific authorization, do not create, modify, extend, or execute E2E, integration, smoke, browser, Playwright, Chromium, simulator, Maestro, screenshot-matrix, visual-regression, packed-consumer, synthetic-consumer, performance, Lighthouse, security-audit, security-hardening, accessibility-audit, or unrelated-regression work. This restriction applies to committed and uncommitted files, temporary scripts, worktrees, fixtures, external workspaces, ad hoc commands, generated applications, and diagnostic harnesses. Do not rename prohibited work to circumvent this policy. A minimal reproduction of the requested defect is allowed only when necessary and must not become a separate testing project.
 
-- Fix task-introduced failures within scope.
-- Report unrelated or pre-existing failures without fixing them.
-- Do not repeatedly rerun unchanged failures without new evidence.
-- Never disable, bypass, or falsify mandatory checks.
+- Create new unit tests only. Do not modify or extend non-unit tests without explicit authorization.
+- Never weaken assertions to conceal regressions or bypass existing required CI.
+- Fix task-introduced failures within scope; report unrelated failures without independently investigating them.
 
-Review against original requirements and mandatory contracts.
+Review only the user's current requirements, directly affected implementation, existing mandatory architectural contracts, and task-introduced regressions.
+Do not invent review criteria. Optional improvements, unrelated defects, historical debt, and unrelated review findings are non-blocking and may be reported separately when materially relevant.
 
-Blocking findings require evidence of incorrect requested behavior,
-introduced regressions, or mandatory contract violations.
-Security findings always follow the Security hard-blocker policy.
-
-Optional improvements and unrelated findings are non-blocking.
-Document them in PR Conversation comments.
-
-Reviewers cannot expand scope or introduce acceptance criteria.
-Report failed and unverified checks accurately.
+Product acceptance belongs to the user. Automated acceptance campaigns are separate tasks unless explicitly included. Never claim unperformed acceptance testing passed, and its absence is not a blocker.
 
 ## GitHub task lifecycle and delivery
 
@@ -244,13 +259,14 @@ Read-only reviews report findings without creating commits.
 
 ## Pull requests and release preparation
 
-Run applicable mandatory validation:
+Run only the applicable validation established above:
 
 - `bun run build`
 - `bun run typecheck`
 - `bun run lint`
 - `bun run knip:check`
-- Relevant unit tests and existing mandatory tests
+- Relevant unit tests
+- Existing required CI checks when execution is required
 
 Create the required Changeset for release-impacting work.
 No release impact means no Changeset. Never create empty Changesets.
