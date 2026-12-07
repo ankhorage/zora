@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "sourceDevtoolsVersion": "2.12.23",
+  "sourceDevtoolsVersion": "2.14.11",
   "skills": {
     "ankhorage-coding-rules": {
       "files": {
         ".agents/skills/ankhorage-coding-rules/agents/openai.yaml": "sha256:d4c418aba3af19bd7cab27ccf6f86a14af426646b0d9c66ae9535fc3b7f861bb",
-        ".agents/skills/ankhorage-coding-rules/SKILL.md": "sha256:408cc32dd0ffd10b9813651e0a7b727931457268c013fbe4124b43d02e5cfd30"
+        ".agents/skills/ankhorage-coding-rules/SKILL.md": "sha256:079887e513f515dc1e362b84c5e134624b2a30928c32f927949c090757acffc5"
       }
     },
     "ankhorage-project-structure": {
@@ -19,22 +19,22 @@
     },
     "zora-designer": {
       "files": {
-        ".agents/skills/zora-designer/agents/openai.yaml": "sha256:9179bd4c58e0773b50a26d0e861a06ae881740fd3faf5acda0c699fbe0fded39",
+        ".agents/skills/zora-designer/agents/openai.yaml": "sha256:c96139f0c3fe222d06e036be9656088000c6a053ddc1f2bae3dad5ad81a253f8",
         ".agents/skills/zora-designer/assets/audit-rubric.json": "sha256:b623da6896ef9ae740dced94586acf973b5f8ef12ed72ea66c1e5c1d7d654437",
         ".agents/skills/zora-designer/references/artifact.md": "sha256:0f43caa66063acaec6d1a02ce31cc7cd904eace1ed914c20d1533ec335d58856",
         ".agents/skills/zora-designer/references/audit.md": "sha256:c9247c62da4c0fb9c01f22fce770e78aea96a074cb775f4e9c6f2108fb06f1de",
         ".agents/skills/zora-designer/references/runtime-assets.md": "sha256:60d0b518faa49d6d43c14bd3492ad66db029df233c9c03025cb961e2d4a3dcf1",
         ".agents/skills/zora-designer/references/screen-analysis.md": "sha256:96997bbe0409fcf3a8e7dee62dee534b8834762ca3de75a3ce13438ed7784786",
         ".agents/skills/zora-designer/references/screens.md": "sha256:5ef4d8bdaa0411ac2e3beb1b92fc222c0c0a9c6d8cb42a3f27f746fcb11003b9",
-        ".agents/skills/zora-designer/references/workflow.md": "sha256:ca74c0662fd97003f5fcf916c59028c3a6cf5c103af6965e5894306be2448210",
+        ".agents/skills/zora-designer/references/workflow.md": "sha256:4a37b2dde2cbbd56001586b900e0f28f93286a6007ce9f2389b3161465d6ad13",
         ".agents/skills/zora-designer/scripts/analyze-screen.ts": "sha256:5b7ac6f77e61858d00943bfe1f1951065e8dcef1c963f0f088a1bae3470b8ac5",
         ".agents/skills/zora-designer/scripts/asset-bundle.ts": "sha256:9a3ca758e8bbd089cce8473c1f2096d0c8b4a8b82b8d219ea70ce426b133511f",
         ".agents/skills/zora-designer/scripts/asset-files.ts": "sha256:ddedd5e520987e84ad414d5d041fd7a3b9c7f78447a535b422dd2d79622b3f34",
         ".agents/skills/zora-designer/scripts/audit.ts": "sha256:679ff611d01e4813e4a1c1170282cb2eae009898cdf199e2d3345099038a02a4",
         ".agents/skills/zora-designer/scripts/generate-template-catalog.ts": "sha256:640d23a158c74cd1d0c30749e37ab5693da93b80d036ce031eb27f67970fe35d",
-        ".agents/skills/zora-designer/scripts/owner-api.ts": "sha256:22e16a3133a243f4ce3820b86dd0c92002323509ded3e3574eaeb1f3b6a49250",
+        ".agents/skills/zora-designer/scripts/owner-api.ts": "sha256:f79cb6c36a2f8f7d82049cf43253750c24d8c9a9403841ce4c99bbbb8cfb5be9",
         ".agents/skills/zora-designer/scripts/scaffold-template.ts": "sha256:e858b93f8031809c2ffc961711b62032f238d6e33fa1025ac5752034a2cb3dbe",
-        ".agents/skills/zora-designer/SKILL.md": "sha256:75129da8a68afb959c4a6e78270008e30985706ff98730f071ad048d78380cf4"
+        ".agents/skills/zora-designer/SKILL.md": "sha256:f2d0ace37e956932be1559632ccb796e83daab449f811e48fc7f995b3595db60"
       }
     }
   }
