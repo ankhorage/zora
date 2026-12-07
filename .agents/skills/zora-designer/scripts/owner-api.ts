@@ -32,6 +32,8 @@ interface ManifestComposition extends Record<string, unknown> {
 interface ColorTheoryApi extends Record<string, unknown> {
   COLOR_HARMONIES: readonly string[];
   COLOR_HARMONY_CATALOG: readonly Record<string, unknown>[];
+  TONE_PAIR_CATALOG: readonly Record<string, unknown>[];
+  resolveTonePair: (...arguments_: unknown[]) => unknown;
 }
 
 interface ContractsApi extends Record<string, unknown> {
@@ -41,12 +43,10 @@ interface ContractsApi extends Record<string, unknown> {
 
 interface TemplatesApi extends Record<string, unknown> {
   CATEGORY_PRESETS: Record<string, Record<string, unknown>>;
-  TONE_PAIR_CATALOG: readonly Record<string, unknown>[];
   assertTemplateManifestReady: (composition: ManifestComposition) => Record<string, unknown>;
   compileCategoryDesign: (category: string, theme: Record<string, unknown>) => DesignCompilation;
   composeCategoryAppManifest: (input: Record<string, unknown>) => ManifestComposition;
   resolveCategoryDesignPreset: (...arguments_: unknown[]) => unknown;
-  resolveTonePair: (...arguments_: unknown[]) => unknown;
   validateTemplateManifest: (
     manifest: Record<string, unknown>,
     authoringState: string,
@@ -116,7 +116,7 @@ interface LoadedOwnerModule {
 }
 
 const OWNER_RELEASES = {
-  colorTheory: { packageName: '@ankhorage/color-theory', minimumVersion: '0.3.1' },
+  colorTheory: { packageName: '@ankhorage/color-theory', minimumVersion: '0.4.0' },
   contracts: { packageName: '@ankhorage/contracts', minimumVersion: '22.0.2' },
   templates: { packageName: '@ankhorage/templates', minimumVersion: '12.0.3' },
   zora: { packageName: '@ankhorage/zora', minimumVersion: '21.1.0' },
@@ -126,7 +126,7 @@ const OWNER_REQUIREMENTS = {
   colorTheory: {
     ...OWNER_RELEASES.colorTheory,
     specifier: '@ankhorage/color-theory',
-    exports: ['COLOR_HARMONIES', 'COLOR_HARMONY_CATALOG'],
+    exports: ['COLOR_HARMONIES', 'COLOR_HARMONY_CATALOG', 'TONE_PAIR_CATALOG', 'resolveTonePair'],
   },
   contracts: {
     ...OWNER_RELEASES.contracts,
@@ -138,8 +138,6 @@ const OWNER_REQUIREMENTS = {
     specifier: '@ankhorage/templates',
     exports: [
       'CATEGORY_PRESETS',
-      'TONE_PAIR_CATALOG',
-      'resolveTonePair',
       'resolveCategoryDesignPreset',
       'compileCategoryDesign',
       'composeCategoryAppManifest',
@@ -211,7 +209,7 @@ export async function inspectOwnerApis(targetDirectory = process.cwd()) {
     categoryPresets: owners.templates.CATEGORY_PRESETS,
     harmonyIds: owners.colorTheory.COLOR_HARMONIES,
     harmonies: owners.colorTheory.COLOR_HARMONY_CATALOG,
-    tonePairs: owners.templates.TONE_PAIR_CATALOG,
+    tonePairs: owners.colorTheory.TONE_PAIR_CATALOG,
     navigatorTypes: owners.contracts.NAVIGATOR_TYPES,
     components: componentMetadata.map((meta) => meta.name).sort(),
     events: componentMetadata
@@ -625,6 +623,10 @@ function assertRegion(value: Record<string, unknown>): asserts value is Region {
 function assertColorTheoryApi(value: Record<string, unknown>): asserts value is ColorTheoryApi {
   assertStringArray(value.COLOR_HARMONIES, 'COLOR_HARMONIES');
   assertRecordArray(value.COLOR_HARMONY_CATALOG, 'COLOR_HARMONY_CATALOG');
+  assertRecordArray(value.TONE_PAIR_CATALOG, 'TONE_PAIR_CATALOG');
+  if (typeof value.resolveTonePair !== 'function') {
+    throw new Error('resolveTonePair must be a function.');
+  }
 }
 
 /*** Narrow the released Contracts capability surface used by this script. */
@@ -636,13 +638,11 @@ function assertContractsApi(value: Record<string, unknown>): asserts value is Co
 /*** Narrow the released Templates capability surface used by this script. */
 function assertTemplatesApi(value: Record<string, unknown>): asserts value is TemplatesApi {
   assertRecord(value.CATEGORY_PRESETS, 'CATEGORY_PRESETS');
-  assertRecordArray(value.TONE_PAIR_CATALOG, 'TONE_PAIR_CATALOG');
   for (const exportName of [
     'assertTemplateManifestReady',
     'compileCategoryDesign',
     'composeCategoryAppManifest',
     'resolveCategoryDesignPreset',
-    'resolveTonePair',
     'validateTemplateManifest',
   ]) {
     if (typeof value[exportName] !== 'function') {

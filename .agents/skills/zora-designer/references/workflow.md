@@ -37,8 +37,8 @@ Advance through this sequence. Skip only a value already supplied or reliably di
    harmony identifiers reported by Color Theory. Explain the visual energy and complexity using the
    owner catalog descriptions.
 5. **Tone pairs.** After harmony is resolved, offer the category's separate light and dark
-   recommendations, followed by mode-compatible owner entries. Explain that `X-on-Y` means accent
-   family on foundation family; structural foregrounds remain independently resolved semantic
+   recommendations, followed by mode-compatible entries reported by Color Theory. Explain that
+   `X-on-Y` means accent family on foundation family; structural foregrounds remain independently resolved semantic
    tokens.
 6. **Typography and profile.** Resolve a verified body font, optional heading pairing, density,
    shape, motion, and contrast target. Do not install fonts. Offer the category/profile
