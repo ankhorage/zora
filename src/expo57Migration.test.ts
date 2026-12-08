@@ -118,7 +118,7 @@ describe('portable ZORA package boundary', () => {
   });
 });
 
-describe('Expo 57 example boundary', () => {
+describe('Expo example boundary', () => {
   test('uses Renovate-safe dependency range styles across every Expo example', () => {
     const expoVersions = new Set<string>();
 
@@ -141,7 +141,10 @@ describe('Expo 57 example boundary', () => {
       expect(development.typescript).toMatch(SEMVER_PATTERNS.tilde);
       expect(readValue(dependencies, '@expo/vector-icons')).toBeUndefined();
 
-      if (typeof expoVersion === 'string') {
+      if (directory === 'examples/expo-showcase') {
+        expect(expoVersion).toMatch(/^58\./u);
+      } else if (typeof expoVersion === 'string') {
+        expect(expoVersion).toMatch(/^57\./u);
         expoVersions.add(expoVersion);
       }
     }
