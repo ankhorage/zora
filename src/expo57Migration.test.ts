@@ -83,14 +83,16 @@ describe('portable ZORA package boundary', () => {
     expect(readValue(dependencies, '@ankhorage/surface')).toMatch(SEMVER_PATTERNS.caret);
     expect(readValue(dependencies, '@ankhorage/contracts')).toMatch(SEMVER_PATTERNS.caret);
     expect(peers.react).toBe('19.2.3 || 19.3');
-    expect(development.react).toBe('19.2.3');
-    expect(readValue(peers, 'react-native')).toMatch(SEMVER_PATTERNS.minorWildcard);
-    expect(readValue(peers, 'react-native-svg')).toMatch(SEMVER_PATTERNS.exact);
+    expect(development.react).toBe('19.3.0');
+    expect(readValue(peers, 'react-native')).toBe('0.86.x || 0.88.x');
+    expect(readValue(peers, 'react-native-svg')).toBe('15.15.4 || 15.16.0 || 15.16.1');
     expect(readValue(development, 'react-native-svg')).toMatch(SEMVER_PATTERNS.exact);
     expect(readValue(peers, 'react-native-web')).toMatch(SEMVER_PATTERNS.tilde);
-    expect(readValue(peers, 'react-native-gesture-handler')).toMatch(SEMVER_PATTERNS.tilde);
-    expect(readValue(peers, 'react-native-reanimated')).toMatch(SEMVER_PATTERNS.exact);
-    expect(readValue(peers, 'react-native-worklets')).toMatch(SEMVER_PATTERNS.exact);
+    expect(readValue(peers, 'react-native-gesture-handler')).toBe(
+      '~2.32.0 || ~3.3.0 || ~3.5.0',
+    );
+    expect(readValue(peers, 'react-native-reanimated')).toBe('4.5.1 || 4.7.1 || 4.8');
+    expect(readValue(peers, 'react-native-worklets')).toBe('0.10.1 || 0.13.0 || 0.14');
     expect(development.typescript).toMatch(SEMVER_PATTERNS.tilde);
 
     for (const expoPackage of ['@expo/vector-icons', 'expo-font', 'expo-linear-gradient']) {
