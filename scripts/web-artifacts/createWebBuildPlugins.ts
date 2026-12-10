@@ -40,6 +40,7 @@ export function createWebBuildPlugins() {
   return [
     createSurfaceWebBoundaryPlugin(),
     createEmbeddedFontPlugin(),
+    createExpoDeclarationImportPlugin(),
     createWebPackageAliasPlugin(),
     createWebPlatformPlugin(),
   ];
@@ -61,6 +62,30 @@ function createSurfaceWebBoundaryPlugin() {
         const path = resolveSurfaceWebSpecifier(args.path);
         return path === undefined ? undefined : { path, external: true };
       });
+    },
+  };
+}
+
+/*** Remove type-only imports erroneously emitted as runtime imports by Expo SDK 58 (#52912). */
+function createExpoDeclarationImportPlugin() {
+  return {
+    name: 'zora-expo-declaration-imports',
+    setup(
+      build: Parameters<
+        NonNullable<Parameters<typeof Bun.build>[0]['plugins']>[number]['setup']
+      >[0],
+    ) {
+      build.onLoad(
+        { filter: /[/\\]expo-modules-core[/\\]build[/\\]ts-declarations[/\\]global\.js$/u },
+        async (args) => {
+          const source = await readFile(args.path, 'utf8');
+          const contents = ['EventEmitter', 'NativeModule', 'SharedObject', 'SharedRef'].reduce(
+            (current, name) => current.replaceAll(`import { ${name} } from './${name}';`, ''),
+            source,
+          );
+          return { contents, loader: 'js' as const };
+        },
+      );
     },
   };
 }
