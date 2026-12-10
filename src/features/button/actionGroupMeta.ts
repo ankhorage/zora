@@ -6,19 +6,10 @@ export const actionGroupMeta = {
   category: 'component',
   directManifestNode: true,
   allowedChildren: ['Button', 'IconButton'],
-  description: 'Canonical grouping of homogeneous text, icon or icon-plus-text actions.',
+  description: 'Canonical grouping of Button or IconButton actions.',
   blueprint: {
     label: 'Action group',
-    defaultProps: { ...buttonGroupMeta.blueprint.defaultProps, presentation: 'text' },
+    defaultProps: buttonGroupMeta.blueprint.defaultProps,
   },
-  props: {
-    ...buttonGroupMeta.props,
-    presentation: {
-      type: 'enum',
-      category: 'Style',
-      label: 'Presentation',
-      enum: ['text', 'icon', 'icon-text'],
-      default: 'text',
-    },
-  },
+  props: buttonGroupMeta.props,
 } as const satisfies ZoraComponentMeta;

@@ -7,6 +7,31 @@ import type {
 } from '../../../../types/button-group';
 import { View } from '../../../layout/public';
 
+/*** Lays out already-built action elements; shared by `ActionGroup` and `ButtonGroup`. */
+export function ActionGroupLayout({
+  children,
+  align = 'end',
+  orientation = 'horizontal',
+  gap = 's',
+  reverse = false,
+  testID,
+}: Pick<ButtonGroupProps, 'align' | 'children' | 'gap' | 'orientation' | 'reverse' | 'testID'>) {
+  const items = React.Children.toArray(children);
+  const orderedItems = reverse ? items.reverse() : items;
+
+  return (
+    <View
+      align={resolveStackAlign(align, orientation)}
+      direction={resolveDirection(orientation)}
+      gap={gap}
+      justify={resolveStackJustify(align, orientation)}
+      testID={testID}
+    >
+      {orderedItems}
+    </View>
+  );
+}
+
 /*** Resolves the flex direction for a group orientation. */
 function resolveDirection(orientation: ButtonGroupOrientation) {
   if (orientation === 'vertical') {
@@ -82,29 +107,4 @@ function resolveStackJustify(align: ButtonGroupAlign, orientation: ButtonGroupOr
   }
 
   return align === 'between' ? 'space-between' : 'flex-start';
-}
-
-/*** Lays out already-built action elements; shared by `ActionGroup` and `ButtonGroup`. */
-export function ActionGroupLayout({
-  children,
-  align = 'end',
-  orientation = 'horizontal',
-  gap = 's',
-  reverse = false,
-  testID,
-}: Pick<ButtonGroupProps, 'align' | 'children' | 'gap' | 'orientation' | 'reverse' | 'testID'>) {
-  const items = React.Children.toArray(children);
-  const orderedItems = reverse ? items.reverse() : items;
-
-  return (
-    <View
-      align={resolveStackAlign(align, orientation)}
-      direction={resolveDirection(orientation)}
-      gap={gap}
-      justify={resolveStackJustify(align, orientation)}
-      testID={testID}
-    >
-      {orderedItems}
-    </View>
-  );
 }

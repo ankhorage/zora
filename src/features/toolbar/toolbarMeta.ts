@@ -28,6 +28,5 @@ export const toolbarMeta = {
       enum: ['horizontal', 'vertical'],
       default: 'horizontal',
     },
-    dividers: { type: 'boolean', category: 'Layout', label: 'Dividers', default: false },
   },
 } as const satisfies ZoraComponentMeta;
