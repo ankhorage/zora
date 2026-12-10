@@ -8,7 +8,7 @@ const EXPO_57_NATIVE_PEER_VERSIONS = {
   '@react-native-vector-icons/fontawesome6': '13.1.4',
   '@react-native-vector-icons/ionicons': '13.1.4',
   '@react-native-vector-icons/material-design-icons': '13.1.4',
-  react: '19.2.3',
+  react: '19.3.0',
   'react-native': '0.86.3',
   'react-native-gesture-handler': '2.32.0',
   'react-native-reanimated': '4.5.1',
