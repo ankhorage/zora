@@ -149,7 +149,7 @@ function TreeItemChildren<TId extends string>(props: TreeItemRowProps<TId>) {
   return (
     <div role="group">
       {props.node.children?.map((child) => (
-        <TreeItemRow {...props} key={child.id} depth={props.depth + 1} node={child} />
+        <TreeItemRow key={child.id} {...props} depth={props.depth + 1} node={child} />
       ))}
     </div>
   );

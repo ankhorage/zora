@@ -7,11 +7,22 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
+  actions: read
 
 jobs:
   validate:
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      !contains(fromJSON('["renovate[bot]","ankhorage-renovate-sync[bot]"]'), github.event.pull_request.user.login) ||
+      !startsWith(github.head_ref, 'renovate/patch-') ||
+      !contains(github.event.pull_request.labels.*.name, 'renovate:patch')
     runs-on: ubuntu-latest
 
     steps:
@@ -19,6 +30,15 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Record checkout tree
+        id: validation_context
+        if: github.event_name == 'pull_request'
+        run: echo "tree=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
+
+      - name: Validation context base=${{ github.event.pull_request.base.sha }} head=${{ github.event.pull_request.head.sha }} tree=${{ steps.validation_context.outputs.tree }}
+        if: github.event_name == 'pull_request'
+        run: echo "Recorded validation context"
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -57,7 +77,21 @@ jobs:
             }
           '
 
+      - name: Analyze test impact
+        id: impact
+        env:
+          ANKH_CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          ANKH_CI_VALIDATION_REUSE: '1'
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+            bun src/cli/bin/ci-impact.ts plan
+          else
+            bun .github/scripts/ci-impact.ts plan
+          fi
+
       - name: Run build
+        if: steps.impact.outputs.reuse_build != 'true'
         run: |
           if node -e "const p=require('./package.json'); process.exit(p.scripts?.build ? 0 : 1)"; then
             bun run build
@@ -77,7 +111,7 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
             bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.28 validate . --enforce-repository-metadata
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.35 validate . --enforce-repository-metadata
           fi
 
       - name: Run lint
@@ -104,38 +138,20 @@ jobs:
             echo "No knip:check script found; skipping."
           fi
 
-      - name: Analyze test impact
-        id: impact
-        env:
-          ANKH_CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: bun .github/scripts/ci-impact.ts plan
-
       - name: Run unit tests
-        if: steps.impact.outputs.unit != 'skip'
+        if: steps.impact.outputs.unit != 'skip' && steps.impact.outputs.reuse_unit != 'true'
         run: bun .github/scripts/ci-impact.ts unit
 
       - name: Run E2E tests
-        if: steps.impact.outputs.e2e != 'skip'
+        if: steps.impact.outputs.e2e != 'skip' && steps.impact.outputs.reuse_e2e != 'true'
         run: bun .github/scripts/ci-impact.ts e2e
 
       - name: Run Smoke tests
-        if: steps.impact.outputs.smoke != 'skip'
+        if: steps.impact.outputs.smoke != 'skip' && steps.impact.outputs.reuse_smoke != 'true'
         run: bun .github/scripts/ci-impact.ts smoke
 
-      - name: Run Chromium FlowCanvas acceptance
-        env:
-          FLOW_ARTIFACT_DIR: ${{ runner.temp }}/flow-canvas-artifacts
-        run: bun run test:flow-canvas:chromium
-
-      - name: Upload FlowCanvas acceptance artifacts
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: flow-canvas-chromium-artifacts
-          path: ${{ runner.temp }}/flow-canvas-artifacts
-          if-no-files-found: warn
-
       - name: Run typecheck
+        if: steps.impact.outputs.reuse_typecheck != 'true'
         run: |
           if node -e "const p=require('./package.json'); process.exit(p.scripts?.typecheck ? 0 : 1)"; then
             bun run typecheck

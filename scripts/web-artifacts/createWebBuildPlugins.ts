@@ -8,6 +8,8 @@ const safeAreaPackage = require('react-native-safe-area-context/package.json') a
   readonly module?: string;
 };
 const safeAreaEntry = join(safeAreaPackageRoot, safeAreaPackage.module ?? 'lib/module/index.js');
+const svgWebEntry = require.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js');
+const svgWebElements = require.resolve('react-native-svg/lib/module/elements.web.js');
 const SURFACE_AUTHORING_CONTROLS_SPECIFIER = '@ankhorage/surface/authoring-controls';
 const SURFACE_WEB_SPECIFIER = '@ankhorage/surface/web';
 const SURFACE_WEB_IMPORTS = [
@@ -40,6 +42,7 @@ export function createWebBuildPlugins() {
   return [
     createSurfaceWebBoundaryPlugin(),
     createEmbeddedFontPlugin(),
+    createExpoDeclarationImportPlugin(),
     createWebPackageAliasPlugin(),
     createWebPlatformPlugin(),
   ];
@@ -61,6 +64,30 @@ function createSurfaceWebBoundaryPlugin() {
         const path = resolveSurfaceWebSpecifier(args.path);
         return path === undefined ? undefined : { path, external: true };
       });
+    },
+  };
+}
+
+/*** Remove type-only imports erroneously emitted as runtime imports by Expo SDK 58 (#52912). */
+function createExpoDeclarationImportPlugin() {
+  return {
+    name: 'zora-expo-declaration-imports',
+    setup(
+      build: Parameters<
+        NonNullable<Parameters<typeof Bun.build>[0]['plugins']>[number]['setup']
+      >[0],
+    ) {
+      build.onLoad(
+        { filter: /[/\\]expo-modules-core[/\\]build[/\\]ts-declarations[/\\]global\.js$/u },
+        async (args) => {
+          const source = await readFile(args.path, 'utf8');
+          const contents = ['EventEmitter', 'NativeModule', 'SharedObject', 'SharedRef'].reduce(
+            (current, name) => current.replaceAll(`import { ${name} } from './${name}';`, ''),
+            source,
+          );
+          return { contents, loader: 'js' as const };
+        },
+      );
     },
   };
 }
@@ -102,6 +129,11 @@ function createWebPackageAliasPlugin() {
       build.onResolve({ filter: /^react-native-safe-area-context$/ }, () => ({
         path: safeAreaEntry,
       }));
+      // Select the published browser implementation before native SVG modules enter the graph.
+      build.onResolve({ filter: /^react-native-svg$/ }, () => ({ path: svgWebEntry }));
+      build.onResolve({ filter: /^\.\/elements(?:\.js)?$/u }, (args) =>
+        dirname(args.importer) === dirname(svgWebEntry) ? { path: svgWebElements } : undefined,
+      );
     },
   };
 }
@@ -116,9 +148,20 @@ function createWebPlatformPlugin() {
       >[0],
     ) {
       build.onResolve({ filter: /^\./ }, async (args) => {
-        const webPath = await resolveWebPlatformPath(args.resolveDir, args.path);
+        const directory = args.importer === '' ? args.resolveDir : dirname(args.importer);
+        const webPath = await resolveWebPlatformPath(directory, args.path);
         return webPath === undefined ? undefined : { path: webPath };
       });
+      // Expo's compiled native entry may be selected before relative platform resolution.
+      build.onLoad(
+        {
+          filter: /[/\\]expo-modules-core[/\\]build[/\\]requireNativeModule\.js$/u,
+        },
+        async ({ path }) => ({
+          contents: await readFile(path.replace(/\.js$/u, '.web.js'), 'utf8'),
+          loader: 'js' as const,
+        }),
+      );
     },
   };
 }

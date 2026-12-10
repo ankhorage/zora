@@ -1,5 +1,17 @@
 # Changelog
 
+## 28.12.4
+
+### Patch Changes
+
+- f9a2282: Prepare React Native 0.88 and Expo SDK 58 compatibility while retaining the existing SDK 57 dependency ranges.
+
+## 28.12.3
+
+### Patch Changes
+
+- 3776b81: Update dependencies: `@ankhorage/runtime`.
+
 ## 28.12.2
 
 ### Patch Changes
