@@ -72,6 +72,7 @@ import { Rating } from '../rating/public';
 import { RichText } from '../rich-text/public';
 import { BarcodeScannerView, CameraPermissionView, ScanOverlay } from '../scanner/public';
 import { ScreenSection, SectionHeader } from '../section/public';
+import { SegmentedControl } from '../segmented-control/public';
 import { SelectableItem } from '../selection/public';
 import { Skeleton, SkeletonCard, SkeletonList, SkeletonText } from '../skeleton/public';
 import { SpatialGrid } from '../spatial-grid/public';
@@ -171,6 +172,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   RadioGroup,
   Rating,
   SearchInput,
+  SegmentedControl,
   Select,
   Switch,
   Skeleton,

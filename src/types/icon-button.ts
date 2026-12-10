@@ -1,4 +1,5 @@
 import type { ButtonIconSpec } from '@ankhorage/surface';
+import type { PressableProps } from 'react-native';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraButtonVariant } from './button';
@@ -16,4 +17,6 @@ export interface IconButtonProps extends ZoraBaseProps {
   loading?: boolean;
   onPress?: () => void;
   testID?: string;
+  accessibilityRole?: PressableProps['accessibilityRole'];
+  accessibilityState?: PressableProps['accessibilityState'];
 }

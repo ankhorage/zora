@@ -1916,6 +1916,30 @@
         }
       },
       {
+        "id": "segmentedControl.valueChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Selection change",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "select.searchChange",
         "owner": "@ankhorage/zora",
         "access": [

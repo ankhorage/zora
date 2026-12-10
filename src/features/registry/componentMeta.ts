@@ -88,6 +88,7 @@ import { richTextMeta } from '../rich-text/richTextMeta';
 import { barcodeScannerViewMeta, cameraPermissionViewMeta, scanOverlayMeta } from '../scanner/meta';
 import { screenSectionMeta } from '../section/screenSectionMeta';
 import { sectionHeaderMeta } from '../section/sectionHeaderMeta';
+import { segmentedControlMeta } from '../segmented-control/segmentedControlMeta';
 import { selectableItemMeta, selectionProviderMeta } from '../selection/meta';
 import {
   skeletonCardMeta,
@@ -181,6 +182,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   RadioGroup: radioGroupMeta,
   Rating: ratingMeta,
   SearchInput: searchInputMeta,
+  SegmentedControl: segmentedControlMeta,
   Select: selectMeta,
   Switch: switchMeta,
   Skeleton: skeletonMeta,
