@@ -8,6 +8,8 @@ const safeAreaPackage = require('react-native-safe-area-context/package.json') a
   readonly module?: string;
 };
 const safeAreaEntry = join(safeAreaPackageRoot, safeAreaPackage.module ?? 'lib/module/index.js');
+const svgWebEntry = require.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js');
+const svgWebElements = require.resolve('react-native-svg/lib/module/elements.web.js');
 const SURFACE_AUTHORING_CONTROLS_SPECIFIER = '@ankhorage/surface/authoring-controls';
 const SURFACE_WEB_SPECIFIER = '@ankhorage/surface/web';
 const SURFACE_WEB_IMPORTS = [
@@ -127,6 +129,11 @@ function createWebPackageAliasPlugin() {
       build.onResolve({ filter: /^react-native-safe-area-context$/ }, () => ({
         path: safeAreaEntry,
       }));
+      // Select the published browser implementation before native SVG modules enter the graph.
+      build.onResolve({ filter: /^react-native-svg$/ }, () => ({ path: svgWebEntry }));
+      build.onResolve({ filter: /^\.\/elements(?:\.js)?$/u }, (args) =>
+        dirname(args.importer) === dirname(svgWebEntry) ? { path: svgWebElements } : undefined,
+      );
     },
   };
 }
@@ -145,12 +152,10 @@ function createWebPlatformPlugin() {
         const webPath = await resolveWebPlatformPath(directory, args.path);
         return webPath === undefined ? undefined : { path: webPath };
       });
-      // Bun may resolve a dependency's compiled entry before relative platform resolution.
-      // Load its actual published web implementation, never a native API stub.
+      // Expo's compiled native entry may be selected before relative platform resolution.
       build.onLoad(
         {
-          filter:
-            /[/\\](?:expo-modules-core[/\\]build[/\\]requireNativeModule|react-native-svg[/\\]lib[/\\](?:module|commonjs)[/\\](?:ReactNativeSVG|elements))\.js$/u,
+          filter: /[/\\]expo-modules-core[/\\]build[/\\]requireNativeModule\.js$/u,
         },
         async ({ path }) => ({
           contents: await readFile(path.replace(/\.js$/u, '.web.js'), 'utf8'),
