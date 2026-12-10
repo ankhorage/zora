@@ -10351,7 +10351,7 @@
     "modulePath": "src/features/dialog/adapters/inbound/Dialog.tsx",
     "sourceLocation": {
       "filePath": "src/features/dialog/adapters/inbound/Dialog.tsx",
-      "line": 12,
+      "line": 16,
       "column": 14
     },
     "exportPaths": [
@@ -21733,7 +21733,7 @@
     "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
     "sourceLocation": {
       "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-      "line": 7,
+      "line": 11,
       "column": 14
     },
     "exportPaths": [
