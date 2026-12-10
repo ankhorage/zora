@@ -93,6 +93,7 @@ import { TreeItem, TreeView } from '../tree-view/public';
 import { Heading, Text } from '../typography/public';
 import { Uploader } from '../uploader/public';
 import { Video } from '../video/public';
+import { ViewTransition } from '../view-transition/public';
 
 type ComponentPropsFor<K extends keyof typeof _ZORA_BASE_COMPONENT_REGISTRY> = React.ComponentProps<
   (typeof _ZORA_BASE_COMPONENT_REGISTRY)[K]
@@ -185,6 +186,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   Toolbar,
   Uploader,
   Video,
+  ViewTransition,
   BottomSheet,
   FlatList,
   SectionList,
