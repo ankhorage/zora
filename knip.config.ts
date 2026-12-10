@@ -27,9 +27,5 @@ export default createKnipConfig({
     'test-fixtures/flow-canvas-native/App.tsx',
     'type-tests/**/*.ts',
   ],
-  ignoreFiles: [
-    'examples/expo-showcase/**',
-    'examples/*/*/**',
-    'paradox.config.ts',
-  ]
+  ignoreFiles: ['examples/expo-showcase/**', 'examples/*/*/**', 'paradox.config.ts'],
 });
