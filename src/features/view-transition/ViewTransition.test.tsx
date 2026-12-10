@@ -64,7 +64,7 @@ async function renderClient(node: React.ReactElement) {
       await Promise.resolve();
     });
   } finally {
-    await act(() => {
+    act(() => {
       root.unmount();
     });
   }
