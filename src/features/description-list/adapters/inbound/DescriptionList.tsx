@@ -38,6 +38,7 @@ function renderContent(content: React.ReactNode, emphasis?: 'muted') {
   );
 }
 
+/*** Render the label/value entries with optional icons and dividers between them. */
 function DescriptionListInner({
   themeId: _themeId,
   mode: _mode,
