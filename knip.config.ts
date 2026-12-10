@@ -2,7 +2,6 @@ import { createKnipConfig } from '@ankhorage/devtools/knip';
 
 export default createKnipConfig({
   entry: [
-    '.agents/skills/**/scripts/**/*.ts',
     'scripts/scaffold-zora-example-app.ts',
     'scripts/utils/createExpoNativeCommand.test.ts',
     'scripts/utils/verifyExpoMetroBundle.test.ts',
@@ -28,16 +27,5 @@ export default createKnipConfig({
     'test-fixtures/flow-canvas-native/App.tsx',
     'type-tests/**/*.ts',
   ],
-  ignoreFiles: [
-    '.prettierrc.js',
-    'eslint.config.mjs',
-    'eslint.examples.config.mjs',
-    'eslint.local.config.mjs',
-    'examples/expo-showcase/**',
-    'examples/*/*/**',
-    'paradox.config.ts',
-    'prettier.local.config.js',
-  ],
-  // The repository-local zora-designer skill dynamically loads this published owner API.
-  ignoreDependencies: ['@ankhorage/templates'],
+  ignoreFiles: ['examples/expo-showcase/**', 'examples/*/*/**', 'paradox.config.ts'],
 });
