@@ -5,6 +5,7 @@ export const toolbarMeta = {
   category: 'component',
   directManifestNode: true,
   allowedChildren: [
+    'ActionGroup',
     'Button',
     'IconButton',
     'SearchInput',
@@ -15,10 +16,17 @@ export const toolbarMeta = {
     'Divider',
   ],
   description:
-    'Visible horizontal group of contextual actions and controls; layout owns placement.',
+    'Visible horizontal or vertical group of contextual actions and controls; layout owns placement.',
   blueprint: { label: 'Toolbar', defaultProps: { compact: true, floating: false } },
   props: {
     floating: { type: 'boolean', category: 'Style', label: 'Floating', default: false },
     compact: { type: 'boolean', category: 'Layout', label: 'Compact', default: true },
+    orientation: {
+      type: 'enum',
+      category: 'Layout',
+      label: 'Orientation',
+      enum: ['horizontal', 'vertical'],
+      default: 'horizontal',
+    },
   },
 } as const satisfies ZoraComponentMeta;

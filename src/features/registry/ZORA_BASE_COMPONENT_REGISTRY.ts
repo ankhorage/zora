@@ -20,7 +20,7 @@ import { Avatar, AvatarGroup } from '../avatar/public';
 import { Badge } from '../badge/public';
 import { BottomSheet } from '../bottom-sheet/public';
 import { Breadcrumbs } from '../breadcrumbs/public';
-import { Button, ButtonGroup, IconButton } from '../button/public';
+import { ActionGroup, Button, ButtonGroup, IconButton } from '../button/public';
 import { Calendar } from '../calendar/public';
 import { Card, MediaCard, MetricCard, PostCard, ProductCard } from '../card/public';
 import { ChatListItem, MessageBubble } from '../chat/public';
@@ -121,6 +121,7 @@ type _RegistryInteractionPolicyCheck = _AssertTrue<
 const _ZORA_BASE_COMPONENT_REGISTRY = {
   Accordion,
   AccordionItem,
+  ActionGroup,
   ActivityIndicator,
   Audio,
   AppBar,
