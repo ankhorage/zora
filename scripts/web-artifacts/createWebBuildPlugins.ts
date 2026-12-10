@@ -141,9 +141,22 @@ function createWebPlatformPlugin() {
       >[0],
     ) {
       build.onResolve({ filter: /^\./ }, async (args) => {
-        const webPath = await resolveWebPlatformPath(args.resolveDir, args.path);
+        const directory = args.importer === '' ? args.resolveDir : dirname(args.importer);
+        const webPath = await resolveWebPlatformPath(directory, args.path);
         return webPath === undefined ? undefined : { path: webPath };
       });
+      // Bun may resolve a dependency's compiled entry before relative platform resolution.
+      // Load its actual published web implementation, never a native API stub.
+      build.onLoad(
+        {
+          filter:
+            /[/\\](?:expo-modules-core[/\\]build[/\\]requireNativeModule|react-native-svg[/\\]lib[/\\](?:module|commonjs)[/\\](?:ReactNativeSVG|elements))\.js$/u,
+        },
+        async ({ path }) => ({
+          contents: await readFile(path.replace(/\.js$/u, '.web.js'), 'utf8'),
+          loader: 'js' as const,
+        }),
+      );
     },
   };
 }
