@@ -5,6 +5,7 @@ import type {
   SegmentedControlProps,
 } from '../../../../types/segmented-control';
 import { ActionGroup, Button, IconButton } from '../../../button/public';
+import { View } from '../../../layout/public';
 import { selectId } from '../../../selection/utils/resolveSelectionNextIds';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 /***
@@ -39,7 +40,7 @@ function SegmentedControlInner<TValue extends string = string>({
     const itemDisabled = disabled === true || item.disabled === true;
     const common = {
       accessibilityRole: 'radio',
-      accessibilityState: { selected, disabled: itemDisabled },
+      accessibilityState: { checked: selected, disabled: itemDisabled },
       color,
       disabled: itemDisabled,
       interactionPolicy,
@@ -69,8 +70,10 @@ function SegmentedControlInner<TValue extends string = string>({
   };
 
   return (
-    <ActionGroup align="start" gap="xs" orientation="horizontal" testID={testID}>
-      {items.map(renderItem)}
-    </ActionGroup>
+    <View accessibilityRole="radiogroup" testID={testID}>
+      <ActionGroup align="start" gap="xs" orientation="horizontal">
+        {items.map(renderItem)}
+      </ActionGroup>
+    </View>
   );
 }

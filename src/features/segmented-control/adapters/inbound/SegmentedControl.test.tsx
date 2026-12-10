@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 interface PressProps {
   accessibilityRole?: string;
-  accessibilityState?: { selected?: boolean; disabled?: boolean };
+  accessibilityState?: { checked?: boolean; disabled?: boolean };
   children?: string;
   icon?: { name: string };
   label?: string;
@@ -12,6 +12,12 @@ interface PressProps {
   onPress?: () => void;
   testID?: string;
   variant?: string;
+}
+
+interface ViewProps {
+  accessibilityRole?: string;
+  children?: React.ReactNode;
+  testID?: string;
 }
 
 const pressHandlers = new Map<string, () => void>();
@@ -23,7 +29,7 @@ function renderOption(kind: string, props: PressProps, text: string | undefined)
     <button
       data-kind={kind}
       data-role={props.accessibilityRole}
-      data-selected={String(props.accessibilityState?.selected)}
+      data-checked={String(props.accessibilityState?.checked)}
       data-disabled={String(props.accessibilityState?.disabled)}
       data-variant={props.variant}
       data-icon={props.icon?.name ?? props.leadingIcon?.name}
@@ -38,6 +44,14 @@ await mock.module('../../../button/public', () => ({
   ActionGroup: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
   Button: (props: PressProps) => renderOption('button', props, props.children),
   IconButton: (props: PressProps) => renderOption('icon', props, props.label),
+}));
+
+await mock.module('../../../layout/public', () => ({
+  View: ({ accessibilityRole, children, testID }: ViewProps) => (
+    <div data-role={accessibilityRole} data-id={testID}>
+      {children}
+    </div>
+  ),
 }));
 
 await mock.module('../../../theme/adapters/inbound/withZoraThemeScope', () => ({
@@ -64,13 +78,19 @@ test.each(['text', 'icon', 'icon-text'] as const)(
       <SegmentedControl items={items} presentation={presentation} value="b" />,
     );
 
-    expect(option(markup, 'b')).toContain('data-selected="true"');
+    expect(option(markup, 'b')).toContain('data-checked="true"');
     expect(option(markup, 'b')).toContain('data-role="radio"');
     expect(option(markup, 'b')).toContain('data-variant="solid"');
-    expect(option(markup, 'a')).toContain('data-selected="false"');
+    expect(option(markup, 'a')).toContain('data-checked="false"');
     expect(option(markup, 'a')).toContain('data-variant="outline"');
   },
 );
+
+test('exposes the options as one radiogroup that owns the testID', () => {
+  const markup = renderToStaticMarkup(<SegmentedControl items={items} testID="mode" value="a" />);
+
+  expect(markup).toContain('<div data-role="radiogroup" data-id="mode">');
+});
 
 test('icon-only options keep selected state and use their own icon', () => {
   const markup = renderToStaticMarkup(
@@ -79,7 +99,7 @@ test('icon-only options keep selected state and use their own icon', () => {
 
   expect(option(markup, 'a')).toContain('data-kind="icon"');
   expect(option(markup, 'a')).toContain('data-icon="home-outline"');
-  expect(option(markup, 'a')).toContain('data-selected="true"');
+  expect(option(markup, 'a')).toContain('data-checked="true"');
 });
 
 test('icon presentation renders an option without icon as text, not a default icon', () => {
