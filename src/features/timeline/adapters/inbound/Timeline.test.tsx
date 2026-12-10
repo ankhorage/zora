@@ -73,6 +73,34 @@ test('renders image markers while retaining icon markers as the fallback', async
   }
 });
 
+test('gives an image marker precedence over an icon on the same item', async () => {
+  const { Timeline, ZoraProvider } = await loadTimeline();
+  const browser = new Window();
+
+  try {
+    browser.document.body.innerHTML = renderTimeline(Timeline, ZoraProvider, [
+      {
+        icon: { name: 'checkmark-outline' },
+        id: 'both',
+        marker: 'https://example.test/both.svg',
+        markerAlt: 'Both marker',
+        testID: 'both',
+        title: 'Both',
+      },
+    ]);
+
+    const item = browser.document.querySelector('[data-testid="both"]');
+    const markerBox = item?.firstElementChild.firstElementChild;
+
+    expect(markerBox?.getAttribute('style')).toContain('width:40px');
+    expect(markerBox?.querySelector('[role="img"]')?.getAttribute('aria-label')).toBe(
+      'Both marker',
+    );
+  } finally {
+    browser.close();
+  }
+});
+
 test('stretches connectors through variable-height content without changing stable item identity', async () => {
   const { Timeline, ZoraProvider } = await loadTimeline();
   const browser = new Window();
