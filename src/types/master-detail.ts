@@ -1,3 +1,4 @@
+import type { ViewProps as SurfaceViewProps } from '@ankhorage/surface';
 import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
@@ -26,4 +27,6 @@ export interface MasterDetailProps extends ZoraBaseProps {
   masterScroll?: boolean;
   /** Scrolls the detail pane. Set false for bounded content, such as a nested app, that owns its own scrolling. */
   detailScroll?: boolean;
+  /** Internal authoring selection decoration applied to the active workspace host. */
+  selectionDecoration?: SurfaceViewProps['selectionDecoration'];
 }

@@ -11,6 +11,7 @@ import {
 } from '@ankhorage/grid-view';
 import React from 'react';
 import {
+  Platform,
   Pressable as NativePressable,
   ScrollView as NativeScrollView,
   Text as NativeText,
@@ -19,6 +20,9 @@ import {
 
 import type { GridScrollAxis, GridScrollSync, GridViewProps } from '../../../../types/grid-view';
 import type { ReactNativeComponentInstance } from '../../../../types/react-native';
+import { ScrollGestureLockContext } from '../../../layout/adapters/inbound/ScrollGestureLockContext';
+import { useScrollGestureLock } from '../../../layout/adapters/inbound/useScrollGestureLock';
+import { createScrollGestureLock } from '../../../layout/utils/createScrollGestureLock';
 import { createGridScrollSync } from '../../application/createGridScrollSync';
 
 type PinchGesture = Readonly<{ distance: number; focalPoint: GridPoint }>;
@@ -56,7 +60,10 @@ export function GridView({
   renderItem,
   testID,
   viewportInteraction = 'enabled',
+  viewportControls = 'visible',
+  renderWorldLayer,
 }: GridViewProps) {
+  const parentScrollLock = useScrollGestureLock();
   const [uncontrolledViewport, setUncontrolledViewport] = React.useState(() =>
     createInitialViewport(width, height, zoom, defaultViewport),
   );
@@ -67,12 +74,14 @@ export function GridView({
   const gridRef = React.useRef<ReactNativeComponentInstance<typeof NativeView>>(null);
   const panRef = React.useRef<(displacement: GridPoint) => void>(() => undefined);
   const scrollSyncRef = React.useRef<GridScrollSync | undefined>(undefined);
+  const dragPanRef = React.useRef<GridPoint | undefined>(undefined);
   const pinchGestureRef = React.useRef<PinchGesture | undefined>(undefined);
   const pinchMeasurementRef = React.useRef(0);
   const pinchSessionRef = React.useRef(0);
   const viewportOriginRef = React.useRef<ViewportOrigin>({ x: 0, y: 0 });
   const focusRevealProposalRef = React.useRef<FocusRevealProposal | undefined>(undefined);
   const focusRevealViewportRef = React.useRef<GridViewport | undefined>(undefined);
+  const [activeItemGestures, setActiveItemGestures] = React.useState(0);
   const [isPinching, setIsPinching] = React.useState(false);
   const constraints = React.useMemo(
     () => viewportConstraints ?? createContentConstraints(contentWidth, contentHeight),
@@ -102,6 +111,13 @@ export function GridView({
   const uncontrolled = controlledViewport === undefined;
   const interactive = interactionPolicy !== 'passive';
   const viewportInteractive = interactive && viewportInteraction === 'enabled';
+  const scrollLock = React.useMemo(
+    () =>
+      createScrollGestureLock(parentScrollLock, (delta) =>
+        setActiveItemGestures((count) => count + delta),
+      ),
+    [parentScrollLock],
+  );
 
   const publish = React.useCallback(
     (nextViewport: GridViewport) => {
@@ -129,7 +145,7 @@ export function GridView({
       ),
     );
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     viewportRef.current = viewport;
   }, [viewport]);
 
@@ -144,8 +160,7 @@ export function GridView({
   // Declared before the viewport-sync effect so the arbiter exists when that effect runs.
   React.useEffect(() => {
     const scrollSync = createGridScrollSync({
-      onProgrammaticScroll: (axis, displacement) =>
-        panRef.current(axis === 'x' ? { x: -displacement, y: 0 } : { x: 0, y: -displacement }),
+      acceptUnownedScroll: Platform.OS === 'web',
       onUserScroll: (axis, displacement) =>
         panRef.current(axis === 'x' ? { x: -displacement, y: 0 } : { x: 0, y: -displacement }),
       scrollTo: (axis, offset, animated) => {
@@ -160,9 +175,46 @@ export function GridView({
     };
   }, []);
 
-  /** Routes native scroll events to the arbiter unless a pinch owns the gesture. */
+  /** Routes native scroll events to the arbiter unless a pinch or an item gesture owns the scroll. */
   const handleNativeScroll = (axis: GridScrollAxis, offset: number) => {
+    if (scrollLock.isActive?.()) {
+      const mapping = createScrollMapping(viewportRef.current, constraints);
+      scrollSyncRef.current?.restore(
+        axis,
+        offset,
+        axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
+      );
+      return;
+    }
     if (!pinchGestureRef.current) scrollSyncRef.current?.scrolled(axis, offset);
+  };
+
+  /*** Keeps locked native lifecycle signals under the same restore ownership as their scroll frames. */
+  const handleNativeScrollBegan = (axis: GridScrollAxis, offset: number) => {
+    if (scrollLock.isActive?.()) {
+      const mapping = createScrollMapping(viewportRef.current, constraints);
+      scrollSyncRef.current?.restore(
+        axis,
+        offset,
+        axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
+      );
+      return;
+    }
+    scrollSyncRef.current?.dragBegan(axis, offset);
+  };
+
+  /*** Keeps locked native completion signals from settling a descendant gesture as a viewport pan. */
+  const handleNativeScrollEnded = (axis: GridScrollAxis, offset: number) => {
+    if (scrollLock.isActive?.()) {
+      const mapping = createScrollMapping(viewportRef.current, constraints);
+      scrollSyncRef.current?.restore(
+        axis,
+        offset,
+        axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
+      );
+      return;
+    }
+    scrollSyncRef.current?.scrollEnded(axis, offset);
   };
 
   const refreshViewportOrigin = React.useCallback(() => {
@@ -295,158 +347,204 @@ export function GridView({
   };
 
   return (
-    <NativeView
-      ref={gridRef}
-      accessibilityLabel="Interactive grid viewport"
-      onLayout={refreshViewportOrigin}
-      onTouchEnd={() => {
-        const wasPinching = pinchGestureRef.current !== undefined;
-        pinchMeasurementRef.current += 1;
-        pinchSessionRef.current += 1;
-        pinchGestureRef.current = undefined;
-        setIsPinching(false);
-        if (wasPinching) syncScrollPosition();
-      }}
-      onTouchCancel={() => {
-        const wasPinching = pinchGestureRef.current !== undefined;
-        pinchMeasurementRef.current += 1;
-        pinchSessionRef.current += 1;
-        pinchGestureRef.current = undefined;
-        setIsPinching(false);
-        if (wasPinching) syncScrollPosition();
-      }}
-      onTouchMove={(event) => {
-        if (!viewportInteractive) return;
-        measurePinchGesture([...event.nativeEvent.touches], pinchSessionRef.current, (pinch) => {
-          const previous = pinchGestureRef.current;
-          pinchGestureRef.current = pinch;
-          setIsPinching(pinch !== undefined);
-          if (!pinch || !previous) return;
-          zoomAt(pinch.focalPoint, pinch.distance / previous.distance);
-        });
-      }}
-      onTouchStart={(event) => {
-        const session = pinchSessionRef.current + 1;
-        pinchSessionRef.current = session;
-        measurePinchGesture([...event.nativeEvent.touches], session, (pinch) => {
-          pinchGestureRef.current = pinch;
-          setIsPinching(pinch !== undefined);
-        });
-      }}
-      style={{ height, overflow: 'hidden', width }}
-      testID={testID}
-    >
-      <NativeScrollView
-        ref={horizontalScrollRef}
-        testID={testID ? `${testID}-horizontal-scroll` : undefined}
-        horizontal
-        scrollEnabled={viewportInteractive && !isPinching}
-        scrollEventThrottle={16}
-        showsHorizontalScrollIndicator
-        style={{ height, width }}
-        onMomentumScrollEnd={(event) =>
-          scrollSyncRef.current?.scrollEnded('x', event.nativeEvent.contentOffset.x)
-        }
-        onScroll={(event) => handleNativeScroll('x', event.nativeEvent.contentOffset.x)}
-        onScrollBeginDrag={(event) =>
-          scrollSyncRef.current?.dragBegan('x', event.nativeEvent.contentOffset.x)
-        }
+    <ScrollGestureLockContext.Provider value={scrollLock}>
+      <NativeView
+        ref={gridRef}
+        accessibilityLabel="Interactive grid viewport"
+        onLayout={refreshViewportOrigin}
+        onTouchEnd={() => {
+          const wasPinching = pinchGestureRef.current !== undefined;
+          pinchMeasurementRef.current += 1;
+          pinchSessionRef.current += 1;
+          pinchGestureRef.current = undefined;
+          setIsPinching(false);
+          if (wasPinching) syncScrollPosition();
+        }}
+        onTouchCancel={() => {
+          const wasPinching = pinchGestureRef.current !== undefined;
+          pinchMeasurementRef.current += 1;
+          pinchSessionRef.current += 1;
+          pinchGestureRef.current = undefined;
+          setIsPinching(false);
+          if (wasPinching) syncScrollPosition();
+        }}
+        onTouchMove={(event) => {
+          if (!viewportInteractive) return;
+          measurePinchGesture([...event.nativeEvent.touches], pinchSessionRef.current, (pinch) => {
+            const previous = pinchGestureRef.current;
+            pinchGestureRef.current = pinch;
+            setIsPinching(pinch !== undefined);
+            if (!pinch || !previous) return;
+            zoomAt(pinch.focalPoint, pinch.distance / previous.distance);
+          });
+        }}
+        onTouchStart={(event) => {
+          const session = pinchSessionRef.current + 1;
+          pinchSessionRef.current = session;
+          measurePinchGesture([...event.nativeEvent.touches], session, (pinch) => {
+            pinchGestureRef.current = pinch;
+            setIsPinching(pinch !== undefined);
+          });
+        }}
+        style={{ height, overflow: 'hidden', width }}
+        testID={testID}
       >
         <NativeScrollView
-          ref={verticalScrollRef}
-          testID={testID ? `${testID}-vertical-scroll` : undefined}
-          scrollEnabled={viewportInteractive && !isPinching}
+          ref={horizontalScrollRef}
+          disableScrollViewPanResponder
+          nestedScrollEnabled
+          testID={testID ? `${testID}-horizontal-scroll` : undefined}
+          horizontal
+          scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
           scrollEventThrottle={16}
-          showsVerticalScrollIndicator
-          style={{ height, width: scrollMapping.horizontal.contentSize }}
+          showsHorizontalScrollIndicator
+          style={{ height, width }}
           onMomentumScrollEnd={(event) =>
-            scrollSyncRef.current?.scrollEnded('y', event.nativeEvent.contentOffset.y)
+            handleNativeScrollEnded('x', event.nativeEvent.contentOffset.x)
           }
-          onScroll={(event) => handleNativeScroll('y', event.nativeEvent.contentOffset.y)}
+          onScroll={(event) => handleNativeScroll('x', event.nativeEvent.contentOffset.x)}
           onScrollBeginDrag={(event) =>
-            scrollSyncRef.current?.dragBegan('y', event.nativeEvent.contentOffset.y)
+            handleNativeScrollBegan('x', event.nativeEvent.contentOffset.x)
           }
         >
-          <NativeView
-            style={{
-              height: scrollMapping.vertical.contentSize,
-              width: scrollMapping.horizontal.contentSize,
-            }}
+          <NativeScrollView
+            ref={verticalScrollRef}
+            disableScrollViewPanResponder
+            nestedScrollEnabled
+            testID={testID ? `${testID}-vertical-scroll` : undefined}
+            scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
+            scrollEventThrottle={16}
+            showsVerticalScrollIndicator
+            style={{ height, width: scrollMapping.horizontal.contentSize }}
+            onMomentumScrollEnd={(event) =>
+              handleNativeScrollEnded('y', event.nativeEvent.contentOffset.y)
+            }
+            onScroll={(event) => handleNativeScroll('y', event.nativeEvent.contentOffset.y)}
+            onScrollBeginDrag={(event) =>
+              handleNativeScrollBegan('y', event.nativeEvent.contentOffset.y)
+            }
           >
-            {visibleItems.map((item) => {
-              const position = worldToViewport(
-                { x: item.x, y: item.y },
-                { ...viewport, offsetX: 0, offsetY: 0 },
-              );
-              return (
+            <NativeView
+              style={{
+                height: scrollMapping.vertical.contentSize,
+                width: scrollMapping.horizontal.contentSize,
+              }}
+            >
+              {Platform.OS === 'web' && viewportInteractive ? (
                 <NativeView
-                  key={item.id}
-                  style={{
-                    height: item.height * viewport.pixelsPerUnitY,
-                    left: position.x + scrollMapping.horizontal.origin,
-                    position: 'absolute',
-                    top: position.y + scrollMapping.vertical.origin,
-                    width: item.width * viewport.pixelsPerUnitX,
+                  accessible={false}
+                  onResponderGrant={(event) => {
+                    dragPanRef.current = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
                   }}
-                >
-                  {renderItem(item)}
+                  onResponderMove={(event) => {
+                    const previous = dragPanRef.current;
+                    if (!previous) return;
+                    const next = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
+                    dragPanRef.current = next;
+                    pan({ x: next.x - previous.x, y: next.y - previous.y });
+                  }}
+                  onResponderRelease={() => {
+                    dragPanRef.current = undefined;
+                  }}
+                  onResponderTerminate={() => {
+                    dragPanRef.current = undefined;
+                  }}
+                  onStartShouldSetResponderCapture={() => true}
+                  style={fillStyle}
+                  testID={testID ? `${testID}-background` : undefined}
+                />
+              ) : null}
+              {renderWorldLayer ? (
+                <NativeView pointerEvents="box-none" style={fillStyle}>
+                  {renderWorldLayer({
+                    height: scrollMapping.vertical.contentSize,
+                    origin: {
+                      x: scrollMapping.horizontal.origin,
+                      y: scrollMapping.vertical.origin,
+                    },
+                    pixelsPerUnitX: viewport.pixelsPerUnitX,
+                    pixelsPerUnitY: viewport.pixelsPerUnitY,
+                    width: scrollMapping.horizontal.contentSize,
+                  })}
                 </NativeView>
-              );
-            })}
-          </NativeView>
+              ) : null}
+              {visibleItems.map((item) => {
+                const position = worldToViewport(
+                  { x: item.x, y: item.y },
+                  { ...viewport, offsetX: 0, offsetY: 0 },
+                );
+                return (
+                  <NativeView
+                    key={item.id}
+                    style={{
+                      height: item.height * viewport.pixelsPerUnitY,
+                      left: position.x + scrollMapping.horizontal.origin,
+                      position: 'absolute',
+                      top: position.y + scrollMapping.vertical.origin,
+                      width: item.width * viewport.pixelsPerUnitX,
+                    }}
+                  >
+                    {renderItem(item)}
+                  </NativeView>
+                );
+              })}
+            </NativeView>
+          </NativeScrollView>
         </NativeScrollView>
-      </NativeScrollView>
-      {viewportInteractive ? (
-        <NativeView accessibilityLabel="Viewport controls" style={controlsStyle}>
-          <NativePressable
-            accessibilityLabel="Pan left"
-            accessibilityRole="button"
-            onPress={() => pan({ x: 48, y: 0 })}
-          >
-            <NativeText>←</NativeText>
-          </NativePressable>
-          <NativePressable
-            accessibilityLabel="Pan right"
-            accessibilityRole="button"
-            onPress={() => pan({ x: -48, y: 0 })}
-          >
-            <NativeText>→</NativeText>
-          </NativePressable>
-          <NativePressable
-            accessibilityLabel="Pan up"
-            accessibilityRole="button"
-            onPress={() => pan({ x: 0, y: 48 })}
-          >
-            <NativeText>↑</NativeText>
-          </NativePressable>
-          <NativePressable
-            accessibilityLabel="Pan down"
-            accessibilityRole="button"
-            onPress={() => pan({ x: 0, y: -48 })}
-          >
-            <NativeText>↓</NativeText>
-          </NativePressable>
-          <NativePressable
-            accessibilityLabel="Zoom in"
-            accessibilityRole="button"
-            onPress={() => zoomAt({ x: width / 2, y: height / 2 }, 1.2)}
-          >
-            <NativeText>+</NativeText>
-          </NativePressable>
-          <NativePressable
-            accessibilityLabel="Zoom out"
-            accessibilityRole="button"
-            onPress={() => zoomAt({ x: width / 2, y: height / 2 }, 1 / 1.2)}
-          >
-            <NativeText>−</NativeText>
-          </NativePressable>
-        </NativeView>
-      ) : null}
-    </NativeView>
+        {viewportInteractive && viewportControls === 'visible' ? (
+          <NativeView accessibilityLabel="Viewport controls" style={controlsStyle}>
+            <NativePressable
+              accessibilityLabel="Pan left"
+              accessibilityRole="button"
+              onPress={() => pan({ x: 48, y: 0 })}
+            >
+              <NativeText>←</NativeText>
+            </NativePressable>
+            <NativePressable
+              accessibilityLabel="Pan right"
+              accessibilityRole="button"
+              onPress={() => pan({ x: -48, y: 0 })}
+            >
+              <NativeText>→</NativeText>
+            </NativePressable>
+            <NativePressable
+              accessibilityLabel="Pan up"
+              accessibilityRole="button"
+              onPress={() => pan({ x: 0, y: 48 })}
+            >
+              <NativeText>↑</NativeText>
+            </NativePressable>
+            <NativePressable
+              accessibilityLabel="Pan down"
+              accessibilityRole="button"
+              onPress={() => pan({ x: 0, y: -48 })}
+            >
+              <NativeText>↓</NativeText>
+            </NativePressable>
+            <NativePressable
+              accessibilityLabel="Zoom in"
+              accessibilityRole="button"
+              onPress={() => zoomAt({ x: width / 2, y: height / 2 }, 1.2)}
+            >
+              <NativeText>+</NativeText>
+            </NativePressable>
+            <NativePressable
+              accessibilityLabel="Zoom out"
+              accessibilityRole="button"
+              onPress={() => zoomAt({ x: width / 2, y: height / 2 }, 1 / 1.2)}
+            >
+              <NativeText>−</NativeText>
+            </NativePressable>
+          </NativeView>
+        ) : null}
+      </NativeView>
+    </ScrollGestureLockContext.Provider>
   );
 }
 
+const fillStyle = { bottom: 0, left: 0, position: 'absolute' as const, right: 0, top: 0 };
 const controlsStyle = { bottom: 8, gap: 4, position: 'absolute' as const, right: 8 };
+const VIEWPORT_NUMERIC_TOLERANCE = Number.EPSILON * 1024;
 
 /*** Builds the initial world position and independent scales for uncontrolled rendering. */
 function createInitialViewport(
@@ -539,13 +637,18 @@ function createScrollAxisMapping({
 /*** Compares canonical viewport fields without treating equal proposals as state changes. */
 function areViewportsEqual(left: GridViewport, right: GridViewport): boolean {
   return (
-    left.width === right.width &&
-    left.height === right.height &&
-    left.offsetX === right.offsetX &&
-    left.offsetY === right.offsetY &&
-    left.pixelsPerUnitX === right.pixelsPerUnitX &&
-    left.pixelsPerUnitY === right.pixelsPerUnitY
+    areViewportValuesEqual(left.width, right.width) &&
+    areViewportValuesEqual(left.height, right.height) &&
+    areViewportValuesEqual(left.offsetX, right.offsetX) &&
+    areViewportValuesEqual(left.offsetY, right.offsetY) &&
+    areViewportValuesEqual(left.pixelsPerUnitX, right.pixelsPerUnitX) &&
+    areViewportValuesEqual(left.pixelsPerUnitY, right.pixelsPerUnitY)
   );
+}
+
+/*** Treats machine-scale arithmetic residue as unchanged without rounding real viewport movement. */
+function areViewportValuesEqual(left: number, right: number): boolean {
+  return Math.abs(left - right) <= VIEWPORT_NUMERIC_TOLERANCE;
 }
 
 /*** Skips a rejected controlled focus proposal until its focus or incoming viewport changes. */

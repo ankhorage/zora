@@ -3,6 +3,7 @@ import React from 'react';
 import { Platform, Text as ReactNativeText, type TextStyle } from 'react-native';
 
 import type { HeadingProps } from '../../../../types/heading';
+import { View } from '../../../layout/adapters/inbound/View';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
@@ -64,6 +65,7 @@ function HeadingInner({
   accessibilityHint,
   accessibilityRole,
   nativeID,
+  selectionDecoration,
   testID,
   interactionPolicy: _interactionPolicy,
 }: HeadingProps) {
@@ -81,7 +83,7 @@ function HeadingInner({
 
   if (content === null) return null;
 
-  return (
+  const rendered = (
     <ReactNativeText
       accessibilityHint={accessibilityHint}
       accessibilityLabel={accessibilityLabel}
@@ -107,5 +109,11 @@ function HeadingInner({
     >
       {content}
     </ReactNativeText>
+  );
+
+  return selectionDecoration === undefined ? (
+    rendered
+  ) : (
+    <View selectionDecoration={selectionDecoration}>{rendered}</View>
   );
 }

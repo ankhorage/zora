@@ -19,19 +19,42 @@ function MasterDetailInner({
   children,
   masterWidth = 30,
   masterScroll = true,
+  selectionDecoration,
   detailScroll = true,
   testID,
 }: MasterDetailProps) {
   const presentation = resolveMasterDetailPresentation(useBreakpoint(), activePane, desktopMode);
   const [master, detail] = React.Children.toArray(children);
-  const masterPane = <MasterPane master={master} scroll={masterScroll} testID={testID} />;
-  const detailPane = <DetailPane detail={detail} scroll={detailScroll} testID={testID} />;
+  const paneSelectionDecoration = presentation === 'split' ? undefined : selectionDecoration;
+  const masterPane = (
+    <MasterPane
+      master={master}
+      scroll={masterScroll}
+      selectionDecoration={paneSelectionDecoration}
+      testID={testID}
+    />
+  );
+  const detailPane = (
+    <DetailPane
+      detail={detail}
+      scroll={detailScroll}
+      selectionDecoration={paneSelectionDecoration}
+      testID={testID}
+    />
+  );
 
   if (presentation === 'master') return masterPane;
   if (presentation === 'detail') return detailPane;
 
   return (
-    <View direction="row" flex={1} minHeight={0} minWidth={0} testID={testID}>
+    <View
+      direction="row"
+      flex={1}
+      minHeight={0}
+      minWidth={0}
+      selectionDecoration={selectionDecoration}
+      testID={testID}
+    >
       <View flex={masterWidth} minHeight={0} minWidth={0}>
         {masterPane}
       </View>
@@ -46,10 +69,18 @@ function MasterDetailInner({
 function MasterPane({
   master,
   scroll,
+  selectionDecoration,
   testID,
-}: Pick<MasterDetailProps, 'testID'> & { master?: React.ReactNode; scroll: boolean }) {
+}: Pick<MasterDetailProps, 'selectionDecoration' | 'testID'> & {
+  master?: React.ReactNode;
+  scroll: boolean;
+}) {
   return (
-    <PaneRegion scroll={scroll} testID={testID ? `${testID}-master` : undefined}>
+    <PaneRegion
+      scroll={scroll}
+      selectionDecoration={selectionDecoration}
+      testID={testID ? `${testID}-master` : undefined}
+    >
       {master}
     </PaneRegion>
   );
@@ -59,10 +90,18 @@ function MasterPane({
 function DetailPane({
   detail,
   scroll,
+  selectionDecoration,
   testID,
-}: Pick<MasterDetailProps, 'testID'> & { detail?: React.ReactNode; scroll: boolean }) {
+}: Pick<MasterDetailProps, 'selectionDecoration' | 'testID'> & {
+  detail?: React.ReactNode;
+  scroll: boolean;
+}) {
   return (
-    <PaneRegion scroll={scroll} testID={testID ? `${testID}-detail` : undefined}>
+    <PaneRegion
+      scroll={scroll}
+      selectionDecoration={selectionDecoration}
+      testID={testID ? `${testID}-detail` : undefined}
+    >
       {detail}
     </PaneRegion>
   );
@@ -72,11 +111,22 @@ function DetailPane({
 function PaneRegion({
   children,
   scroll,
+  selectionDecoration,
   testID,
-}: React.PropsWithChildren<{ scroll: boolean; testID?: string }>) {
+}: React.PropsWithChildren<{
+  scroll: boolean;
+  selectionDecoration?: MasterDetailProps['selectionDecoration'];
+  testID?: string;
+}>) {
   if (!scroll) {
     return (
-      <View flex={1} minHeight={0} minWidth={0} testID={testID}>
+      <View
+        flex={1}
+        minHeight={0}
+        minWidth={0}
+        selectionDecoration={selectionDecoration}
+        testID={testID}
+      >
         {children}
       </View>
     );
@@ -84,7 +134,9 @@ function PaneRegion({
 
   return (
     <ScrollView flex={1} minHeight={0} minWidth={0} testID={testID}>
-      {children}
+      <View minHeight={0} minWidth={0} selectionDecoration={selectionDecoration}>
+        {children}
+      </View>
     </ScrollView>
   );
 }

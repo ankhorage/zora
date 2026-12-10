@@ -32,6 +32,8 @@ interface ManifestComposition extends Record<string, unknown> {
 interface ColorTheoryApi extends Record<string, unknown> {
   COLOR_HARMONIES: readonly string[];
   COLOR_HARMONY_CATALOG: readonly Record<string, unknown>[];
+  TONE_PAIR_CATALOG: readonly Record<string, unknown>[];
+  resolveTonePair: (...arguments_: unknown[]) => unknown;
 }
 
 interface ContractsApi extends Record<string, unknown> {
@@ -41,12 +43,10 @@ interface ContractsApi extends Record<string, unknown> {
 
 interface TemplatesApi extends Record<string, unknown> {
   CATEGORY_PRESETS: Record<string, Record<string, unknown>>;
-  TONE_PAIR_CATALOG: readonly Record<string, unknown>[];
   assertTemplateManifestReady: (composition: ManifestComposition) => Record<string, unknown>;
   compileCategoryDesign: (category: string, theme: Record<string, unknown>) => DesignCompilation;
   composeCategoryAppManifest: (input: Record<string, unknown>) => ManifestComposition;
   resolveCategoryDesignPreset: (...arguments_: unknown[]) => unknown;
-  resolveTonePair: (...arguments_: unknown[]) => unknown;
   validateTemplateManifest: (
     manifest: Record<string, unknown>,
     authoringState: string,
@@ -116,7 +116,7 @@ interface LoadedOwnerModule {
 }
 
 const OWNER_RELEASES = {
-  colorTheory: { packageName: '@ankhorage/color-theory', minimumVersion: '0.3.1' },
+  colorTheory: { packageName: '@ankhorage/color-theory', minimumVersion: '0.4.0' },
   contracts: { packageName: '@ankhorage/contracts', minimumVersion: '22.0.2' },
   templates: { packageName: '@ankhorage/templates', minimumVersion: '12.0.3' },
   zora: { packageName: '@ankhorage/zora', minimumVersion: '21.1.0' },
@@ -126,7 +126,7 @@ const OWNER_REQUIREMENTS = {
   colorTheory: {
     ...OWNER_RELEASES.colorTheory,
     specifier: '@ankhorage/color-theory',
-    exports: ['COLOR_HARMONIES', 'COLOR_HARMONY_CATALOG'],
+    exports: ['COLOR_HARMONIES', 'COLOR_HARMONY_CATALOG', 'TONE_PAIR_CATALOG', 'resolveTonePair'],
   },
   contracts: {
     ...OWNER_RELEASES.contracts,
@@ -138,8 +138,6 @@ const OWNER_REQUIREMENTS = {
     specifier: '@ankhorage/templates',
     exports: [
       'CATEGORY_PRESETS',
-      'TONE_PAIR_CATALOG',
-      'resolveTonePair',
       'resolveCategoryDesignPreset',
       'compileCategoryDesign',
       'composeCategoryAppManifest',
@@ -211,7 +209,7 @@ export async function inspectOwnerApis(targetDirectory = process.cwd()) {
     categoryPresets: owners.templates.CATEGORY_PRESETS,
     harmonyIds: owners.colorTheory.COLOR_HARMONIES,
     harmonies: owners.colorTheory.COLOR_HARMONY_CATALOG,
-    tonePairs: owners.templates.TONE_PAIR_CATALOG,
+    tonePairs: owners.colorTheory.TONE_PAIR_CATALOG,
     navigatorTypes: owners.contracts.NAVIGATOR_TYPES,
     components: componentMetadata.map((meta) => meta.name).sort(),
     events: componentMetadata
@@ -323,7 +321,7 @@ function resolveRegionNode(
   componentMeta: Record<string, ComponentMetadata | undefined>,
 ) {
   const component = typeof region.component === 'string' ? region.component : null;
-  const meta = component === null ? null : componentMeta[component];
+  const meta = component === null ? null : new Map(Object.entries(componentMeta)).get(component);
   if (meta && meta.directManifestNode && meta.manifestPolicy?.kind !== 'unresolved-element') {
     const props = assertSupportedProps(region.props ?? {}, meta, region.id);
     return {
@@ -418,17 +416,17 @@ function assertSupportedThemeRecipes(
     ['components', 'component'],
     ['patterns', 'pattern'],
   ]) {
-    const overrides = recipes[group];
+    const overrides = new Map(Object.entries(recipes)).get(group);
     if (overrides === undefined) continue;
     assertRecord(overrides, `theme.recipes.${group}`);
     for (const [recipeName, fields] of Object.entries(overrides)) {
-      const meta = recipeMeta[recipeName];
+      const meta = new Map(Object.entries(recipeMeta)).get(recipeName);
       if (meta?.kind !== kind) {
         throw new Error(`Unknown ZORA ${kind} theme recipe: ${recipeName}.`);
       }
       assertRecord(fields, `theme recipe ${recipeName}`);
       for (const [fieldName, value] of Object.entries(fields)) {
-        const fieldMeta = meta.fields[fieldName];
+        const fieldMeta = new Map(Object.entries(meta.fields)).get(fieldName);
         if (fieldMeta === undefined) {
           throw new Error(`Unsupported ZORA theme recipe value: ${recipeName}.${fieldName}.`);
         }
@@ -543,7 +541,9 @@ function resolvePublicExportPath(
       ? '.'
       : `./${specifier.slice(requirement.packageName.length + 1)}`;
   const exportsField = packageManifest.exports;
-  const rawExport = isRecord(exportsField) ? exportsField[exportKey] : null;
+  const rawExport = isRecord(exportsField)
+    ? new Map(Object.entries(exportsField)).get(exportKey)
+    : null;
   const exportTarget = selectImportExportTarget(rawExport);
   if (!exportTarget?.startsWith('./')) {
     throw ownerError(requirement, `does not expose the import target for ${specifier}`);
@@ -556,7 +556,8 @@ function selectImportExportTarget(rawExport: unknown): string | null {
   if (typeof rawExport === 'string') return rawExport;
   if (!isRecord(rawExport)) return null;
   for (const condition of ['import', 'default', 'bun', 'browser', 'react-native']) {
-    if (typeof rawExport[condition] === 'string') return rawExport[condition];
+    const target = new Map(Object.entries(rawExport)).get(condition);
+    if (typeof target === 'string') return target;
   }
   return null;
 }
@@ -572,13 +573,13 @@ function ownerError(requirement: OwnerRequirement, detail: string, cause?: unkno
 
 /*** Compare stable semantic versions needed by the released public API gates. */
 function compareVersions(left: string, right: string): number {
-  const leftParts = parseVersion(left);
-  const rightParts = parseVersion(right);
-  for (let index = 0; index < 3; index += 1) {
-    const difference = leftParts[index] - rightParts[index];
-    if (difference !== 0) return difference;
-  }
-  return 0;
+  const [leftMajor, leftMinor, leftPatch] = parseVersion(left);
+  const [rightMajor, rightMinor, rightPatch] = parseVersion(right);
+  return (
+    [leftMajor - rightMajor, leftMinor - rightMinor, leftPatch - rightPatch].find(
+      (difference) => difference !== 0,
+    ) ?? 0
+  );
 }
 
 /*** Parse the numeric major, minor, and patch tuple from a semantic version. */
@@ -591,13 +592,13 @@ function parseVersion(version: string): [number, number, number] {
 /*** Read and validate the screen tree boundary supplied by portable JSON input. */
 function readManifestScreens(value: unknown): Record<string, ManifestScreen | undefined> {
   assertRecord(value, 'screens');
-  const screens: Record<string, ManifestScreen> = {};
-  for (const [screenId, screen] of Object.entries(value)) {
-    assertRecord(screen, `screen "${screenId}"`);
-    assertManifestNode(screen.root, `screen "${screenId}" root`);
-    screens[screenId] = { ...screen, root: screen.root };
-  }
-  return screens;
+  return Object.fromEntries<ManifestScreen>(
+    Object.entries(value).map(([screenId, screen]) => {
+      assertRecord(screen, `screen "${screenId}"`);
+      assertManifestNode(screen.root, `screen "${screenId}" root`);
+      return [screenId, { ...screen, root: screen.root }];
+    }),
+  );
 }
 
 /*** Validate one manifest node recursively before region insertion. */
@@ -625,6 +626,10 @@ function assertRegion(value: Record<string, unknown>): asserts value is Region {
 function assertColorTheoryApi(value: Record<string, unknown>): asserts value is ColorTheoryApi {
   assertStringArray(value.COLOR_HARMONIES, 'COLOR_HARMONIES');
   assertRecordArray(value.COLOR_HARMONY_CATALOG, 'COLOR_HARMONY_CATALOG');
+  assertRecordArray(value.TONE_PAIR_CATALOG, 'TONE_PAIR_CATALOG');
+  if (typeof value.resolveTonePair !== 'function') {
+    throw new Error('resolveTonePair must be a function.');
+  }
 }
 
 /*** Narrow the released Contracts capability surface used by this script. */
@@ -636,16 +641,14 @@ function assertContractsApi(value: Record<string, unknown>): asserts value is Co
 /*** Narrow the released Templates capability surface used by this script. */
 function assertTemplatesApi(value: Record<string, unknown>): asserts value is TemplatesApi {
   assertRecord(value.CATEGORY_PRESETS, 'CATEGORY_PRESETS');
-  assertRecordArray(value.TONE_PAIR_CATALOG, 'TONE_PAIR_CATALOG');
   for (const exportName of [
     'assertTemplateManifestReady',
     'compileCategoryDesign',
     'composeCategoryAppManifest',
     'resolveCategoryDesignPreset',
-    'resolveTonePair',
     'validateTemplateManifest',
   ]) {
-    if (typeof value[exportName] !== 'function') {
+    if (typeof new Map(Object.entries(value)).get(exportName) !== 'function') {
       throw new Error(`${exportName} must be a function.`);
     }
   }

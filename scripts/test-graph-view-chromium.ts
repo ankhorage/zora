@@ -41,6 +41,10 @@ async function testGraphViewChromiumAsync() {
     await browser.navigateAsync(`http://127.0.0.1:${server.port}`);
     const initialInteraction = await browser.waitForStableInteractionStateAsync();
     const beforeInteractionMeasurement = requireInteractionMeasurement(initialInteraction);
+    assert(
+      initialInteraction.richNodeCount === 2,
+      `GraphView did not render the composed GraphNode hook output: ${JSON.stringify(initialInteraction)}`,
+    );
     assertNarrowViewportFit(initialInteraction);
     const beforeInteractionViewport = requireInteractionViewport(initialInteraction);
     const beforeInteractionLayouts = initialInteraction.layoutCompletions;
@@ -367,6 +371,7 @@ interface InteractionAcceptanceState {
   readonly measurement: GraphMeasurement | null;
   readonly narrowMeasurement: GraphMeasurement | null;
   readonly readyCount: number;
+  readonly richNodeCount: number;
   readonly selected: boolean;
   readonly selectedNodeIds: readonly string[];
   readonly viewport: GraphViewport | null;

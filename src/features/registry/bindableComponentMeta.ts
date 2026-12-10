@@ -407,6 +407,14 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           acceptsFallback: true,
           acceptsTransforms: true,
         },
+        activeRowId: {
+          label: 'Active row ID',
+          description:
+            'Controlled stable row identity visibly activated independently of checkbox selection.',
+          value: { type: 'string' },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
       },
       events: {
         selectionChange: {
@@ -429,6 +437,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
       inverted: INVERTED_POLARITY_PROP,
       rows: { type: 'array', category: 'Data', label: 'Rows' },
       selectedRowIds: { type: 'array', category: 'Selection', label: 'Selected row IDs' },
+      activeRowId: { type: 'string', category: 'Selection', label: 'Active row ID' },
     },
   },
   Reader: {

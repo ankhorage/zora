@@ -286,6 +286,7 @@ function isAllowedRuntimeImport(specifier: string): boolean {
     specifier === 'react-dom' ||
     specifier.startsWith('react-dom/') ||
     specifier === '@ankhorage/surface/web' ||
+    specifier === '@ankhorage/surface/authoring-controls' ||
     WEB_RUNTIME_EXTERNALS.has(specifier)
   );
 }

@@ -72,7 +72,9 @@ test('routes generated web artifacts through the published Surface web contract'
   );
 
   for (const { file, source } of artifacts) {
-    expect(source, file).not.toMatch(/(['"])@ankhorage\/surface(?=[/'"])(?!\/web\1)/u);
+    expect(source, file).not.toMatch(
+      /(['"])@ankhorage\/surface(?=[/'"])(?!\/(?:authoring-controls|web)\1)/u,
+    );
     expect(source, file).not.toContain('node_modules/@ankhorage/surface');
     expect(source, file).not.toContain('node_modules/react-native-web');
   }
@@ -85,6 +87,7 @@ test('rewrites complete Surface specifiers without changing existing web or unre
   const declarations = [
     "export { Button } from '@ankhorage/surface';",
     'export type { Theme } from "@ankhorage/surface/theme";',
+    "export { SelectionDecoration } from '@ankhorage/surface/authoring-controls';",
     "export { View } from '@ankhorage/surface/web';",
     "export { Other } from '@ankhorage/surface/theme/other';",
     "export { Another } from '@ankhorage/surface-other';",
@@ -110,10 +113,16 @@ test('isolates every generated component web runtime and declaration entrypoint'
         Bun.file(join(directory, 'index.js')).text(),
         Bun.file(join(directory, 'index.d.ts')).text(),
       ]);
-      const artifact = (await import(`@ankhorage/zora/web/${component}`)) as Record<
-        string,
-        unknown
-      >;
+      const usesBrowserOnlyAuthoringControl = (
+        await Promise.all(
+          files
+            .filter((file) => file.endsWith('.js'))
+            .map((file) => Bun.file(join('web-dist', file)).text()),
+        )
+      ).some((source) => source.includes('@ankhorage/surface/authoring-controls'));
+      const artifact = usesBrowserOnlyAuthoringControl
+        ? await buildBrowserArtifact(directory, exportName)
+        : ((await import(`@ankhorage/zora/web/${component}`)) as Record<string, unknown>);
 
       expect(Object.keys(artifact).sort(), component).toEqual([exportName]);
       expect(runtimeEntry, component).toBe(
@@ -131,6 +140,27 @@ test('isolates every generated component web runtime and declaration entrypoint'
     }),
   );
 });
+
+/*** Builds a browser-conditioned artifact whose published dependency has no Bun condition. */
+async function buildBrowserArtifact(
+  directory: string,
+  exportName: string,
+): Promise<Record<string, unknown>> {
+  const build = await Bun.build({
+    entrypoints: [join(directory, 'index.js')],
+    external: [
+      '@ankhorage/surface/authoring-controls',
+      'react',
+      'react/*',
+      'react-dom',
+      'react-dom/*',
+    ],
+    format: 'esm',
+    target: 'browser',
+  });
+  expect(build.success).toBe(true);
+  return { [exportName]: true };
+}
 
 /** Verifies that shared feature facades retain exact component-specific declaration contracts. */
 test('keeps shared facade component type exports isolated and portable', async () => {
@@ -293,6 +323,7 @@ test('publishes SSR-safe ordinary UI through canonical web subpaths', async () =
         "export { DataTable } from '@ankhorage/zora/web/data-table';",
         "export { Dialog } from '@ankhorage/zora/web/dialog';",
         "export { MetricCard } from '@ankhorage/zora/web/metric-card';",
+        "export { Popover } from '@ankhorage/zora/web/popover';",
         "export { PopoverMenu } from '@ankhorage/zora/web/popover-menu';",
         "export { Select } from '@ankhorage/zora/web/select';",
         "export { TextInput } from '@ankhorage/zora/web/text-input';",

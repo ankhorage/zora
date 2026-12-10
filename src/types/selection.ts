@@ -1,3 +1,4 @@
+import type { RuntimeAuthoringMode } from '@ankhorage/runtime';
 import type { InteractionPolicy } from '@ankhorage/surface';
 import type { SelectionIntent } from '@ankhorage/utility/selection';
 import type React from 'react';
@@ -48,4 +49,17 @@ export interface SelectableItemProps extends ZoraBaseProps {
   disabled?: boolean;
   interactionPolicy?: InteractionPolicy;
   children: React.ReactNode | ((state: SelectableItemState) => React.ReactNode);
+}
+
+/** Controls generic Runtime node selection without assigning application policy to ZORA. */
+export interface RuntimeAuthoringOverlayProps {
+  children: React.ReactNode;
+  mode: RuntimeAuthoringMode;
+  selectedComponentId?: string;
+  onSelectionChange?: (componentId: string | undefined) => void;
+}
+
+/** Creates Runtime's toolkit-neutral authoring adapter from ZORA's controlled visual overlay. */
+export interface CreateRuntimeAuthoringOverlayAdapterOptions {
+  mode: RuntimeAuthoringMode;
 }

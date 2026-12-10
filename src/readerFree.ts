@@ -368,6 +368,12 @@ export { Pagination, type PaginationProps } from './features/pagination/public';
 export type { PaletteItemProps } from './features/palette-item/public';
 export { PaletteItem } from './features/palette-item/public';
 export {
+  Popover,
+  type PopoverAnchorRenderProps,
+  type PopoverPlacement,
+  type PopoverProps,
+} from './features/popover/public';
+export {
   PopoverMenu,
   type PopoverMenuAction,
   type PopoverMenuActionIntent,
@@ -433,6 +439,8 @@ export {
   type SectionHeaderProps,
 } from './features/section/public';
 export type {
+  CreateRuntimeAuthoringOverlayAdapterOptions,
+  RuntimeAuthoringOverlayProps,
   SelectableItemProps,
   SelectableItemState,
   SelectionIntent,
@@ -441,7 +449,13 @@ export type {
   SelectionTrigger,
   UseSelectionResult,
 } from './features/selection/public';
-export { SelectableItem, SelectionProvider, useSelection } from './features/selection/public';
+export {
+  createRuntimeAuthoringOverlayAdapter,
+  RuntimeAuthoringOverlay,
+  SelectableItem,
+  SelectionProvider,
+  useSelection,
+} from './features/selection/public';
 export {
   Skeleton,
   SkeletonCard,

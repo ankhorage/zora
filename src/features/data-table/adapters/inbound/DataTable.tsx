@@ -152,7 +152,13 @@ function renderPortableCell<TRow extends object>(
       const label = resolveCellString(resolveCellField(row, cell.label ?? cell.href)) ?? href;
       const externalUrl = href ? resolveExternalWebsiteUrl(href) : undefined;
       return externalUrl ? (
-        <Pressable accessibilityRole="link" onPress={() => openExternalUrl(externalUrl)}>
+        <Pressable
+          accessibilityRole="link"
+          onPress={(event) => {
+            event.stopPropagation();
+            openExternalUrl(externalUrl);
+          }}
+        >
           <Text color="primary" variant={cell.variant ?? 'bodySmall'} weight="medium">
             {label}
           </Text>
@@ -396,6 +402,7 @@ function DataTableDesktop<TRow extends object>({
   rowActions,
   rowId,
   rowKey,
+  activeRowId,
   selectedRowIds,
   onSelectedRowIdsChange,
   onSelectionChange,
@@ -447,11 +454,12 @@ function DataTableDesktop<TRow extends object>({
             {rows.map((row, rowIndex) => {
               const currentRowId = resolveDataTableRowKey(row, rowIndex, rowKey, rowId);
               const selected = selectedRowIdSet.has(currentRowId);
+              const active = activeRowId === currentRowId;
 
               return (
                 <View
-                  bg="surface"
-                  borderColor="border"
+                  bg={active ? 'subtle' : 'surface'}
+                  borderColor={active ? 'primary' : 'border'}
                   borderWidth={1}
                   key={currentRowId}
                   radius="m"
@@ -480,28 +488,41 @@ function DataTableDesktop<TRow extends object>({
                         />
                       </View>
                     ) : null}
-                    <View direction="row" style={{ flexGrow: 1, flexShrink: 1 }}>
-                      {columns.map((column) => (
-                        <View
-                          key={column.id}
-                          px={padding.px}
-                          py={padding.py}
-                          style={resolveCellStyle(column)}
-                        >
-                          {renderTableCell(column, row, rowIndex)}
-                        </View>
-                      ))}
-                    </View>
                     {onRowActivate ? (
-                      <IconButton
-                        icon={{ name: 'arrow-forward' }}
-                        interactionPolicy={interactionPolicy}
-                        label={`Activate row ${currentRowId}`}
+                      <Pressable
+                        accessibilityLabel={`Activate row ${currentRowId}`}
+                        accessibilityRole="button"
+                        disabled={interactionPolicy === 'passive'}
                         onPress={() => onRowActivate({ rowId: currentRowId })}
-                        size="s"
-                        variant="ghost"
-                      />
-                    ) : null}
+                        style={{ flexGrow: 1, flexShrink: 1 }}
+                      >
+                        <View direction="row">
+                          {columns.map((column) => (
+                            <View
+                              key={column.id}
+                              px={padding.px}
+                              py={padding.py}
+                              style={resolveCellStyle(column)}
+                            >
+                              {renderTableCell(column, row, rowIndex)}
+                            </View>
+                          ))}
+                        </View>
+                      </Pressable>
+                    ) : (
+                      <View direction="row">
+                        {columns.map((column) => (
+                          <View
+                            key={column.id}
+                            px={padding.px}
+                            py={padding.py}
+                            style={resolveCellStyle(column)}
+                          >
+                            {renderTableCell(column, row, rowIndex)}
+                          </View>
+                        ))}
+                      </View>
+                    )}
                     {hasRowActions ? (
                       <View
                         px={padding.px}
@@ -528,6 +549,7 @@ function DataTableMobile<TRow extends object>({
   rowActions,
   rowId,
   rowKey,
+  activeRowId,
   selectedRowIds,
   onSelectedRowIdsChange,
   onSelectionChange,
@@ -547,58 +569,23 @@ function DataTableMobile<TRow extends object>({
     <View gap="s">
       {rows.map((row, rowIndex) => {
         const currentRowId = resolveDataTableRowKey(row, rowIndex, rowKey, rowId);
+        const active = activeRowId === currentRowId;
         const title = primaryColumn
           ? renderCell(primaryColumn, row, rowIndex)
           : `Row ${rowIndex + 1}`;
         const actions = renderRowActions({ row, rowActions, rowIndex, testID, interactionPolicy });
-        const rowActivation = onRowActivate ? (
-          <IconButton
-            icon={{ name: 'arrow-forward' }}
-            interactionPolicy={interactionPolicy}
-            label={`Activate row ${currentRowId}`}
-            onPress={() => onRowActivate({ rowId: currentRowId })}
-            size="s"
-            variant="ghost"
-          />
-        ) : null;
-
-        return (
+        const card = (
           <Card
-            actions={
-              rowActivation || actions ? (
-                <View direction="row" gap="xs">
-                  {rowActivation}
-                  {actions}
-                </View>
-              ) : null
-            }
+            actions={onRowActivate ? undefined : actions}
+            accessibilityLabel={onRowActivate ? `Activate row ${currentRowId}` : undefined}
             compact
             interactionPolicy={interactionPolicy}
-            key={currentRowId}
+            onPress={onRowActivate ? () => onRowActivate({ rowId: currentRowId }) : undefined}
             testID={testID ? `${testID}-card-${rowIndex}` : undefined}
             title={title}
+            tone={active ? 'subtle' : undefined}
           >
             <View gap="s">
-              {selectionEnabled ? (
-                <Checkbox
-                  accessibilityLabel={`Select row ${currentRowId}`}
-                  checked={selectedRowIdSet.has(currentRowId)}
-                  disabled={selectionDisabled}
-                  interactionPolicy={interactionPolicy}
-                  onCheckedChange={(nextSelected) => {
-                    if (selectionDisabled) return;
-                    emitSelectionChange(
-                      resolveNextSelectedRowIds(
-                        controlledSelectedRowIds,
-                        currentRowId,
-                        nextSelected,
-                      ),
-                      onSelectedRowIdsChange,
-                      onSelectionChange,
-                    );
-                  }}
-                />
-              ) : null}
               {detailColumns.map((column) => (
                 <View gap="xxs" key={column.id}>
                   <Text emphasis="muted" variant="caption" weight="semiBold">
@@ -615,6 +602,34 @@ function DataTableMobile<TRow extends object>({
               ))}
             </View>
           </Card>
+        );
+        return (
+          <View gap="s" key={currentRowId}>
+            {onRowActivate && actions ? (
+              <View align="flex-start" direction="row" gap="xs">
+                <View flex={1}>{card}</View>
+                {actions}
+              </View>
+            ) : (
+              card
+            )}
+            {selectionEnabled ? (
+              <Checkbox
+                accessibilityLabel={`Select row ${currentRowId}`}
+                checked={selectedRowIdSet.has(currentRowId)}
+                disabled={selectionDisabled}
+                interactionPolicy={interactionPolicy}
+                onCheckedChange={(nextSelected) => {
+                  if (selectionDisabled) return;
+                  emitSelectionChange(
+                    resolveNextSelectedRowIds(controlledSelectedRowIds, currentRowId, nextSelected),
+                    onSelectedRowIdsChange,
+                    onSelectionChange,
+                  );
+                }}
+              />
+            ) : null}
+          </View>
         );
       })}
     </View>

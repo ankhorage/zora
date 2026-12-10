@@ -1,6 +1,12 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
+import {
+  composeRuntimeCapabilityExecutor,
+  createRuntimeMemoryStateAdapter,
+  RuntimeRenderer,
+} from '@ankhorage/runtime';
 import { expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
@@ -10,12 +16,56 @@ import type { ZoraProvider as ZoraProviderComponent } from '../../../theme/runti
 import type { Calendar as CalendarComponent } from './Calendar';
 
 const webDistRoot = join(import.meta.dir, '../../../../../web-dist');
+let browserArtifact: Promise<BrowserArtifact> | undefined;
+
+interface BrowserArtifact {
+  readonly Calendar: typeof CalendarComponent;
+  readonly ZoraProvider: typeof ZoraProviderComponent;
+}
+
+/*** Load the generated Calendar and provider through one browser-conditioned module graph. */
+async function loadCalendar() {
+  browserArtifact ??= buildBrowserArtifact();
+  return browserArtifact;
+}
+
+/*** Bundle existing generated artifacts with browser dependency resolution for Bun's DOM assertions. */
+async function buildBrowserArtifact(): Promise<BrowserArtifact> {
+  const entryPath = join(webDistRoot, '.calendar-browser-entry.mjs');
+  const outputPath = join(webDistRoot, '.calendar-browser-test.mjs');
+  await Bun.write(
+    entryPath,
+    "export { Calendar } from './components/calendar/index.js';\nexport { ZoraProvider } from './runtime/ZoraProvider.js';\n",
+  );
+  const build = await Bun.build({
+    entrypoints: [entryPath],
+    conditions: ['browser', 'import', 'default'],
+    external: ['react', 'react/*', 'react-dom', 'react-dom/*', 'react-native-web'],
+    format: 'esm',
+    minifyWhitespace: true,
+    outfile: outputPath,
+    plugins: [
+      {
+        name: 'calendar-browser-react-native-alias',
+        setup(builder) {
+          builder.onResolve({ filter: /^react-native$/u }, () => ({
+            external: true,
+            path: 'react-native-web',
+          }));
+        },
+      },
+    ],
+    target: 'browser',
+    write: true,
+  });
+  if (!build.success || !build.outputs[0])
+    throw new Error(build.logs.map((log) => log.message).join('\n'));
+  await Bun.write(outputPath, build.outputs[0]);
+  return (await import(pathToFileURL(outputPath).href)) as BrowserArtifact;
+}
 
 test('selects adjacent days through the locked GridView in regular and compact calendars', async () => {
-  const [{ Calendar }, { ZoraProvider }] = (await Promise.all([
-    import(pathToFileURL(join(webDistRoot, 'components', 'calendar', 'index.js')).href),
-    import(pathToFileURL(join(webDistRoot, 'runtime/ZoraProvider.js')).href),
-  ])) as [{ Calendar: typeof CalendarComponent }, { ZoraProvider: typeof ZoraProviderComponent }];
+  const { Calendar, ZoraProvider } = await loadCalendar();
 
   await withBrowserAsync(async (host) => {
     const selections: string[] = [];
@@ -75,6 +125,150 @@ test('selects adjacent days through the locked GridView in regular and compact c
   });
 });
 
+test('renders responsive day columns, a time axis, and activatable event cards in a direct week Calendar', async () => {
+  const { Calendar, ZoraProvider } = await loadCalendar();
+
+  await withBrowserAsync(async (host) => {
+    const activations: string[] = [];
+    const root = createRoot(host);
+    try {
+      await interactAsync(() =>
+        root.render(
+          <ZoraProvider mode="light">
+            <Calendar
+              defaultDisplayedDate="2026-12-04"
+              defaultView="week"
+              events={[
+                {
+                  id: 'planning',
+                  range: {
+                    allDay: false,
+                    end: '2026-11-30T01:00:00Z',
+                    start: '2026-11-30T00:00:00Z',
+                    timeZone: 'Europe/Zurich',
+                  },
+                  title: 'Planning',
+                },
+              ]}
+              locale="en-US"
+              onEventActivate={({ eventId }) => activations.push(eventId)}
+              testID="direct-week-calendar"
+              timeZone="Europe/Zurich"
+              weekStartsOn={1}
+            />
+          </ZoraProvider>,
+        ),
+      );
+
+      const grid = host.querySelector<HTMLElement>(
+        '[data-testid="direct-week-calendar-week-grid-viewport"]',
+      );
+      const event = host.querySelector<HTMLButtonElement>(
+        '[data-testid="direct-week-calendar-week-grid-interval-2026-11-30:planning"]',
+      );
+      if (!grid || !event) throw new Error('Missing responsive week Calendar grid or event card');
+
+      expect(host.textContent).toMatch(/Mon 30|30 Mon/);
+      expect(host.textContent).toContain('Planning');
+      expect(grid.getAttribute('style')).not.toContain('width: 320px');
+      await interactAsync(() => event.click());
+      expect(activations).toEqual(['planning']);
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
+test('renders a Calendar manifest and reactively updates its controlled date and events', async () => {
+  const { Calendar, ZoraProvider } = await loadCalendar();
+  const node = {
+    id: 'calendar',
+    type: 'Calendar',
+    props: { locale: 'en-US', testID: 'manifest-calendar', view: 'week' },
+  } as const satisfies UiNode;
+  const bindings = {
+    calendar: {
+      componentId: 'calendar',
+      events: {
+        dateChange: [
+          {
+            target: {
+              capability: 'state.set',
+              input: {
+                path: { kind: 'literal', value: 'calendar.date' },
+                value: { capability: 'calendar.dateChange', path: 'payload.date' },
+              },
+            },
+          },
+        ],
+      },
+      props: {
+        displayedDate: {
+          value: { kind: 'state', path: { kind: 'literal', value: 'calendar.date' } },
+        },
+        events: { value: { kind: 'state', path: { kind: 'literal', value: 'calendar.events' } } },
+      },
+    },
+  } as const satisfies ComponentDataBindingRegistry;
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: {
+      calendar: {
+        date: '2026-12-04',
+        events: [
+          {
+            id: 'zurich',
+            title: 'Zurich',
+            range: {
+              allDay: false,
+              start: '2026-12-04T00:00:00Z',
+              end: '2026-12-04T01:00:00Z',
+              timeZone: 'Europe/Zurich',
+            },
+          },
+        ],
+      },
+    },
+  });
+  const executeCapability = composeRuntimeCapabilityExecutor({ stateAdapter });
+  await withBrowserAsync(async (host) => {
+    const root = createRoot(host);
+    const render = () =>
+      root.render(
+        <ZoraProvider mode="light">
+          <RuntimeRenderer
+            dataBindings={bindings}
+            executeCapability={executeCapability}
+            isRoot
+            node={node}
+            registry={{ Calendar }}
+            resolveEventCapability={({ eventName }) =>
+              eventName === 'dateChange' ? 'calendar.dateChange' : undefined
+            }
+            stateAdapter={stateAdapter}
+          />
+        </ZoraProvider>,
+      );
+    try {
+      await interactAsync(render);
+      expect(host.textContent).toContain('Zurich');
+      expect(host.textContent).toMatch(/Fri 4|4 Fri/);
+      expect(
+        host.querySelector('[data-testid="manifest-calendar-week-grid-viewport"]'),
+      ).not.toBeNull();
+      const next = host.querySelector<HTMLButtonElement>('[data-testid="manifest-calendar-next"]');
+      if (!next) throw new Error('Missing manifest Calendar next navigation');
+      await interactAsync(() => next.click());
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      expect(stateAdapter.get<string>('calendar.date')).toEqual({ data: '2026-12-11', ok: true });
+      stateAdapter.set('calendar.events', []);
+      await interactAsync(render);
+      expect(host.textContent).not.toContain('Zurich');
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
 /*** Executes a React interaction after the renderer has a chance to flush effects. */
 function interactAsync(action: () => void): Promise<void> {
   return act(() => Promise.resolve().then(action));
@@ -90,6 +284,7 @@ function formatDate(value: Date): string {
 /*** Mounts an isolated browser surface and restores global DOM bindings after a test. */
 async function withBrowserAsync(testBrowser: (host: HTMLElement) => Promise<void>): Promise<void> {
   const browserWindow = new Window();
+  Object.defineProperty(browserWindow, 'innerWidth', { configurable: true, value: 1024 });
   const keys = ['window', 'document', 'Node', 'navigator', 'IS_REACT_ACT_ENVIRONMENT'] as const;
   const previous = keys.map(
     (key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const,

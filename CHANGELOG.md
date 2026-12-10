@@ -1,5 +1,105 @@
 # Changelog
 
+## 28.12.4
+
+### Patch Changes
+
+- f9a2282: Prepare React Native 0.88 and Expo SDK 58 compatibility while retaining the existing SDK 57 dependency ranges.
+
+## 28.12.3
+
+### Patch Changes
+
+- 3776b81: Update dependencies: `@ankhorage/runtime`.
+
+## 28.12.2
+
+### Patch Changes
+
+- 4fe076f: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`, `@ankhorage/surface`.
+
+## 28.12.1
+
+### Patch Changes
+
+- 7309ad6: Preserve rendered Runtime node flex layout and scroll bounds in the authoring overlay.
+
+## 28.12.0
+
+### Minor Changes
+
+- 5630ebf: Enable accessible full-row DataTable activation with independent active-row state.
+
+## 28.11.2
+
+### Patch Changes
+
+- 9cf97bf: Restore strict NodeNext declaration compatibility for the theme entrypoint.
+
+## 28.11.1
+
+### Patch Changes
+
+- 2640384: Align Color Theory, Contracts, and Surface dependencies on their compatible published releases.
+- fe0a067: Allow the existing Progress component in canonical container child metadata.
+- 2ea96cb: Render responsive Calendar day and week time grids with weekday columns, a time axis, and event cards.
+
+## 28.11.0
+
+### Minor Changes
+
+- 2b720d4: Add the controlled React Native and React Native Web FlowCanvas public API, rendered through the canonical GridView, and the generic `@ankhorage/zora/graph-node` GraphNode presentation. Expose the canonical ZORA theme runtime through `@ankhorage/zora/theme` for consumer-specific entrypoint selection. GridView gains the reusable `renderWorldLayer` and `viewportControls` props.
+
+### Patch Changes
+
+- 2b720d4: Restore native GridView scrolling and prevent programmatic or locked-gesture scroll restoration from publishing viewport pan proposals.
+
+## 28.10.1
+
+### Patch Changes
+
+- 3274a74: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`, `@ankhorage/surface`.
+
+## 28.10.0
+
+### Minor Changes
+
+- b4627f3: Expose Calendar as a serializable manifest component with controlled day, week, and month views backed by GridView and TimeGrid.
+
+### Patch Changes
+
+- 485580d: Enable reactive manifest bindings for DataTable rows.
+
+## 28.9.0
+
+### Minor Changes
+
+- 8c59b33: Expose Popover as a controlled declarative manifest component.
+
+## 28.8.3
+
+### Patch Changes
+
+- 722a468: Update dependencies: `@ankhorage/surface`.
+
+## 28.8.2
+
+### Patch Changes
+
+- 1a73ca2: Update dependencies: `@ankhorage/runtime`.
+
+## 28.8.1
+
+### Patch Changes
+
+- 59667d7: Prevent runtime authoring selection wrappers from nesting interactive web controls.
+
+## 28.8.0
+
+### Minor Changes
+
+- 3daadc0: Add a controlled Runtime authoring overlay for generic rendered-node selection and highlighting.
+
 ## 28.7.4
 
 ### Patch Changes

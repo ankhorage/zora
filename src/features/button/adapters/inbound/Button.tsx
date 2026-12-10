@@ -2,6 +2,7 @@ import { Button as SurfaceButton } from '@ankhorage/surface';
 import React from 'react';
 
 import type { ButtonProps } from '../../../../types/button';
+import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
 import { resolveButtonThemeRecipe } from '../../utils/resolveButtonThemeRecipe';
@@ -22,12 +23,13 @@ function ButtonInner({
   variant,
   size,
   interactionPolicy,
+  selectionDecoration,
   ...props
 }: ButtonProps) {
   const themeFields = useZoraThemeRecipe(buttonThemeRecipeMeta);
   const recipe = resolveButtonThemeRecipe({ color, variant, size, themeFields });
 
-  return (
+  const rendered = (
     <SurfaceButton
       {...props}
       color={recipe.color}
@@ -35,5 +37,11 @@ function ButtonInner({
       variant={recipe.variant}
       interactionPolicy={interactionPolicy}
     />
+  );
+
+  return selectionDecoration === undefined ? (
+    rendered
+  ) : (
+    <View selectionDecoration={selectionDecoration}>{rendered}</View>
   );
 }

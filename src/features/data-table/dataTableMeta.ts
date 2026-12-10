@@ -28,6 +28,13 @@ export const dataTableMeta = {
   },
   bindings: {
     props: {
+      rows: {
+        label: 'Rows',
+        description: 'Reactive serializable rows rendered by the data table.',
+        value: { type: 'array', itemType: 'object' },
+        acceptsFallback: true,
+        acceptsTransforms: true,
+      },
       sort: {
         value: {
           type: 'object',
@@ -42,6 +49,14 @@ export const dataTableMeta = {
         label: 'Selected row IDs',
         description: 'Controlled stable row identities selected with the checkbox column.',
         value: { type: 'array' },
+        acceptsFallback: true,
+        acceptsTransforms: true,
+      },
+      activeRowId: {
+        label: 'Active row ID',
+        description:
+          'Controlled stable row identity visibly activated independently of checkbox selection.',
+        value: { type: 'string' },
         acceptsFallback: true,
         acceptsTransforms: true,
       },
@@ -91,6 +106,7 @@ export const dataTableMeta = {
       ],
     },
     selectedRowIds: { type: 'array', category: 'Selection', label: 'Selected row IDs' },
+    activeRowId: { type: 'string', category: 'Selection', label: 'Active row ID' },
     loading: { type: 'boolean', category: 'State' },
     loadingRows: { type: 'number', category: 'State' },
     emptyTitle: { type: 'string', category: 'Content' },

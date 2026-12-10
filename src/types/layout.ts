@@ -28,6 +28,8 @@ export interface ScreenProps extends ZoraBaseProps {
   children?: React.ReactNode;
   footer?: React.ReactNode;
   scroll?: boolean;
+  /** Internal authoring selection decoration applied to the bounded screen content host. */
+  selectionDecoration?: SurfaceViewProps['selectionDecoration'];
   width?: ZoraContentWidth;
 }
 
@@ -35,4 +37,6 @@ export interface ScreenProps extends ZoraBaseProps {
 export interface ScrollGestureLock {
   /** Suspends scrolling until the returned release function runs; releasing twice is harmless. */
   readonly acquire: () => () => void;
+  /** Reports whether this container currently has an active descendant gesture. */
+  readonly isActive?: () => boolean;
 }

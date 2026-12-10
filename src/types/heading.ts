@@ -1,4 +1,5 @@
 import type { Responsive } from '@ankhorage/surface';
+import type { ViewProps as SurfaceViewProps } from '@ankhorage/surface';
 import type React from 'react';
 import type { AccessibilityRole, StyleProp, TextStyle } from 'react-native';
 
@@ -35,4 +36,6 @@ export interface HeadingProps extends ZoraBaseProps {
   accessibilityHint?: string;
   accessibilityRole?: AccessibilityRole;
   nativeID?: string;
+  /** Internal authoring selection decoration applied to the heading host. */
+  selectionDecoration?: SurfaceViewProps['selectionDecoration'];
 }

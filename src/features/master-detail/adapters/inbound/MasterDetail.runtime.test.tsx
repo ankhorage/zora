@@ -28,14 +28,22 @@ await mock.module('@ankhorage/surface', () => ({
     flex,
     minHeight,
     minWidth,
+    selectionDecoration,
     testID,
   }: React.PropsWithChildren<{
     readonly flex?: number;
     readonly minHeight?: number;
     readonly minWidth?: number;
+    readonly selectionDecoration?: { readonly selected: boolean };
     readonly testID?: string;
   }>) => (
-    <div data-flex={flex} data-min-height={minHeight} data-min-width={minWidth} data-view={testID}>
+    <div
+      data-flex={flex}
+      data-min-height={minHeight}
+      data-min-width={minWidth}
+      data-selection={selectionDecoration?.selected ? 'selected' : undefined}
+      data-view={testID}
+    >
       {children}
     </div>
   ),
@@ -157,4 +165,24 @@ test('keeps the compact detail pane bounded without scrolling', () => {
   expect(markup).toContain('Detail content');
   expect(markup).toContain('data-view="workspace-detail"');
   expect(markup).not.toContain('data-scroll="workspace-detail"');
+});
+
+test('attaches selection to Screen content and the bounded MasterDetail host without changing panes', () => {
+  runtimeEnvironment.breakpoint = 'md';
+  const selectionDecoration = { onPress: () => undefined, selected: true };
+  const markup = renderToStaticMarkup(
+    <Screen scroll={false} selectionDecoration={selectionDecoration} testID="screen">
+      <MasterDetail selectionDecoration={selectionDecoration} testID="workspace">
+        <span>Master content</span>
+        <span>Detail content</span>
+      </MasterDetail>
+    </Screen>,
+  );
+
+  expect(markup).toContain('data-selection="selected" data-view="screen"');
+  expect(markup).toContain('data-selection="selected" data-view="workspace"');
+  expect(markup.match(/data-selection="selected"/gu)).toHaveLength(2);
+  expect(markup).toContain('data-min-height="0"');
+  expect(markup).toContain('data-scroll="workspace-master"');
+  expect(markup).toContain('data-scroll="workspace-detail"');
 });

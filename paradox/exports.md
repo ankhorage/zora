@@ -74,10 +74,10 @@ Source: `src/types/activity-indicator.ts:5:1`
 | accessibilityLargeContentTitle | property | `string \| undefined` | no |  |
 | accessibilityLiveRegion | property | `"none" \| "polite" \| "assertive" \| undefined` | no |  |
 | accessibilityRespondsToUserInteraction | property | `boolean \| undefined` | no |  |
-| accessibilityRole | property | `AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityShowsLargeContentViewer | property | `boolean \| undefined` | no |  |
 | accessibilityState | property | `AccessibilityState \| undefined` | no |  |
-| accessibilityValue | property | `AccessibilityValue \| undefined` | no |  |
+| accessibilityValue | property | `Readonly<{ min?: number \| undefined; max?: number \| undefined; now?: number \| undefined; text?: string \| undefined; }> \| undefined` | no |  |
 | accessibilityViewIsModal | property | `boolean \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
 | animating | property | `boolean \| undefined` | no |  |
@@ -98,70 +98,94 @@ Source: `src/types/activity-indicator.ts:5:1`
 | children | property | `React.ReactNode` | no |  |
 | collapsable | property | `boolean \| undefined` | no |  |
 | collapsableChildren | property | `boolean \| undefined` | no |  |
-| color | property | `import("react-native").ColorValue \| undefined` | no |  |
+| color | property | `import("react-native/types_generated/Libraries/StyleSheet/StyleSheetTypes").____ColorValue_Internal \| undefined` | no |  |
+| experimental_accessibilityOrder | property | `string[] \| undefined` | no |  |
 | focusable | property | `boolean \| undefined` | no |  |
 | hasTVPreferredFocus | property | `boolean \| undefined` | no |  |
 | hidesWhenStopped | property | `boolean \| undefined` | no |  |
-| hitSlop | property | `number \| Insets \| null \| undefined` | no |  |
+| hitSlop | property | `import("../../StyleSheet/Rect").RectOrSize \| undefined` | no |  |
 | id | property | `string \| undefined` | no |  |
 | importantForAccessibility | property | `"auto" \| "yes" \| "no" \| "no-hide-descendants" \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| isTVSelectable | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| nativeBackgroundAndroid | property | `AndroidDrawable \| undefined` | no |  |
+| nativeForegroundAndroid | property | `AndroidDrawable \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
 | needsOffscreenAlphaCompositing | property | `boolean \| undefined` | no |  |
-| onAccessibilityAction | property | `((event: AccessibilityActionEvent) => void) \| undefined` | no |  |
-| onAccessibilityEscape | property | `(() => void) \| undefined` | no |  |
-| onAccessibilityTap | property | `(() => void) \| undefined` | no |  |
-| onBlur | property | `((e: BlurEvent) => void) \| null \| undefined` | no |  |
-| onFocus | property | `((e: FocusEvent) => void) \| null \| undefined` | no |  |
-| onLayout | property | `((event: LayoutChangeEvent) => void) \| undefined` | no |  |
-| onMagicTap | property | `(() => void) \| undefined` | no |  |
-| onMoveShouldSetResponder | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onMoveShouldSetResponderCapture | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onPointerCancel | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerCancelCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerDown | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerDownCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
+| nextFocusDown | property | `number \| undefined` | no |  |
+| nextFocusForward | property | `number \| undefined` | no |  |
+| nextFocusLeft | property | `number \| undefined` | no |  |
+| nextFocusRight | property | `number \| undefined` | no |  |
+| nextFocusUp | property | `number \| undefined` | no |  |
+| onAccessibilityAction | property | `((event: AccessibilityActionEvent) => unknown) \| undefined` | no |  |
+| onAccessibilityEscape | property | `(() => unknown) \| undefined` | no |  |
+| onAccessibilityTap | property | `(() => unknown) \| undefined` | no |  |
+| onBlur | property | `((event: BlurEvent) => void) \| undefined` | no |  |
+| onBlurCapture | property | `((event: BlurEvent) => void) \| undefined` | no |  |
+| onClick | property | `((event: GestureResponderEvent) => unknown) \| undefined` | no |  |
+| onClickCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
+| onFocus | property | `((event: FocusEvent) => void) \| undefined` | no |  |
+| onFocusCapture | property | `((event: FocusEvent) => void) \| undefined` | no |  |
+| onGotPointerCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onGotPointerCaptureCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onKeyDown | property | `((event: KeyDownEvent) => void) \| undefined` | no |  |
+| onKeyDownCapture | property | `((event: KeyDownEvent) => void) \| undefined` | no |  |
+| onKeyUp | property | `((event: KeyUpEvent) => void) \| undefined` | no |  |
+| onKeyUpCapture | property | `((event: KeyUpEvent) => void) \| undefined` | no |  |
+| onLayout | property | `((event: LayoutChangeEvent) => unknown) \| undefined` | no |  |
+| onLostPointerCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onLostPointerCaptureCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onMagicTap | property | `(() => unknown) \| undefined` | no |  |
+| onMouseEnter | property | `((event: MouseEvent) => void) \| undefined` | no |  |
+| onMouseLeave | property | `((event: MouseEvent) => void) \| undefined` | no |  |
+| onMoveShouldSetResponder | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onMoveShouldSetResponderCapture | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onPointerCancel | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerCancelCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerDown | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerDownCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
 | onPointerEnter | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerEnterCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerLeave | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerLeaveCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerMove | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerMoveCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerUp | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerUpCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onResponderEnd | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderGrant | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderMove | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderReject | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderRelease | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderStart | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderTerminate | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderTerminationRequest | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onStartShouldSetResponder | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onStartShouldSetResponderCapture | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onTouchCancel | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchEnd | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchEndCapture | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchMove | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchStart | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| pointerEvents | property | `"none" \| "box-none" \| "box-only" \| "auto" \| undefined` | no |  |
+| onPointerOut | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOutCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOver | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOverCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerUp | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerUpCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onResponderEnd | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderGrant | property | `((e: GestureResponderEvent) => void \| boolean) \| undefined` | no |  |
+| onResponderMove | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderReject | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderRelease | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderStart | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderTerminate | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderTerminationRequest | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onStartShouldSetResponder | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onStartShouldSetResponderCapture | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onTouchCancel | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchCancelCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchEnd | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchEndCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchMove | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchMoveCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchStart | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchStartCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| pointerEvents | property | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no |  |
 | removeClippedSubviews | property | `boolean \| undefined` | no |  |
 | renderToHardwareTextureAndroid | property | `boolean \| undefined` | no |  |
 | role | property | `Role \| undefined` | no |  |
 | screenReaderFocusable | property | `boolean \| undefined` | no |  |
 | shouldRasterizeIOS | property | `boolean \| undefined` | no |  |
-| size | property | `number \| "small" \| "large" \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| size | property | `IndicatorSize \| undefined` | no |  |
+| style | property | `import("../../StyleSheet/StyleSheetTypes").____ViewStyleProp_Internal \| undefined` | no |  |
 | tabIndex | property | `0 \| -1 \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
-| tvParallaxMagnification | property | `number \| undefined` | no |  |
-| tvParallaxShiftDistanceX | property | `number \| undefined` | no |  |
-| tvParallaxShiftDistanceY | property | `number \| undefined` | no |  |
-| tvParallaxTiltAngle | property | `number \| undefined` | no |  |
 
 ## AppBar
 
@@ -616,7 +640,7 @@ Source: `src/types/avatar-group.ts:8:1`
 | initials | property | `string \| undefined` | no |  |
 | label | property | `string \| undefined` | no |  |
 | name | property | `string \| undefined` | no |  |
-| source | property | `ImageSourcePropType \| undefined` | no |  |
+| source | property | `import("react-native").ImageSource \| undefined` | no |  |
 
 ## AvatarGroupProps
 
@@ -659,7 +683,7 @@ Source: `src/types/avatar.ts:11:1`
 | name | property | `string \| undefined` | no |  |
 | shape | property | `AvatarShape \| undefined` | no |  |
 | size | property | `AvatarSize \| undefined` | no |  |
-| source | property | `ImageSourcePropType \| undefined` | no |  |
+| source | property | `import("react-native").ImageSource \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
@@ -852,7 +876,7 @@ Source: `src/types/breadcrumbs.ts:16:1`
 
 Kind: `value`
 Module: `src/features/button/adapters/inbound/Button.tsx`
-Source: `src/features/button/adapters/inbound/Button.tsx:16:14`
+Source: `src/features/button/adapters/inbound/Button.tsx:17:14`
 
 Theme-aware action control for primary, secondary, destructive, and neutral actions.
 
@@ -911,11 +935,11 @@ Source: `src/types/button.ts:10:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
-| accessibilityRole | property | `AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -967,6 +991,7 @@ Source: `src/types/button.ts:10:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ZoraControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -981,30 +1006,34 @@ Source: `src/types/button.ts:10:1`
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:17:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:31:14`
 
-Renders a locale-aware, accessible month calendar using canonical GridView geometry.
+Renders controlled month, week, and day Calendar views through GridView and TimeGrid.
 
 ## CalendarDensity
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:3:1`
+Source: `src/types/calendar.ts:4:1`
 
 ## CalendarProps
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:8:1`
+Source: `src/types/calendar.ts:36:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| defaultDisplayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | defaultDisplayedMonth | property | `Date \| undefined` | no |  |
+| defaultView | property | `CalendarView \| undefined` | no |  |
 | density | property | `CalendarDensity \| undefined` | no |  |
 | disabledDates | property | `readonly Date[] \| undefined` | no |  |
+| displayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | displayedMonth | property | `Date \| undefined` | no |  |
+| events | property | `readonly TemporalEvent[] \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | isDateDisabled | property | `((date: Date) => boolean) \| undefined` | no |  |
@@ -1012,25 +1041,29 @@ Source: `src/types/calendar.ts:8:1`
 | maxDate | property | `Date \| undefined` | no |  |
 | minDate | property | `Date \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onDateChange | property | `((event: CalendarDateChangeEvent) => void) \| undefined` | no |  |
 | onDisplayedMonthChange | property | `((month: Date) => void) \| undefined` | no |  |
+| onEventActivate | property | `((event: CalendarEventActivateEvent) => void) \| undefined` | no |  |
 | onSelectedDateChange | property | `((date: Date) => void) \| undefined` | no |  |
+| onViewChange | property | `((event: CalendarViewChangeEvent) => void) \| undefined` | no |  |
 | selectedDate | property | `Date \| null \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
-| view | property | `"month" \| undefined` | no |  |
+| timeZone | property | `string \| undefined` | no |  |
+| view | property | `CalendarView \| undefined` | no |  |
 | weekStartsOn | property | `CalendarWeekStart \| undefined` | no |  |
 
 ## CalendarView
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:4:1`
+Source: `src/types/calendar.ts:5:1`
 
 ## CalendarWeekStart
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:5:1`
+Source: `src/types/calendar.ts:6:1`
 
 ## CameraPermissionStatus
 
@@ -1156,12 +1189,12 @@ Source: `src/types/card.ts:8:1`
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
-| accessibilityRole | property | `import("react-native").AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
 | actions | property | `React.ReactNode` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -1200,7 +1233,7 @@ Source: `src/types/card.ts:8:1`
 | padding | property | `string \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pointerEvents | property | `"none" \| "box-none" \| "box-only" \| "auto" \| undefined` | no |  |
+| pointerEvents | property | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no |  |
 | position | property | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no |  |
 | pr | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pt | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -1209,7 +1242,8 @@ Source: `src/types/card.ts:8:1`
 | radius | property | `string \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | title | property | `React.ReactNode` | no |  |
@@ -1321,14 +1355,14 @@ Source: `src/types/carousel.ts:21:1`
 | autoPlay | property | `boolean \| undefined` | no |  |
 | controlBackgroundColor | property | `string \| undefined` | no |  |
 | controlColor | property | `string \| undefined` | no |  |
-| controlsStyle | property | `StyleProp<ViewStyle>` | no |  |
+| controlsStyle | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | defaultIndex | property | `number \| undefined` | no |  |
 | enterDurationMs | property | `number \| undefined` | no |  |
 | exitDurationMs | property | `number \| undefined` | no |  |
-| imageStyle | property | `StyleProp<ImageStyle>` | no |  |
+| imageStyle | property | `StyleProp<ImageStyle> \| undefined` | no |  |
 | inactiveIndicatorColor | property | `string \| undefined` | no |  |
 | index | property | `number \| undefined` | no |  |
-| indicatorsStyle | property | `StyleProp<ViewStyle>` | no |  |
+| indicatorsStyle | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | initialScale | property | `number \| undefined` | no |  |
 | intervalMs | property | `number \| undefined` | no |  |
 | loop | property | `boolean \| undefined` | no |  |
@@ -1338,9 +1372,9 @@ Source: `src/types/carousel.ts:21:1`
 | previousLabel | property | `string \| undefined` | no |  |
 | progressHeight | property | `number \| undefined` | no |  |
 | progressIndicatorColor | property | `string \| undefined` | no |  |
-| progressIndicatorStyle | property | `StyleProp<ViewStyle>` | no |  |
+| progressIndicatorStyle | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | progressTrackColor | property | `string \| undefined` | no |  |
-| progressTrackStyle | property | `StyleProp<ViewStyle>` | no |  |
+| progressTrackStyle | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | reducedMotion | property | `boolean \| undefined` | no |  |
 | renderImage | property | `((slide: CarouselSlide, index: number) => ReactNode) \| undefined` | no |  |
 | resizeMode | property | `ImageResizeMode \| undefined` | no |  |
@@ -1348,7 +1382,7 @@ Source: `src/types/carousel.ts:21:1`
 | showIndicators | property | `boolean \| undefined` | no |  |
 | showProgress | property | `boolean \| undefined` | no |  |
 | slides | property | `readonly CarouselSlide[]` | yes |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | transition | property | `CarouselTransition \| undefined` | no |  |
 
@@ -1365,7 +1399,7 @@ Source: `src/types/carousel.ts:13:1`
 | alt | property | `string \| undefined` | no |  |
 | content | property | `ReactNode` | no |  |
 | key | property | `string` | yes |  |
-| source | property | `string \| ImageSourcePropType \| undefined` | no |  |
+| source | property | `string \| import("react-native").ImageSource \| undefined` | no |  |
 
 ## CarouselTransition
 
@@ -1389,7 +1423,7 @@ Source: `src/types/chat.ts:8:1`
 | name | property | `string \| undefined` | no |  |
 | shape | property | `AvatarShape \| undefined` | no |  |
 | size | property | `AvatarSize \| undefined` | no |  |
-| source | property | `ImageSourcePropType \| undefined` | no |  |
+| source | property | `import("react-native").ImageSource \| undefined` | no |  |
 
 ## ChatListItem
 
@@ -1500,8 +1534,8 @@ Source: `src/types/checkbox.ts:6:1`
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -1553,6 +1587,7 @@ Source: `src/types/checkbox.ts:6:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -2217,6 +2252,36 @@ Source: `src/types/tabletop.ts:121:1`
 | --- | --- | --- | --- | --- |
 | defaultStackBigBlinds | property | `number \| undefined` | no |  |
 
+## createRuntimeAuthoringOverlayAdapter
+
+Kind: `function`
+Module: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx`
+Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:35:1`
+
+Creates ZORA's visual and input adapter for Runtime's generic authoring-overlay hook.
+
+### Signatures
+
+- `({
+  mode,
+}: CreateRuntimeAuthoringOverlayAdapterOptions) => RuntimeAuthoringOverlayAdapter`
+  - {
+  mode,
+}: `CreateRuntimeAuthoringOverlayAdapterOptions`
+  - returns: `RuntimeAuthoringOverlayAdapter`
+
+## CreateRuntimeAuthoringOverlayAdapterOptions
+
+Kind: `type`
+Module: `src/types/selection.ts`
+Source: `src/types/selection.ts:63:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| mode | property | `RuntimeAuthoringMode` | yes |  |
+
 ## createTabletopColorScheme
 
 Kind: `function`
@@ -2378,6 +2443,7 @@ Source: `src/types/data-table.ts:85:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| activeRowId | property | `string \| undefined` | no |  |
 | columns | property | `readonly DataTableColumn<TRow>[]` | yes |  |
 | density | property | `DataTableDensity \| undefined` | no |  |
 | emptyDescription | property | `React.ReactNode` | no |  |
@@ -2566,11 +2632,11 @@ Source: `src/types/layout.ts:16:1`
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
-| accessibilityRole | property | `import("react-native").AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
@@ -2606,7 +2672,7 @@ Source: `src/types/layout.ts:16:1`
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pointerEvents | property | `"none" \| "box-none" \| "box-only" \| "auto" \| undefined` | no |  |
+| pointerEvents | property | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no |  |
 | position | property | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no |  |
 | pr | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pt | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -2615,7 +2681,8 @@ Source: `src/types/layout.ts:16:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | thickness | property | `number \| undefined` | no |  |
@@ -2954,7 +3021,7 @@ Source: `src/types/form.ts:18:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| autoCapitalize | property | `"none" \| "sentences" \| "words" \| "characters" \| undefined` | no |  |
+| autoCapitalize | property | `import("react-native").AutoCapitalize \| undefined` | no |  |
 | autoComplete | property | `"off" \| "email" \| "username" \| "name" \| "password" \| "tel" \| "url" \| "2fa-app-otp" \| "additional-name" \| "address-line1" \| "address-line2" \| "birthdate-day" \| "birthdate-full" \| "birthdate-month" \| "birthdate-year" \| "cc-csc" \| "cc-exp" \| "cc-exp-day" \| "cc-exp-month" \| "cc-exp-year" \| "cc-number" \| "cc-name" \| "cc-given-name" \| "cc-middle-name" \| "cc-family-name" \| "cc-type" \| "country" \| "current-password" \| "email-otp" \| "flight-confirmation-code" \| "flight-number" \| "family-name" \| "gender" \| "gift-card-number" \| "gift-card-pin" \| "given-name" \| "honorific-prefix" \| "honorific-suffix" \| "loyalty-account-number" \| "name-family" \| "name-given" \| "name-middle" \| "name-middle-initial" \| "name-prefix" \| "name-suffix" \| "new-password" \| "nickname" \| "one-time-code" \| "organization" \| "organization-title" \| "password-new" \| "postal-address" \| "postal-address-country" \| "postal-address-dependent-locality" \| "postal-address-extended" \| "postal-address-extended-postal-code" \| "postal-address-locality" \| "postal-address-region" \| "postal-address-unit" \| "postal-code" \| "promo-code" \| "street-address" \| "sms-otp" \| "tel-country-code" \| "tel-national" \| "tel-device" \| "upi-vpa" \| "wifi-password" \| "username-new" \| undefined` | no |  |
 | description | property | `React.ReactNode` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
@@ -2969,7 +3036,7 @@ Source: `src/types/form.ts:18:1`
 | rules | property | `readonly ValidationRule[] \| undefined` | no |  |
 | secureTextEntry | property | `boolean \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
-| textContentType | property | `"none" \| "location" \| "username" \| "name" \| "password" \| "nickname" \| "URL" \| "addressCity" \| "addressCityAndState" \| "addressState" \| "countryName" \| "creditCardNumber" \| "creditCardExpiration" \| "creditCardExpirationMonth" \| "creditCardExpirationYear" \| "creditCardSecurityCode" \| "creditCardType" \| "creditCardName" \| "creditCardGivenName" \| "creditCardMiddleName" \| "creditCardFamilyName" \| "emailAddress" \| "familyName" \| "fullStreetAddress" \| "givenName" \| "jobTitle" \| "middleName" \| "namePrefix" \| "nameSuffix" \| "organizationName" \| "postalCode" \| "streetAddressLine1" \| "streetAddressLine2" \| "sublocality" \| "telephoneNumber" \| "newPassword" \| "oneTimeCode" \| "birthdate" \| "birthdateDay" \| "birthdateMonth" \| "birthdateYear" \| "cellularEID" \| "cellularIMEI" \| "dateTime" \| "flightNumber" \| "shipmentTrackingNumber" \| undefined` | no |  |
+| textContentType | property | `import("react-native").TextContentType \| undefined` | no |  |
 | type | property | `FormFieldInputType \| undefined` | no |  |
 
 ## FormFieldInputType
@@ -3383,7 +3450,7 @@ Source: `src/types/gradient.ts:16:1`
 | end | property | `GradientPoint \| undefined` | no |  |
 | locations | property | `GradientLocations \| undefined` | no |  |
 | start | property | `GradientPoint \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 
 ## GradientRendererProvider
 
@@ -3624,11 +3691,11 @@ Source: `src/types/layout.ts:18:1`
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
-| accessibilityRole | property | `import("react-native").AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -3667,7 +3734,7 @@ Source: `src/types/layout.ts:18:1`
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pointerEvents | property | `"none" \| "box-none" \| "box-only" \| "auto" \| undefined` | no |  |
+| pointerEvents | property | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no |  |
 | position | property | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no |  |
 | pr | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pt | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -3676,7 +3743,8 @@ Source: `src/types/layout.ts:18:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -3725,7 +3793,7 @@ Source: `src/types/grid-rulers.ts:38:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | offset | property | `number \| undefined` | no |  |
-| position | property | `"start" \| "end" \| undefined` | no |  |
+| position | property | `"end" \| "start" \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | thickness | property | `number \| undefined` | no |  |
@@ -3742,7 +3810,7 @@ Source: `src/types/grid-rulers.ts:13:1`
 
 Kind: `function`
 Module: `src/features/grid-view/adapters/inbound/GridView.tsx`
-Source: `src/features/grid-view/adapters/inbound/GridView.tsx:39:1`
+Source: `src/features/grid-view/adapters/inbound/GridView.tsx:43:1`
 
 Renders a controlled or uncontrolled, virtualized 2D world through the canonical grid viewport engine.
 
@@ -3768,6 +3836,8 @@ Renders a controlled or uncontrolled, virtualized 2D world through the canonical
   renderItem,
   testID,
   viewportInteraction = 'enabled',
+  viewportControls = 'visible',
+  renderWorldLayer,
 }: GridViewProps) => React.JSX.Element`
   - {
   items,
@@ -3789,6 +3859,8 @@ Renders a controlled or uncontrolled, virtualized 2D world through the canonical
   renderItem,
   testID,
   viewportInteraction = 'enabled',
+  viewportControls = 'visible',
+  renderWorldLayer,
 }: `GridViewProps`
   - returns: `React.JSX.Element`
 
@@ -3796,7 +3868,7 @@ Renders a controlled or uncontrolled, virtualized 2D world through the canonical
 
 Kind: `type`
 Module: `src/types/grid-view.ts`
-Source: `src/types/grid-view.ts:12:1`
+Source: `src/types/grid-view.ts:23:1`
 
 ### Members
 
@@ -3815,11 +3887,13 @@ Source: `src/types/grid-view.ts:12:1`
 | onVisibleItemIdsChange | property | `((ids: readonly string[]) => void) \| undefined` | no |  |
 | overscanPixels | property | `number \| undefined` | no |  |
 | renderItem | property | `(item: GridRectItem) => React.ReactNode` | yes |  |
+| renderWorldLayer | property | `((layer: GridWorldLayerContext) => React.ReactNode) \| undefined` | no |  |
 | revealPaddingPixels | property | `number \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | viewport | property | `GridViewport \| undefined` | no |  |
 | viewportConstraints | property | `GridViewportConstraints \| undefined` | no |  |
+| viewportControls | property | `"visible" \| "hidden" \| undefined` | no |  |
 | viewportInteraction | property | `"enabled" \| "locked" \| undefined` | no |  |
 | width | property | `number` | yes |  |
 | zoom | property | `number \| undefined` | no |  |
@@ -3841,7 +3915,7 @@ Source: `src/features/form/utils/validation.ts:11:1`
 
 Kind: `value`
 Module: `src/features/typography/adapters/inbound/Heading.tsx`
-Source: `src/features/typography/adapters/inbound/Heading.tsx:20:14`
+Source: `src/features/typography/adapters/inbound/Heading.tsx:21:14`
 
 Structured title primitive for accessible page, section, and card headings.
 
@@ -3852,31 +3926,31 @@ responsive sizes, and theme-aware emphasis while preserving header semantics.
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:15:1`
+Source: `src/types/heading.ts:16:1`
 
 ## HeadingColor
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:12:1`
+Source: `src/types/heading.ts:13:1`
 
 ## HeadingEmphasis
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:13:1`
+Source: `src/types/heading.ts:14:1`
 
 ## HeadingLevel
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:8:1`
+Source: `src/types/heading.ts:9:1`
 
 ## HeadingProps
 
 Kind: `type`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:19:1`
+Source: `src/types/heading.ts:20:1`
 
 ### Members
 
@@ -3884,7 +3958,7 @@ Source: `src/types/heading.ts:19:1`
 | --- | --- | --- | --- | --- |
 | accessibilityHint | property | `string \| undefined` | no |  |
 | accessibilityLabel | property | `string \| undefined` | no |  |
-| accessibilityRole | property | `AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | align | property | `Responsive<HeadingAlign> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | color | property | `Responsive<"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger"> \| undefined` | no |  |
@@ -3899,8 +3973,9 @@ Source: `src/types/heading.ts:19:1`
 | nativeID | property | `string \| undefined` | no |  |
 | numberOfLines | property | `number \| undefined` | no |  |
 | selectable | property | `boolean \| undefined` | no |  |
+| selectionDecoration | property | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no |  |
 | size | property | `Responsive<HeadingSize> \| undefined` | no |  |
-| style | property | `StyleProp<TextStyle>` | no |  |
+| style | property | `StyleProp<TextStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | text | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -3910,13 +3985,13 @@ Source: `src/types/heading.ts:19:1`
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:10:1`
+Source: `src/types/heading.ts:11:1`
 
 ## HeadingWeight
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:17:1`
+Source: `src/types/heading.ts:18:1`
 
 ## Hero
 
@@ -4016,7 +4091,7 @@ Source: `src/types/icon-button.ts:8:1`
 | color | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | icon | property | `import("@ankhorage/surface").IconSource \| undefined` | no |  |
-| iconName | property | `"repeat" \| "grid" \| "square" \| "body" \| "code" \| "link" \| "map" \| "menu" \| "search" \| "time" \| "location" \| "image" \| "text" \| "alert" \| "checkbox" \| "radio" \| "timer" \| "list" \| "document" \| "warning" \| "accessibility" \| "accessibility-outline" \| "accessibility-sharp" \| "add" \| "add-circle" \| "add-circle-outline" \| "add-circle-sharp" \| "add-outline" \| "add-sharp" \| "airplane" \| "airplane-outline" \| "airplane-sharp" \| "alarm" \| "alarm-outline" \| "alarm-sharp" \| "albums" \| "albums-outline" \| "albums-sharp" \| "alert-circle" \| "alert-circle-outline" \| "alert-circle-sharp" \| "alert-outline" \| "alert-sharp" \| "american-football" \| "american-football-outline" \| "american-football-sharp" \| "analytics" \| "analytics-outline" \| "analytics-sharp" \| "aperture" \| "aperture-outline" \| "aperture-sharp" \| "apps" \| "apps-outline" \| "apps-sharp" \| "archive" \| "archive-outline" \| "archive-sharp" \| "arrow-back" \| "arrow-back-circle" \| "arrow-back-circle-outline" \| "arrow-back-circle-sharp" \| "arrow-back-outline" \| "arrow-back-sharp" \| "arrow-down" \| "arrow-down-circle" \| "arrow-down-circle-outline" \| "arrow-down-circle-sharp" \| "arrow-down-left-box" \| "arrow-down-left-box-outline" \| "arrow-down-left-box-sharp" \| "arrow-down-outline" \| "arrow-down-right-box" \| "arrow-down-right-box-outline" \| "arrow-down-right-box-sharp" \| "arrow-down-sharp" \| "arrow-forward" \| "arrow-forward-circle" \| "arrow-forward-circle-outline" \| "arrow-forward-circle-sharp" \| "arrow-forward-outline" \| "arrow-forward-sharp" \| "arrow-redo" \| "arrow-redo-circle" \| "arrow-redo-circle-outline" \| "arrow-redo-circle-sharp" \| "arrow-redo-outline" \| "arrow-redo-sharp" \| "arrow-undo" \| "arrow-undo-circle" \| "arrow-undo-circle-outline" \| "arrow-undo-circle-sharp" \| "arrow-undo-outline" \| "arrow-undo-sharp" \| "arrow-up" \| "arrow-up-circle" \| "arrow-up-circle-outline" \| "arrow-up-circle-sharp" \| "arrow-up-left-box" \| "arrow-up-left-box-outline" \| "arrow-up-left-box-sharp" \| "arrow-up-outline" \| "arrow-up-right-box" \| "arrow-up-right-box-outline" \| "arrow-up-right-box-sharp" \| "arrow-up-sharp" \| "at" \| "at-circle" \| "at-circle-outline" \| "at-circle-sharp" \| "at-outline" \| "at-sharp" \| "attach" \| "attach-outline" \| "attach-sharp" \| "backspace" \| "backspace-outline" \| "backspace-sharp" \| "bag" \| "bag-add" \| "bag-add-outline" \| "bag-add-sharp" \| "bag-check" \| "bag-check-outline" \| "bag-check-sharp" \| "bag-handle" \| "bag-handle-outline" \| "bag-handle-sharp" \| "bag-outline" \| "bag-remove" \| "bag-remove-outline" \| "bag-remove-sharp" \| "bag-sharp" \| "balloon" \| "balloon-outline" \| "balloon-sharp" \| "ban" \| "ban-outline" \| "ban-sharp" \| "bandage" \| "bandage-outline" \| "bandage-sharp" \| "bar-chart" \| "bar-chart-outline" \| "bar-chart-sharp" \| "barbell" \| "barbell-outline" \| "barbell-sharp" \| "barcode" \| "barcode-outline" \| "barcode-sharp" \| "baseball" \| "baseball-outline" \| "baseball-sharp" \| "basket" \| "basket-outline" \| "basket-sharp" \| "basketball" \| "basketball-outline" \| "basketball-sharp" \| "battery-charging" \| "battery-charging-outline" \| "battery-charging-sharp" \| "battery-dead" \| "battery-dead-outline" \| "battery-dead-sharp" \| "battery-full" \| "battery-full-outline" \| "battery-full-sharp" \| "battery-half" \| "battery-half-outline" \| "battery-half-sharp" \| "beaker" \| "beaker-outline" \| "beaker-sharp" \| "bed" \| "bed-outline" \| "bed-sharp" \| "beer" \| "beer-outline" \| "beer-sharp" \| "bicycle" \| "bicycle-outline" \| "bicycle-sharp" \| "binoculars" \| "binoculars-outline" \| "binoculars-sharp" \| "bluetooth" \| "bluetooth-outline" \| "bluetooth-sharp" \| "boat" \| "boat-outline" \| "boat-sharp" \| "body-outline" \| "body-sharp" \| "bonfire" \| "bonfire-outline" \| "bonfire-sharp" \| "book" \| "book-outline" \| "book-sharp" \| "bookmark" \| "bookmark-outline" \| "bookmark-sharp" \| "bookmarks" \| "bookmarks-outline" \| "bookmarks-sharp" \| "bowling-ball" \| "bowling-ball-outline" \| "bowling-ball-sharp" \| "briefcase" \| "briefcase-outline" \| "briefcase-sharp" \| "browsers" \| "browsers-outline" \| "browsers-sharp" \| "brush" \| "brush-outline" \| "brush-sharp" \| "bug" \| "bug-outline" \| "bug-sharp" \| "build" \| "build-outline" \| "build-sharp" \| "bulb" \| "bulb-outline" \| "bulb-sharp" \| "bus" \| "bus-outline" \| "bus-sharp" \| "business" \| "business-outline" \| "business-sharp" \| "cafe" \| "cafe-outline" \| "cafe-sharp" \| "calculator" \| "calculator-outline" \| "calculator-sharp" \| "calendar" \| "calendar-clear" \| "calendar-clear-outline" \| "calendar-clear-sharp" \| "calendar-number" \| "calendar-number-outline" \| "calendar-number-sharp" \| "calendar-outline" \| "calendar-sharp" \| "call" \| "call-outline" \| "call-sharp" \| "camera" \| "camera-outline" \| "camera-reverse" \| "camera-reverse-outline" \| "camera-reverse-sharp" \| "camera-sharp" \| "car" \| "car-outline" \| "car-sharp" \| "car-sport" \| "car-sport-outline" \| "car-sport-sharp" \| "card" \| "card-outline" \| "card-sharp" \| "caret-back" \| "caret-back-circle" \| "caret-back-circle-outline" \| "caret-back-circle-sharp" \| "caret-back-outline" \| "caret-back-sharp" \| "caret-down" \| "caret-down-circle" \| "caret-down-circle-outline" \| "caret-down-circle-sharp" \| "caret-down-outline" \| "caret-down-sharp" \| "caret-forward" \| "caret-forward-circle" \| "caret-forward-circle-outline" \| "caret-forward-circle-sharp" \| "caret-forward-outline" \| "caret-forward-sharp" \| "caret-up" \| "caret-up-circle" \| "caret-up-circle-outline" \| "caret-up-circle-sharp" \| "caret-up-outline" \| "caret-up-sharp" \| "cart" \| "cart-outline" \| "cart-sharp" \| "cash" \| "cash-outline" \| "cash-sharp" \| "cellular" \| "cellular-outline" \| "cellular-sharp" \| "chatbox" \| "chatbox-ellipses" \| "chatbox-ellipses-outline" \| "chatbox-ellipses-sharp" \| "chatbox-outline" \| "chatbox-sharp" \| "chatbubble" \| "chatbubble-ellipses" \| "chatbubble-ellipses-outline" \| "chatbubble-ellipses-sharp" \| "chatbubble-outline" \| "chatbubble-sharp" \| "chatbubbles" \| "chatbubbles-outline" \| "chatbubbles-sharp" \| "checkbox-outline" \| "checkbox-sharp" \| "checkmark" \| "checkmark-circle" \| "checkmark-circle-outline" \| "checkmark-circle-sharp" \| "checkmark-done" \| "checkmark-done-circle" \| "checkmark-done-circle-outline" \| "checkmark-done-circle-sharp" \| "checkmark-done-outline" \| "checkmark-done-sharp" \| "checkmark-outline" \| "checkmark-sharp" \| "chevron-back" \| "chevron-back-circle" \| "chevron-back-circle-outline" \| "chevron-back-circle-sharp" \| "chevron-back-outline" \| "chevron-back-sharp" \| "chevron-collapse" \| "chevron-collapse-outline" \| "chevron-collapse-sharp" \| "chevron-down" \| "chevron-down-circle" \| "chevron-down-circle-outline" \| "chevron-down-circle-sharp" \| "chevron-down-outline" \| "chevron-down-sharp" \| "chevron-expand" \| "chevron-expand-outline" \| "chevron-expand-sharp" \| "chevron-forward" \| "chevron-forward-circle" \| "chevron-forward-circle-outline" \| "chevron-forward-circle-sharp" \| "chevron-forward-outline" \| "chevron-forward-sharp" \| "chevron-up" \| "chevron-up-circle" \| "chevron-up-circle-outline" \| "chevron-up-circle-sharp" \| "chevron-up-outline" \| "chevron-up-sharp" \| "clipboard" \| "clipboard-outline" \| "clipboard-sharp" \| "close" \| "close-circle" \| "close-circle-outline" \| "close-circle-sharp" \| "close-outline" \| "close-sharp" \| "cloud" \| "cloud-circle" \| "cloud-circle-outline" \| "cloud-circle-sharp" \| "cloud-done" \| "cloud-done-outline" \| "cloud-done-sharp" \| "cloud-download" \| "cloud-download-outline" \| "cloud-download-sharp" \| "cloud-offline" \| "cloud-offline-outline" \| "cloud-offline-sharp" \| "cloud-outline" \| "cloud-sharp" \| "cloud-upload" \| "cloud-upload-outline" \| "cloud-upload-sharp" \| "cloudy" \| "cloudy-night" \| "cloudy-night-outline" \| "cloudy-night-sharp" \| "cloudy-outline" \| "cloudy-sharp" \| "code-download" \| "code-download-outline" \| "code-download-sharp" \| "code-outline" \| "code-sharp" \| "code-slash" \| "code-slash-outline" \| "code-slash-sharp" \| "code-working" \| "code-working-outline" \| "code-working-sharp" \| "cog" \| "cog-outline" \| "cog-sharp" \| "color-fill" \| "color-fill-outline" \| "color-fill-sharp" \| "color-filter" \| "color-filter-outline" \| "color-filter-sharp" \| "color-palette" \| "color-palette-outline" \| "color-palette-sharp" \| "color-wand" \| "color-wand-outline" \| "color-wand-sharp" \| "compass" \| "compass-outline" \| "compass-sharp" \| "construct" \| "construct-outline" \| "construct-sharp" \| "contract" \| "contract-outline" \| "contract-sharp" \| "contrast" \| "contrast-outline" \| "contrast-sharp" \| "copy" \| "copy-outline" \| "copy-sharp" \| "create" \| "create-outline" \| "create-sharp" \| "crop" \| "crop-outline" \| "crop-sharp" \| "cube" \| "cube-outline" \| "cube-sharp" \| "cut" \| "cut-outline" \| "cut-sharp" \| "desktop" \| "desktop-outline" \| "desktop-sharp" \| "diamond" \| "diamond-outline" \| "diamond-sharp" \| "dice" \| "dice-outline" \| "dice-sharp" \| "disc" \| "disc-outline" \| "disc-sharp" \| "document-attach" \| "document-attach-outline" \| "document-attach-sharp" \| "document-lock" \| "document-lock-outline" \| "document-lock-sharp" \| "document-outline" \| "document-sharp" \| "document-text" \| "document-text-outline" \| "document-text-sharp" \| "documents" \| "documents-outline" \| "documents-sharp" \| "download" \| "download-outline" \| "download-sharp" \| "duplicate" \| "duplicate-outline" \| "duplicate-sharp" \| "ear" \| "ear-outline" \| "ear-sharp" \| "earth" \| "earth-outline" \| "earth-sharp" \| "easel" \| "easel-outline" \| "easel-sharp" \| "egg" \| "egg-outline" \| "egg-sharp" \| "ellipse" \| "ellipse-outline" \| "ellipse-sharp" \| "ellipsis-horizontal" \| "ellipsis-horizontal-circle" \| "ellipsis-horizontal-circle-outline" \| "ellipsis-horizontal-circle-sharp" \| "ellipsis-horizontal-outline" \| "ellipsis-horizontal-sharp" \| "ellipsis-vertical" \| "ellipsis-vertical-circle" \| "ellipsis-vertical-circle-outline" \| "ellipsis-vertical-circle-sharp" \| "ellipsis-vertical-outline" \| "ellipsis-vertical-sharp" \| "enter" \| "enter-outline" \| "enter-sharp" \| "exit" \| "exit-outline" \| "exit-sharp" \| "expand" \| "expand-outline" \| "expand-sharp" \| "extension-puzzle" \| "extension-puzzle-outline" \| "extension-puzzle-sharp" \| "eye" \| "eye-off" \| "eye-off-outline" \| "eye-off-sharp" \| "eye-outline" \| "eye-sharp" \| "eyedrop" \| "eyedrop-outline" \| "eyedrop-sharp" \| "fast-food" \| "fast-food-outline" \| "fast-food-sharp" \| "female" \| "female-outline" \| "female-sharp" \| "file-tray" \| "file-tray-full" \| "file-tray-full-outline" \| "file-tray-full-sharp" \| "file-tray-outline" \| "file-tray-sharp" \| "file-tray-stacked" \| "file-tray-stacked-outline" \| "file-tray-stacked-sharp" \| "film" \| "film-outline" \| "film-sharp" \| "filter" \| "filter-circle" \| "filter-circle-outline" \| "filter-circle-sharp" \| "filter-outline" \| "filter-sharp" \| "finger-print" \| "finger-print-outline" \| "finger-print-sharp" \| "fish" \| "fish-outline" \| "fish-sharp" \| "fitness" \| "fitness-outline" \| "fitness-sharp" \| "flag" \| "flag-outline" \| "flag-sharp" \| "flame" \| "flame-outline" \| "flame-sharp" \| "flash" \| "flash-off" \| "flash-off-outline" \| "flash-off-sharp" \| "flash-outline" \| "flash-sharp" \| "flashlight" \| "flashlight-outline" \| "flashlight-sharp" \| "flask" \| "flask-outline" \| "flask-sharp" \| "flower" \| "flower-outline" \| "flower-sharp" \| "folder" \| "folder-open" \| "folder-open-outline" \| "folder-open-sharp" \| "folder-outline" \| "folder-sharp" \| "football" \| "football-outline" \| "football-sharp" \| "footsteps" \| "footsteps-outline" \| "footsteps-sharp" \| "funnel" \| "funnel-outline" \| "funnel-sharp" \| "game-controller" \| "game-controller-outline" \| "game-controller-sharp" \| "gift" \| "gift-outline" \| "gift-sharp" \| "git-branch" \| "git-branch-outline" \| "git-branch-sharp" \| "git-commit" \| "git-commit-outline" \| "git-commit-sharp" \| "git-compare" \| "git-compare-outline" \| "git-compare-sharp" \| "git-merge" \| "git-merge-outline" \| "git-merge-sharp" \| "git-network" \| "git-network-outline" \| "git-network-sharp" \| "git-pull-request" \| "git-pull-request-outline" \| "git-pull-request-sharp" \| "glasses" \| "glasses-outline" \| "glasses-sharp" \| "globe" \| "globe-outline" \| "globe-sharp" \| "golf" \| "golf-outline" \| "golf-sharp" \| "grid-outline" \| "grid-sharp" \| "hammer" \| "hammer-outline" \| "hammer-sharp" \| "hand-left" \| "hand-left-outline" \| "hand-left-sharp" \| "hand-right" \| "hand-right-outline" \| "hand-right-sharp" \| "happy" \| "happy-outline" \| "happy-sharp" \| "hardware-chip" \| "hardware-chip-outline" \| "hardware-chip-sharp" \| "headset" \| "headset-outline" \| "headset-sharp" \| "heart" \| "heart-circle" \| "heart-circle-outline" \| "heart-circle-sharp" \| "heart-dislike" \| "heart-dislike-circle" \| "heart-dislike-circle-outline" \| "heart-dislike-circle-sharp" \| "heart-dislike-outline" \| "heart-dislike-sharp" \| "heart-half" \| "heart-half-outline" \| "heart-half-sharp" \| "heart-outline" \| "heart-sharp" \| "help" \| "help-buoy" \| "help-buoy-outline" \| "help-buoy-sharp" \| "help-circle" \| "help-circle-outline" \| "help-circle-sharp" \| "help-outline" \| "help-sharp" \| "home" \| "home-outline" \| "home-sharp" \| "hourglass" \| "hourglass-outline" \| "hourglass-sharp" \| "ice-cream" \| "ice-cream-outline" \| "ice-cream-sharp" \| "id-card" \| "id-card-outline" \| "id-card-sharp" \| "image-outline" \| "image-sharp" \| "images" \| "images-outline" \| "images-sharp" \| "infinite" \| "infinite-outline" \| "infinite-sharp" \| "information" \| "information-circle" \| "information-circle-outline" \| "information-circle-sharp" \| "information-outline" \| "information-sharp" \| "invert-mode" \| "invert-mode-outline" \| "invert-mode-sharp" \| "journal" \| "journal-outline" \| "journal-sharp" \| "key" \| "key-outline" \| "key-sharp" \| "keypad" \| "keypad-outline" \| "keypad-sharp" \| "language" \| "language-outline" \| "language-sharp" \| "laptop" \| "laptop-outline" \| "laptop-sharp" \| "layers" \| "layers-outline" \| "layers-sharp" \| "leaf" \| "leaf-outline" \| "leaf-sharp" \| "library" \| "library-outline" \| "library-sharp" \| "link-outline" \| "link-sharp" \| "list-circle" \| "list-circle-outline" \| "list-circle-sharp" \| "list-outline" \| "list-sharp" \| "locate" \| "locate-outline" \| "locate-sharp" \| "location-outline" \| "location-sharp" \| "lock-closed" \| "lock-closed-outline" \| "lock-closed-sharp" \| "lock-open" \| "lock-open-outline" \| "lock-open-sharp" \| "log-in" \| "log-in-outline" \| "log-in-sharp" \| "log-out" \| "log-out-outline" \| "log-out-sharp" \| "logo-alipay" \| "logo-amazon" \| "logo-amplify" \| "logo-android" \| "logo-angular" \| "logo-appflow" \| "logo-apple" \| "logo-apple-appstore" \| "logo-apple-ar" \| "logo-behance" \| "logo-bitbucket" \| "logo-bitcoin" \| "logo-buffer" \| "logo-capacitor" \| "logo-chrome" \| "logo-closed-captioning" \| "logo-codepen" \| "logo-css3" \| "logo-designernews" \| "logo-deviantart" \| "logo-discord" \| "logo-docker" \| "logo-dribbble" \| "logo-dropbox" \| "logo-edge" \| "logo-electron" \| "logo-euro" \| "logo-facebook" \| "logo-figma" \| "logo-firebase" \| "logo-firefox" \| "logo-flickr" \| "logo-foursquare" \| "logo-github" \| "logo-gitlab" \| "logo-google" \| "logo-google-playstore" \| "logo-hackernews" \| "logo-html5" \| "logo-instagram" \| "logo-ionic" \| "logo-ionitron" \| "logo-javascript" \| "logo-laravel" \| "logo-linkedin" \| "logo-markdown" \| "logo-mastodon" \| "logo-medium" \| "logo-microsoft" \| "logo-no-smoking" \| "logo-nodejs" \| "logo-npm" \| "logo-octocat" \| "logo-paypal" \| "logo-pinterest" \| "logo-playstation" \| "logo-pwa" \| "logo-python" \| "logo-react" \| "logo-reddit" \| "logo-rss" \| "logo-sass" \| "logo-skype" \| "logo-slack" \| "logo-snapchat" \| "logo-soundcloud" \| "logo-stackoverflow" \| "logo-steam" \| "logo-stencil" \| "logo-tableau" \| "logo-threads" \| "logo-tiktok" \| "logo-trapeze" \| "logo-tumblr" \| "logo-tux" \| "logo-twitch" \| "logo-twitter" \| "logo-usd" \| "logo-venmo" \| "logo-vercel" \| "logo-vimeo" \| "logo-vk" \| "logo-vue" \| "logo-web-component" \| "logo-wechat" \| "logo-whatsapp" \| "logo-windows" \| "logo-wordpress" \| "logo-x" \| "logo-xbox" \| "logo-xing" \| "logo-yahoo" \| "logo-yen" \| "logo-youtube" \| "magnet" \| "magnet-outline" \| "magnet-sharp" \| "mail" \| "mail-open" \| "mail-open-outline" \| "mail-open-sharp" \| "mail-outline" \| "mail-sharp" \| "mail-unread" \| "mail-unread-outline" \| "mail-unread-sharp" \| "male" \| "male-female" \| "male-female-outline" \| "male-female-sharp" \| "male-outline" \| "male-sharp" \| "man" \| "man-outline" \| "man-sharp" \| "map-outline" \| "map-sharp" \| "medal" \| "medal-outline" \| "medal-sharp" \| "medical" \| "medical-outline" \| "medical-sharp" \| "medkit" \| "medkit-outline" \| "medkit-sharp" \| "megaphone" \| "megaphone-outline" \| "megaphone-sharp" \| "menu-outline" \| "menu-sharp" \| "mic" \| "mic-circle" \| "mic-circle-outline" \| "mic-circle-sharp" \| "mic-off" \| "mic-off-circle" \| "mic-off-circle-outline" \| "mic-off-circle-sharp" \| "mic-off-outline" \| "mic-off-sharp" \| "mic-outline" \| "mic-sharp" \| "moon" \| "moon-outline" \| "moon-sharp" \| "move" \| "move-outline" \| "move-sharp" \| "musical-note" \| "musical-note-outline" \| "musical-note-sharp" \| "musical-notes" \| "musical-notes-outline" \| "musical-notes-sharp" \| "navigate" \| "navigate-circle" \| "navigate-circle-outline" \| "navigate-circle-sharp" \| "navigate-outline" \| "navigate-sharp" \| "newspaper" \| "newspaper-outline" \| "newspaper-sharp" \| "notifications" \| "notifications-circle" \| "notifications-circle-outline" \| "notifications-circle-sharp" \| "notifications-off" \| "notifications-off-circle" \| "notifications-off-circle-outline" \| "notifications-off-circle-sharp" \| "notifications-off-outline" \| "notifications-off-sharp" \| "notifications-outline" \| "notifications-sharp" \| "nuclear" \| "nuclear-outline" \| "nuclear-sharp" \| "nutrition" \| "nutrition-outline" \| "nutrition-sharp" \| "open" \| "open-outline" \| "open-sharp" \| "options" \| "options-outline" \| "options-sharp" \| "paper-plane" \| "paper-plane-outline" \| "paper-plane-sharp" \| "partly-sunny" \| "partly-sunny-outline" \| "partly-sunny-sharp" \| "pause" \| "pause-circle" \| "pause-circle-outline" \| "pause-circle-sharp" \| "pause-outline" \| "pause-sharp" \| "paw" \| "paw-outline" \| "paw-sharp" \| "pencil" \| "pencil-outline" \| "pencil-sharp" \| "people" \| "people-circle" \| "people-circle-outline" \| "people-circle-sharp" \| "people-outline" \| "people-sharp" \| "person" \| "person-add" \| "person-add-outline" \| "person-add-sharp" \| "person-circle" \| "person-circle-outline" \| "person-circle-sharp" \| "person-outline" \| "person-remove" \| "person-remove-outline" \| "person-remove-sharp" \| "person-sharp" \| "phone-landscape" \| "phone-landscape-outline" \| "phone-landscape-sharp" \| "phone-portrait" \| "phone-portrait-outline" \| "phone-portrait-sharp" \| "pie-chart" \| "pie-chart-outline" \| "pie-chart-sharp" \| "pin" \| "pin-outline" \| "pin-sharp" \| "pint" \| "pint-outline" \| "pint-sharp" \| "pizza" \| "pizza-outline" \| "pizza-sharp" \| "planet" \| "planet-outline" \| "planet-sharp" \| "play" \| "play-back" \| "play-back-circle" \| "play-back-circle-outline" \| "play-back-circle-sharp" \| "play-back-outline" \| "play-back-sharp" \| "play-circle" \| "play-circle-outline" \| "play-circle-sharp" \| "play-forward" \| "play-forward-circle" \| "play-forward-circle-outline" \| "play-forward-circle-sharp" \| "play-forward-outline" \| "play-forward-sharp" \| "play-outline" \| "play-sharp" \| "play-skip-back" \| "play-skip-back-circle" \| "play-skip-back-circle-outline" \| "play-skip-back-circle-sharp" \| "play-skip-back-outline" \| "play-skip-back-sharp" \| "play-skip-forward" \| "play-skip-forward-circle" \| "play-skip-forward-circle-outline" \| "play-skip-forward-circle-sharp" \| "play-skip-forward-outline" \| "play-skip-forward-sharp" \| "podium" \| "podium-outline" \| "podium-sharp" \| "power" \| "power-outline" \| "power-sharp" \| "pricetag" \| "pricetag-outline" \| "pricetag-sharp" \| "pricetags" \| "pricetags-outline" \| "pricetags-sharp" \| "print" \| "print-outline" \| "print-sharp" \| "prism" \| "prism-outline" \| "prism-sharp" \| "pulse" \| "pulse-outline" \| "pulse-sharp" \| "push" \| "push-outline" \| "push-sharp" \| "qr-code" \| "qr-code-outline" \| "qr-code-sharp" \| "radio-button-off" \| "radio-button-off-outline" \| "radio-button-off-sharp" \| "radio-button-on" \| "radio-button-on-outline" \| "radio-button-on-sharp" \| "radio-outline" \| "radio-sharp" \| "rainy" \| "rainy-outline" \| "rainy-sharp" \| "reader" \| "reader-outline" \| "reader-sharp" \| "receipt" \| "receipt-outline" \| "receipt-sharp" \| "recording" \| "recording-outline" \| "recording-sharp" \| "refresh" \| "refresh-circle" \| "refresh-circle-outline" \| "refresh-circle-sharp" \| "refresh-outline" \| "refresh-sharp" \| "reload" \| "reload-circle" \| "reload-circle-outline" \| "reload-circle-sharp" \| "reload-outline" \| "reload-sharp" \| "remove" \| "remove-circle" \| "remove-circle-outline" \| "remove-circle-sharp" \| "remove-outline" \| "remove-sharp" \| "reorder-four" \| "reorder-four-outline" \| "reorder-four-sharp" \| "reorder-three" \| "reorder-three-outline" \| "reorder-three-sharp" \| "reorder-two" \| "reorder-two-outline" \| "reorder-two-sharp" \| "repeat-outline" \| "repeat-sharp" \| "resize" \| "resize-outline" \| "resize-sharp" \| "restaurant" \| "restaurant-outline" \| "restaurant-sharp" \| "return-down-back" \| "return-down-back-outline" \| "return-down-back-sharp" \| "return-down-forward" \| "return-down-forward-outline" \| "return-down-forward-sharp" \| "return-up-back" \| "return-up-back-outline" \| "return-up-back-sharp" \| "return-up-forward" \| "return-up-forward-outline" \| "return-up-forward-sharp" \| "ribbon" \| "ribbon-outline" \| "ribbon-sharp" \| "rocket" \| "rocket-outline" \| "rocket-sharp" \| "rose" \| "rose-outline" \| "rose-sharp" \| "sad" \| "sad-outline" \| "sad-sharp" \| "save" \| "save-outline" \| "save-sharp" \| "scale" \| "scale-outline" \| "scale-sharp" \| "scan" \| "scan-circle" \| "scan-circle-outline" \| "scan-circle-sharp" \| "scan-outline" \| "scan-sharp" \| "school" \| "school-outline" \| "school-sharp" \| "search-circle" \| "search-circle-outline" \| "search-circle-sharp" \| "search-outline" \| "search-sharp" \| "send" \| "send-outline" \| "send-sharp" \| "server" \| "server-outline" \| "server-sharp" \| "settings" \| "settings-outline" \| "settings-sharp" \| "shapes" \| "shapes-outline" \| "shapes-sharp" \| "share" \| "share-outline" \| "share-sharp" \| "share-social" \| "share-social-outline" \| "share-social-sharp" \| "shield" \| "shield-checkmark" \| "shield-checkmark-outline" \| "shield-checkmark-sharp" \| "shield-half" \| "shield-half-outline" \| "shield-half-sharp" \| "shield-outline" \| "shield-sharp" \| "shirt" \| "shirt-outline" \| "shirt-sharp" \| "shuffle" \| "shuffle-outline" \| "shuffle-sharp" \| "skull" \| "skull-outline" \| "skull-sharp" \| "snow" \| "snow-outline" \| "snow-sharp" \| "sparkles" \| "sparkles-outline" \| "sparkles-sharp" \| "speedometer" \| "speedometer-outline" \| "speedometer-sharp" \| "square-outline" \| "square-sharp" \| "star" \| "star-half" \| "star-half-outline" \| "star-half-sharp" \| "star-outline" \| "star-sharp" \| "stats-chart" \| "stats-chart-outline" \| "stats-chart-sharp" \| "stop" \| "stop-circle" \| "stop-circle-outline" \| "stop-circle-sharp" \| "stop-outline" \| "stop-sharp" \| "stopwatch" \| "stopwatch-outline" \| "stopwatch-sharp" \| "storefront" \| "storefront-outline" \| "storefront-sharp" \| "subway" \| "subway-outline" \| "subway-sharp" \| "sunny" \| "sunny-outline" \| "sunny-sharp" \| "swap-horizontal" \| "swap-horizontal-outline" \| "swap-horizontal-sharp" \| "swap-vertical" \| "swap-vertical-outline" \| "swap-vertical-sharp" \| "sync" \| "sync-circle" \| "sync-circle-outline" \| "sync-circle-sharp" \| "sync-outline" \| "sync-sharp" \| "tablet-landscape" \| "tablet-landscape-outline" \| "tablet-landscape-sharp" \| "tablet-portrait" \| "tablet-portrait-outline" \| "tablet-portrait-sharp" \| "telescope" \| "telescope-outline" \| "telescope-sharp" \| "tennisball" \| "tennisball-outline" \| "tennisball-sharp" \| "terminal" \| "terminal-outline" \| "terminal-sharp" \| "text-outline" \| "text-sharp" \| "thermometer" \| "thermometer-outline" \| "thermometer-sharp" \| "thumbs-down" \| "thumbs-down-outline" \| "thumbs-down-sharp" \| "thumbs-up" \| "thumbs-up-outline" \| "thumbs-up-sharp" \| "thunderstorm" \| "thunderstorm-outline" \| "thunderstorm-sharp" \| "ticket" \| "ticket-outline" \| "ticket-sharp" \| "time-outline" \| "time-sharp" \| "timer-outline" \| "timer-sharp" \| "today" \| "today-outline" \| "today-sharp" \| "toggle" \| "toggle-outline" \| "toggle-sharp" \| "trail-sign" \| "trail-sign-outline" \| "trail-sign-sharp" \| "train" \| "train-outline" \| "train-sharp" \| "transgender" \| "transgender-outline" \| "transgender-sharp" \| "trash" \| "trash-bin" \| "trash-bin-outline" \| "trash-bin-sharp" \| "trash-outline" \| "trash-sharp" \| "trending-down" \| "trending-down-outline" \| "trending-down-sharp" \| "trending-up" \| "trending-up-outline" \| "trending-up-sharp" \| "triangle" \| "triangle-outline" \| "triangle-sharp" \| "trophy" \| "trophy-outline" \| "trophy-sharp" \| "tv" \| "tv-outline" \| "tv-sharp" \| "umbrella" \| "umbrella-outline" \| "umbrella-sharp" \| "unlink" \| "unlink-outline" \| "unlink-sharp" \| "videocam" \| "videocam-off" \| "videocam-off-outline" \| "videocam-off-sharp" \| "videocam-outline" \| "videocam-sharp" \| "volume-high" \| "volume-high-outline" \| "volume-high-sharp" \| "volume-low" \| "volume-low-outline" \| "volume-low-sharp" \| "volume-medium" \| "volume-medium-outline" \| "volume-medium-sharp" \| "volume-mute" \| "volume-mute-outline" \| "volume-mute-sharp" \| "volume-off" \| "volume-off-outline" \| "volume-off-sharp" \| "walk" \| "walk-outline" \| "walk-sharp" \| "wallet" \| "wallet-outline" \| "wallet-sharp" \| "warning-outline" \| "warning-sharp" \| "watch" \| "watch-outline" \| "watch-sharp" \| "water" \| "water-outline" \| "water-sharp" \| "wifi" \| "wifi-outline" \| "wifi-sharp" \| "wine" \| "wine-outline" \| "wine-sharp" \| "woman" \| "woman-outline" \| "woman-sharp" \| undefined` | no |  |
+| iconName | property | `"repeat" \| "grid" \| "square" \| "body" \| "code" \| "link" \| "map" \| "menu" \| "search" \| "time" \| "open" \| "location" \| "image" \| "text" \| "alert" \| "checkbox" \| "radio" \| "timer" \| "list" \| "document" \| "warning" \| "filter" \| "accessibility" \| "accessibility-outline" \| "accessibility-sharp" \| "add" \| "add-circle" \| "add-circle-outline" \| "add-circle-sharp" \| "add-outline" \| "add-sharp" \| "airplane" \| "airplane-outline" \| "airplane-sharp" \| "alarm" \| "alarm-outline" \| "alarm-sharp" \| "albums" \| "albums-outline" \| "albums-sharp" \| "alert-circle" \| "alert-circle-outline" \| "alert-circle-sharp" \| "alert-outline" \| "alert-sharp" \| "american-football" \| "american-football-outline" \| "american-football-sharp" \| "analytics" \| "analytics-outline" \| "analytics-sharp" \| "aperture" \| "aperture-outline" \| "aperture-sharp" \| "apps" \| "apps-outline" \| "apps-sharp" \| "archive" \| "archive-outline" \| "archive-sharp" \| "arrow-back" \| "arrow-back-circle" \| "arrow-back-circle-outline" \| "arrow-back-circle-sharp" \| "arrow-back-outline" \| "arrow-back-sharp" \| "arrow-down" \| "arrow-down-circle" \| "arrow-down-circle-outline" \| "arrow-down-circle-sharp" \| "arrow-down-left-box" \| "arrow-down-left-box-outline" \| "arrow-down-left-box-sharp" \| "arrow-down-outline" \| "arrow-down-right-box" \| "arrow-down-right-box-outline" \| "arrow-down-right-box-sharp" \| "arrow-down-sharp" \| "arrow-forward" \| "arrow-forward-circle" \| "arrow-forward-circle-outline" \| "arrow-forward-circle-sharp" \| "arrow-forward-outline" \| "arrow-forward-sharp" \| "arrow-redo" \| "arrow-redo-circle" \| "arrow-redo-circle-outline" \| "arrow-redo-circle-sharp" \| "arrow-redo-outline" \| "arrow-redo-sharp" \| "arrow-undo" \| "arrow-undo-circle" \| "arrow-undo-circle-outline" \| "arrow-undo-circle-sharp" \| "arrow-undo-outline" \| "arrow-undo-sharp" \| "arrow-up" \| "arrow-up-circle" \| "arrow-up-circle-outline" \| "arrow-up-circle-sharp" \| "arrow-up-left-box" \| "arrow-up-left-box-outline" \| "arrow-up-left-box-sharp" \| "arrow-up-outline" \| "arrow-up-right-box" \| "arrow-up-right-box-outline" \| "arrow-up-right-box-sharp" \| "arrow-up-sharp" \| "at" \| "at-circle" \| "at-circle-outline" \| "at-circle-sharp" \| "at-outline" \| "at-sharp" \| "attach" \| "attach-outline" \| "attach-sharp" \| "backspace" \| "backspace-outline" \| "backspace-sharp" \| "bag" \| "bag-add" \| "bag-add-outline" \| "bag-add-sharp" \| "bag-check" \| "bag-check-outline" \| "bag-check-sharp" \| "bag-handle" \| "bag-handle-outline" \| "bag-handle-sharp" \| "bag-outline" \| "bag-remove" \| "bag-remove-outline" \| "bag-remove-sharp" \| "bag-sharp" \| "balloon" \| "balloon-outline" \| "balloon-sharp" \| "ban" \| "ban-outline" \| "ban-sharp" \| "bandage" \| "bandage-outline" \| "bandage-sharp" \| "bar-chart" \| "bar-chart-outline" \| "bar-chart-sharp" \| "barbell" \| "barbell-outline" \| "barbell-sharp" \| "barcode" \| "barcode-outline" \| "barcode-sharp" \| "baseball" \| "baseball-outline" \| "baseball-sharp" \| "basket" \| "basket-outline" \| "basket-sharp" \| "basketball" \| "basketball-outline" \| "basketball-sharp" \| "battery-charging" \| "battery-charging-outline" \| "battery-charging-sharp" \| "battery-dead" \| "battery-dead-outline" \| "battery-dead-sharp" \| "battery-full" \| "battery-full-outline" \| "battery-full-sharp" \| "battery-half" \| "battery-half-outline" \| "battery-half-sharp" \| "beaker" \| "beaker-outline" \| "beaker-sharp" \| "bed" \| "bed-outline" \| "bed-sharp" \| "beer" \| "beer-outline" \| "beer-sharp" \| "bicycle" \| "bicycle-outline" \| "bicycle-sharp" \| "binoculars" \| "binoculars-outline" \| "binoculars-sharp" \| "bluetooth" \| "bluetooth-outline" \| "bluetooth-sharp" \| "boat" \| "boat-outline" \| "boat-sharp" \| "body-outline" \| "body-sharp" \| "bonfire" \| "bonfire-outline" \| "bonfire-sharp" \| "book" \| "book-outline" \| "book-sharp" \| "bookmark" \| "bookmark-outline" \| "bookmark-sharp" \| "bookmarks" \| "bookmarks-outline" \| "bookmarks-sharp" \| "bowling-ball" \| "bowling-ball-outline" \| "bowling-ball-sharp" \| "briefcase" \| "briefcase-outline" \| "briefcase-sharp" \| "browsers" \| "browsers-outline" \| "browsers-sharp" \| "brush" \| "brush-outline" \| "brush-sharp" \| "bug" \| "bug-outline" \| "bug-sharp" \| "build" \| "build-outline" \| "build-sharp" \| "bulb" \| "bulb-outline" \| "bulb-sharp" \| "bus" \| "bus-outline" \| "bus-sharp" \| "business" \| "business-outline" \| "business-sharp" \| "cafe" \| "cafe-outline" \| "cafe-sharp" \| "calculator" \| "calculator-outline" \| "calculator-sharp" \| "calendar" \| "calendar-clear" \| "calendar-clear-outline" \| "calendar-clear-sharp" \| "calendar-number" \| "calendar-number-outline" \| "calendar-number-sharp" \| "calendar-outline" \| "calendar-sharp" \| "call" \| "call-outline" \| "call-sharp" \| "camera" \| "camera-outline" \| "camera-reverse" \| "camera-reverse-outline" \| "camera-reverse-sharp" \| "camera-sharp" \| "car" \| "car-outline" \| "car-sharp" \| "car-sport" \| "car-sport-outline" \| "car-sport-sharp" \| "card" \| "card-outline" \| "card-sharp" \| "caret-back" \| "caret-back-circle" \| "caret-back-circle-outline" \| "caret-back-circle-sharp" \| "caret-back-outline" \| "caret-back-sharp" \| "caret-down" \| "caret-down-circle" \| "caret-down-circle-outline" \| "caret-down-circle-sharp" \| "caret-down-outline" \| "caret-down-sharp" \| "caret-forward" \| "caret-forward-circle" \| "caret-forward-circle-outline" \| "caret-forward-circle-sharp" \| "caret-forward-outline" \| "caret-forward-sharp" \| "caret-up" \| "caret-up-circle" \| "caret-up-circle-outline" \| "caret-up-circle-sharp" \| "caret-up-outline" \| "caret-up-sharp" \| "cart" \| "cart-outline" \| "cart-sharp" \| "cash" \| "cash-outline" \| "cash-sharp" \| "cellular" \| "cellular-outline" \| "cellular-sharp" \| "chatbox" \| "chatbox-ellipses" \| "chatbox-ellipses-outline" \| "chatbox-ellipses-sharp" \| "chatbox-outline" \| "chatbox-sharp" \| "chatbubble" \| "chatbubble-ellipses" \| "chatbubble-ellipses-outline" \| "chatbubble-ellipses-sharp" \| "chatbubble-outline" \| "chatbubble-sharp" \| "chatbubbles" \| "chatbubbles-outline" \| "chatbubbles-sharp" \| "checkbox-outline" \| "checkbox-sharp" \| "checkmark" \| "checkmark-circle" \| "checkmark-circle-outline" \| "checkmark-circle-sharp" \| "checkmark-done" \| "checkmark-done-circle" \| "checkmark-done-circle-outline" \| "checkmark-done-circle-sharp" \| "checkmark-done-outline" \| "checkmark-done-sharp" \| "checkmark-outline" \| "checkmark-sharp" \| "chevron-back" \| "chevron-back-circle" \| "chevron-back-circle-outline" \| "chevron-back-circle-sharp" \| "chevron-back-outline" \| "chevron-back-sharp" \| "chevron-collapse" \| "chevron-collapse-outline" \| "chevron-collapse-sharp" \| "chevron-down" \| "chevron-down-circle" \| "chevron-down-circle-outline" \| "chevron-down-circle-sharp" \| "chevron-down-outline" \| "chevron-down-sharp" \| "chevron-expand" \| "chevron-expand-outline" \| "chevron-expand-sharp" \| "chevron-forward" \| "chevron-forward-circle" \| "chevron-forward-circle-outline" \| "chevron-forward-circle-sharp" \| "chevron-forward-outline" \| "chevron-forward-sharp" \| "chevron-up" \| "chevron-up-circle" \| "chevron-up-circle-outline" \| "chevron-up-circle-sharp" \| "chevron-up-outline" \| "chevron-up-sharp" \| "clipboard" \| "clipboard-outline" \| "clipboard-sharp" \| "close" \| "close-circle" \| "close-circle-outline" \| "close-circle-sharp" \| "close-outline" \| "close-sharp" \| "cloud" \| "cloud-circle" \| "cloud-circle-outline" \| "cloud-circle-sharp" \| "cloud-done" \| "cloud-done-outline" \| "cloud-done-sharp" \| "cloud-download" \| "cloud-download-outline" \| "cloud-download-sharp" \| "cloud-offline" \| "cloud-offline-outline" \| "cloud-offline-sharp" \| "cloud-outline" \| "cloud-sharp" \| "cloud-upload" \| "cloud-upload-outline" \| "cloud-upload-sharp" \| "cloudy" \| "cloudy-night" \| "cloudy-night-outline" \| "cloudy-night-sharp" \| "cloudy-outline" \| "cloudy-sharp" \| "code-download" \| "code-download-outline" \| "code-download-sharp" \| "code-outline" \| "code-sharp" \| "code-slash" \| "code-slash-outline" \| "code-slash-sharp" \| "code-working" \| "code-working-outline" \| "code-working-sharp" \| "cog" \| "cog-outline" \| "cog-sharp" \| "color-fill" \| "color-fill-outline" \| "color-fill-sharp" \| "color-filter" \| "color-filter-outline" \| "color-filter-sharp" \| "color-palette" \| "color-palette-outline" \| "color-palette-sharp" \| "color-wand" \| "color-wand-outline" \| "color-wand-sharp" \| "compass" \| "compass-outline" \| "compass-sharp" \| "construct" \| "construct-outline" \| "construct-sharp" \| "contract" \| "contract-outline" \| "contract-sharp" \| "contrast" \| "contrast-outline" \| "contrast-sharp" \| "copy" \| "copy-outline" \| "copy-sharp" \| "create" \| "create-outline" \| "create-sharp" \| "crop" \| "crop-outline" \| "crop-sharp" \| "cube" \| "cube-outline" \| "cube-sharp" \| "cut" \| "cut-outline" \| "cut-sharp" \| "desktop" \| "desktop-outline" \| "desktop-sharp" \| "diamond" \| "diamond-outline" \| "diamond-sharp" \| "dice" \| "dice-outline" \| "dice-sharp" \| "disc" \| "disc-outline" \| "disc-sharp" \| "document-attach" \| "document-attach-outline" \| "document-attach-sharp" \| "document-lock" \| "document-lock-outline" \| "document-lock-sharp" \| "document-outline" \| "document-sharp" \| "document-text" \| "document-text-outline" \| "document-text-sharp" \| "documents" \| "documents-outline" \| "documents-sharp" \| "download" \| "download-outline" \| "download-sharp" \| "duplicate" \| "duplicate-outline" \| "duplicate-sharp" \| "ear" \| "ear-outline" \| "ear-sharp" \| "earth" \| "earth-outline" \| "earth-sharp" \| "easel" \| "easel-outline" \| "easel-sharp" \| "egg" \| "egg-outline" \| "egg-sharp" \| "ellipse" \| "ellipse-outline" \| "ellipse-sharp" \| "ellipsis-horizontal" \| "ellipsis-horizontal-circle" \| "ellipsis-horizontal-circle-outline" \| "ellipsis-horizontal-circle-sharp" \| "ellipsis-horizontal-outline" \| "ellipsis-horizontal-sharp" \| "ellipsis-vertical" \| "ellipsis-vertical-circle" \| "ellipsis-vertical-circle-outline" \| "ellipsis-vertical-circle-sharp" \| "ellipsis-vertical-outline" \| "ellipsis-vertical-sharp" \| "enter" \| "enter-outline" \| "enter-sharp" \| "exit" \| "exit-outline" \| "exit-sharp" \| "expand" \| "expand-outline" \| "expand-sharp" \| "extension-puzzle" \| "extension-puzzle-outline" \| "extension-puzzle-sharp" \| "eye" \| "eye-off" \| "eye-off-outline" \| "eye-off-sharp" \| "eye-outline" \| "eye-sharp" \| "eyedrop" \| "eyedrop-outline" \| "eyedrop-sharp" \| "fast-food" \| "fast-food-outline" \| "fast-food-sharp" \| "female" \| "female-outline" \| "female-sharp" \| "file-tray" \| "file-tray-full" \| "file-tray-full-outline" \| "file-tray-full-sharp" \| "file-tray-outline" \| "file-tray-sharp" \| "file-tray-stacked" \| "file-tray-stacked-outline" \| "file-tray-stacked-sharp" \| "film" \| "film-outline" \| "film-sharp" \| "filter-circle" \| "filter-circle-outline" \| "filter-circle-sharp" \| "filter-outline" \| "filter-sharp" \| "finger-print" \| "finger-print-outline" \| "finger-print-sharp" \| "fish" \| "fish-outline" \| "fish-sharp" \| "fitness" \| "fitness-outline" \| "fitness-sharp" \| "flag" \| "flag-outline" \| "flag-sharp" \| "flame" \| "flame-outline" \| "flame-sharp" \| "flash" \| "flash-off" \| "flash-off-outline" \| "flash-off-sharp" \| "flash-outline" \| "flash-sharp" \| "flashlight" \| "flashlight-outline" \| "flashlight-sharp" \| "flask" \| "flask-outline" \| "flask-sharp" \| "flower" \| "flower-outline" \| "flower-sharp" \| "folder" \| "folder-open" \| "folder-open-outline" \| "folder-open-sharp" \| "folder-outline" \| "folder-sharp" \| "football" \| "football-outline" \| "football-sharp" \| "footsteps" \| "footsteps-outline" \| "footsteps-sharp" \| "funnel" \| "funnel-outline" \| "funnel-sharp" \| "game-controller" \| "game-controller-outline" \| "game-controller-sharp" \| "gift" \| "gift-outline" \| "gift-sharp" \| "git-branch" \| "git-branch-outline" \| "git-branch-sharp" \| "git-commit" \| "git-commit-outline" \| "git-commit-sharp" \| "git-compare" \| "git-compare-outline" \| "git-compare-sharp" \| "git-merge" \| "git-merge-outline" \| "git-merge-sharp" \| "git-network" \| "git-network-outline" \| "git-network-sharp" \| "git-pull-request" \| "git-pull-request-outline" \| "git-pull-request-sharp" \| "glasses" \| "glasses-outline" \| "glasses-sharp" \| "globe" \| "globe-outline" \| "globe-sharp" \| "golf" \| "golf-outline" \| "golf-sharp" \| "grid-outline" \| "grid-sharp" \| "hammer" \| "hammer-outline" \| "hammer-sharp" \| "hand-left" \| "hand-left-outline" \| "hand-left-sharp" \| "hand-right" \| "hand-right-outline" \| "hand-right-sharp" \| "happy" \| "happy-outline" \| "happy-sharp" \| "hardware-chip" \| "hardware-chip-outline" \| "hardware-chip-sharp" \| "headset" \| "headset-outline" \| "headset-sharp" \| "heart" \| "heart-circle" \| "heart-circle-outline" \| "heart-circle-sharp" \| "heart-dislike" \| "heart-dislike-circle" \| "heart-dislike-circle-outline" \| "heart-dislike-circle-sharp" \| "heart-dislike-outline" \| "heart-dislike-sharp" \| "heart-half" \| "heart-half-outline" \| "heart-half-sharp" \| "heart-outline" \| "heart-sharp" \| "help" \| "help-buoy" \| "help-buoy-outline" \| "help-buoy-sharp" \| "help-circle" \| "help-circle-outline" \| "help-circle-sharp" \| "help-outline" \| "help-sharp" \| "home" \| "home-outline" \| "home-sharp" \| "hourglass" \| "hourglass-outline" \| "hourglass-sharp" \| "ice-cream" \| "ice-cream-outline" \| "ice-cream-sharp" \| "id-card" \| "id-card-outline" \| "id-card-sharp" \| "image-outline" \| "image-sharp" \| "images" \| "images-outline" \| "images-sharp" \| "infinite" \| "infinite-outline" \| "infinite-sharp" \| "information" \| "information-circle" \| "information-circle-outline" \| "information-circle-sharp" \| "information-outline" \| "information-sharp" \| "invert-mode" \| "invert-mode-outline" \| "invert-mode-sharp" \| "journal" \| "journal-outline" \| "journal-sharp" \| "key" \| "key-outline" \| "key-sharp" \| "keypad" \| "keypad-outline" \| "keypad-sharp" \| "language" \| "language-outline" \| "language-sharp" \| "laptop" \| "laptop-outline" \| "laptop-sharp" \| "layers" \| "layers-outline" \| "layers-sharp" \| "leaf" \| "leaf-outline" \| "leaf-sharp" \| "library" \| "library-outline" \| "library-sharp" \| "link-outline" \| "link-sharp" \| "list-circle" \| "list-circle-outline" \| "list-circle-sharp" \| "list-outline" \| "list-sharp" \| "locate" \| "locate-outline" \| "locate-sharp" \| "location-outline" \| "location-sharp" \| "lock-closed" \| "lock-closed-outline" \| "lock-closed-sharp" \| "lock-open" \| "lock-open-outline" \| "lock-open-sharp" \| "log-in" \| "log-in-outline" \| "log-in-sharp" \| "log-out" \| "log-out-outline" \| "log-out-sharp" \| "logo-alipay" \| "logo-amazon" \| "logo-amplify" \| "logo-android" \| "logo-angular" \| "logo-appflow" \| "logo-apple" \| "logo-apple-appstore" \| "logo-apple-ar" \| "logo-behance" \| "logo-bitbucket" \| "logo-bitcoin" \| "logo-buffer" \| "logo-capacitor" \| "logo-chrome" \| "logo-closed-captioning" \| "logo-codepen" \| "logo-css3" \| "logo-designernews" \| "logo-deviantart" \| "logo-discord" \| "logo-docker" \| "logo-dribbble" \| "logo-dropbox" \| "logo-edge" \| "logo-electron" \| "logo-euro" \| "logo-facebook" \| "logo-figma" \| "logo-firebase" \| "logo-firefox" \| "logo-flickr" \| "logo-foursquare" \| "logo-github" \| "logo-gitlab" \| "logo-google" \| "logo-google-playstore" \| "logo-hackernews" \| "logo-html5" \| "logo-instagram" \| "logo-ionic" \| "logo-ionitron" \| "logo-javascript" \| "logo-laravel" \| "logo-linkedin" \| "logo-markdown" \| "logo-mastodon" \| "logo-medium" \| "logo-microsoft" \| "logo-no-smoking" \| "logo-nodejs" \| "logo-npm" \| "logo-octocat" \| "logo-paypal" \| "logo-pinterest" \| "logo-playstation" \| "logo-pwa" \| "logo-python" \| "logo-react" \| "logo-reddit" \| "logo-rss" \| "logo-sass" \| "logo-skype" \| "logo-slack" \| "logo-snapchat" \| "logo-soundcloud" \| "logo-stackoverflow" \| "logo-steam" \| "logo-stencil" \| "logo-tableau" \| "logo-threads" \| "logo-tiktok" \| "logo-trapeze" \| "logo-tumblr" \| "logo-tux" \| "logo-twitch" \| "logo-twitter" \| "logo-usd" \| "logo-venmo" \| "logo-vercel" \| "logo-vimeo" \| "logo-vk" \| "logo-vue" \| "logo-web-component" \| "logo-wechat" \| "logo-whatsapp" \| "logo-windows" \| "logo-wordpress" \| "logo-x" \| "logo-xbox" \| "logo-xing" \| "logo-yahoo" \| "logo-yen" \| "logo-youtube" \| "magnet" \| "magnet-outline" \| "magnet-sharp" \| "mail" \| "mail-open" \| "mail-open-outline" \| "mail-open-sharp" \| "mail-outline" \| "mail-sharp" \| "mail-unread" \| "mail-unread-outline" \| "mail-unread-sharp" \| "male" \| "male-female" \| "male-female-outline" \| "male-female-sharp" \| "male-outline" \| "male-sharp" \| "man" \| "man-outline" \| "man-sharp" \| "map-outline" \| "map-sharp" \| "medal" \| "medal-outline" \| "medal-sharp" \| "medical" \| "medical-outline" \| "medical-sharp" \| "medkit" \| "medkit-outline" \| "medkit-sharp" \| "megaphone" \| "megaphone-outline" \| "megaphone-sharp" \| "menu-outline" \| "menu-sharp" \| "mic" \| "mic-circle" \| "mic-circle-outline" \| "mic-circle-sharp" \| "mic-off" \| "mic-off-circle" \| "mic-off-circle-outline" \| "mic-off-circle-sharp" \| "mic-off-outline" \| "mic-off-sharp" \| "mic-outline" \| "mic-sharp" \| "moon" \| "moon-outline" \| "moon-sharp" \| "move" \| "move-outline" \| "move-sharp" \| "musical-note" \| "musical-note-outline" \| "musical-note-sharp" \| "musical-notes" \| "musical-notes-outline" \| "musical-notes-sharp" \| "navigate" \| "navigate-circle" \| "navigate-circle-outline" \| "navigate-circle-sharp" \| "navigate-outline" \| "navigate-sharp" \| "newspaper" \| "newspaper-outline" \| "newspaper-sharp" \| "notifications" \| "notifications-circle" \| "notifications-circle-outline" \| "notifications-circle-sharp" \| "notifications-off" \| "notifications-off-circle" \| "notifications-off-circle-outline" \| "notifications-off-circle-sharp" \| "notifications-off-outline" \| "notifications-off-sharp" \| "notifications-outline" \| "notifications-sharp" \| "nuclear" \| "nuclear-outline" \| "nuclear-sharp" \| "nutrition" \| "nutrition-outline" \| "nutrition-sharp" \| "open-outline" \| "open-sharp" \| "options" \| "options-outline" \| "options-sharp" \| "paper-plane" \| "paper-plane-outline" \| "paper-plane-sharp" \| "partly-sunny" \| "partly-sunny-outline" \| "partly-sunny-sharp" \| "pause" \| "pause-circle" \| "pause-circle-outline" \| "pause-circle-sharp" \| "pause-outline" \| "pause-sharp" \| "paw" \| "paw-outline" \| "paw-sharp" \| "pencil" \| "pencil-outline" \| "pencil-sharp" \| "people" \| "people-circle" \| "people-circle-outline" \| "people-circle-sharp" \| "people-outline" \| "people-sharp" \| "person" \| "person-add" \| "person-add-outline" \| "person-add-sharp" \| "person-circle" \| "person-circle-outline" \| "person-circle-sharp" \| "person-outline" \| "person-remove" \| "person-remove-outline" \| "person-remove-sharp" \| "person-sharp" \| "phone-landscape" \| "phone-landscape-outline" \| "phone-landscape-sharp" \| "phone-portrait" \| "phone-portrait-outline" \| "phone-portrait-sharp" \| "pie-chart" \| "pie-chart-outline" \| "pie-chart-sharp" \| "pin" \| "pin-outline" \| "pin-sharp" \| "pint" \| "pint-outline" \| "pint-sharp" \| "pizza" \| "pizza-outline" \| "pizza-sharp" \| "planet" \| "planet-outline" \| "planet-sharp" \| "play" \| "play-back" \| "play-back-circle" \| "play-back-circle-outline" \| "play-back-circle-sharp" \| "play-back-outline" \| "play-back-sharp" \| "play-circle" \| "play-circle-outline" \| "play-circle-sharp" \| "play-forward" \| "play-forward-circle" \| "play-forward-circle-outline" \| "play-forward-circle-sharp" \| "play-forward-outline" \| "play-forward-sharp" \| "play-outline" \| "play-sharp" \| "play-skip-back" \| "play-skip-back-circle" \| "play-skip-back-circle-outline" \| "play-skip-back-circle-sharp" \| "play-skip-back-outline" \| "play-skip-back-sharp" \| "play-skip-forward" \| "play-skip-forward-circle" \| "play-skip-forward-circle-outline" \| "play-skip-forward-circle-sharp" \| "play-skip-forward-outline" \| "play-skip-forward-sharp" \| "podium" \| "podium-outline" \| "podium-sharp" \| "power" \| "power-outline" \| "power-sharp" \| "pricetag" \| "pricetag-outline" \| "pricetag-sharp" \| "pricetags" \| "pricetags-outline" \| "pricetags-sharp" \| "print" \| "print-outline" \| "print-sharp" \| "prism" \| "prism-outline" \| "prism-sharp" \| "pulse" \| "pulse-outline" \| "pulse-sharp" \| "push" \| "push-outline" \| "push-sharp" \| "qr-code" \| "qr-code-outline" \| "qr-code-sharp" \| "radio-button-off" \| "radio-button-off-outline" \| "radio-button-off-sharp" \| "radio-button-on" \| "radio-button-on-outline" \| "radio-button-on-sharp" \| "radio-outline" \| "radio-sharp" \| "rainy" \| "rainy-outline" \| "rainy-sharp" \| "reader" \| "reader-outline" \| "reader-sharp" \| "receipt" \| "receipt-outline" \| "receipt-sharp" \| "recording" \| "recording-outline" \| "recording-sharp" \| "refresh" \| "refresh-circle" \| "refresh-circle-outline" \| "refresh-circle-sharp" \| "refresh-outline" \| "refresh-sharp" \| "reload" \| "reload-circle" \| "reload-circle-outline" \| "reload-circle-sharp" \| "reload-outline" \| "reload-sharp" \| "remove" \| "remove-circle" \| "remove-circle-outline" \| "remove-circle-sharp" \| "remove-outline" \| "remove-sharp" \| "reorder-four" \| "reorder-four-outline" \| "reorder-four-sharp" \| "reorder-three" \| "reorder-three-outline" \| "reorder-three-sharp" \| "reorder-two" \| "reorder-two-outline" \| "reorder-two-sharp" \| "repeat-outline" \| "repeat-sharp" \| "resize" \| "resize-outline" \| "resize-sharp" \| "restaurant" \| "restaurant-outline" \| "restaurant-sharp" \| "return-down-back" \| "return-down-back-outline" \| "return-down-back-sharp" \| "return-down-forward" \| "return-down-forward-outline" \| "return-down-forward-sharp" \| "return-up-back" \| "return-up-back-outline" \| "return-up-back-sharp" \| "return-up-forward" \| "return-up-forward-outline" \| "return-up-forward-sharp" \| "ribbon" \| "ribbon-outline" \| "ribbon-sharp" \| "rocket" \| "rocket-outline" \| "rocket-sharp" \| "rose" \| "rose-outline" \| "rose-sharp" \| "sad" \| "sad-outline" \| "sad-sharp" \| "save" \| "save-outline" \| "save-sharp" \| "scale" \| "scale-outline" \| "scale-sharp" \| "scan" \| "scan-circle" \| "scan-circle-outline" \| "scan-circle-sharp" \| "scan-outline" \| "scan-sharp" \| "school" \| "school-outline" \| "school-sharp" \| "search-circle" \| "search-circle-outline" \| "search-circle-sharp" \| "search-outline" \| "search-sharp" \| "send" \| "send-outline" \| "send-sharp" \| "server" \| "server-outline" \| "server-sharp" \| "settings" \| "settings-outline" \| "settings-sharp" \| "shapes" \| "shapes-outline" \| "shapes-sharp" \| "share" \| "share-outline" \| "share-sharp" \| "share-social" \| "share-social-outline" \| "share-social-sharp" \| "shield" \| "shield-checkmark" \| "shield-checkmark-outline" \| "shield-checkmark-sharp" \| "shield-half" \| "shield-half-outline" \| "shield-half-sharp" \| "shield-outline" \| "shield-sharp" \| "shirt" \| "shirt-outline" \| "shirt-sharp" \| "shuffle" \| "shuffle-outline" \| "shuffle-sharp" \| "skull" \| "skull-outline" \| "skull-sharp" \| "snow" \| "snow-outline" \| "snow-sharp" \| "sparkles" \| "sparkles-outline" \| "sparkles-sharp" \| "speedometer" \| "speedometer-outline" \| "speedometer-sharp" \| "square-outline" \| "square-sharp" \| "star" \| "star-half" \| "star-half-outline" \| "star-half-sharp" \| "star-outline" \| "star-sharp" \| "stats-chart" \| "stats-chart-outline" \| "stats-chart-sharp" \| "stop" \| "stop-circle" \| "stop-circle-outline" \| "stop-circle-sharp" \| "stop-outline" \| "stop-sharp" \| "stopwatch" \| "stopwatch-outline" \| "stopwatch-sharp" \| "storefront" \| "storefront-outline" \| "storefront-sharp" \| "subway" \| "subway-outline" \| "subway-sharp" \| "sunny" \| "sunny-outline" \| "sunny-sharp" \| "swap-horizontal" \| "swap-horizontal-outline" \| "swap-horizontal-sharp" \| "swap-vertical" \| "swap-vertical-outline" \| "swap-vertical-sharp" \| "sync" \| "sync-circle" \| "sync-circle-outline" \| "sync-circle-sharp" \| "sync-outline" \| "sync-sharp" \| "tablet-landscape" \| "tablet-landscape-outline" \| "tablet-landscape-sharp" \| "tablet-portrait" \| "tablet-portrait-outline" \| "tablet-portrait-sharp" \| "telescope" \| "telescope-outline" \| "telescope-sharp" \| "tennisball" \| "tennisball-outline" \| "tennisball-sharp" \| "terminal" \| "terminal-outline" \| "terminal-sharp" \| "text-outline" \| "text-sharp" \| "thermometer" \| "thermometer-outline" \| "thermometer-sharp" \| "thumbs-down" \| "thumbs-down-outline" \| "thumbs-down-sharp" \| "thumbs-up" \| "thumbs-up-outline" \| "thumbs-up-sharp" \| "thunderstorm" \| "thunderstorm-outline" \| "thunderstorm-sharp" \| "ticket" \| "ticket-outline" \| "ticket-sharp" \| "time-outline" \| "time-sharp" \| "timer-outline" \| "timer-sharp" \| "today" \| "today-outline" \| "today-sharp" \| "toggle" \| "toggle-outline" \| "toggle-sharp" \| "trail-sign" \| "trail-sign-outline" \| "trail-sign-sharp" \| "train" \| "train-outline" \| "train-sharp" \| "transgender" \| "transgender-outline" \| "transgender-sharp" \| "trash" \| "trash-bin" \| "trash-bin-outline" \| "trash-bin-sharp" \| "trash-outline" \| "trash-sharp" \| "trending-down" \| "trending-down-outline" \| "trending-down-sharp" \| "trending-up" \| "trending-up-outline" \| "trending-up-sharp" \| "triangle" \| "triangle-outline" \| "triangle-sharp" \| "trophy" \| "trophy-outline" \| "trophy-sharp" \| "tv" \| "tv-outline" \| "tv-sharp" \| "umbrella" \| "umbrella-outline" \| "umbrella-sharp" \| "unlink" \| "unlink-outline" \| "unlink-sharp" \| "videocam" \| "videocam-off" \| "videocam-off-outline" \| "videocam-off-sharp" \| "videocam-outline" \| "videocam-sharp" \| "volume-high" \| "volume-high-outline" \| "volume-high-sharp" \| "volume-low" \| "volume-low-outline" \| "volume-low-sharp" \| "volume-medium" \| "volume-medium-outline" \| "volume-medium-sharp" \| "volume-mute" \| "volume-mute-outline" \| "volume-mute-sharp" \| "volume-off" \| "volume-off-outline" \| "volume-off-sharp" \| "walk" \| "walk-outline" \| "walk-sharp" \| "wallet" \| "wallet-outline" \| "wallet-sharp" \| "warning-outline" \| "warning-sharp" \| "watch" \| "watch-outline" \| "watch-sharp" \| "water" \| "water-outline" \| "water-sharp" \| "wifi" \| "wifi-outline" \| "wifi-sharp" \| "wine" \| "wine-outline" \| "wine-sharp" \| "woman" \| "woman-outline" \| "woman-sharp" \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | label | property | `string` | yes |  |
@@ -4067,11 +4142,11 @@ Source: `src/types/image.ts:8:1`
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onError | property | `((error: import("react-native").ImageErrorEvent) => void) \| undefined` | no |  |
+| onError | property | `((event: import("react-native").ImageErrorEvent) => void) \| undefined` | no |  |
 | radius | property | `string \| number \| undefined` | no |  |
 | resizeMode | property | `ImageResizeMode \| undefined` | no |  |
 | source | property | `SurfaceImageSource \| UploadAsset \| null \| undefined` | no |  |
-| style | property | `StyleProp<ImageStyle>` | no |  |
+| style | property | `StyleProp<ImageStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | width | property | `string \| number \| undefined` | no |  |
@@ -4110,10 +4185,10 @@ Source: `src/types/keyboard-avoiding-view.ts:9:1`
 | accessibilityLargeContentTitle | property | `string \| undefined` | no |  |
 | accessibilityLiveRegion | property | `"none" \| "polite" \| "assertive" \| undefined` | no |  |
 | accessibilityRespondsToUserInteraction | property | `boolean \| undefined` | no |  |
-| accessibilityRole | property | `AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityShowsLargeContentViewer | property | `boolean \| undefined` | no |  |
 | accessibilityState | property | `AccessibilityState \| undefined` | no |  |
-| accessibilityValue | property | `AccessibilityValue \| undefined` | no |  |
+| accessibilityValue | property | `Readonly<{ min?: number \| undefined; max?: number \| undefined; now?: number \| undefined; text?: string \| undefined; }> \| undefined` | no |  |
 | accessibilityViewIsModal | property | `boolean \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
 | aria-busy | property | `boolean \| undefined` | no |  |
@@ -4134,70 +4209,94 @@ Source: `src/types/keyboard-avoiding-view.ts:9:1`
 | children | property | `React.ReactNode` | no |  |
 | collapsable | property | `boolean \| undefined` | no |  |
 | collapsableChildren | property | `boolean \| undefined` | no |  |
-| contentContainerStyle | property | `StyleProp<ViewStyle>` | no |  |
+| contentContainerStyle | property | `import("../../StyleSheet/StyleSheetTypes").____ViewStyleProp_Internal \| undefined` | no |  |
 | enabled | property | `boolean \| undefined` | no |  |
+| experimental_accessibilityOrder | property | `string[] \| undefined` | no |  |
 | focusable | property | `boolean \| undefined` | no |  |
 | hasTVPreferredFocus | property | `boolean \| undefined` | no |  |
-| hitSlop | property | `number \| Insets \| null \| undefined` | no |  |
+| hitSlop | property | `import("../../StyleSheet/Rect").RectOrSize \| undefined` | no |  |
 | id | property | `string \| undefined` | no |  |
 | importantForAccessibility | property | `"auto" \| "yes" \| "no" \| "no-hide-descendants" \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| isTVSelectable | property | `boolean \| undefined` | no |  |
 | keyboardVerticalOffset | property | `number \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| nativeBackgroundAndroid | property | `AndroidDrawable \| undefined` | no |  |
+| nativeForegroundAndroid | property | `AndroidDrawable \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
 | needsOffscreenAlphaCompositing | property | `boolean \| undefined` | no |  |
-| onAccessibilityAction | property | `((event: AccessibilityActionEvent) => void) \| undefined` | no |  |
-| onAccessibilityEscape | property | `(() => void) \| undefined` | no |  |
-| onAccessibilityTap | property | `(() => void) \| undefined` | no |  |
-| onBlur | property | `((e: BlurEvent) => void) \| null \| undefined` | no |  |
-| onFocus | property | `((e: FocusEvent) => void) \| null \| undefined` | no |  |
-| onLayout | property | `((event: LayoutChangeEvent) => void) \| undefined` | no |  |
-| onMagicTap | property | `(() => void) \| undefined` | no |  |
-| onMoveShouldSetResponder | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onMoveShouldSetResponderCapture | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onPointerCancel | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerCancelCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerDown | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerDownCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
+| nextFocusDown | property | `number \| undefined` | no |  |
+| nextFocusForward | property | `number \| undefined` | no |  |
+| nextFocusLeft | property | `number \| undefined` | no |  |
+| nextFocusRight | property | `number \| undefined` | no |  |
+| nextFocusUp | property | `number \| undefined` | no |  |
+| onAccessibilityAction | property | `((event: AccessibilityActionEvent) => unknown) \| undefined` | no |  |
+| onAccessibilityEscape | property | `(() => unknown) \| undefined` | no |  |
+| onAccessibilityTap | property | `(() => unknown) \| undefined` | no |  |
+| onBlur | property | `((event: BlurEvent) => void) \| undefined` | no |  |
+| onBlurCapture | property | `((event: BlurEvent) => void) \| undefined` | no |  |
+| onClick | property | `((event: GestureResponderEvent) => unknown) \| undefined` | no |  |
+| onClickCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
+| onFocus | property | `((event: FocusEvent) => void) \| undefined` | no |  |
+| onFocusCapture | property | `((event: FocusEvent) => void) \| undefined` | no |  |
+| onGotPointerCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onGotPointerCaptureCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onKeyDown | property | `((event: KeyDownEvent) => void) \| undefined` | no |  |
+| onKeyDownCapture | property | `((event: KeyDownEvent) => void) \| undefined` | no |  |
+| onKeyUp | property | `((event: KeyUpEvent) => void) \| undefined` | no |  |
+| onKeyUpCapture | property | `((event: KeyUpEvent) => void) \| undefined` | no |  |
+| onLayout | property | `((event: LayoutChangeEvent) => unknown) \| undefined` | no |  |
+| onLostPointerCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onLostPointerCaptureCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onMagicTap | property | `(() => unknown) \| undefined` | no |  |
+| onMouseEnter | property | `((event: MouseEvent) => void) \| undefined` | no |  |
+| onMouseLeave | property | `((event: MouseEvent) => void) \| undefined` | no |  |
+| onMoveShouldSetResponder | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onMoveShouldSetResponderCapture | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onPointerCancel | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerCancelCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerDown | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerDownCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
 | onPointerEnter | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerEnterCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerLeave | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerLeaveCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerMove | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerMoveCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerUp | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerUpCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onResponderEnd | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderGrant | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderMove | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderReject | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderRelease | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderStart | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderTerminate | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderTerminationRequest | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onStartShouldSetResponder | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onStartShouldSetResponderCapture | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onTouchCancel | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchEnd | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchEndCapture | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchMove | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchStart | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| pointerEvents | property | `"none" \| "box-none" \| "box-only" \| "auto" \| undefined` | no |  |
+| onPointerOut | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOutCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOver | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOverCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerUp | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerUpCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onResponderEnd | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderGrant | property | `((e: GestureResponderEvent) => void \| boolean) \| undefined` | no |  |
+| onResponderMove | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderReject | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderRelease | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderStart | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderTerminate | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderTerminationRequest | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onStartShouldSetResponder | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onStartShouldSetResponderCapture | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onTouchCancel | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchCancelCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchEnd | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchEndCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchMove | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchMoveCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchStart | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchStartCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| pointerEvents | property | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no |  |
 | removeClippedSubviews | property | `boolean \| undefined` | no |  |
 | renderToHardwareTextureAndroid | property | `boolean \| undefined` | no |  |
 | role | property | `Role \| undefined` | no |  |
 | screenReaderFocusable | property | `boolean \| undefined` | no |  |
 | shouldRasterizeIOS | property | `boolean \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| style | property | `import("../../StyleSheet/StyleSheetTypes").____ViewStyleProp_Internal \| undefined` | no |  |
 | tabIndex | property | `0 \| -1 \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
-| tvParallaxMagnification | property | `number \| undefined` | no |  |
-| tvParallaxShiftDistanceX | property | `number \| undefined` | no |  |
-| tvParallaxShiftDistanceY | property | `number \| undefined` | no |  |
-| tvParallaxTiltAngle | property | `number \| undefined` | no |  |
 
 ## layoutTileGrid
 
@@ -4445,25 +4544,25 @@ Source: `src/features/master-detail/adapters/inbound/MasterDetail.tsx:10:14`
 
 Kind: `unknown`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:6:1`
+Source: `src/types/master-detail.ts:7:1`
 
 ## MasterDetailDesktopMode
 
 Kind: `unknown`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:9:1`
+Source: `src/types/master-detail.ts:10:1`
 
 ## MasterDetailMasterWidth
 
 Kind: `unknown`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:12:1`
+Source: `src/types/master-detail.ts:13:1`
 
 ## MasterDetailProps
 
 Kind: `type`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:19:1`
+Source: `src/types/master-detail.ts:20:1`
 
 ### Members
 
@@ -4478,6 +4577,7 @@ Source: `src/types/master-detail.ts:19:1`
 | masterScroll | property | `boolean \| undefined` | no |  |
 | masterWidth | property | `MasterDetailMasterWidth \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| selectionDecoration | property | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
@@ -4592,7 +4692,7 @@ Source: `src/types/chat.ts:39:1`
 | name | property | `string \| undefined` | no |  |
 | shape | property | `AvatarShape \| undefined` | no |  |
 | size | property | `AvatarSize \| undefined` | no |  |
-| source | property | `ImageSourcePropType \| undefined` | no |  |
+| source | property | `import("react-native").ImageSource \| undefined` | no |  |
 
 ## MessageBubbleDirection
 
@@ -5227,10 +5327,11 @@ Source: `src/types/popover.ts:12:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| anchor | property | `(controls: PopoverAnchorRenderProps) => React.ReactNode` | yes |  |
+| anchor | property | `((controls: SurfacePopoverAnchorRenderProps) => React.ReactNode) \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | closeOnOutsidePress | property | `boolean \| undefined` | no |  |
 | defaultOpen | property | `boolean \| undefined` | no |  |
+| disabled | property | `boolean \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
@@ -5240,6 +5341,7 @@ Source: `src/types/popover.ts:12:1`
 | placement | property | `PopoverPlacement \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+| triggerLabel | property | `string \| undefined` | no |  |
 
 ## PostAction
 
@@ -5289,7 +5391,7 @@ Source: `src/types/post-card.ts:10:1`
 | name | property | `string \| undefined` | no |  |
 | shape | property | `AvatarShape \| undefined` | no |  |
 | size | property | `AvatarSize \| undefined` | no |  |
-| source | property | `ImageSourcePropType \| undefined` | no |  |
+| source | property | `import("react-native").ImageSource \| undefined` | no |  |
 
 ## PostCard
 
@@ -5508,8 +5610,8 @@ Source: `src/types/radio.ts:7:1`
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -5561,6 +5663,7 @@ Source: `src/types/radio.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -5884,6 +5987,45 @@ Source: `src/types/rich-text.ts:4:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
+## RuntimeAuthoringOverlay
+
+Kind: `function`
+Module: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx`
+Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:16:1`
+
+Provides controlled, single-node selection to Runtime-rendered content without creating a second renderer tree.
+
+### Signatures
+
+- `({
+  children,
+  mode,
+  onSelectionChange,
+  selectedComponentId,
+}: RuntimeAuthoringOverlayProps) => React.JSX.Element`
+  - {
+  children,
+  mode,
+  onSelectionChange,
+  selectedComponentId,
+}: `RuntimeAuthoringOverlayProps`
+  - returns: `React.JSX.Element`
+
+## RuntimeAuthoringOverlayProps
+
+Kind: `type`
+Module: `src/types/selection.ts`
+Source: `src/types/selection.ts:55:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| children | property | `React.ReactNode` | yes |  |
+| mode | property | `RuntimeAuthoringMode` | yes |  |
+| onSelectionChange | property | `((componentId: string \| undefined) => void) \| undefined` | no |  |
+| selectedComponentId | property | `string \| undefined` | no |  |
+
 ## ScanOverlay
 
 Kind: `value`
@@ -5918,7 +6060,7 @@ Source: `src/types/scanner.ts:13:1`
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/Screen.tsx`
-Source: `src/features/layout/adapters/inbound/Screen.tsx:53:14`
+Source: `src/features/layout/adapters/inbound/Screen.tsx:55:14`
 
 Screen content boundary with independent width policy and scroll ownership.
 
@@ -5938,6 +6080,7 @@ Source: `src/types/layout.ts:27:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | scroll | property | `boolean \| undefined` | no |  |
+| selectionDecoration | property | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | width | property | `ZoraContentWidth \| undefined` | no |  |
@@ -5998,14 +6141,14 @@ Source: `src/types/layout.ts:14:1`
 | accessibilityLargeContentTitle | property | `string \| undefined` | no |  |
 | accessibilityLiveRegion | property | `"none" \| "polite" \| "assertive" \| undefined` | no |  |
 | accessibilityRespondsToUserInteraction | property | `boolean \| undefined` | no |  |
-| accessibilityRole | property | `AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityShowsLargeContentViewer | property | `boolean \| undefined` | no |  |
 | accessibilityState | property | `AccessibilityState \| undefined` | no |  |
-| accessibilityValue | property | `AccessibilityValue \| undefined` | no |  |
+| accessibilityValue | property | `Readonly<{ min?: number \| undefined; max?: number \| undefined; now?: number \| undefined; text?: string \| undefined; }> \| undefined` | no |  |
 | accessibilityViewIsModal | property | `boolean \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | alwaysBounceHorizontal | property | `boolean \| undefined` | no |  |
 | alwaysBounceVertical | property | `boolean \| undefined` | no |  |
 | aria-busy | property | `boolean \| undefined` | no |  |
@@ -6037,16 +6180,17 @@ Source: `src/types/layout.ts:14:1`
 | collapsable | property | `boolean \| undefined` | no |  |
 | collapsableChildren | property | `boolean \| undefined` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| contentContainerStyle | property | `StyleProp<ViewStyle>` | no |  |
-| contentInset | property | `Insets \| undefined` | no |  |
-| contentInsetAdjustmentBehavior | property | `"always" \| "never" \| "automatic" \| "scrollableAxes" \| undefined` | no |  |
-| contentOffset | property | `PointProp \| undefined` | no |  |
-| decelerationRate | property | `number \| "normal" \| "fast" \| undefined` | no |  |
+| contentContainerStyle | property | `StyleProp<ViewStyle> \| undefined` | no |  |
+| contentInset | property | `Readonly<{ bottom?: number \| undefined; left?: number \| undefined; right?: number \| undefined; top?: number \| undefined; }> \| undefined` | no |  |
+| contentInsetAdjustmentBehavior | property | `"automatic" \| "scrollableAxes" \| "never" \| "always" \| undefined` | no |  |
+| contentOffset | property | `Readonly<{ x: number; y: number; }> \| undefined` | no |  |
+| decelerationRate | property | `DecelerationRateType \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | directionalLockEnabled | property | `boolean \| undefined` | no |  |
 | disableIntervalMomentum | property | `boolean \| undefined` | no |  |
 | disableScrollViewPanResponder | property | `boolean \| undefined` | no |  |
-| endFillColor | property | `ColorValue \| undefined` | no |  |
+| endFillColor | property | `import("../../StyleSheet/StyleSheetTypes").____ColorValue_Internal \| undefined` | no |  |
+| experimental_endDraggingSensitivityMultiplier | property | `number \| undefined` | no |  |
 | fadingEdgeLength | property | `number \| { start: number; end: number; } \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -6056,22 +6200,21 @@ Source: `src/types/layout.ts:14:1`
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | hasTVPreferredFocus | property | `boolean \| undefined` | no |  |
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
-| hitSlop | property | `number \| Insets \| null \| undefined` | no |  |
-| horizontal | property | `boolean \| null \| undefined` | no |  |
+| hitSlop | property | `import("../../StyleSheet/Rect").RectOrSize \| undefined` | no |  |
+| horizontal | property | `boolean \| undefined` | no |  |
 | id | property | `string \| undefined` | no |  |
 | importantForAccessibility | property | `"auto" \| "yes" \| "no" \| "no-hide-descendants" \| undefined` | no |  |
 | indicatorStyle | property | `"black" \| "default" \| "white" \| undefined` | no |  |
-| innerViewRef | property | `React.RefObject<View> \| undefined` | no |  |
+| innerViewRef | property | `React.Ref<import("../../../src/private/webapis/dom/nodes/ReactNativeElement").default> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | invertStickyHeaders | property | `boolean \| undefined` | no |  |
-| isTVSelectable | property | `boolean \| undefined` | no |  |
 | justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
 | keyboardDismissMode | property | `"none" \| "interactive" \| "on-drag" \| undefined` | no |  |
-| keyboardShouldPersistTaps | property | `boolean \| "always" \| "never" \| "handled" \| undefined` | no |  |
+| keyboardShouldPersistTaps | property | `"never" \| "always" \| "handled" \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| maintainVisibleContentPosition | property | `{ autoscrollToTopThreshold?: number \| null \| undefined; minIndexForVisible: number; } \| null \| undefined` | no |  |
+| maintainVisibleContentPosition | property | `Readonly<{ minIndexForVisible: number; autoscrollToTopThreshold?: number \| undefined; }> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
 | maximumZoomScale | property | `number \| undefined` | no |  |
 | maxWidth | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -6085,71 +6228,102 @@ Source: `src/types/layout.ts:14:1`
 | mt | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| nativeBackgroundAndroid | property | `AndroidDrawable \| undefined` | no |  |
+| nativeForegroundAndroid | property | `AndroidDrawable \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
 | needsOffscreenAlphaCompositing | property | `boolean \| undefined` | no |  |
 | nestedScrollEnabled | property | `boolean \| undefined` | no |  |
-| onAccessibilityAction | property | `((event: AccessibilityActionEvent) => void) \| undefined` | no |  |
-| onAccessibilityEscape | property | `(() => void) \| undefined` | no |  |
-| onAccessibilityTap | property | `(() => void) \| undefined` | no |  |
-| onBlur | property | `((e: BlurEvent) => void) \| null \| undefined` | no |  |
+| nextFocusDown | property | `number \| undefined` | no |  |
+| nextFocusForward | property | `number \| undefined` | no |  |
+| nextFocusLeft | property | `number \| undefined` | no |  |
+| nextFocusRight | property | `number \| undefined` | no |  |
+| nextFocusUp | property | `number \| undefined` | no |  |
+| onAccessibilityAction | property | `((event: AccessibilityActionEvent) => unknown) \| undefined` | no |  |
+| onAccessibilityEscape | property | `(() => unknown) \| undefined` | no |  |
+| onAccessibilityTap | property | `(() => unknown) \| undefined` | no |  |
+| onBlur | property | `((event: BlurEvent) => void) \| undefined` | no |  |
+| onBlurCapture | property | `((event: BlurEvent) => void) \| undefined` | no |  |
+| onClick | property | `((event: GestureResponderEvent) => unknown) \| undefined` | no |  |
+| onClickCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onContentSizeChange | property | `((contentWidth: number, contentHeight: number) => void) \| undefined` | no |  |
-| onFocus | property | `((e: FocusEvent) => void) \| null \| undefined` | no |  |
-| onLayout | property | `((event: LayoutChangeEvent) => void) \| undefined` | no |  |
-| onMagicTap | property | `(() => void) \| undefined` | no |  |
-| onMomentumScrollBegin | property | `((event: NativeSyntheticEvent<NativeScrollEvent>) => void) \| undefined` | no |  |
-| onMomentumScrollEnd | property | `((event: NativeSyntheticEvent<NativeScrollEvent>) => void) \| undefined` | no |  |
-| onMoveShouldSetResponder | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onMoveShouldSetResponderCapture | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onPointerCancel | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerCancelCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerDown | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerDownCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
+| onFocus | property | `((event: FocusEvent) => void) \| undefined` | no |  |
+| onFocusCapture | property | `((event: FocusEvent) => void) \| undefined` | no |  |
+| onGotPointerCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onGotPointerCaptureCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onKeyboardDidHide | property | `((event: KeyboardEvent) => void) \| undefined` | no |  |
+| onKeyboardDidShow | property | `((event: KeyboardEvent) => void) \| undefined` | no |  |
+| onKeyboardWillHide | property | `((event: KeyboardEvent) => void) \| undefined` | no |  |
+| onKeyboardWillShow | property | `((event: KeyboardEvent) => void) \| undefined` | no |  |
+| onKeyDown | property | `((event: KeyDownEvent) => void) \| undefined` | no |  |
+| onKeyDownCapture | property | `((event: KeyDownEvent) => void) \| undefined` | no |  |
+| onKeyUp | property | `((event: KeyUpEvent) => void) \| undefined` | no |  |
+| onKeyUpCapture | property | `((event: KeyUpEvent) => void) \| undefined` | no |  |
+| onLayout | property | `((event: LayoutChangeEvent) => unknown) \| undefined` | no |  |
+| onLostPointerCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onLostPointerCaptureCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onMagicTap | property | `(() => unknown) \| undefined` | no |  |
+| onMomentumScrollBegin | property | `((event: ScrollEvent) => void) \| undefined` | no |  |
+| onMomentumScrollEnd | property | `((event: ScrollEvent) => void) \| undefined` | no |  |
+| onMouseEnter | property | `((event: MouseEvent) => void) \| undefined` | no |  |
+| onMouseLeave | property | `((event: MouseEvent) => void) \| undefined` | no |  |
+| onMoveShouldSetResponder | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onMoveShouldSetResponderCapture | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onPointerCancel | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerCancelCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerDown | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerDownCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
 | onPointerEnter | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerEnterCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerLeave | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerLeaveCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerMove | property | `((event: PointerEvent) => void) \| undefined` | no |  |
 | onPointerMoveCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerUp | property | `((event: PointerEvent) => void) \| undefined` | no |  |
-| onPointerUpCapture | property | `((event: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOut | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOutCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOver | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerOverCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerUp | property | `((e: PointerEvent) => void) \| undefined` | no |  |
+| onPointerUpCapture | property | `((e: PointerEvent) => void) \| undefined` | no |  |
 | onRefresh | property | `(() => void) \| undefined` | no |  |
-| onResponderEnd | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderGrant | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderMove | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderReject | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderRelease | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderStart | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderTerminate | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onResponderTerminationRequest | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onScroll | property | `((event: NativeSyntheticEvent<NativeScrollEvent>) => void) \| undefined` | no |  |
-| onScrollAnimationEnd | property | `(() => void) \| undefined` | no |  |
-| onScrollBeginDrag | property | `((event: NativeSyntheticEvent<NativeScrollEvent>) => void) \| undefined` | no |  |
-| onScrollEndDrag | property | `((event: NativeSyntheticEvent<NativeScrollEvent>) => void) \| undefined` | no |  |
-| onScrollToTop | property | `((event: NativeSyntheticEvent<NativeScrollEvent>) => void) \| undefined` | no |  |
-| onStartShouldSetResponder | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onStartShouldSetResponderCapture | property | `((event: GestureResponderEvent) => boolean) \| undefined` | no |  |
-| onTouchCancel | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchEnd | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchEndCapture | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchMove | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onTouchStart | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderEnd | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderGrant | property | `((e: GestureResponderEvent) => void \| boolean) \| undefined` | no |  |
+| onResponderMove | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderReject | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderRelease | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderStart | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderTerminate | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onResponderTerminationRequest | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onScroll | property | `((event: ScrollEvent) => void) \| undefined` | no |  |
+| onScrollBeginDrag | property | `((event: ScrollEvent) => void) \| undefined` | no |  |
+| onScrollEndDrag | property | `((event: ScrollEvent) => void) \| undefined` | no |  |
+| onScrollToTop | property | `((event: ScrollEvent) => void) \| undefined` | no |  |
+| onStartShouldSetResponder | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onStartShouldSetResponderCapture | property | `((e: GestureResponderEvent) => boolean) \| undefined` | no |  |
+| onTouchCancel | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchCancelCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchEnd | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchEndCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchMove | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchMoveCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchStart | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
+| onTouchStartCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
-| overScrollMode | property | `"auto" \| "always" \| "never" \| undefined` | no |  |
+| overScrollMode | property | `"auto" \| "never" \| "always" \| undefined` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pagingEnabled | property | `boolean \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | persistentScrollbar | property | `boolean \| undefined` | no |  |
 | pinchGestureEnabled | property | `boolean \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pointerEvents | property | `"none" \| "box-none" \| "box-only" \| "auto" \| undefined` | no |  |
+| pointerEvents | property | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no |  |
 | position | property | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no |  |
 | pr | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pt | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | px | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | py | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
-| refreshControl | property | `React.ReactElement<RefreshControlProps, string \| React.JSXElementConstructor<any>> \| undefined` | no |  |
+| refreshControl | property | `React.JSX.Element \| undefined` | no |  |
 | refreshing | property | `boolean \| undefined` | no |  |
 | removeClippedSubviews | property | `boolean \| undefined` | no |  |
 | renderToHardwareTextureAndroid | property | `boolean \| undefined` | no |  |
@@ -6159,32 +6333,28 @@ Source: `src/types/layout.ts:14:1`
 | screenReaderFocusable | property | `boolean \| undefined` | no |  |
 | scrollEnabled | property | `boolean \| undefined` | no |  |
 | scrollEventThrottle | property | `number \| undefined` | no |  |
-| scrollIndicatorInsets | property | `Insets \| undefined` | no |  |
+| scrollIndicatorInsets | property | `Readonly<{ bottom?: number \| undefined; left?: number \| undefined; right?: number \| undefined; top?: number \| undefined; }> \| undefined` | no |  |
 | scrollPerfTag | property | `string \| undefined` | no |  |
 | scrollsChildToFocus | property | `boolean \| undefined` | no |  |
 | scrollsToTop | property | `boolean \| undefined` | no |  |
 | scrollToOverflowEnabled | property | `boolean \| undefined` | no |  |
-| scrollViewRef | property | `React.RefObject<ScrollView> \| undefined` | no |  |
+| scrollViewRef | property | `React.Ref<ScrollViewInstance> \| undefined` | no |  |
 | shouldRasterizeIOS | property | `boolean \| undefined` | no |  |
 | showsHorizontalScrollIndicator | property | `boolean \| undefined` | no |  |
 | showsVerticalScrollIndicator | property | `boolean \| undefined` | no |  |
-| snapToAlignment | property | `"center" \| "start" \| "end" \| undefined` | no |  |
+| snapToAlignment | property | `"center" \| "end" \| "start" \| undefined` | no |  |
 | snapToEnd | property | `boolean \| undefined` | no |  |
 | snapToInterval | property | `number \| undefined` | no |  |
-| snapToOffsets | property | `number[] \| undefined` | no |  |
+| snapToOffsets | property | `readonly number[] \| undefined` | no |  |
 | snapToStart | property | `boolean \| undefined` | no |  |
-| StickyHeaderComponent | property | `React.ComponentType<any> \| undefined` | no |  |
+| StickyHeaderComponent | property | `StickyHeaderComponentType \| undefined` | no |  |
 | stickyHeaderHiddenOnScroll | property | `boolean \| undefined` | no |  |
-| stickyHeaderIndices | property | `number[] \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| stickyHeaderIndices | property | `readonly number[] \| undefined` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | tabIndex | property | `0 \| -1 \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
-| tvParallaxMagnification | property | `number \| undefined` | no |  |
-| tvParallaxShiftDistanceX | property | `number \| undefined` | no |  |
-| tvParallaxShiftDistanceY | property | `number \| undefined` | no |  |
-| tvParallaxTiltAngle | property | `number \| undefined` | no |  |
 | width | property | `Responsive<string \| number> \| undefined` | no |  |
 | wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
 | zIndex | property | `Responsive<number> \| undefined` | no |  |
@@ -6279,7 +6449,7 @@ Adds selection behavior to arbitrary child content via render props.
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:45:1`
+Source: `src/types/selection.ts:46:1`
 
 ### Members
 
@@ -6299,7 +6469,7 @@ Source: `src/types/selection.ts:45:1`
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:34:1`
+Source: `src/types/selection.ts:35:1`
 
 ### Members
 
@@ -6324,7 +6494,7 @@ Source: `node_modules/@ankhorage/utility/dist/selection/types.d.ts:1:1`
 
 Kind: `unknown`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:7:1`
+Source: `src/types/selection.ts:8:1`
 
 ## SelectionProvider
 
@@ -6360,7 +6530,7 @@ Provides selection state for building selectable lists and grids.
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:11:1`
+Source: `src/types/selection.ts:12:1`
 
 ### Members
 
@@ -6378,7 +6548,7 @@ Source: `src/types/selection.ts:11:1`
 
 Kind: `unknown`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:9:1`
+Source: `src/types/selection.ts:10:1`
 
 ## SelectOption
 
@@ -6805,11 +6975,11 @@ Source: `src/types/surface.ts:6:1`
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
-| accessibilityRole | property | `import("react-native").AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -6842,7 +7012,7 @@ Source: `src/types/surface.ts:6:1`
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pointerEvents | property | `"none" \| "box-none" \| "box-only" \| "auto" \| undefined` | no |  |
+| pointerEvents | property | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no |  |
 | position | property | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no |  |
 | pr | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pt | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -6851,7 +7021,8 @@ Source: `src/types/surface.ts:6:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -6887,8 +7058,8 @@ Source: `src/types/switch.ts:5:1`
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -6940,6 +7111,7 @@ Source: `src/types/switch.ts:5:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -7147,8 +7319,8 @@ Source: `src/types/tabs.ts:19:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -7191,7 +7363,7 @@ Source: `src/types/tabs.ts:19:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -7238,8 +7410,8 @@ Source: `src/types/tabs.ts:10:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -7284,7 +7456,7 @@ Source: `src/types/tabs.ts:10:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -7464,10 +7636,10 @@ Source: `src/types/temporal.ts:90:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| channel | property | `"email" \| "push" \| "display" \| undefined` | no |  |
+| channel | property | `"email" \| "display" \| "push" \| undefined` | no |  |
 | id | property | `string` | yes |  |
 | offset | property | `string` | yes |  |
-| reference | property | `"start" \| "end"` | yes |  |
+| reference | property | `"end" \| "start"` | yes |  |
 
 ## TemporalTimedEvent
 
@@ -7521,7 +7693,7 @@ Source: `src/types/temporal.ts:75:1`
 
 Kind: `value`
 Module: `src/features/typography/adapters/inbound/Text.tsx`
-Source: `src/features/typography/adapters/inbound/Text.tsx:19:14`
+Source: `src/features/typography/adapters/inbound/Text.tsx:20:14`
 
 Structured copy primitive for theme-aware app text.
 
@@ -7532,19 +7704,19 @@ consumers do not need to import lower-level Surface typography directly.
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:20:1`
+Source: `src/types/text.ts:21:1`
 
 ## TextColor
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:15:1`
+Source: `src/types/text.ts:16:1`
 
 ## TextEmphasis
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:16:1`
+Source: `src/types/text.ts:17:1`
 
 ## TextInput
 
@@ -7580,7 +7752,7 @@ Source: `src/types/text-input.ts:6:1`
 
 Kind: `type`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:22:1`
+Source: `src/types/text.ts:23:1`
 
 ### Members
 
@@ -7589,7 +7761,7 @@ Source: `src/types/text.ts:22:1`
 | accessibilityHint | property | `string \| undefined` | no |  |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLiveRegion | property | `"none" \| "polite" \| "assertive" \| undefined` | no |  |
-| accessibilityRole | property | `AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | align | property | `Responsive<TextAlign> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | color | property | `Responsive<"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger"> \| undefined` | no |  |
@@ -7603,7 +7775,8 @@ Source: `src/types/text.ts:22:1`
 | nativeID | property | `string \| undefined` | no |  |
 | numberOfLines | property | `number \| undefined` | no |  |
 | selectable | property | `boolean \| undefined` | no |  |
-| style | property | `StyleProp<TextStyle>` | no |  |
+| selectionDecoration | property | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no |  |
+| style | property | `StyleProp<TextStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | text | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -7614,13 +7787,13 @@ Source: `src/types/text.ts:22:1`
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:13:1`
+Source: `src/types/text.ts:14:1`
 
 ## TextWeight
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:18:1`
+Source: `src/types/text.ts:19:1`
 
 ## ThemeEditorAdapter
 
@@ -7764,7 +7937,7 @@ Composes a responsive, virtualized tile presentation over the generic GridView r
 
 Kind: `type`
 Module: `src/types/grid-view.ts`
-Source: `src/types/grid-view.ts:46:1`
+Source: `src/types/grid-view.ts:64:1`
 
 ### Members
 
@@ -7776,7 +7949,7 @@ Source: `src/types/grid-view.ts:46:1`
 
 Kind: `type`
 Module: `src/types/grid-view.ts`
-Source: `src/types/grid-view.ts:51:1`
+Source: `src/types/grid-view.ts:69:1`
 
 ### Members
 
@@ -7809,13 +7982,14 @@ Source: `src/types/grid-view.ts:51:1`
 
 Kind: `function`
 Module: `src/features/time-grid/adapters/inbound/TimeGrid.tsx`
-Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:12:1`
+Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:17:1`
 
 Presents virtualized variable-height interval lanes through ZORA's shared GridView renderer.
 
 ### Signatures
 
 - `({
+  contentHeight: requestedContentHeight,
   contentWidth,
   focusedIntervalId,
   height,
@@ -7826,16 +8000,20 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   onIntervalPress,
   onViewportChange,
   onVisibleIntervalIdsChange,
+  orientation = 'horizontal',
   overscanPixels,
   renderInterval,
   renderLaneLabel,
+  renderWorldLayer,
   revealPaddingPixels,
   selectedIntervalIds = [],
   testID,
+  viewportControls,
   width,
   zoom,
 }: TimeGridProps) => React.JSX.Element`
   - {
+  contentHeight: requestedContentHeight,
   contentWidth,
   focusedIntervalId,
   height,
@@ -7846,12 +8024,15 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   onIntervalPress,
   onViewportChange,
   onVisibleIntervalIdsChange,
+  orientation = 'horizontal',
   overscanPixels,
   renderInterval,
   renderLaneLabel,
+  renderWorldLayer,
   revealPaddingPixels,
   selectedIntervalIds = [],
   testID,
+  viewportControls,
   width,
   zoom,
 }: `TimeGridProps`
@@ -7861,24 +8042,25 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
 
 Kind: `unknown`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:10:1`
+Source: `src/types/time-grid.ts:11:1`
 
 ## TimeGridLane
 
 Kind: `unknown`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:7:1`
+Source: `src/types/time-grid.ts:8:1`
 
 ## TimeGridProps
 
 Kind: `type`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:16:1`
+Source: `src/types/time-grid.ts:17:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| contentHeight | property | `number \| undefined` | no |  |
 | contentWidth | property | `number` | yes |  |
 | focusedIntervalId | property | `string \| undefined` | no |  |
 | height | property | `number` | yes |  |
@@ -7891,13 +8073,16 @@ Source: `src/types/time-grid.ts:16:1`
 | onIntervalPress | property | `((interval: TimeGridInterval) => void) \| undefined` | no |  |
 | onViewportChange | property | `((viewport: GridViewport) => void) \| undefined` | no |  |
 | onVisibleIntervalIdsChange | property | `((ids: readonly string[]) => void) \| undefined` | no |  |
+| orientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
 | overscanPixels | property | `number \| undefined` | no |  |
 | renderInterval | property | `(interval: TimeGridInterval, selected: boolean) => React.ReactNode` | yes |  |
 | renderLaneLabel | property | `((lane: TimeGridLane) => React.ReactNode) \| undefined` | no |  |
+| renderWorldLayer | property | `((layer: GridWorldLayerContext) => React.ReactNode) \| undefined` | no |  |
 | revealPaddingPixels | property | `number \| undefined` | no |  |
 | selectedIntervalIds | property | `readonly string[] \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+| viewportControls | property | `"visible" \| "hidden" \| undefined` | no |  |
 | width | property | `number` | yes |  |
 | zoom | property | `number \| undefined` | no |  |
 
@@ -8366,7 +8551,7 @@ Accesses selection state provided by `SelectionProvider`.
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:21:1`
+Source: `src/types/selection.ts:22:1`
 
 ### Members
 
@@ -8569,11 +8754,11 @@ Source: `src/types/layout.ts:13:1`
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
-| accessibilityRole | property | `import("react-native").AccessibilityRole \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"stretch" \| "center" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"auto" \| import("react-native").FlexAlignType \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -8609,7 +8794,7 @@ Source: `src/types/layout.ts:13:1`
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pointerEvents | property | `"none" \| "box-none" \| "box-only" \| "auto" \| undefined` | no |  |
+| pointerEvents | property | `"none" \| "auto" \| "box-none" \| "box-only" \| undefined` | no |  |
 | position | property | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no |  |
 | pr | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pt | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -8618,7 +8803,8 @@ Source: `src/types/layout.ts:13:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle>` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
@@ -8644,7 +8830,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:248:14`
+Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:250:14`
 
 The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
 
@@ -8664,7 +8850,7 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:122:14`
+Source: `src/features/registry/componentMeta.ts:123:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
@@ -8702,7 +8888,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:175:14`
+Source: `src/constants/authoring.ts:179:14`
 
 ## ZoraBaseProps
 
@@ -8724,13 +8910,13 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:538:1`
+Source: `src/features/registry/bindableComponentMeta.ts:547:1`
 
 ## ZoraColor
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:90:1`
+Source: `src/types/theme.ts:42:1`
 
 ## ZoraComponentBlueprint
 
@@ -8923,8 +9109,8 @@ Source: `src/types/authoring.ts:74:1`
 ## ZoraComputedTheme
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:80:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:61:1`
 
 ### Members
 
@@ -8939,8 +9125,8 @@ Source: `src/types/theme.ts:80:1`
 ## ZoraComputedThemeMode
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:71:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:53:1`
 
 ### Members
 
@@ -8963,13 +9149,13 @@ Source: `src/features/theme/zoraDefaultTheme.ts:3:14`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:91:1`
+Source: `src/types/theme.ts:43:1`
 
 ## ZoraPaletteColor
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:88:1`
+Source: `src/types/theme.ts:40:1`
 
 ## ZoraProvider
 
@@ -9023,13 +9209,13 @@ Source: `src/types/provider.ts:9:1`
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:89:1`
+Source: `src/types/theme.ts:41:1`
 
 ## ZoraTheme
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:23:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:15:1`
 
 ### Members
 
@@ -9044,8 +9230,8 @@ Source: `src/types/theme.ts:23:1`
 ## ZoraThemeCompilationDiagnostic
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:54:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:39:1`
 
 ### Members
 
@@ -9060,14 +9246,14 @@ Source: `src/types/theme.ts:54:1`
 ## ZoraThemeCompilationDiagnosticCode
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:51:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:37:1`
 
 ## ZoraThemeCompilationOptions
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:42:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:30:1`
 
 ### Members
 
@@ -9078,20 +9264,20 @@ Source: `src/types/theme.ts:42:1`
 ## ZoraThemeId
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:19:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:13:1`
 
 ## ZoraThemeMode
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:21:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:14:1`
 
 ## ZoraThemeProvenanceEntry
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:64:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:47:1`
 
 ### Members
 
@@ -9214,8 +9400,8 @@ Source: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx:11:1`
 ## ZoraThemeSelectionResult
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:46:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:33:1`
 
 ### Members
 
@@ -9227,8 +9413,8 @@ Source: `src/types/theme.ts:46:1`
 ## ZoraThemeSelectionTarget
 
 Kind: `type`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:34:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:23:1`
 
 ### Members
 
@@ -9243,8 +9429,8 @@ Source: `src/types/theme.ts:34:1`
 ## ZoraThemeSwatchRole
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:31:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:22:1`
 
 ## ZoraThemeTokenFamily
 
@@ -9255,8 +9441,8 @@ Source: `src/types/theme-recipe.ts:1:1`
 ## ZoraThemeValueOrigin
 
 Kind: `unknown`
-Module: `src/types/theme.ts`
-Source: `src/types/theme.ts:62:1`
+Module: `src/types/themeNode.ts`
+Source: `src/types/themeNode.ts:46:1`
 
 ## ZoraToastCapability
 
