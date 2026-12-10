@@ -11,6 +11,14 @@ import { Divider, View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Text } from '../../../typography/public';
 
+/***
+ * Declarative label/value list for presenting aligned details such as profile or company basics.
+ *
+ * Each entry pairs a label with a value and an optional icon. Entries can be separated by dividers and
+ * stack on narrow screens while aligning into columns on wider ones.
+ */
+export const DescriptionList = withZoraThemeScope(DescriptionListInner);
+
 const INLINE_LABEL_WIDTH = 180;
 
 /*** Resolve the row direction of one entry for the requested layout. */
@@ -75,11 +83,3 @@ function DescriptionListInner({
 
   return <View testID={testID}>{items.map(renderItem)}</View>;
 }
-
-/***
- * Declarative label/value list for presenting aligned details such as profile or company basics.
- *
- * Each entry pairs a label with a value and an optional icon. Entries can be separated by dividers and
- * stack on narrow screens while aligning into columns on wider ones.
- */
-export const DescriptionList = withZoraThemeScope(DescriptionListInner);
