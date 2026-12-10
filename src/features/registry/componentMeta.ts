@@ -35,6 +35,7 @@ import { collectionEditorMeta } from '../collection-editor/meta';
 import { contentRailMeta } from '../content-rail/contentRailMeta';
 import { dataTableMeta } from '../data-table/dataTableMeta';
 import { datePickerMeta } from '../date-picker/datePickerMeta';
+import { descriptionListMeta } from '../description-list/meta';
 import { dialogMeta } from '../dialog/dialogMeta';
 import { emptyStateMeta } from '../empty-state/emptyStateMeta';
 import { explorerMeta, fileExplorerMeta, mediaExplorerMeta } from '../explorer/meta';
@@ -242,6 +243,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   SpatialGrid: spatialGridMeta,
   SelectionProvider: selectionProviderMeta,
   PaletteItem: paletteItemMeta,
+  DescriptionList: descriptionListMeta,
   Timeline: timelineMeta,
   CardBack: cardBackMeta,
   CardHand: cardHandMeta,

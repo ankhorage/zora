@@ -190,6 +190,14 @@ export {
   type DatePickerProps,
   type DatePickerValue,
 } from './features/date-picker/public';
+export type {
+  DescriptionListItem,
+  DescriptionListLayout,
+  DescriptionListManifestItem,
+  DescriptionListManifestProps,
+  DescriptionListProps,
+} from './features/description-list/public';
+export { DescriptionList } from './features/description-list/public';
 export { Dialog, type DialogProps } from './features/dialog/public';
 export {
   EmptyState,

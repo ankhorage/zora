@@ -31,6 +31,7 @@ import {
   Switch,
   Text,
   TextInput,
+  DescriptionList,
   Timeline,
   TreeView,
   type UploadAsset,
@@ -417,6 +418,26 @@ export function PatternsPage() {
             <SelectionScenario />
           </SelectionProvider>
         </Card>
+      </ScreenSection>
+
+      <ScreenSection title="Scenario: DescriptionList">
+        <DescriptionList
+          items={[
+            {
+              id: 'name',
+              label: 'Company',
+              value: 'Acme Holdings',
+              icon: { name: 'business-outline' },
+            },
+            {
+              id: 'industry',
+              label: 'Industry',
+              value: 'Logistics',
+              icon: { name: 'cube-outline' },
+            },
+            { id: 'founded', label: 'Founded', value: '2014' },
+          ]}
+        />
       </ScreenSection>
 
       <ScreenSection title="Scenario: Timeline">
