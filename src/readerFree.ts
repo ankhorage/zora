@@ -66,6 +66,12 @@ export {
   Breadcrumbs,
   type BreadcrumbsProps,
 } from './features/breadcrumbs/public';
+export type {
+  ActionGroupAction,
+  ActionGroupIconAction,
+  ActionGroupPresentation,
+  ActionGroupProps,
+} from './features/button/public';
 export type { ButtonProps } from './features/button/public';
 export type {
   ButtonGroupAlign,
@@ -73,6 +79,7 @@ export type {
   ButtonGroupProps,
 } from './features/button/public';
 export type { IconButtonProps } from './features/button/public';
+export { ActionGroup } from './features/button/public';
 export { Button } from './features/button/public';
 export { ButtonGroup } from './features/button/public';
 export { IconButton } from './features/button/public';
@@ -190,6 +197,14 @@ export {
   type DatePickerProps,
   type DatePickerValue,
 } from './features/date-picker/public';
+export type {
+  DescriptionListItem,
+  DescriptionListLayout,
+  DescriptionListManifestItem,
+  DescriptionListManifestProps,
+  DescriptionListProps,
+} from './features/description-list/public';
+export { DescriptionList } from './features/description-list/public';
 export { Dialog, type DialogProps } from './features/dialog/public';
 export {
   EmptyState,
@@ -565,7 +580,12 @@ export type {
   ToastStatus,
 } from './features/toast/public';
 export { Toast, ToastProvider, useToast } from './features/toast/public';
-export { Toolbar, type ToolbarProps } from './features/toolbar/public';
+export {
+  Toolbar,
+  type ToolbarActionGroup,
+  type ToolbarOrientation,
+  type ToolbarProps,
+} from './features/toolbar/public';
 export type { TreeItemNode, TreeItemRenderProps, TreeViewProps } from './features/tree-view/public';
 export { TreeItem, TreeView } from './features/tree-view/public';
 export type {

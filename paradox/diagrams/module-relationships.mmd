@@ -158,6 +158,9 @@ graph LR
   module_src_features_date_picker_datePickerMeta_ts["src/features/date-picker/datePickerMeta.ts"]
   module_src_features_date_picker_public_ts["src/features/date-picker/public.ts"]
   module_src_features_date_picker_utils_localDate_ts["src/features/date-picker/utils/localDate.ts"]
+  module_src_features_description_list_adapters_inbound_DescriptionList_tsx["src/features/description-list/adapters/inbound/DescriptionList.tsx"]
+  module_src_features_description_list_meta_ts["src/features/description-list/meta.ts"]
+  module_src_features_description_list_public_ts["src/features/description-list/public.ts"]
   module_src_features_dialog_adapters_inbound_Dialog_tsx["src/features/dialog/adapters/inbound/Dialog.tsx"]
   module_src_features_dialog_dialogMeta_ts["src/features/dialog/dialogMeta.ts"]
   module_src_features_dialog_public_ts["src/features/dialog/public.ts"]
@@ -621,6 +624,7 @@ graph LR
   module_src_types_control_ts["src/types/control.ts"]
   module_src_types_data_table_ts["src/types/data-table.ts"]
   module_src_types_date_picker_ts["src/types/date-picker.ts"]
+  module_src_types_description_list_ts["src/types/description-list.ts"]
   module_src_types_dialog_ts["src/types/dialog.ts"]
   module_src_types_empty_state_ts["src/types/empty-state.ts"]
   module_src_types_explorer_ts["src/types/explorer.ts"]
@@ -1109,6 +1113,13 @@ graph LR
   module_src_features_date_picker_composition_DatePickerTrigger_tsx --> module_src_features_date_picker_utils_localDate_ts
   module_src_features_date_picker_composition_DatePickerTrigger_tsx --> module_src_types_date_picker_ts
   module_src_features_date_picker_datePickerMeta_ts --> module_src_types_authoring_ts
+  module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_icon_public_ts
+  module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_icon_utils_resolveIconSize_ts
+  module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_layout_public_ts
+  module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_typography_public_ts
+  module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_types_description_list_ts
+  module_src_features_description_list_meta_ts --> module_src_types_authoring_ts
   module_src_features_dialog_adapters_inbound_Dialog_tsx --> module_src_features_dialog_utils_resolveDialogWidth_ts
   module_src_features_dialog_adapters_inbound_Dialog_tsx --> module_src_features_gradient_adapters_inbound_GradientRendererContext_tsx
   module_src_features_dialog_adapters_inbound_Dialog_tsx --> module_src_features_layout_public_ts
@@ -1708,6 +1719,7 @@ graph LR
   module_src_features_registry_componentMeta_ts --> module_src_features_content_rail_contentRailMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_data_table_dataTableMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_date_picker_datePickerMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_description_list_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_dialog_dialogMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_empty_state_emptyStateMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_explorer_meta_ts
@@ -1817,6 +1829,7 @@ graph LR
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_content_rail_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_data_table_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_date_picker_public_ts
+  module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_description_list_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_dialog_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_empty_state_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_explorer_public_ts
@@ -2235,6 +2248,7 @@ graph LR
   module_src_types_data_table_ts --> module_src_types_popover_menu_ts
   module_src_types_data_table_ts --> module_src_types_text_ts
   module_src_types_date_picker_ts --> module_src_types_base_ts
+  module_src_types_description_list_ts --> module_src_types_base_ts
   module_src_types_dialog_ts --> module_src_types_base_ts
   module_src_types_dialog_ts --> module_src_types_layout_ts
   module_src_types_empty_state_ts --> module_src_types_base_ts

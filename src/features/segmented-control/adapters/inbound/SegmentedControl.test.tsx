@@ -160,6 +160,7 @@ test('disabled and passive controls never emit changes', () => {
   );
   press('b');
 
+  pressHandlers.clear();
   renderToStaticMarkup(
     <SegmentedControl
       interactionPolicy="passive"
@@ -170,6 +171,7 @@ test('disabled and passive controls never emit changes', () => {
   );
   press('b');
 
+  pressHandlers.clear();
   renderToStaticMarkup(
     <SegmentedControl
       items={[{ value: 'x', label: 'X', disabled: true, testID: 'x' }]}

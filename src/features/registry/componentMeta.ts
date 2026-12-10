@@ -17,6 +17,7 @@ import { avatarMeta } from '../avatar/avatarMeta';
 import { badgeMeta } from '../badge/badgeMeta';
 import { bottomSheetMeta } from '../bottom-sheet/bottomSheetMeta';
 import { breadcrumbsMeta } from '../breadcrumbs/breadcrumbsMeta';
+import { actionGroupMeta } from '../button/actionGroupMeta';
 import { buttonGroupMeta } from '../button/buttonGroupMeta';
 import { buttonMeta } from '../button/buttonMeta';
 import { iconButtonMeta } from '../button/iconButtonMeta';
@@ -35,6 +36,7 @@ import { collectionEditorMeta } from '../collection-editor/meta';
 import { contentRailMeta } from '../content-rail/contentRailMeta';
 import { dataTableMeta } from '../data-table/dataTableMeta';
 import { datePickerMeta } from '../date-picker/datePickerMeta';
+import { descriptionListMeta } from '../description-list/meta';
 import { dialogMeta } from '../dialog/dialogMeta';
 import { emptyStateMeta } from '../empty-state/emptyStateMeta';
 import { explorerMeta, fileExplorerMeta, mediaExplorerMeta } from '../explorer/meta';
@@ -138,6 +140,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Badge: badgeMeta,
   Breadcrumbs: breadcrumbsMeta,
   Button: buttonMeta,
+  ActionGroup: actionGroupMeta,
   ButtonGroup: buttonGroupMeta,
   Card: cardMeta,
   Calendar: calendarMeta,
@@ -244,6 +247,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   SpatialGrid: spatialGridMeta,
   SelectionProvider: selectionProviderMeta,
   PaletteItem: paletteItemMeta,
+  DescriptionList: descriptionListMeta,
   Timeline: timelineMeta,
   CardBack: cardBackMeta,
   CardHand: cardHandMeta,

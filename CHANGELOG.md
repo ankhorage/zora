@@ -1,5 +1,17 @@
 # Changelog
 
+## 28.14.0
+
+### Minor Changes
+
+- 6bebce4: Add the declarative `DescriptionList` pattern for aligned, responsive label/value entries with optional icons and dividers, including manifest authoring metadata.
+
+## 28.13.0
+
+### Minor Changes
+
+- 3feaed8: Expose the Timeline item `icon` marker through manifest props and authoring metadata.
+
 ## 28.12.5
 
 ### Patch Changes

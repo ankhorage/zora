@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.12.5",
+      "value": "v28.14.0",
       "color": "cb3837"
     },
     {
@@ -2258,6 +2258,44 @@
       "exports": [
         "formatLocalDate",
         "parseLocalDate"
+      ]
+    },
+    {
+      "path": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/icon/public.ts",
+        "src/features/icon/utils/resolveIconSize.ts",
+        "src/features/layout/public.ts",
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/typography/public.ts",
+        "src/types/description-list.ts"
+      ],
+      "exports": [
+        "DescriptionList"
+      ]
+    },
+    {
+      "path": "src/features/description-list/meta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "descriptionListMeta"
+      ]
+    },
+    {
+      "path": "src/features/description-list/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DescriptionList",
+        "DescriptionListItem",
+        "DescriptionListLayout",
+        "DescriptionListManifestItem",
+        "DescriptionListManifestProps",
+        "DescriptionListProps"
       ]
     },
     {
@@ -5493,6 +5531,7 @@
         "src/features/content-rail/contentRailMeta.ts",
         "src/features/data-table/dataTableMeta.ts",
         "src/features/date-picker/datePickerMeta.ts",
+        "src/features/description-list/meta.ts",
         "src/features/dialog/dialogMeta.ts",
         "src/features/empty-state/emptyStateMeta.ts",
         "src/features/explorer/meta.ts",
@@ -5711,6 +5750,7 @@
         "src/features/content-rail/public.ts",
         "src/features/data-table/public.ts",
         "src/features/date-picker/public.ts",
+        "src/features/description-list/public.ts",
         "src/features/dialog/public.ts",
         "src/features/empty-state/public.ts",
         "src/features/explorer/public.ts",
@@ -7755,6 +7795,12 @@
         "DatePickerProps",
         "DatePickerValue",
         "DEFAULT_OAUTH_PROVIDER_ICONS",
+        "DescriptionList",
+        "DescriptionListItem",
+        "DescriptionListLayout",
+        "DescriptionListManifestItem",
+        "DescriptionListManifestProps",
+        "DescriptionListProps",
         "Dialog",
         "DialogProps",
         "Divider",
@@ -8342,6 +8388,12 @@
         "DatePickerProps",
         "DatePickerValue",
         "DEFAULT_OAUTH_PROVIDER_ICONS",
+        "DescriptionList",
+        "DescriptionListItem",
+        "DescriptionListLayout",
+        "DescriptionListManifestItem",
+        "DescriptionListManifestProps",
+        "DescriptionListProps",
         "Dialog",
         "DialogProps",
         "Divider",
@@ -9196,6 +9248,20 @@
       "exports": [
         "DatePickerProps",
         "DatePickerValue"
+      ]
+    },
+    {
+      "path": "src/types/description-list.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/base.ts"
+      ],
+      "exports": [
+        "DescriptionListItem",
+        "DescriptionListLayout",
+        "DescriptionListManifestItem",
+        "DescriptionListManifestProps",
+        "DescriptionListProps"
       ]
     },
     {
@@ -20554,6 +20620,289 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DescriptionList",
+      "title": null,
+      "description": "Declarative label/value list for presenting aligned details such as profile or company basics.\n\nEach entry pairs a label with a value and an optional icon. Entries can be separated by dividers and\nstack on narrow screens while aligning into columns on wider ones.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "line": 20,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DescriptionListItem",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/description-list.ts",
+      "sourceLocation": {
+        "filePath": "src/types/description-list.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "icon",
+          "kind": "property",
+          "type": "IconSource | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DescriptionListLayout",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/description-list.ts",
+      "sourceLocation": {
+        "filePath": "src/types/description-list.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DescriptionListManifestItem",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/description-list.ts",
+      "sourceLocation": {
+        "filePath": "src/types/description-list.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "icon",
+          "kind": "property",
+          "type": "IconSource | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DescriptionListManifestProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/description-list.ts",
+      "sourceLocation": {
+        "filePath": "src/types/description-list.ts",
+        "line": 18,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "DescriptionListLayout",
+        "DescriptionListManifestItem"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "dividers",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "items",
+          "kind": "property",
+          "type": "readonly DescriptionListManifestItem[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "layout",
+          "kind": "property",
+          "type": "DescriptionListLayout | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DescriptionListProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/description-list.ts",
+      "sourceLocation": {
+        "filePath": "src/types/description-list.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "DescriptionListItem",
+        "DescriptionListLayout",
+        "ZoraThemeMode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "dividers",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "kind": "property",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "items",
+          "kind": "property",
+          "type": "readonly DescriptionListItem[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "layout",
+          "kind": "property",
+          "type": "DescriptionListLayout | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -44211,7 +44560,7 @@
       "modulePath": "src/types/timeline.ts",
       "sourceLocation": {
         "filePath": "src/types/timeline.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -44317,6 +44666,13 @@
           "description": null
         },
         {
+          "name": "icon",
+          "kind": "property",
+          "type": "import(\"@ankhorage/surface\").FontIconSource | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "id",
           "kind": "property",
           "type": "string",
@@ -44372,7 +44728,7 @@
       "modulePath": "src/types/timeline.ts",
       "sourceLocation": {
         "filePath": "src/types/timeline.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -44411,7 +44767,7 @@
       "modulePath": "src/types/timeline.ts",
       "sourceLocation": {
         "filePath": "src/types/timeline.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -47084,7 +47440,7 @@
       "modulePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
-        "line": 250,
+        "line": 252,
         "column": 14
       },
       "exportPaths": [
@@ -47150,7 +47506,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 123,
+        "line": 124,
         "column": 14
       },
       "exportPaths": [
@@ -47282,7 +47638,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 179,
+        "line": 181,
         "column": 14
       },
       "exportPaths": [
@@ -56206,6 +56562,72 @@
           "name": "value",
           "type": "DatePickerValue",
           "required": true,
+          "description": null
+        }
+      ]
+    },
+    {
+      "name": "DescriptionList",
+      "description": "Declarative label/value list for presenting aligned details such as profile or company basics.\n\nEach entry pairs a label with a value and an optional icon. Entries can be separated by dividers and\nstack on narrow screens while aligning into columns on wider ones.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "line": 20,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "dividers",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "items",
+          "type": "readonly DescriptionListItem[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "layout",
+          "type": "DescriptionListLayout | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "string | undefined",
+          "required": false,
           "description": null
         }
       ]
@@ -75156,6 +75578,61 @@
       }
     },
     {
+      "name": "resolveDirection",
+      "description": "Resolve the row direction of one entry for the requested layout.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLabelWidth",
+      "description": "Resolve the label column width so values align across entries when laid out inline.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderContent",
+      "description": "Wrap plain text content in ZORA typography and leave rich nodes untouched.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "DescriptionListInner",
+      "description": "Render the label/value entries with optional icons and dividers between them.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderItem",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "line": 59,
+        "column": 9
+      }
+    },
+    {
       "name": "DialogInner",
       "description": "Connects dialog chrome and slots to the generic modal overlay.",
       "see": [],
@@ -82972,6 +83449,11 @@
       },
       {
         "fromPath": "src/readerFree.ts",
+        "toPath": "src/features/description-list/public.ts",
+        "sourcePath": "src/readerFree.ts"
+      },
+      {
+        "fromPath": "src/readerFree.ts",
         "toPath": "src/features/dialog/public.ts",
         "sourcePath": "src/readerFree.ts"
       },
@@ -83484,6 +83966,11 @@
         "fromPath": "src/types/date-picker.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/date-picker.ts"
+      },
+      {
+        "fromPath": "src/types/description-list.ts",
+        "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/description-list.ts"
       },
       {
         "fromPath": "src/types/dialog.ts",
@@ -84956,6 +85443,21 @@
         "sourcePath": "src/features/date-picker/public.ts"
       },
       {
+        "fromPath": "src/features/description-list/meta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/description-list/meta.ts"
+      },
+      {
+        "fromPath": "src/features/description-list/public.ts",
+        "toPath": "src/types/description-list.ts",
+        "sourcePath": "src/features/description-list/public.ts"
+      },
+      {
+        "fromPath": "src/features/description-list/public.ts",
+        "toPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "sourcePath": "src/features/description-list/public.ts"
+      },
+      {
         "fromPath": "src/features/dialog/dialogMeta.ts",
         "toPath": "src/constants/authoring.ts",
         "sourcePath": "src/features/dialog/dialogMeta.ts"
@@ -85917,6 +86419,11 @@
       },
       {
         "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/description-list/meta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/dialog/dialogMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
@@ -86513,6 +87020,11 @@
       {
         "fromPath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/date-picker/public.ts",
+        "sourcePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
+        "toPath": "src/features/description-list/public.ts",
         "sourcePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts"
       },
       {
@@ -89579,6 +90091,36 @@
         "fromPath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx",
         "toPath": "src/features/date-picker/utils/localDate.ts",
         "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx"
+      },
+      {
+        "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "toPath": "src/types/description-list.ts",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "toPath": "src/features/icon/public.ts",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "toPath": "src/features/icon/utils/resolveIconSize.ts",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
       },
       {
         "fromPath": "src/features/dialog/adapters/inbound/Dialog.tsx",
@@ -97478,6 +98020,36 @@
         "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx"
       },
       {
+        "fromSymbol": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromSymbol": "renderItem",
+        "toSymbol": "resolveDirection",
+        "callExpression": "resolveDirection",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromSymbol": "renderItem",
+        "toSymbol": "resolveLabelWidth",
+        "callExpression": "resolveLabelWidth",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromSymbol": "renderItem",
+        "toSymbol": "resolveIconSize",
+        "callExpression": "resolveIconSize",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromSymbol": "renderItem",
+        "toSymbol": "renderContent",
+        "callExpression": "renderContent",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
         "fromSymbol": "src/features/dialog/adapters/inbound/Dialog.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
@@ -105177,6 +105749,56 @@
         "sourcePath": "src/types/date-picker.ts"
       },
       {
+        "fromSymbol": "DescriptionListItem",
+        "toType": "IconSource",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
+        "fromSymbol": "DescriptionListItem",
+        "toType": "React",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
+        "fromSymbol": "DescriptionListItem",
+        "toType": "ReactNode",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
+        "fromSymbol": "DescriptionListManifestItem",
+        "toType": "IconSource",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
+        "fromSymbol": "DescriptionListManifestProps",
+        "toType": "DescriptionListLayout",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
+        "fromSymbol": "DescriptionListManifestProps",
+        "toType": "DescriptionListManifestItem",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
+        "fromSymbol": "DescriptionListProps",
+        "toType": "DescriptionListItem",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
+        "fromSymbol": "DescriptionListProps",
+        "toType": "DescriptionListLayout",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
+        "fromSymbol": "DescriptionListProps",
+        "toType": "InteractionPolicy",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
+        "fromSymbol": "DescriptionListProps",
+        "toType": "ZoraThemeMode",
+        "sourcePath": "src/types/description-list.ts"
+      },
+      {
         "fromSymbol": "DialogProps",
         "toType": "InteractionPolicy",
         "sourcePath": "src/types/dialog.ts"
@@ -108469,6 +109091,11 @@
       {
         "fromSymbol": "TimelineItem",
         "toType": "UploadAsset",
+        "sourcePath": "src/types/timeline.ts"
+      },
+      {
+        "fromSymbol": "TimelineManifestItem",
+        "toType": "FontIconSource",
         "sourcePath": "src/types/timeline.ts"
       },
       {

@@ -306,6 +306,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'TabletopTable',
       'PokerTrainingTable',
       'Timeline',
+      'DescriptionList',
       'Link',
       'Video',
     ]);
@@ -328,6 +329,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'BottomSheet',
       'KeyboardAvoidingView',
       'Field',
+      'ActionGroup',
       'ButtonGroup',
       'Screen',
       'ScreenSection',
@@ -505,6 +507,22 @@ describe('ZORA_COMPONENT_META invariants', () => {
     expect(ZORA_COMPONENT_META.ThemeModeToggle.blueprint?.defaultProps).toEqual({ size: 'm' });
   });
 
+  test('DescriptionList is a direct manifest leaf with portable label/value entries', () => {
+    const descriptionList = ZORA_COMPONENT_META.DescriptionList;
+
+    expect(descriptionList.directManifestNode).toBe(true);
+    expect(descriptionList.allowedChildren).toEqual([]);
+    expect(descriptionList.blueprint?.defaultProps).toEqual({ items: [] });
+    expect(descriptionList.props.items?.itemSchema?.map((field) => field.key)).toEqual([
+      'id',
+      'label',
+      'value',
+      'icon',
+    ]);
+    expect(descriptionList.props.layout?.enum).toEqual(['responsive', 'stacked', 'inline']);
+    expect(descriptionList.props.dividers?.default).toBe(true);
+  });
+
   test('Timeline is a direct manifest leaf with portable dated marker items', () => {
     const timeline = ZORA_COMPONENT_META.Timeline;
 
@@ -528,6 +546,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
           enum: ZORA_COLORS,
         },
       },
+      { key: 'icon', schema: { type: 'object', category: 'Content', label: 'Icon marker' } },
       {
         key: 'marker',
         schema: {

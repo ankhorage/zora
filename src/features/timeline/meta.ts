@@ -4,7 +4,8 @@ import { ZORA_COLORS } from '../theme/colorModel';
 export const timelineMeta = {
   name: 'Timeline',
   category: 'pattern',
-  description: 'Displays an ordered sequence of dated events with accessible image markers.',
+  description:
+    'Displays an ordered sequence of dated events with accessible icon or image markers.',
   directManifestNode: true,
   allowedChildren: [],
   blueprint: { label: 'Timeline', defaultProps: { items: [] } },
@@ -29,6 +30,10 @@ export const timelineMeta = {
             label: 'Status',
             enum: ZORA_COLORS,
           },
+        },
+        {
+          key: 'icon',
+          schema: { type: 'object', category: 'Content', label: 'Icon marker' },
         },
         {
           key: 'marker',

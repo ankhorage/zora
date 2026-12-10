@@ -2,6 +2,7 @@ import { createKnipConfig } from '@ankhorage/devtools/knip';
 
 export default createKnipConfig({
   entry: [
+    'eslint.config.mjs',
     'scripts/scaffold-zora-example-app.ts',
     'scripts/utils/createExpoNativeCommand.test.ts',
     'scripts/utils/verifyExpoMetroBundle.test.ts',

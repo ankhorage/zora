@@ -20,7 +20,7 @@ import { Avatar, AvatarGroup } from '../avatar/public';
 import { Badge } from '../badge/public';
 import { BottomSheet } from '../bottom-sheet/public';
 import { Breadcrumbs } from '../breadcrumbs/public';
-import { Button, ButtonGroup, IconButton } from '../button/public';
+import { ActionGroup, Button, ButtonGroup, IconButton } from '../button/public';
 import { Calendar } from '../calendar/public';
 import { Card, MediaCard, MetricCard, PostCard, ProductCard } from '../card/public';
 import { ChatListItem, MessageBubble } from '../chat/public';
@@ -30,6 +30,7 @@ import { CollectionEditor } from '../collection-editor/public';
 import { ContentRail } from '../content-rail/public';
 import { DataTable } from '../data-table/public';
 import { DatePicker } from '../date-picker/public';
+import { DescriptionList } from '../description-list/public';
 import { Dialog } from '../dialog/public';
 import { EmptyState } from '../empty-state/public';
 import { Explorer, FileExplorer, MediaExplorer } from '../explorer/public';
@@ -121,6 +122,7 @@ type _RegistryInteractionPolicyCheck = _AssertTrue<
 const _ZORA_BASE_COMPONENT_REGISTRY = {
   Accordion,
   AccordionItem,
+  ActionGroup,
   ActivityIndicator,
   Audio,
   AppBar,
@@ -243,6 +245,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   PlayingCard,
   TabletopTable,
   PokerTrainingTable,
+  DescriptionList,
   Timeline,
   TreeItem,
   TreeView,
