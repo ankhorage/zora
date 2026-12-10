@@ -302,7 +302,7 @@ function CarouselLayer({
         Animated.timing(opacity, {
           toValue: active ? 1 : 0,
           duration: Math.max(0, active ? enterDurationMs : exitDurationMs),
-          easing: Easing.linear,
+          easing: (value) => Easing.linear(value),
           useNativeDriver: true,
         }),
       ]).start(({ finished }) => {
