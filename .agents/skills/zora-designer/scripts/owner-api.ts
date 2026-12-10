@@ -321,7 +321,7 @@ function resolveRegionNode(
   componentMeta: Record<string, ComponentMetadata | undefined>,
 ) {
   const component = typeof region.component === 'string' ? region.component : null;
-  const meta = component === null ? null : componentMeta[component];
+  const meta = component === null ? null : new Map(Object.entries(componentMeta)).get(component);
   if (meta && meta.directManifestNode && meta.manifestPolicy?.kind !== 'unresolved-element') {
     const props = assertSupportedProps(region.props ?? {}, meta, region.id);
     return {
@@ -416,17 +416,17 @@ function assertSupportedThemeRecipes(
     ['components', 'component'],
     ['patterns', 'pattern'],
   ]) {
-    const overrides = recipes[group];
+    const overrides = new Map(Object.entries(recipes)).get(group);
     if (overrides === undefined) continue;
     assertRecord(overrides, `theme.recipes.${group}`);
     for (const [recipeName, fields] of Object.entries(overrides)) {
-      const meta = recipeMeta[recipeName];
+      const meta = new Map(Object.entries(recipeMeta)).get(recipeName);
       if (meta?.kind !== kind) {
         throw new Error(`Unknown ZORA ${kind} theme recipe: ${recipeName}.`);
       }
       assertRecord(fields, `theme recipe ${recipeName}`);
       for (const [fieldName, value] of Object.entries(fields)) {
-        const fieldMeta = meta.fields[fieldName];
+        const fieldMeta = new Map(Object.entries(meta.fields)).get(fieldName);
         if (fieldMeta === undefined) {
           throw new Error(`Unsupported ZORA theme recipe value: ${recipeName}.${fieldName}.`);
         }
@@ -541,7 +541,9 @@ function resolvePublicExportPath(
       ? '.'
       : `./${specifier.slice(requirement.packageName.length + 1)}`;
   const exportsField = packageManifest.exports;
-  const rawExport = isRecord(exportsField) ? exportsField[exportKey] : null;
+  const rawExport = isRecord(exportsField)
+    ? new Map(Object.entries(exportsField)).get(exportKey)
+    : null;
   const exportTarget = selectImportExportTarget(rawExport);
   if (!exportTarget?.startsWith('./')) {
     throw ownerError(requirement, `does not expose the import target for ${specifier}`);
@@ -554,7 +556,8 @@ function selectImportExportTarget(rawExport: unknown): string | null {
   if (typeof rawExport === 'string') return rawExport;
   if (!isRecord(rawExport)) return null;
   for (const condition of ['import', 'default', 'bun', 'browser', 'react-native']) {
-    if (typeof rawExport[condition] === 'string') return rawExport[condition];
+    const target = new Map(Object.entries(rawExport)).get(condition);
+    if (typeof target === 'string') return target;
   }
   return null;
 }
@@ -570,13 +573,13 @@ function ownerError(requirement: OwnerRequirement, detail: string, cause?: unkno
 
 /*** Compare stable semantic versions needed by the released public API gates. */
 function compareVersions(left: string, right: string): number {
-  const leftParts = parseVersion(left);
-  const rightParts = parseVersion(right);
-  for (let index = 0; index < 3; index += 1) {
-    const difference = leftParts[index] - rightParts[index];
-    if (difference !== 0) return difference;
-  }
-  return 0;
+  const [leftMajor, leftMinor, leftPatch] = parseVersion(left);
+  const [rightMajor, rightMinor, rightPatch] = parseVersion(right);
+  return (
+    [leftMajor - rightMajor, leftMinor - rightMinor, leftPatch - rightPatch].find(
+      (difference) => difference !== 0,
+    ) ?? 0
+  );
 }
 
 /*** Parse the numeric major, minor, and patch tuple from a semantic version. */
@@ -589,13 +592,13 @@ function parseVersion(version: string): [number, number, number] {
 /*** Read and validate the screen tree boundary supplied by portable JSON input. */
 function readManifestScreens(value: unknown): Record<string, ManifestScreen | undefined> {
   assertRecord(value, 'screens');
-  const screens: Record<string, ManifestScreen> = {};
-  for (const [screenId, screen] of Object.entries(value)) {
-    assertRecord(screen, `screen "${screenId}"`);
-    assertManifestNode(screen.root, `screen "${screenId}" root`);
-    screens[screenId] = { ...screen, root: screen.root };
-  }
-  return screens;
+  return Object.fromEntries<ManifestScreen>(
+    Object.entries(value).map(([screenId, screen]) => {
+      assertRecord(screen, `screen "${screenId}"`);
+      assertManifestNode(screen.root, `screen "${screenId}" root`);
+      return [screenId, { ...screen, root: screen.root }];
+    }),
+  );
 }
 
 /*** Validate one manifest node recursively before region insertion. */
@@ -645,7 +648,7 @@ function assertTemplatesApi(value: Record<string, unknown>): asserts value is Te
     'resolveCategoryDesignPreset',
     'validateTemplateManifest',
   ]) {
-    if (typeof value[exportName] !== 'function') {
+    if (typeof new Map(Object.entries(value)).get(exportName) !== 'function') {
       throw new Error(`${exportName} must be a function.`);
     }
   }

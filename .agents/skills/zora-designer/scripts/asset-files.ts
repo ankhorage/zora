@@ -39,7 +39,7 @@ export function assertImageContent(bytes: Buffer, contentType: string): void {
       /<\/svg>\s*$/u.test(text) &&
       !/<(?:image|script|foreignObject)\b|<!DOCTYPE|data:image|\b(?:href|onload)\s*=/iu.test(text),
   };
-  if (signatures[contentType] !== true) {
+  if (new Map(Object.entries(signatures)).get(contentType) !== true) {
     throw new Error(`Asset bytes do not match a supported standalone image: ${contentType}`);
   }
 }
