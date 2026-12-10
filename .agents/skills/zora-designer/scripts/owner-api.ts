@@ -4,6 +4,11 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join, parse, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { assertNonEmptyString } from './utils/assertNonEmptyString.ts';
+import { assertRecord } from './utils/assertRecord.ts';
+import { isRecord } from './utils/isRecord.ts';
+import { runSkillCli } from './utils/runSkillCli.ts';
+
 interface OwnerRequirement {
   exports: readonly string[];
   minimumVersion: string;
@@ -732,25 +737,6 @@ function assertRecordArray(
   value.forEach((entry, index) => assertRecord(entry, `${label}[${index}]`));
 }
 
-/*** Require an object-shaped input value. */
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    throw new Error(`${label} must be an object.`);
-  }
-}
-
-/*** Narrow unknown package export metadata to a record. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/*** Require a non-empty string input field. */
-function assertNonEmptyString(value: unknown, label: string): asserts value is string {
-  if (typeof value !== 'string' || value.trim() === '') {
-    throw new Error(`${label} must be a non-empty string.`);
-  }
-}
-
 /*** Run the portable command-line interface when this file is executed directly. */
 async function main() {
   const [command, inputPath] = process.argv.slice(2);
@@ -766,9 +752,4 @@ async function main() {
   throw new Error('Usage: owner-api.ts inspect | owner-api.ts compose <input.json>');
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  main().catch((error) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  });
-}
+runSkillCli(import.meta.url, main);
