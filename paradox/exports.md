@@ -2580,6 +2580,87 @@ Kind: `value`
 Module: `src/features/auth/utils/oauthProviders.ts`
 Source: `src/features/auth/utils/oauthProviders.ts:3:14`
 
+## DescriptionList
+
+Kind: `value`
+Module: `src/features/description-list/adapters/inbound/DescriptionList.tsx`
+Source: `src/features/description-list/adapters/inbound/DescriptionList.tsx:20:14`
+
+Declarative label/value list for presenting aligned details such as profile or company basics.
+
+Each entry pairs a label with a value and an optional icon. Entries can be separated by dividers and
+stack on narrow screens while aligning into columns on wider ones.
+
+## DescriptionListItem
+
+Kind: `type`
+Module: `src/types/description-list.ts`
+Source: `src/types/description-list.ts:24:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| icon | property | `IconSource \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| label | property | `React.ReactNode` | yes |  |
+| testID | property | `string \| undefined` | no |  |
+| value | property | `React.ReactNode` | yes |  |
+
+## DescriptionListLayout
+
+Kind: `unknown`
+Module: `src/types/description-list.ts`
+Source: `src/types/description-list.ts:7:1`
+
+## DescriptionListManifestItem
+
+Kind: `type`
+Module: `src/types/description-list.ts`
+Source: `src/types/description-list.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| icon | property | `IconSource \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| label | property | `string` | yes |  |
+| value | property | `string` | yes |  |
+
+## DescriptionListManifestProps
+
+Kind: `type`
+Module: `src/types/description-list.ts`
+Source: `src/types/description-list.ts:18:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dividers | property | `boolean \| undefined` | no |  |
+| items | property | `readonly DescriptionListManifestItem[]` | yes |  |
+| layout | property | `DescriptionListLayout \| undefined` | no |  |
+
+## DescriptionListProps
+
+Kind: `type`
+Module: `src/types/description-list.ts`
+Source: `src/types/description-list.ts:32:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dividers | property | `boolean \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| items | property | `readonly DescriptionListItem[]` | yes |  |
+| layout | property | `DescriptionListLayout \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
 ## Dialog
 
 Kind: `value`
@@ -8831,7 +8912,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:250:14`
+Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:252:14`
 
 The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
 
@@ -8851,7 +8932,7 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:123:14`
+Source: `src/features/registry/componentMeta.ts:124:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
@@ -8889,7 +8970,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:179:14`
+Source: `src/constants/authoring.ts:181:14`
 
 ## ZoraBaseProps
 

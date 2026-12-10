@@ -1487,6 +1487,28 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | value | `DatePickerValue` | yes | — |  |
 
+## DescriptionList
+
+Source: `src/features/description-list/adapters/inbound/DescriptionList.tsx:20:14`
+
+Declarative label/value list for presenting aligned details such as profile or company basics.
+
+Each entry pairs a label with a value and an optional icon. Entries can be separated by dividers and
+stack on narrow screens while aligning into columns on wider ones.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| dividers | `boolean \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| items | `readonly DescriptionListItem[]` | yes | — |  |
+| layout | `DescriptionListLayout \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+
 ## Dialog
 
 Source: `src/features/dialog/adapters/inbound/Dialog.tsx:16:14`
