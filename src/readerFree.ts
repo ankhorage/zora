@@ -439,6 +439,12 @@ export {
   type SectionHeaderProps,
 } from './features/section/public';
 export type {
+  SegmentedControlItem,
+  SegmentedControlPresentation,
+  SegmentedControlProps,
+} from './features/segmented-control/public';
+export { SegmentedControl } from './features/segmented-control/public';
+export type {
   CreateRuntimeAuthoringOverlayAdapterOptions,
   RuntimeAuthoringOverlayProps,
   SelectableItemProps,

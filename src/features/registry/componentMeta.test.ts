@@ -254,6 +254,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'Breadcrumbs',
       'Chip',
       'ChipGroup',
+      'SegmentedControl',
       'DataTable',
       'DatePicker',
       'Calendar',
