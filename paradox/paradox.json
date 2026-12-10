@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.12.5",
+      "value": "v28.13.0",
       "color": "cb3837"
     },
     {
@@ -44211,7 +44211,7 @@
       "modulePath": "src/types/timeline.ts",
       "sourceLocation": {
         "filePath": "src/types/timeline.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -44317,6 +44317,13 @@
           "description": null
         },
         {
+          "name": "icon",
+          "kind": "property",
+          "type": "import(\"@ankhorage/surface\").FontIconSource | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "id",
           "kind": "property",
           "type": "string",
@@ -44372,7 +44379,7 @@
       "modulePath": "src/types/timeline.ts",
       "sourceLocation": {
         "filePath": "src/types/timeline.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -44411,7 +44418,7 @@
       "modulePath": "src/types/timeline.ts",
       "sourceLocation": {
         "filePath": "src/types/timeline.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -108469,6 +108476,11 @@
       {
         "fromSymbol": "TimelineItem",
         "toType": "UploadAsset",
+        "sourcePath": "src/types/timeline.ts"
+      },
+      {
+        "fromSymbol": "TimelineManifestItem",
+        "toType": "FontIconSource",
         "sourcePath": "src/types/timeline.ts"
       },
       {

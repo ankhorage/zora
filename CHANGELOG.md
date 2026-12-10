@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.13.0
+
+### Minor Changes
+
+- 3feaed8: Expose the Timeline item `icon` marker through manifest props and authoring metadata.
+
 ## 28.12.5
 
 ### Patch Changes

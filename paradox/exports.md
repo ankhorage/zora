@@ -8098,7 +8098,7 @@ Timeline pattern for displaying a sequence of events.
 
 Kind: `type`
 Module: `src/types/timeline.ts`
-Source: `src/types/timeline.ts:26:1`
+Source: `src/types/timeline.ts:27:1`
 
 ### Members
 
@@ -8125,6 +8125,7 @@ Source: `src/types/timeline.ts:10:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | description | property | `string \| undefined` | no |  |
+| icon | property | `import("@ankhorage/surface").FontIconSource \| undefined` | no |  |
 | id | property | `string` | yes |  |
 | marker | property | `MediaAssetReference \| undefined` | no |  |
 | markerAlt | property | `string \| undefined` | no |  |
@@ -8136,7 +8137,7 @@ Source: `src/types/timeline.ts:10:1`
 
 Kind: `type`
 Module: `src/types/timeline.ts`
-Source: `src/types/timeline.ts:21:1`
+Source: `src/types/timeline.ts:22:1`
 
 ### Members
 
@@ -8149,7 +8150,7 @@ Source: `src/types/timeline.ts:21:1`
 
 Kind: `type`
 Module: `src/types/timeline.ts`
-Source: `src/types/timeline.ts:38:1`
+Source: `src/types/timeline.ts:39:1`
 
 ### Members
 
