@@ -2,17 +2,17 @@ import { expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-type PressProps = {
+interface PressProps {
   accessibilityRole?: string;
   accessibilityState?: { selected?: boolean; disabled?: boolean };
-  children?: React.ReactNode;
+  children?: string;
   icon?: { name: string };
   label?: string;
   leadingIcon?: { name: string };
   onPress?: () => void;
   testID?: string;
   variant?: string;
-};
+}
 
 const pressHandlers = new Map<string, () => void>();
 
@@ -36,7 +36,7 @@ function renderOption(kind: string, props: PressProps, text: string | undefined)
 
 await mock.module('../../../button/public', () => ({
   ActionGroup: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
-  Button: (props: PressProps) => renderOption('button', props, String(props.children)),
+  Button: (props: PressProps) => renderOption('button', props, props.children),
   IconButton: (props: PressProps) => renderOption('icon', props, props.label),
 }));
 
@@ -54,7 +54,7 @@ const items = [
 
 /*** Returns the rendered option markup for one test id. */
 function option(markup: string, id: string) {
-  return markup.match(new RegExp(`<button[^>]*data-id="${id}"[^>]*>`))?.[0] ?? '';
+  return new RegExp(`<button[^>]*data-id="${id}"[^>]*>`).exec(markup)?.[0] ?? '';
 }
 
 test.each(['text', 'icon', 'icon-text'] as const)(
