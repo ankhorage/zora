@@ -11,7 +11,7 @@ test('declares the React versions supported by the web artifact boundary', async
     'utf8',
   );
 
-  expect(Bun.semver.satisfies('19.2.3', packageJson.peerDependencies.react)).toBe(true);
+  expect(Bun.semver.satisfies('19.2.3', packageJson.peerDependencies.react)).toBe(false);
   expect(Bun.semver.satisfies('19.3.1', packageJson.peerDependencies.react)).toBe(true);
   expect(webBuild).toContain("external: ['react', 'react/*', 'react-dom', 'react-dom/*'");
 });

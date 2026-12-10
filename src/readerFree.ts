@@ -624,4 +624,10 @@ export type {
   VideoResolvedSource,
 } from './features/video/public';
 export { Video } from './features/video/public';
+export type {
+  ViewTransitionClass,
+  ViewTransitionEvent,
+  ViewTransitionProps,
+} from './features/view-transition/public';
+export { ViewTransition } from './features/view-transition/public';
 export type { ZoraComponentRegistry } from './types/registry';

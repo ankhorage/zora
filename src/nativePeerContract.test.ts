@@ -2,20 +2,20 @@ import { readFile } from 'node:fs/promises';
 
 import { expect, test } from 'bun:test';
 
-const EXPO_57_NATIVE_PEER_VERSIONS = {
+const EXPO_58_NATIVE_PEER_VERSIONS = {
   '@react-native-vector-icons/fontawesome': '13.1.4',
   '@react-native-vector-icons/fontawesome5': '13.1.4',
   '@react-native-vector-icons/fontawesome6': '13.1.4',
   '@react-native-vector-icons/ionicons': '13.1.4',
   '@react-native-vector-icons/material-design-icons': '13.1.4',
-  react: '19.2.3',
-  'react-native': '0.86.3',
-  'react-native-gesture-handler': '2.32.0',
-  'react-native-reanimated': '4.5.1',
-  'react-native-safe-area-context': '5.7.0',
-  'react-native-svg': '15.15.4',
-  'react-native-web': '0.21.3',
-  'react-native-worklets': '0.10.1',
+  react: '19.3.0',
+  'react-native': '0.88.2',
+  'react-native-gesture-handler': '3.5.0',
+  'react-native-reanimated': '4.8.0',
+  'react-native-safe-area-context': '5.11.1',
+  'react-native-svg': '15.16.1',
+  'react-native-web': '0.21.4',
+  'react-native-worklets': '0.14.0',
 } as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -37,7 +37,7 @@ test('root-entry native imports expose only required portable peers', async () =
   expect(isRecord(peerDependencies) && peerDependencies['@expo/vector-icons']).toBeUndefined();
 });
 
-test('declares a jointly satisfiable Expo 57 native peer contract with Surface', async () => {
+test('declares a jointly satisfiable Expo SDK 58 native peer contract with Surface and no longer supports React 19.2.3', async () => {
   const packageJson = JSON.parse(
     await readFile(new URL('../package.json', import.meta.url), 'utf8'),
   ) as unknown;
@@ -70,7 +70,11 @@ test('declares a jointly satisfiable Expo 57 native peer contract with Surface',
   const zoraPeers = new Map(Object.entries(peerDependencies));
   const surfacePeers = new Map(Object.entries(surfacePackageJson.peerDependencies));
 
-  for (const [name, version] of Object.entries(EXPO_57_NATIVE_PEER_VERSIONS)) {
+  // React 19.2.3 compatibility was intentionally removed: ZORA requires React 19.3 (ViewTransition).
+  expect(Bun.semver.satisfies('19.2.3', zoraPeers.get('react') as string)).toBe(false);
+  expect(Bun.semver.satisfies('19.3.0', zoraPeers.get('react') as string)).toBe(true);
+
+  for (const [name, version] of Object.entries(EXPO_58_NATIVE_PEER_VERSIONS)) {
     const zoraRange = zoraPeers.get(name);
     const surfaceRange = surfacePeers.get(name);
 

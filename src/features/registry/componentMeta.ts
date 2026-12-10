@@ -121,6 +121,7 @@ import { headingMeta } from '../typography/headingMeta';
 import { textMeta } from '../typography/textMeta';
 import { uploaderMeta } from '../uploader/uploaderMeta';
 import { videoMeta } from '../video/videoMeta';
+import { viewTransitionMeta } from '../view-transition/viewTransitionMeta';
 import { finalizeFeatureMetadata } from './finalizeFeatureMetadata';
 
 export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMetadata({
@@ -200,6 +201,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Toolbar: toolbarMeta,
   Uploader: uploaderMeta,
   Video: videoMeta,
+  ViewTransition: viewTransitionMeta,
   BottomSheet: bottomSheetMeta,
   FlatList: flatListMeta,
   SectionList: sectionListMeta,

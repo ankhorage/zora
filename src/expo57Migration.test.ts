@@ -82,7 +82,7 @@ describe('portable ZORA package boundary', () => {
 
     expect(readValue(dependencies, '@ankhorage/surface')).toMatch(SEMVER_PATTERNS.caret);
     expect(readValue(dependencies, '@ankhorage/contracts')).toMatch(SEMVER_PATTERNS.caret);
-    expect(peers.react).toBe('19.2.3 || 19.3');
+    expect(peers.react).toBe('19.3');
     expect(development.react).toBe('19.3.0');
     expect(readValue(peers, 'react-native')).toBe('0.86.x || 0.88.x');
     expect(readValue(peers, 'react-native-svg')).toBe('15.15.4 || 15.16.0 || 15.16.1 || 15.16.2');

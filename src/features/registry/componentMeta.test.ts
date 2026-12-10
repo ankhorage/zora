@@ -313,6 +313,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
 
     const expectedContainerNodes = new Set([
       'Accordion',
+      'ViewTransition',
       'AccordionItem',
       'Dialog',
       'Form',
@@ -726,5 +727,41 @@ describe('ZORA_COMPONENT_META invariants', () => {
       if (!meta.blueprint?.defaultProps) continue;
       expect(() => JSON.stringify(meta.blueprint.defaultProps), key).not.toThrow();
     }
+  });
+});
+
+describe('ViewTransition authoring metadata', () => {
+  test('is a direct manifest container exposing identity and transition class props', () => {
+    const meta = ZORA_COMPONENT_META.ViewTransition;
+
+    expect(meta.directManifestNode).toBe(true);
+    expect(meta.allowedChildren.length).toBeGreaterThan(0);
+    expect(meta.props.name).toMatchObject({ type: 'string', category: 'Identity' });
+    expect(meta.props.default).toMatchObject({
+      type: 'string',
+      category: 'Motion',
+      default: 'auto',
+    });
+    expect(meta.props.enter).toMatchObject({ type: 'string', category: 'Motion', default: 'auto' });
+    expect(meta.props.exit).toMatchObject({ type: 'string', category: 'Motion', default: 'auto' });
+    expect(meta.props.update).toMatchObject({
+      type: 'string',
+      category: 'Motion',
+      default: 'auto',
+    });
+    expect(meta.props.share).toMatchObject({ type: 'string', category: 'Motion', default: 'auto' });
+  });
+
+  test('declares serializable transition events without DOM instances', () => {
+    const meta = ZORA_COMPONENT_META.ViewTransition;
+    const expectedPayload = [
+      { path: 'name', type: 'string', label: 'Transition name' },
+      { path: 'types', type: 'unknown', label: 'Transition types' },
+    ];
+
+    expect(meta.events?.enter).toMatchObject({ eventType: 'viewTransition.enter' });
+    expect(meta.events?.exit.payloadFields).toEqual(expectedPayload);
+    expect(meta.events?.update.payloadFields).toEqual(expectedPayload);
+    expect(meta.events?.share.payloadFields).toEqual(expectedPayload);
   });
 });
