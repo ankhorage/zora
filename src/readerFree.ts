@@ -68,6 +68,7 @@ export {
 } from './features/breadcrumbs/public';
 export type {
   ActionGroupAction,
+  ActionGroupIconAction,
   ActionGroupPresentation,
   ActionGroupProps,
 } from './features/button/public';

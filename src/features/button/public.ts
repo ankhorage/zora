@@ -1,5 +1,6 @@
 export type {
   ActionGroupAction,
+  ActionGroupIconAction,
   ActionGroupPresentation,
   ActionGroupProps,
 } from '../../types/action-group';

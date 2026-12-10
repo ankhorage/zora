@@ -6,8 +6,9 @@ await mock.module('@ankhorage/surface', () => ({
   Button: ({
     children,
     leadingIcon,
-  }: React.PropsWithChildren<{ leadingIcon?: { name: string } }>) => (
-    <button data-kind="button" data-icon={leadingIcon?.name}>
+    interactionPolicy,
+  }: React.PropsWithChildren<{ leadingIcon?: { name: string }; interactionPolicy?: string }>) => (
+    <button data-kind="button" data-icon={leadingIcon?.name} data-policy={interactionPolicy}>
       {children}
     </button>
   ),
@@ -15,10 +16,19 @@ await mock.module('@ankhorage/surface', () => ({
   IconButton: ({
     accessibilityLabel,
     icon,
+    interactionPolicy,
   }: {
     accessibilityLabel: string;
     icon: { name: string };
-  }) => <button data-kind="icon" aria-label={accessibilityLabel} data-icon={icon.name} />,
+    interactionPolicy?: string;
+  }) => (
+    <button
+      data-kind="icon"
+      aria-label={accessibilityLabel}
+      data-icon={icon.name}
+      data-policy={interactionPolicy}
+    />
+  ),
   Grid: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
   ScrollView: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
   ThemeScope: ({ children }: React.PropsWithChildren) => children,
@@ -101,4 +111,36 @@ test('Toolbar composes action groups with dividers and vertical arrangement', ()
   expect(html.match(/<hr/g)?.length).toBe(1);
   expect(html).toContain('data-orientation="horizontal"');
   expect(html).toContain('data-direction="column"');
+});
+
+test('ActionGroup forwards interactionPolicy to every generated button', () => {
+  for (const presentation of ['text', 'icon', 'icon-text'] as const) {
+    const html = renderToStaticMarkup(
+      <ActionGroup actions={actions} interactionPolicy="passive" presentation={presentation} />,
+    );
+    expect(html.match(/data-policy="passive"/g)?.length).toBe(2);
+  }
+});
+
+test('Toolbar forwards interactionPolicy through ActionGroup to generated buttons', () => {
+  const html = renderToStaticMarkup(
+    <Toolbar
+      interactionPolicy="passive"
+      groups={[
+        { id: 'g1', actions: [actions[0]], presentation: 'icon' },
+        { id: 'g2', actions: [actions[1]] },
+      ]}
+    />,
+  );
+  expect(html.match(/data-policy="passive"/g)?.length).toBe(2);
+});
+
+test('icon presentations require icons at the type level', () => {
+  // @ts-expect-error icon presentation needs an icon on every action
+  <ActionGroup actions={[{ id: 'x', label: 'Delete' }]} presentation="icon" />;
+  // @ts-expect-error icon-text presentation needs an icon on every action
+  <ActionGroup actions={[{ id: 'x', label: 'Delete' }]} presentation="icon-text" />;
+  expect(renderToStaticMarkup(<ActionGroup actions={[{ id: 'x', label: 'Delete' }]} />)).toContain(
+    'Delete',
+  );
 });

@@ -41,7 +41,12 @@ function ToolbarInner({
             {dividers && index > 0 ? (
               <Divider orientation={horizontal ? 'vertical' : 'horizontal'} />
             ) : null}
-            <ActionGroup {...group} align={group.align ?? 'start'} orientation={orientation} />
+            <ActionGroup
+              {...group}
+              align={group.align ?? 'start'}
+              interactionPolicy={interactionPolicy}
+              orientation={orientation}
+            />
           </React.Fragment>
         ))}
         {children}

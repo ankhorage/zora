@@ -1,6 +1,6 @@
 import type { ButtonGroupProps } from '../../../../types/button-group';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
-import { ActionGroupLayout } from './ActionGroup';
+import { ActionGroupLayout } from './ActionGroupLayout';
 
 /***
  * Groups multiple `Button` elements with consistent spacing and alignment.
