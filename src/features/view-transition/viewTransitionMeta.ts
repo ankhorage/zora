@@ -11,7 +11,7 @@ function transitionEvent(label: string, eventType: string): ZoraComponentEventMe
   return { label, eventType, payloadFields: TRANSITION_EVENT_PAYLOAD };
 }
 
-/*** Describe one transition class prop, shared by every transition phase. */
+/*** Describe one transition class prop, shared by every transition phase. Authoring accepts class-name strings only; per-transition-type class maps are a code-only API. */
 function transitionClassProp(label: string) {
   return { type: 'string', category: 'Motion', label, default: 'auto' } as const;
 }

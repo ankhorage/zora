@@ -2,13 +2,13 @@ import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
 
-/** A transition class: `auto`, `none`, a custom class name, or a map from transition type to class that always includes `default`. */
+/** A transition class: `auto`, `none`, a custom class name, or a map from transition type to class that always includes `default`. Manifest authoring supports strings only; maps are available through code. */
 export type ViewTransitionClass =
   string | (Readonly<Record<string, string>> & { readonly default: string });
 
 /** Serializable description of a View Transition event; it never carries DOM or animation objects. */
 export interface ViewTransitionEvent {
-  /** The transition name, or `auto` when the component was not given an explicit name. */
+  /** The resolved React instance name: the explicit `name` when given, otherwise the name React generated for this transition. */
   readonly name: string;
   /** The transition types registered with `addTransitionType` for this transition. */
   readonly types: readonly string[];
