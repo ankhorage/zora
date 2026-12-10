@@ -1,11 +1,15 @@
 #!/usr/bin/env bun
 
-import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
+import { prepareAssetBundle } from './asset-bundle.ts';
 import { generateTemplateCatalog } from './generate-template-catalog.ts';
 import { loadOwnerApis } from './owner-api.ts';
+import { assertNonEmptyString } from './utils/assertNonEmptyString.ts';
+import { assertRecord } from './utils/assertRecord.ts';
+import { pathExistsAsync } from './utils/pathExistsAsync.ts';
+import { runSkillCli } from './utils/runSkillCli.ts';
 
 /*** Scaffold one complete portable template and refresh filesystem discovery. */
 export async function scaffoldTemplate(input: unknown) {
@@ -56,7 +60,7 @@ export async function scaffoldTemplate(input: unknown) {
 
   const templateDirectory = resolve(categoryDirectory, slug);
   assertInside(categoryDirectory, templateDirectory);
-  if (await pathExists(templateDirectory)) {
+  if (await pathExistsAsync(templateDirectory)) {
     throw new Error(
       `Template source already exists: ${relative(targetDirectory, templateDirectory)}`,
     );
@@ -123,30 +127,6 @@ function assertInside(parentPath: string, childPath: string): void {
   }
 }
 
-/*** Return whether a filesystem path exists. */
-async function pathExists(filePath: string): Promise<boolean> {
-  try {
-    await access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/*** Require a non-array object input. */
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    throw new Error(`${label} must be an object.`);
-  }
-}
-
-/*** Require a non-empty string input field. */
-function assertNonEmptyString(value: unknown, label: string): asserts value is string {
-  if (typeof value !== 'string' || value.trim() === '') {
-    throw new Error(`${label} must be a non-empty string.`);
-  }
-}
-
 /*** Run deterministic Templates source scaffolding from one JSON input. */
 async function main() {
   const [inputPath] = process.argv.slice(2);
@@ -157,10 +137,4 @@ async function main() {
   console.log(JSON.stringify(await scaffoldTemplate(input), null, 2));
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  main().catch((error) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  });
-}
-import { prepareAssetBundle } from './asset-bundle.ts';
+runSkillCli(import.meta.url, main);
