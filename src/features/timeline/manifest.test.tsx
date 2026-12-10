@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { isSerializableValue, type MediaAssetRegistry, type UiNode } from '@ankhorage/contracts';
+import ioniconsGlyphs from '@react-native-vector-icons/ionicons/glyphmaps/Ionicons.json';
 import { expect, mock, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React from 'react';
@@ -114,12 +115,14 @@ test('maps serializable Timeline markers through the runtime while preserving it
     const text = timeline?.textContent ?? '';
 
     const secondItem = timeline?.children.item(1);
+    const iconMarker = secondItem?.firstElementChild.firstElementChild;
+    const iconGlyph = iconMarker?.querySelector('[aria-hidden="true"]');
 
     expect(marker?.getAttribute('aria-label')).toBe('Acquisition marker');
     expect(secondItem?.querySelector('[role="img"]')).toBeNull();
-    expect(secondItem?.firstElementChild.firstElementChild.getAttribute('style')).toContain(
-      'width:20px',
-    );
+    expect(iconMarker?.getAttribute('style')).toContain('width:20px');
+    expect(iconGlyph?.getAttribute('style')).toContain('font-family:Ionicons');
+    expect(iconGlyph?.textContent).toBe(String.fromCodePoint(ioniconsGlyphs['checkmark-outline']));
     expect(text.indexOf('Company acquired')).toBeLessThan(text.indexOf('Company integrated'));
     expect(connector?.getAttribute('style')).toContain('flex:1');
     expect(connector?.getAttribute('style')).not.toContain('height:36px');
