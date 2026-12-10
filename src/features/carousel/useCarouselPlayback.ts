@@ -54,7 +54,7 @@ export function useCarouselPlayback({
     const animation = Animated.timing(progress, {
       toValue: 1,
       duration,
-      easing: Easing.linear,
+      easing: (value) => Easing.linear(value),
       useNativeDriver: true,
       isInteraction: false,
     });
