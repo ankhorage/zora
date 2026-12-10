@@ -46,6 +46,61 @@ Kind: `unknown`
 Module: `src/types/accordion.ts`
 Source: `src/types/accordion.ts:14:1`
 
+## ActionGroup
+
+Kind: `value`
+Module: `src/features/button/adapters/inbound/ActionGroup.tsx`
+Source: `src/features/button/adapters/inbound/ActionGroup.tsx:12:14`
+
+Groups homogeneous text, icon or icon-plus-text actions with consistent spacing and alignment.
+
+## ActionGroupAction
+
+Kind: `type`
+Module: `src/types/action-group.ts`
+Source: `src/types/action-group.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| disabled | property | `boolean \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| label | property | `string` | yes |  |
+| loading | property | `boolean \| undefined` | no |  |
+| onPress | property | `(() => void) \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+
+## ActionGroupIconAction
+
+Kind: `type`
+Module: `src/types/action-group.ts`
+Source: `src/types/action-group.ts:22:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| disabled | property | `boolean \| undefined` | no |  |
+| icon | property | `import("@ankhorage/surface").IconSource` | yes |  |
+| id | property | `string` | yes |  |
+| label | property | `string` | yes |  |
+| loading | property | `boolean \| undefined` | no |  |
+| onPress | property | `(() => void) \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+
+## ActionGroupPresentation
+
+Kind: `unknown`
+Module: `src/types/action-group.ts`
+Source: `src/types/action-group.ts:8:1`
+
+## ActionGroupProps
+
+Kind: `unknown`
+Module: `src/types/action-group.ts`
+Source: `src/types/action-group.ts:45:1`
+
 ## ActivityIndicator
 
 Kind: `value`
@@ -887,7 +942,7 @@ variant, and size recipes across React Native and React Native Web.
 
 Kind: `value`
 Module: `src/features/button/adapters/inbound/ButtonGroup.tsx`
-Source: `src/features/button/adapters/inbound/ButtonGroup.tsx:13:14`
+Source: `src/features/button/adapters/inbound/ButtonGroup.tsx:8:14`
 
 Groups multiple `Button` elements with consistent spacing and alignment.
 
@@ -8357,15 +8412,27 @@ Source: `src/types/toast.ts:11:1`
 
 Kind: `value`
 Module: `src/features/toolbar/adapters/inbound/Toolbar.tsx`
-Source: `src/features/toolbar/adapters/inbound/Toolbar.tsx:7:14`
+Source: `src/features/toolbar/adapters/inbound/Toolbar.tsx:10:14`
 
-Renders a visible horizontal group of contextual actions and controls.
+Renders a visible group of contextual actions and controls, horizontal or vertical.
+
+## ToolbarActionGroup
+
+Kind: `unknown`
+Module: `src/types/toolbar.ts`
+Source: `src/types/toolbar.ts:8:1`
+
+## ToolbarOrientation
+
+Kind: `unknown`
+Module: `src/types/toolbar.ts`
+Source: `src/types/toolbar.ts:6:1`
 
 ## ToolbarProps
 
 Kind: `type`
 Module: `src/types/toolbar.ts`
-Source: `src/types/toolbar.ts:5:1`
+Source: `src/types/toolbar.ts:17:1`
 
 ### Members
 
@@ -8373,10 +8440,13 @@ Source: `src/types/toolbar.ts:5:1`
 | --- | --- | --- | --- | --- |
 | children | property | `React.ReactNode` | no |  |
 | compact | property | `boolean \| undefined` | no |  |
+| dividers | property | `boolean \| undefined` | no |  |
 | floating | property | `boolean \| undefined` | no |  |
+| groups | property | `readonly ToolbarActionGroup[] \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| orientation | property | `ToolbarOrientation \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
@@ -8912,7 +8982,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:252:14`
+Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:253:14`
 
 The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
 
@@ -8932,7 +9002,7 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:124:14`
+Source: `src/features/registry/componentMeta.ts:125:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
@@ -8970,7 +9040,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:181:14`
+Source: `src/constants/authoring.ts:182:14`
 
 ## ZoraBaseProps
 

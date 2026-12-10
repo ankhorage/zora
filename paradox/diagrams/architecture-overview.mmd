@@ -272,6 +272,21 @@ graph TD
   module_src_features_breadcrumbs_breadcrumbsMeta_ts --> module_src_types_authoring_ts
   module_src_features_breadcrumbs_public_ts["src/features/breadcrumbs/public.ts"]
   package__ankhorage_zora -.-> module_src_features_breadcrumbs_public_ts
+  module_src_features_button_actionGroupMeta_ts["src/features/button/actionGroupMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_button_actionGroupMeta_ts
+  module_src_features_button_actionGroupMeta_ts --> module_src_features_button_buttonGroupMeta_ts
+  module_src_features_button_actionGroupMeta_ts --> module_src_types_authoring_ts
+  module_src_features_button_adapters_inbound_ActionGroup_tsx["src/features/button/adapters/inbound/ActionGroup.tsx"]
+  package__ankhorage_zora -.-> module_src_features_button_adapters_inbound_ActionGroup_tsx
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_features_button_adapters_inbound_ActionGroupLayout_tsx
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_features_button_adapters_inbound_Button_tsx
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_features_button_adapters_inbound_IconButton_tsx
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_types_action_group_ts
+  module_src_features_button_adapters_inbound_ActionGroupLayout_tsx["src/features/button/adapters/inbound/ActionGroupLayout.tsx"]
+  package__ankhorage_zora -.-> module_src_features_button_adapters_inbound_ActionGroupLayout_tsx
+  module_src_features_button_adapters_inbound_ActionGroupLayout_tsx --> module_src_features_layout_public_ts
+  module_src_features_button_adapters_inbound_ActionGroupLayout_tsx --> module_src_types_button_group_ts
   module_src_features_button_adapters_inbound_Button_tsx["src/features/button/adapters/inbound/Button.tsx"]
   package__ankhorage_zora -.-> module_src_features_button_adapters_inbound_Button_tsx
   module_src_features_button_adapters_inbound_Button_tsx --> module_src_features_button_utils_resolveButtonThemeRecipe_ts
@@ -282,7 +297,7 @@ graph TD
   module_src_features_button_adapters_inbound_Button_tsx --> module_src_types_button_ts
   module_src_features_button_adapters_inbound_ButtonGroup_tsx["src/features/button/adapters/inbound/ButtonGroup.tsx"]
   package__ankhorage_zora -.-> module_src_features_button_adapters_inbound_ButtonGroup_tsx
-  module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_features_layout_public_ts
+  module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_features_button_adapters_inbound_ActionGroupLayout_tsx
   module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_types_button_group_ts
   module_src_features_button_adapters_inbound_IconButton_tsx["src/features/button/adapters/inbound/IconButton.tsx"]
@@ -1881,6 +1896,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_badge_badgeMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_bottom_sheet_bottomSheetMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_breadcrumbs_breadcrumbsMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_button_actionGroupMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_button_buttonGroupMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_button_buttonMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_button_iconButtonMeta_ts
@@ -2510,6 +2526,7 @@ graph TD
   module_src_features_toast_toastProviderMeta_ts --> module_src_types_authoring_ts
   module_src_features_toolbar_adapters_inbound_Toolbar_tsx["src/features/toolbar/adapters/inbound/Toolbar.tsx"]
   package__ankhorage_zora -.-> module_src_features_toolbar_adapters_inbound_Toolbar_tsx
+  module_src_features_toolbar_adapters_inbound_Toolbar_tsx --> module_src_features_button_public_ts
   module_src_features_toolbar_adapters_inbound_Toolbar_tsx --> module_src_features_card_public_ts
   module_src_features_toolbar_adapters_inbound_Toolbar_tsx --> module_src_features_layout_public_ts
   module_src_features_toolbar_adapters_inbound_Toolbar_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -2701,6 +2718,12 @@ graph TD
   module_src_types_accordion_ts["src/types/accordion.ts"]
   package__ankhorage_zora -.-> module_src_types_accordion_ts
   module_src_types_accordion_ts --> module_src_types_base_ts
+  module_src_types_action_group_ts["src/types/action-group.ts"]
+  package__ankhorage_zora -.-> module_src_types_action_group_ts
+  module_src_types_action_group_ts --> module_src_types_button_group_ts
+  module_src_types_action_group_ts --> module_src_types_button_ts
+  module_src_types_action_group_ts --> module_src_types_control_ts
+  module_src_types_action_group_ts --> module_src_types_theme_ts
   module_src_types_activity_indicator_ts["src/types/activity-indicator.ts"]
   package__ankhorage_zora -.-> module_src_types_activity_indicator_ts
   module_src_types_activity_indicator_ts --> module_src_types_base_ts
@@ -3037,6 +3060,7 @@ graph TD
   module_src_types_toast_ts --> module_src_types_base_ts
   module_src_types_toolbar_ts["src/types/toolbar.ts"]
   package__ankhorage_zora -.-> module_src_types_toolbar_ts
+  module_src_types_toolbar_ts --> module_src_types_action_group_ts
   module_src_types_toolbar_ts --> module_src_types_base_ts
   module_src_types_tree_view_ts["src/types/tree-view.ts"]
   package__ankhorage_zora -.-> module_src_types_tree_view_ts

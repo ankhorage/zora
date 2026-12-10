@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.15.0
+
+### Minor Changes
+
+- e8edc6d: Add `ActionGroup` for homogeneous text, icon or icon-plus-text actions, compose `ButtonGroup` and `Toolbar` from the same grouping implementation, and let `Toolbar` render horizontal or vertical action groups separated by optional dividers.
+
 ## 28.14.0
 
 ### Minor Changes

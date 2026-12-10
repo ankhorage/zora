@@ -60,6 +60,9 @@ graph LR
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx["src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx"]
   module_src_features_breadcrumbs_breadcrumbsMeta_ts["src/features/breadcrumbs/breadcrumbsMeta.ts"]
   module_src_features_breadcrumbs_public_ts["src/features/breadcrumbs/public.ts"]
+  module_src_features_button_actionGroupMeta_ts["src/features/button/actionGroupMeta.ts"]
+  module_src_features_button_adapters_inbound_ActionGroup_tsx["src/features/button/adapters/inbound/ActionGroup.tsx"]
+  module_src_features_button_adapters_inbound_ActionGroupLayout_tsx["src/features/button/adapters/inbound/ActionGroupLayout.tsx"]
   module_src_features_button_adapters_inbound_Button_tsx["src/features/button/adapters/inbound/Button.tsx"]
   module_src_features_button_adapters_inbound_ButtonGroup_tsx["src/features/button/adapters/inbound/ButtonGroup.tsx"]
   module_src_features_button_adapters_inbound_IconButton_tsx["src/features/button/adapters/inbound/IconButton.tsx"]
@@ -596,6 +599,7 @@ graph LR
   module_src_index_ts["src/index.ts"]
   module_src_readerFree_ts["src/readerFree.ts"]
   module_src_types_accordion_ts["src/types/accordion.ts"]
+  module_src_types_action_group_ts["src/types/action-group.ts"]
   module_src_types_activity_indicator_ts["src/types/activity-indicator.ts"]
   module_src_types_app_bar_ts["src/types/app-bar.ts"]
   module_src_types_app_header_ts["src/types/app-header.ts"]
@@ -844,13 +848,22 @@ graph LR
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_features_typography_public_ts
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_types_breadcrumbs_ts
   module_src_features_breadcrumbs_breadcrumbsMeta_ts --> module_src_types_authoring_ts
+  module_src_features_button_actionGroupMeta_ts --> module_src_features_button_buttonGroupMeta_ts
+  module_src_features_button_actionGroupMeta_ts --> module_src_types_authoring_ts
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_features_button_adapters_inbound_ActionGroupLayout_tsx
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_features_button_adapters_inbound_Button_tsx
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_features_button_adapters_inbound_IconButton_tsx
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_types_action_group_ts
+  module_src_features_button_adapters_inbound_ActionGroupLayout_tsx --> module_src_features_layout_public_ts
+  module_src_features_button_adapters_inbound_ActionGroupLayout_tsx --> module_src_types_button_group_ts
   module_src_features_button_adapters_inbound_Button_tsx --> module_src_features_button_utils_resolveButtonThemeRecipe_ts
   module_src_features_button_adapters_inbound_Button_tsx --> module_src_features_button_utils_themeRecipeMeta_ts
   module_src_features_button_adapters_inbound_Button_tsx --> module_src_features_layout_public_ts
   module_src_features_button_adapters_inbound_Button_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_button_adapters_inbound_Button_tsx --> module_src_features_theme_composition_useZoraThemeRecipe_ts
   module_src_features_button_adapters_inbound_Button_tsx --> module_src_types_button_ts
-  module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_features_layout_public_ts
+  module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_features_button_adapters_inbound_ActionGroupLayout_tsx
   module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_types_button_group_ts
   module_src_features_button_adapters_inbound_IconButton_tsx --> module_src_features_button_utils_resolveButtonRecipe_ts
@@ -1701,6 +1714,7 @@ graph LR
   module_src_features_registry_componentMeta_ts --> module_src_features_badge_badgeMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_bottom_sheet_bottomSheetMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_breadcrumbs_breadcrumbsMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_button_actionGroupMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_button_buttonGroupMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_button_buttonMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_button_iconButtonMeta_ts
@@ -2096,6 +2110,7 @@ graph LR
   module_src_features_toast_adapters_inbound_ToastProvider_tsx --> module_src_types_toast_ts
   module_src_features_toast_toastMeta_ts --> module_src_types_authoring_ts
   module_src_features_toast_toastProviderMeta_ts --> module_src_types_authoring_ts
+  module_src_features_toolbar_adapters_inbound_Toolbar_tsx --> module_src_features_button_public_ts
   module_src_features_toolbar_adapters_inbound_Toolbar_tsx --> module_src_features_card_public_ts
   module_src_features_toolbar_adapters_inbound_Toolbar_tsx --> module_src_features_layout_public_ts
   module_src_features_toolbar_adapters_inbound_Toolbar_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -2202,6 +2217,10 @@ graph LR
   module_src_features_video_adapters_inbound_Video_web_tsx --> module_src_types_video_ts
   module_src_features_video_videoMeta_ts --> module_src_types_authoring_ts
   module_src_types_accordion_ts --> module_src_types_base_ts
+  module_src_types_action_group_ts --> module_src_types_button_group_ts
+  module_src_types_action_group_ts --> module_src_types_button_ts
+  module_src_types_action_group_ts --> module_src_types_control_ts
+  module_src_types_action_group_ts --> module_src_types_theme_ts
   module_src_types_activity_indicator_ts --> module_src_types_base_ts
   module_src_types_app_bar_ts --> module_src_types_base_ts
   module_src_types_app_bar_ts --> module_src_types_popover_menu_ts
@@ -2344,6 +2363,7 @@ graph LR
   module_src_types_timeline_ts --> module_src_types_image_ts
   module_src_types_timeline_ts --> module_src_types_theme_ts
   module_src_types_toast_ts --> module_src_types_base_ts
+  module_src_types_toolbar_ts --> module_src_types_action_group_ts
   module_src_types_toolbar_ts --> module_src_types_base_ts
   module_src_types_tree_view_ts --> module_src_types_base_ts
   module_src_types_upload_ts --> module_src_types_base_ts

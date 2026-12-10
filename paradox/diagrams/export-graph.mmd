@@ -60,6 +60,9 @@ graph LR
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx["src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx"]
   module_src_features_breadcrumbs_breadcrumbsMeta_ts["src/features/breadcrumbs/breadcrumbsMeta.ts"]
   module_src_features_breadcrumbs_public_ts["src/features/breadcrumbs/public.ts"]
+  module_src_features_button_actionGroupMeta_ts["src/features/button/actionGroupMeta.ts"]
+  module_src_features_button_adapters_inbound_ActionGroup_tsx["src/features/button/adapters/inbound/ActionGroup.tsx"]
+  module_src_features_button_adapters_inbound_ActionGroupLayout_tsx["src/features/button/adapters/inbound/ActionGroupLayout.tsx"]
   module_src_features_button_adapters_inbound_Button_tsx["src/features/button/adapters/inbound/Button.tsx"]
   module_src_features_button_adapters_inbound_ButtonGroup_tsx["src/features/button/adapters/inbound/ButtonGroup.tsx"]
   module_src_features_button_adapters_inbound_IconButton_tsx["src/features/button/adapters/inbound/IconButton.tsx"]
@@ -596,6 +599,7 @@ graph LR
   module_src_index_ts["src/index.ts"]
   module_src_readerFree_ts["src/readerFree.ts"]
   module_src_types_accordion_ts["src/types/accordion.ts"]
+  module_src_types_action_group_ts["src/types/action-group.ts"]
   module_src_types_activity_indicator_ts["src/types/activity-indicator.ts"]
   module_src_types_app_bar_ts["src/types/app-bar.ts"]
   module_src_types_app_header_ts["src/types/app-header.ts"]
@@ -710,6 +714,16 @@ graph LR
   module_src_types_accordion_ts --> export_AccordionProps
   export_AccordionSingleProps["AccordionSingleProps"]
   module_src_types_accordion_ts --> export_AccordionSingleProps
+  export_ActionGroup["ActionGroup"]
+  module_src_features_button_adapters_inbound_ActionGroup_tsx --> export_ActionGroup
+  export_ActionGroupAction["ActionGroupAction"]
+  module_src_types_action_group_ts --> export_ActionGroupAction
+  export_ActionGroupIconAction["ActionGroupIconAction"]
+  module_src_types_action_group_ts --> export_ActionGroupIconAction
+  export_ActionGroupPresentation["ActionGroupPresentation"]
+  module_src_types_action_group_ts --> export_ActionGroupPresentation
+  export_ActionGroupProps["ActionGroupProps"]
+  module_src_types_action_group_ts --> export_ActionGroupProps
   export_ActivityIndicator["ActivityIndicator"]
   module_src_features_activity_indicator_adapters_inbound_ActivityIndicator_tsx --> export_ActivityIndicator
   export_ActivityIndicatorProps["ActivityIndicatorProps"]
@@ -2144,8 +2158,14 @@ graph LR
   module_src_types_toast_ts --> export_ToastStatus
   export_Toolbar["Toolbar"]
   module_src_features_toolbar_adapters_inbound_Toolbar_tsx --> export_Toolbar
+  export_ToolbarActionGroup["ToolbarActionGroup"]
+  module_src_types_toolbar_ts --> export_ToolbarActionGroup
+  export_ToolbarOrientation["ToolbarOrientation"]
+  module_src_types_toolbar_ts --> export_ToolbarOrientation
   export_ToolbarProps["ToolbarProps"]
   module_src_types_toolbar_ts --> export_ToolbarProps
+  export_ToolbarProps -.-> export_ToolbarActionGroup
+  export_ToolbarProps -.-> export_ToolbarOrientation
   export_ToolbarProps -.-> export_ZoraThemeMode
   export_TreeItem["TreeItem"]
   module_src_features_tree_view_adapters_inbound_TreeItem_tsx --> export_TreeItem

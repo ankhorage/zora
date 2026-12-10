@@ -270,6 +270,32 @@ Export paths: `src/index.ts`
 | title | `React.ReactNode` | yes | — |  |
 | value | `string` | yes | — |  |
 
+## ActionGroup
+
+Source: `src/features/button/adapters/inbound/ActionGroup.tsx:12:14`
+
+Groups homogeneous text, icon or icon-plus-text actions with consistent spacing and alignment.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| actions | `readonly ActionGroupAction[] \| readonly ActionGroupIconAction[] \| undefined` | no | — |  |
+| align | `ButtonGroupAlign \| undefined` | no | — |  |
+| children | `React.ReactNode` | no | — |  |
+| color | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no | — |  |
+| gap | `import("@ankhorage/surface").Responsive<import("@ankhorage/surface/dist/types/layout").SpaceValue> \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| orientation | `ButtonGroupOrientation \| undefined` | no | — |  |
+| presentation | `"text" \| "icon" \| "icon-text" \| undefined` | no | — |  |
+| reverse | `boolean \| undefined` | no | — |  |
+| size | `ZoraControlSize \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+| variant | `ZoraButtonVariant \| undefined` | no | — |  |
+
 ## ActivityIndicator
 
 Source: `src/features/activity-indicator/adapters/inbound/ActivityIndicator.tsx:21:14`
@@ -819,7 +845,7 @@ Export paths: `src/index.ts`
 
 ## ButtonGroup
 
-Source: `src/features/button/adapters/inbound/ButtonGroup.tsx:13:14`
+Source: `src/features/button/adapters/inbound/ButtonGroup.tsx:8:14`
 
 Groups multiple `Button` elements with consistent spacing and alignment.
 
@@ -4762,9 +4788,9 @@ Export paths: `src/index.ts`
 
 ## Toolbar
 
-Source: `src/features/toolbar/adapters/inbound/Toolbar.tsx:7:14`
+Source: `src/features/toolbar/adapters/inbound/Toolbar.tsx:10:14`
 
-Renders a visible horizontal group of contextual actions and controls.
+Renders a visible group of contextual actions and controls, horizontal or vertical.
 
 Export paths: `src/index.ts`
 
@@ -4772,10 +4798,13 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | children | `React.ReactNode` | no | — |  |
 | compact | `boolean \| undefined` | no | — |  |
+| dividers | `boolean \| undefined` | no | — |  |
 | floating | `boolean \| undefined` | no | — |  |
+| groups | `readonly ToolbarActionGroup[] \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| orientation | `ToolbarOrientation \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 

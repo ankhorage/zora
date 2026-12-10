@@ -154,6 +154,209 @@
     "structuredRows": []
   },
   {
+    "name": "ActionGroup",
+    "title": null,
+    "description": "Groups homogeneous text, icon or icon-plus-text actions with consistent spacing and alignment.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+      "line": 12,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ActionGroupAction",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/action-group.ts",
+    "sourceLocation": {
+      "filePath": "src/types/action-group.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "disabled",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "label",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "loading",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onPress",
+        "kind": "property",
+        "type": "(() => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ActionGroupIconAction",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/action-group.ts",
+    "sourceLocation": {
+      "filePath": "src/types/action-group.ts",
+      "line": 22,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "disabled",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "icon",
+        "kind": "property",
+        "type": "import(\"@ankhorage/surface\").IconSource",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "label",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "loading",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onPress",
+        "kind": "property",
+        "type": "(() => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ActionGroupPresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/action-group.ts",
+    "sourceLocation": {
+      "filePath": "src/types/action-group.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ActionGroupProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/action-group.ts",
+    "sourceLocation": {
+      "filePath": "src/types/action-group.ts",
+      "line": 45,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "ActivityIndicator",
     "title": null,
     "description": "Native activity indicator exposed as a serializable ZORA feedback node.",
@@ -3599,7 +3802,7 @@
     "modulePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
     "sourceLocation": {
       "filePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-      "line": 13,
+      "line": 8,
       "column": 14
     },
     "exportPaths": [
@@ -34978,7 +35181,7 @@
   {
     "name": "Toolbar",
     "title": null,
-    "description": "Renders a visible horizontal group of contextual actions and controls.",
+    "description": "Renders a visible group of contextual actions and controls, horizontal or vertical.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -34986,8 +35189,52 @@
     "modulePath": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
     "sourceLocation": {
       "filePath": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
-      "line": 7,
+      "line": 10,
       "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ToolbarActionGroup",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/toolbar.ts",
+    "sourceLocation": {
+      "filePath": "src/types/toolbar.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ToolbarOrientation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/toolbar.ts",
+    "sourceLocation": {
+      "filePath": "src/types/toolbar.ts",
+      "line": 6,
+      "column": 1
     },
     "exportPaths": [
       "src/index.ts"
@@ -35008,13 +35255,15 @@
     "modulePath": "src/types/toolbar.ts",
     "sourceLocation": {
       "filePath": "src/types/toolbar.ts",
-      "line": 5,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "ToolbarActionGroup",
+      "ToolbarOrientation",
       "ZoraThemeMode"
     ],
     "signatures": [],
@@ -35034,9 +35283,23 @@
         "description": null
       },
       {
+        "name": "dividers",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "floating",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "groups",
+        "kind": "property",
+        "type": "readonly ToolbarActionGroup[] | undefined",
         "required": false,
         "description": null
       },
@@ -35058,6 +35321,13 @@
         "name": "mode",
         "kind": "property",
         "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "orientation",
+        "kind": "property",
+        "type": "ToolbarOrientation | undefined",
         "required": false,
         "description": null
       },
@@ -37158,7 +37428,7 @@
     "modulePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
-      "line": 252,
+      "line": 253,
       "column": 14
     },
     "exportPaths": [
@@ -37224,7 +37494,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 124,
+      "line": 125,
       "column": 14
     },
     "exportPaths": [
@@ -37356,7 +37626,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 181,
+      "line": 182,
       "column": 14
     },
     "exportPaths": [

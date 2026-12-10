@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.14.0",
+      "value": "v28.15.0",
       "color": "cb3837"
     },
     {
@@ -1008,6 +1008,42 @@
       ]
     },
     {
+      "path": "src/features/button/actionGroupMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/buttonGroupMeta.ts",
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "actionGroupMeta"
+      ]
+    },
+    {
+      "path": "src/features/button/adapters/inbound/ActionGroup.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "src/features/button/adapters/inbound/Button.tsx",
+        "src/features/button/adapters/inbound/IconButton.tsx",
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/types/action-group.ts"
+      ],
+      "exports": [
+        "ActionGroup"
+      ]
+    },
+    {
+      "path": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/public.ts",
+        "src/types/button-group.ts"
+      ],
+      "exports": [
+        "ActionGroupLayout"
+      ]
+    },
+    {
       "path": "src/features/button/adapters/inbound/Button.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -1026,7 +1062,7 @@
       "path": "src/features/button/adapters/inbound/ButtonGroup.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/layout/public.ts",
+        "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/button-group.ts"
       ],
@@ -1083,6 +1119,11 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "ActionGroup",
+        "ActionGroupAction",
+        "ActionGroupIconAction",
+        "ActionGroupPresentation",
+        "ActionGroupProps",
         "Button",
         "ButtonGroup",
         "ButtonGroupAlign",
@@ -5513,6 +5554,7 @@
         "src/features/badge/badgeMeta.ts",
         "src/features/bottom-sheet/bottomSheetMeta.ts",
         "src/features/breadcrumbs/breadcrumbsMeta.ts",
+        "src/features/button/actionGroupMeta.ts",
         "src/features/button/buttonGroupMeta.ts",
         "src/features/button/buttonMeta.ts",
         "src/features/button/iconButtonMeta.ts",
@@ -7134,6 +7176,7 @@
       "path": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/button/public.ts",
         "src/features/card/public.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
@@ -7149,6 +7192,8 @@
       "dependencies": [],
       "exports": [
         "Toolbar",
+        "ToolbarActionGroup",
+        "ToolbarOrientation",
         "ToolbarProps"
       ]
     },
@@ -7644,6 +7689,11 @@
         "AccordionMultipleProps",
         "AccordionProps",
         "AccordionSingleProps",
+        "ActionGroup",
+        "ActionGroupAction",
+        "ActionGroupIconAction",
+        "ActionGroupPresentation",
+        "ActionGroupProps",
         "ActivityIndicator",
         "ActivityIndicatorProps",
         "AppBar",
@@ -8154,6 +8204,8 @@
         "ToastProviderProps",
         "ToastStatus",
         "Toolbar",
+        "ToolbarActionGroup",
+        "ToolbarOrientation",
         "ToolbarProps",
         "TreeItem",
         "TreeItemNode",
@@ -8263,6 +8315,11 @@
         "AccordionMultipleProps",
         "AccordionProps",
         "AccordionSingleProps",
+        "ActionGroup",
+        "ActionGroupAction",
+        "ActionGroupIconAction",
+        "ActionGroupPresentation",
+        "ActionGroupProps",
         "ActivityIndicator",
         "ActivityIndicatorProps",
         "AppBar",
@@ -8731,6 +8788,8 @@
         "ToastProviderProps",
         "ToastStatus",
         "Toolbar",
+        "ToolbarActionGroup",
+        "ToolbarOrientation",
         "ToolbarProps",
         "TreeItem",
         "TreeItemNode",
@@ -8839,6 +8898,24 @@
         "AccordionPresentationContextValue",
         "AccordionProps",
         "AccordionSingleProps"
+      ]
+    },
+    {
+      "path": "src/types/action-group.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/button-group.ts",
+        "src/types/button.ts",
+        "src/types/control.ts",
+        "src/types/theme.ts"
+      ],
+      "exports": [
+        "ActionGroupAction",
+        "ActionGroupBaseProps",
+        "ActionGroupContentProps",
+        "ActionGroupIconAction",
+        "ActionGroupPresentation",
+        "ActionGroupProps"
       ]
     },
     {
@@ -10230,9 +10307,12 @@
       "path": "src/types/toolbar.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/types/action-group.ts",
         "src/types/base.ts"
       ],
       "exports": [
+        "ToolbarActionGroup",
+        "ToolbarOrientation",
         "ToolbarProps"
       ]
     },
@@ -10425,6 +10505,209 @@
       "sourceLocation": {
         "filePath": "src/types/accordion.ts",
         "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ActionGroup",
+      "title": null,
+      "description": "Groups homogeneous text, icon or icon-plus-text actions with consistent spacing and alignment.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+        "line": 12,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ActionGroupAction",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/action-group.ts",
+      "sourceLocation": {
+        "filePath": "src/types/action-group.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "disabled",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "loading",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPress",
+          "kind": "property",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ActionGroupIconAction",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/action-group.ts",
+      "sourceLocation": {
+        "filePath": "src/types/action-group.ts",
+        "line": 22,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "disabled",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "icon",
+          "kind": "property",
+          "type": "import(\"@ankhorage/surface\").IconSource",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "loading",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPress",
+          "kind": "property",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ActionGroupPresentation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/action-group.ts",
+      "sourceLocation": {
+        "filePath": "src/types/action-group.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ActionGroupProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/action-group.ts",
+      "sourceLocation": {
+        "filePath": "src/types/action-group.ts",
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -13881,7 +14164,7 @@
       "modulePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "line": 13,
+        "line": 8,
         "column": 14
       },
       "exportPaths": [
@@ -45260,7 +45543,7 @@
     {
       "name": "Toolbar",
       "title": null,
-      "description": "Renders a visible horizontal group of contextual actions and controls.",
+      "description": "Renders a visible group of contextual actions and controls, horizontal or vertical.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -45268,8 +45551,52 @@
       "modulePath": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
       "sourceLocation": {
         "filePath": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
-        "line": 7,
+        "line": 10,
         "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ToolbarActionGroup",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/toolbar.ts",
+      "sourceLocation": {
+        "filePath": "src/types/toolbar.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ToolbarOrientation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/toolbar.ts",
+      "sourceLocation": {
+        "filePath": "src/types/toolbar.ts",
+        "line": 6,
+        "column": 1
       },
       "exportPaths": [
         "src/index.ts"
@@ -45290,13 +45617,15 @@
       "modulePath": "src/types/toolbar.ts",
       "sourceLocation": {
         "filePath": "src/types/toolbar.ts",
-        "line": 5,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "ToolbarActionGroup",
+        "ToolbarOrientation",
         "ZoraThemeMode"
       ],
       "signatures": [],
@@ -45316,9 +45645,23 @@
           "description": null
         },
         {
+          "name": "dividers",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "floating",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "groups",
+          "kind": "property",
+          "type": "readonly ToolbarActionGroup[] | undefined",
           "required": false,
           "description": null
         },
@@ -45340,6 +45683,13 @@
           "name": "mode",
           "kind": "property",
           "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "orientation",
+          "kind": "property",
+          "type": "ToolbarOrientation | undefined",
           "required": false,
           "description": null
         },
@@ -47440,7 +47790,7 @@
       "modulePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
-        "line": 252,
+        "line": 253,
         "column": 14
       },
       "exportPaths": [
@@ -47506,7 +47856,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 124,
+        "line": 125,
         "column": 14
       },
       "exportPaths": [
@@ -47638,7 +47988,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 181,
+        "line": 182,
         "column": 14
       },
       "exportPaths": [
@@ -51171,6 +51521,114 @@
       ]
     },
     {
+      "name": "ActionGroup",
+      "description": "Groups homogeneous text, icon or icon-plus-text actions with consistent spacing and alignment.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+        "line": 12,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "actions",
+          "type": "readonly ActionGroupAction[] | readonly ActionGroupIconAction[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "align",
+          "type": "ButtonGroupAlign | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "color",
+          "type": "\"error\" | \"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"neutral\" | \"success\" | \"warning\" | \"info\" | \"danger\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "gap",
+          "type": "import(\"@ankhorage/surface\").Responsive<import(\"@ankhorage/surface/dist/types/layout\").SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "orientation",
+          "type": "ButtonGroupOrientation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "presentation",
+          "type": "\"text\" | \"icon\" | \"icon-text\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "reverse",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "size",
+          "type": "ZoraControlSize | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "variant",
+          "type": "ZoraButtonVariant | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
       "name": "ActivityIndicator",
       "description": "Native activity indicator exposed as a serializable ZORA feedback node.",
       "isReadme": false,
@@ -53581,7 +54039,7 @@
       "modulePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "line": 13,
+        "line": 8,
         "column": 14
       },
       "exportPaths": [
@@ -71397,14 +71855,14 @@
     },
     {
       "name": "Toolbar",
-      "description": "Renders a visible horizontal group of contextual actions and controls.",
+      "description": "Renders a visible group of contextual actions and controls, horizontal or vertical.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
       "sourceLocation": {
         "filePath": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
-        "line": 7,
+        "line": 10,
         "column": 14
       },
       "exportPaths": [
@@ -71424,8 +71882,20 @@
           "description": null
         },
         {
+          "name": "dividers",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "floating",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "groups",
+          "type": "readonly ToolbarActionGroup[] | undefined",
           "required": false,
           "description": null
         },
@@ -71444,6 +71914,12 @@
         {
           "name": "mode",
           "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "orientation",
+          "type": "ToolbarOrientation | undefined",
           "required": false,
           "description": null
         },
@@ -73213,6 +73689,83 @@
       }
     },
     {
+      "name": "ActionGroupInner",
+      "description": "Builds declarative actions, then lays them out together with any children.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "ActionGroupLayout",
+      "description": "Lays out already-built action elements; shared by `ActionGroup` and `ButtonGroup`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDirection",
+      "description": "Resolves the flex direction for a group orientation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveHorizontalJustify",
+      "description": "Resolves row justification for a group alignment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveVerticalAlign",
+      "description": "Resolves column alignment for a group alignment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStackAlign",
+      "description": "Resolves cross-axis alignment for the group orientation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStackJustify",
+      "description": "Resolves main-axis justification for the group orientation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
       "name": "ButtonInner",
       "description": null,
       "see": [],
@@ -73224,68 +73777,13 @@
       }
     },
     {
-      "name": "resolveDirection",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "line": 15,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveHorizontalJustify",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "line": 27,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveVerticalAlign",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "line": 42,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveStackAlign",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "line": 57,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveStackJustify",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "line": 72,
-        "column": 1
-      }
-    },
-    {
       "name": "ButtonGroupInner",
-      "description": null,
+      "description": "Convenience composition over the shared `ActionGroup` layout.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "line": 87,
+        "line": 11,
         "column": 1
       }
     },
@@ -82030,7 +82528,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
-        "line": 10,
+        "line": 13,
         "column": 1
       }
     },
@@ -83738,6 +84236,26 @@
         "sourcePath": "src/types/accordion.ts"
       },
       {
+        "fromPath": "src/types/action-group.ts",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/types/action-group.ts"
+      },
+      {
+        "fromPath": "src/types/action-group.ts",
+        "toPath": "src/types/button-group.ts",
+        "sourcePath": "src/types/action-group.ts"
+      },
+      {
+        "fromPath": "src/types/action-group.ts",
+        "toPath": "src/types/control.ts",
+        "sourcePath": "src/types/action-group.ts"
+      },
+      {
+        "fromPath": "src/types/action-group.ts",
+        "toPath": "src/types/theme.ts",
+        "sourcePath": "src/types/action-group.ts"
+      },
+      {
         "fromPath": "src/types/activity-indicator.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/activity-indicator.ts"
@@ -84449,6 +84967,11 @@
       },
       {
         "fromPath": "src/types/toolbar.ts",
+        "toPath": "src/types/action-group.ts",
+        "sourcePath": "src/types/toolbar.ts"
+      },
+      {
+        "fromPath": "src/types/toolbar.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/toolbar.ts"
       },
@@ -84758,6 +85281,16 @@
         "sourcePath": "src/features/breadcrumbs/public.ts"
       },
       {
+        "fromPath": "src/features/button/actionGroupMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/button/actionGroupMeta.ts"
+      },
+      {
+        "fromPath": "src/features/button/actionGroupMeta.ts",
+        "toPath": "src/features/button/buttonGroupMeta.ts",
+        "sourcePath": "src/features/button/actionGroupMeta.ts"
+      },
+      {
         "fromPath": "src/features/button/buttonGroupMeta.ts",
         "toPath": "src/types/authoring.ts",
         "sourcePath": "src/features/button/buttonGroupMeta.ts"
@@ -84784,6 +85317,11 @@
       },
       {
         "fromPath": "src/features/button/public.ts",
+        "toPath": "src/types/action-group.ts",
+        "sourcePath": "src/features/button/public.ts"
+      },
+      {
+        "fromPath": "src/features/button/public.ts",
         "toPath": "src/types/button.ts",
         "sourcePath": "src/features/button/public.ts"
       },
@@ -84795,6 +85333,11 @@
       {
         "fromPath": "src/features/button/public.ts",
         "toPath": "src/types/icon-button.ts",
+        "sourcePath": "src/features/button/public.ts"
+      },
+      {
+        "fromPath": "src/features/button/public.ts",
+        "toPath": "src/features/button/adapters/inbound/ActionGroup.tsx",
         "sourcePath": "src/features/button/public.ts"
       },
       {
@@ -86325,6 +86868,11 @@
       {
         "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/breadcrumbs/breadcrumbsMeta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/button/actionGroupMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
       {
@@ -89363,6 +89911,41 @@
         "sourcePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx"
       },
       {
+        "fromPath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+        "toPath": "src/types/action-group.ts",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+        "toPath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+        "toPath": "src/features/button/adapters/inbound/Button.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/ActionGroup.tsx",
+        "toPath": "src/features/button/adapters/inbound/IconButton.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "toPath": "src/types/button-group.ts",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx"
+      },
+      {
         "fromPath": "src/features/button/adapters/inbound/Button.tsx",
         "toPath": "src/types/button.ts",
         "sourcePath": "src/features/button/adapters/inbound/Button.tsx"
@@ -89399,12 +89982,12 @@
       },
       {
         "fromPath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "toPath": "src/features/layout/public.ts",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "sourcePath": "src/features/button/adapters/inbound/ButtonGroup.tsx"
       },
       {
         "fromPath": "src/features/button/adapters/inbound/ButtonGroup.tsx",
-        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "toPath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx",
         "sourcePath": "src/features/button/adapters/inbound/ButtonGroup.tsx"
       },
       {
@@ -92545,6 +93128,11 @@
       {
         "fromPath": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
         "toPath": "src/types/toolbar.ts",
+        "sourcePath": "src/features/toolbar/adapters/inbound/Toolbar.tsx"
+      },
+      {
+        "fromPath": "src/features/toolbar/adapters/inbound/Toolbar.tsx",
+        "toPath": "src/features/button/public.ts",
         "sourcePath": "src/features/toolbar/adapters/inbound/Toolbar.tsx"
       },
       {
@@ -96718,6 +97306,48 @@
         "sourcePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx"
       },
       {
+        "fromSymbol": "src/features/button/adapters/inbound/ActionGroup.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroup.tsx"
+      },
+      {
+        "fromSymbol": "ActionGroupInner",
+        "toSymbol": "__function",
+        "callExpression": "(() => {\n    switch (props.presentation) {\n      case 'icon':\n        return props.actions?.map((action) => (\n          <IconButton\n            key={action.id}\n            {...shared}\n            disabled={action.disabled}\n            icon={action.icon}\n            label={action.label}\n            loading={action.loading}\n            onPress={action.onPress}\n            testID={action.testID}\n          />\n        ));\n      case 'icon-text':\n        return props.actions?.map((action) => (\n          <Button\n            key={action.id}\n            {...shared}\n            disabled={action.disabled}\n            leadingIcon={action.icon}\n            loading={action.loading}\n            onPress={action.onPress}\n            testID={action.testID}\n          >\n            {action.label}\n          </Button>\n        ));\n      default:\n        return props.actions?.map((action) => (\n          <Button\n            key={action.id}\n            {...shared}\n            disabled={action.disabled}\n            loading={action.loading}\n            onPress={action.onPress}\n            testID={action.testID}\n          >\n            {action.label}\n          </Button>\n        ));\n    }\n  })",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroup.tsx"
+      },
+      {
+        "fromSymbol": "ActionGroupLayout",
+        "toSymbol": "resolveStackAlign",
+        "callExpression": "resolveStackAlign",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx"
+      },
+      {
+        "fromSymbol": "ActionGroupLayout",
+        "toSymbol": "resolveDirection",
+        "callExpression": "resolveDirection",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx"
+      },
+      {
+        "fromSymbol": "ActionGroupLayout",
+        "toSymbol": "resolveStackJustify",
+        "callExpression": "resolveStackJustify",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx"
+      },
+      {
+        "fromSymbol": "resolveStackAlign",
+        "toSymbol": "resolveVerticalAlign",
+        "callExpression": "resolveVerticalAlign",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx"
+      },
+      {
+        "fromSymbol": "resolveStackJustify",
+        "toSymbol": "resolveHorizontalJustify",
+        "callExpression": "resolveHorizontalJustify",
+        "sourcePath": "src/features/button/adapters/inbound/ActionGroupLayout.tsx"
+      },
+      {
         "fromSymbol": "src/features/button/adapters/inbound/Button.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
@@ -96739,36 +97369,6 @@
         "fromSymbol": "src/features/button/adapters/inbound/ButtonGroup.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
-        "sourcePath": "src/features/button/adapters/inbound/ButtonGroup.tsx"
-      },
-      {
-        "fromSymbol": "resolveStackAlign",
-        "toSymbol": "resolveVerticalAlign",
-        "callExpression": "resolveVerticalAlign",
-        "sourcePath": "src/features/button/adapters/inbound/ButtonGroup.tsx"
-      },
-      {
-        "fromSymbol": "resolveStackJustify",
-        "toSymbol": "resolveHorizontalJustify",
-        "callExpression": "resolveHorizontalJustify",
-        "sourcePath": "src/features/button/adapters/inbound/ButtonGroup.tsx"
-      },
-      {
-        "fromSymbol": "ButtonGroupInner",
-        "toSymbol": "resolveStackAlign",
-        "callExpression": "resolveStackAlign",
-        "sourcePath": "src/features/button/adapters/inbound/ButtonGroup.tsx"
-      },
-      {
-        "fromSymbol": "ButtonGroupInner",
-        "toSymbol": "resolveDirection",
-        "callExpression": "resolveDirection",
-        "sourcePath": "src/features/button/adapters/inbound/ButtonGroup.tsx"
-      },
-      {
-        "fromSymbol": "ButtonGroupInner",
-        "toSymbol": "resolveStackJustify",
-        "callExpression": "resolveStackJustify",
         "sourcePath": "src/features/button/adapters/inbound/ButtonGroup.tsx"
       },
       {
@@ -104729,6 +105329,11 @@
         "sourcePath": "src/types/breadcrumbs.ts"
       },
       {
+        "fromSymbol": "ActionGroupIconAction",
+        "toType": "IconSource",
+        "sourcePath": "src/types/action-group.ts"
+      },
+      {
         "fromSymbol": "ButtonProps",
         "toType": "AccessibilityState",
         "sourcePath": "src/types/button.ts"
@@ -109176,6 +109781,16 @@
       {
         "fromSymbol": "ToolbarProps",
         "toType": "ReactNode",
+        "sourcePath": "src/types/toolbar.ts"
+      },
+      {
+        "fromSymbol": "ToolbarProps",
+        "toType": "ToolbarActionGroup",
+        "sourcePath": "src/types/toolbar.ts"
+      },
+      {
+        "fromSymbol": "ToolbarProps",
+        "toType": "ToolbarOrientation",
         "sourcePath": "src/types/toolbar.ts"
       },
       {
