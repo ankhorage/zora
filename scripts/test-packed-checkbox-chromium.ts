@@ -3,6 +3,13 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { reserveTcpPort } from '@ankhorage/utility/node/net';
+import { isRecord } from '@ankhorage/utility/object';
+
+import { ChromiumSession } from './utils/ChromiumSession';
+import { openChromiumPageAsync } from './utils/openChromiumPageAsync';
+import { spawnChromium } from './utils/spawnChromium';
+
 type JsonRecord = Record<string, unknown>;
 
 const repositoryRoot = resolve(import.meta.dir, '..');
@@ -53,7 +60,7 @@ async function testPackedCheckboxChromiumAsync() {
   const serverUrl = `http://127.0.0.1:${server.port}`;
   try {
     for (const mode of ['light', 'dark'] as const) {
-      const preHydrationBrowser = await ChromeSession.createAsync(await dynamicPortAsync());
+      const preHydrationBrowser = await ChromeSession.createAsync(await reserveTcpPort());
       try {
         await preHydrationBrowser.disableScriptExecutionAsync();
         await preHydrationBrowser.navigateAsync(`${serverUrl}?mode=${mode}`);
@@ -63,7 +70,7 @@ async function testPackedCheckboxChromiumAsync() {
       }
     }
 
-    const browser = await ChromeSession.createAsync(await dynamicPortAsync());
+    const browser = await ChromeSession.createAsync(await reserveTcpPort());
     try {
       await browser.navigateAsync(serverUrl);
       const initial = await browser.waitForStateAsync((state) => state.hydrated === true);
@@ -259,62 +266,13 @@ interface AxCheckbox {
   readonly role: string | undefined;
 }
 
-/*** Reserve a dynamic loopback debugging port for Chromium. */
-async function dynamicPortAsync(): Promise<number> {
-  const server = Bun.serve({ fetch: () => new Response(''), port: 0 });
-  const port = server.port;
-  server.stop();
-  assert(port !== undefined, 'Bun did not allocate a TCP port.');
-  return port;
-}
-
 /*** Drive Chromium exclusively through the public DevTools Protocol. */
-class ChromeSession {
-  readonly consoleErrors: string[] = [];
-  readonly exceptions: string[] = [];
-  private nextId = 1;
-  private readonly pending = new Map<
-    number,
-    { reject(error: Error): void; resolve(value: unknown): void }
-  >();
-
-  private constructor(
-    private readonly process: ReturnType<typeof Bun.spawn>,
-    private readonly socket: WebSocket,
-  ) {
-    socket.onmessage = (event) => this.handleMessage(event.data);
-  }
-
+class ChromeSession extends ChromiumSession {
   static async createAsync(debugPort: number): Promise<ChromeSession> {
-    const process = Bun.spawn(
-      [
-        chromiumCommand,
-        '--headless=new',
-        '--no-first-run',
-        '--no-default-browser-check',
-        '--remote-debugging-address=127.0.0.1',
-        `--remote-debugging-port=${debugPort}`,
-        `--user-data-dir=${join(temporaryRoot, `chrome-${debugPort}`)}`,
-        'about:blank',
-      ],
-      { stderr: 'pipe', stdout: 'pipe' },
-    );
+    const process = spawnChromium(chromiumCommand, temporaryRoot, debugPort);
     try {
-      await waitForAsync(`http://127.0.0.1:${debugPort}/json/version`);
-      const response = await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {
-        method: 'PUT',
-      });
-      const target = (await response.json()) as { readonly webSocketDebuggerUrl?: unknown };
-      assert(
-        response.ok && typeof target.webSocketDebuggerUrl === 'string',
-        'Chrome page creation failed.',
-      );
-      const socket = new WebSocket(target.webSocketDebuggerUrl);
-      await new Promise<void>((resolve, reject) => {
-        socket.onopen = () => resolve();
-        socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
-      });
-      const session = new ChromeSession(process, socket);
+      const socket = await openChromiumPageAsync(debugPort, assert);
+      const session = new ChromeSession(process, socket, assert);
       await Promise.all(
         ['Accessibility.enable', 'DOM.enable', 'Log.enable', 'Page.enable', 'Runtime.enable'].map(
           (method) => session.sendAsync(method),
@@ -509,63 +467,6 @@ class ChromeSession {
     }
     throw new Error(`Timed out waiting for checkbox state: ${JSON.stringify(last)}`);
   }
-
-  close(): void {
-    this.socket.close();
-    this.process.kill();
-  }
-
-  private async evaluateAsync<T>(expression: string): Promise<T> {
-    const result = await this.sendAsync('Runtime.evaluate', {
-      awaitPromise: true,
-      expression,
-      returnByValue: true,
-    });
-    assert(
-      isRecord(result) && isRecord(result.result) && 'value' in result.result,
-      `Chrome returned no value for ${expression}.`,
-    );
-    return result.result.value as T;
-  }
-
-  private handleMessage(data: unknown): void {
-    const source =
-      typeof data === 'string'
-        ? data
-        : data instanceof ArrayBuffer
-          ? Buffer.from(data).toString()
-          : '';
-    if (!source) return;
-    const message = JSON.parse(source) as JsonRecord;
-    if (typeof message.id === 'number') {
-      const pending = this.pending.get(message.id);
-      if (pending === undefined) return;
-      this.pending.delete(message.id);
-      if ('error' in message) pending.reject(new Error(JSON.stringify(message.error)));
-      else pending.resolve(message.result);
-      return;
-    }
-    const params = isRecord(message.params) ? message.params : {};
-    if (message.method === 'Runtime.exceptionThrown')
-      this.exceptions.push(JSON.stringify(params.exceptionDetails));
-    if (
-      message.method === 'Log.entryAdded' &&
-      isRecord(params.entry) &&
-      params.entry.level === 'error'
-    )
-      this.consoleErrors.push(String(params.entry.text ?? 'unknown Log error'));
-  }
-
-  private sendAsync(method: string, params?: JsonRecord): Promise<unknown> {
-    const id = this.nextId++;
-    const response = new Promise<unknown>((resolve, reject) =>
-      this.pending.set(id, { reject, resolve }),
-    );
-    this.socket.send(
-      JSON.stringify(params === undefined ? { id, method } : { id, method, params }),
-    );
-    return response;
-  }
 }
 
 /*** Read the accessible name from one Chrome accessibility-tree node. */
@@ -591,25 +492,6 @@ function readAxBooleanProperty(node: JsonRecord, name: string): boolean | undefi
   return isRecord(property) && isRecord(property.value) && typeof property.value.value === 'boolean'
     ? property.value.value
     : undefined;
-}
-
-/*** Wait until Chromium exposes its loopback DevTools endpoint. */
-async function waitForAsync(url: string): Promise<void> {
-  const deadline = Date.now() + 30_000;
-  while (Date.now() < deadline) {
-    try {
-      if ((await fetch(url)).ok) return;
-    } catch {
-      // Chrome is starting.
-    }
-    await Bun.sleep(25);
-  }
-  throw new Error(`Timed out waiting for Chrome at ${url}.`);
-}
-
-/*** Narrow an unknown JSON value to a record. */
-function isRecord(value: unknown): value is JsonRecord {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 try {
