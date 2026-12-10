@@ -17,6 +17,7 @@ import { avatarMeta } from '../avatar/avatarMeta';
 import { badgeMeta } from '../badge/badgeMeta';
 import { bottomSheetMeta } from '../bottom-sheet/bottomSheetMeta';
 import { breadcrumbsMeta } from '../breadcrumbs/breadcrumbsMeta';
+import { actionGroupMeta } from '../button/actionGroupMeta';
 import { buttonGroupMeta } from '../button/buttonGroupMeta';
 import { buttonMeta } from '../button/buttonMeta';
 import { iconButtonMeta } from '../button/iconButtonMeta';
@@ -137,6 +138,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Badge: badgeMeta,
   Breadcrumbs: breadcrumbsMeta,
   Button: buttonMeta,
+  ActionGroup: actionGroupMeta,
   ButtonGroup: buttonGroupMeta,
   Card: cardMeta,
   Calendar: calendarMeta,

@@ -327,6 +327,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'BottomSheet',
       'KeyboardAvoidingView',
       'Field',
+      'ActionGroup',
       'ButtonGroup',
       'Screen',
       'ScreenSection',
