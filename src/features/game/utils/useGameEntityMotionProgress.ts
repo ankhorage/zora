@@ -107,8 +107,8 @@ function createMotionSignature(plan: GameEntityMotionPlan): string {
 
 /*** Map serializable timeline easing names onto React Native easing functions. */
 function resolveMotionEasing(easing: GameEntityEasing) {
-  if (easing === 'ease-in') return Easing.in(Easing.ease);
-  if (easing === 'ease-out') return Easing.out(Easing.ease);
-  if (easing === 'ease-in-out') return Easing.inOut(Easing.ease);
-  return Easing.linear;
+  if (easing === 'ease-in') return Easing.in((value) => Easing.ease(value));
+  if (easing === 'ease-out') return Easing.out((value) => Easing.ease(value));
+  if (easing === 'ease-in-out') return Easing.inOut((value) => Easing.ease(value));
+  return (value: number) => Easing.linear(value);
 }
