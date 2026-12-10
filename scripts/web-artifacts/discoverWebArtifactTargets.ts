@@ -95,7 +95,8 @@ async function discoverEntryTargets(
         featurePath,
         runtimeKind,
         runtimeExports: [{ exportName, runtimeKind }],
-        sourceEntry: override ?? publicEntry,
+        sourceEntry:
+          exportName === 'ZoraWebStyleSheet' ? implementationPath : (override ?? publicEntry),
         sourceKind: override === undefined ? 'public' : 'web-artifact',
         typeExports:
           override === undefined

@@ -149,7 +149,7 @@ import { View } from '@ankhorage/zora/web/view';
 import { ZoraProvider } from '@ankhorage/zora/web/runtime';
 
 export default function Page() {
-  useEffect(() => { const sheet = document.querySelector<HTMLStyleElement>('style#react-native-stylesheet'); const beforeHydrationSheet = Reflect.get(window, '__zoraReactNativeWebStyleSheet'); const ruleCount = sheet?.sheet?.cssRules?.length ?? 0; StyleSheet.create({ hydrationProbe: { opacity: 0.99 } }); document.documentElement.setAttribute('data-hydrated', 'true'); document.documentElement.setAttribute('data-rnw-stylesheet-shared', String(beforeHydrationSheet === sheet)); document.documentElement.setAttribute('data-rnw-stylesheet-updated', String((sheet?.sheet?.cssRules?.length ?? 0) > ruleCount)); }, []);
+  useEffect(() => { const sheet = document.querySelector<HTMLStyleElement>('style#react-native-stylesheet'); const beforeHydrationSheet = Reflect.get(window, '__zoraReactNativeWebStyleSheet'); const beforeRuleCount = sheet?.sheet?.cssRules.length ?? 0; StyleSheet.create({ hydrationProbe: { opacity: 0.99 } }); document.documentElement.setAttribute('data-hydrated', 'true'); document.documentElement.setAttribute('data-rnw-stylesheet-shared', String(beforeHydrationSheet === sheet)); document.documentElement.setAttribute('data-rnw-dynamic-style-inserted', String((sheet?.sheet?.cssRules.length ?? 0) > beforeRuleCount)); }, []);
   return <main><RuntimeRenderer isRoot node={{ id: 'runtime-rnw-probe', type: 'RuntimeProbe' }} /><ZoraProvider mode="light"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="light-loading-region"><ActivityIndicator size="small" testID="light-spinner" /></View></ZoraProvider><ZoraProvider mode="dark"><View align="center" flex={1} justify="center" style={{ height: '100vh' }} testID="dark-loading-region"><ActivityIndicator size="small" testID="dark-spinner" /></View></ZoraProvider><span id="dark-small-label">Dark mode loading</span><ZoraProvider mode="light"><ActivityIndicator size="small" testID="light-small" /><ActivityIndicator aria-label="Publishing results" size="large" testID="light-large" /><Carousel showArrows showIndicators slides={[{ content: <span data-testid="carousel-slide-one">First carousel slide</span>, key: 'first' }, { content: <span data-testid="carousel-slide-two">Second carousel slide</span>, key: 'second' }]} style={{ height: 160 }} testID="carousel" transition="none" /></ZoraProvider><ZoraProvider mode="dark"><ActivityIndicator aria-labelledby="dark-small-label" size="small" testID="dark-small" /><ActivityIndicator size="large" testID="dark-large" /></ZoraProvider></main>;
 }
 `,
@@ -229,8 +229,8 @@ async function assertBrowserMatrixAsync(url: string) {
       await browser.waitForHydrationAsync();
       assert.deepEqual(await browser.reactNativeWebStyleSheetStateAsync(), {
         count: 1,
+        dynamicStyleInserted: true,
         preserved: true,
-        updated: true,
       });
       await assertMeasurementsAsync(browser, viewport.label, 'hydrated', viewport.height);
       await assertIndicatorVariantsAsync(browser, viewport.label, 'hydrated');
@@ -441,11 +441,11 @@ class ChromeSession {
   }
   async reactNativeWebStyleSheetStateAsync(): Promise<{
     readonly count: number;
+    readonly dynamicStyleInserted: boolean;
     readonly preserved: boolean;
-    readonly updated: boolean;
   }> {
     return this.evaluateAsync(
-      `({ count: document.querySelectorAll('style#react-native-stylesheet').length, preserved: document.documentElement.getAttribute('data-rnw-stylesheet-shared') === 'true', updated: document.documentElement.getAttribute('data-rnw-stylesheet-updated') === 'true' })`,
+      `({ count: document.querySelectorAll('style#react-native-stylesheet').length, dynamicStyleInserted: document.documentElement.getAttribute('data-rnw-dynamic-style-inserted') === 'true', preserved: document.documentElement.getAttribute('data-rnw-stylesheet-shared') === 'true' })`,
     );
   }
   async navigateAsync(url: string) {
