@@ -5,15 +5,18 @@ import type {
   SegmentedControlProps,
 } from '../../../../types/segmented-control';
 import { ActionGroup, Button, IconButton } from '../../../button/public';
+import { selectId } from '../../../selection/utils/resolveSelectionNextIds';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 /***
  * Controlled single-selection control for compact mode or value choices.
  *
  * Options render through the shared `ActionGroup` and `Button`; the selected option
- * is the one whose `value` equals the controlled `value`.
+ * is the one whose `value` equals the controlled `value`. In `icon` presentation an
+ * option without an `icon` renders its label as text instead of a default icon.
  */
 export const SegmentedControl = withZoraThemeScope(SegmentedControlInner);
 
+/*** Renders the segmented options inside one action group. */
 function SegmentedControlInner<TValue extends string = string>({
   themeId: _themeId,
   mode: _mode,
@@ -28,46 +31,37 @@ function SegmentedControlInner<TValue extends string = string>({
   interactionPolicy,
 }: SegmentedControlProps<TValue>) {
   const passive = interactionPolicy === 'passive';
+  const selectedIds: readonly string[] = value === undefined ? [] : [value];
 
+  /*** Renders one option with consistent radio semantics in every presentation. */
   const renderItem = (item: SegmentedControlItem<TValue>) => {
     const selected = item.value === value;
-    const variant = selected ? 'solid' : 'outline';
     const itemDisabled = disabled === true || item.disabled === true;
-    const handlePress = () => {
-      if (passive || itemDisabled || selected) return;
-      onValueChange?.(item.value);
-    };
+    const common = {
+      accessibilityRole: 'radio',
+      accessibilityState: { selected, disabled: itemDisabled },
+      color,
+      disabled: itemDisabled,
+      interactionPolicy,
+      size,
+      testID: item.testID,
+      variant: selected ? 'solid' : 'outline',
+      onPress: () => {
+        if (passive || itemDisabled) return;
+        const [next] = selectId({ mode: 'single', ids: selectedIds, id: item.value });
+        if (next !== value) onValueChange?.(item.value);
+      },
+    } as const;
 
-    if (presentation === 'icon') {
-      return (
-        <IconButton
-          key={item.value}
-          color={color}
-          disabled={itemDisabled}
-          icon={item.icon}
-          interactionPolicy={interactionPolicy}
-          label={item.label}
-          onPress={handlePress}
-          size={size}
-          testID={item.testID}
-          variant={variant}
-        />
-      );
+    if (presentation === 'icon' && item.icon) {
+      return <IconButton key={item.value} {...common} icon={item.icon} label={item.label} />;
     }
 
     return (
       <Button
         key={item.value}
-        accessibilityRole="radio"
-        accessibilityState={{ selected, disabled: itemDisabled }}
-        color={color}
-        disabled={itemDisabled}
-        interactionPolicy={interactionPolicy}
+        {...common}
         leadingIcon={presentation === 'icon-text' ? item.icon : undefined}
-        onPress={handlePress}
-        size={size}
-        testID={item.testID}
-        variant={variant}
       >
         {item.label}
       </Button>

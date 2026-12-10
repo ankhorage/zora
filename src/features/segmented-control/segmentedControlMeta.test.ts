@@ -10,4 +10,12 @@ test('SegmentedControl exposes controlled single-selection authoring metadata', 
   expect(segmentedControlMeta.events.valueChange.eventType).toBe('segmentedControl.valueChange');
   expect(Object.keys(segmentedControlMeta.bindings.props)).toEqual(['value']);
   expect(segmentedControlMeta.props.presentation.enum).toEqual(['text', 'icon', 'icon-text']);
+  expect(segmentedControlMeta.props.value.type).toBe('string');
+  expect(segmentedControlMeta.props.color.enum).toContain('primary');
+  expect(segmentedControlMeta.props.items.itemSchema.map((field) => field.key)).toEqual([
+    'value',
+    'label',
+    'icon',
+    'disabled',
+  ]);
 });

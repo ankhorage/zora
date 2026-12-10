@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+import { ZORA_COLORS } from '../theme/colorModel';
 
 export const segmentedControlMeta = {
   name: 'SegmentedControl',
@@ -24,9 +25,11 @@ export const segmentedControlMeta = {
       itemSchema: [
         { key: 'value', schema: { type: 'string', category: 'Identity' } },
         { key: 'label', schema: { type: 'string', category: 'Content' } },
+        { key: 'icon', schema: { type: 'object', category: 'Content' } },
         { key: 'disabled', schema: { type: 'boolean', category: 'State' } },
       ],
     },
+    value: { type: 'string', category: 'Selection', label: 'Value' },
     presentation: {
       type: 'enum',
       category: 'Content',
@@ -35,6 +38,7 @@ export const segmentedControlMeta = {
       default: 'text',
     },
     disabled: { type: 'boolean', category: 'State' },
+    color: { type: 'enum', category: 'Style', label: 'Color', enum: [...ZORA_COLORS] },
     size: { type: 'enum', category: 'Style', enum: ['s', 'm', 'l'] },
   },
 } as const satisfies ZoraComponentMeta;
