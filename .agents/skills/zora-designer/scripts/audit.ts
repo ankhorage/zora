@@ -1,7 +1,10 @@
 #!/usr/bin/env bun
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+
+import { assertRecord } from './utils/assertRecord.ts';
+import { isRecord } from './utils/isRecord.ts';
+import { runSkillCli } from './utils/runSkillCli.ts';
 
 const RUBRIC_URL = new URL('../assets/audit-rubric.json', import.meta.url);
 const HUMAN_SECTIONS = [
@@ -776,16 +779,6 @@ function readStringArray(value: unknown): string[] {
     : [];
 }
 
-/*** Narrow an unknown value to a non-array record. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/*** Require an object-shaped input value. */
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
-  if (!isRecord(value)) throw new Error(`${label} must be an object.`);
-}
-
 /*** Run catalog inspection or deterministic artifact generation from the command line. */
 async function main() {
   const [command, inputPath, outputPath] = process.argv.slice(2);
@@ -805,9 +798,4 @@ async function main() {
   throw new Error('Usage: audit.ts catalog | audit.ts audit <input.json> [output.md]');
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  main().catch((error) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  });
-}
+runSkillCli(import.meta.url, main);

@@ -1,9 +1,10 @@
 #!/usr/bin/env bun
 
-import { access, readdir, writeFile } from 'node:fs/promises';
+import { readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 import { loadContractsApi } from './owner-api.ts';
+import { pathExistsAsync } from './utils/pathExistsAsync.ts';
 
 const CATEGORY_ROOT = 'src/templates/categories';
 
@@ -32,7 +33,7 @@ export async function generateTemplateCatalog(
     const categoryRoot = join(categoriesRoot, categoryEntry.name);
     for (const templateEntry of await readDirectories(categoryRoot)) {
       const manifestPath = join(categoryRoot, templateEntry.name, 'createAppManifest.ts');
-      if (!(await pathExists(manifestPath))) continue;
+      if (!(await pathExistsAsync(manifestPath))) continue;
       definitions.push({
         category,
         categoryDirectory: categoryEntry.name,
@@ -78,16 +79,6 @@ async function readDirectories(directory: string) {
   return (await readdir(directory, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory())
     .sort((left, right) => left.name.localeCompare(right.name));
-}
-
-/*** Return whether a filesystem path exists. */
-async function pathExists(filePath: string): Promise<boolean> {
-  try {
-    await access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
 }
 
 if (import.meta.main) {
