@@ -13,6 +13,7 @@ export interface TimelineManifestItem {
   readonly description?: string;
   readonly meta?: string;
   readonly status?: ZoraColor;
+  readonly icon?: Exclude<ButtonIconSpec, { readonly source: unknown }>;
   readonly marker?: MediaAssetReference;
   readonly markerAlt?: string;
 }

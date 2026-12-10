@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { isSerializableValue, type MediaAssetRegistry, type UiNode } from '@ankhorage/contracts';
+import ioniconsGlyphs from '@react-native-vector-icons/ionicons/glyphmaps/Ionicons.json';
 import { expect, mock, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React from 'react';
@@ -52,6 +53,7 @@ const manifestTimelineProps = {
       title: 'Company integrated',
       meta: '2026-11-23T09:00:00Z',
       status: 'primary',
+      icon: { name: 'checkmark-outline' },
     },
   ],
 } as const satisfies TimelineManifestProps;
@@ -81,6 +83,14 @@ test('keeps Timeline manifest items serializable and rejects executable values',
   ).toBe(false);
 });
 
+test('rejects executable values inside a Timeline manifest icon', () => {
+  expect(
+    isSerializableValue({
+      items: [{ id: 'bad', title: 'Bad', icon: { name: () => 'checkmark-outline' } }],
+    }),
+  ).toBe(false);
+});
+
 test('maps serializable Timeline markers through the runtime while preserving item order and connector height', async () => {
   const { Timeline, ZoraProvider } = await loadTimelineRuntime();
   const browser = new Window();
@@ -104,7 +114,15 @@ test('maps serializable Timeline markers through the runtime while preserving it
     const content = firstItem?.lastElementChild;
     const text = timeline?.textContent ?? '';
 
+    const secondItem = timeline?.children.item(1);
+    const iconMarker = secondItem?.firstElementChild.firstElementChild;
+    const iconGlyph = iconMarker?.querySelector('[aria-hidden="true"]');
+
     expect(marker?.getAttribute('aria-label')).toBe('Acquisition marker');
+    expect(secondItem?.querySelector('[role="img"]')).toBeNull();
+    expect(iconMarker?.getAttribute('style')).toContain('width:20px');
+    expect(iconGlyph?.getAttribute('style')).toContain('font-family:Ionicons');
+    expect(iconGlyph?.textContent).toBe(String.fromCodePoint(ioniconsGlyphs['checkmark-outline']));
     expect(text.indexOf('Company acquired')).toBeLessThan(text.indexOf('Company integrated'));
     expect(connector?.getAttribute('style')).toContain('flex:1');
     expect(connector?.getAttribute('style')).not.toContain('height:36px');

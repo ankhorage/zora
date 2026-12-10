@@ -527,6 +527,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
           enum: ZORA_COLORS,
         },
       },
+      { key: 'icon', schema: { type: 'object', category: 'Content', label: 'Icon marker' } },
       {
         key: 'marker',
         schema: {
