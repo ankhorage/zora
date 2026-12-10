@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'bun:test';
+import { beforeEach, expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -21,6 +21,17 @@ interface ViewProps {
 }
 
 const pressHandlers = new Map<string, () => void>();
+
+beforeEach(() => {
+  pressHandlers.clear();
+});
+
+/*** Presses a rendered option, failing when it was not rendered. */
+function press(id: string) {
+  const handler = pressHandlers.get(id);
+  if (!handler) throw new Error(`No press handler rendered for "${id}"`);
+  handler();
+}
 
 /*** Records each rendered option so tests can read its state and trigger its press. */
 function renderOption(kind: string, props: PressProps, text: string | undefined) {
@@ -66,6 +77,8 @@ const items = [
   { value: 'c', label: 'Gamma', testID: 'c' },
 ] as const;
 
+const iconItems = items.slice(0, 2);
+
 /*** Returns the rendered option markup for one test id. */
 function option(markup: string, id: string) {
   return new RegExp(`<button[^>]*data-id="${id}"[^>]*>`).exec(markup)?.[0] ?? '';
@@ -92,33 +105,38 @@ test('exposes the options as one radiogroup that owns the testID', () => {
   expect(markup).toContain('<div data-role="radiogroup" data-id="mode">');
 });
 
-test('icon-only options keep selected state and use their own icon', () => {
+test('icon presentation renders every option as an icon button when all have icons', () => {
   const markup = renderToStaticMarkup(
-    <SegmentedControl items={items} presentation="icon" value="a" />,
+    <SegmentedControl items={iconItems} presentation="icon" value="a" />,
   );
 
   expect(option(markup, 'a')).toContain('data-kind="icon"');
   expect(option(markup, 'a')).toContain('data-icon="home-outline"');
   expect(option(markup, 'a')).toContain('data-checked="true"');
+  expect(option(markup, 'b')).toContain('data-kind="icon"');
 });
 
-test('icon presentation renders an option without icon as text, not a default icon', () => {
+test.each(['icon', 'icon-text'] as const)(
+  '%s presentation falls back to text for the whole group when an item lacks an icon',
+  (presentation) => {
+    const markup = renderToStaticMarkup(
+      <SegmentedControl items={items} presentation={presentation} value="a" />,
+    );
+
+    for (const id of ['a', 'b', 'c']) {
+      expect(option(markup, id)).toContain('data-kind="button"');
+      expect(option(markup, id)).not.toContain('data-icon');
+    }
+  },
+);
+
+test('icon-text presentation shows leading icons on every option when all have icons', () => {
   const markup = renderToStaticMarkup(
-    <SegmentedControl items={items} presentation="icon" value="a" />,
+    <SegmentedControl items={iconItems} presentation="icon-text" value="a" />,
   );
 
-  expect(option(markup, 'c')).toContain('data-kind="button"');
-  expect(option(markup, 'c')).not.toContain('data-icon');
-  expect(markup).toContain('Gamma');
-});
-
-test('icon-text presentation shows leading icons only for items that have one', () => {
-  const markup = renderToStaticMarkup(
-    <SegmentedControl items={items} presentation="icon-text" value="a" />,
-  );
-
+  expect(option(markup, 'a')).toContain('data-icon="home-outline"');
   expect(option(markup, 'b')).toContain('data-icon="star-outline"');
-  expect(option(markup, 'c')).not.toContain('data-icon');
 });
 
 test('pressing another option emits its value; pressing the selected one does not', () => {
@@ -127,8 +145,8 @@ test('pressing another option emits its value; pressing the selected one does no
     <SegmentedControl items={items} onValueChange={(next) => changes.push(next)} value="a" />,
   );
 
-  pressHandlers.get('a')?.();
-  pressHandlers.get('b')?.();
+  press('a');
+  press('b');
 
   expect(changes).toEqual(['b']);
 });
@@ -140,7 +158,7 @@ test('disabled and passive controls never emit changes', () => {
   renderToStaticMarkup(
     <SegmentedControl disabled items={items} onValueChange={onValueChange} value="a" />,
   );
-  pressHandlers.get('b')?.();
+  press('b');
 
   renderToStaticMarkup(
     <SegmentedControl
@@ -150,7 +168,7 @@ test('disabled and passive controls never emit changes', () => {
       value="a"
     />,
   );
-  pressHandlers.get('b')?.();
+  press('b');
 
   renderToStaticMarkup(
     <SegmentedControl
@@ -159,7 +177,7 @@ test('disabled and passive controls never emit changes', () => {
       value="a"
     />,
   );
-  pressHandlers.get('x')?.();
+  press('x');
 
   expect(changes).toEqual([]);
 });

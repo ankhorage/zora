@@ -12,8 +12,9 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
  * Controlled single-selection control for compact mode or value choices.
  *
  * Options render through the shared `ActionGroup` and `Button`; the selected option
- * is the one whose `value` equals the controlled `value`. In `icon` presentation an
- * option without an `icon` renders its label as text instead of a default icon.
+ * is the one whose `value` equals the controlled `value`. The presentation is resolved
+ * for the whole group: when any option lacks an `icon`, `icon` and `icon-text` fall back
+ * to `text` for every option, so the group never mixes presentations or default icons.
  */
 export const SegmentedControl = withZoraThemeScope(SegmentedControlInner);
 
@@ -25,12 +26,13 @@ function SegmentedControlInner<TValue extends string = string>({
   items,
   value,
   onValueChange,
-  presentation = 'text',
+  presentation: requestedPresentation = 'text',
   color = 'primary',
   size = 'm',
   disabled,
   interactionPolicy,
 }: SegmentedControlProps<TValue>) {
+  const presentation = items.every((item) => item.icon) ? requestedPresentation : 'text';
   const passive = interactionPolicy === 'passive';
   const selectedIds: readonly string[] = value === undefined ? [] : [value];
 
