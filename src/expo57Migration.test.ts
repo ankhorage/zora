@@ -85,7 +85,9 @@ describe('portable ZORA package boundary', () => {
     expect(peers.react).toBe('19.2.3 || 19.3');
     expect(development.react).toBe('19.3.0');
     expect(readValue(peers, 'react-native')).toBe('0.86.x || 0.88.x');
-    expect(readValue(peers, 'react-native-svg')).toBe('15.15.4 || 15.16.0 || 15.16.1');
+    expect(readValue(peers, 'react-native-svg')).toBe(
+      '15.15.4 || 15.16.0 || 15.16.1 || 15.16.2',
+    );
     expect(readValue(development, 'react-native-svg')).toMatch(SEMVER_PATTERNS.exact);
     expect(readValue(peers, 'react-native-web')).toMatch(SEMVER_PATTERNS.tilde);
     expect(readValue(peers, 'react-native-gesture-handler')).toBe('~2.32.0 || ~3.3.0 || ~3.5.0');
