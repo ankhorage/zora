@@ -48,7 +48,7 @@
     "@ankhorage/game": "^0.1.4",
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
-    "@ankhorage/reader": "^0.1.4",
+    "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^5.10.3",
     "@ankhorage/surface": "^9.9.1",
     "@ankhorage/utility": "^1.11.0",
