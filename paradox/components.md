@@ -2360,6 +2360,8 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityRole | `string \| undefined` | no | — |  |
+| accessibilityState | `import("react-native").AccessibilityState \| undefined` | no | — |  |
 | color | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
 | icon | `import("@ankhorage/surface").IconSource \| undefined` | no | — |  |
@@ -3772,6 +3774,34 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | windowSize | `number \| undefined` | no | — |  |
 
+## SegmentedControl
+
+Source: `src/features/segmented-control/adapters/inbound/SegmentedControl.tsx:19:14`
+
+Controlled single-selection control for compact mode or value choices.
+
+Options render through the shared `ActionGroup` and `Button`; the selected option
+is the one whose `value` equals the controlled `value`. The presentation is resolved
+for the whole group: when any option lacks an `icon`, `icon` and `icon-text` fall back
+to `text` for every option, so the group never mixes presentations or default icons.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| color | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no | — |  |
+| disabled | `boolean \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| items | `readonly SegmentedControlItem<TValue>[]` | yes | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onValueChange | `((value: TValue) => void) \| undefined` | no | — |  |
+| presentation | `SegmentedControlPresentation \| undefined` | no | — |  |
+| size | `ZoraControlSize \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+| value | `TValue \| undefined` | no | — |  |
+
 ## Select
 
 Source: `src/features/form/select/adapters/inbound/Select.web.tsx:16:14`
@@ -4988,6 +5018,35 @@ Export paths: `src/index.ts`
 | width | `Responsive<string \| number> \| undefined` | no | — |  |
 | wrap | `Responsive<"wrap" \| "nowrap"> \| undefined` | no | — |  |
 | zIndex | `Responsive<number> \| undefined` | no | — |  |
+
+## ViewTransition
+
+Source: `src/features/view-transition/adapters/inbound/ViewTransition.web.tsx:24:1`
+
+Renders the stable React 19.3 ViewTransition and disables its animations under reduced motion.
+
+Transitions activate only for updates inside `startTransition`, Suspense reveals, and
+`useDeferredValue` updates; ordinary urgent state updates never animate. Shared element
+transitions need the same unique `name` in the outgoing and incoming trees. Custom class names
+are web-only: consumers supply the matching `::view-transition-*` CSS, and ZORA adds no styling.
+Requires React 19.3 or newer on web.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| children | `React.ReactNode \| undefined` | no | — |  |
+| default | `ViewTransitionClass \| undefined` | no | — |  |
+| enter | `ViewTransitionClass \| undefined` | no | — |  |
+| exit | `ViewTransitionClass \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| name | `string \| undefined` | no | — |  |
+| onEnter | `(event: ViewTransitionEvent) => void \| undefined` | no | — |  |
+| onExit | `(event: ViewTransitionEvent) => void \| undefined` | no | — |  |
+| onShare | `(event: ViewTransitionEvent) => void \| undefined` | no | — |  |
+| onUpdate | `(event: ViewTransitionEvent) => void \| undefined` | no | — |  |
+| share | `ViewTransitionClass \| undefined` | no | — |  |
+| update | `ViewTransitionClass \| undefined` | no | — |  |
 
 ## ZoraProvider
 

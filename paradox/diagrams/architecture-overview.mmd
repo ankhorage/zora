@@ -1968,6 +1968,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_scanner_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_section_screenSectionMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_section_sectionHeaderMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_segmented_control_segmentedControlMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_selection_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_skeleton_skeletonMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_spatial_grid_meta_ts
@@ -1989,6 +1990,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_typography_textMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_uploader_uploaderMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_video_videoMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_view_transition_viewTransitionMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_types_authoring_ts
   module_src_features_registry_createEventCapabilities_ts["src/features/registry/createEventCapabilities.ts"]
   package__ankhorage_zora -.-> module_src_features_registry_createEventCapabilities_ts
@@ -2078,6 +2080,7 @@ graph TD
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_rich_text_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_scanner_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_section_public_ts
+  module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_segmented_control_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_selection_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_skeleton_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_spatial_grid_public_ts
@@ -2094,6 +2097,7 @@ graph TD
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_typography_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_uploader_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_video_public_ts
+  module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_view_transition_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_types_registry_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts["src/features/registry/ZORA_COMPONENT_REGISTRY.ts"]
   package__ankhorage_zora -.-> module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts
@@ -2181,6 +2185,19 @@ graph TD
   module_src_features_section_sectionHeaderMeta_ts["src/features/section/sectionHeaderMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_section_sectionHeaderMeta_ts
   module_src_features_section_sectionHeaderMeta_ts --> module_src_types_authoring_ts
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx["src/features/segmented-control/adapters/inbound/SegmentedControl.tsx"]
+  package__ankhorage_zora -.-> module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_button_public_ts
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_layout_public_ts
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_selection_utils_resolveSelectionNextIds_ts
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_types_segmented_control_ts
+  module_src_features_segmented_control_public_ts["src/features/segmented-control/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_segmented_control_public_ts
+  module_src_features_segmented_control_segmentedControlMeta_ts["src/features/segmented-control/segmentedControlMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_segmented_control_segmentedControlMeta_ts
+  module_src_features_segmented_control_segmentedControlMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_segmented_control_segmentedControlMeta_ts --> module_src_types_authoring_ts
   module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx["src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx"]
   package__ankhorage_zora -.-> module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx
   module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx --> module_src_features_selection_adapters_inbound_SelectionProvider_tsx
@@ -2712,6 +2729,27 @@ graph TD
   module_src_features_video_videoMeta_ts["src/features/video/videoMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_video_videoMeta_ts
   module_src_features_video_videoMeta_ts --> module_src_types_authoring_ts
+  module_src_features_view_transition_adapters_inbound_ViewTransition_native_tsx["src/features/view-transition/adapters/inbound/ViewTransition.native.tsx"]
+  package__ankhorage_zora -.-> module_src_features_view_transition_adapters_inbound_ViewTransition_native_tsx
+  module_src_features_view_transition_adapters_inbound_ViewTransition_native_tsx --> module_src_types_view_transition_ts
+  module_src_features_view_transition_adapters_inbound_ViewTransition_tsx["src/features/view-transition/adapters/inbound/ViewTransition.tsx"]
+  package__ankhorage_zora -.-> module_src_features_view_transition_adapters_inbound_ViewTransition_tsx
+  module_src_features_view_transition_adapters_inbound_ViewTransition_web_tsx["src/features/view-transition/adapters/inbound/ViewTransition.web.tsx"]
+  package__ankhorage_zora -.-> module_src_features_view_transition_adapters_inbound_ViewTransition_web_tsx
+  module_src_features_view_transition_adapters_inbound_ViewTransition_web_tsx --> module_src_features_view_transition_utils_resolveViewTransitionClass_ts
+  module_src_features_view_transition_adapters_inbound_ViewTransition_web_tsx --> module_src_features_view_transition_utils_useViewTransitionReducedMotion_ts
+  module_src_features_view_transition_adapters_inbound_ViewTransition_web_tsx --> module_src_types_view_transition_ts
+  module_src_features_view_transition_public_ts["src/features/view-transition/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_view_transition_public_ts
+  module_src_features_view_transition_utils_resolveViewTransitionClass_ts["src/features/view-transition/utils/resolveViewTransitionClass.ts"]
+  package__ankhorage_zora -.-> module_src_features_view_transition_utils_resolveViewTransitionClass_ts
+  module_src_features_view_transition_utils_resolveViewTransitionClass_ts --> module_src_types_view_transition_ts
+  module_src_features_view_transition_utils_useViewTransitionReducedMotion_ts["src/features/view-transition/utils/useViewTransitionReducedMotion.ts"]
+  package__ankhorage_zora -.-> module_src_features_view_transition_utils_useViewTransitionReducedMotion_ts
+  module_src_features_view_transition_viewTransitionMeta_ts["src/features/view-transition/viewTransitionMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_view_transition_viewTransitionMeta_ts
+  module_src_features_view_transition_viewTransitionMeta_ts --> module_src_constants_authoring_ts
+  module_src_features_view_transition_viewTransitionMeta_ts --> module_src_types_authoring_ts
   module_src_index_ts["src/index.ts"]
   module_src_readerFree_ts["src/readerFree.ts"]
   package__ankhorage_zora -.-> module_src_readerFree_ts
@@ -2996,6 +3034,11 @@ graph TD
   module_src_types_section_ts["src/types/section.ts"]
   package__ankhorage_zora -.-> module_src_types_section_ts
   module_src_types_section_ts --> module_src_types_base_ts
+  module_src_types_segmented_control_ts["src/types/segmented-control.ts"]
+  package__ankhorage_zora -.-> module_src_types_segmented_control_ts
+  module_src_types_segmented_control_ts --> module_src_types_base_ts
+  module_src_types_segmented_control_ts --> module_src_types_control_ts
+  module_src_types_segmented_control_ts --> module_src_types_theme_ts
   module_src_types_select_ts["src/types/select.ts"]
   package__ankhorage_zora -.-> module_src_types_select_ts
   module_src_types_select_ts --> module_src_types_base_ts
@@ -3073,3 +3116,6 @@ graph TD
   package__ankhorage_zora -.-> module_src_types_video_ts
   module_src_types_video_ts --> module_src_types_base_ts
   module_src_types_video_ts --> module_src_types_image_ts
+  module_src_types_view_transition_ts["src/types/view-transition.ts"]
+  package__ankhorage_zora -.-> module_src_types_view_transition_ts
+  module_src_types_view_transition_ts --> module_src_types_base_ts

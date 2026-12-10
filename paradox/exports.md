@@ -4218,12 +4218,14 @@ Icon-only button for compact actions; requires an accessible `label`.
 
 Kind: `type`
 Module: `src/types/icon-button.ts`
-Source: `src/types/icon-button.ts:8:1`
+Source: `src/types/icon-button.ts:9:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityRole | property | `string \| undefined` | no |  |
+| accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | color | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | icon | property | `import("@ankhorage/surface").IconSource \| undefined` | no |  |
@@ -6564,6 +6566,64 @@ Module: `src/features/list/adapters/inbound/SectionList.tsx`
 Source: `src/features/list/adapters/inbound/SectionList.tsx:14:14`
 
 Virtualizes manifest children grouped by explicit section identities and child counts.
+
+## SegmentedControl
+
+Kind: `value`
+Module: `src/features/segmented-control/adapters/inbound/SegmentedControl.tsx`
+Source: `src/features/segmented-control/adapters/inbound/SegmentedControl.tsx:19:14`
+
+Controlled single-selection control for compact mode or value choices.
+
+Options render through the shared `ActionGroup` and `Button`; the selected option
+is the one whose `value` equals the controlled `value`. The presentation is resolved
+for the whole group: when any option lacks an `icon`, `icon` and `icon-text` fall back
+to `text` for every option, so the group never mixes presentations or default icons.
+
+## SegmentedControlItem
+
+Kind: `type`
+Module: `src/types/segmented-control.ts`
+Source: `src/types/segmented-control.ts:9:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| disabled | property | `boolean \| undefined` | no |  |
+| icon | property | `import("@ankhorage/surface").IconSource \| undefined` | no |  |
+| label | property | `string` | yes |  |
+| testID | property | `string \| undefined` | no |  |
+| value | property | `TValue` | yes |  |
+
+## SegmentedControlPresentation
+
+Kind: `unknown`
+Module: `src/types/segmented-control.ts`
+Source: `src/types/segmented-control.ts:7:1`
+
+## SegmentedControlProps
+
+Kind: `type`
+Module: `src/types/segmented-control.ts`
+Source: `src/types/segmented-control.ts:18:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
+| disabled | property | `boolean \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| items | property | `readonly SegmentedControlItem<TValue>[]` | yes |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onValueChange | property | `((value: TValue) => void) \| undefined` | no |  |
+| presentation | property | `SegmentedControlPresentation \| undefined` | no |  |
+| size | property | `ZoraControlSize \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| value | property | `TValue \| undefined` | no |  |
 
 ## Select
 
@@ -8964,6 +9024,92 @@ Source: `src/types/layout.ts:13:1`
 | wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
 | zIndex | property | `Responsive<number> \| undefined` | no |  |
 
+## ViewTransition
+
+Kind: `function`
+Module: `src/features/view-transition/adapters/inbound/ViewTransition.web.tsx`
+Source: `src/features/view-transition/adapters/inbound/ViewTransition.web.tsx:24:1`
+
+Renders the stable React 19.3 ViewTransition and disables its animations under reduced motion.
+
+Transitions activate only for updates inside `startTransition`, Suspense reveals, and
+`useDeferredValue` updates; ordinary urgent state updates never animate. Shared element
+transitions need the same unique `name` in the outgoing and incoming trees. Custom class names
+are web-only: consumers supply the matching `::view-transition-*` CSS, and ZORA adds no styling.
+Requires React 19.3 or newer on web.
+
+### Signatures
+
+- `({
+  children,
+  name,
+  default: defaultClass,
+  enter,
+  exit,
+  update,
+  share,
+  onEnter,
+  onExit,
+  onUpdate,
+  onShare,
+}: ViewTransitionProps) => React.JSX.Element`
+  - {
+  children,
+  name,
+  default: defaultClass,
+  enter,
+  exit,
+  update,
+  share,
+  onEnter,
+  onExit,
+  onUpdate,
+  onShare,
+}: `ViewTransitionProps`
+  - returns: `React.JSX.Element`
+
+## ViewTransitionClass
+
+Kind: `unknown`
+Module: `src/types/view-transition.ts`
+Source: `src/types/view-transition.ts:6:1`
+
+## ViewTransitionEvent
+
+Kind: `type`
+Module: `src/types/view-transition.ts`
+Source: `src/types/view-transition.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `string` | yes |  |
+| types | property | `readonly string[]` | yes |  |
+
+## ViewTransitionProps
+
+Kind: `type`
+Module: `src/types/view-transition.ts`
+Source: `src/types/view-transition.ts:18:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| children | property | `React.ReactNode` | no |  |
+| default | property | `ViewTransitionClass \| undefined` | no |  |
+| enter | property | `ViewTransitionClass \| undefined` | no |  |
+| exit | property | `ViewTransitionClass \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| onEnter | property | `((event: ViewTransitionEvent) => void) \| undefined` | no |  |
+| onExit | property | `((event: ViewTransitionEvent) => void) \| undefined` | no |  |
+| onShare | property | `((event: ViewTransitionEvent) => void) \| undefined` | no |  |
+| onUpdate | property | `((event: ViewTransitionEvent) => void) \| undefined` | no |  |
+| share | property | `ViewTransitionClass \| undefined` | no |  |
+| update | property | `ViewTransitionClass \| undefined` | no |  |
+
 ## withZoraThemeScope
 
 Kind: `function`
@@ -8982,7 +9128,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:253:14`
+Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:257:14`
 
 The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
 
@@ -9002,7 +9148,7 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:125:14`
+Source: `src/features/registry/componentMeta.ts:127:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
@@ -9040,7 +9186,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:182:14`
+Source: `src/constants/authoring.ts:186:14`
 
 ## ZoraBaseProps
 

@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_resolveViewTransitionClass as resolveViewTransitionClass
+  participant participant_toPortableHandler as toPortableHandler
+  participant participant_useViewTransitionReducedMotion as useViewTransitionReducedMotion
+  participant participant_ViewTransition as ViewTransition
+  participant_ViewTransition->>participant_useViewTransitionReducedMotion: useViewTransitionReducedMotion()
+  participant_useViewTransitionReducedMotion-->>participant_ViewTransition: return
+  participant_ViewTransition->>participant_resolveViewTransitionClass: resolveViewTransitionClass()
+  participant_resolveViewTransitionClass-->>participant_ViewTransition: return
+  participant_ViewTransition->>participant_toPortableHandler: toPortableHandler()
+  participant_toPortableHandler-->>participant_ViewTransition: return

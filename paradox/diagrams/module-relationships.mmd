@@ -466,6 +466,9 @@ graph LR
   module_src_features_section_public_ts["src/features/section/public.ts"]
   module_src_features_section_screenSectionMeta_ts["src/features/section/screenSectionMeta.ts"]
   module_src_features_section_sectionHeaderMeta_ts["src/features/section/sectionHeaderMeta.ts"]
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx["src/features/segmented-control/adapters/inbound/SegmentedControl.tsx"]
+  module_src_features_segmented_control_public_ts["src/features/segmented-control/public.ts"]
+  module_src_features_segmented_control_segmentedControlMeta_ts["src/features/segmented-control/segmentedControlMeta.ts"]
   module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx["src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx"]
   module_src_features_selection_adapters_inbound_SelectableItem_tsx["src/features/selection/adapters/inbound/SelectableItem.tsx"]
   module_src_features_selection_adapters_inbound_SelectionProvider_tsx["src/features/selection/adapters/inbound/SelectionProvider.tsx"]
@@ -596,6 +599,13 @@ graph LR
   module_src_features_video_adapters_inbound_Video_web_tsx["src/features/video/adapters/inbound/Video.web.tsx"]
   module_src_features_video_public_ts["src/features/video/public.ts"]
   module_src_features_video_videoMeta_ts["src/features/video/videoMeta.ts"]
+  module_src_features_view_transition_adapters_inbound_ViewTransition_native_tsx["src/features/view-transition/adapters/inbound/ViewTransition.native.tsx"]
+  module_src_features_view_transition_adapters_inbound_ViewTransition_tsx["src/features/view-transition/adapters/inbound/ViewTransition.tsx"]
+  module_src_features_view_transition_adapters_inbound_ViewTransition_web_tsx["src/features/view-transition/adapters/inbound/ViewTransition.web.tsx"]
+  module_src_features_view_transition_public_ts["src/features/view-transition/public.ts"]
+  module_src_features_view_transition_utils_resolveViewTransitionClass_ts["src/features/view-transition/utils/resolveViewTransitionClass.ts"]
+  module_src_features_view_transition_utils_useViewTransitionReducedMotion_ts["src/features/view-transition/utils/useViewTransitionReducedMotion.ts"]
+  module_src_features_view_transition_viewTransitionMeta_ts["src/features/view-transition/viewTransitionMeta.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_readerFree_ts["src/readerFree.ts"]
   module_src_types_accordion_ts["src/types/accordion.ts"]
@@ -677,6 +687,7 @@ graph LR
   module_src_types_scanner_ts["src/types/scanner.ts"]
   module_src_types_search_input_ts["src/types/search-input.ts"]
   module_src_types_section_ts["src/types/section.ts"]
+  module_src_types_segmented_control_ts["src/types/segmented-control.ts"]
   module_src_types_select_ts["src/types/select.ts"]
   module_src_types_selection_ts["src/types/selection.ts"]
   module_src_types_skeleton_ts["src/types/skeleton.ts"]
@@ -700,6 +711,7 @@ graph LR
   module_src_types_tree_view_ts["src/types/tree-view.ts"]
   module_src_types_upload_ts["src/types/upload.ts"]
   module_src_types_video_ts["src/types/video.ts"]
+  module_src_types_view_transition_ts["src/types/view-transition.ts"]
   module_src_capabilities_index_ts --> module_src_features_registry_createEventCapabilities_ts
   module_src_features_accordion_accordionItemMeta_ts --> module_src_constants_authoring_ts
   module_src_features_accordion_accordionItemMeta_ts --> module_src_types_authoring_ts
@@ -1786,6 +1798,7 @@ graph LR
   module_src_features_registry_componentMeta_ts --> module_src_features_scanner_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_section_screenSectionMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_section_sectionHeaderMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_segmented_control_segmentedControlMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_selection_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_skeleton_skeletonMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_spatial_grid_meta_ts
@@ -1807,6 +1820,7 @@ graph LR
   module_src_features_registry_componentMeta_ts --> module_src_features_typography_textMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_uploader_uploaderMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_video_videoMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_view_transition_viewTransitionMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_types_authoring_ts
   module_src_features_registry_createEventCapabilities_ts --> module_src_features_registry_componentMeta_ts
   module_src_features_registry_createEventCapabilities_ts --> module_src_types_authoring_ts
@@ -1878,6 +1892,7 @@ graph LR
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_rich_text_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_scanner_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_section_public_ts
+  module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_segmented_control_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_selection_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_skeleton_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_spatial_grid_public_ts
@@ -1894,6 +1909,7 @@ graph LR
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_typography_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_uploader_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_video_public_ts
+  module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_features_view_transition_public_ts
   module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> module_src_types_registry_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_reader_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_registry_createZoraComponentRegistry_ts
@@ -1945,6 +1961,13 @@ graph LR
   module_src_features_section_screenSectionMeta_ts --> module_src_constants_authoring_ts
   module_src_features_section_screenSectionMeta_ts --> module_src_types_authoring_ts
   module_src_features_section_sectionHeaderMeta_ts --> module_src_types_authoring_ts
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_button_public_ts
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_layout_public_ts
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_selection_utils_resolveSelectionNextIds_ts
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_types_segmented_control_ts
+  module_src_features_segmented_control_segmentedControlMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_segmented_control_segmentedControlMeta_ts --> module_src_types_authoring_ts
   module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx --> module_src_features_selection_adapters_inbound_SelectionProvider_tsx
   module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx --> module_src_types_selection_ts
   module_src_features_selection_adapters_inbound_SelectableItem_tsx --> module_src_features_selection_adapters_inbound_SelectionProvider_tsx
@@ -2216,6 +2239,13 @@ graph LR
   module_src_features_video_adapters_inbound_Video_web_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_video_adapters_inbound_Video_web_tsx --> module_src_types_video_ts
   module_src_features_video_videoMeta_ts --> module_src_types_authoring_ts
+  module_src_features_view_transition_adapters_inbound_ViewTransition_native_tsx --> module_src_types_view_transition_ts
+  module_src_features_view_transition_adapters_inbound_ViewTransition_web_tsx --> module_src_features_view_transition_utils_resolveViewTransitionClass_ts
+  module_src_features_view_transition_adapters_inbound_ViewTransition_web_tsx --> module_src_features_view_transition_utils_useViewTransitionReducedMotion_ts
+  module_src_features_view_transition_adapters_inbound_ViewTransition_web_tsx --> module_src_types_view_transition_ts
+  module_src_features_view_transition_utils_resolveViewTransitionClass_ts --> module_src_types_view_transition_ts
+  module_src_features_view_transition_viewTransitionMeta_ts --> module_src_constants_authoring_ts
+  module_src_features_view_transition_viewTransitionMeta_ts --> module_src_types_authoring_ts
   module_src_types_accordion_ts --> module_src_types_base_ts
   module_src_types_action_group_ts --> module_src_types_button_group_ts
   module_src_types_action_group_ts --> module_src_types_button_ts
@@ -2339,6 +2369,9 @@ graph LR
   module_src_types_search_input_ts --> module_src_types_base_ts
   module_src_types_search_input_ts --> module_src_types_control_ts
   module_src_types_section_ts --> module_src_types_base_ts
+  module_src_types_segmented_control_ts --> module_src_types_base_ts
+  module_src_types_segmented_control_ts --> module_src_types_control_ts
+  module_src_types_segmented_control_ts --> module_src_types_theme_ts
   module_src_types_select_ts --> module_src_types_base_ts
   module_src_types_select_ts --> module_src_types_image_ts
   module_src_types_selection_ts --> module_src_types_base_ts
@@ -2370,3 +2403,4 @@ graph LR
   module_src_types_upload_ts --> module_src_types_explorer_ts
   module_src_types_video_ts --> module_src_types_base_ts
   module_src_types_video_ts --> module_src_types_image_ts
+  module_src_types_view_transition_ts --> module_src_types_base_ts

@@ -1,5 +1,16 @@
 # Changelog
 
+## 29.0.0
+
+### Major Changes
+
+- 1ce9388: Raise the package-wide `react` peer dependency minimum to 19.3. React 19.2.x is no longer supported because the public entrypoints and base registry statically import React's stable `ViewTransition`.
+
+### Minor Changes
+
+- 3e976f4: Add a controlled single-selection `SegmentedControl` composed from `ActionGroup` and `Button`.
+- 1ce9388: Add the public `ViewTransition` component. Web renders React 19.3's stable `ViewTransition` with `name`, `default`, `enter`, `exit`, `update`, `share`, serializable `onEnter`/`onExit`/`onUpdate`/`onShare` events, and reduced-motion support; native renders children unchanged. The component is available to authoring metadata and the base registry.
+
 ## 28.15.0
 
 ### Minor Changes

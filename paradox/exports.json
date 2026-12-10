@@ -17037,7 +17037,7 @@
     "modulePath": "src/types/icon-button.ts",
     "sourceLocation": {
       "filePath": "src/types/icon-button.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -17048,6 +17048,20 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "accessibilityRole",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "accessibilityState",
+        "kind": "property",
+        "type": "import(\"react-native\").AccessibilityState | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "color",
         "kind": "property",
@@ -27759,6 +27773,219 @@
     "structuredRows": []
   },
   {
+    "name": "SegmentedControl",
+    "title": null,
+    "description": "Controlled single-selection control for compact mode or value choices.\n\nOptions render through the shared `ActionGroup` and `Button`; the selected option\nis the one whose `value` equals the controlled `value`. The presentation is resolved\nfor the whole group: when any option lacks an `icon`, `icon` and `icon-text` fall back\nto `text` for every option, so the group never mixes presentations or default icons.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/segmented-control/adapters/inbound/SegmentedControl.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/segmented-control/adapters/inbound/SegmentedControl.tsx",
+      "line": 19,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SegmentedControlItem",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/segmented-control.ts",
+    "sourceLocation": {
+      "filePath": "src/types/segmented-control.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "disabled",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "icon",
+        "kind": "property",
+        "type": "import(\"@ankhorage/surface\").IconSource | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "label",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "TValue",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SegmentedControlPresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/segmented-control.ts",
+    "sourceLocation": {
+      "filePath": "src/types/segmented-control.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SegmentedControlProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/segmented-control.ts",
+    "sourceLocation": {
+      "filePath": "src/types/segmented-control.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SegmentedControlItem",
+      "SegmentedControlPresentation",
+      "ZoraThemeMode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "\"error\" | \"primary\" | \"secondary\" | \"tertiary\" | \"quaternary\" | \"neutral\" | \"success\" | \"warning\" | \"info\" | \"danger\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "disabled",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "items",
+        "kind": "property",
+        "type": "readonly SegmentedControlItem<TValue>[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onValueChange",
+        "kind": "property",
+        "type": "((value: TValue) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "presentation",
+        "kind": "property",
+        "type": "SegmentedControlPresentation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "size",
+        "kind": "property",
+        "type": "ZoraControlSize | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "TValue | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "Select",
     "title": null,
     "description": "Renders Select with anchored Popover presentation on web.",
@@ -37382,6 +37609,213 @@
     "structuredRows": []
   },
   {
+    "name": "ViewTransition",
+    "title": null,
+    "description": "Renders the stable React 19.3 ViewTransition and disables its animations under reduced motion.\n\nTransitions activate only for updates inside `startTransition`, Suspense reveals, and\n`useDeferredValue` updates; ordinary urgent state updates never animate. Shared element\ntransitions need the same unique `name` in the outgoing and incoming trees. Custom class names\nare web-only: consumers supply the matching `::view-transition-*` CSS, and ZORA adds no styling.\nRequires React 19.3 or newer on web.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/view-transition/adapters/inbound/ViewTransition.web.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/view-transition/adapters/inbound/ViewTransition.web.tsx",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ViewTransitionProps"
+    ],
+    "signatures": [
+      {
+        "label": "({\n  children,\n  name,\n  default: defaultClass,\n  enter,\n  exit,\n  update,\n  share,\n  onEnter,\n  onExit,\n  onUpdate,\n  onShare,\n}: ViewTransitionProps) => React.JSX.Element",
+        "parameters": [
+          {
+            "name": "{\n  children,\n  name,\n  default: defaultClass,\n  enter,\n  exit,\n  update,\n  share,\n  onEnter,\n  onExit,\n  onUpdate,\n  onShare,\n}",
+            "type": "ViewTransitionProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "React.JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ViewTransitionClass",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/view-transition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/view-transition.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ViewTransitionEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/view-transition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/view-transition.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "types",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ViewTransitionProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/view-transition.ts",
+    "sourceLocation": {
+      "filePath": "src/types/view-transition.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ViewTransitionClass",
+      "ViewTransitionEvent"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "children",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "default",
+        "kind": "property",
+        "type": "ViewTransitionClass | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "enter",
+        "kind": "property",
+        "type": "ViewTransitionClass | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "exit",
+        "kind": "property",
+        "type": "ViewTransitionClass | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onEnter",
+        "kind": "property",
+        "type": "((event: ViewTransitionEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onExit",
+        "kind": "property",
+        "type": "((event: ViewTransitionEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onShare",
+        "kind": "property",
+        "type": "((event: ViewTransitionEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onUpdate",
+        "kind": "property",
+        "type": "((event: ViewTransitionEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "share",
+        "kind": "property",
+        "type": "ViewTransitionClass | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "update",
+        "kind": "property",
+        "type": "ViewTransitionClass | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "withZoraThemeScope",
     "title": null,
     "description": "Applies optional theme and polarity overrides to any ZORA component.",
@@ -37428,7 +37862,7 @@
     "modulePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
-      "line": 253,
+      "line": 257,
       "column": 14
     },
     "exportPaths": [
@@ -37494,7 +37928,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 125,
+      "line": 127,
       "column": 14
     },
     "exportPaths": [
@@ -37626,7 +38060,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 182,
+      "line": 186,
       "column": 14
     },
     "exportPaths": [
