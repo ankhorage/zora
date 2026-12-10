@@ -79,6 +79,7 @@ const REQUIRED_SHOWCASE_COVERAGE = {
     'Reader',
     'SectionHeader',
     'Timeline',
+    'DescriptionList',
     'PaletteItem',
     'TreeItem',
     'TreeView',

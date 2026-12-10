@@ -30,6 +30,7 @@ import { CollectionEditor } from '../collection-editor/public';
 import { ContentRail } from '../content-rail/public';
 import { DataTable } from '../data-table/public';
 import { DatePicker } from '../date-picker/public';
+import { DescriptionList } from '../description-list/public';
 import { Dialog } from '../dialog/public';
 import { EmptyState } from '../empty-state/public';
 import { Explorer, FileExplorer, MediaExplorer } from '../explorer/public';
@@ -241,6 +242,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   PlayingCard,
   TabletopTable,
   PokerTrainingTable,
+  DescriptionList,
   Timeline,
   TreeItem,
   TreeView,
