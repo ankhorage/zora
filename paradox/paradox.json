@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v28.12.4",
+      "value": "v28.12.5",
       "color": "cb3837"
     },
     {
@@ -2265,6 +2265,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/dialog/utils/resolveDialogWidth.ts",
+        "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/typography/public.ts",
@@ -3494,7 +3495,8 @@
       ],
       "exports": [
         "GradientRendererProvider",
-        "useGradientRenderer"
+        "useGradientRenderer",
+        "useOptionalGradientRenderer"
       ]
     },
     {
@@ -5183,6 +5185,7 @@
       "path": "src/features/popover/adapters/inbound/Popover.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/popover.ts"
       ],
@@ -20564,7 +20567,7 @@
       "modulePath": "src/features/dialog/adapters/inbound/Dialog.tsx",
       "sourceLocation": {
         "filePath": "src/features/dialog/adapters/inbound/Dialog.tsx",
-        "line": 12,
+        "line": 16,
         "column": 14
       },
       "exportPaths": [
@@ -31946,7 +31949,7 @@
       "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 7,
+        "line": 11,
         "column": 14
       },
       "exportPaths": [
@@ -56216,7 +56219,7 @@
       "modulePath": "src/features/dialog/adapters/inbound/Dialog.tsx",
       "sourceLocation": {
         "filePath": "src/features/dialog/adapters/inbound/Dialog.tsx",
-        "line": 12,
+        "line": 16,
         "column": 14
       },
       "exportPaths": [
@@ -62725,7 +62728,7 @@
       "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 7,
+        "line": 11,
         "column": 14
       },
       "exportPaths": [
@@ -75159,7 +75162,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/dialog/adapters/inbound/Dialog.tsx",
-        "line": 15,
+        "line": 19,
         "column": 1
       }
     },
@@ -75170,7 +75173,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/dialog/adapters/inbound/Dialog.tsx",
-        "line": 53,
+        "line": 65,
         "column": 1
       }
     },
@@ -76660,13 +76663,24 @@
       }
     },
     {
+      "name": "useOptionalGradientRenderer",
+      "description": "Resolves the optional host-owned renderer while composing a portal boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
       "name": "useGradientRenderer",
       "description": "Resolves the host-owned gradient renderer for a Gradient instance.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
-        "line": 18,
+        "line": 23,
         "column": 1
       }
     },
@@ -79724,7 +79738,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 10,
+        "line": 14,
         "column": 1
       }
     },
@@ -89573,6 +89587,11 @@
       },
       {
         "fromPath": "src/features/dialog/adapters/inbound/Dialog.tsx",
+        "toPath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
+        "sourcePath": "src/features/dialog/adapters/inbound/Dialog.tsx"
+      },
+      {
+        "fromPath": "src/features/dialog/adapters/inbound/Dialog.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/dialog/adapters/inbound/Dialog.tsx"
       },
@@ -90969,6 +90988,11 @@
       {
         "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
         "toPath": "src/types/popover.ts",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toPath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
         "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
       },
       {
@@ -97467,6 +97491,12 @@
       },
       {
         "fromSymbol": "DialogInner",
+        "toSymbol": "useOptionalGradientRenderer",
+        "callExpression": "useOptionalGradientRenderer",
+        "sourcePath": "src/features/dialog/adapters/inbound/Dialog.tsx"
+      },
+      {
+        "fromSymbol": "DialogInner",
         "toSymbol": "resolveDialogWidth",
         "callExpression": "resolveDialogWidth",
         "sourcePath": "src/features/dialog/adapters/inbound/Dialog.tsx"
@@ -98132,9 +98162,15 @@
         "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx"
       },
       {
-        "fromSymbol": "useGradientRenderer",
+        "fromSymbol": "useOptionalGradientRenderer",
         "toSymbol": "use",
         "callExpression": "use",
+        "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx"
+      },
+      {
+        "fromSymbol": "useGradientRenderer",
+        "toSymbol": "useOptionalGradientRenderer",
+        "callExpression": "useOptionalGradientRenderer",
         "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx"
       },
       {
@@ -99395,6 +99431,12 @@
         "fromSymbol": "src/features/popover/adapters/inbound/Popover.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "PopoverInner",
+        "toSymbol": "useOptionalGradientRenderer",
+        "callExpression": "useOptionalGradientRenderer",
         "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
       },
       {

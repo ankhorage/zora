@@ -1489,7 +1489,7 @@ Export paths: `src/index.ts`
 
 ## Dialog
 
-Source: `src/features/dialog/adapters/inbound/Dialog.tsx:12:14`
+Source: `src/features/dialog/adapters/inbound/Dialog.tsx:16:14`
 
 Renders the product-level dialog composition on top of the Surface modal primitive.
 
@@ -2983,7 +2983,7 @@ Export paths: `src/index.ts`
 
 ## Popover
 
-Source: `src/features/popover/adapters/inbound/Popover.tsx:7:14`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:11:14`
 
 Presents arbitrary anchored content through the ZORA-owned popover boundary.
 

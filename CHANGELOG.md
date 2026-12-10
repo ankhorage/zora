@@ -1,5 +1,11 @@
 # Changelog
 
+## 28.12.5
+
+### Patch Changes
+
+- 6b5ea9f: Preserve host-injected gradient rendering for ColorPicker content rendered through Dialog and Popover portals.
+
 ## 28.12.4
 
 ### Patch Changes
