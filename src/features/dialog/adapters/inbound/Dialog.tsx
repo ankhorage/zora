@@ -3,6 +3,10 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 
 import type { DialogProps } from '../../../../types/dialog';
+import {
+  GradientRendererProvider,
+  useOptionalGradientRenderer,
+} from '../../../gradient/adapters/inbound/GradientRendererContext';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Heading, Text } from '../../../typography/public';
@@ -26,25 +30,33 @@ function DialogInner({
 }: DialogProps) {
   const hasHeader = title !== undefined || description !== undefined;
   const stableOnDismiss = useStableCallback(onDismiss);
+  const gradientRenderer = useOptionalGradientRenderer();
+  const content = (
+    <View maxWidth={resolveDialogWidth(width)} style={styles.content}>
+      <View gap="m">
+        {hasHeader ? (
+          <View gap="xs">
+            {title !== undefined ? <Heading level={3}>{title}</Heading> : null}
+            {description !== undefined ? (
+              <Text emphasis="muted" variant="bodySmall">
+                {description}
+              </Text>
+            ) : null}
+          </View>
+        ) : null}
+        {children ? <View>{children}</View> : null}
+        {footer ? <View pt="xs">{footer}</View> : null}
+      </View>
+    </View>
+  );
 
   return (
     <SurfaceModal {...props} onDismiss={stableOnDismiss} interactionPolicy={interactionPolicy}>
-      <View maxWidth={resolveDialogWidth(width)} style={styles.content}>
-        <View gap="m">
-          {hasHeader ? (
-            <View gap="xs">
-              {title !== undefined ? <Heading level={3}>{title}</Heading> : null}
-              {description !== undefined ? (
-                <Text emphasis="muted" variant="bodySmall">
-                  {description}
-                </Text>
-              ) : null}
-            </View>
-          ) : null}
-          {children ? <View>{children}</View> : null}
-          {footer ? <View pt="xs">{footer}</View> : null}
-        </View>
-      </View>
+      {gradientRenderer ? (
+        <GradientRendererProvider renderer={gradientRenderer}>{content}</GradientRendererProvider>
+      ) : (
+        content
+      )}
     </SurfaceModal>
   );
 }

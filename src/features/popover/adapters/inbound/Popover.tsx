@@ -1,6 +1,10 @@
 import { Button as SurfaceButton, Popover as SurfacePopover } from '@ankhorage/surface';
 
 import type { PopoverProps } from '../../../../types/popover';
+import {
+  GradientRendererProvider,
+  useOptionalGradientRenderer,
+} from '../../../gradient/adapters/inbound/GradientRendererContext';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 
 /*** Presents arbitrary anchored content through the ZORA-owned popover boundary. */
@@ -12,10 +16,13 @@ function PopoverInner({
   mode: _mode,
   themeId: _themeId,
   anchor,
+  children,
   disabled,
   triggerLabel,
   ...props
 }: PopoverProps) {
+  const gradientRenderer = useOptionalGradientRenderer();
+
   return (
     <SurfacePopover
       {...props}
@@ -27,6 +34,12 @@ function PopoverInner({
           </SurfaceButton>
         ))
       }
-    />
+    >
+      {gradientRenderer ? (
+        <GradientRendererProvider renderer={gradientRenderer}>{children}</GradientRendererProvider>
+      ) : (
+        children
+      )}
+    </SurfacePopover>
   );
 }
