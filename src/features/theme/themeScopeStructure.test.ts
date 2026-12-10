@@ -115,6 +115,7 @@ const scopedComponentFiles = [
   join(srcDir, 'features', 'list', 'adapters', 'inbound', 'ListSection.tsx'),
   join(srcDir, 'features', 'section', 'adapters', 'inbound', 'SectionHeader.tsx'),
   join(srcDir, 'features', 'form', 'switch', 'adapters', 'inbound', 'Switch.tsx'),
+  join(srcDir, 'features', 'description-list', 'adapters', 'inbound', 'DescriptionList.tsx'),
   join(srcDir, 'features', 'timeline', 'adapters', 'inbound', 'Timeline.tsx'),
   join(srcDir, 'features', 'tree-view', 'adapters', 'inbound', 'TreeItem.tsx'),
   join(srcDir, 'features', 'tree-view', 'adapters', 'inbound', 'TreeView.tsx'),
@@ -164,6 +165,7 @@ const scopedPropTypeFiles = [
   join(srcDir, 'types', 'list.ts'),
   join(srcDir, 'types', 'section.ts'),
   join(srcDir, 'types', 'switch.ts'),
+  join(srcDir, 'types', 'description-list.ts'),
   join(srcDir, 'types', 'timeline.ts'),
   join(srcDir, 'types', 'tree-view.ts'),
 ] as const;

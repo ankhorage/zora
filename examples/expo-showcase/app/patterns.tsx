@@ -9,6 +9,7 @@ import {
   Card,
   ChipGroup,
   CollectionEditor,
+  DescriptionList,
   EmptyState,
   Field,
   ForgotPasswordForm,
@@ -417,6 +418,16 @@ export function PatternsPage() {
             <SelectionScenario />
           </SelectionProvider>
         </Card>
+      </ScreenSection>
+
+      <ScreenSection title="Scenario: DescriptionList">
+        <DescriptionList
+          items={[
+            { id: 'name', label: 'Company name', value: 'Acme Corp' },
+            { id: 'industry', label: 'Industry', value: 'Manufacturing' },
+            { id: 'employees', label: 'Employees', value: '250' },
+          ]}
+        />
       </ScreenSection>
 
       <ScreenSection title="Scenario: Timeline">
