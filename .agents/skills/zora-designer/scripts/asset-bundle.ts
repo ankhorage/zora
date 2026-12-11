@@ -2,9 +2,9 @@
 
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 import { assertAssetPath, assertImageContent, readAssetFile } from './asset-files.ts';
+import { runSkillCli } from './utils/runSkillCli.ts';
 
 interface AssetEntry {
   mediaId: string;
@@ -202,9 +202,4 @@ async function main(): Promise<void> {
   );
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  main().catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  });
-}
+runSkillCli(import.meta.url, main);
