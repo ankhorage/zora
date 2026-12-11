@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceDevtoolsVersion": "2.17.2",
+  "sourceDevtoolsVersion": "2.17.10",
   "skills": {
     "ankhorage-coding-rules": {
       "files": {
@@ -27,13 +27,18 @@
         ".agents/skills/zora-designer/references/screen-analysis.md": "sha256:96997bbe0409fcf3a8e7dee62dee534b8834762ca3de75a3ce13438ed7784786",
         ".agents/skills/zora-designer/references/screens.md": "sha256:5ef4d8bdaa0411ac2e3beb1b92fc222c0c0a9c6d8cb42a3f27f746fcb11003b9",
         ".agents/skills/zora-designer/references/workflow.md": "sha256:4a37b2dde2cbbd56001586b900e0f28f93286a6007ce9f2389b3161465d6ad13",
-        ".agents/skills/zora-designer/scripts/analyze-screen.ts": "sha256:5b7ac6f77e61858d00943bfe1f1951065e8dcef1c963f0f088a1bae3470b8ac5",
-        ".agents/skills/zora-designer/scripts/asset-bundle.ts": "sha256:e295d4a5456bd55090d46bdecbd4edfd317afb173da81cb7353e20463668efb1",
+        ".agents/skills/zora-designer/scripts/analyze-screen.ts": "sha256:c383b83fc3f46443d16d237b765fb9b381c4040798e7e902d1269eb6e3d43e9a",
+        ".agents/skills/zora-designer/scripts/asset-bundle.ts": "sha256:fcd6a8d76a6ecaf293aca121e43f1698b9379d955bf43c6402cf578a5886bb6b",
         ".agents/skills/zora-designer/scripts/asset-files.ts": "sha256:f87440d0fdd5b6520e451020f546e810802518f0497396a7cffb7a223c6bd8fc",
-        ".agents/skills/zora-designer/scripts/audit.ts": "sha256:44eda0fdd8fca96f82c367b4668cc4941383367cb8025d32e389defb2858de98",
-        ".agents/skills/zora-designer/scripts/generate-template-catalog.ts": "sha256:640d23a158c74cd1d0c30749e37ab5693da93b80d036ce031eb27f67970fe35d",
-        ".agents/skills/zora-designer/scripts/owner-api.ts": "sha256:c6b889e7d0d550719179371cfbabc89b3bcd1bd7dda832ce43aa7292021c5ef6",
-        ".agents/skills/zora-designer/scripts/scaffold-template.ts": "sha256:e858b93f8031809c2ffc961711b62032f238d6e33fa1025ac5752034a2cb3dbe",
+        ".agents/skills/zora-designer/scripts/audit.ts": "sha256:76ec78f720e11971f8c81753610f54c317c0464fc5180a9ae3e81029298a9ee2",
+        ".agents/skills/zora-designer/scripts/generate-template-catalog.ts": "sha256:ed1e52aa622425c7677bbffcf12af6e93e78b856a7af973bd4a1dbacd40adaff",
+        ".agents/skills/zora-designer/scripts/owner-api.ts": "sha256:4adfbf01096077878b2ee305b381eedb69cc8c8cb15fbfb650386e4d27bb07ec",
+        ".agents/skills/zora-designer/scripts/scaffold-template.ts": "sha256:21690ee9260918e20ee8a9460887ec2e9adad9df3ffee2e1ca8f6bc6397ed599",
+        ".agents/skills/zora-designer/scripts/utils/assertNonEmptyString.ts": "sha256:2fa25fe2c94d91ec6bd8b47ab17676e882a5f6efc428cdbe3f1a8d0e4be96197",
+        ".agents/skills/zora-designer/scripts/utils/assertRecord.ts": "sha256:d5aba01d374c05c33660bc10845128e23079fb635b0c517547b4e383c1bf304d",
+        ".agents/skills/zora-designer/scripts/utils/isRecord.ts": "sha256:ec2cb9fa1c584b4077756201af8b0e850e52782fb813c7efd3e1fe31be096d51",
+        ".agents/skills/zora-designer/scripts/utils/pathExistsAsync.ts": "sha256:80f96a6e267511c82ad0813d1d7a39e52f12f1f70d9c2ad0efdb65afe5886fa1",
+        ".agents/skills/zora-designer/scripts/utils/runSkillCli.ts": "sha256:a8536781a4fa8049ef5b654bf74a43d1095dca830044b05610581add031d844b",
         ".agents/skills/zora-designer/SKILL.md": "sha256:f2d0ace37e956932be1559632ccb796e83daab449f811e48fc7f995b3595db60"
       }
     }
