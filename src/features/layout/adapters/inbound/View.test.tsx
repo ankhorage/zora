@@ -96,3 +96,42 @@ test('image and gradient background layers reach Surface and the host gradient r
     root.unmount();
   });
 });
+
+test('malformed gradient layers are dropped before Surface and do not crash rendering', () => {
+  const gradientProps: Record<string, unknown>[] = [];
+  const renderer = ({ children, ...props }: React.PropsWithChildren<Record<string, unknown>>) => {
+    gradientProps.push(props);
+    return <div>{children}</div>;
+  };
+
+  const container = browser.document.createElement('div');
+  const root = createRoot(container as unknown as Element);
+
+  act(() => {
+    root.render(
+      <ThemeProvider>
+        <GradientRendererProvider renderer={renderer as never}>
+          <View
+            backgroundLayers={
+              [
+                { type: 'gradient' },
+                { type: 'gradient', colors: ['#112233'] },
+                { type: 'gradient', colors: ['#112233', '#445566'] },
+              ] as never
+            }
+          >
+            <span>content</span>
+          </View>
+        </GradientRendererProvider>
+      </ThemeProvider>,
+    );
+  });
+
+  expect(container.textContent).toContain('content');
+  expect(gradientProps).toHaveLength(1);
+  expect(gradientProps[0]).toMatchObject({ colors: ['#112233', '#445566'] });
+
+  act(() => {
+    root.unmount();
+  });
+});
