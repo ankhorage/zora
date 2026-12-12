@@ -20,17 +20,25 @@ Object.assign(globalThis, {
 
 const View = ({
   children,
+  onLayout,
   style,
   testID,
 }: {
   children?: React.ReactNode;
+  onLayout?: (event: { nativeEvent: { layout: { height: number; width: number } } }) => void;
   style?: object;
   testID?: string;
-}) => (
-  <div data-testid={testID} style={style}>
-    {children}
-  </div>
-);
+}) => {
+  React.useEffect(() => {
+    onLayout?.({ nativeEvent: { layout: { height: 600, width: 800 } } });
+  }, [onLayout]);
+
+  return (
+    <div data-testid={testID} style={style}>
+      {children}
+    </div>
+  );
+};
 
 const openedUrls: string[] = [];
 

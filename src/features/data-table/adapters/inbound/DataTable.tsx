@@ -64,14 +64,13 @@ function resolveCellJustify(align: DataTableColumnAlign | undefined): ViewStyle[
   }
 }
 
-/*** Resolves the fixed cell box assigned to a column by the shared DataTable layout. */
+/*** Resolves the cell width assigned to a column by the shared DataTable layout. */
 function resolveCellStyle<TRow extends object>(
   column: DataTableColumn<TRow>,
   layout: DataTableLayout,
 ): ViewStyle {
   return {
     alignItems: resolveCellJustify(column.align),
-    overflow: 'hidden',
     width: layout.columns.find((candidate) => candidate.id === column.id)?.width,
   };
 }
@@ -508,10 +507,10 @@ function DataTableDesktop<TRow extends object>({
         borderColor={active ? 'primary' : 'border'}
         borderWidth={1}
         radius="m"
-        style={{ height: rowHeight - 4, width: layout.contentWidth }}
+        style={{ width: layout.contentWidth }}
         testID={testID ? `${testID}-row-${rowIndex}` : undefined}
       >
-        <View direction="row" align="center" style={{ height: '100%' }}>
+        <View direction="row" align="center">
           {selectionEnabled ? (
             <View px={padding.px} style={resolveSelectionColumnStyle()}>
               <Checkbox
@@ -536,7 +535,7 @@ function DataTableDesktop<TRow extends object>({
               accessibilityRole="button"
               disabled={interactionPolicy === 'passive'}
               onPress={() => onRowActivate({ rowId: currentRowId })}
-              style={{ alignItems: 'center', flexDirection: 'row', height: '100%' }}
+              style={{ alignItems: 'center', flexDirection: 'row' }}
             >
               {cells}
             </Pressable>
@@ -574,7 +573,7 @@ function DataTableDesktop<TRow extends object>({
         />
       }
       renderRow={renderRow}
-      rowHeight={rowHeight}
+      estimatedRowHeight={rowHeight}
       rowIds={rowIds}
       testID={testID}
       viewportWidth={layout.viewportWidth}
@@ -656,7 +655,7 @@ function DataTableMobile<TRow extends object>({
     );
 
     return (
-      <View gap="s" style={{ height: rowHeight, overflow: 'hidden', width: viewportWidth }}>
+      <View gap="s" style={{ width: viewportWidth }}>
         {onRowActivate && actions ? (
           <View align="flex-start" direction="row" gap="xs">
             <View flex={1}>{card}</View>
@@ -689,7 +688,7 @@ function DataTableMobile<TRow extends object>({
     <DataTableGrid
       contentWidth={viewportWidth}
       renderRow={renderRow}
-      rowHeight={rowHeight}
+      estimatedRowHeight={rowHeight}
       rowIds={rowIds}
       testID={testID}
       viewportWidth={viewportWidth}
@@ -738,7 +737,7 @@ function DataTableInner<TRow extends object>({
   };
 
   return (
-    <NativeView onLayout={handleLayout} testID={testID}>
+    <NativeView onLayout={handleLayout} style={{ flexShrink: 1, minHeight: 0 }} testID={testID}>
       <Show when={{ base: false, md: true }} fallback={<DataTableMobile {...tableProps} />}>
         <DataTableDesktop {...tableProps} />
       </Show>

@@ -7,7 +7,7 @@ import {
   DATA_TABLE_LIST_SELECTION_HEIGHT,
 } from '../constants/layout';
 
-/*** Resolves the fixed GridView row height of the table or compact-list presentation. */
+/*** Resolves the estimated GridView row height, used until the row is measured, for the table or compact-list presentation. */
 export function resolveDataTableRowHeight({
   density,
   detailColumnCount,

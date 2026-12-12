@@ -1,6 +1,10 @@
 import { expect, test } from 'bun:test';
 
-import { createDataTableRowItems } from './createDataTableRowItems';
+import {
+  createDataTableRowItems,
+  resolveDataTableContentHeight,
+  resolveDataTableViewportHeight,
+} from './createDataTableRowItems';
 import { resolveDataTableLayout } from './resolveDataTableLayout';
 import { resolveDataTableRowHeight } from './resolveDataTableRowHeight';
 
@@ -37,20 +41,22 @@ test('keeps content wider than the viewport so GridView scrolls horizontally', (
   expect(layout.contentWidth).toBe(48 + 160 + 200);
 });
 
-test('resolves fixed row heights and stacks row items by stable id', () => {
-  const tableHeight = resolveDataTableRowHeight({
+test('stacks row items by stable id using measured heights over estimates', () => {
+  const estimate = resolveDataTableRowHeight({
     density: 'compact',
     detailColumnCount: 0,
     hasSelection: false,
     presentation: 'table',
   });
-  const items = createDataTableRowItems(['a', 'b', 'c'], tableHeight, 400);
+  const items = createDataTableRowItems(['a', 'b', 'c'], estimate, new Map([['b', 120]]), 400);
 
   expect(items.map((item) => [item.id, item.y, item.height, item.width])).toEqual([
-    ['a', 0, tableHeight, 400],
-    ['b', tableHeight, tableHeight, 400],
-    ['c', tableHeight * 2, tableHeight, 400],
+    ['a', 0, estimate, 400],
+    ['b', estimate, 120, 400],
+    ['c', estimate + 120, estimate, 400],
   ]);
+  expect(resolveDataTableContentHeight(items)).toBe(estimate * 2 + 120);
+  expect(resolveDataTableContentHeight([])).toBe(0);
   expect(
     resolveDataTableRowHeight({
       density: 'comfortable',
@@ -58,5 +64,11 @@ test('resolves fixed row heights and stacks row items by stable id', () => {
       hasSelection: true,
       presentation: 'list',
     }),
-  ).toBeGreaterThan(tableHeight);
+  ).toBeGreaterThan(estimate);
+});
+
+test('fits the viewport to the host height without an arbitrary cap', () => {
+  expect(resolveDataTableViewportHeight(560_000, 900)).toBe(900);
+  expect(resolveDataTableViewportHeight(300, 900)).toBe(300);
+  expect(resolveDataTableViewportHeight(300, undefined)).toBe(300);
 });
