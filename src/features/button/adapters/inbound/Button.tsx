@@ -6,6 +6,7 @@ import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
 import { resolveButtonThemeRecipe } from '../../utils/resolveButtonThemeRecipe';
+import { resolveSurfaceButtonName } from '../../utils/resolveSurfaceButtonName';
 import { buttonThemeRecipeMeta } from '../../utils/themeRecipeMeta';
 /***
  * Theme-aware action control for primary, secondary, destructive, and neutral actions.
@@ -29,9 +30,12 @@ function ButtonInner({
   const themeFields = useZoraThemeRecipe(buttonThemeRecipeMeta);
   const recipe = resolveButtonThemeRecipe({ color, variant, size, themeFields });
 
+  const { accessibilityLabel, children, ...surfaceProps } = props;
+
   const rendered = (
     <SurfaceButton
-      {...props}
+      {...surfaceProps}
+      {...resolveSurfaceButtonName(children, accessibilityLabel)}
       color={recipe.color}
       size={recipe.size}
       variant={recipe.variant}
