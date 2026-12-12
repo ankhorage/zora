@@ -26,6 +26,20 @@ export const buttonMeta = {
       default: 'Continue',
       authoring: { authority: 'instance' },
     },
+    accessibilityLabel: {
+      type: 'string',
+      category: 'Accessibility',
+      label: 'Accessible label',
+    },
+    leadingIcon: { type: 'object', category: 'Content', label: 'Leading icon' },
+    trailingIcon: { type: 'object', category: 'Content', label: 'Trailing icon' },
+    orientation: {
+      type: 'enum',
+      category: 'Layout',
+      label: 'Orientation',
+      enum: ['horizontal', 'vertical'],
+      default: 'horizontal',
+    },
     color: {
       type: 'enum',
       category: 'Style',

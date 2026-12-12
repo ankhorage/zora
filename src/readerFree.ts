@@ -72,17 +72,20 @@ export type {
   ActionGroupPresentation,
   ActionGroupProps,
 } from './features/button/public';
-export type { ButtonProps } from './features/button/public';
+export type { ButtonProps, CTAProps } from './features/button/public';
 export type {
   ButtonGroupAlign,
   ButtonGroupOrientation,
   ButtonGroupProps,
 } from './features/button/public';
 export type { IconButtonProps } from './features/button/public';
+export type { PaletteIconProps } from './features/button/public';
 export { ActionGroup } from './features/button/public';
 export { Button } from './features/button/public';
 export { ButtonGroup } from './features/button/public';
+export { CTA } from './features/button/public';
 export { IconButton } from './features/button/public';
+export { PaletteIcon } from './features/button/public';
 export type {
   TemporalAllDayEvent,
   TemporalAllDayRange,

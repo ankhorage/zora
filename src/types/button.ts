@@ -23,3 +23,6 @@ interface ZoraButtonOwnProps extends ZoraBaseProps {
 /*** Surface's accessible-name contract: empty children require an explicit `accessibilityLabel`. */
 export type ButtonProps = ZoraButtonOwnProps &
   DistributiveOmit<SurfaceButtonProps, 'size' | 'color' | 'variant'>;
+
+/*** CTA accepts the full Button contract and only changes the default emphasis. */
+export type CTAProps = ButtonProps;

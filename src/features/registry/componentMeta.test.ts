@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
+import type { ZoraComponentMeta } from '../../types/authoring';
 import { ZORA_COLORS } from '../theme/colorModel';
 import type { BarcodeScannerViewProps, ZoraComponentEventPayloadKind } from '.';
 import { ZORA_COMPONENT_META } from '.';
@@ -89,6 +90,32 @@ describe('ZORA_COMPONENT_META event metadata', () => {
 
     expect(eventType).toBe('button.press');
     expect(event?.payloadFields).toEqual([]);
+  });
+
+  test('declares CTA and PaletteIcon metadata sharing Button content modes', () => {
+    const { Button, CTA, PaletteIcon } = ZORA_COMPONENT_META;
+
+    expect(Button.props.orientation?.enum).toEqual(['horizontal', 'vertical']);
+    expect(Button.props.leadingIcon).toMatchObject({ type: 'object' });
+    expect(CTA.props.orientation).toEqual(Button.props.orientation);
+    expect(PaletteIcon.props.iconName).toMatchObject({ type: 'string' });
+    expect(PaletteIcon.events?.press.eventType).toBe('button.press');
+    expect(CTA.events?.press.eventType).toBe('button.press');
+  });
+
+  test('composes CTA and PaletteIcon wherever Button composes, preserving button.press', () => {
+    const { Button, CTA, PaletteIcon } = ZORA_COMPONENT_META;
+    const lists = Object.values<ZoraComponentMeta>(ZORA_COMPONENT_META).flatMap((meta) => [
+      meta.allowedChildren,
+      ...Object.values(meta.slots ?? {}).map((slot) => slot.allowedChildren ?? []),
+    ]);
+    const allows = (list: readonly string[]) =>
+      ['CTA', 'PaletteIcon'].every((c) => list.includes(c));
+
+    expect(lists.filter((list) => list.includes('Button') && !allows(list))).toEqual([]);
+    expect(allows(CONTAINER_ALLOWED_CHILDREN)).toBe(true);
+    expect(CTA.events?.press).toEqual(Button.events?.press);
+    expect(PaletteIcon.events?.press).toEqual(Button.events?.press);
   });
 
   test('declares Link navigation metadata with its serializable press payload', () => {
@@ -267,6 +294,8 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'SkeletonList',
       'SkeletonText',
       'IconButton',
+      'CTA',
+      'PaletteIcon',
       'MetricCard',
       'Uploader',
       'MediaExplorer',
@@ -666,6 +695,8 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'AvatarGroup',
       'Badge',
       'Button',
+      'CTA',
+      'PaletteIcon',
       'IconButton',
       'View',
       'ScrollView',

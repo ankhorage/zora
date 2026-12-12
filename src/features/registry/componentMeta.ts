@@ -20,7 +20,9 @@ import { breadcrumbsMeta } from '../breadcrumbs/breadcrumbsMeta';
 import { actionGroupMeta } from '../button/actionGroupMeta';
 import { buttonGroupMeta } from '../button/buttonGroupMeta';
 import { buttonMeta } from '../button/buttonMeta';
+import { ctaMeta } from '../button/ctaMeta';
 import { iconButtonMeta } from '../button/iconButtonMeta';
+import { paletteIconMeta } from '../button/paletteIconMeta';
 import { calendarMeta } from '../calendar/calendarMeta';
 import { cardMeta } from '../card/cardMeta';
 import { mediaCardMeta } from '../card/mediaCardMeta';
@@ -141,6 +143,8 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Badge: badgeMeta,
   Breadcrumbs: breadcrumbsMeta,
   Button: buttonMeta,
+  CTA: ctaMeta,
+  PaletteIcon: paletteIconMeta,
   ActionGroup: actionGroupMeta,
   ButtonGroup: buttonGroupMeta,
   Card: cardMeta,
