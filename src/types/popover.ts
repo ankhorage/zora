@@ -9,8 +9,13 @@ import type { ZoraBaseProps } from './base';
 export type PopoverAnchorRenderProps = SurfacePopoverAnchorRenderProps;
 export type PopoverPlacement = SurfacePopoverPlacement;
 
-export interface PopoverProps extends Omit<SurfacePopoverProps, 'anchor'>, ZoraBaseProps {
-  anchor?: SurfacePopoverProps['anchor'];
+interface PopoverBaseProps extends Omit<SurfacePopoverProps, 'anchor'>, ZoraBaseProps {
   disabled?: boolean;
-  triggerLabel?: string;
 }
+
+/*** A custom anchor owns its own label; the default trigger button requires a `triggerLabel`. */
+export type PopoverProps = PopoverBaseProps &
+  (
+    | { anchor: SurfacePopoverProps['anchor']; triggerLabel?: string }
+    | { anchor?: undefined; triggerLabel: string }
+  );

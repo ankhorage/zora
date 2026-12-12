@@ -29,11 +29,7 @@ function PopoverInner({
       anchor={
         anchor ??
         (({ toggle }) => (
-          <SurfaceButton
-            accessibilityLabel={triggerLabel ?? 'Open popover'}
-            disabled={disabled}
-            onPress={toggle}
-          >
+          <SurfaceButton disabled={disabled} onPress={toggle}>
             {triggerLabel}
           </SurfaceButton>
         ))

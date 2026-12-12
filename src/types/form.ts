@@ -2,6 +2,7 @@ import type { FieldProps as SurfaceFieldProps } from '@ankhorage/surface';
 import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
+import type { ZoraButtonLabel } from './button';
 import type { TextInputProps } from './text-input';
 
 export type ValidationRule =
@@ -40,7 +41,7 @@ export interface FormProps extends ZoraBaseProps {
   onSubmit?: () => void | Promise<void>;
   loading?: boolean;
   disabled?: boolean;
-  submitLabel?: React.ReactNode;
+  submitLabel?: ZoraButtonLabel;
   actions?: React.ReactNode;
 }
 
@@ -57,7 +58,7 @@ export interface FieldProps
 }
 
 export interface FormActionsProps extends ZoraBaseProps {
-  submitLabel?: React.ReactNode;
+  submitLabel?: ZoraButtonLabel;
   loading?: boolean;
   disabled?: boolean;
   onSubmit?: () => void;

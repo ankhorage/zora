@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { ZoraBaseProps } from '../../../../types/base';
+import type { ZoraButtonLabel } from '../../../../types/button';
 import type { FormErrors, FormFieldConfig, FormValues } from '../../../../types/form';
 import { FormActions, FormError, useFormController } from '../../../form/public';
 import { View } from '../../../layout/public';
@@ -15,7 +16,7 @@ interface AuthFormProps<TName extends string> {
   error?: React.ReactNode;
   loading?: boolean;
   disabled?: boolean;
-  submitLabel?: React.ReactNode;
+  submitLabel?: ZoraButtonLabel;
   actions?: React.ReactNode;
   testID?: string;
   interactionPolicy?: ZoraBaseProps['interactionPolicy'];

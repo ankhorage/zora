@@ -1,5 +1,3 @@
-import type React from 'react';
-
 import type { DatePickerProps } from '../../../types/date-picker';
 import { Button } from '../../button/public';
 import { parseLocalDate } from '../utils/localDate';
@@ -42,6 +40,6 @@ interface DatePickerTriggerProps extends Pick<
 }
 
 /*** Formats a date using the current platform locale when no formatter is supplied. */
-function formatDefaultDate(value: string): React.ReactNode {
+function formatDefaultDate(value: string): string {
   return parseLocalDate(value)?.toLocaleDateString() ?? value;
 }
