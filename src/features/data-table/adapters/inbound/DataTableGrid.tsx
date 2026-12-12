@@ -1,0 +1,122 @@
+import type { GridViewport } from '@ankhorage/grid-view';
+import React from 'react';
+import { type LayoutChangeEvent, View as NativeView } from 'react-native';
+
+import { GridView } from '../../../grid-view/public';
+import {
+  createDataTableRowItems,
+  resolveDataTableContentHeight,
+  resolveDataTableViewportHeight,
+} from '../../application/createDataTableRowItems';
+import { DATA_TABLE_ROW_GAP } from '../../constants/layout';
+
+const FIXED_ZOOM = { maxX: 1, maxY: 1, minX: 1, minY: 1 } as const;
+const DEFAULT_VIEWPORT = { offsetX: 0, offsetY: 0, pixelsPerUnitX: 1, pixelsPerUnitY: 1 } as const;
+const NO_MEASUREMENTS: ReadonlyMap<string, number> = new Map();
+/** Lets the host bound the table height; without a bound the table keeps its own height. */
+const HOST_BOUNDED = { flexShrink: 1, minHeight: 0 } as const;
+const subscribeNever = () => () => undefined;
+const OVERLAY = { left: 0, position: 'absolute', top: 0 } as const;
+
+/***
+ * Renders DataTable rows as virtualized GridView items beneath a header that follows horizontal scrolling.
+ * GridView needs a numeric viewport height. Server rendering cannot measure the host, so it renders the rows
+ * at their own height; on the client the body is measured first so a host that bounds the height gets a
+ * virtualized viewport of that height, and an unbounded host keeps vertical scrolling for itself.
+ */
+export function DataTableGrid({
+  contentWidth,
+  estimatedRowHeight,
+  header,
+  renderRow,
+  rowIds,
+  testID,
+  viewportWidth,
+}: {
+  contentWidth: number;
+  estimatedRowHeight: number;
+  header?: React.ReactNode;
+  renderRow: (rowIndex: number) => React.ReactNode;
+  rowIds: readonly string[];
+  testID?: string;
+  viewportWidth: number;
+}) {
+  // True while rendering on the server or hydrating, where no layout can be measured yet.
+  const isServerRender = React.useSyncExternalStore(
+    subscribeNever,
+    () => false,
+    () => true,
+  );
+  const [offsetX, setOffsetX] = React.useState(0);
+  const [hostHeight, setHostHeight] = React.useState<number | undefined>(undefined);
+  const [measuredHeights, setMeasuredHeights] =
+    React.useState<ReadonlyMap<string, number>>(NO_MEASUREMENTS);
+  const items = React.useMemo(
+    () => createDataTableRowItems(rowIds, estimatedRowHeight, measuredHeights, contentWidth),
+    [contentWidth, estimatedRowHeight, measuredHeights, rowIds],
+  );
+  const contentHeight = resolveDataTableContentHeight(items);
+  const indexById = React.useMemo(() => new Map(rowIds.map((id, index) => [id, index])), [rowIds]);
+  const handleViewportChange = React.useCallback(
+    (viewport: GridViewport) => setOffsetX(viewport.offsetX),
+    [],
+  );
+  const handleBodyLayout = React.useCallback((event: LayoutChangeEvent) => {
+    const measured = Math.floor(event.nativeEvent.layout.height);
+    setHostHeight((current) => (current === measured || measured <= 0 ? current : measured));
+  }, []);
+  const handleRowLayout = React.useCallback((id: string, layoutHeight: number) => {
+    const height = Math.ceil(layoutHeight);
+    if (height <= 0) return;
+    setMeasuredHeights((current) => {
+      if (current.get(id) === height) return current;
+      return new Map(current).set(id, height);
+    });
+  }, []);
+
+  return (
+    <NativeView style={HOST_BOUNDED}>
+      {header ? (
+        <NativeView style={{ overflow: 'hidden', width: viewportWidth }}>
+          <NativeView style={{ transform: [{ translateX: -offsetX }], width: contentWidth }}>
+            {header}
+          </NativeView>
+        </NativeView>
+      ) : null}
+      <NativeView
+        onLayout={handleBodyLayout}
+        style={HOST_BOUNDED}
+        testID={testID ? `${testID}-body` : undefined}
+      >
+        <NativeView style={{ ...HOST_BOUNDED, height: contentHeight, width: viewportWidth }} />
+        {hostHeight === undefined && !isServerRender ? null : (
+          <NativeView style={OVERLAY}>
+            <GridView
+              contentHeight={contentHeight}
+              contentWidth={contentWidth}
+              defaultViewport={DEFAULT_VIEWPORT}
+              height={resolveDataTableViewportHeight(contentHeight, hostHeight)}
+              items={items}
+              onViewportChange={handleViewportChange}
+              overscanPixels={estimatedRowHeight * 4}
+              renderItem={(item) => (
+                <NativeView
+                  onLayout={(event: LayoutChangeEvent) =>
+                    handleRowLayout(item.id, event.nativeEvent.layout.height)
+                  }
+                  style={{ paddingBottom: DATA_TABLE_ROW_GAP, width: item.width }}
+                >
+                  {renderRow(indexById.get(item.id) ?? 0)}
+                </NativeView>
+              )}
+              testID={testID ? `${testID}-grid` : undefined}
+              viewportControls="hidden"
+              width={viewportWidth}
+              zoomLimits={FIXED_ZOOM}
+            />
+          </NativeView>
+        )}
+      </NativeView>
+    </NativeView>
+  );
+}
