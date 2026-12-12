@@ -1,6 +1,7 @@
 import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
+import type { ZoraButtonLabel } from './button';
 
 export interface CollectionEditorRenderItemProps<TItem> {
   item: TItem;
@@ -20,7 +21,7 @@ export interface CollectionEditorProps<TItem> extends ZoraBaseProps {
   onAdd?: () => void;
   onRemove?: (index: number) => void;
   onMove?: (from: number, to: number) => void;
-  addLabel?: React.ReactNode;
+  addLabel?: ZoraButtonLabel;
   emptyLabel?: React.ReactNode;
   disabled?: boolean;
 }

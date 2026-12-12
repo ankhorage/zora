@@ -1,7 +1,7 @@
 import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
-import type { ButtonProps } from './button';
+import type { ButtonProps, ZoraButtonLabel } from './button';
 
 export type CameraPermissionStatus = 'unknown' | 'requesting' | 'granted' | 'denied';
 
@@ -20,9 +20,9 @@ export interface CameraPermissionViewProps extends ZoraBaseProps {
   status: Exclude<CameraPermissionStatus, 'granted'>;
   title?: React.ReactNode;
   description?: React.ReactNode;
-  requestLabel?: React.ReactNode;
-  deniedLabel?: React.ReactNode;
-  manualEntryLabel?: React.ReactNode;
+  requestLabel?: ZoraButtonLabel;
+  deniedLabel?: ZoraButtonLabel;
+  manualEntryLabel?: ZoraButtonLabel;
   onRequestPermission?: () => void | Promise<void>;
   onManualEntry?: () => void | Promise<void>;
   requestButtonProps?: Omit<ButtonProps, 'children' | 'onPress'>;
@@ -38,9 +38,9 @@ export interface BarcodeScannerViewProps extends ZoraBaseProps {
   overlayTitle?: React.ReactNode;
   overlayDescription?: React.ReactNode;
   cornerLabel?: React.ReactNode;
-  requestPermissionLabel?: React.ReactNode;
-  deniedPermissionLabel?: React.ReactNode;
-  manualEntryLabel?: React.ReactNode;
+  requestPermissionLabel?: ZoraButtonLabel;
+  deniedPermissionLabel?: ZoraButtonLabel;
+  manualEntryLabel?: ZoraButtonLabel;
   onRequestPermission?: () => void | Promise<void>;
   onManualEntry?: () => void | Promise<void>;
 }
