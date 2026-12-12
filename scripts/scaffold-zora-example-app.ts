@@ -33,27 +33,27 @@ const APP_CATEGORIES = [
 type AppCategory = (typeof APP_CATEGORIES)[number];
 
 // Package manifests cannot import @ankhorage/expo-runtime/platform. Keep this
-// script-only projection aligned with its released Expo 57 contract without
+// script-only projection aligned with its released Expo 58 contract without
 // adding Expo Runtime (and its required Expo peers) to portable ZORA tooling.
-const EXPO_57_SCAFFOLD_VERSIONS = {
-  navigator: '^3.2.3',
-  expo: '57.0.27',
-  expoConstants: '~57.0.13',
-  expoFont: '~57.0.1',
-  expoLinking: '~57.0.7',
-  expoRouter: '~57.0.15',
-  expoStatusBar: '~57.0.1',
-  react: '19.2.3',
-  reactNative: '0.86.3',
-  reactNativeGestureHandler: '~2.32.0',
-  reactNativeReanimated: '4.5.1',
-  reactNativeSafeArea: '~5.7.0',
-  reactNativeScreens: '~4.26.0',
-  reactNativeSvg: '15.15.4',
-  reactNativeWorklets: '0.10.1',
-  reactNativeWeb: '~0.21.0',
-  reactNativeVectorIcons: '^13.1.3',
-  typesReact: '~19.2.18',
+const EXPO_58_SCAFFOLD_VERSIONS = {
+  navigator: '^3.9.12',
+  expo: '58.1.3',
+  expoConstants: '~58.0.16',
+  expoFont: '~58.0.12',
+  expoLinking: '~58.0.17',
+  expoRouter: '~58.1.0',
+  expoStatusBar: '~58.0.6',
+  react: '19.3.0',
+  reactNative: '0.88.2',
+  reactNativeGestureHandler: '~3.3.0',
+  reactNativeReanimated: '4.7.1',
+  reactNativeSafeArea: '~5.11.1',
+  reactNativeScreens: '~4.31.0',
+  reactNativeSvg: '~15.16.2',
+  reactNativeWorklets: '0.13.0',
+  reactNativeWeb: '~0.21.4',
+  reactNativeVectorIcons: '^13.1.4',
+  typesReact: '~19.3.3',
   typescript: '~6.0.3',
 } as const;
 
@@ -352,32 +352,32 @@ function createAppFiles(options: ScaffoldOptions, targetDir: string, zoraVersion
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@ankhorage/navigator": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.navigator)},
+    "@ankhorage/navigator": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.navigator)},
     "@ankhorage/zora": ${JSON.stringify(`^${zoraVersion}`)},
-    "@react-native-vector-icons/fontawesome": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeVectorIcons)},
-    "@react-native-vector-icons/fontawesome5": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeVectorIcons)},
-    "@react-native-vector-icons/fontawesome6": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeVectorIcons)},
-    "@react-native-vector-icons/ionicons": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeVectorIcons)},
-    "expo": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.expo)},
-    "expo-constants": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.expoConstants)},
-    "expo-font": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.expoFont)},
-    "expo-linking": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.expoLinking)},
-    "expo-router": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.expoRouter)},
-    "expo-status-bar": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.expoStatusBar)},
-    "react": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.react)},
-    "react-dom": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.react)},
-    "react-native": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNative)},
-    "react-native-gesture-handler": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeGestureHandler)},
-    "react-native-reanimated": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeReanimated)},
-    "react-native-safe-area-context": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeSafeArea)},
-    "react-native-screens": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeScreens)},
-    "react-native-svg": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeSvg)},
-    "react-native-worklets": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeWorklets)},
-    "react-native-web": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.reactNativeWeb)}
+    "@react-native-vector-icons/fontawesome": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeVectorIcons)},
+    "@react-native-vector-icons/fontawesome5": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeVectorIcons)},
+    "@react-native-vector-icons/fontawesome6": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeVectorIcons)},
+    "@react-native-vector-icons/ionicons": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeVectorIcons)},
+    "expo": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.expo)},
+    "expo-constants": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.expoConstants)},
+    "expo-font": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.expoFont)},
+    "expo-linking": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.expoLinking)},
+    "expo-router": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.expoRouter)},
+    "expo-status-bar": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.expoStatusBar)},
+    "react": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.react)},
+    "react-dom": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.react)},
+    "react-native": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNative)},
+    "react-native-gesture-handler": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeGestureHandler)},
+    "react-native-reanimated": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeReanimated)},
+    "react-native-safe-area-context": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeSafeArea)},
+    "react-native-screens": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeScreens)},
+    "react-native-svg": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeSvg)},
+    "react-native-worklets": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeWorklets)},
+    "react-native-web": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.reactNativeWeb)}
   },
   "devDependencies": {
-    "@types/react": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.typesReact)},
-    "typescript": ${JSON.stringify(EXPO_57_SCAFFOLD_VERSIONS.typescript)}
+    "@types/react": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.typesReact)},
+    "typescript": ${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.typescript)}
   }
 }`,
   );
