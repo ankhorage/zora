@@ -6,9 +6,8 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { Text } from '../../../typography/public';
 import { partitionListSections } from '../../application/use-cases/partitionListSections';
 import { LIST_VIRTUALIZATION_DEFAULTS } from '../../constants/virtualization';
-import { HorizontalListSeparator } from './HorizontalListSeparator';
+import { createNativeListChromeProps } from './createNativeListChromeProps';
 import { useListVisibility } from './useListVisibility';
-import { VerticalListSeparator } from './VerticalListSeparator';
 
 /*** Virtualizes manifest children grouped by explicit section identities and child counts. */
 export const SectionList = withZoraThemeScope(SectionListInner);
@@ -60,18 +59,18 @@ function SectionListInner({
       maxToRenderPerBatch={maxToRenderPerBatch}
       windowSize={windowSize}
       stickySectionHeadersEnabled={!horizontal && stickySectionHeadersEnabled}
-      scrollEnabled={!passive}
-      bounces={bounces}
       onViewableItemsChanged={onViewableItemsChanged}
-      ItemSeparatorComponent={
-        showSeparators ? (horizontal ? HorizontalListSeparator : VerticalListSeparator) : undefined
-      }
-      showsHorizontalScrollIndicator={showsScrollIndicator}
-      showsVerticalScrollIndicator={showsScrollIndicator}
-      ListHeaderComponent={headerText ? <Text>{headerText}</Text> : undefined}
-      ListFooterComponent={footerText ? <Text>{footerText}</Text> : undefined}
-      ListEmptyComponent={emptyText ? <Text>{emptyText}</Text> : undefined}
-      testID={testID}
+      {...createNativeListChromeProps({
+        horizontal,
+        passive,
+        bounces,
+        showSeparators,
+        showsScrollIndicator,
+        headerText,
+        footerText,
+        emptyText,
+        testID,
+      })}
     />
   );
 }

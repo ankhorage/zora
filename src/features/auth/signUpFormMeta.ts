@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+import { AUTH_FORM_SUBMIT_PROPS } from './authFormSubmitProps';
 
 export const signUpFormMeta = {
   name: 'SignUpForm',
@@ -58,10 +59,6 @@ export const signUpFormMeta = {
         },
       ],
     },
-    signInLabel: { type: 'string', category: 'Content', label: 'Sign-in label' },
-    submitLabel: { type: 'string', category: 'Content', label: 'Submit label' },
-    error: { type: 'string', category: 'State', label: 'Error' },
-    loading: { type: 'boolean', category: 'State', label: 'Loading', default: false },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
+    ...AUTH_FORM_SUBMIT_PROPS,
   },
 } as const satisfies ZoraComponentMeta;

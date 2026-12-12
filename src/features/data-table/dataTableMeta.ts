@@ -1,5 +1,42 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+/** Selection and activation bindings shared by the DataTable authoring and bindable registries. */
+export const DATA_TABLE_SELECTION_BINDINGS = {
+  props: {
+    selectedRowIds: {
+      label: 'Selected row IDs',
+      description: 'Controlled stable row identities selected with the checkbox column.',
+      value: { type: 'array', itemType: 'string' },
+      acceptsFallback: true,
+      acceptsTransforms: true,
+    },
+    activeRowId: {
+      label: 'Active row ID',
+      description:
+        'Controlled stable row identity visibly activated independently of checkbox selection.',
+      value: { type: 'string' },
+      acceptsFallback: true,
+      acceptsTransforms: true,
+    },
+  },
+  events: {
+    selectionChange: {
+      label: 'Selection change',
+      payload: {
+        eventType: 'dataTable.selectionChange',
+        fields: [{ path: 'selectedRowIds', type: 'unknown', label: 'Selected row IDs' }],
+      },
+    },
+    rowActivate: {
+      label: 'Activate row',
+      payload: {
+        eventType: 'dataTable.rowActivate',
+        fields: [{ path: 'rowId', type: 'string', label: 'Row ID' }],
+      },
+    },
+  },
+} as const;
+
 export const dataTableMeta = {
   name: 'DataTable',
   category: 'component',
@@ -45,38 +82,9 @@ export const dataTableMeta = {
         },
         acceptsFallback: true,
       },
-      selectedRowIds: {
-        label: 'Selected row IDs',
-        description: 'Controlled stable row identities selected with the checkbox column.',
-        value: { type: 'array' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-      activeRowId: {
-        label: 'Active row ID',
-        description:
-          'Controlled stable row identity visibly activated independently of checkbox selection.',
-        value: { type: 'string' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
+      ...DATA_TABLE_SELECTION_BINDINGS.props,
     },
-    events: {
-      selectionChange: {
-        label: 'Selection change',
-        payload: {
-          eventType: 'dataTable.selectionChange',
-          fields: [{ path: 'selectedRowIds', type: 'unknown', label: 'Selected row IDs' }],
-        },
-      },
-      rowActivate: {
-        label: 'Activate row',
-        payload: {
-          eventType: 'dataTable.rowActivate',
-          fields: [{ path: 'rowId', type: 'string', label: 'Row ID' }],
-        },
-      },
-    },
+    events: DATA_TABLE_SELECTION_BINDINGS.events,
   },
   props: {
     rows: { type: 'array', category: 'Data' },

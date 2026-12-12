@@ -5,6 +5,7 @@ import { toPortablePath } from '@ankhorage/utility/node/path';
 import * as ts from 'typescript';
 
 import { createWebBuildPlugins, rewriteSurfaceWebSpecifiers } from './createWebBuildPlugins';
+import { getDeclarationModuleSpecifier } from '../utils/getDeclarationModuleSpecifier';
 import type { WebArtifactManifestEntry, WebArtifactTarget } from './types';
 
 const WEB_RUNTIME_EXTERNALS = new Set([
@@ -279,13 +280,8 @@ function isAllowedRuntimeImport(specifier: string): boolean {
 function collectRuntimeImports(root: ts.SourceFile): readonly string[] {
   const specifiers: string[] = [];
   const visit = (node: ts.Node): void => {
-    if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier !== undefined &&
-      ts.isStringLiteral(node.moduleSpecifier)
-    ) {
-      specifiers.push(node.moduleSpecifier.text);
-    }
+    const declarationSpecifier = getDeclarationModuleSpecifier(node);
+    if (declarationSpecifier !== undefined) specifiers.push(declarationSpecifier.text);
     if (
       ts.isCallExpression(node) &&
       (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
