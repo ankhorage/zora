@@ -55,3 +55,35 @@ test('forwards an explicit accessible name for empty children', () => {
   renderToStaticMarkup(<Button accessibilityLabel="Close">{null}</Button>);
   expect(captured[0]?.accessibilityLabel).toBe('Close');
 });
+
+const { CTA } = await import('./CTA');
+const { PaletteIcon } = await import('./PaletteIcon');
+
+test('CTA delegates to Button with solid primary defaults and allows overrides', () => {
+  captured.length = 0;
+  renderToStaticMarkup(<CTA>Start</CTA>);
+  renderToStaticMarkup(<CTA variant="outline">Start</CTA>);
+  expect(captured[0]).toMatchObject({ children: 'Start', variant: 'solid' });
+  expect(captured[1]).toMatchObject({ variant: 'outline' });
+});
+
+test('PaletteIcon renders a vertical icon-above-label Button with a soft default', () => {
+  captured.length = 0;
+  renderToStaticMarkup(<PaletteIcon iconName="home">Home</PaletteIcon>);
+  expect(captured[0]).toMatchObject({
+    children: 'Home',
+    leadingIcon: { name: 'home' },
+    orientation: 'vertical',
+    variant: 'soft',
+  });
+});
+
+test('PaletteIcon supports icon-only content with an explicit accessible name', () => {
+  captured.length = 0;
+  renderToStaticMarkup(<PaletteIcon icon={{ name: 'star' }} accessibilityLabel="Favorites" />);
+  expect(captured[0]).toMatchObject({
+    accessibilityLabel: 'Favorites',
+    leadingIcon: { name: 'star' },
+    orientation: 'vertical',
+  });
+});

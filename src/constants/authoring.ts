@@ -34,7 +34,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   popover: ['Popover'],
   form: ['Form', 'FormError', 'Field'],
   gradient: ['Gradient'],
-  button: ['Button', 'IconButton', 'ButtonGroup', 'ActionGroup'],
+  button: ['Button', 'CTA', 'PaletteIcon', 'IconButton', 'ButtonGroup', 'ActionGroup'],
   'segmented-control': ['SegmentedControl'],
   icon: ['Icon'],
   image: ['Image'],

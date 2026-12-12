@@ -91,6 +91,17 @@ describe('ZORA_COMPONENT_META event metadata', () => {
     expect(event?.payloadFields).toEqual([]);
   });
 
+  test('declares CTA and PaletteIcon metadata sharing Button content modes', () => {
+    const { Button, CTA, PaletteIcon } = ZORA_COMPONENT_META;
+
+    expect(Button.props.orientation?.enum).toEqual(['horizontal', 'vertical']);
+    expect(Button.props.leadingIcon).toMatchObject({ type: 'object' });
+    expect(CTA.props.orientation).toEqual(Button.props.orientation);
+    expect(PaletteIcon.props.iconName).toMatchObject({ type: 'string' });
+    expect(PaletteIcon.events?.press.eventType).toBe('button.press');
+    expect(CTA.events?.press.eventType).toBe('button.press');
+  });
+
   test('declares Link navigation metadata with its serializable press payload', () => {
     const link = ZORA_COMPONENT_META.Link;
 
@@ -267,6 +278,8 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'SkeletonList',
       'SkeletonText',
       'IconButton',
+      'CTA',
+      'PaletteIcon',
       'MetricCard',
       'Uploader',
       'MediaExplorer',
