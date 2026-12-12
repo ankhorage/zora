@@ -1,7 +1,13 @@
 // Managed by @ankhorage/devtools.
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": { "jsx": "react-native", "outDir": "dist" },
-  "exclude": ["node_modules", "dist"],
+  "compilerOptions": {
+    "jsx": "react-native",
+    "outDir": "dist",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true
+  },
+  "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.test.tsx"],
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

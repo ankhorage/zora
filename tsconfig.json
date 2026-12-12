@@ -1,4 +1,5 @@
 {
+  "extends": "./tsconfig.native.json",
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
     "target": "ES2022",
@@ -7,6 +8,7 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "rewriteRelativeImportExtensions": true,
+    "noEmit": false,
     "jsx": "react-native",
     "strict": true,
     "noUncheckedIndexedAccess": true,

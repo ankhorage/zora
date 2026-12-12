@@ -13,6 +13,7 @@ test('declares explicit universal and browser compiler roots', () => {
         entry: '.',
         outDir: 'dist',
         sources: { include: ['src/**/*.ts', 'src/**/*.tsx'] },
+        compilation: 'source',
         builder: { script: 'build' },
       },
       web: {
@@ -22,6 +23,7 @@ test('declares explicit universal and browser compiler roots', () => {
         entry: './web/*',
         outDir: 'web-dist',
         sources: { include: ['src/features/**/public.ts', 'src/authoring.browser.ts'] },
+        compilation: 'source',
         builder: { script: 'build' },
       },
     },

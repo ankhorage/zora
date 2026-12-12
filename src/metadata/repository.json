@@ -50,6 +50,7 @@
         "sources": {
           "include": ["src/**/*.ts", "src/**/*.tsx"]
         },
+        "compilation": "source",
         "builder": {
           "script": "build"
         }
@@ -63,6 +64,7 @@
         "sources": {
           "include": ["src/features/**/public.ts", "src/authoring.browser.ts"]
         },
+        "compilation": "source",
         "builder": {
           "script": "build"
         }

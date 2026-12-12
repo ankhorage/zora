@@ -1,7 +1,13 @@
 // Managed by @ankhorage/devtools.
 {
   "extends": "./tsconfig.base.json",
-  "compilerOptions": { "jsx": "react-jsx", "outDir": "web-dist" },
-  "exclude": ["node_modules", "web-dist"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "outDir": "web-dist",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true
+  },
+  "exclude": ["node_modules", "web-dist", "**/*.test.ts", "**/*.test.tsx"],
   "include": ["src/features/**/public.ts", "src/authoring.browser.ts"]
 }

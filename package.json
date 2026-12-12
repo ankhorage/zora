@@ -210,11 +210,11 @@
     "benchmark:flow-canvas": "bun scripts/benchmark-flow-canvas.ts",
     "test:graph-view:chromium": "bun scripts/test-graph-view-chromium.ts",
     "test:color-picker:chromium": "bun scripts/test-packed-color-picker-chromium.ts",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
+    "typecheck": "bun x tsc -p tsconfig.native.json && bun x tsc -p tsconfig.web.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
     "version-packages": "ankhorage-changeset version"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.17.2",
+    "@ankhorage/devtools": "^2.18.0",
     "@ankhorage/paradox": "^0.7.2",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
     "@react-native-vector-icons/fontawesome5": "^14.0.0",
