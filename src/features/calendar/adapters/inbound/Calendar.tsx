@@ -15,6 +15,7 @@ import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
+import { createCalendarAgenda } from '../../application/createCalendarAgenda';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
 import { CalendarAgenda } from './CalendarAgenda';
@@ -154,7 +155,7 @@ function CalendarInner(props: CalendarProps) {
         />
       ) : view === 'agenda' ? (
         <CalendarAgenda
-          days={createAgendaDays(events, displayedDate, locale, timeZone)}
+          days={createCalendarAgenda({ displayedDate, events, locale, timeZone })}
           density={density}
           interactionPolicy={props.interactionPolicy}
           onEventActivate={(id) => onEventActivate?.({ eventId: id })}
@@ -175,37 +176,6 @@ function CalendarInner(props: CalendarProps) {
       )}
     </View>
   );
-}
-
-/*** Lists the displayed month's non-empty days with their events for the agenda view. */
-function createAgendaDays(
-  events: readonly TemporalEvent[],
-  displayedDate: Date,
-  locale: string | undefined,
-  timeZone: TemporalTimeZone | undefined,
-) {
-  const daysInMonth = new Date(displayedDate.getFullYear(), displayedDate.getMonth() + 1, 0).getDate();
-  const dates = Array.from(
-    { length: daysInMonth },
-    (_, index) => new Date(displayedDate.getFullYear(), displayedDate.getMonth(), index + 1),
-  );
-  const timeFormatter = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone });
-  return dates.flatMap((date) => {
-    const id = formatCalendarDate(date);
-    const items = events
-      .filter((event) => eventIntersectsDate(event, id, timeZone))
-      .map((event) => ({
-        id: event.id,
-        timeLabel: isTemporalTimedEvent(event)
-          ? timeFormatter.format(new Date(event.range.start))
-          : undefined,
-        title: event.title,
-      }))
-      .sort((left, right) => Number(left.timeLabel !== undefined) - Number(right.timeLabel !== undefined));
-    return items.length === 0
-      ? []
-      : [{ id, items, label: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', weekday: 'short' }).format(date) }];
-  });
 }
 
 /*** Renders the canonical GridView month geometry with stable event activation. */

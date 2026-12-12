@@ -1,23 +1,10 @@
 import React from 'react';
 
 import type { CalendarProps } from '../../../../types/calendar';
+import type { CalendarAgendaDay } from '../../../../types/calendarAgenda';
 import { Button } from '../../../button/public';
 import { View } from '../../../layout/public';
 import { Text } from '../../../typography/public';
-
-/** One agenda entry derived from a serializable Calendar event. */
-export interface CalendarAgendaItem {
-  readonly id: string;
-  readonly timeLabel: string | undefined;
-  readonly title: string;
-}
-
-/** One agenda day group containing at least one event. */
-export interface CalendarAgendaDay {
-  readonly id: string;
-  readonly items: readonly CalendarAgendaItem[];
-  readonly label: string;
-}
 
 /*** Renders non-empty days as a chronological list with stable event activation. */
 export function CalendarAgenda({
@@ -52,7 +39,7 @@ export function CalendarAgenda({
                 interactionPolicy={interactionPolicy}
                 onPress={() => onEventActivate(item.id)}
                 size="s"
-                testID={testID === undefined ? undefined : `${testID}-event-${item.id}`}
+                testID={testID === undefined ? undefined : `${testID}-event-${day.id}-${item.id}`}
                 variant="outline"
               >
                 {item.timeLabel === undefined ? item.title : `${item.timeLabel} ${item.title}`}

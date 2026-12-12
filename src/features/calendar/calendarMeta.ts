@@ -3,7 +3,8 @@ import type { ZoraComponentMeta } from '../../types/authoring';
 export const calendarMeta = {
   name: 'Calendar',
   category: 'component',
-  description: 'Serializable Calendar with GridView month, TimeGrid day/week and agenda list views.',
+  description:
+    'Serializable Calendar with GridView month, TimeGrid day/week and agenda list views.',
   directManifestNode: true,
   allowedChildren: [],
   blueprint: {
