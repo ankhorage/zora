@@ -17,6 +17,7 @@ import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
+import { CalendarAgenda } from './CalendarAgenda';
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 6;
@@ -27,7 +28,7 @@ const MINIMUM_DAY_WIDTH = 96;
 const MINIMUM_TIME_GRID_HEIGHT = 360;
 const MAXIMUM_TIME_GRID_HEIGHT = 720;
 
-/*** Renders controlled month, week, and day Calendar views through GridView and TimeGrid. */
+/*** Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list. */
 export const Calendar = withZoraThemeScope(CalendarInner);
 
 /*** Connects serializable manifest state and the DatePicker-compatible code API to Calendar views. */
@@ -79,7 +80,7 @@ function CalendarInner(props: CalendarProps) {
   const navigate = React.useCallback(
     (offset: number) =>
       setDisplayedDate(
-        view === 'month'
+        view === 'month' || view === 'agenda'
           ? addMonths(displayedDate, offset)
           : addDays(displayedDate, offset * (view === 'week' ? 7 : 1)),
       ),
@@ -115,7 +116,7 @@ function CalendarInner(props: CalendarProps) {
         </Button>
       </View>
       <View direction="row" justify="space-between">
-        {(['day', 'week', 'month'] as const).map((candidate) => (
+        {(['agenda', 'day', 'week', 'month'] as const).map((candidate) => (
           <Button
             key={candidate}
             interactionPolicy={props.interactionPolicy}
@@ -151,6 +152,14 @@ function CalendarInner(props: CalendarProps) {
             props.onSelectedDateChange?.(date);
           }}
         />
+      ) : view === 'agenda' ? (
+        <CalendarAgenda
+          days={createAgendaDays(events, displayedDate, locale, timeZone)}
+          density={density}
+          interactionPolicy={props.interactionPolicy}
+          onEventActivate={(id) => onEventActivate?.({ eventId: id })}
+          testID={props.testID}
+        />
       ) : (
         <CalendarTimeView
           activateEvent={(id) => onEventActivate?.({ eventId: id })}
@@ -166,6 +175,37 @@ function CalendarInner(props: CalendarProps) {
       )}
     </View>
   );
+}
+
+/*** Lists the displayed month's non-empty days with their events for the agenda view. */
+function createAgendaDays(
+  events: readonly TemporalEvent[],
+  displayedDate: Date,
+  locale: string | undefined,
+  timeZone: TemporalTimeZone | undefined,
+) {
+  const daysInMonth = new Date(displayedDate.getFullYear(), displayedDate.getMonth() + 1, 0).getDate();
+  const dates = Array.from(
+    { length: daysInMonth },
+    (_, index) => new Date(displayedDate.getFullYear(), displayedDate.getMonth(), index + 1),
+  );
+  const timeFormatter = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone });
+  return dates.flatMap((date) => {
+    const id = formatCalendarDate(date);
+    const items = events
+      .filter((event) => eventIntersectsDate(event, id, timeZone))
+      .map((event) => ({
+        id: event.id,
+        timeLabel: isTemporalTimedEvent(event)
+          ? timeFormatter.format(new Date(event.range.start))
+          : undefined,
+        title: event.title,
+      }))
+      .sort((left, right) => Number(left.timeLabel !== undefined) - Number(right.timeLabel !== undefined));
+    return items.length === 0
+      ? []
+      : [{ id, items, label: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', weekday: 'short' }).format(date) }];
+  });
 }
 
 /*** Renders the canonical GridView month geometry with stable event activation. */
