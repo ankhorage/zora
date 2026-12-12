@@ -645,7 +645,7 @@ function isSameLocalDay(left: Date, right: Date): boolean {
 function formatViewLabel(value: Date, locale: string | undefined, view: CalendarView): string {
   return new Intl.DateTimeFormat(
     locale,
-    view === 'month'
+    view === 'month' || view === 'agenda'
       ? { month: 'long', year: 'numeric' }
       : { day: 'numeric', month: 'short', year: 'numeric' },
   ).format(value);
