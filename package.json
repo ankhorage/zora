@@ -2524,8 +2524,79 @@
               },
               "selectionTargets": {
                 "type": "object",
-                "additionalProperties": true,
-                "description": "Optional measurable swatch selection targets per mode."
+                "description": "Optional measurable swatch selection targets per mode.",
+                "properties": {
+                  "light": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "swatch",
+                        "target",
+                        "contexts",
+                        "tiePolicy"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "swatch": {
+                          "type": "string"
+                        },
+                        "target": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "contexts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "tiePolicy": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "dark": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "swatch",
+                        "target",
+                        "contexts",
+                        "tiePolicy"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "swatch": {
+                          "type": "string"
+                        },
+                        "target": {
+                          "type": "object",
+                          "additionalProperties": true
+                        },
+                        "contexts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "tiePolicy": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -2533,6 +2604,13 @@
         "output": {
           "schema": {
             "type": "object",
+            "required": [
+              "themeConfig",
+              "light",
+              "dark",
+              "diagnostics",
+              "provenance"
+            ],
             "properties": {
               "themeConfig": {
                 "type": "object",
@@ -2616,11 +2694,311 @@
               },
               "light": {
                 "type": "object",
-                "additionalProperties": true
+                "required": [
+                  "mode",
+                  "generated",
+                  "surfaceTheme",
+                  "selections",
+                  "diagnostics",
+                  "provenance"
+                ],
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "light",
+                      "dark"
+                    ]
+                  },
+                  "generated": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "surfaceTheme": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "selections": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "request",
+                        "result"
+                      ],
+                      "properties": {
+                        "request": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "swatch",
+                            "target",
+                            "contexts",
+                            "tiePolicy"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "swatch": {
+                              "type": "string"
+                            },
+                            "target": {
+                              "type": "object",
+                              "additionalProperties": true
+                            },
+                            "contexts": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": true
+                              }
+                            },
+                            "tiePolicy": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "result": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true
+                        }
+                      }
+                    }
+                  },
+                  "diagnostics": {
+                    "type": "array",
+                    "title": "Diagnostics",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message",
+                        "mode",
+                        "path",
+                        "severity"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "generated-output-divergence",
+                            "missing-target-swatch",
+                            "unresolved-selection-target"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string",
+                          "enum": [
+                            "light",
+                            "dark"
+                          ]
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "severity": {
+                          "type": "string",
+                          "enum": [
+                            "error"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "provenance": {
+                    "type": "array",
+                    "title": "Provenance",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "origin",
+                        "owner"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "origin": {
+                          "type": "string",
+                          "enum": [
+                            "defaulted",
+                            "derived",
+                            "direct"
+                          ]
+                        },
+                        "owner": {
+                          "type": "string"
+                        },
+                        "inputs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
               },
               "dark": {
                 "type": "object",
-                "additionalProperties": true
+                "required": [
+                  "mode",
+                  "generated",
+                  "surfaceTheme",
+                  "selections",
+                  "diagnostics",
+                  "provenance"
+                ],
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "light",
+                      "dark"
+                    ]
+                  },
+                  "generated": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "surfaceTheme": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "selections": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "request",
+                        "result"
+                      ],
+                      "properties": {
+                        "request": {
+                          "type": "object",
+                          "required": [
+                            "id",
+                            "swatch",
+                            "target",
+                            "contexts",
+                            "tiePolicy"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "swatch": {
+                              "type": "string"
+                            },
+                            "target": {
+                              "type": "object",
+                              "additionalProperties": true
+                            },
+                            "contexts": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": true
+                              }
+                            },
+                            "tiePolicy": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "result": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "nullable": true
+                        }
+                      }
+                    }
+                  },
+                  "diagnostics": {
+                    "type": "array",
+                    "title": "Diagnostics",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message",
+                        "mode",
+                        "path",
+                        "severity"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "generated-output-divergence",
+                            "missing-target-swatch",
+                            "unresolved-selection-target"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string",
+                          "enum": [
+                            "light",
+                            "dark"
+                          ]
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "severity": {
+                          "type": "string",
+                          "enum": [
+                            "error"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "provenance": {
+                    "type": "array",
+                    "title": "Provenance",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "path",
+                        "origin",
+                        "owner"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        },
+                        "origin": {
+                          "type": "string",
+                          "enum": [
+                            "defaulted",
+                            "derived",
+                            "direct"
+                          ]
+                        },
+                        "owner": {
+                          "type": "string"
+                        },
+                        "inputs": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
               },
               "diagnostics": {
                 "type": "array",
@@ -2636,7 +3014,12 @@
                   ],
                   "properties": {
                     "code": {
-                      "type": "string"
+                      "type": "string",
+                      "enum": [
+                        "generated-output-divergence",
+                        "missing-target-swatch",
+                        "unresolved-selection-target"
+                      ]
                     },
                     "message": {
                       "type": "string"
@@ -2662,9 +3045,36 @@
               },
               "provenance": {
                 "type": "array",
+                "title": "Provenance",
                 "items": {
                   "type": "object",
-                  "additionalProperties": true
+                  "required": [
+                    "path",
+                    "origin",
+                    "owner"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "defaulted",
+                        "derived",
+                        "direct"
+                      ]
+                    },
+                    "owner": {
+                      "type": "string"
+                    },
+                    "inputs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
                 }
               }
             }

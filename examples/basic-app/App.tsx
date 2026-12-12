@@ -20,7 +20,6 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 const basicTheme: ZoraTheme = {
   id: 'basic-app',
   name: 'Basic app',
-  appCategory: 'developer_tools',
   primaryColor: '#0b6e99',
   harmony: 'analogous',
 };

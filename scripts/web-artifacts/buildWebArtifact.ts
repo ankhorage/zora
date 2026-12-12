@@ -763,7 +763,7 @@ function createProviderDeclaration(): string {
     '  children: React.ReactNode;',
     '  initialMode?: ZoraThemeMode;',
     '  mode?: ZoraThemeMode;',
-    '  theme?: { id: string; name: string; appCategory: string; primaryColor: string; harmony: string };',
+    '  theme?: { id: string; name: string; primaryColor: string; harmony: string };',
     '  themeConfig?: Record<string, unknown>;',
     '  toast?: boolean | Record<string, unknown>;',
     '  bottomSheet?: boolean;',

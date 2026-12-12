@@ -1,9 +1,5 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
-import { createEventCapabilities } from '../features/registry/createEventCapabilities.js';
-import { createThemeCapabilities } from '../features/theme/capabilities/createThemeCapabilities.js';
+import { createZoraCapabilities } from './createZoraCapabilities.js';
 
-export const CAPABILITIES = [
-  ...createEventCapabilities(),
-  ...createThemeCapabilities(),
-] satisfies readonly Capability[];
+export const CAPABILITIES = [...createZoraCapabilities()] satisfies readonly Capability[];

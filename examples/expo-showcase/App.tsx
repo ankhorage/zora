@@ -41,7 +41,6 @@ const SHOWCASE_TABS = [
 const initialShowcaseTheme: ZoraTheme = {
   id: 'showcase',
   name: 'Showcase',
-  appCategory: 'developer_tools',
   primaryColor: '#0b6e99',
   harmony: 'analogous',
 };

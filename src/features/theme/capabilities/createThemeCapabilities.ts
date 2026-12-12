@@ -27,6 +27,27 @@ const themeConfigSchema: DataSchema = {
   },
 };
 
+const selectionTargetSchema: DataSchema = {
+  type: 'object',
+  required: ['id', 'swatch', 'target', 'contexts', 'tiePolicy'],
+  properties: {
+    id: { type: 'string' },
+    swatch: { type: 'string' },
+    target: { type: 'object', additionalProperties: true },
+    contexts: { type: 'array', items: { type: 'object', additionalProperties: true } },
+    tiePolicy: { type: 'string' },
+  },
+};
+
+const selectionTargetsSchema: DataSchema = {
+  type: 'object',
+  description: 'Optional measurable swatch selection targets per mode.',
+  properties: {
+    light: { type: 'array', items: selectionTargetSchema },
+    dark: { type: 'array', items: selectionTargetSchema },
+  },
+};
+
 const diagnosticsSchema: DataSchema = {
   type: 'array',
   title: 'Diagnostics',
@@ -34,12 +55,57 @@ const diagnosticsSchema: DataSchema = {
     type: 'object',
     required: ['code', 'message', 'mode', 'path', 'severity'],
     properties: {
-      code: { type: 'string' },
+      code: {
+        type: 'string',
+        enum: [
+          'generated-output-divergence',
+          'missing-target-swatch',
+          'unresolved-selection-target',
+        ],
+      },
       message: { type: 'string' },
       mode: { type: 'string', enum: ['light', 'dark'] },
       path: { type: 'string' },
       severity: { type: 'string', enum: ['error'] },
     },
+  },
+};
+
+const provenanceSchema: DataSchema = {
+  type: 'array',
+  title: 'Provenance',
+  items: {
+    type: 'object',
+    required: ['path', 'origin', 'owner'],
+    properties: {
+      path: { type: 'string' },
+      origin: { type: 'string', enum: ['defaulted', 'derived', 'direct'] },
+      owner: { type: 'string' },
+      inputs: { type: 'array', items: { type: 'string' } },
+    },
+  },
+};
+
+const computedModeSchema: DataSchema = {
+  type: 'object',
+  required: ['mode', 'generated', 'surfaceTheme', 'selections', 'diagnostics', 'provenance'],
+  properties: {
+    mode: { type: 'string', enum: ['light', 'dark'] },
+    generated: { type: 'object', additionalProperties: true },
+    surfaceTheme: { type: 'object', additionalProperties: true },
+    selections: {
+      type: 'array',
+      items: {
+        type: 'object',
+        required: ['request', 'result'],
+        properties: {
+          request: selectionTargetSchema,
+          result: { type: 'object', additionalProperties: true, nullable: true },
+        },
+      },
+    },
+    diagnostics: diagnosticsSchema,
+    provenance: provenanceSchema,
   },
 };
 
@@ -59,23 +125,20 @@ export function createThemeCapabilities(): readonly Capability[] {
           required: ['themeConfig'],
           properties: {
             themeConfig: themeConfigSchema,
-            selectionTargets: {
-              type: 'object',
-              additionalProperties: true,
-              description: 'Optional measurable swatch selection targets per mode.',
-            },
+            selectionTargets: selectionTargetsSchema,
           },
         },
       },
       output: {
         schema: {
           type: 'object',
+          required: ['themeConfig', 'light', 'dark', 'diagnostics', 'provenance'],
           properties: {
             themeConfig: themeConfigSchema,
-            light: { type: 'object', additionalProperties: true },
-            dark: { type: 'object', additionalProperties: true },
+            light: computedModeSchema,
+            dark: computedModeSchema,
             diagnostics: diagnosticsSchema,
-            provenance: { type: 'array', items: { type: 'object', additionalProperties: true } },
+            provenance: provenanceSchema,
           },
         },
       },
