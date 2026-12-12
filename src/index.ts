@@ -87,6 +87,15 @@ export type {
   MasterDetailProps,
 } from './features/master-detail/public';
 export { MasterDetail } from './features/master-detail/public';
+export type {
+  MapCamera,
+  MapCameraChangeEvent,
+  MapCoordinate,
+  MapMarker,
+  MapMarkerPressEvent,
+  MapProps,
+} from './features/map/public';
+export { Map } from './features/map/public';
 export * from './features/matrix-grid/public';
 export * from './features/missing-element/public';
 export * from './features/pagination/public';

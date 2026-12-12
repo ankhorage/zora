@@ -76,6 +76,7 @@ import { linkMeta } from '../link/linkMeta';
 import { flatListMeta } from '../list/flatListMeta';
 import { listItemMeta, listMeta, listSectionMeta } from '../list/meta';
 import { sectionListMeta } from '../list/sectionListMeta';
+import { mapMeta } from '../map/mapMeta';
 import { masterDetailMeta } from '../master-detail/masterDetailMeta';
 import { matrixGridMeta } from '../matrix-grid/meta';
 import { missingElementMeta } from '../missing-element/missingElementMeta';
@@ -173,6 +174,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Icon: iconMeta,
   IconButton: iconButtonMeta,
   Image: imageMeta,
+  Map: mapMeta,
   KeyboardAvoidingView: keyboardAvoidingViewMeta,
   Link: linkMeta,
   MasterDetail: masterDetailMeta,

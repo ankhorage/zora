@@ -267,6 +267,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
   test('direct manifest node leaf/container rules', () => {
     const expectedLeafNodes = new Set([
       'ActivityIndicator',
+      'Map',
       'Audio',
       'AuthScreen',
       'ForgotPasswordForm',
@@ -395,9 +396,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
         continue;
       }
 
-      throw new Error(
-        `Direct manifest node '${key}' must be categorized as leaf or container in the test.`,
-      );
+      throw new Error(`Direct manifest node '${key}' must be a leaf or container.`);
     }
   });
 
