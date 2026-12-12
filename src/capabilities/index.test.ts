@@ -93,8 +93,24 @@ test('exports the catalog from the public capabilities subpath', async () => {
   expect(capabilities.CAPABILITIES).toEqual(CAPABILITIES);
 });
 
-test('publishes event capabilities without consumer-generation actions', () => {
-  expect(CAPABILITIES.every((capability) => capability.access.includes('emit'))).toBe(true);
+test('publishes theme operations as independently invokable capabilities', () => {
+  const themeCapabilities = CAPABILITIES.filter((capability) =>
+    capability.access.includes('invoke'),
+  );
+
+  expect(themeCapabilities.map((capability) => capability.id)).toEqual([
+    'zora.theme.compile',
+    'zora.theme.createConfig',
+  ]);
+  for (const capability of themeCapabilities) {
+    expect(capability.owner).toBe('@ankhorage/zora');
+    expect(capability.binding).toEqual({ kind: 'action', bindableAs: ['target'] });
+    expect(capability.input?.schema?.type).toBe('object');
+    expect(capability.output?.schema?.type).toBe('object');
+  }
+});
+
+test('publishes no consumer-generation actions', () => {
   expect(CAPABILITIES.some((capability) => capability.id === 'zora.create')).toBe(false);
   expect(CAPABILITIES.some((capability) => capability.id === 'zora.sync')).toBe(false);
 });

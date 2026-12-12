@@ -1,3 +1,4 @@
+export { createThemeCapabilityExecutor } from './capabilities/createThemeCapabilityExecutor';
 export type {
   ZoraBaseProps,
   ZoraProviderProps,

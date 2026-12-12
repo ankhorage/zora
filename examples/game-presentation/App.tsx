@@ -13,7 +13,6 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 const theme: ZoraTheme = {
   id: 'zora-game-expo-acceptance',
   name: 'ZORA Game Expo acceptance',
-  appCategory: 'games',
   primaryColor: '#2563eb',
   harmony: 'analogous',
 };
