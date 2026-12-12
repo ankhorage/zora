@@ -34,6 +34,35 @@ const EXPO_58_GRID_WORKSPACES_CONTRACT = {
   metroConfig: '0.88.2',
   typesReact: '~19.3.3',
 } as const;
+// Mirrors EXPO_PLATFORM from the published @ankhorage/expo-runtime@9.0.5 (Expo SDK 58).
+const EXPO_58_SCAFFOLD_CONTRACT = {
+  navigator: '^3.9.12',
+  expo: '58.1.3',
+  expoConstants: '~58.0.16',
+  expoFont: '~58.0.12',
+  expoLinking: '~58.0.17',
+  expoRouter: '~58.1.0',
+  expoStatusBar: '~58.0.6',
+  react: '19.3.0',
+  reactNative: '0.88.2',
+  reactNativeGestureHandler: '~3.3.0',
+  reactNativeReanimated: '4.7.1',
+  reactNativeSafeArea: '~5.11.1',
+  reactNativeScreens: '~4.31.0',
+  reactNativeSvg: '~15.16.2',
+  reactNativeWorklets: '0.13.0',
+  reactNativeWeb: '~0.21.4',
+  reactNativeVectorIcons: '^13.1.4',
+  typesReact: '~19.3.3',
+  typescript: '~6.0.3',
+} as const;
+const ACTIVE_RENOVATE_MANIFESTS = [
+  'package.json',
+  'examples/basic-app/package.json',
+  'examples/expo-showcase/package.json',
+  'examples/game-presentation/package.json',
+  'examples/grid-workspaces/package.json',
+] as const;
 const GRID_WORKSPACES_MANIFEST = 'examples/grid-workspaces/package.json';
 
 function readRenovatePackageRule(packageName: string): string {
@@ -151,8 +180,16 @@ describe('Expo example boundary', () => {
       join(ROOT, 'scripts', 'scaffold-zora-example-app.ts'),
       'utf8',
     );
-    expect(scaffoldSource).toMatch(/expo: '58\.\d+\.\d+',/u);
-    expect(scaffoldSource).toMatch(/navigator: '\^3\.\d+\.\d+'/u);
+    const scaffoldBlock = /const EXPO_58_SCAFFOLD_VERSIONS = \{([^}]*)\} as const;/u.exec(
+      scaffoldSource,
+    )?.[1];
+    expect(scaffoldBlock).toBeDefined();
+    const scaffoldVersions: Record<string, string | undefined> = {};
+    for (const match of (scaffoldBlock ?? '').matchAll(/(\w+): '([^']+)',/gu)) {
+      const [, key, value] = match;
+      scaffoldVersions[key ?? ''] = value;
+    }
+    expect(scaffoldVersions).toEqual(EXPO_58_SCAFFOLD_CONTRACT);
     expect(scaffoldSource).not.toContain('EXPO_57_SCAFFOLD_VERSIONS');
     expect(scaffoldSource).toContain("from 'expo-router/unstable-native-tabs'");
     expect(scaffoldSource).toContain('<GestureHandlerRootView style={{ flex: 1 }}>');
@@ -187,6 +224,26 @@ describe('Expo example boundary', () => {
     }
 
     expect(development['@types/react']).not.toBe(EXPO_58_GRID_WORKSPACES_CONTRACT.typesReact);
+  });
+
+  test('scopes Expo 58 Renovate baseline rules to the active manifests', () => {
+    const renovateSource = readFileSync(join(ROOT, 'renovate.json5'), 'utf8');
+    const rules = renovateSource.split('\n    {\n').slice(1);
+    const baselineRules = rules.filter((rule) => rule.includes('allowedVersions:'));
+    const activeMatcher = `matchFileNames: [${ACTIVE_RENOVATE_MANIFESTS.map(
+      (manifest) => `\n        '${manifest}',`,
+    ).join('')}\n      ],`;
+
+    expect(baselineRules.length).toBeGreaterThan(0);
+
+    for (const rule of baselineRules) {
+      const gridOnly = rule.includes(`matchFileNames: ['${GRID_WORKSPACES_MANIFEST}'],`);
+      expect(gridOnly || rule.includes(activeMatcher)).toBe(true);
+    }
+
+    for (const legacy of ['food_drink/restaurant', 'shopping_commerce', 'social_community']) {
+      expect(renovateSource).not.toContain(`examples/${legacy}`);
+    }
   });
 
   test('uses Navigator native tabs in every router example', () => {
