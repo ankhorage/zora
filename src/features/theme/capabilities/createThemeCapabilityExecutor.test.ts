@@ -43,26 +43,53 @@ test('zora.theme.compile returns the serializable compilation result', async () 
   });
 });
 
-test('zora.theme.compile reports unresolved selection targets as result diagnostics', async () => {
+const validTarget = {
+  id: 'accent',
+  swatch: 'quaternary',
+  target: { lightness: 0.6, chroma: 0.1 },
+  contexts: [{ id: 'page', against: '#ffffff', minimumContrast: 3 }],
+  tiePolicy: 'lower-step',
+};
+
+test('zora.theme.compile reports unavailable swatches for valid targets as result diagnostics', async () => {
   const themeConfig = createZoraThemeConfig({ ...seed, harmony: 'analogous' });
-  const selectionTargets = {
-    light: [
-      {
-        id: 'missing',
-        swatch: 'doesNotExist',
-        target: { kind: 'contrast', minimum: 4.5 },
-        contexts: [],
-        tiePolicy: 'lowest-step',
-      },
-    ],
-  };
   const data = expectOk(
-    await execute({ capability: 'zora.theme.compile', input: { themeConfig, selectionTargets } }),
+    await execute({
+      capability: 'zora.theme.compile',
+      input: { themeConfig, selectionTargets: { light: [validTarget] } },
+    }),
   );
 
   expect(data).toMatchObject({
-    diagnostics: [{ code: 'missing-target-swatch', mode: 'light', severity: 'error' }],
+    light: { diagnostics: [{ code: 'missing-target-swatch', mode: 'light', severity: 'error' }] },
   });
+});
+
+test('zora.theme.compile rejects malformed selection targets as invalid-config', async () => {
+  const themeConfig = createZoraThemeConfig({ ...seed, harmony: 'analogous' });
+  const malformed: unknown[] = [
+    {},
+    'text',
+    { ...validTarget, id: 1 },
+    { ...validTarget, swatch: 'doesNotExist' },
+    { ...validTarget, target: undefined },
+    { ...validTarget, target: { lightness: '0.6', chroma: 0.1 } },
+    { ...validTarget, target: { lightness: 0.6, chroma: Number.NaN } },
+    { ...validTarget, contexts: undefined },
+    { ...validTarget, contexts: [{ id: 'page', against: 'white', minimumContrast: 3 }] },
+    { ...validTarget, tiePolicy: 'lowest-step' },
+  ];
+
+  for (const entry of malformed) {
+    for (const mode of ['light', 'dark']) {
+      const result = await execute({
+        capability: 'zora.theme.compile',
+        input: { themeConfig, selectionTargets: { [mode]: [entry] } },
+      });
+      expect(result.ok).toBe(false);
+      expect(result.diagnostics?.[0]?.code).toBe('invalid-config');
+    }
+  }
 });
 
 test('invalid input and unknown capabilities fail with diagnostics instead of throwing', async () => {

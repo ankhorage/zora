@@ -1,4 +1,10 @@
-import { COLOR_HARMONIES } from '@ankhorage/color-theory';
+import {
+  COLOR_HARMONIES,
+  type ColorContrastContext,
+  type ColorSelectionTarget,
+  type ColorSwatchTiePolicy,
+  isHexColor,
+} from '@ankhorage/color-theory';
 import type { ThemeConfig, ThemeModeConfig } from '@ankhorage/contracts';
 import type { DataSourceDiagnostic } from '@ankhorage/contracts/data';
 import type {
@@ -12,6 +18,7 @@ import type {
   ZoraTheme,
   ZoraThemeCompilationOptions,
   ZoraThemeSelectionTarget,
+  ZoraThemeSwatchRole,
 } from '#zora/types/themeNode';
 
 import { compileZoraTheme } from '../application/use-cases/compileZoraTheme';
@@ -118,13 +125,79 @@ function readThemeConfig(value: unknown): ThemeConfig {
   };
 }
 
+// Keyed by the owner types so a role or policy added upstream fails compilation until it is listed here.
+const SWATCH_ROLES = {
+  primary: true,
+  secondary: true,
+  tertiary: true,
+  quaternary: true,
+  neutral: true,
+} satisfies Record<ZoraThemeSwatchRole, true>;
+const TIE_POLICIES = {
+  'lower-step': true,
+  'higher-step': true,
+} satisfies Record<ColorSwatchTiePolicy, true>;
+
+function readKey<T extends string>(value: unknown, keys: Record<T, true>, path: string): T {
+  const key = Object.keys(keys).find((candidate): candidate is T => candidate === value);
+  if (key === undefined)
+    throw new Error(`Expected ${path} to be one of ${Object.keys(keys).join(', ')}.`);
+  return key;
+}
+
+function readNumber(value: unknown, path: string): number {
+  if (typeof value !== 'number' || !Number.isFinite(value))
+    throw new Error(`Expected ${path} to be a finite number.`);
+  return value;
+}
+
+/*** Validate shape and types; Color Theory still owns value ranges and context rules when it selects. */
+function readSelectionTarget(value: unknown, path: string): ColorSelectionTarget {
+  const record = readRecord(value, path);
+  return {
+    lightness: readNumber(record.lightness, `${path}.lightness`),
+    chroma: readNumber(record.chroma, `${path}.chroma`),
+    ...(record.hueDegrees !== undefined && {
+      hueDegrees: readNumber(record.hueDegrees, `${path}.hueDegrees`),
+    }),
+  };
+}
+
+function readContrastContext(value: unknown, path: string): ColorContrastContext {
+  const record = readRecord(value, path);
+  const against = readString(record.against, `${path}.against`);
+  if (!isHexColor(against))
+    throw new Error(`Expected ${path}.against to be a six-digit hex color.`);
+  return {
+    id: readString(record.id, `${path}.id`),
+    against,
+    minimumContrast: readNumber(record.minimumContrast, `${path}.minimumContrast`),
+  };
+}
+
+function readSelectionTargetEntry(value: unknown, path: string): ZoraThemeSelectionTarget {
+  const record = readRecord(value, path);
+  if (!Array.isArray(record.contexts)) throw new Error(`Expected ${path}.contexts to be an array.`);
+  return {
+    id: readString(record.id, `${path}.id`),
+    swatch: readKey(record.swatch, SWATCH_ROLES, `${path}.swatch`),
+    target: readSelectionTarget(record.target, `${path}.target`),
+    contexts: (record.contexts as unknown[]).map((context, index) =>
+      readContrastContext(context, `${path}.contexts[${index}]`),
+    ),
+    tiePolicy: readKey(record.tiePolicy, TIE_POLICIES, `${path}.tiePolicy`),
+  };
+}
+
 function readSelectionTargets(
   value: unknown,
   path: string,
 ): ZoraThemeSelectionTarget[] | undefined {
   if (value === undefined) return undefined;
   if (!Array.isArray(value)) throw new Error(`Expected ${path} to be an array.`);
-  return value as ZoraThemeSelectionTarget[];
+  return (value as unknown[]).map((entry, index) =>
+    readSelectionTargetEntry(entry, `${path}[${index}]`),
+  );
 }
 
 function readOptions(input: Record<string, unknown>): ZoraThemeCompilationOptions {
