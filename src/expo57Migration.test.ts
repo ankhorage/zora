@@ -56,6 +56,20 @@ const EXPO_58_SCAFFOLD_CONTRACT = {
   typesReact: '~19.3.3',
   typescript: '~6.0.3',
 } as const;
+// Native modules ZORA accepts at Expo 57 or 58; active examples pin the Expo 58 platform version.
+const EXPO_58_NATIVE_MODULES = {
+  'expo-asset': '~58.0.21',
+  'expo-audio': '~58.0.12',
+  'expo-constants': '~58.0.16',
+  'expo-document-picker': '~58.0.5',
+  'expo-image-picker': '~58.0.10',
+  'expo-video': '~58.0.14',
+} as const;
+const EXPO_58_LOCKED_EXAMPLE_DIRS = [
+  'examples/basic-app',
+  'examples/expo-showcase',
+  'examples/grid-workspaces',
+] as const;
 const ACTIVE_RENOVATE_MANIFESTS = [
   'package.json',
   'examples/basic-app/package.json',
@@ -245,6 +259,19 @@ describe('Expo example boundary', () => {
 
     for (const legacy of ['food_drink/restaurant', 'shopping_commerce', 'social_community']) {
       expect(renovateSource).not.toContain(`examples/${legacy}`);
+    }
+  });
+
+  test('pins Expo 58 native modules and locks no Expo 57 resolutions in active examples', () => {
+    for (const directory of EXPO_58_LOCKED_EXAMPLE_DIRS) {
+      const dependencies = readRecord(readExamplePackage(directory), 'dependencies');
+      const lockfile = readFileSync(join(ROOT, directory, 'bun.lock'), 'utf8');
+
+      for (const [name, version] of Object.entries(EXPO_58_NATIVE_MODULES)) {
+        expect(readValue(dependencies, name)).toBe(version);
+      }
+
+      expect(lockfile).not.toMatch(/"(?:expo-[a-z-]+|@expo\/[a-z-]+)@57\./);
     }
   });
 
