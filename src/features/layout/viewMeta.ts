@@ -35,5 +35,42 @@ export const viewMeta = {
     bg: { type: 'color', category: 'Style' },
     borderColor: { type: 'color', category: 'Style' },
     borderWidth: { type: 'number', category: 'Style' },
+    backgroundLayers: {
+      type: 'array',
+      category: 'Style',
+      label: 'Background layers',
+      itemSchema: [
+        {
+          key: 'type',
+          schema: {
+            type: 'enum',
+            category: 'Style',
+            label: 'Layer type',
+            enum: ['color', 'image', 'gradient'],
+          },
+        },
+        { key: 'color', schema: { type: 'color', category: 'Style', label: 'Color' } },
+        {
+          key: 'source',
+          schema: { type: 'media', category: 'Style', label: 'Image', mediaKinds: ['image'] },
+        },
+        {
+          key: 'fit',
+          schema: {
+            type: 'enum',
+            category: 'Style',
+            label: 'Image fit',
+            enum: ['cover', 'contain', 'stretch', 'center'],
+          },
+        },
+        { key: 'colors', schema: { type: 'array', category: 'Style', label: 'Gradient colors' } },
+        {
+          key: 'locations',
+          schema: { type: 'array', category: 'Style', label: 'Gradient locations' },
+        },
+        { key: 'start', schema: { type: 'object', category: 'Style', label: 'Gradient start' } },
+        { key: 'end', schema: { type: 'object', category: 'Style', label: 'Gradient end' } },
+      ],
+    },
   },
 } as const satisfies ZoraComponentMeta;

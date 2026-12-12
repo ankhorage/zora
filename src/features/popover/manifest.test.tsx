@@ -17,6 +17,7 @@ interface CapturedPopoverProps {
 let capturedPopoverProps: CapturedPopoverProps | undefined;
 
 await mock.module('@ankhorage/surface', () => ({
+  GradientRendererProvider: ({ children }: React.PropsWithChildren) => children,
   Button: ({ children, disabled }: React.PropsWithChildren<{ readonly disabled?: boolean }>) => (
     <button disabled={disabled}>{children}</button>
   ),
