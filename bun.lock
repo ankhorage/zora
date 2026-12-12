@@ -12,7 +12,7 @@
         "@ankhorage/graph": "^0.5.0",
         "@ankhorage/grid-view": "^0.5.0",
         "@ankhorage/reader": "^0.1.4",
-        "@ankhorage/runtime": "^5.10.3",
+        "@ankhorage/runtime": "^5.10.4",
         "@ankhorage/surface": "^10.0.0",
         "@ankhorage/utility": "^1.11.0",
         "expo-asset": "~57.0.21 || ~58.0.21",
