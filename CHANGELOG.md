@@ -1,5 +1,23 @@
 # Changelog
 
+## 31.0.3
+
+### Patch Changes
+
+- 4b40625: Update dependencies: `@ankhorage/surface`.
+
+## 31.0.2
+
+### Patch Changes
+
+- 96fde66: Update dependencies: `@ankhorage/runtime`.
+
+## 31.0.1
+
+### Patch Changes
+
+- 4a3a479: Update dependencies: `@ankhorage/contracts`.
+
 ## 31.0.0
 
 ### Major Changes
