@@ -9,17 +9,17 @@ export interface MapCoordinate {
 
 export interface MapCamera {
   center: MapCoordinate;
-  zoom?: number;
   bearing?: number;
   pitch?: number;
+  zoom?: number;
 }
 
 export interface MapMarker {
   id: string;
   latitude: number;
   longitude: number;
-  title?: string;
   description?: string;
+  title?: string;
 }
 
 export interface MapMarkerPressEvent {
@@ -33,16 +33,16 @@ export interface MapCameraChangeEvent {
 }
 
 export interface MapProps extends ZoraBaseProps {
+  /** Accessible name of the map region. */
+  accessibilityLabel?: string;
   /** Initial viewport. The map is uncontrolled after mount. */
   camera?: MapCamera;
+  height?: number;
   markers?: readonly MapMarker[];
   /** Id of the highlighted marker. When omitted, selection follows marker presses. */
   selectedMarkerId?: string;
-  /** Accessible name of the map region. */
-  accessibilityLabel?: string;
-  height?: number;
   /** Web provider configuration owned by the host application; never part of a manifest. Manifest-based hosts inject it via Runtime `resolveNodeProps`. */
   web?: MapWebConfiguration;
-  onMarkerPress?: (event: MapMarkerPressEvent) => void;
   onCameraChange?: (event: MapCameraChangeEvent) => void;
+  onMarkerPress?: (event: MapMarkerPressEvent) => void;
 }

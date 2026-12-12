@@ -1674,6 +1674,32 @@
         }
       },
       {
+        "id": "map.markerPress",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Marker press",
+        "description": "Emitted when a map marker is pressed.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "title": "Marker id"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "mediaCard.press",
         "owner": "@ankhorage/zora",
         "access": [

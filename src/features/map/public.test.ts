@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import { ZORA_BINDABLE_COMPONENT_META } from '../registry/bindableComponentMeta';
 import { ZORA_COMPONENT_META } from '../registry/componentMeta';
+
 import { mapMeta } from './mapMeta';
 
 test('Map is a direct manifest leaf exposing only serializable props', () => {

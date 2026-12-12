@@ -1,5 +1,6 @@
-import { MapView } from '@ankhorage/maps';
 import React from 'react';
+
+import { MapView } from '@ankhorage/maps';
 
 import type { MapProps } from '../../../../types/map';
 import { View } from '../../../layout/public';
@@ -16,7 +17,7 @@ export const Map = withZoraThemeScope(MapInner);
 
 /*** Connects manifest marker data to the maps public API and tracks the selected marker.
  *
- * Under a passive `interactionPolicy` marker presses neither change the selection nor emit events. */
+ * A passive interaction policy disables provider interaction and suppresses marker and camera events. */
 function MapInner({
   themeId: _themeId,
   mode: _mode,
@@ -41,6 +42,7 @@ function MapInner({
         <MapView
           {...(camera === undefined ? {} : { initialCamera: camera })}
           {...(web === undefined ? {} : { web })}
+          interactive={interactionPolicy !== 'passive'}
           markers={markers.map(({ id, latitude, longitude, title, description }) => ({
             id,
             coordinate: { latitude, longitude },
@@ -48,17 +50,18 @@ function MapInner({
             ...(description === undefined ? {} : { description }),
           }))}
           style={{ width: '100%', height: '100%' }}
-          onMarkerPress={({ marker }) => {
-            if (interactionPolicy === 'passive') return;
-            setPressedMarkerId(marker.id);
-            onMarkerPress?.({ id: marker.id });
-          }}
           onCameraChange={({ camera: next }) => {
+            if (interactionPolicy === 'passive') return;
             onCameraChange?.({
               latitude: next.center.latitude,
               longitude: next.center.longitude,
               ...(next.zoom === undefined ? {} : { zoom: next.zoom }),
             });
+          }}
+          onMarkerPress={({ marker }) => {
+            if (interactionPolicy === 'passive') return;
+            setPressedMarkerId(marker.id);
+            onMarkerPress?.({ id: marker.id });
           }}
         />
       </View>

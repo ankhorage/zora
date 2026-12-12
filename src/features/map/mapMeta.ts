@@ -1,8 +1,8 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 const coordinateItemSchema = [
-  { key: 'latitude', schema: { type: 'number', category: 'Content', label: 'Latitude' } },
-  { key: 'longitude', schema: { type: 'number', category: 'Content', label: 'Longitude' } },
+  { key: 'latitude', schema: { category: 'Content', label: 'Latitude', type: 'number' } },
+  { key: 'longitude', schema: { category: 'Content', label: 'Longitude', type: 'number' } },
 ] as const;
 
 export const mapMeta = {
@@ -20,7 +20,7 @@ export const mapMeta = {
         description: 'Runs when a map marker is pressed.',
         payload: {
           eventType: 'map.markerPress',
-          fields: [{ path: 'id', type: 'string', label: 'Marker id' }],
+          fields: [{ label: 'Marker id', path: 'id', type: 'string' }],
         },
       },
     },
@@ -30,7 +30,7 @@ export const mapMeta = {
       label: 'Marker press',
       eventType: 'map.markerPress',
       description: 'Emitted when a map marker is pressed.',
-      payloadFields: [{ path: 'id', type: 'string', label: 'Marker id' }],
+      payloadFields: [{ label: 'Marker id', path: 'id', type: 'string' }],
     },
   },
   props: {
@@ -48,9 +48,9 @@ export const mapMeta = {
             itemSchema: coordinateItemSchema,
           },
         },
-        { key: 'zoom', schema: { type: 'number', category: 'Content', label: 'Zoom' } },
-        { key: 'bearing', schema: { type: 'number', category: 'Content', label: 'Bearing' } },
-        { key: 'pitch', schema: { type: 'number', category: 'Content', label: 'Pitch' } },
+        { key: 'zoom', schema: { category: 'Content', label: 'Zoom', type: 'number' } },
+        { key: 'bearing', schema: { category: 'Content', label: 'Bearing', type: 'number' } },
+        { key: 'pitch', schema: { category: 'Content', label: 'Pitch', type: 'number' } },
       ],
       authoring: { authority: 'instance' },
     },
@@ -59,12 +59,12 @@ export const mapMeta = {
       category: 'Content',
       label: 'Markers',
       itemSchema: [
-        { key: 'id', schema: { type: 'string', category: 'Content', label: 'Id' } },
+        { key: 'id', schema: { category: 'Content', label: 'Id', type: 'string' } },
         ...coordinateItemSchema,
-        { key: 'title', schema: { type: 'string', category: 'Content', label: 'Title' } },
+        { key: 'title', schema: { category: 'Content', label: 'Title', type: 'string' } },
         {
           key: 'description',
-          schema: { type: 'string', category: 'Content', label: 'Description' },
+          schema: { category: 'Content', label: 'Description', type: 'string' },
         },
       ],
       authoring: { authority: 'instance' },
