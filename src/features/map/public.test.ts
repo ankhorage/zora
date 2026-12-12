@@ -48,3 +48,11 @@ test('Map composes the released maps public API and maps marker data', async () 
   expect(source).toContain('coordinate: { latitude, longitude }');
   expect(source).toContain('onMarkerPress?.({ id: marker.id })');
 });
+
+test('Map is authorable inside containers and screens', () => {
+  const { View, Card, ScreenSection, Screen } = ZORA_COMPONENT_META;
+
+  for (const parent of [View, Card, ScreenSection, Screen]) {
+    expect(parent.allowedChildren).toContain('Map');
+  }
+});

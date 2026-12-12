@@ -8,7 +8,10 @@ import { Text } from '../../../typography/public';
 
 const DEFAULT_HEIGHT = 320;
 
-/*** Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web. */
+/*** Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
+ *
+ * Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`)
+ * through the Runtime `resolveNodeProps` host boundary; it is never read from the manifest. */
 export const Map = withZoraThemeScope(MapInner);
 
 /*** Connects manifest marker data to the maps public API and tracks the selected marker. */

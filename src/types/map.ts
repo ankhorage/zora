@@ -41,7 +41,7 @@ export interface MapProps extends ZoraBaseProps {
   /** Accessible name of the map region. */
   accessibilityLabel?: string;
   height?: number;
-  /** Web provider configuration owned by the host application; never part of a manifest. */
+  /** Web provider configuration owned by the host application; never part of a manifest. Manifest-based hosts inject it via Runtime `resolveNodeProps`. */
   web?: MapWebConfiguration;
   onMarkerPress?: (event: MapMarkerPressEvent) => void;
   onCameraChange?: (event: MapCameraChangeEvent) => void;
