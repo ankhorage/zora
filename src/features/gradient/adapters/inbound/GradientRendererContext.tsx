@@ -1,3 +1,4 @@
+import { GradientRendererProvider as SurfaceGradientRendererProvider } from '@ankhorage/surface';
 import React, { createContext, use } from 'react';
 
 import type { GradientRenderer, GradientRendererProviderProps } from '../../../../types/gradient';
@@ -5,13 +6,20 @@ import type { GradientRenderer, GradientRendererProviderProps } from '../../../.
 const GradientRendererContext = createContext<GradientRenderer | null>(null);
 
 /***
- * Supplies the host-owned renderer used by `Gradient`.
+ * Supplies the host-owned renderer used by `Gradient` and View gradient background layers.
  *
  * Expo apps can adapt `expo-linear-gradient` here, while standalone React
- * Native hosts can inject another compatible implementation.
+ * Native hosts can inject another compatible implementation. The renderer is
+ * forwarded to the Surface foundation so there is a single gradient painter.
  */
 export function GradientRendererProvider({ children, renderer }: GradientRendererProviderProps) {
-  return <GradientRendererContext value={renderer}>{children}</GradientRendererContext>;
+  return (
+    <GradientRendererContext value={renderer}>
+      <SurfaceGradientRendererProvider renderer={renderer}>
+        {children}
+      </SurfaceGradientRendererProvider>
+    </GradientRendererContext>
+  );
 }
 
 /*** Resolves the optional host-owned renderer while composing a portal boundary. */
