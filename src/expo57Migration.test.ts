@@ -139,15 +139,13 @@ describe('Expo example boundary', () => {
       expect(development.typescript).toMatch(SEMVER_PATTERNS.tilde);
       expect(readValue(dependencies, '@expo/vector-icons')).toBeUndefined();
 
-      if (directory === 'examples/expo-showcase') {
+      if (typeof expoVersion === 'string') {
         expect(expoVersion).toMatch(/^58\./u);
-      } else if (typeof expoVersion === 'string') {
-        expect(expoVersion).toMatch(/^57\./u);
         expoVersions.add(expoVersion);
       }
     }
 
-    // The committed generated examples stay on their coherent published-ZORA Expo 57 set.
+    // Every Expo example, including the generated ones, shares one Expo 58 platform.
     expect(expoVersions.size).toBe(1);
     const scaffoldSource = readFileSync(
       join(ROOT, 'scripts', 'scaffold-zora-example-app.ts'),
