@@ -138,6 +138,9 @@ jobs:
             echo "No knip:check script found; skipping."
           fi
 
+      - name: Check duplicate code
+        run: bunx fallow dupes --fail-on-issues
+
       - name: Run unit tests
         if: steps.impact.outputs.unit != 'skip' && steps.impact.outputs.reuse_unit != 'true'
         run: bun .github/scripts/ci-impact.ts unit
