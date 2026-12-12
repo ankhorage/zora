@@ -16,6 +16,7 @@ Object.assign(globalThis, {
 const portal = { root: undefined as Root | undefined };
 
 await mock.module('@ankhorage/surface', () => ({
+  GradientRendererProvider: ({ children }: React.PropsWithChildren) => children,
   Button: ({ children }: React.PropsWithChildren) => <button>{children}</button>,
   Modal: ({ children }: React.PropsWithChildren) => {
     React.useEffect(() => {

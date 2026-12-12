@@ -23,4 +23,10 @@ describe('View authoring metadata', () => {
       'gradient',
     ]);
   });
+
+  test('binds the image layer source to portable image media resolved by Runtime', () => {
+    const source = viewMeta.props.backgroundLayers.itemSchema.find((item) => item.key === 'source');
+
+    expect(source?.schema).toMatchObject({ type: 'media', mediaKinds: ['image'] });
+  });
 });
