@@ -80,7 +80,7 @@ bun install
 bunx expo start
 ```
 
-The Expo 58 examples use scoped React Native Vector Icons packages. Their app
+The Expo 57 examples use scoped React Native Vector Icons packages. Their app
 configs register all four RNVI plugins for development builds, so adding or
 upgrading an icon package requires rebuilding the Android/iOS development
 client. Web loads the Ionicons, FontAwesome, FA5 Brands, FA5 Solid, and FA6
