@@ -1,5 +1,19 @@
 # Changelog
 
+## 31.0.0
+
+### Major Changes
+
+- b940e19: Expose the canonical theme operations as `zora.theme.createConfig` and `zora.theme.compile` invoke capabilities, executable through the new `createThemeCapabilityExecutor` runtime capability executor on the `theme` entrypoint, with serializable inputs and outputs.
+
+  **Breaking:** remove the obsolete `appCategory` field from the public `ZoraTheme` type, the default ZORA theme and the generated web provider declarations. Remove `appCategory` from any `ZoraTheme` seed you pass to ZORA; application categories stay owned by the application manifest.
+
+### Minor Changes
+
+- f8e7417: Expose the canonical Button content modes (`orientation`, leading and trailing icons) in component metadata and add the `CTA` and `PaletteIcon` convenience exports that delegate to `Button`.
+- eb9cc72: Build `DataTable` table and compact-list presentations on the canonical `GridView` foundation so rows are virtualized with GridView geometry and viewport, while the public `DataTable` API, selection, row activation, sorting, cells, actions and loading/empty states are preserved.
+- 2b9689b: Expose Surface layered View backgrounds (color, image and gradient) through portable View authoring metadata, forward the `GradientRendererProvider` renderer to Surface so View gradient layers share the host renderer, and drop malformed background layers in `View` before they reach Surface.
+
 ## 30.0.0
 
 ### Major Changes

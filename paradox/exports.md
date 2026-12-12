@@ -2331,6 +2331,19 @@ Source: `src/types/tabletop.ts:35:1`
 | participants | property | `readonly TabletopGameParticipantState[]` | yes |  |
 | seats | property | `readonly TabletopGameSeatDefinition[]` | yes |  |
 
+## createThemeCapabilityExecutor
+
+Kind: `function`
+Module: `src/features/theme/capabilities/createThemeCapabilityExecutor.ts`
+Source: `src/features/theme/capabilities/createThemeCapabilityExecutor.ts:28:1`
+
+Executes the published ZORA theme capabilities through the canonical runtime executor contract.
+
+### Signatures
+
+- `() => RuntimeCapabilityExecutor`
+  - returns: `RuntimeCapabilityExecutor`
+
 ## createZoraComponentRegistry
 
 Kind: `function`
@@ -2359,11 +2372,36 @@ Convert the concise ZORA design seed into canonical persisted theme source.
   - theme: `ZoraTheme` (optional)
   - returns: `ThemeConfig`
 
+## CTA
+
+Kind: `function`
+Module: `src/features/button/adapters/inbound/CTA.tsx`
+Source: `src/features/button/adapters/inbound/CTA.tsx:11:1`
+
+Primary-emphasis call-to-action `Button`.
+
+`CTA` renders the canonical `Button` with solid primary defaults; every `Button` prop,
+including `variant`, `color`, icons, `orientation`, and event bindings, remains available.
+
+### Signatures
+
+- `({ color = 'primary', variant = 'solid', ...props }: import("../../public").ButtonProps) => React.JSX.Element`
+  - { color = 'primary', variant = 'solid', ...props }: `import("../../public").ButtonProps`
+  - returns: `React.JSX.Element`
+
+## CTAProps
+
+Kind: `unknown`
+Module: `src/types/button.ts`
+Source: `src/types/button.ts:28:1`
+
+CTA accepts the full Button contract and only changes the default emphasis.
+
 ## DataTable
 
 Kind: `value`
 Module: `src/features/data-table/adapters/inbound/DataTable.tsx`
-Source: `src/features/data-table/adapters/inbound/DataTable.tsx:30:14`
+Source: `src/features/data-table/adapters/inbound/DataTable.tsx:41:14`
 
 Displays structured tabular data with responsive columns and optional controlled row selection.
 
@@ -3525,12 +3563,13 @@ Source: `src/types/gradient.ts:16:1`
 
 Kind: `function`
 Module: `src/features/gradient/adapters/inbound/GradientRendererContext.tsx`
-Source: `src/features/gradient/adapters/inbound/GradientRendererContext.tsx:13:1`
+Source: `src/features/gradient/adapters/inbound/GradientRendererContext.tsx:15:1`
 
-Supplies the host-owned renderer used by `Gradient`.
+Supplies the host-owned renderer used by `Gradient` and View gradient background layers.
 
 Expo apps can adapt `expo-linear-gradient` here, while standalone React
-Native hosts can inject another compatible implementation.
+Native hosts can inject another compatible implementation. The renderer is
+forwarded to the Surface foundation so there is a single gradient painter.
 
 ### Signatures
 
@@ -5138,6 +5177,32 @@ Source: `src/types/pagination.ts:3:1`
 | siblingCount | property | `number \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+
+## PaletteIcon
+
+Kind: `function`
+Module: `src/features/button/adapters/inbound/PaletteIcon.tsx`
+Source: `src/features/button/adapters/inbound/PaletteIcon.tsx:12:1`
+
+Vertical icon-with-optional-text `Button` for palette-style tiles.
+
+`PaletteIcon` renders the canonical `Button` with the icon above the optional label and a soft
+tinted background by default. Icon and label share the button foreground color, and the whole
+tile is the pressable target. Provide `accessibilityLabel` when no label is rendered.
+
+### Signatures
+
+- `({ icon, iconName, variant = 'soft', ...props }: PaletteIconProps) => React.JSX.Element`
+  - { icon, iconName, variant = 'soft', ...props }: `PaletteIconProps`
+  - returns: `React.JSX.Element`
+
+## PaletteIconProps
+
+Kind: `unknown`
+Module: `src/types/palette-icon.ts`
+Source: `src/types/palette-icon.ts:8:1`
+
+Button props with a fixed vertical icon layout; the optional label is `children`.
 
 ## PaletteItem
 
@@ -8869,7 +8934,7 @@ Source: `src/types/video.ts:18:1`
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/View.tsx`
-Source: `src/features/layout/adapters/inbound/View.tsx:8:14`
+Source: `src/features/layout/adapters/inbound/View.tsx:9:14`
 
 Adapts the token-aware Surface View primitive to ZORA theme scope.
 
@@ -9048,7 +9113,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:257:14`
+Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:259:14`
 
 The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
 
@@ -9068,7 +9133,7 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:127:14`
+Source: `src/features/registry/componentMeta.ts:129:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
@@ -9106,7 +9171,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:186:14`
+Source: `src/constants/authoring.ts:190:14`
 
 ## ZoraBaseProps
 
@@ -9328,7 +9393,7 @@ Source: `src/types/authoring.ts:74:1`
 
 Kind: `type`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:61:1`
+Source: `src/types/themeNode.ts:60:1`
 
 ### Members
 
@@ -9344,7 +9409,7 @@ Source: `src/types/themeNode.ts:61:1`
 
 Kind: `type`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:53:1`
+Source: `src/types/themeNode.ts:52:1`
 
 ### Members
 
@@ -9439,7 +9504,6 @@ Source: `src/types/themeNode.ts:15:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| appCategory | property | `"medical" \| "books_reading" \| "business_productivity" \| "developer_tools" \| "education_learning" \| "entertainment_media" \| "finance_money" \| "food_drink" \| "games" \| "graphics_design" \| "health_fitness" \| "kids_family" \| "lifestyle" \| "music_audio" \| "navigation_travel" \| "news_magazines" \| "photo_video" \| "reference" \| "shopping_commerce" \| "social_community" \| "sports" \| "utilities_tools" \| "weather"` | yes |  |
 | harmony | property | `"monochromatic" \| "analogous" \| "complementary" \| "splitComplementary" \| "triadic" \| "tetradic" \| "square"` | yes |  |
 | id | property | `string` | yes |  |
 | name | property | `string` | yes |  |
@@ -9449,7 +9513,7 @@ Source: `src/types/themeNode.ts:15:1`
 
 Kind: `type`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:39:1`
+Source: `src/types/themeNode.ts:38:1`
 
 ### Members
 
@@ -9465,13 +9529,13 @@ Source: `src/types/themeNode.ts:39:1`
 
 Kind: `unknown`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:37:1`
+Source: `src/types/themeNode.ts:36:1`
 
 ## ZoraThemeCompilationOptions
 
 Kind: `type`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:30:1`
+Source: `src/types/themeNode.ts:29:1`
 
 ### Members
 
@@ -9495,7 +9559,7 @@ Source: `src/types/themeNode.ts:14:1`
 
 Kind: `type`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:47:1`
+Source: `src/types/themeNode.ts:46:1`
 
 ### Members
 
@@ -9619,7 +9683,7 @@ Source: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx:11:1`
 
 Kind: `type`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:33:1`
+Source: `src/types/themeNode.ts:32:1`
 
 ### Members
 
@@ -9632,7 +9696,7 @@ Source: `src/types/themeNode.ts:33:1`
 
 Kind: `type`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:23:1`
+Source: `src/types/themeNode.ts:22:1`
 
 ### Members
 
@@ -9648,7 +9712,7 @@ Source: `src/types/themeNode.ts:23:1`
 
 Kind: `unknown`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:22:1`
+Source: `src/types/themeNode.ts:21:1`
 
 ## ZoraThemeTokenFamily
 
@@ -9660,7 +9724,7 @@ Source: `src/types/theme-recipe.ts:1:1`
 
 Kind: `unknown`
 Module: `src/types/themeNode.ts`
-Source: `src/types/themeNode.ts:46:1`
+Source: `src/types/themeNode.ts:45:1`
 
 ## ZoraToastCapability
 

@@ -1458,9 +1458,93 @@ Export paths: `src/index.ts`
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 
+## CTA
+
+Source: `src/features/button/adapters/inbound/CTA.tsx:11:1`
+
+Primary-emphasis call-to-action `Button`.
+
+`CTA` renders the canonical `Button` with solid primary defaults; every `Button` prop,
+including `variant`, `color`, icons, `orientation`, and event bindings, remains available.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | `string \| undefined` | no | — |  |
+| accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
+| accessibilityRole | `AccessibilityRole \| undefined` | no | — |  |
+| accessibilityState | `AccessibilityState \| undefined` | no | — |  |
+| accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
+| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
+| backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
+| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
+| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| borderWidth | `Responsive<number> \| undefined` | no | — |  |
+| bottom | `Responsive<number> \| undefined` | no | — |  |
+| children | `React.ReactNode \| undefined` | no | — |  |
+| color | `ZoraColor \| undefined` | no | `'primary'` |  |
+| columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| disabled | `boolean \| undefined` | no | — |  |
+| flex | `Responsive<number> \| undefined` | no | — |  |
+| flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
+| flexGrow | `Responsive<number> \| undefined` | no | — |  |
+| flexShrink | `Responsive<number> \| undefined` | no | — |  |
+| fullWidth | `boolean \| undefined` | no | — |  |
+| gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| height | `Responsive<number \| string> \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| justify | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'> \| undefined` | no | — |  |
+| labelWeight | `ButtonLabelWeight \| undefined` | no | — |  |
+| leadingIcon | `ButtonIconSpec \| undefined` | no | — |  |
+| left | `Responsive<number> \| undefined` | no | — |  |
+| loading | `boolean \| undefined` | no | — |  |
+| m | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| maxHeight | `Responsive<number \| string> \| undefined` | no | — |  |
+| maxWidth | `Responsive<number \| string> \| undefined` | no | — |  |
+| mb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| minHeight | `Responsive<number \| string> \| undefined` | no | — |  |
+| minWidth | `Responsive<number \| string> \| undefined` | no | — |  |
+| ml | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| mr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| my | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLongPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| opacity | `Responsive<number> \| undefined` | no | — |  |
+| orientation | `ButtonOrientation \| undefined` | no | — |  |
+| overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
+| p | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| position | `Responsive<ViewStyle['position']> \| undefined` | no | — |  |
+| pr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| px | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| py | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
+| right | `Responsive<number> \| undefined` | no | — |  |
+| rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
+| size | `ZoraControlSize \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `ZoraThemeId \| undefined` | no | — |  |
+| top | `Responsive<number> \| undefined` | no | — |  |
+| trailingIcon | `ButtonIconSpec \| undefined` | no | — |  |
+| variant | `ZoraButtonVariant \| undefined` | no | `'solid'` |  |
+| width | `Responsive<number \| string> \| undefined` | no | — |  |
+| wrap | `Responsive<'nowrap' \| 'wrap'> \| undefined` | no | — |  |
+| zIndex | `Responsive<number> \| undefined` | no | — |  |
+
 ## DataTable
 
-Source: `src/features/data-table/adapters/inbound/DataTable.tsx:30:14`
+Source: `src/features/data-table/adapters/inbound/DataTable.tsx:41:14`
 
 Displays structured tabular data with responsive columns and optional controlled row selection.
 
@@ -2074,12 +2158,13 @@ Export paths: `src/index.ts`
 
 ## GradientRendererProvider
 
-Source: `src/features/gradient/adapters/inbound/GradientRendererContext.tsx:13:1`
+Source: `src/features/gradient/adapters/inbound/GradientRendererContext.tsx:15:1`
 
-Supplies the host-owned renderer used by `Gradient`.
+Supplies the host-owned renderer used by `Gradient` and View gradient background layers.
 
 Expo apps can adapt `expo-linear-gradient` here, while standalone React
-Native hosts can inject another compatible implementation.
+Native hosts can inject another compatible implementation. The renderer is
+forwarded to the Surface foundation so there is a single gradient painter.
 
 Export paths: `src/index.ts`
 
@@ -2969,6 +3054,90 @@ Export paths: `src/index.ts`
 | siblingCount | `number \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
+
+## PaletteIcon
+
+Source: `src/features/button/adapters/inbound/PaletteIcon.tsx:12:1`
+
+Vertical icon-with-optional-text `Button` for palette-style tiles.
+
+`PaletteIcon` renders the canonical `Button` with the icon above the optional label and a soft
+tinted background by default. Icon and label share the button foreground color, and the whole
+tile is the pressable target. Provide `accessibilityLabel` when no label is rendered.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | `string \| undefined` | no | — |  |
+| accessibilityLabelledBy | `ReactNativeViewProps['accessibilityLabelledBy'] \| undefined` | no | — |  |
+| accessibilityRole | `AccessibilityRole \| undefined` | no | — |  |
+| accessibilityState | `AccessibilityState \| undefined` | no | — |  |
+| accessible | `ReactNativeViewProps['accessible'] \| undefined` | no | — |  |
+| align | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'stretch' \| 'baseline'> \| undefined` | no | — |  |
+| alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
+| backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
+| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
+| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| borderWidth | `Responsive<number> \| undefined` | no | — |  |
+| bottom | `Responsive<number> \| undefined` | no | — |  |
+| children | `React.ReactNode \| undefined` | no | — |  |
+| color | `ZoraColor \| undefined` | no | — |  |
+| columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
+| disabled | `boolean \| undefined` | no | — |  |
+| flex | `Responsive<number> \| undefined` | no | — |  |
+| flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
+| flexGrow | `Responsive<number> \| undefined` | no | — |  |
+| flexShrink | `Responsive<number> \| undefined` | no | — |  |
+| fullWidth | `boolean \| undefined` | no | — |  |
+| gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| height | `Responsive<number \| string> \| undefined` | no | — |  |
+| icon | `ButtonIconSpec \| undefined` | no | — |  |
+| iconName | `Extract<ButtonIconSpec, { provider?: 'Ionicons' }>['name'] \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| justify | `Responsive<'flex-start' \| 'center' \| 'flex-end' \| 'space-between' \| 'space-around' \| 'space-evenly'> \| undefined` | no | — |  |
+| labelWeight | `ButtonLabelWeight \| undefined` | no | — |  |
+| left | `Responsive<number> \| undefined` | no | — |  |
+| loading | `boolean \| undefined` | no | — |  |
+| m | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| maxHeight | `Responsive<number \| string> \| undefined` | no | — |  |
+| maxWidth | `Responsive<number \| string> \| undefined` | no | — |  |
+| mb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| minHeight | `Responsive<number \| string> \| undefined` | no | — |  |
+| minWidth | `Responsive<number \| string> \| undefined` | no | — |  |
+| ml | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| mr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| my | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| nativeID | `ReactNativeViewProps['nativeID'] \| undefined` | no | — |  |
+| onLongPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| opacity | `Responsive<number> \| undefined` | no | — |  |
+| overflow | `Responsive<ViewStyle['overflow']> \| undefined` | no | — |  |
+| p | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| position | `Responsive<ViewStyle['position']> \| undefined` | no | — |  |
+| pr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| px | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| py | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
+| right | `Responsive<number> \| undefined` | no | — |  |
+| rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
+| size | `ZoraControlSize \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `ZoraThemeId \| undefined` | no | — |  |
+| top | `Responsive<number> \| undefined` | no | — |  |
+| variant | `ZoraButtonVariant \| undefined` | no | `'soft'` |  |
+| width | `Responsive<number \| string> \| undefined` | no | — |  |
+| wrap | `Responsive<'nowrap' \| 'wrap'> \| undefined` | no | — |  |
+| zIndex | `Responsive<number> \| undefined` | no | — |  |
 
 ## PaletteItem
 
@@ -4961,7 +5130,7 @@ Export paths: `src/index.ts`
 
 ## View
 
-Source: `src/features/layout/adapters/inbound/View.tsx:8:14`
+Source: `src/features/layout/adapters/inbound/View.tsx:9:14`
 
 Adapts the token-aware Surface View primitive to ZORA theme scope.
 

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v30.0.0",
+      "value": "v31.0.0",
       "color": "cb3837"
     },
     {
@@ -263,10 +263,21 @@
       ]
     },
     {
+      "path": "src/capabilities/createZoraCapabilities.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/registry/createEventCapabilities.ts",
+        "src/features/theme/capabilities/createThemeCapabilities.ts"
+      ],
+      "exports": [
+        "createZoraCapabilities"
+      ]
+    },
+    {
       "path": "src/capabilities/index.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/registry/createEventCapabilities.ts"
+        "src/capabilities/createZoraCapabilities.ts"
       ],
       "exports": [
         "CAPABILITIES"
@@ -1072,6 +1083,17 @@
       ]
     },
     {
+      "path": "src/features/button/adapters/inbound/CTA.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/adapters/inbound/Button.tsx",
+        "src/types/button.ts"
+      ],
+      "exports": [
+        "CTA"
+      ]
+    },
+    {
       "path": "src/features/button/adapters/inbound/IconButton.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -1081,6 +1103,17 @@
       ],
       "exports": [
         "IconButton"
+      ]
+    },
+    {
+      "path": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/adapters/inbound/Button.tsx",
+        "src/types/palette-icon.ts"
+      ],
+      "exports": [
+        "PaletteIcon"
       ]
     },
     {
@@ -1106,6 +1139,17 @@
       ]
     },
     {
+      "path": "src/features/button/ctaMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/buttonMeta.ts",
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "ctaMeta"
+      ]
+    },
+    {
       "path": "src/features/button/iconButtonMeta.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1113,6 +1157,17 @@
       ],
       "exports": [
         "iconButtonMeta"
+      ]
+    },
+    {
+      "path": "src/features/button/paletteIconMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/buttonMeta.ts",
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "paletteIconMeta"
       ]
     },
     {
@@ -1131,8 +1186,12 @@
         "ButtonGroupOrientation",
         "ButtonGroupProps",
         "ButtonProps",
+        "CTA",
+        "CTAProps",
         "IconButton",
-        "IconButtonProps"
+        "IconButtonProps",
+        "PaletteIcon",
+        "PaletteIconProps"
       ]
     },
     {
@@ -2142,6 +2201,10 @@
       "dependencies": [
         "src/features/button/public.ts",
         "src/features/card/public.ts",
+        "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "src/features/data-table/application/resolveDataTableLayout.ts",
+        "src/features/data-table/application/resolveDataTableRowHeight.ts",
+        "src/features/data-table/constants/layout.ts",
         "src/features/data-table/utils/resolveDataTableRowKey.ts",
         "src/features/empty-state/public.ts",
         "src/features/form/checkbox/public.ts",
@@ -2155,6 +2218,67 @@
       ],
       "exports": [
         "DataTable"
+      ]
+    },
+    {
+      "path": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/data-table/application/createDataTableRowItems.ts",
+        "src/features/data-table/constants/layout.ts",
+        "src/features/grid-view/public.ts"
+      ],
+      "exports": [
+        "DataTableGrid"
+      ]
+    },
+    {
+      "path": "src/features/data-table/application/createDataTableRowItems.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createDataTableRowItems",
+        "resolveDataTableContentHeight",
+        "resolveDataTableViewportHeight"
+      ]
+    },
+    {
+      "path": "src/features/data-table/application/resolveDataTableLayout.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/data-table/constants/layout.ts",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "DataTableLayout",
+        "resolveDataTableLayout"
+      ]
+    },
+    {
+      "path": "src/features/data-table/application/resolveDataTableRowHeight.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/data-table/constants/layout.ts",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "resolveDataTableRowHeight"
+      ]
+    },
+    {
+      "path": "src/features/data-table/constants/layout.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DATA_TABLE_ACTIONS_WIDTH",
+        "DATA_TABLE_COMFORTABLE_ROW_HEIGHT",
+        "DATA_TABLE_COMPACT_ROW_HEIGHT",
+        "DATA_TABLE_FLEXIBLE_COLUMN_BASIS",
+        "DATA_TABLE_LIST_BASE_HEIGHT",
+        "DATA_TABLE_LIST_DETAIL_HEIGHT",
+        "DATA_TABLE_LIST_SELECTION_HEIGHT",
+        "DATA_TABLE_ROW_GAP",
+        "DATA_TABLE_SELECTION_WIDTH"
       ]
     },
     {
@@ -4517,6 +4641,7 @@
       "path": "src/features/layout/adapters/inbound/View.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/layout/utils/resolveBackgroundLayers.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/layout.ts"
       ],
@@ -4628,6 +4753,16 @@
       ],
       "exports": [
         "createScrollGestureLock"
+      ]
+    },
+    {
+      "path": "src/features/layout/utils/resolveBackgroundLayers.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/layout.ts"
+      ],
+      "exports": [
+        "resolveBackgroundLayers"
       ]
     },
     {
@@ -5558,7 +5693,9 @@
         "src/features/button/actionGroupMeta.ts",
         "src/features/button/buttonGroupMeta.ts",
         "src/features/button/buttonMeta.ts",
+        "src/features/button/ctaMeta.ts",
         "src/features/button/iconButtonMeta.ts",
+        "src/features/button/paletteIconMeta.ts",
         "src/features/calendar/calendarMeta.ts",
         "src/features/card/cardMeta.ts",
         "src/features/card/mediaCardMeta.ts",
@@ -6736,6 +6873,26 @@
       ]
     },
     {
+      "path": "src/features/theme/capabilities/createThemeCapabilities.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createThemeCapabilities"
+      ]
+    },
+    {
+      "path": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/application/use-cases/compileZoraTheme.ts",
+        "src/features/theme/application/use-cases/createZoraThemeConfig.ts",
+        "src/types/themeNode.ts"
+      ],
+      "exports": [
+        "createThemeCapabilityExecutor"
+      ]
+    },
+    {
       "path": "src/features/theme/colorModel.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -6825,6 +6982,7 @@
       "dependencies": [],
       "exports": [
         "compileZoraTheme",
+        "createThemeCapabilityExecutor",
         "createZoraThemeConfig",
         "ZoraComputedTheme",
         "ZoraComputedThemeMode",
@@ -6848,6 +7006,7 @@
       "dependencies": [],
       "exports": [
         "compileZoraTheme",
+        "createThemeCapabilityExecutor",
         "createZoraThemeConfig",
         "useZoraTheme",
         "withZoraThemeScope",
@@ -7937,8 +8096,11 @@
         "createTabletopColorScheme",
         "createTabletopGameSeats",
         "CreateTabletopGameSeatsInput",
+        "createThemeCapabilityExecutor",
         "createZoraComponentRegistry",
         "createZoraThemeConfig",
+        "CTA",
+        "CTAProps",
         "DataTable",
         "DataTableCellContext",
         "DataTableCellSpec",
@@ -8122,6 +8284,8 @@
         "OtpFormValues",
         "Pagination",
         "PaginationProps",
+        "PaletteIcon",
+        "PaletteIconProps",
         "PaletteItem",
         "PaletteItemProps",
         "PlayingCard",
@@ -8545,8 +8709,11 @@
         "createTabletopColorScheme",
         "createTabletopGameSeats",
         "CreateTabletopGameSeatsInput",
+        "createThemeCapabilityExecutor",
         "createZoraComponentRegistry",
         "createZoraThemeConfig",
+        "CTA",
+        "CTAProps",
         "DataTable",
         "DataTableCellContext",
         "DataTableCellSpec",
@@ -8730,6 +8897,8 @@
         "OtpFormValues",
         "Pagination",
         "PaginationProps",
+        "PaletteIcon",
+        "PaletteIconProps",
         "PaletteItem",
         "PaletteItemProps",
         "PlayingCard",
@@ -9244,6 +9413,7 @@
       ],
       "exports": [
         "ButtonProps",
+        "CTAProps",
         "ZoraButtonLabel",
         "ZoraButtonVariant"
       ]
@@ -9933,6 +10103,16 @@
       ],
       "exports": [
         "PaginationProps"
+      ]
+    },
+    {
+      "path": "src/types/palette-icon.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/button.ts"
+      ],
+      "exports": [
+        "PaletteIconProps"
       ]
     },
     {
@@ -19695,6 +19875,35 @@
       "structuredRows": []
     },
     {
+      "name": "createThemeCapabilityExecutor",
+      "title": null,
+      "description": "Executes the published ZORA theme capabilities through the canonical runtime executor contract.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => RuntimeCapabilityExecutor",
+          "parameters": [],
+          "returnType": "RuntimeCapabilityExecutor",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "createZoraComponentRegistry",
       "title": null,
       "description": "Build a runtime component registry from ZORA's Reader-free base and explicitly selected feature entries.",
@@ -19769,6 +19978,66 @@
       "structuredRows": []
     },
     {
+      "name": "CTA",
+      "title": null,
+      "description": "Primary-emphasis call-to-action `Button`.\n\n`CTA` renders the canonical `Button` with solid primary defaults; every `Button` prop,\nincluding `variant`, `color`, icons, `orientation`, and event bindings, remains available.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/button/adapters/inbound/CTA.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/CTA.tsx",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ButtonProps"
+      ],
+      "signatures": [
+        {
+          "label": "({ color = 'primary', variant = 'solid', ...props }: import(\"../../public\").ButtonProps) => React.JSX.Element",
+          "parameters": [
+            {
+              "name": "{ color = 'primary', variant = 'solid', ...props }",
+              "type": "import(\"../../public\").ButtonProps",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "React.JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CTAProps",
+      "title": null,
+      "description": "CTA accepts the full Button contract and only changes the default emphasis.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/button.ts",
+      "sourceLocation": {
+        "filePath": "src/types/button.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "DataTable",
       "title": null,
       "description": "Displays structured tabular data with responsive columns and optional controlled row selection.",
@@ -19779,7 +20048,7 @@
       "modulePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 30,
+        "line": 41,
         "column": 14
       },
       "exportPaths": [
@@ -24663,7 +24932,7 @@
     {
       "name": "GradientRendererProvider",
       "title": null,
-      "description": "Supplies the host-owned renderer used by `Gradient`.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation.",
+      "description": "Supplies the host-owned renderer used by `Gradient` and View gradient background layers.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation. The renderer is\nforwarded to the Surface foundation so there is a single gradient painter.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -24671,7 +24940,7 @@
       "modulePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
       "sourceLocation": {
         "filePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
-        "line": 13,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -31586,6 +31855,66 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "PaletteIcon",
+      "title": null,
+      "description": "Vertical icon-with-optional-text `Button` for palette-style tiles.\n\n`PaletteIcon` renders the canonical `Button` with the icon above the optional label and a soft\ntinted background by default. Icon and label share the button foreground color, and the whole\ntile is the pressable target. Provide `accessibilityLabel` when no label is rendered.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PaletteIconProps"
+      ],
+      "signatures": [
+        {
+          "label": "({ icon, iconName, variant = 'soft', ...props }: PaletteIconProps) => React.JSX.Element",
+          "parameters": [
+            {
+              "name": "{ icon, iconName, variant = 'soft', ...props }",
+              "type": "PaletteIconProps",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "React.JSX.Element",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PaletteIconProps",
+      "title": null,
+      "description": "Button props with a fixed vertical icon layout; the optional label is `children`.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/palette-icon.ts",
+      "sourceLocation": {
+        "filePath": "src/types/palette-icon.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -47147,7 +47476,7 @@
       "modulePath": "src/features/layout/adapters/inbound/View.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 8,
+        "line": 9,
         "column": 14
       },
       "exportPaths": [
@@ -47857,7 +48186,7 @@
       "modulePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
-        "line": 257,
+        "line": 259,
         "column": 14
       },
       "exportPaths": [
@@ -47923,7 +48252,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 127,
+        "line": 129,
         "column": 14
       },
       "exportPaths": [
@@ -48055,7 +48384,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 186,
+        "line": 190,
         "column": 14
       },
       "exportPaths": [
@@ -48873,7 +49202,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 61,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -48935,7 +49264,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 53,
+        "line": 52,
         "column": 1
       },
       "exportPaths": [
@@ -49217,13 +49546,6 @@
       "signatures": [],
       "members": [
         {
-          "name": "appCategory",
-          "kind": "property",
-          "type": "\"medical\" | \"books_reading\" | \"business_productivity\" | \"developer_tools\" | \"education_learning\" | \"entertainment_media\" | \"finance_money\" | \"food_drink\" | \"games\" | \"graphics_design\" | \"health_fitness\" | \"kids_family\" | \"lifestyle\" | \"music_audio\" | \"navigation_travel\" | \"news_magazines\" | \"photo_video\" | \"reference\" | \"shopping_commerce\" | \"social_community\" | \"sports\" | \"utilities_tools\" | \"weather\"",
-          "required": true,
-          "description": null
-        },
-        {
           "name": "harmony",
           "kind": "property",
           "type": "\"monochromatic\" | \"analogous\" | \"complementary\" | \"splitComplementary\" | \"triadic\" | \"tetradic\" | \"square\"",
@@ -49265,7 +49587,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 39,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -49326,7 +49648,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 37,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -49348,7 +49670,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 30,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -49425,7 +49747,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 47,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -49858,7 +50180,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 33,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -49897,7 +50219,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 23,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -49955,7 +50277,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 22,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -49999,7 +50321,7 @@
       "modulePath": "src/types/themeNode.ts",
       "sourceLocation": {
         "filePath": "src/types/themeNode.ts",
-        "line": 46,
+        "line": 45,
         "column": 1
       },
       "exportPaths": [
@@ -56858,6 +57180,446 @@
       ]
     },
     {
+      "name": "CTA",
+      "description": "Primary-emphasis call-to-action `Button`.\n\n`CTA` renders the canonical `Button` with solid primary defaults; every `Button` prop,\nincluding `variant`, `color`, icons, `orientation`, and event bindings, remains available.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/button/adapters/inbound/CTA.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/CTA.tsx",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLabelledBy",
+          "type": "ReactNativeViewProps['accessibilityLabelledBy'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "AccessibilityRole | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityState",
+          "type": "AccessibilityState | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessible",
+          "type": "ReactNativeViewProps['accessible'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "align",
+          "type": "Responsive<'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "alignSelf",
+          "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bg",
+          "type": "Responsive<ColorValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "borderColor",
+          "type": "Responsive<ColorValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "borderWidth",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bottom",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "color",
+          "type": "ZoraColor | undefined",
+          "required": false,
+          "defaultValue": "'primary'",
+          "description": null
+        },
+        {
+          "name": "columnGap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "direction",
+          "type": "Responsive<'row' | 'column'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flex",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexBasis",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexGrow",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexShrink",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "gap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "height",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "justify",
+          "type": "Responsive<'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "labelWeight",
+          "type": "ButtonLabelWeight | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ButtonIconSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "left",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "m",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxWidth",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mb",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "minHeight",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "minWidth",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "ml",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mr",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mt",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mx",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "my",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nativeID",
+          "type": "ReactNativeViewProps['nativeID'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLongPress",
+          "type": "((event: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPress",
+          "type": "((event: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "opacity",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "orientation",
+          "type": "ButtonOrientation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "overflow",
+          "type": "Responsive<ViewStyle['overflow']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "p",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pb",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pl",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "position",
+          "type": "Responsive<ViewStyle['position']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pr",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pt",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "px",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "py",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "radius",
+          "type": "Responsive<RadiusValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "right",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rowGap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "size",
+          "type": "ZoraControlSize | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "ZoraThemeId | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "top",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailingIcon",
+          "type": "ButtonIconSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "variant",
+          "type": "ZoraButtonVariant | undefined",
+          "required": false,
+          "defaultValue": "'solid'",
+          "description": null
+        },
+        {
+          "name": "width",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "wrap",
+          "type": "Responsive<'nowrap' | 'wrap'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "zIndex",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
       "name": "DataTable",
       "description": "Displays structured tabular data with responsive columns and optional controlled row selection.",
       "isReadme": false,
@@ -56866,7 +57628,7 @@
       "modulePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 30,
+        "line": 41,
         "column": 14
       },
       "exportPaths": [
@@ -59481,14 +60243,14 @@
     },
     {
       "name": "GradientRendererProvider",
-      "description": "Supplies the host-owned renderer used by `Gradient`.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation.",
+      "description": "Supplies the host-owned renderer used by `Gradient` and View gradient background layers.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation. The renderer is\nforwarded to the Surface foundation so there is a single gradient painter.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
       "sourceLocation": {
         "filePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
-        "line": 13,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -63451,6 +64213,439 @@
         {
           "name": "themeId",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "name": "PaletteIcon",
+      "description": "Vertical icon-with-optional-text `Button` for palette-style tiles.\n\n`PaletteIcon` renders the canonical `Button` with the icon above the optional label and a soft\ntinted background by default. Icon and label share the button foreground color, and the whole\ntile is the pressable target. Provide `accessibilityLabel` when no label is rendered.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityLabelledBy",
+          "type": "ReactNativeViewProps['accessibilityLabelledBy'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityRole",
+          "type": "AccessibilityRole | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessibilityState",
+          "type": "AccessibilityState | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "accessible",
+          "type": "ReactNativeViewProps['accessible'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "align",
+          "type": "Responsive<'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "alignSelf",
+          "type": "Responsive<ViewStyle['alignSelf']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backgroundLayers",
+          "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bg",
+          "type": "Responsive<ColorValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "borderColor",
+          "type": "Responsive<ColorValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "borderWidth",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bottom",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "color",
+          "type": "ZoraColor | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "columnGap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "direction",
+          "type": "Responsive<'row' | 'column'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flex",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexBasis",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexGrow",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "flexShrink",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "gap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "height",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "icon",
+          "type": "ButtonIconSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "iconName",
+          "type": "Extract<ButtonIconSpec, { provider?: 'Ionicons' }>['name'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "justify",
+          "type": "Responsive<'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "labelWeight",
+          "type": "ButtonLabelWeight | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "left",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "loading",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "m",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxHeight",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxWidth",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mb",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "minHeight",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "minWidth",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "ml",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mr",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mt",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mx",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "my",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "nativeID",
+          "type": "ReactNativeViewProps['nativeID'] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLongPress",
+          "type": "((event: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onPress",
+          "type": "((event: GestureResponderEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "opacity",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "overflow",
+          "type": "Responsive<ViewStyle['overflow']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "p",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pb",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pl",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "position",
+          "type": "Responsive<ViewStyle['position']> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pr",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "pt",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "px",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "py",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "radius",
+          "type": "Responsive<RadiusValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "right",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rowGap",
+          "type": "Responsive<SpaceValue> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectionDecoration",
+          "type": "SelectionDecoration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "size",
+          "type": "ZoraControlSize | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "ZoraThemeId | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "top",
+          "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "variant",
+          "type": "ZoraButtonVariant | undefined",
+          "required": false,
+          "defaultValue": "'soft'",
+          "description": null
+        },
+        {
+          "name": "width",
+          "type": "Responsive<number | string> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "wrap",
+          "type": "Responsive<'nowrap' | 'wrap'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "zIndex",
+          "type": "Responsive<number> | undefined",
           "required": false,
           "description": null
         }
@@ -72637,7 +73832,7 @@
       "modulePath": "src/features/layout/adapters/inbound/View.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 8,
+        "line": 9,
         "column": 14
       },
       "exportPaths": [
@@ -73221,6 +74416,17 @@
     }
   ],
   "sourceFunctions": [
+    {
+      "name": "createZoraCapabilities",
+      "description": "Derives the complete public ZORA capability catalog from its feature-owned projections.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/capabilities/createZoraCapabilities.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
     {
       "name": "AccordionInner",
       "description": "Routes the public accordion union to its single or multiple Surface contract.",
@@ -74113,12 +75319,34 @@
       }
     },
     {
+      "name": "CTA",
+      "description": "Primary-emphasis call-to-action `Button`.\n\n`CTA` renders the canonical `Button` with solid primary defaults; every `Button` prop,\nincluding `variant`, `color`, icons, `orientation`, and event bindings, remains available.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/CTA.tsx",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
       "name": "IconButtonInner",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/IconButton.tsx",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "PaletteIcon",
+      "description": "Vertical icon-with-optional-text `Button` for palette-style tiles.\n\n`PaletteIcon` renders the canonical `Button` with the icon above the optional label and a soft\ntinted background by default. Icon and label share the button foreground color, and the whole\ntile is the pressable target. Provide `accessibilityLabel` when no label is rendered.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
         "line": 12,
         "column": 1
       }
@@ -76033,7 +77261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 32,
+        "line": 43,
         "column": 1
       }
     },
@@ -76044,29 +77272,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 44,
+        "line": 55,
         "column": 1
       }
     },
     {
       "name": "resolveCellStyle",
-      "description": null,
+      "description": "Resolves the cell width assigned to a column by the shared DataTable layout.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 56,
+        "line": 68,
         "column": 1
       }
     },
     {
       "name": "resolveSelectionColumnStyle",
-      "description": "Resolves the compact, fixed width reserved for the optional selection control.",
+      "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 67,
+        "line": 79,
         "column": 1
       }
     },
@@ -76077,7 +77305,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 71,
+        "line": 83,
         "column": 1
       }
     },
@@ -76088,7 +77316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 77,
+        "line": 89,
         "column": 1
       }
     },
@@ -76099,7 +77327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 85,
+        "line": 97,
         "column": 1
       }
     },
@@ -76110,7 +77338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 106,
+        "line": 118,
         "column": 1
       }
     },
@@ -76121,7 +77349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 111,
+        "line": 123,
         "column": 1
       }
     },
@@ -76132,7 +77360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 116,
+        "line": 128,
         "column": 1
       }
     },
@@ -76143,7 +77371,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 126,
+        "line": 138,
         "column": 1
       }
     },
@@ -76154,7 +77382,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 134,
+        "line": 146,
         "column": 1
       }
     },
@@ -76165,7 +77393,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 181,
+        "line": 193,
         "column": 1
       }
     },
@@ -76176,7 +77404,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 194,
+        "line": 206,
         "column": 1
       }
     },
@@ -76187,7 +77415,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 205,
+        "line": 217,
         "column": 1
       }
     },
@@ -76198,7 +77426,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 220,
+        "line": 232,
         "column": 1
       }
     },
@@ -76209,7 +77437,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 227,
+        "line": 239,
         "column": 1
       }
     },
@@ -76220,7 +77448,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 238,
+        "line": 250,
         "column": 1
       }
     },
@@ -76231,7 +77459,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 250,
+        "line": 262,
         "column": 1
       }
     },
@@ -76242,7 +77470,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 260,
+        "line": 272,
         "column": 1
       }
     },
@@ -76253,7 +77481,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 276,
+        "line": 288,
         "column": 1
       }
     },
@@ -76264,30 +77492,52 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 314,
+        "line": 326,
         "column": 1
       }
     },
     {
       "name": "DataTableDesktop",
-      "description": null,
+      "description": "Presents rows as a virtualized table whose header, selection, actions and cells share one GridView layout.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 399,
+        "line": 429,
         "column": 1
       }
     },
     {
-      "name": "DataTableMobile",
+      "name": "renderRow",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 546,
+        "line": 487,
+        "column": 9
+      }
+    },
+    {
+      "name": "DataTableMobile",
+      "description": "Presents rows as a virtualized compact list of cards positioned by the same GridView foundation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "line": 585,
         "column": 1
+      }
+    },
+    {
+      "name": "renderRow",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "line": 620,
+        "column": 9
       }
     },
     {
@@ -76297,7 +77547,84 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 639,
+        "line": 699,
+        "column": 1
+      }
+    },
+    {
+      "name": "subscribeNever",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "line": 18,
+        "column": 7
+      }
+    },
+    {
+      "name": "DataTableGrid",
+      "description": "Renders DataTable rows as virtualized GridView items beneath a header that follows horizontal scrolling.\nGridView needs a numeric viewport height. Server rendering cannot measure the host, so it renders the rows\nat their own height; on the client the body is measured first so a host that bounds the height gets a\nvirtualized viewport of that height, and an unbounded host keeps vertical scrolling for itself.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDataTableRowItems",
+      "description": "Stacks stable row identities into GridView world rectangles, using a row's measured height once known.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/application/createDataTableRowItems.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDataTableContentHeight",
+      "description": "Returns the total world height spanned by vertically stacked row items.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/application/createDataTableRowItems.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDataTableViewportHeight",
+      "description": "Fits the GridView viewport to the height the host grants, never exceeding the rows' own height.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/application/createDataTableRowItems.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDataTableLayout",
+      "description": "Distributes the measured container width across fixed and flexible DataTable columns.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/application/resolveDataTableLayout.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDataTableRowHeight",
+      "description": "Resolves the estimated GridView row height, used until the row is measured, for the table or compact-list presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/application/resolveDataTableRowHeight.ts",
+        "line": 11,
         "column": 1
       }
     },
@@ -77953,12 +79280,12 @@
     },
     {
       "name": "GradientRendererProvider",
-      "description": "Supplies the host-owned renderer used by `Gradient`.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation.",
+      "description": "Supplies the host-owned renderer used by `Gradient` and View gradient background layers.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation. The renderer is\nforwarded to the Surface foundation so there is a single gradient painter.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
-        "line": 13,
+        "line": 15,
         "column": 1
       }
     },
@@ -77969,7 +79296,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
-        "line": 18,
+        "line": 26,
         "column": 1
       }
     },
@@ -77980,7 +79307,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
-        "line": 23,
+        "line": 31,
         "column": 1
       }
     },
@@ -80307,12 +81634,12 @@
     },
     {
       "name": "ViewInner",
-      "description": "Forwards ZORA layout props to the published Surface View boundary.",
+      "description": "Forwards ZORA layout props to the published Surface View boundary, dropping malformed background layers first.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -80346,6 +81673,72 @@
       "sourceLocation": {
         "filePath": "src/features/layout/utils/createScrollGestureLock.ts",
         "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBackgroundLayers",
+      "description": "Drops malformed background layers from untrusted manifest input so Surface only receives renderable ones.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRenderableLayer",
+      "description": "Reports whether a layer carries the fields its type requires.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRenderableGradient",
+      "description": "Requires two or more colors, matching locations when present, and numeric start and end points.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "isColor",
+      "description": "Reports whether a value is a non-empty color string or token.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
+        "line": 52,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPoint",
+      "description": "Reports whether a value is a gradient point with finite numeric coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Narrows a value to a plain keyed record.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
+        "line": 62,
         "column": 1
       }
     },
@@ -82484,6 +83877,204 @@
       }
     },
     {
+      "name": "createThemeCapabilities",
+      "description": "Publishes the canonical, independently callable ZORA theme operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilities.ts",
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "createThemeCapabilityExecutor",
+      "description": "Executes the published ZORA theme capabilities through the canonical runtime executor contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeThemeCapability",
+      "description": "Route one capability invocation to the existing theme use case that owns it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "run",
+      "description": "Execute one use case and project its result or failure into a serializable execution result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": "Describe one failed invocation as a canonical runtime diagnostic result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "readRecord",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "readString",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "readHarmony",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSeed",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "readMode",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
+      "name": "readThemeConfig",
+      "description": "Validate the canonical theme source; tokens and recipes remain owned by their contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 117,
+        "column": 1
+      }
+    },
+    {
+      "name": "readKey",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 141,
+        "column": 1
+      }
+    },
+    {
+      "name": "readNumber",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 148,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSelectionTarget",
+      "description": "Validate shape and types; Color Theory still owns value ranges and context rules when it selects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 155,
+        "column": 1
+      }
+    },
+    {
+      "name": "readContrastContext",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 166,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSelectionTargetEntry",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 178,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSelectionTargets",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 192,
+        "column": 1
+      }
+    },
+    {
+      "name": "readOptions",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "line": 203,
+        "column": 1
+      }
+    },
+    {
       "name": "useZoraTheme",
       "description": null,
       "see": [],
@@ -83878,6 +85469,14 @@
     },
     {
       "kind": "export",
+      "name": "createThemeCapabilityExecutor",
+      "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+      "symbolName": "createThemeCapabilityExecutor",
+      "description": "Executes the published ZORA theme capabilities through the canonical runtime executor contract.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createZoraComponentRegistry",
       "sourcePath": "src/features/registry/createZoraComponentRegistry.ts",
       "symbolName": "createZoraComponentRegistry",
@@ -83894,6 +85493,14 @@
     },
     {
       "kind": "export",
+      "name": "CTA",
+      "sourcePath": "src/features/button/adapters/inbound/CTA.tsx",
+      "symbolName": "CTA",
+      "description": "Primary-emphasis call-to-action `Button`.\n\n`CTA` renders the canonical `Button` with solid primary defaults; every `Button` prop,\nincluding `variant`, `color`, icons, `orientation`, and event bindings, remains available.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "FileExplorer",
       "sourcePath": "src/features/explorer/adapters/inbound/FileExplorer.tsx",
       "symbolName": "FileExplorer",
@@ -83905,7 +85512,7 @@
       "name": "GradientRendererProvider",
       "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
       "symbolName": "GradientRendererProvider",
-      "description": "Supplies the host-owned renderer used by `Gradient`.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation.",
+      "description": "Supplies the host-owned renderer used by `Gradient` and View gradient background layers.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation. The renderer is\nforwarded to the Surface foundation so there is a single gradient painter.",
       "isReadme": false
     },
     {
@@ -83946,6 +85553,14 @@
       "sourcePath": "src/features/explorer/adapters/inbound/MediaExplorer.tsx",
       "symbolName": "MediaExplorer",
       "description": "Specialized media catalogue presentation sharing the canonical Explorer/TileGrid path.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "PaletteIcon",
+      "sourcePath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+      "symbolName": "PaletteIcon",
+      "description": "Vertical icon-with-optional-text `Button` for palette-style tiles.\n\n`PaletteIcon` renders the canonical `Button` with the icon above the optional label and a soft\ntinted background by default. Icon and label share the button foreground color, and the whole\ntile is the pressable target. Provide `accessibilityLabel` when no label is rendered.",
       "isReadme": false
     },
     {
@@ -84668,8 +86283,18 @@
         "sourcePath": "src/readerFree.ts"
       },
       {
-        "fromPath": "src/capabilities/index.ts",
+        "fromPath": "src/capabilities/createZoraCapabilities.ts",
         "toPath": "src/features/registry/createEventCapabilities.ts",
+        "sourcePath": "src/capabilities/createZoraCapabilities.ts"
+      },
+      {
+        "fromPath": "src/capabilities/createZoraCapabilities.ts",
+        "toPath": "src/features/theme/capabilities/createThemeCapabilities.ts",
+        "sourcePath": "src/capabilities/createZoraCapabilities.ts"
+      },
+      {
+        "fromPath": "src/capabilities/index.ts",
+        "toPath": "src/capabilities/createZoraCapabilities.ts",
         "sourcePath": "src/capabilities/index.ts"
       },
       {
@@ -85181,6 +86806,11 @@
         "fromPath": "src/types/pagination.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/pagination.ts"
+      },
+      {
+        "fromPath": "src/types/palette-icon.ts",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/types/palette-icon.ts"
       },
       {
         "fromPath": "src/types/palette-item.ts",
@@ -85793,9 +87423,29 @@
         "sourcePath": "src/features/button/buttonMeta.ts"
       },
       {
+        "fromPath": "src/features/button/ctaMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/button/ctaMeta.ts"
+      },
+      {
+        "fromPath": "src/features/button/ctaMeta.ts",
+        "toPath": "src/features/button/buttonMeta.ts",
+        "sourcePath": "src/features/button/ctaMeta.ts"
+      },
+      {
         "fromPath": "src/features/button/iconButtonMeta.ts",
         "toPath": "src/types/authoring.ts",
         "sourcePath": "src/features/button/iconButtonMeta.ts"
+      },
+      {
+        "fromPath": "src/features/button/paletteIconMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/button/paletteIconMeta.ts"
+      },
+      {
+        "fromPath": "src/features/button/paletteIconMeta.ts",
+        "toPath": "src/features/button/buttonMeta.ts",
+        "sourcePath": "src/features/button/paletteIconMeta.ts"
       },
       {
         "fromPath": "src/features/button/public.ts",
@@ -85819,6 +87469,11 @@
       },
       {
         "fromPath": "src/features/button/public.ts",
+        "toPath": "src/types/palette-icon.ts",
+        "sourcePath": "src/features/button/public.ts"
+      },
+      {
+        "fromPath": "src/features/button/public.ts",
         "toPath": "src/features/button/adapters/inbound/ActionGroup.tsx",
         "sourcePath": "src/features/button/public.ts"
       },
@@ -85834,7 +87489,17 @@
       },
       {
         "fromPath": "src/features/button/public.ts",
+        "toPath": "src/features/button/adapters/inbound/CTA.tsx",
+        "sourcePath": "src/features/button/public.ts"
+      },
+      {
+        "fromPath": "src/features/button/public.ts",
         "toPath": "src/features/button/adapters/inbound/IconButton.tsx",
+        "sourcePath": "src/features/button/public.ts"
+      },
+      {
+        "fromPath": "src/features/button/public.ts",
+        "toPath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
         "sourcePath": "src/features/button/public.ts"
       },
       {
@@ -87369,7 +89034,17 @@
       },
       {
         "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/button/ctaMeta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/button/iconButtonMeta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/button/paletteIconMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
       {
@@ -88659,6 +90334,11 @@
       },
       {
         "fromPath": "src/features/theme/node.ts",
+        "toPath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "sourcePath": "src/features/theme/node.ts"
+      },
+      {
+        "fromPath": "src/features/theme/node.ts",
         "toPath": "src/features/theme/application/use-cases/compileZoraTheme.ts",
         "sourcePath": "src/features/theme/node.ts"
       },
@@ -88676,6 +90356,11 @@
         "fromPath": "src/features/theme/node.ts",
         "toPath": "src/types/themeNode.ts",
         "sourcePath": "src/features/theme/node.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "sourcePath": "src/features/theme/public.ts"
       },
       {
         "fromPath": "src/features/theme/public.ts",
@@ -89153,6 +90838,26 @@
         "sourcePath": "src/features/content-rail/utils/useContentRailReducedMotion.ts"
       },
       {
+        "fromPath": "src/features/data-table/application/resolveDataTableLayout.ts",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/application/resolveDataTableLayout.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/application/resolveDataTableLayout.ts",
+        "toPath": "src/features/data-table/constants/layout.ts",
+        "sourcePath": "src/features/data-table/application/resolveDataTableLayout.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/application/resolveDataTableRowHeight.ts",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/application/resolveDataTableRowHeight.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/application/resolveDataTableRowHeight.ts",
+        "toPath": "src/features/data-table/constants/layout.ts",
+        "sourcePath": "src/features/data-table/application/resolveDataTableRowHeight.ts"
+      },
+      {
         "fromPath": "src/features/date-picker/composition/DatePickerContent.tsx",
         "toPath": "src/types/date-picker.ts",
         "sourcePath": "src/features/date-picker/composition/DatePickerContent.tsx"
@@ -89573,6 +91278,11 @@
         "sourcePath": "src/features/layout/utils/createScrollGestureLock.ts"
       },
       {
+        "fromPath": "src/features/layout/utils/resolveBackgroundLayers.ts",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/features/layout/utils/resolveBackgroundLayers.ts"
+      },
+      {
         "fromPath": "src/features/layout/utils/resolvePageMaxWidth.ts",
         "toPath": "src/types/layout.ts",
         "sourcePath": "src/features/layout/utils/resolvePageMaxWidth.ts"
@@ -89681,6 +91391,21 @@
         "fromPath": "src/features/tabletop/utils/getTabletopSeatPosition.ts",
         "toPath": "src/types/tabletop.ts",
         "sourcePath": "src/features/tabletop/utils/getTabletopSeatPosition.ts"
+      },
+      {
+        "fromPath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toPath": "src/types/themeNode.ts",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromPath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toPath": "src/features/theme/application/use-cases/compileZoraTheme.ts",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromPath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toPath": "src/features/theme/application/use-cases/createZoraThemeConfig.ts",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
       },
       {
         "fromPath": "src/features/theme/composition/useZoraThemeRecipe.ts",
@@ -90543,6 +92268,16 @@
         "sourcePath": "src/features/button/adapters/inbound/ButtonGroup.tsx"
       },
       {
+        "fromPath": "src/features/button/adapters/inbound/CTA.tsx",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/features/button/adapters/inbound/CTA.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/CTA.tsx",
+        "toPath": "src/features/button/adapters/inbound/Button.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/CTA.tsx"
+      },
+      {
         "fromPath": "src/features/button/adapters/inbound/IconButton.tsx",
         "toPath": "src/types/icon-button.ts",
         "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
@@ -90556,6 +92291,16 @@
         "fromPath": "src/features/button/adapters/inbound/IconButton.tsx",
         "toPath": "src/features/button/utils/resolveButtonRecipe.ts",
         "sourcePath": "src/features/button/adapters/inbound/IconButton.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+        "toPath": "src/types/palette-icon.ts",
+        "sourcePath": "src/features/button/adapters/inbound/PaletteIcon.tsx"
+      },
+      {
+        "fromPath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+        "toPath": "src/features/button/adapters/inbound/Button.tsx",
+        "sourcePath": "src/features/button/adapters/inbound/PaletteIcon.tsx"
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
@@ -91149,8 +92894,43 @@
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/application/resolveDataTableLayout.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/application/resolveDataTableRowHeight.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/constants/layout.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toPath": "src/features/data-table/utils/resolveDataTableRowKey.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "toPath": "src/features/grid-view/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "toPath": "src/features/data-table/application/createDataTableRowItems.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "toPath": "src/features/data-table/constants/layout.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
       },
       {
         "fromPath": "src/features/date-picker/adapters/inbound/DatePicker.native.tsx",
@@ -92245,6 +94025,11 @@
       {
         "fromPath": "src/features/layout/adapters/inbound/View.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromPath": "src/features/layout/adapters/inbound/View.tsx",
+        "toPath": "src/features/layout/utils/resolveBackgroundLayers.ts",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       },
       {
@@ -94650,9 +96435,21 @@
     ],
     "calls": [
       {
-        "fromSymbol": "src/capabilities/index.ts",
+        "fromSymbol": "createZoraCapabilities",
         "toSymbol": "createEventCapabilities",
         "callExpression": "createEventCapabilities",
+        "sourcePath": "src/capabilities/createZoraCapabilities.ts"
+      },
+      {
+        "fromSymbol": "createZoraCapabilities",
+        "toSymbol": "createThemeCapabilities",
+        "callExpression": "createThemeCapabilities",
+        "sourcePath": "src/capabilities/createZoraCapabilities.ts"
+      },
+      {
+        "fromSymbol": "src/capabilities/index.ts",
+        "toSymbol": "createZoraCapabilities",
+        "callExpression": "createZoraCapabilities",
         "sourcePath": "src/capabilities/index.ts"
       },
       {
@@ -96726,6 +98523,36 @@
         "sourcePath": "src/features/layout/utils/createScrollGestureLock.ts"
       },
       {
+        "fromSymbol": "isRenderableLayer",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/layout/utils/resolveBackgroundLayers.ts"
+      },
+      {
+        "fromSymbol": "isRenderableLayer",
+        "toSymbol": "isColor",
+        "callExpression": "isColor",
+        "sourcePath": "src/features/layout/utils/resolveBackgroundLayers.ts"
+      },
+      {
+        "fromSymbol": "isRenderableLayer",
+        "toSymbol": "isRenderableGradient",
+        "callExpression": "isRenderableGradient",
+        "sourcePath": "src/features/layout/utils/resolveBackgroundLayers.ts"
+      },
+      {
+        "fromSymbol": "isRenderableGradient",
+        "toSymbol": "isPoint",
+        "callExpression": "isPoint",
+        "sourcePath": "src/features/layout/utils/resolveBackgroundLayers.ts"
+      },
+      {
+        "fromSymbol": "isPoint",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/layout/utils/resolveBackgroundLayers.ts"
+      },
+      {
         "fromSymbol": "src/features/matrix-grid/application/createMatrixGridSparseIndex.ts",
         "toSymbol": "createSparseEntry",
         "callExpression": "createSparseEntry",
@@ -97084,6 +98911,216 @@
         "toSymbol": "createContext",
         "callExpression": "createContext",
         "sourcePath": "src/features/tabs/composition/TabsInteractionPolicyContext.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toSymbol": "executeThemeCapability",
+        "callExpression": "executeThemeCapability",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeThemeCapability",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toSymbol": "createZoraThemeConfig",
+        "callExpression": "createZoraThemeConfig",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toSymbol": "readSeed",
+        "callExpression": "readSeed",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toSymbol": "readRecord",
+        "callExpression": "readRecord",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toSymbol": "compileZoraTheme",
+        "callExpression": "compileZoraTheme",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toSymbol": "readThemeConfig",
+        "callExpression": "readThemeConfig",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toSymbol": "readOptions",
+        "callExpression": "readOptions",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeThemeCapability",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "execute",
+        "callExpression": "execute",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "run",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readRecord",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readSeed",
+        "toSymbol": "readRecord",
+        "callExpression": "readRecord",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readSeed",
+        "toSymbol": "readString",
+        "callExpression": "readString",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readSeed",
+        "toSymbol": "readHarmony",
+        "callExpression": "readHarmony",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readMode",
+        "toSymbol": "readRecord",
+        "callExpression": "readRecord",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readMode",
+        "toSymbol": "readString",
+        "callExpression": "readString",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readMode",
+        "toSymbol": "readHarmony",
+        "callExpression": "readHarmony",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readThemeConfig",
+        "toSymbol": "readRecord",
+        "callExpression": "readRecord",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readThemeConfig",
+        "toSymbol": "readString",
+        "callExpression": "readString",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readThemeConfig",
+        "toSymbol": "readMode",
+        "callExpression": "readMode",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readSelectionTarget",
+        "toSymbol": "readRecord",
+        "callExpression": "readRecord",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readSelectionTarget",
+        "toSymbol": "readNumber",
+        "callExpression": "readNumber",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readContrastContext",
+        "toSymbol": "readRecord",
+        "callExpression": "readRecord",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readContrastContext",
+        "toSymbol": "readString",
+        "callExpression": "readString",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readContrastContext",
+        "toSymbol": "isHexColor",
+        "callExpression": "isHexColor",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readContrastContext",
+        "toSymbol": "readNumber",
+        "callExpression": "readNumber",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readSelectionTargetEntry",
+        "toSymbol": "readRecord",
+        "callExpression": "readRecord",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readSelectionTargetEntry",
+        "toSymbol": "readString",
+        "callExpression": "readString",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readSelectionTargetEntry",
+        "toSymbol": "readKey",
+        "callExpression": "readKey",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readSelectionTargetEntry",
+        "toSymbol": "readSelectionTarget",
+        "callExpression": "readSelectionTarget",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toSymbol": "readContrastContext",
+        "callExpression": "readContrastContext",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+        "toSymbol": "readSelectionTargetEntry",
+        "callExpression": "readSelectionTargetEntry",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readOptions",
+        "toSymbol": "readRecord",
+        "callExpression": "readRecord",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "readOptions",
+        "toSymbol": "readSelectionTargets",
+        "callExpression": "readSelectionTargets",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
       },
       {
         "fromSymbol": "useZoraTheme",
@@ -99108,6 +101145,18 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
+        "fromSymbol": "DataTableDesktop",
+        "toSymbol": "resolveDataTableLayout",
+        "callExpression": "resolveDataTableLayout",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "DataTableDesktop",
+        "toSymbol": "resolveDataTableRowHeight",
+        "callExpression": "resolveDataTableRowHeight",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
         "fromSymbol": "onAllVisibleSelectedChange",
         "toSymbol": "emitSelectionChange",
         "callExpression": "emitSelectionChange",
@@ -99121,6 +101170,12 @@
       },
       {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toSymbol": "renderTableCell",
+        "callExpression": "renderTableCell",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "renderRow",
         "toSymbol": "resolveSelectionColumnStyle",
         "callExpression": "resolveSelectionColumnStyle",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
@@ -99144,15 +101199,21 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
-        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "renderTableCell",
-        "callExpression": "renderTableCell",
+        "fromSymbol": "renderRow",
+        "toSymbol": "renderRowActions",
+        "callExpression": "renderRowActions",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
-        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "renderRowActions",
-        "callExpression": "renderRowActions",
+        "fromSymbol": "DataTableMobile",
+        "toSymbol": "resolveDataTableRowHeight",
+        "callExpression": "resolveDataTableRowHeight",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "renderRow",
+        "toSymbol": "renderCell",
+        "callExpression": "renderCell",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -99172,6 +101233,60 @@
         "toSymbol": "resolveAccessorValue",
         "callExpression": "resolveAccessorValue",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toSymbol": "setContainerWidth",
+        "callExpression": "setContainerWidth",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "toSymbol": "createDataTableRowItems",
+        "callExpression": "createDataTableRowItems",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "DataTableGrid",
+        "toSymbol": "resolveDataTableContentHeight",
+        "callExpression": "resolveDataTableContentHeight",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "toSymbol": "setOffsetX",
+        "callExpression": "setOffsetX",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "toSymbol": "setHostHeight",
+        "callExpression": "setHostHeight",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "toSymbol": "setMeasuredHeights",
+        "callExpression": "setMeasuredHeights",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "DataTableGrid",
+        "toSymbol": "resolveDataTableViewportHeight",
+        "callExpression": "resolveDataTableViewportHeight",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "toSymbol": "handleRowLayout",
+        "callExpression": "handleRowLayout",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "toSymbol": "renderRow",
+        "callExpression": "renderRow",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
       },
       {
         "fromSymbol": "src/features/date-picker/adapters/inbound/DatePicker.native.tsx",
@@ -100779,6 +102894,12 @@
         "fromSymbol": "src/features/layout/adapters/inbound/View.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
+      },
+      {
+        "fromSymbol": "ViewInner",
+        "toSymbol": "resolveBackgroundLayers",
+        "callExpression": "resolveBackgroundLayers",
         "sourcePath": "src/features/layout/adapters/inbound/View.tsx"
       },
       {
@@ -106045,6 +108166,26 @@
         "sourcePath": "src/types/icon-button.ts"
       },
       {
+        "fromSymbol": "CTA",
+        "toType": "ButtonProps",
+        "sourcePath": "src/features/button/adapters/inbound/CTA.tsx"
+      },
+      {
+        "fromSymbol": "CTA",
+        "toType": "React",
+        "sourcePath": "src/features/button/adapters/inbound/CTA.tsx"
+      },
+      {
+        "fromSymbol": "PaletteIcon",
+        "toType": "PaletteIconProps",
+        "sourcePath": "src/features/button/adapters/inbound/PaletteIcon.tsx"
+      },
+      {
+        "fromSymbol": "PaletteIcon",
+        "toType": "React",
+        "sourcePath": "src/features/button/adapters/inbound/PaletteIcon.tsx"
+      },
+      {
         "fromSymbol": "TemporalAllDayEvent",
         "toType": "Readonly",
         "sourcePath": "src/types/temporal.ts"
@@ -110775,6 +112916,11 @@
         "sourcePath": "src/features/view-transition/adapters/inbound/ViewTransition.web.tsx"
       },
       {
+        "fromSymbol": "createThemeCapabilityExecutor",
+        "toType": "RuntimeCapabilityExecutor",
+        "sourcePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts"
+      },
+      {
         "fromSymbol": "ZoraBaseProps",
         "toType": "InteractionPolicy",
         "sourcePath": "src/types/base.ts"
@@ -111104,6 +113250,12 @@
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
+        "fromComponent": "CTA",
+        "toComponent": "Button",
+        "jsxElement": "<Button {...props} color={color} variant={variant} />",
+        "sourcePath": "src/features/button/adapters/inbound/CTA.tsx"
+      },
+      {
         "fromComponent": "FileExplorer",
         "toComponent": "Explorer",
         "jsxElement": "<Explorer {...props} />",
@@ -111113,6 +113265,12 @@
         "fromComponent": "GradientRendererProvider",
         "toComponent": "GradientRendererContext",
         "jsxElement": "<GradientRendererContext value={renderer}>",
+        "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx"
+      },
+      {
+        "fromComponent": "GradientRendererProvider",
+        "toComponent": "SurfaceGradientRendererProvider",
+        "jsxElement": "<SurfaceGradientRendererProvider renderer={renderer}>",
         "sourcePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx"
       },
       {
@@ -111228,6 +113386,12 @@
         "toComponent": "Explorer",
         "jsxElement": "<Explorer\n      {...props}\n      items={props.items.filter(\n        (item) => item.kind === 'image' || item.kind === 'video' || item.kind === 'audio',\n      )}\n    />",
         "sourcePath": "src/features/explorer/adapters/inbound/MediaExplorer.tsx"
+      },
+      {
+        "fromComponent": "PaletteIcon",
+        "toComponent": "Button",
+        "jsxElement": "<Button\n      {...props}\n      leadingIcon={icon ?? { name: iconName ?? 'add' }}\n      orientation=\"vertical\"\n      variant={variant}\n    />",
+        "sourcePath": "src/features/button/adapters/inbound/PaletteIcon.tsx"
       },
       {
         "fromComponent": "RuntimeAuthoringOverlay",

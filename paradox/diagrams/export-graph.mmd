@@ -1,6 +1,7 @@
 graph LR
   module_src_authoring_browser_ts["src/authoring.browser.ts"]
   module_src_authoring_ts["src/authoring.ts"]
+  module_src_capabilities_createZoraCapabilities_ts["src/capabilities/createZoraCapabilities.ts"]
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_constants_authoring_ts["src/constants/authoring.ts"]
   module_src_features_accordion_accordionItemMeta_ts["src/features/accordion/accordionItemMeta.ts"]
@@ -65,10 +66,14 @@ graph LR
   module_src_features_button_adapters_inbound_ActionGroupLayout_tsx["src/features/button/adapters/inbound/ActionGroupLayout.tsx"]
   module_src_features_button_adapters_inbound_Button_tsx["src/features/button/adapters/inbound/Button.tsx"]
   module_src_features_button_adapters_inbound_ButtonGroup_tsx["src/features/button/adapters/inbound/ButtonGroup.tsx"]
+  module_src_features_button_adapters_inbound_CTA_tsx["src/features/button/adapters/inbound/CTA.tsx"]
   module_src_features_button_adapters_inbound_IconButton_tsx["src/features/button/adapters/inbound/IconButton.tsx"]
+  module_src_features_button_adapters_inbound_PaletteIcon_tsx["src/features/button/adapters/inbound/PaletteIcon.tsx"]
   module_src_features_button_buttonGroupMeta_ts["src/features/button/buttonGroupMeta.ts"]
   module_src_features_button_buttonMeta_ts["src/features/button/buttonMeta.ts"]
+  module_src_features_button_ctaMeta_ts["src/features/button/ctaMeta.ts"]
   module_src_features_button_iconButtonMeta_ts["src/features/button/iconButtonMeta.ts"]
+  module_src_features_button_paletteIconMeta_ts["src/features/button/paletteIconMeta.ts"]
   module_src_features_button_public_ts["src/features/button/public.ts"]
   module_src_features_button_utils_resolveButtonRecipe_ts["src/features/button/utils/resolveButtonRecipe.ts"]
   module_src_features_button_utils_resolveButtonThemeRecipe_ts["src/features/button/utils/resolveButtonThemeRecipe.ts"]
@@ -149,6 +154,11 @@ graph LR
   module_src_features_content_rail_utils_resolveContentRailState_ts["src/features/content-rail/utils/resolveContentRailState.ts"]
   module_src_features_content_rail_utils_useContentRailReducedMotion_ts["src/features/content-rail/utils/useContentRailReducedMotion.ts"]
   module_src_features_data_table_adapters_inbound_DataTable_tsx["src/features/data-table/adapters/inbound/DataTable.tsx"]
+  module_src_features_data_table_adapters_inbound_DataTableGrid_tsx["src/features/data-table/adapters/inbound/DataTableGrid.tsx"]
+  module_src_features_data_table_application_createDataTableRowItems_ts["src/features/data-table/application/createDataTableRowItems.ts"]
+  module_src_features_data_table_application_resolveDataTableLayout_ts["src/features/data-table/application/resolveDataTableLayout.ts"]
+  module_src_features_data_table_application_resolveDataTableRowHeight_ts["src/features/data-table/application/resolveDataTableRowHeight.ts"]
+  module_src_features_data_table_constants_layout_ts["src/features/data-table/constants/layout.ts"]
   module_src_features_data_table_dataTableMeta_ts["src/features/data-table/dataTableMeta.ts"]
   module_src_features_data_table_public_ts["src/features/data-table/public.ts"]
   module_src_features_data_table_utils_resolveDataTableRowKey_ts["src/features/data-table/utils/resolveDataTableRowKey.ts"]
@@ -360,6 +370,7 @@ graph LR
   module_src_features_layout_screenMeta_ts["src/features/layout/screenMeta.ts"]
   module_src_features_layout_scrollViewMeta_ts["src/features/layout/scrollViewMeta.ts"]
   module_src_features_layout_utils_createScrollGestureLock_ts["src/features/layout/utils/createScrollGestureLock.ts"]
+  module_src_features_layout_utils_resolveBackgroundLayers_ts["src/features/layout/utils/resolveBackgroundLayers.ts"]
   module_src_features_layout_utils_resolvePageMaxWidth_ts["src/features/layout/utils/resolvePageMaxWidth.ts"]
   module_src_features_layout_viewMeta_ts["src/features/layout/viewMeta.ts"]
   module_src_features_link_adapters_inbound_Link_native_tsx["src/features/link/adapters/inbound/Link.native.tsx"]
@@ -518,6 +529,8 @@ graph LR
   module_src_features_theme_adapters_inbound_ZoraThemeScope_tsx["src/features/theme/adapters/inbound/ZoraThemeScope.tsx"]
   module_src_features_theme_application_use_cases_compileZoraTheme_ts["src/features/theme/application/use-cases/compileZoraTheme.ts"]
   module_src_features_theme_application_use_cases_createZoraThemeConfig_ts["src/features/theme/application/use-cases/createZoraThemeConfig.ts"]
+  module_src_features_theme_capabilities_createThemeCapabilities_ts["src/features/theme/capabilities/createThemeCapabilities.ts"]
+  module_src_features_theme_capabilities_createThemeCapabilityExecutor_ts["src/features/theme/capabilities/createThemeCapabilityExecutor.ts"]
   module_src_features_theme_colorModel_ts["src/features/theme/colorModel.ts"]
   module_src_features_theme_composition_useZoraTheme_ts["src/features/theme/composition/useZoraTheme.ts"]
   module_src_features_theme_composition_useZoraThemeRecipe_ts["src/features/theme/composition/useZoraThemeRecipe.ts"]
@@ -671,6 +684,7 @@ graph LR
   module_src_types_metric_card_ts["src/types/metric-card.ts"]
   module_src_types_missing_element_ts["src/types/missing-element.ts"]
   module_src_types_pagination_ts["src/types/pagination.ts"]
+  module_src_types_palette_icon_ts["src/types/palette-icon.ts"]
   module_src_types_palette_item_ts["src/types/palette-item.ts"]
   module_src_types_popover_menu_ts["src/types/popover-menu.ts"]
   module_src_types_popover_ts["src/types/popover.ts"]
@@ -1124,11 +1138,18 @@ graph LR
   export_CreateTabletopGameSeatsInput -.-> export_TabletopGameParticipantState
   export_CreateTabletopGameSeatsInput -.-> export_TabletopGameSeatDefinition
   export_CreateTabletopGameSeatsInput -.-> export_TabletopGameSeatPresentation
+  export_createThemeCapabilityExecutor["createThemeCapabilityExecutor"]
+  module_src_features_theme_capabilities_createThemeCapabilityExecutor_ts --> export_createThemeCapabilityExecutor
   export_createZoraComponentRegistry["createZoraComponentRegistry"]
   module_src_features_registry_createZoraComponentRegistry_ts --> export_createZoraComponentRegistry
   export_createZoraThemeConfig["createZoraThemeConfig"]
   module_src_features_theme_application_use_cases_createZoraThemeConfig_ts --> export_createZoraThemeConfig
   export_createZoraThemeConfig -.-> export_ZoraTheme
+  export_CTA["CTA"]
+  module_src_features_button_adapters_inbound_CTA_tsx --> export_CTA
+  export_CTA -.-> export_ButtonProps
+  export_CTAProps["CTAProps"]
+  module_src_types_button_ts --> export_CTAProps
   export_DataTable["DataTable"]
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> export_DataTable
   export_DataTableCellContext["DataTableCellContext"]
@@ -1627,6 +1648,11 @@ graph LR
   export_PaginationProps["PaginationProps"]
   module_src_types_pagination_ts --> export_PaginationProps
   export_PaginationProps -.-> export_ZoraThemeMode
+  export_PaletteIcon["PaletteIcon"]
+  module_src_features_button_adapters_inbound_PaletteIcon_tsx --> export_PaletteIcon
+  export_PaletteIcon -.-> export_PaletteIconProps
+  export_PaletteIconProps["PaletteIconProps"]
+  module_src_types_palette_icon_ts --> export_PaletteIconProps
   export_PaletteItem["PaletteItem"]
   module_src_features_palette_item_adapters_inbound_PaletteItem_tsx --> export_PaletteItem
   export_PaletteItemProps["PaletteItemProps"]

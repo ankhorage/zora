@@ -9175,6 +9175,35 @@
     "structuredRows": []
   },
   {
+    "name": "createThemeCapabilityExecutor",
+    "title": null,
+    "description": "Executes the published ZORA theme capabilities through the canonical runtime executor contract.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+    "sourceLocation": {
+      "filePath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => RuntimeCapabilityExecutor",
+        "parameters": [],
+        "returnType": "RuntimeCapabilityExecutor",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createZoraComponentRegistry",
     "title": null,
     "description": "Build a runtime component registry from ZORA's Reader-free base and explicitly selected feature entries.",
@@ -9249,6 +9278,66 @@
     "structuredRows": []
   },
   {
+    "name": "CTA",
+    "title": null,
+    "description": "Primary-emphasis call-to-action `Button`.\n\n`CTA` renders the canonical `Button` with solid primary defaults; every `Button` prop,\nincluding `variant`, `color`, icons, `orientation`, and event bindings, remains available.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/button/adapters/inbound/CTA.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/button/adapters/inbound/CTA.tsx",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ButtonProps"
+    ],
+    "signatures": [
+      {
+        "label": "({ color = 'primary', variant = 'solid', ...props }: import(\"../../public\").ButtonProps) => React.JSX.Element",
+        "parameters": [
+          {
+            "name": "{ color = 'primary', variant = 'solid', ...props }",
+            "type": "import(\"../../public\").ButtonProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "React.JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CTAProps",
+    "title": null,
+    "description": "CTA accepts the full Button contract and only changes the default emphasis.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/button.ts",
+    "sourceLocation": {
+      "filePath": "src/types/button.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "DataTable",
     "title": null,
     "description": "Displays structured tabular data with responsive columns and optional controlled row selection.",
@@ -9259,7 +9348,7 @@
     "modulePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
     "sourceLocation": {
       "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-      "line": 30,
+      "line": 41,
       "column": 14
     },
     "exportPaths": [
@@ -14143,7 +14232,7 @@
   {
     "name": "GradientRendererProvider",
     "title": null,
-    "description": "Supplies the host-owned renderer used by `Gradient`.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation.",
+    "description": "Supplies the host-owned renderer used by `Gradient` and View gradient background layers.\n\nExpo apps can adapt `expo-linear-gradient` here, while standalone React\nNative hosts can inject another compatible implementation. The renderer is\nforwarded to the Surface foundation so there is a single gradient painter.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -14151,7 +14240,7 @@
     "modulePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
     "sourceLocation": {
       "filePath": "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
-      "line": 13,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -21066,6 +21155,66 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "PaletteIcon",
+    "title": null,
+    "description": "Vertical icon-with-optional-text `Button` for palette-style tiles.\n\n`PaletteIcon` renders the canonical `Button` with the icon above the optional label and a soft\ntinted background by default. Icon and label share the button foreground color, and the whole\ntile is the pressable target. Provide `accessibilityLabel` when no label is rendered.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/button/adapters/inbound/PaletteIcon.tsx",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PaletteIconProps"
+    ],
+    "signatures": [
+      {
+        "label": "({ icon, iconName, variant = 'soft', ...props }: PaletteIconProps) => React.JSX.Element",
+        "parameters": [
+          {
+            "name": "{ icon, iconName, variant = 'soft', ...props }",
+            "type": "PaletteIconProps",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "React.JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PaletteIconProps",
+    "title": null,
+    "description": "Button props with a fixed vertical icon layout; the optional label is `children`.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/palette-icon.ts",
+    "sourceLocation": {
+      "filePath": "src/types/palette-icon.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -36627,7 +36776,7 @@
     "modulePath": "src/features/layout/adapters/inbound/View.tsx",
     "sourceLocation": {
       "filePath": "src/features/layout/adapters/inbound/View.tsx",
-      "line": 8,
+      "line": 9,
       "column": 14
     },
     "exportPaths": [
@@ -37337,7 +37486,7 @@
     "modulePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts",
-      "line": 257,
+      "line": 259,
       "column": 14
     },
     "exportPaths": [
@@ -37403,7 +37552,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 127,
+      "line": 129,
       "column": 14
     },
     "exportPaths": [
@@ -37535,7 +37684,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 186,
+      "line": 190,
       "column": 14
     },
     "exportPaths": [
@@ -38353,7 +38502,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 61,
+      "line": 60,
       "column": 1
     },
     "exportPaths": [
@@ -38415,7 +38564,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 53,
+      "line": 52,
       "column": 1
     },
     "exportPaths": [
@@ -38697,13 +38846,6 @@
     "signatures": [],
     "members": [
       {
-        "name": "appCategory",
-        "kind": "property",
-        "type": "\"medical\" | \"books_reading\" | \"business_productivity\" | \"developer_tools\" | \"education_learning\" | \"entertainment_media\" | \"finance_money\" | \"food_drink\" | \"games\" | \"graphics_design\" | \"health_fitness\" | \"kids_family\" | \"lifestyle\" | \"music_audio\" | \"navigation_travel\" | \"news_magazines\" | \"photo_video\" | \"reference\" | \"shopping_commerce\" | \"social_community\" | \"sports\" | \"utilities_tools\" | \"weather\"",
-        "required": true,
-        "description": null
-      },
-      {
         "name": "harmony",
         "kind": "property",
         "type": "\"monochromatic\" | \"analogous\" | \"complementary\" | \"splitComplementary\" | \"triadic\" | \"tetradic\" | \"square\"",
@@ -38745,7 +38887,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 39,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -38806,7 +38948,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 37,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -38828,7 +38970,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 30,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -38905,7 +39047,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 47,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -39338,7 +39480,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 33,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -39377,7 +39519,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 23,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -39435,7 +39577,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 22,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -39479,7 +39621,7 @@
     "modulePath": "src/types/themeNode.ts",
     "sourceLocation": {
       "filePath": "src/types/themeNode.ts",
-      "line": 46,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
