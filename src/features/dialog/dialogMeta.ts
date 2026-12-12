@@ -36,7 +36,7 @@ export const dialogMeta = {
     children: { label: 'Content', allowedChildren: [...CONTAINER_ALLOWED_CHILDREN] },
     footer: {
       label: 'Footer',
-      allowedChildren: ['Button', 'ButtonGroup', 'Stack', 'Toolbar'],
+      allowedChildren: ['Button', 'CTA', 'PaletteIcon', 'ButtonGroup', 'Stack', 'Toolbar'],
     },
   },
   props: {

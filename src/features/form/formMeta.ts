@@ -25,7 +25,9 @@ export const formMeta = {
       payloadFields: [],
     },
   },
-  slots: { actions: { label: 'Actions', allowedChildren: ['Button', 'ButtonGroup'] } },
+  slots: {
+    actions: { label: 'Actions', allowedChildren: ['Button', 'CTA', 'PaletteIcon', 'ButtonGroup'] },
+  },
   props: {
     submitLabel: { type: 'string', category: 'Content', label: 'Submit label', default: 'Submit' },
     loading: { type: 'boolean', category: 'State', label: 'Loading', default: false },

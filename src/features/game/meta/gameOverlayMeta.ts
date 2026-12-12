@@ -9,6 +9,8 @@ export const gameOverlayMeta = {
   allowedChildren: [
     'Badge',
     'Button',
+    'CTA',
+    'PaletteIcon',
     'ButtonGroup',
     'Card',
     'GameEntity',
