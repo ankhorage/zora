@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { SEMVER_PATTERNS } from '@ankhorage/utility/semver';
@@ -38,11 +38,16 @@ const EXPO_58_GRID_WORKSPACES_CONTRACT = {
 const EXPO_58_SCAFFOLD_CONTRACT = {
   navigator: '^3.9.12',
   expo: '58.1.3',
+  expoAsset: '~58.0.21',
+  expoAudio: '~58.0.12',
   expoConstants: '~58.0.16',
+  expoDocumentPicker: '~58.0.5',
   expoFont: '~58.0.12',
+  expoImagePicker: '~58.0.10',
   expoLinking: '~58.0.17',
   expoRouter: '~58.1.0',
   expoStatusBar: '~58.0.6',
+  expoVideo: '~58.0.14',
   react: '19.3.0',
   reactNative: '0.88.2',
   reactNativeGestureHandler: '~3.3.0',
@@ -272,6 +277,40 @@ describe('Expo example boundary', () => {
       }
 
       expect(lockfile).not.toMatch(/"(?:expo-[a-z-]+|@expo\/[a-z-]+)@57\./);
+    }
+  });
+
+  test('pins Expo 58 native modules in game-presentation without introducing a lockfile', () => {
+    const dependencies = readRecord(
+      readExamplePackage('examples/game-presentation'),
+      'dependencies',
+    );
+
+    for (const [name, version] of Object.entries(EXPO_58_NATIVE_MODULES)) {
+      expect(readValue(dependencies, name)).toBe(version);
+    }
+
+    expect(existsSync(join(ROOT, 'examples', 'game-presentation', 'bun.lock'))).toBe(false);
+  });
+
+  test('scaffolds the Expo 58 native module pins into new example manifests', () => {
+    const scaffoldSource = readFileSync(
+      join(ROOT, 'scripts', 'scaffold-zora-example-app.ts'),
+      'utf8',
+    );
+    const scaffoldKeys = {
+      'expo-asset': 'expoAsset',
+      'expo-audio': 'expoAudio',
+      'expo-constants': 'expoConstants',
+      'expo-document-picker': 'expoDocumentPicker',
+      'expo-image-picker': 'expoImagePicker',
+      'expo-video': 'expoVideo',
+    } as const;
+
+    for (const [name, key] of Object.entries(scaffoldKeys)) {
+      expect(scaffoldSource).toContain(
+        `"${name}": \${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.${key})},`,
+      );
     }
   });
 
