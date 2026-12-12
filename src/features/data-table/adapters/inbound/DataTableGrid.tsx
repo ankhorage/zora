@@ -15,12 +15,14 @@ const DEFAULT_VIEWPORT = { offsetX: 0, offsetY: 0, pixelsPerUnitX: 1, pixelsPerU
 const NO_MEASUREMENTS: ReadonlyMap<string, number> = new Map();
 /** Lets the host bound the table height; without a bound the table keeps its own height. */
 const HOST_BOUNDED = { flexShrink: 1, minHeight: 0 } as const;
+const subscribeNever = () => () => undefined;
 const OVERLAY = { left: 0, position: 'absolute', top: 0 } as const;
 
 /***
  * Renders DataTable rows as virtualized GridView items beneath a header that follows horizontal scrolling.
- * GridView needs a numeric viewport height, so the body is measured first: a host that bounds the height
- * gets a virtualized viewport of that height, and an unbounded host keeps vertical scrolling for itself.
+ * GridView needs a numeric viewport height. Server rendering cannot measure the host, so it renders the rows
+ * at their own height; on the client the body is measured first so a host that bounds the height gets a
+ * virtualized viewport of that height, and an unbounded host keeps vertical scrolling for itself.
  */
 export function DataTableGrid({
   contentWidth,
@@ -39,6 +41,12 @@ export function DataTableGrid({
   testID?: string;
   viewportWidth: number;
 }) {
+  // True while rendering on the server or hydrating, where no layout can be measured yet.
+  const isServerRender = React.useSyncExternalStore(
+    subscribeNever,
+    () => false,
+    () => true,
+  );
   const [offsetX, setOffsetX] = React.useState(0);
   const [hostHeight, setHostHeight] = React.useState<number | undefined>(undefined);
   const [measuredHeights, setMeasuredHeights] =
@@ -81,7 +89,7 @@ export function DataTableGrid({
         testID={testID ? `${testID}-body` : undefined}
       >
         <NativeView style={{ ...HOST_BOUNDED, height: contentHeight, width: viewportWidth }} />
-        {hostHeight === undefined ? null : (
+        {hostHeight === undefined && !isServerRender ? null : (
           <NativeView style={OVERLAY}>
             <GridView
               contentHeight={contentHeight}
