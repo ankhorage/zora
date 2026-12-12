@@ -14,11 +14,13 @@ const DEFAULT_HEIGHT = 320;
  * through the Runtime `resolveNodeProps` host boundary; it is never read from the manifest. */
 export const Map = withZoraThemeScope(MapInner);
 
-/*** Connects manifest marker data to the maps public API and tracks the selected marker. */
+/*** Connects manifest marker data to the maps public API and tracks the selected marker.
+ *
+ * Under a passive `interactionPolicy` marker presses neither change the selection nor emit events. */
 function MapInner({
   themeId: _themeId,
   mode: _mode,
-  interactionPolicy: _interactionPolicy,
+  interactionPolicy,
   camera,
   markers = [],
   selectedMarkerId,
@@ -47,6 +49,7 @@ function MapInner({
           }))}
           style={{ width: '100%', height: '100%' }}
           onMarkerPress={({ marker }) => {
+            if (interactionPolicy === 'passive') return;
             setPressedMarkerId(marker.id);
             onMarkerPress?.({ id: marker.id });
           }}

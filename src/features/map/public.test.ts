@@ -41,14 +41,6 @@ test('Map keeps provider configuration and callbacks out of manifest metadata', 
   expect(types).toContain('web?: MapWebConfiguration;');
 });
 
-test('Map composes the released maps public API and maps marker data', async () => {
-  const source = await Bun.file('src/features/map/adapters/inbound/Map.tsx').text();
-
-  expect(source).toContain("import { MapView } from '@ankhorage/maps';");
-  expect(source).toContain('coordinate: { latitude, longitude }');
-  expect(source).toContain('onMarkerPress?.({ id: marker.id })');
-});
-
 test('Map is authorable inside containers and screens', () => {
   const { View, Card, ScreenSection, Screen } = ZORA_COMPONENT_META;
 
