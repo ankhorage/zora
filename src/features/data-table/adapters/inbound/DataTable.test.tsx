@@ -58,7 +58,22 @@ await mock.module('react-native', () => ({
       {children}
     </button>
   ),
-  ScrollView: View,
+  View,
+}));
+await mock.module('../../../grid-view/public', () => ({
+  GridView: ({
+    items,
+    renderItem,
+  }: {
+    items: readonly { id: string }[];
+    renderItem: (item: { id: string }) => React.ReactNode;
+  }) => (
+    <div>
+      {items.map((item) => (
+        <div key={item.id}>{renderItem(item)}</div>
+      ))}
+    </div>
+  ),
 }));
 await mock.module('../../../button/public', () => ({
   Button: ({ children, onPress }: { children?: React.ReactNode; onPress?: () => void }) => (

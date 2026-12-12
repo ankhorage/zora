@@ -1,7 +1,13 @@
 import type { InteractionPolicy } from '@ankhorage/surface';
 import { Show } from '@ankhorage/surface';
 import React from 'react';
-import { Linking, Pressable, ScrollView, type ViewStyle } from 'react-native';
+import {
+  type LayoutChangeEvent,
+  Linking,
+  Pressable,
+  View as NativeView,
+  type ViewStyle,
+} from 'react-native';
 
 import type {
   DataTableCellContext,
@@ -23,7 +29,12 @@ import { PopoverMenu, type PopoverMenuAction } from '../../../popover-menu/publi
 import { SkeletonList } from '../../../skeleton/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Text, type TextAlign } from '../../../typography/public';
+import type { DataTableLayout } from '../../application/resolveDataTableLayout';
+import { resolveDataTableLayout } from '../../application/resolveDataTableLayout';
+import { resolveDataTableRowHeight } from '../../application/resolveDataTableRowHeight';
+import { DATA_TABLE_ACTIONS_WIDTH, DATA_TABLE_SELECTION_WIDTH } from '../../constants/layout';
 import { resolveDataTableRowKey } from '../../utils/resolveDataTableRowKey';
+import { DataTableGrid } from './DataTableGrid';
 /***
  * Displays structured tabular data with responsive columns and optional controlled row selection.
  */
@@ -53,19 +64,21 @@ function resolveCellJustify(align: DataTableColumnAlign | undefined): ViewStyle[
   }
 }
 
-function resolveCellStyle<TRow extends object>(column: DataTableColumn<TRow>): ViewStyle {
+/*** Resolves the fixed cell box assigned to a column by the shared DataTable layout. */
+function resolveCellStyle<TRow extends object>(
+  column: DataTableColumn<TRow>,
+  layout: DataTableLayout,
+): ViewStyle {
   return {
     alignItems: resolveCellJustify(column.align),
-    flexGrow: column.width === undefined ? 1 : 0,
-    flexShrink: column.width === undefined && column.minWidth === undefined ? 1 : 0,
-    minWidth: column.minWidth,
-    width: column.width,
+    overflow: 'hidden',
+    width: layout.columns.find((candidate) => candidate.id === column.id)?.width,
   };
 }
 
-/*** Resolves the compact, fixed width reserved for the optional selection control. */
+/** Resolves the compact, fixed width reserved for the optional selection control. */
 function resolveSelectionColumnStyle(): ViewStyle {
-  return { alignItems: 'center', flexShrink: 0, width: 40 };
+  return { alignItems: 'center', flexShrink: 0, width: DATA_TABLE_SELECTION_WIDTH };
 }
 
 function resolveRowPadding(density: DataTableDensity) {
@@ -319,8 +332,10 @@ function DataTableHeader<TRow extends object>({
   interactionPolicy,
   selection,
   hasRowActions,
+  layout,
 }: Pick<DataTableProps<TRow>, 'columns' | 'density' | 'onSortChange' | 'sort'> & {
   interactionPolicy?: InteractionPolicy;
+  layout: DataTableLayout;
   selection?: {
     allVisibleSelected: boolean;
     disabled: boolean;
@@ -332,7 +347,13 @@ function DataTableHeader<TRow extends object>({
   const passive = interactionPolicy === 'passive';
 
   return (
-    <View bg="subtle" borderColor="border" borderWidth={1} radius="m">
+    <View
+      bg="subtle"
+      borderColor="border"
+      borderWidth={1}
+      radius="m"
+      style={{ width: layout.contentWidth }}
+    >
       <View direction="row" align="center">
         {selection ? (
           <View px={padding.px} py={padding.py} style={resolveSelectionColumnStyle()}>
@@ -352,7 +373,12 @@ function DataTableHeader<TRow extends object>({
             currentDirection === undefined ? '' : currentDirection === 'asc' ? ' ↑' : ' ↓';
 
           return (
-            <View key={column.id} px={padding.px} py={padding.py} style={resolveCellStyle(column)}>
+            <View
+              key={column.id}
+              px={padding.px}
+              py={padding.py}
+              style={resolveCellStyle(column, layout)}
+            >
               {sortable ? (
                 <Button
                   color="primary"
@@ -385,7 +411,7 @@ function DataTableHeader<TRow extends object>({
           );
         })}
         {hasRowActions ? (
-          <View px={padding.px} py={padding.py} style={{ minWidth: 56, width: 56 }}>
+          <View px={padding.px} py={padding.py} style={{ width: DATA_TABLE_ACTIONS_WIDTH }}>
             <Text align="right" emphasis="muted" variant="caption" weight="semiBold">
               Actions
             </Text>
@@ -396,8 +422,14 @@ function DataTableHeader<TRow extends object>({
   );
 }
 
+type DataTablePresentationProps<TRow extends object> = DataTableProps<TRow> & {
+  containerWidth: number | undefined;
+};
+
+/*** Presents rows as a virtualized table whose header, selection, actions and cells share one GridView layout. */
 function DataTableDesktop<TRow extends object>({
   columns,
+  containerWidth,
   rows,
   rowActions,
   rowId,
@@ -412,9 +444,12 @@ function DataTableDesktop<TRow extends object>({
   density,
   testID,
   interactionPolicy,
-}: DataTableProps<TRow>) {
+}: DataTablePresentationProps<TRow>) {
   const padding = resolveRowPadding(density ?? 'comfortable');
-  const rowIds = rows.map((row, rowIndex) => resolveDataTableRowKey(row, rowIndex, rowKey, rowId));
+  const rowIds = React.useMemo(
+    () => rows.map((row, rowIndex) => resolveDataTableRowKey(row, rowIndex, rowKey, rowId)),
+    [rowId, rowKey, rows],
+  );
   const controlledSelectedRowIds = selectedRowIds ?? [];
   const selectedRowIdSet = new Set(controlledSelectedRowIds);
   const selectionEnabled = selectedRowIds !== undefined;
@@ -422,6 +457,18 @@ function DataTableDesktop<TRow extends object>({
     interactionPolicy === 'passive' ||
     (onSelectedRowIdsChange === undefined && onSelectionChange === undefined);
   const hasRowActions = rows.some((row, rowIndex) => (rowActions?.(row, rowIndex).length ?? 0) > 0);
+  const layout = resolveDataTableLayout({
+    columns,
+    containerWidth,
+    hasActions: hasRowActions,
+    hasSelection: selectionEnabled,
+  });
+  const rowHeight = resolveDataTableRowHeight({
+    density: density ?? 'comfortable',
+    detailColumnCount: 0,
+    hasSelection: selectionEnabled,
+    presentation: 'table',
+  });
   const selection = selectionEnabled
     ? {
         allVisibleSelected: rowIds.every((currentRowId) => selectedRowIdSet.has(currentRowId)),
@@ -437,186 +484,39 @@ function DataTableDesktop<TRow extends object>({
       }
     : undefined;
 
-  return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-      <View style={{ width: '100%' }}>
-        <View gap="xs">
-          <DataTableHeader
-            columns={columns}
-            density={density}
-            hasRowActions={hasRowActions}
-            interactionPolicy={interactionPolicy}
-            onSortChange={onSortChange}
-            selection={selection}
-            sort={sort}
-          />
-          <View gap="xs">
-            {rows.map((row, rowIndex) => {
-              const currentRowId = resolveDataTableRowKey(row, rowIndex, rowKey, rowId);
-              const selected = selectedRowIdSet.has(currentRowId);
-              const active = activeRowId === currentRowId;
-
-              return (
-                <View
-                  bg={active ? 'subtle' : 'surface'}
-                  borderColor={active ? 'primary' : 'border'}
-                  borderWidth={1}
-                  key={currentRowId}
-                  radius="m"
-                  testID={testID ? `${testID}-row-${rowIndex}` : undefined}
-                >
-                  <View direction="row" align="center">
-                    {selectionEnabled ? (
-                      <View px={padding.px} py={padding.py} style={resolveSelectionColumnStyle()}>
-                        <Checkbox
-                          accessibilityLabel={`Select row ${currentRowId}`}
-                          checked={selected}
-                          disabled={selectionDisabled}
-                          interactionPolicy={interactionPolicy}
-                          onCheckedChange={(nextSelected) => {
-                            if (selectionDisabled) return;
-                            emitSelectionChange(
-                              resolveNextSelectedRowIds(
-                                controlledSelectedRowIds,
-                                currentRowId,
-                                nextSelected,
-                              ),
-                              onSelectedRowIdsChange,
-                              onSelectionChange,
-                            );
-                          }}
-                        />
-                      </View>
-                    ) : null}
-                    {onRowActivate ? (
-                      <Pressable
-                        accessibilityLabel={`Activate row ${currentRowId}`}
-                        accessibilityRole="button"
-                        disabled={interactionPolicy === 'passive'}
-                        onPress={() => onRowActivate({ rowId: currentRowId })}
-                        style={{ flexGrow: 1, flexShrink: 1 }}
-                      >
-                        <View direction="row">
-                          {columns.map((column) => (
-                            <View
-                              key={column.id}
-                              px={padding.px}
-                              py={padding.py}
-                              style={resolveCellStyle(column)}
-                            >
-                              {renderTableCell(column, row, rowIndex)}
-                            </View>
-                          ))}
-                        </View>
-                      </Pressable>
-                    ) : (
-                      <View direction="row">
-                        {columns.map((column) => (
-                          <View
-                            key={column.id}
-                            px={padding.px}
-                            py={padding.py}
-                            style={resolveCellStyle(column)}
-                          >
-                            {renderTableCell(column, row, rowIndex)}
-                          </View>
-                        ))}
-                      </View>
-                    )}
-                    {hasRowActions ? (
-                      <View
-                        px={padding.px}
-                        py={padding.py}
-                        style={{ alignItems: 'flex-end', minWidth: 56, width: 56 }}
-                      >
-                        {renderRowActions({ row, rowActions, rowIndex, testID, interactionPolicy })}
-                      </View>
-                    ) : null}
-                  </View>
-                </View>
-              );
-            })}
-          </View>
-        </View>
+  /** Renders one table row; GridView mounts it only while it is inside the viewport. */
+  const renderRow = (rowIndex: number): React.ReactNode => {
+    const row = rows.at(rowIndex);
+    const currentRowId = rowIds.at(rowIndex);
+    if (row === undefined || currentRowId === undefined) return null;
+    const selected = selectedRowIdSet.has(currentRowId);
+    const active = activeRowId === currentRowId;
+    const cells = columns.map((column) => (
+      <View
+        key={column.id}
+        px={padding.px}
+        py={padding.py}
+        style={resolveCellStyle(column, layout)}
+      >
+        {renderTableCell(column, row, rowIndex)}
       </View>
-    </ScrollView>
-  );
-}
+    ));
 
-function DataTableMobile<TRow extends object>({
-  columns,
-  rows,
-  rowActions,
-  rowId,
-  rowKey,
-  activeRowId,
-  selectedRowIds,
-  onSelectedRowIdsChange,
-  onSelectionChange,
-  onRowActivate,
-  testID,
-  interactionPolicy,
-}: DataTableProps<TRow>) {
-  const [primaryColumn, ...detailColumns] = columns;
-  const controlledSelectedRowIds = selectedRowIds ?? [];
-  const selectedRowIdSet = new Set(controlledSelectedRowIds);
-  const selectionEnabled = selectedRowIds !== undefined;
-  const selectionDisabled =
-    interactionPolicy === 'passive' ||
-    (onSelectedRowIdsChange === undefined && onSelectionChange === undefined);
-
-  return (
-    <View gap="s">
-      {rows.map((row, rowIndex) => {
-        const currentRowId = resolveDataTableRowKey(row, rowIndex, rowKey, rowId);
-        const active = activeRowId === currentRowId;
-        const title = primaryColumn
-          ? renderCell(primaryColumn, row, rowIndex)
-          : `Row ${rowIndex + 1}`;
-        const actions = renderRowActions({ row, rowActions, rowIndex, testID, interactionPolicy });
-        const card = (
-          <Card
-            actions={onRowActivate ? undefined : actions}
-            accessibilityLabel={onRowActivate ? `Activate row ${currentRowId}` : undefined}
-            compact
-            interactionPolicy={interactionPolicy}
-            onPress={onRowActivate ? () => onRowActivate({ rowId: currentRowId }) : undefined}
-            testID={testID ? `${testID}-card-${rowIndex}` : undefined}
-            title={title}
-            tone={active ? 'subtle' : undefined}
-          >
-            <View gap="s">
-              {detailColumns.map((column) => (
-                <View gap="xxs" key={column.id}>
-                  <Text emphasis="muted" variant="caption" weight="semiBold">
-                    {column.header}
-                  </Text>
-                  {column.renderCell || column.cell ? (
-                    renderCell(column, row, rowIndex)
-                  ) : (
-                    <Text variant="bodySmall">
-                      {renderDefaultCell(resolveAccessorValue(row, column))}
-                    </Text>
-                  )}
-                </View>
-              ))}
-            </View>
-          </Card>
-        );
-        return (
-          <View gap="s" key={currentRowId}>
-            {onRowActivate && actions ? (
-              <View align="flex-start" direction="row" gap="xs">
-                <View flex={1}>{card}</View>
-                {actions}
-              </View>
-            ) : (
-              card
-            )}
-            {selectionEnabled ? (
+    return (
+      <View
+        bg={active ? 'subtle' : 'surface'}
+        borderColor={active ? 'primary' : 'border'}
+        borderWidth={1}
+        radius="m"
+        style={{ height: rowHeight - 4, width: layout.contentWidth }}
+        testID={testID ? `${testID}-row-${rowIndex}` : undefined}
+      >
+        <View direction="row" align="center" style={{ height: '100%' }}>
+          {selectionEnabled ? (
+            <View px={padding.px} style={resolveSelectionColumnStyle()}>
               <Checkbox
                 accessibilityLabel={`Select row ${currentRowId}`}
-                checked={selectedRowIdSet.has(currentRowId)}
+                checked={selected}
                 disabled={selectionDisabled}
                 interactionPolicy={interactionPolicy}
                 onCheckedChange={(nextSelected) => {
@@ -628,11 +528,172 @@ function DataTableMobile<TRow extends object>({
                   );
                 }}
               />
-            ) : null}
+            </View>
+          ) : null}
+          {onRowActivate ? (
+            <Pressable
+              accessibilityLabel={`Activate row ${currentRowId}`}
+              accessibilityRole="button"
+              disabled={interactionPolicy === 'passive'}
+              onPress={() => onRowActivate({ rowId: currentRowId })}
+              style={{ alignItems: 'center', flexDirection: 'row', height: '100%' }}
+            >
+              {cells}
+            </Pressable>
+          ) : (
+            <View direction="row" align="center">
+              {cells}
+            </View>
+          )}
+          {hasRowActions ? (
+            <View
+              px={padding.px}
+              style={{ alignItems: 'flex-end', width: DATA_TABLE_ACTIONS_WIDTH }}
+            >
+              {renderRowActions({ row, rowActions, rowIndex, testID, interactionPolicy })}
+            </View>
+          ) : null}
+        </View>
+      </View>
+    );
+  };
+
+  return (
+    <DataTableGrid
+      contentWidth={layout.contentWidth}
+      header={
+        <DataTableHeader
+          columns={columns}
+          density={density}
+          hasRowActions={hasRowActions}
+          interactionPolicy={interactionPolicy}
+          layout={layout}
+          onSortChange={onSortChange}
+          selection={selection}
+          sort={sort}
+        />
+      }
+      renderRow={renderRow}
+      rowHeight={rowHeight}
+      rowIds={rowIds}
+      testID={testID}
+      viewportWidth={layout.viewportWidth}
+    />
+  );
+}
+
+/*** Presents rows as a virtualized compact list of cards positioned by the same GridView foundation. */
+function DataTableMobile<TRow extends object>({
+  columns,
+  containerWidth,
+  rows,
+  rowActions,
+  rowId,
+  rowKey,
+  activeRowId,
+  selectedRowIds,
+  onSelectedRowIdsChange,
+  onSelectionChange,
+  onRowActivate,
+  testID,
+  interactionPolicy,
+}: DataTablePresentationProps<TRow>) {
+  const [primaryColumn, ...detailColumns] = columns;
+  const rowIds = React.useMemo(
+    () => rows.map((row, rowIndex) => resolveDataTableRowKey(row, rowIndex, rowKey, rowId)),
+    [rowId, rowKey, rows],
+  );
+  const controlledSelectedRowIds = selectedRowIds ?? [];
+  const selectedRowIdSet = new Set(controlledSelectedRowIds);
+  const selectionEnabled = selectedRowIds !== undefined;
+  const selectionDisabled =
+    interactionPolicy === 'passive' ||
+    (onSelectedRowIdsChange === undefined && onSelectionChange === undefined);
+  const rowHeight = resolveDataTableRowHeight({
+    density: 'comfortable',
+    detailColumnCount: detailColumns.length,
+    hasSelection: selectionEnabled,
+    presentation: 'list',
+  });
+  const viewportWidth = containerWidth ?? 320;
+
+  /** Renders one compact-list row; GridView mounts it only while it is inside the viewport. */
+  const renderRow = (rowIndex: number): React.ReactNode => {
+    const row = rows.at(rowIndex);
+    const currentRowId = rowIds.at(rowIndex);
+    if (row === undefined || currentRowId === undefined) return null;
+    const active = activeRowId === currentRowId;
+    const title = primaryColumn ? renderCell(primaryColumn, row, rowIndex) : `Row ${rowIndex + 1}`;
+    const actions = renderRowActions({ row, rowActions, rowIndex, testID, interactionPolicy });
+    const card = (
+      <Card
+        actions={onRowActivate ? undefined : actions}
+        accessibilityLabel={onRowActivate ? `Activate row ${currentRowId}` : undefined}
+        compact
+        interactionPolicy={interactionPolicy}
+        onPress={onRowActivate ? () => onRowActivate({ rowId: currentRowId }) : undefined}
+        testID={testID ? `${testID}-card-${rowIndex}` : undefined}
+        title={title}
+        tone={active ? 'subtle' : undefined}
+      >
+        <View gap="s">
+          {detailColumns.map((column) => (
+            <View gap="xxs" key={column.id}>
+              <Text emphasis="muted" variant="caption" weight="semiBold">
+                {column.header}
+              </Text>
+              {column.renderCell || column.cell ? (
+                renderCell(column, row, rowIndex)
+              ) : (
+                <Text variant="bodySmall">
+                  {renderDefaultCell(resolveAccessorValue(row, column))}
+                </Text>
+              )}
+            </View>
+          ))}
+        </View>
+      </Card>
+    );
+
+    return (
+      <View gap="s" style={{ height: rowHeight, overflow: 'hidden', width: viewportWidth }}>
+        {onRowActivate && actions ? (
+          <View align="flex-start" direction="row" gap="xs">
+            <View flex={1}>{card}</View>
+            {actions}
           </View>
-        );
-      })}
-    </View>
+        ) : (
+          card
+        )}
+        {selectionEnabled ? (
+          <Checkbox
+            accessibilityLabel={`Select row ${currentRowId}`}
+            checked={selectedRowIdSet.has(currentRowId)}
+            disabled={selectionDisabled}
+            interactionPolicy={interactionPolicy}
+            onCheckedChange={(nextSelected) => {
+              if (selectionDisabled) return;
+              emitSelectionChange(
+                resolveNextSelectedRowIds(controlledSelectedRowIds, currentRowId, nextSelected),
+                onSelectedRowIdsChange,
+                onSelectionChange,
+              );
+            }}
+          />
+        ) : null}
+      </View>
+    );
+  };
+
+  return (
+    <DataTableGrid
+      contentWidth={viewportWidth}
+      renderRow={renderRow}
+      rowHeight={rowHeight}
+      rowIds={rowIds}
+      testID={testID}
+      viewportWidth={viewportWidth}
+    />
   );
 }
 
@@ -649,6 +710,12 @@ function DataTableInner<TRow extends object>({
   interactionPolicy,
   ...props
 }: DataTableProps<TRow>) {
+  const [containerWidth, setContainerWidth] = React.useState<number | undefined>(undefined);
+  const handleLayout = React.useCallback((event: LayoutChangeEvent) => {
+    const measured = Math.floor(event.nativeEvent.layout.width);
+    setContainerWidth((current) => (current === measured || measured <= 0 ? current : measured));
+  }, []);
+
   if (loading) {
     return <SkeletonList rows={loadingRows} variant="card" testID={testID} />;
   }
@@ -657,8 +724,9 @@ function DataTableInner<TRow extends object>({
     return <EmptyState title={emptyTitle} description={emptyDescription} />;
   }
 
-  const tableProps: DataTableProps<TRow> = {
+  const tableProps: DataTablePresentationProps<TRow> = {
     ...props,
+    containerWidth,
     density,
     emptyDescription,
     emptyTitle,
@@ -670,10 +738,10 @@ function DataTableInner<TRow extends object>({
   };
 
   return (
-    <View testID={testID}>
+    <NativeView onLayout={handleLayout} testID={testID}>
       <Show when={{ base: false, md: true }} fallback={<DataTableMobile {...tableProps} />}>
         <DataTableDesktop {...tableProps} />
       </Show>
-    </View>
+    </NativeView>
   );
 }
