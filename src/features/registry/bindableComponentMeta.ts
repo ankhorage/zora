@@ -1,8 +1,10 @@
 import type { UiComponentMetaRegistry } from '@ankhorage/contracts';
 
 import { INVERTED_POLARITY_PROP } from '../../constants/authoring';
-import { DATA_TABLE_SELECTION_BINDINGS } from '../data-table/dataTableMeta';
-import { selectMeta } from '../form/select/selectMeta';
+import {
+  DATA_TABLE_ACTIVE_ROW_ID_BINDING,
+  DATA_TABLE_SELECTION_EVENTS,
+} from '../../constants/dataTable';
 import { imageMeta } from '../image/imageMeta';
 import { readerMeta } from '../reader/meta';
 
@@ -182,8 +184,85 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     description: 'Captures one selected string value with optional searchable options.',
     directManifestNode: true,
     allowedChildren: [],
-    bindings: selectMeta.bindings,
-    events: selectMeta.events,
+    bindings: {
+      props: {
+        value: {
+          label: 'Value',
+          description: 'Current selected value.',
+          value: { type: 'string' },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
+        disabled: {
+          label: 'Disabled',
+          description: 'Whether the select is disabled.',
+          value: { type: 'boolean' },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
+        options: {
+          label: 'Options',
+          description: 'Reactive serializable options rendered by the select.',
+          value: {
+            type: 'array',
+            itemType: 'object',
+            fields: [
+              { path: '[].value', type: 'string', label: 'Value' },
+              { path: '[].label', type: 'string', label: 'Label' },
+              { path: '[].disabled', type: 'boolean', label: 'Disabled' },
+            ],
+          },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
+        searchValue: {
+          label: 'Search value',
+          description: 'Current query for the searchable option list.',
+          value: { type: 'string' },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
+        searchable: {
+          label: 'Searchable',
+          description: 'Whether the option list exposes a search control.',
+          value: { type: 'boolean' },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
+      },
+      events: {
+        valueChange: {
+          label: 'Value change',
+          description: 'Runs when the selected value changes.',
+          payload: {
+            eventType: 'select.valueChange',
+            fields: [{ path: 'value', type: 'string', label: 'Value' }],
+          },
+        },
+        searchChange: {
+          label: 'Search change',
+          description: 'Runs when the searchable option query changes.',
+          payload: {
+            eventType: 'select.searchChange',
+            fields: [{ path: 'value', type: 'string', label: 'Value' }],
+          },
+        },
+      },
+    },
+    events: {
+      valueChange: {
+        label: 'Value change',
+        eventType: 'select.valueChange',
+        description: 'Emitted when the selected value changes.',
+        payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+      },
+      searchChange: {
+        label: 'Search change',
+        eventType: 'select.searchChange',
+        description: 'Emitted when the searchable option query changes.',
+        payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+      },
+    },
     props: {
       inverted: INVERTED_POLARITY_PROP,
       value: {
@@ -325,9 +404,16 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           acceptsFallback: true,
           acceptsTransforms: true,
         },
-        ...DATA_TABLE_SELECTION_BINDINGS.props,
+        selectedRowIds: {
+          label: 'Selected row IDs',
+          description: 'Controlled stable row identities selected with the checkbox column.',
+          value: { type: 'array', itemType: 'string' },
+          acceptsFallback: true,
+          acceptsTransforms: true,
+        },
+        activeRowId: DATA_TABLE_ACTIVE_ROW_ID_BINDING,
       },
-      events: DATA_TABLE_SELECTION_BINDINGS.events,
+      events: DATA_TABLE_SELECTION_EVENTS,
     },
     props: {
       inverted: INVERTED_POLARITY_PROP,
