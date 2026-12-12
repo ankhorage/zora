@@ -19,7 +19,6 @@ describe('createZoraThemeConfig', () => {
     const themeConfig = createZoraThemeConfig({
       id: 'studio',
       name: 'Studio',
-      appCategory: 'developer_tools',
       primaryColor: '#0f766e',
       harmony: 'analogous',
     });
@@ -33,7 +32,6 @@ describe('createZoraThemeConfig', () => {
     const themeConfig = createZoraThemeConfig({
       id: 'test',
       name: 'Test',
-      appCategory: 'utilities_tools',
       primaryColor: primary,
       harmony: 'triadic',
     });
@@ -47,7 +45,6 @@ describe('createZoraThemeConfig', () => {
       createZoraThemeConfig({
         id: 'bad-theme',
         name: 'Bad Theme',
-        appCategory: 'utilities_tools',
         primaryColor: 'blue',
         harmony: 'triadic',
       }),
@@ -65,7 +62,6 @@ describe('createZoraThemeConfig', () => {
     const themeConfig = createZoraThemeConfig({
       id: 'my-theme',
       name: 'My Theme',
-      appCategory: 'games',
       primaryColor: '#7c3aed',
       harmony: 'complementary',
     });

@@ -7,7 +7,7 @@ import type {
   GeneratedThemeModeColors,
   GeneratedThemeSwatches,
 } from '@ankhorage/color-theory';
-import type { AppCategory, ThemeConfig } from '@ankhorage/contracts';
+import type { ThemeConfig } from '@ankhorage/contracts';
 import type { SurfaceTheme } from '@ankhorage/surface/theme';
 
 export type ZoraThemeId = string;
@@ -15,7 +15,6 @@ export type ZoraThemeMode = 'light' | 'dark';
 export interface ZoraTheme {
   id: ZoraThemeId;
   name: string;
-  appCategory: AppCategory;
   primaryColor: string;
   harmony: ColorHarmony;
 }
