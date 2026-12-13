@@ -2,11 +2,10 @@ import React from 'react';
 
 import type { SignUpFormProps } from '../../../../types/auth';
 import type { FormFieldConfig, FormValues } from '../../../../types/form';
-import { Button } from '../../../button/public';
-import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 
 import { AuthForm } from './AuthForm';
+import { AuthFormSignInAction } from './AuthFormSignInAction';
 
 const defaultSignUpFields = [
   {
@@ -53,20 +52,13 @@ function SignUpFormInner({
     <AuthForm
       actions={
         onSignIn ? (
-          <View direction="row" gap="s" wrap="wrap">
-            <Button
-              color="neutral"
-              disabled={disabled || loading}
-              interactionPolicy={interactionPolicy}
-              size="s"
-              variant="ghost"
-              onPress={() => {
-                void onSignIn();
-              }}
-            >
-              {signInLabel}
-            </Button>
-          </View>
+          <AuthFormSignInAction
+            disabled={disabled}
+            interactionPolicy={interactionPolicy}
+            label={signInLabel}
+            loading={loading}
+            onSignIn={onSignIn}
+          />
         ) : undefined
       }
       disabled={disabled}
