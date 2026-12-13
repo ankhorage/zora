@@ -1,4 +1,4 @@
-import { ScrollView as SurfaceScrollView } from '@ankhorage/surface';
+import { ScrollView as SurfaceScrollView } from '@ankhorage/surface/scroll-view';
 import React from 'react';
 
 import type { ScrollViewProps } from '../../../../types/layout';

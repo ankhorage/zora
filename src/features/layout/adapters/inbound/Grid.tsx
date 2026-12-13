@@ -1,4 +1,4 @@
-import { Grid as SurfaceGrid } from '@ankhorage/surface';
+import { Grid as SurfaceGrid } from '@ankhorage/surface/grid';
 import React from 'react';
 
 import type { GridProps } from '../../../../types/layout';

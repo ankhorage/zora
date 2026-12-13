@@ -1,4 +1,4 @@
-import { Pressable } from '@ankhorage/surface';
+import { Pressable } from '@ankhorage/surface/pressable';
 import React from 'react';
 
 import type { ChatListAvatar, ChatListItemProps } from '../../../../types/chat';

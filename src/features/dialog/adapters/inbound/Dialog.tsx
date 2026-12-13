@@ -1,4 +1,4 @@
-import { Modal as SurfaceModal } from '@ankhorage/surface';
+import { Modal as SurfaceModal } from '@ankhorage/surface/modal';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 

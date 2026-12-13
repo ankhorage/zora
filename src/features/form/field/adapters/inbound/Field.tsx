@@ -1,4 +1,4 @@
-import { Field as SurfaceField } from '@ankhorage/surface';
+import { Field as SurfaceField } from '@ankhorage/surface/field';
 import React from 'react';
 
 import type { FieldProps } from '../../../../../types/form';

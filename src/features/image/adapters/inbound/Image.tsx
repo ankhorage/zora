@@ -1,4 +1,4 @@
-import { Image as SurfaceImage, type SurfaceImageSource } from '@ankhorage/surface';
+import { Image as SurfaceImage, type SurfaceImageSource } from '@ankhorage/surface/image';
 import React from 'react';
 
 import type { ImageProps } from '../../../../types/image';

@@ -1,5 +1,5 @@
 import { generateColorSwatch } from '@ankhorage/color-theory';
-import { Pressable } from '@ankhorage/surface';
+import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { ColorHueScaleProps } from '../../types/color';
 import { View } from '../layout/public';

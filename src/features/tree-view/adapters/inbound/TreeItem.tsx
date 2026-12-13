@@ -1,4 +1,4 @@
-import { Pressable } from '@ankhorage/surface';
+import { Pressable } from '@ankhorage/surface/pressable';
 import type { SelectionIntent } from '@ankhorage/utility/selection';
 import React from 'react';
 import { Platform } from 'react-native';

@@ -1,4 +1,4 @@
-import { List as SurfaceList } from '@ankhorage/surface';
+import { List as SurfaceList } from '@ankhorage/surface/list';
 import React from 'react';
 
 import type {

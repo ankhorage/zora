@@ -1,4 +1,4 @@
-import { Pressable } from '@ankhorage/surface';
+import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { SelectProps } from '../../../../types/select';
 import { Button } from '../../../button/public';

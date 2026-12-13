@@ -1,4 +1,4 @@
-import { Divider as SurfaceDivider } from '@ankhorage/surface';
+import { Divider as SurfaceDivider } from '@ankhorage/surface/divider';
 import React from 'react';
 
 import type { DividerProps } from '../../../../types/layout';

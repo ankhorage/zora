@@ -9,7 +9,6 @@ const NON_RUNTIME_COMPONENT_EXPORTS = new Set([
   'ToastProvider',
   'ZoraPluginCompositionError',
 ]);
-const RUNTIME_THEME_COMPONENT_EXPORTS = ['ThemeModeToggle'] as const;
 const REGISTRY_SNAPSHOT_PREFIX = 'ZORA_REGISTRY_SNAPSHOT:';
 
 let registryEntriesPromise: Promise<readonly string[]> | undefined;
@@ -54,13 +53,19 @@ async function listRuntimeRegistryEntries(): Promise<readonly string[]> {
 }
 
 async function listPublicConcreteComponentExports(): Promise<readonly string[]> {
-  const source = await Bun.file('src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts').text();
+  const source = await Bun.file('src/features/registry/ZORA_COMPONENT_REGISTRY.ts').text();
   const registrySource = source.split('const _ZORA_COMPONENT_REGISTRY = {')[1] ?? '';
   const componentExports = Array.from(registrySource.matchAll(/^\s{2}([A-Z][A-Za-z0-9]+),$/gmu))
     .map((match) => match[1])
     .filter((name) => !NON_RUNTIME_COMPONENT_EXPORTS.has(name));
 
   return componentExports.sort();
+}
+
+/*** Converts a feature-owned public facade path into its canonical package subpath. */
+function toCanonicalComponentSubpath(featurePath: string): string {
+  if (featurePath === 'theme/mode-toggle') return './theme-mode-toggle';
+  return `./${featurePath.startsWith('form/') ? featurePath.slice('form/'.length) : featurePath}`;
 }
 
 describe('ZORA_COMPONENT_REGISTRY', () => {
@@ -86,13 +91,29 @@ describe('ZORA_COMPONENT_REGISTRY', () => {
     expect(registrySource).not.toContain('ZORA_BASE_COMPONENT_REGISTRY');
     expect(registrySource).toContain('return { ...components };');
     expect(packageJson.exports['./registry']).toEqual({
-      'react-native': './src/features/registry/runtimeRegistry.ts',
-      browser: './src/features/registry/runtimeRegistry.ts',
-      types: './dist/features/registry/runtimeRegistry.d.ts',
-      import: './dist/features/registry/runtimeRegistry.js',
-      default: './dist/features/registry/runtimeRegistry.js',
+      'react-native': './src/features/registry/createZoraComponentRegistry.ts',
+      browser: './src/features/registry/createZoraComponentRegistry.ts',
+      types: './dist/features/registry/createZoraComponentRegistry.d.ts',
+      import: './dist/features/registry/createZoraComponentRegistry.js',
+      default: './dist/features/registry/createZoraComponentRegistry.js',
     });
     expect(packageJson.exports['./reader-free']).toBeUndefined();
+  });
+
+  test('maps every public component facade to an explicit canonical subpath', async () => {
+    const packageJson = (await Bun.file('package.json').json()) as {
+      readonly exports: Readonly<Record<string, unknown>>;
+    };
+    const publicFacades = Array.from(new Bun.Glob('src/features/**/public.ts').scanSync(), (path) =>
+      path.slice('src/features/'.length, -'/public.ts'.length),
+    ).filter((path) => path !== 'registry' && path !== 'theme');
+
+    expect(packageJson.exports['./*']).toBeUndefined();
+    for (const featurePath of publicFacades) {
+      expect(Object.hasOwn(packageJson.exports, toCanonicalComponentSubpath(featurePath))).toBe(
+        true,
+      );
+    }
   });
 
   test('covers every public concrete ZORA component export supported for runtime rendering', async () => {
@@ -111,7 +132,7 @@ describe('ZORA_COMPONENT_REGISTRY', () => {
   test('keeps public authoring adapters outside the runtime catalog', async () => {
     const [authoringSource, registrySource] = await Promise.all([
       Bun.file('src/authoring.ts').text(),
-      Bun.file('src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts').text(),
+      Bun.file('src/features/registry/ZORA_COMPONENT_REGISTRY.ts').text(),
     ]);
 
     expect(authoringSource).toContain("from './features/registry/adapters/inbound/");

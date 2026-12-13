@@ -1,5 +1,5 @@
 import type { InteractionPolicy } from '@ankhorage/surface';
-import { Show } from '@ankhorage/surface';
+import { Show } from '@ankhorage/surface/show';
 import React from 'react';
 import {
   type LayoutChangeEvent,

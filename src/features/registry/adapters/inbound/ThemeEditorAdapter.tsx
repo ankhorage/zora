@@ -1,4 +1,7 @@
-import { Card, Field, Text, View } from '@ankhorage/surface/authoring-controls';
+import { Card } from '@ankhorage/surface/card';
+import { Field } from '@ankhorage/surface/field';
+import { Text } from '@ankhorage/surface/text';
+import { View } from '@ankhorage/surface/view';
 import React from 'react';
 
 import type { ThemeEditorAdapterProps } from '../../../../types/authoring-adapters';

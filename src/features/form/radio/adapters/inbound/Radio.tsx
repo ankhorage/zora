@@ -1,4 +1,4 @@
-import { Radio as SurfaceRadio } from '@ankhorage/surface';
+import { Radio as SurfaceRadio } from '@ankhorage/surface/radio';
 import React from 'react';
 
 import type { RadioProps } from '../../../../../types/radio';

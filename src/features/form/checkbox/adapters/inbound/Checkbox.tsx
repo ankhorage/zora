@@ -1,4 +1,4 @@
-import { Checkbox as SurfaceCheckbox } from '@ankhorage/surface';
+import { Checkbox as SurfaceCheckbox } from '@ankhorage/surface/checkbox';
 import React from 'react';
 
 import type { CheckboxProps } from '../../../../../types/checkbox';

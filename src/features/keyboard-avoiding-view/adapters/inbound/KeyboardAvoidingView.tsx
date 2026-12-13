@@ -1,4 +1,4 @@
-import { KeyboardAvoidingView as SurfaceKeyboardAvoidingView } from '@ankhorage/surface';
+import { KeyboardAvoidingView as SurfaceKeyboardAvoidingView } from '@ankhorage/surface/keyboard-avoiding-view';
 import React from 'react';
 
 import type { KeyboardAvoidingViewProps } from '../../../../types/keyboard-avoiding-view';

@@ -1,4 +1,4 @@
-import { Tab as SurfaceTab } from '@ankhorage/surface';
+import { Tab as SurfaceTab } from '@ankhorage/surface/tab';
 import React from 'react';
 
 import type { TabProps } from '../../../../types/tabs';

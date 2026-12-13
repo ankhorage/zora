@@ -1,4 +1,4 @@
-import { Badge as SurfaceBadge } from '@ankhorage/surface';
+import { Badge as SurfaceBadge } from '@ankhorage/surface/badge';
 import React from 'react';
 
 import type { BadgeProps } from '../../../../types/badge';

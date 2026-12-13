@@ -4,7 +4,6 @@ import type {
   TemporalReminder,
   TemporalTimedEvent,
 } from '@ankhorage/zora';
-import type { TemporalEvent as ReaderFreeTemporalEvent } from '@ankhorage/zora/reader-free';
 
 const dstTimedEvent: RootTemporalEvent = {
   id: 'zurich-dst-timed',
@@ -24,7 +23,7 @@ const dstTimedEvent: RootTemporalEvent = {
   title: 'DST-aware Sunday stand-up',
 };
 
-const allDayEvent: ReaderFreeTemporalEvent = {
+const allDayEvent: RootTemporalEvent = {
   id: 'all-day-series',
   range: { allDay: true, end: '2026-10-26', start: '2026-10-24' },
   recurrence: {
@@ -71,7 +70,7 @@ const typedAllDayEvent: TemporalAllDayEvent = allDayEvent;
 const reminder: TemporalReminder = { id: 'on-end', offset: 'PT0S', reference: 'end' };
 
 // @ts-expect-error all-day UNTIL must remain a calendar date.
-const invalidAllDayUntil: ReaderFreeTemporalEvent = {
+const invalidAllDayUntil: RootTemporalEvent = {
   id: 'invalid-all-day-until',
   range: { allDay: true, end: '2026-10-25', start: '2026-10-24' },
   recurrence: {

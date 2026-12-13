@@ -1,4 +1,4 @@
-import { IconButton as SurfaceIconButton } from '@ankhorage/surface';
+import { IconButton as SurfaceIconButton } from '@ankhorage/surface/icon-button';
 import React from 'react';
 
 import type { IconButtonProps } from '../../../../types/icon-button';

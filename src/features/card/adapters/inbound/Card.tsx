@@ -1,4 +1,4 @@
-import { Card as SurfaceCard } from '@ankhorage/surface';
+import { Card as SurfaceCard } from '@ankhorage/surface/card';
 import React from 'react';
 
 import type { CardProps } from '../../../../types/card';

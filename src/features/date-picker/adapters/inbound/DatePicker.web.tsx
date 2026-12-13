@@ -1,4 +1,4 @@
-import { Popover } from '@ankhorage/surface';
+import { Popover } from '@ankhorage/surface/popover';
 import React from 'react';
 
 import type { DatePickerProps } from '../../../../types/date-picker';

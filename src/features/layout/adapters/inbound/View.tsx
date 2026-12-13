@@ -1,4 +1,4 @@
-import { View as SurfaceView } from '@ankhorage/surface';
+import { View as SurfaceView } from '@ankhorage/surface/view';
 import React from 'react';
 
 import type { ViewProps } from '../../../../types/layout';

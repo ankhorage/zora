@@ -1,4 +1,4 @@
-import { Surface as SurfaceSurface } from '@ankhorage/surface';
+import { Surface as SurfaceSurface } from '@ankhorage/surface/surface';
 import React from 'react';
 
 import type { SurfaceProps } from '../../../../types/surface';

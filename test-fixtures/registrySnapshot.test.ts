@@ -9,7 +9,7 @@ const sourceRoot = path.resolve(import.meta.dir, '../src');
 /*** Reads the canonical runtime registry keys without importing runtime UI modules. */
 function readRegistryKeys(): readonly string[] {
   const baseSource = readFileSync(
-    path.join(sourceRoot, 'features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts'),
+    path.join(sourceRoot, 'features/registry/ZORA_COMPONENT_REGISTRY.ts'),
     'utf8',
   );
   const registryBody = baseSource.match(
@@ -18,7 +18,7 @@ function readRegistryKeys(): readonly string[] {
 
   if (!registryBody) {
     throw new Error(
-      'Could not locate _ZORA_COMPONENT_REGISTRY in src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts.',
+      'Could not locate _ZORA_COMPONENT_REGISTRY in src/features/registry/ZORA_COMPONENT_REGISTRY.ts.',
     );
   }
 

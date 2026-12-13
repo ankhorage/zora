@@ -1,4 +1,4 @@
-import { Toast as SurfaceToast } from '@ankhorage/surface';
+import { Toast as SurfaceToast } from '@ankhorage/surface/toast';
 import React from 'react';
 
 import type { ToastProps } from '../../../../types/toast';

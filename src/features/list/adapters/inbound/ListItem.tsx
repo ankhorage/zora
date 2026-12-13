@@ -1,4 +1,4 @@
-import { ListItem as SurfaceListItem } from '@ankhorage/surface';
+import { ListItem as SurfaceListItem } from '@ankhorage/surface/list-item';
 import React from 'react';
 
 import type { ListItemProps, ListItemVariant } from '../../../../types/list';
