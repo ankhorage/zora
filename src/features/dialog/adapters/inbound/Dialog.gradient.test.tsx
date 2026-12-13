@@ -14,6 +14,8 @@ Object.assign(globalThis, {
 });
 
 const portal = { root: undefined as Root | undefined };
+const modalRequests: { onRequestClose?: () => void; transparent?: boolean }[] = [];
+const backdropRequests: { onPress?: () => void }[] = [];
 
 await mock.module('@ankhorage/surface', () => ({
   GradientRendererProvider: ({ children }: React.PropsWithChildren) => children,
@@ -54,7 +56,12 @@ await mock.module('@ankhorage/surface/gradient-renderer-provider', () => ({
 }));
 
 await mock.module('@ankhorage/surface/modal', () => ({
-  Modal: ({ children }: React.PropsWithChildren) => {
+  Modal: ({
+    children,
+    onRequestClose,
+    transparent,
+  }: React.PropsWithChildren<{ onRequestClose?: () => void; transparent?: boolean }>) => {
+    modalRequests.push({ onRequestClose, transparent });
     React.useEffect(() => {
       portal.root?.render(children);
       return () => portal.root?.render(null);
@@ -79,6 +86,10 @@ await mock.module('@ankhorage/surface/view', () => ({
 
 await mock.module('react-native', () => ({
   Platform: { OS: 'web' },
+  Pressable: ({ onPress }: { onPress?: () => void }) => {
+    backdropRequests.push({ onPress });
+    return <button onClick={onPress} />;
+  },
   StyleSheet: { create: <T,>(styles: T) => styles },
   Text: ({ children }: React.PropsWithChildren) => <span>{children}</span>,
   View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
@@ -126,6 +137,60 @@ test('preserves an injected gradient renderer in detached Dialog content', async
     act(() => {
       root.unmount();
       portal.root?.unmount();
+      portal.root = undefined;
+    });
+    host.remove();
+    portalHost.remove();
+  }
+});
+
+test('preserves Dialog dismissal policy through the React Native Modal boundary', async () => {
+  const host = browser.document.createElement('div');
+  const portalHost = browser.document.createElement('div');
+  const root = createRoot(host);
+  const portalRoot = createRoot(portalHost);
+  const dismissals: string[] = [];
+  modalRequests.splice(0, modalRequests.length);
+  backdropRequests.splice(0, backdropRequests.length);
+  browser.document.body.append(host, portalHost);
+  portal.root = portalRoot;
+
+  try {
+    await act(async () => {
+      root.render(<Dialog onDismiss={() => dismissals.push('enabled')} visible />);
+      await Promise.resolve();
+    });
+    const enabledRequest = modalRequests.at(-1)?.onRequestClose;
+    enabledRequest?.();
+    expect(dismissals).toEqual(['enabled']);
+    expect(modalRequests.at(-1)?.transparent).toBe(true);
+    backdropRequests.at(-1)?.onPress?.();
+    expect(dismissals).toEqual(['enabled', 'enabled']);
+
+    await act(async () => {
+      root.render(
+        <Dialog closeOnBackdrop={false} onDismiss={() => dismissals.push('closed')} visible />,
+      );
+      await Promise.resolve();
+    });
+    const closedBackdropRequest = modalRequests.at(-1)?.onRequestClose;
+    closedBackdropRequest?.();
+    expect(dismissals).toEqual(['enabled', 'enabled', 'closed']);
+    expect(backdropRequests.at(-1)?.onPress).toBeUndefined();
+
+    await act(async () => {
+      root.render(
+        <Dialog interactionPolicy="passive" onDismiss={() => dismissals.push('passive')} visible />,
+      );
+      await Promise.resolve();
+    });
+    expect(modalRequests.at(-1)?.onRequestClose).toBeUndefined();
+    expect(backdropRequests.at(-1)?.onPress).toBeUndefined();
+    expect(dismissals).toEqual(['enabled', 'enabled', 'closed']);
+  } finally {
+    act(() => {
+      root.unmount();
+      portalRoot.unmount();
       portal.root = undefined;
     });
     host.remove();

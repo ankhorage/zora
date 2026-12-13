@@ -6,13 +6,21 @@ import { createRoot } from 'react-dom/client';
 let mobilePresentation = false;
 
 const browser = new Window();
-const globals = ['window', 'document', 'Node', 'navigator', 'IS_REACT_ACT_ENVIRONMENT'] as const;
+const globals = [
+  'window',
+  'document',
+  'Node',
+  'ShadowRoot',
+  'navigator',
+  'IS_REACT_ACT_ENVIRONMENT',
+] as const;
 const previousGlobals = globals.map(
   (key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const,
 );
 Object.assign(globalThis, {
   IS_REACT_ACT_ENVIRONMENT: true,
   Node: browser.Node,
+  ShadowRoot: browser.ShadowRoot,
   document: browser.document,
   navigator: browser.navigator,
   window: browser,
@@ -166,6 +174,11 @@ await mock.module('../../../typography/public', () => ({
   ),
 }));
 await mock.module('@ankhorage/surface', () => ({
+  Show: ({ children, fallback }: { children?: React.ReactNode; fallback?: React.ReactNode }) => (
+    <>{mobilePresentation ? fallback : children}</>
+  ),
+}));
+await mock.module('@ankhorage/surface/show', () => ({
   Show: ({ children, fallback }: { children?: React.ReactNode; fallback?: React.ReactNode }) => (
     <>{mobilePresentation ? fallback : children}</>
   ),
