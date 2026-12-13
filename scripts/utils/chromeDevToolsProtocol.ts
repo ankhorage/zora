@@ -37,7 +37,9 @@ export class ChromeDevToolsProtocol {
   }
 
   /*** Enable the common DevTools domains after a session connects. */
-  async enableAsync(methods: readonly string[] = ['Page.enable', 'Runtime.enable', 'Log.enable']): Promise<void> {
+  async enableAsync(
+    methods: readonly string[] = ['Page.enable', 'Runtime.enable', 'Log.enable'],
+  ): Promise<void> {
     await Promise.all(methods.map((method) => this.sendAsync(method)));
   }
 
@@ -96,7 +98,11 @@ export class ChromeDevToolsProtocol {
     const params = isRecord(parsed.params) ? parsed.params : {};
     if (parsed.method === 'Runtime.exceptionThrown')
       this.exceptions.push(JSON.stringify(params.exceptionDetails));
-    if (parsed.method === 'Log.entryAdded' && isRecord(params.entry) && params.entry.level === 'error')
+    if (
+      parsed.method === 'Log.entryAdded' &&
+      isRecord(params.entry) &&
+      params.entry.level === 'error'
+    )
       this.consoleErrors.push(String(params.entry.text ?? 'unknown Log error'));
   }
 }
@@ -106,40 +112,40 @@ export async function createChromeDevToolsProtocolAsync<T extends ChromeDevTools
   options: ChromeDevToolsProtocolOptions,
   createSession: (process: ReturnType<typeof Bun.spawn>, socket: WebSocket) => T,
 ): Promise<T> {
-    const process = Bun.spawn(
-      [
-        options.chromeCommand,
-        '--headless=new',
-        '--no-first-run',
-        '--no-default-browser-check',
-        '--remote-debugging-address=127.0.0.1',
-        `--remote-debugging-port=${options.debugPort}`,
-        `--user-data-dir=${options.userDataDirectory}`,
-        ...(options.additionalArguments ?? []),
-        'about:blank',
-      ],
-      { stderr: 'pipe', stdout: 'pipe' },
-    );
-    try {
-      await waitForChromeEndpointAsync(`http://127.0.0.1:${options.debugPort}/json/version`);
-      const response = await fetch(`http://127.0.0.1:${options.debugPort}/json/new?about:blank`, {
-        method: 'PUT',
-      });
-      const target = await response.json();
-      if (!response.ok || !isRecord(target) || typeof target.webSocketDebuggerUrl !== 'string')
-        throw new Error('Chrome page creation failed.');
-      const socket = new WebSocket(target.webSocketDebuggerUrl);
-      await new Promise<void>((resolve, reject) => {
-        socket.onopen = () => resolve();
-        socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
-      });
-      const session = createSession(process, socket);
-      await session.enableAsync(options.enabledMethods);
-      return session;
-    } catch (error) {
-      process.kill();
-      throw error;
-    }
+  const process = Bun.spawn(
+    [
+      options.chromeCommand,
+      '--headless=new',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--remote-debugging-address=127.0.0.1',
+      `--remote-debugging-port=${options.debugPort}`,
+      `--user-data-dir=${options.userDataDirectory}`,
+      ...(options.additionalArguments ?? []),
+      'about:blank',
+    ],
+    { stderr: 'pipe', stdout: 'pipe' },
+  );
+  try {
+    await waitForChromeEndpointAsync(`http://127.0.0.1:${options.debugPort}/json/version`);
+    const response = await fetch(`http://127.0.0.1:${options.debugPort}/json/new?about:blank`, {
+      method: 'PUT',
+    });
+    const target = await response.json();
+    if (!response.ok || !isRecord(target) || typeof target.webSocketDebuggerUrl !== 'string')
+      throw new Error('Chrome page creation failed.');
+    const socket = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise<void>((resolve, reject) => {
+      socket.onopen = () => resolve();
+      socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
+    });
+    const session = createSession(process, socket);
+    await session.enableAsync(options.enabledMethods);
+    return session;
+  } catch (error) {
+    process.kill();
+    throw error;
+  }
 }
 
 /*** Wait for Chromium's loopback DevTools endpoint to become available. */

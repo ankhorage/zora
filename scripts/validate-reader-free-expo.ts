@@ -228,7 +228,6 @@ async function readStreamAsync(
   }
 }
 
-
 function parseChromeProtocolMessage(data: unknown): ChromeProtocolMessage | null {
   const source =
     typeof data === 'string'

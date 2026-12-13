@@ -13,7 +13,10 @@ import { join, resolve } from 'node:path';
 
 import { isRecord } from '@ankhorage/utility/object';
 
-import { ChromeDevToolsProtocol, createChromeDevToolsProtocolAsync } from './utils/chromeDevToolsProtocol';
+import {
+  ChromeDevToolsProtocol,
+  createChromeDevToolsProtocolAsync,
+} from './utils/chromeDevToolsProtocol';
 
 type SpinnerMeasurement = Readonly<{
   readonly animation: string;
@@ -338,16 +341,17 @@ async function assertIndicatorVariantsAsync(
 
 /*** Drive Chromium through CDP so server-only and hydrated frames use the same real browser engine. */
 class ChromeSession extends ChromeDevToolsProtocol {
-  private constructor(
-    process: ReturnType<typeof Bun.spawn>,
-    socket: WebSocket,
-  ) {
+  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
     super(process, socket);
   }
 
   static async createAsync(port: number): Promise<ChromeSession> {
     return createChromeDevToolsProtocolAsync(
-      { chromeCommand: chromiumCommand, debugPort: port, userDataDirectory: join(temporaryRoot, `chrome-${port}`) },
+      {
+        chromeCommand: chromiumCommand,
+        debugPort: port,
+        userDataDirectory: join(temporaryRoot, `chrome-${port}`),
+      },
       (process, socket) => new ChromeSession(process, socket),
     );
   }

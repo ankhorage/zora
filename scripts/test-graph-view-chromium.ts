@@ -408,10 +408,7 @@ function isStableInteractionState(
 
 /*** Drive an isolated Chrome page through its public DevTools Protocol endpoint. */
 class ChromeSession extends ChromeDevToolsProtocol {
-  private constructor(
-    process: ReturnType<typeof Bun.spawn>,
-    socket: WebSocket,
-  ) {
+  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
     super(process, socket);
   }
 
@@ -593,7 +590,6 @@ class ChromeSession extends ChromeDevToolsProtocol {
     assert(state !== null, 'GraphView native-input acceptance fixture is unavailable.');
     return state;
   }
-
 }
 
 try {

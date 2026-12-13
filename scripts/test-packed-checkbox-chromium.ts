@@ -61,7 +61,9 @@ async function testPackedCheckboxChromiumAsync() {
   const serverUrl = `http://127.0.0.1:${server.port}`;
   try {
     for (const mode of ['light', 'dark'] as const) {
-      const preHydrationBrowser = await ChromeSession.createAsync(await allocateChromeDebugPortAsync());
+      const preHydrationBrowser = await ChromeSession.createAsync(
+        await allocateChromeDebugPortAsync(),
+      );
       try {
         await preHydrationBrowser.disableScriptExecutionAsync();
         await preHydrationBrowser.navigateAsync(`${serverUrl}?mode=${mode}`);
@@ -269,10 +271,7 @@ interface AxCheckbox {
 
 /*** Drive Chromium exclusively through the public DevTools Protocol. */
 class ChromeSession extends ChromeDevToolsProtocol {
-  private constructor(
-    process: ReturnType<typeof Bun.spawn>,
-    socket: WebSocket,
-  ) {
+  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
     super(process, socket);
   }
 
@@ -472,7 +471,6 @@ class ChromeSession extends ChromeDevToolsProtocol {
     }
     throw new Error(`Timed out waiting for checkbox state: ${JSON.stringify(last)}`);
   }
-
 }
 
 /*** Read the accessible name from one Chrome accessibility-tree node. */
@@ -499,7 +497,6 @@ function readAxBooleanProperty(node: JsonRecord, name: string): boolean | undefi
     ? property.value.value
     : undefined;
 }
-
 
 try {
   await testPackedCheckboxChromiumAsync();
