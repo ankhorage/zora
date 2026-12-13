@@ -1,4 +1,4 @@
-import { Field } from '@ankhorage/surface';
+import { Field } from '@ankhorage/surface/field';
 import type React from 'react';
 
 import { View } from '../../layout/public';

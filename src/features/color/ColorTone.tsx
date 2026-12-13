@@ -1,5 +1,6 @@
 import { type HexColor } from '@ankhorage/color-theory';
-import { Button, Pressable } from '@ankhorage/surface';
+import { Button } from '@ankhorage/surface/button';
+import { Pressable } from '@ankhorage/surface/pressable';
 import React from 'react';
 import { Circle, Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 

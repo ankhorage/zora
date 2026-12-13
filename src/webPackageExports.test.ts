@@ -61,8 +61,8 @@ test('publishes every generated web-only artifact through the web package facade
   expect(facade).not.toContain('@ankhorage/surface');
 });
 
-/** Verifies that web artifacts keep component entrypoints while sharing Surface's provider contract. */
-test('preserves canonical Surface component entrypoints and its shared web contract', async () => {
+/** Verifies that web artifacts preserve individual Surface entrypoints and root hook identity. */
+test('preserves canonical Surface entrypoints with only the root hook web boundary', async () => {
   const files = [
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.js').scan())),
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.d.ts').scan())),
@@ -94,25 +94,16 @@ test('preserves canonical Surface component entrypoints and its shared web contr
   ).toBe(false);
 });
 
-test('rewrites shared Surface boundaries while preserving component entrypoints', () => {
+test('rewrites only the root Surface hook boundary', () => {
   const declarations = [
-    "export { Button } from '@ankhorage/surface';",
+    "export { useTheme } from '@ankhorage/surface';",
     "export { Button } from '@ankhorage/surface/button';",
-    "export { View } from '@ankhorage/surface/view';",
     'export type { Theme } from "@ankhorage/surface/theme";',
-    "export { SelectionDecoration } from '@ankhorage/surface/selection-decoration';",
-    "export { SelectionDecoration } from '@ankhorage/surface/authoring-controls';",
-    "export { View } from '@ankhorage/surface/web';",
-    "export { Another } from '@ankhorage/surface-other';",
+    "export { BottomSheetProvider } from '@ankhorage/surface/bottom-sheet';",
   ];
 
   expect(rewriteSurfaceWebSpecifiers(declarations.join('\n'))).toBe(
-    [
-      "export { Button } from '@ankhorage/surface/web';",
-      ...declarations.slice(1, 3),
-      'export type { Theme } from "@ankhorage/surface/web";',
-      ...declarations.slice(4),
-    ].join('\n'),
+    ["export { useTheme } from '@ankhorage/surface/web';", ...declarations.slice(1)].join('\n'),
   );
 });
 

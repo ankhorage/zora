@@ -1,4 +1,4 @@
-import { Pressable as SurfacePressable } from '@ankhorage/surface';
+import { Pressable as SurfacePressable } from '@ankhorage/surface/pressable';
 import React from 'react';
 
 import type { PressableProps } from '../../../../types/pressable';

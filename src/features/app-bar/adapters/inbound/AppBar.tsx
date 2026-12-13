@@ -1,4 +1,5 @@
-import { AppBar as SurfaceAppBar, type ButtonIconSpec } from '@ankhorage/surface';
+import type { ButtonIconSpec } from '@ankhorage/surface';
+import { AppBar as SurfaceAppBar } from '@ankhorage/surface/app-bar';
 import React from 'react';
 
 import type { AppBarMode, AppBarOverflowMenu, AppBarProps } from '../../../../types/app-bar';

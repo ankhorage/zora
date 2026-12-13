@@ -1,4 +1,4 @@
-import { Accordion as SurfaceAccordion } from '@ankhorage/surface';
+import { Accordion as SurfaceAccordion } from '@ankhorage/surface/accordion';
 import React from 'react';
 
 import type {

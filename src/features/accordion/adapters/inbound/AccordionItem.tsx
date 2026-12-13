@@ -1,8 +1,6 @@
-import {
-  AccordionContent as SurfaceAccordionContent,
-  AccordionItem as SurfaceAccordionItem,
-  AccordionTrigger as SurfaceAccordionTrigger,
-} from '@ankhorage/surface';
+import { AccordionContent as SurfaceAccordionContent } from '@ankhorage/surface/accordion-content';
+import { AccordionItem as SurfaceAccordionItem } from '@ankhorage/surface/accordion-item';
+import { AccordionTrigger as SurfaceAccordionTrigger } from '@ankhorage/surface/accordion-trigger';
 import React from 'react';
 import type { ViewStyle } from 'react-native';
 

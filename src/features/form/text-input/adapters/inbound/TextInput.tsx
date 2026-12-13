@@ -1,4 +1,5 @@
-import { Icon as SurfaceIcon, TextInput as SurfaceTextInput } from '@ankhorage/surface';
+import { Icon as SurfaceIcon } from '@ankhorage/surface/icon';
+import { TextInput as SurfaceTextInput } from '@ankhorage/surface/text-input';
 import React from 'react';
 
 import type { TextInputProps } from '../../../../../types/text-input';

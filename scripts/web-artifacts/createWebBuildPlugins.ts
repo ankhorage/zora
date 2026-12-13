@@ -11,30 +11,19 @@ const safeAreaEntry = join(safeAreaPackageRoot, safeAreaPackage.module ?? 'lib/m
 const svgWebEntry = require.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js');
 const svgWebElements = require.resolve('react-native-svg/lib/module/elements.web.js');
 const SURFACE_AUTHORING_CONTROLS_SPECIFIER = '@ankhorage/surface/authoring-controls';
+const SURFACE_ROOT_SPECIFIER = '@ankhorage/surface';
 const SURFACE_WEB_SPECIFIER = '@ankhorage/surface/web';
-const SURFACE_WEB_IMPORTS = [
-  '@ankhorage/surface',
-  '@ankhorage/surface/bottom-sheet',
-  '@ankhorage/surface/color',
-  '@ankhorage/surface/theme',
-];
 
-/*** Resolve Surface's shared browser boundaries to its provider-owning web contract. */
-function resolveSurfaceWebSpecifier(specifier: string): string | undefined {
-  return specifier === SURFACE_WEB_SPECIFIER || SURFACE_WEB_IMPORTS.includes(specifier)
-    ? SURFACE_WEB_SPECIFIER
-    : undefined;
+/*** Resolve the root-only shared hook boundary to Surface's published browser contract. */
+function resolveSurfaceWebSpecifier(specifier: string): string {
+  return specifier === SURFACE_ROOT_SPECIFIER ? SURFACE_WEB_SPECIFIER : specifier;
 }
 
-/*** Rewrite only Surface's shared browser boundaries without changing component entrypoints. */
+/*** Rewrite only the root Surface hook boundary, retaining individual public entrypoints. */
 export function rewriteSurfaceWebSpecifiers(source: string): string {
-  return SURFACE_WEB_IMPORTS.reduce(
-    (declaration, specifier) =>
-      declaration
-        .replaceAll(`'${specifier}'`, `'${SURFACE_WEB_SPECIFIER}'`)
-        .replaceAll(`"${specifier}"`, `"${SURFACE_WEB_SPECIFIER}"`),
-    source,
-  );
+  return source
+    .replaceAll(`'${SURFACE_ROOT_SPECIFIER}'`, `'${SURFACE_WEB_SPECIFIER}'`)
+    .replaceAll(`"${SURFACE_ROOT_SPECIFIER}"`, `"${SURFACE_WEB_SPECIFIER}"`);
 }
 
 /*** Create portable resolution plugins for standalone React Native Web artifacts. */
@@ -48,7 +37,7 @@ export function createWebBuildPlugins() {
   ];
 }
 
-/*** Keep browser artifacts on Surface's published public contracts without source-module rewrites. */
+/*** Keep browser artifacts on Surface's published entrypoints without source-module rewrites. */
 function createSurfaceWebBoundaryPlugin() {
   return {
     name: 'zora-surface-web-boundary',
@@ -61,8 +50,7 @@ function createSurfaceWebBoundaryPlugin() {
         if (args.path === SURFACE_AUTHORING_CONTROLS_SPECIFIER) {
           return { external: true, path: SURFACE_AUTHORING_CONTROLS_SPECIFIER };
         }
-        const path = resolveSurfaceWebSpecifier(args.path);
-        return { external: true, path: path ?? args.path };
+        return { external: true, path: resolveSurfaceWebSpecifier(args.path) };
       });
     },
   };

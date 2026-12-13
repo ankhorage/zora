@@ -1,5 +1,5 @@
-import { ToastProvider as SurfaceToastProvider } from '@ankhorage/surface';
 import { BottomSheetProvider } from '@ankhorage/surface/bottom-sheet';
+import { ToastProvider as SurfaceToastProvider } from '@ankhorage/surface/toast-provider';
 
 import type { ZoraRuntimeCapabilitiesProps } from '../../../types/provider';
 

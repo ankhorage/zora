@@ -4,7 +4,7 @@ import {
   generateHarmonyRoleColors,
   type HexColor,
 } from '@ankhorage/color-theory';
-import { Pressable } from '@ankhorage/surface';
+import { Pressable } from '@ankhorage/surface/pressable';
 import React from 'react';
 import { View as NativeView } from 'react-native';
 
