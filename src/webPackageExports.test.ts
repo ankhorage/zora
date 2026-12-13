@@ -61,8 +61,8 @@ test('publishes every generated web-only artifact through the web package facade
   expect(facade).not.toContain('@ankhorage/surface');
 });
 
-/** Verifies that every emitted web artifact consumes only published browser runtime contracts. */
-test('routes generated web artifacts through the published Surface web contract', async () => {
+/** Verifies that every emitted web artifact shares Surface's published browser runtime contract. */
+test('routes generated web artifacts through the shared Surface web contract', async () => {
   const files = [
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.js').scan())),
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.d.ts').scan())),
@@ -81,23 +81,36 @@ test('routes generated web artifacts through the published Surface web contract'
   expect(artifacts.some(({ source }) => /from\s+['"]react-native-web['"]/u.test(source))).toBe(
     true,
   );
+  expect(
+    artifacts.some(({ source }) => /from\s+['"]@ankhorage\/surface\/web['"]/u.test(source)),
+  ).toBe(true);
+  expect(
+    artifacts.some(({ source }) =>
+      source.includes('useResponsiveRuntime must be used within a ResponsiveProvider'),
+    ),
+  ).toBe(false);
 });
 
-test('rewrites complete Surface specifiers without changing existing web or unrelated imports', () => {
+test('rewrites every Surface specifier while preserving authoring controls and unrelated imports', () => {
   const declarations = [
     "export { Button } from '@ankhorage/surface';",
+    "export { Button } from '@ankhorage/surface/button';",
+    "export { View } from '@ankhorage/surface/view';",
     'export type { Theme } from "@ankhorage/surface/theme";',
+    "export { SelectionDecoration } from '@ankhorage/surface/selection-decoration';",
     "export { SelectionDecoration } from '@ankhorage/surface/authoring-controls';",
     "export { View } from '@ankhorage/surface/web';",
-    "export { Other } from '@ankhorage/surface/theme/other';",
     "export { Another } from '@ankhorage/surface-other';",
   ];
 
   expect(rewriteSurfaceWebSpecifiers(declarations.join('\n'))).toBe(
     [
       "export { Button } from '@ankhorage/surface/web';",
+      "export { Button } from '@ankhorage/surface/web';",
+      "export { View } from '@ankhorage/surface/web';",
       'export type { Theme } from "@ankhorage/surface/web";',
-      ...declarations.slice(2),
+      "export { SelectionDecoration } from '@ankhorage/surface/authoring-controls';",
+      ...declarations.slice(5),
     ].join('\n'),
   );
 });

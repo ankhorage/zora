@@ -11,29 +11,31 @@ const safeAreaEntry = join(safeAreaPackageRoot, safeAreaPackage.module ?? 'lib/m
 const svgWebEntry = require.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js');
 const svgWebElements = require.resolve('react-native-svg/lib/module/elements.web.js');
 const SURFACE_AUTHORING_CONTROLS_SPECIFIER = '@ankhorage/surface/authoring-controls';
+const SURFACE_SELECTION_DECORATION_SPECIFIER = '@ankhorage/surface/selection-decoration';
 const SURFACE_WEB_SPECIFIER = '@ankhorage/surface/web';
-const SURFACE_WEB_IMPORTS = [
-  '@ankhorage/surface',
-  '@ankhorage/surface/bottom-sheet',
-  '@ankhorage/surface/color',
-  '@ankhorage/surface/theme',
-];
 
-/*** Resolve Surface's root and browser-adjacent public boundaries to its single web contract. */
+/*** Resolve every Surface browser boundary to a published contract sharing Surface's provider state. */
 function resolveSurfaceWebSpecifier(specifier: string): string | undefined {
-  return specifier === SURFACE_WEB_SPECIFIER || SURFACE_WEB_IMPORTS.includes(specifier)
+  if (specifier === SURFACE_SELECTION_DECORATION_SPECIFIER) {
+    return SURFACE_AUTHORING_CONTROLS_SPECIFIER;
+  }
+  return specifier === '@ankhorage/surface' || specifier.startsWith('@ankhorage/surface/')
     ? SURFACE_WEB_SPECIFIER
     : undefined;
 }
 
-/*** Rewrite only the declared Surface browser boundaries without affecting unrelated package imports. */
+/*** Rewrite every Surface declaration boundary to its provider-sharing browser contract. */
 export function rewriteSurfaceWebSpecifiers(source: string): string {
-  return SURFACE_WEB_IMPORTS.reduce(
-    (declaration, specifier) =>
-      declaration
-        .replaceAll(`'${specifier}'`, `'${SURFACE_WEB_SPECIFIER}'`)
-        .replaceAll(`"${specifier}"`, `"${SURFACE_WEB_SPECIFIER}"`),
-    source,
+  return source.replaceAll(
+    /(['"])@ankhorage\/surface(?<subpath>\/[^'"]+)?\1/gu,
+    (specifier, quote: string, subpath: string | undefined) =>
+      subpath === '/authoring-controls'
+        ? specifier
+        : `${quote}${
+            subpath === '/selection-decoration'
+              ? SURFACE_AUTHORING_CONTROLS_SPECIFIER
+              : SURFACE_WEB_SPECIFIER
+          }${quote}`,
   );
 }
 
@@ -48,7 +50,7 @@ export function createWebBuildPlugins() {
   ];
 }
 
-/*** Keep browser artifacts on Surface's published web contracts without source-module rewrites. */
+/*** Keep browser artifacts on Surface's published public contracts without source-module rewrites. */
 function createSurfaceWebBoundaryPlugin() {
   return {
     name: 'zora-surface-web-boundary',
@@ -62,7 +64,7 @@ function createSurfaceWebBoundaryPlugin() {
           return { external: true, path: SURFACE_AUTHORING_CONTROLS_SPECIFIER };
         }
         const path = resolveSurfaceWebSpecifier(args.path);
-        return path === undefined ? undefined : { path, external: true };
+        return { external: true, path: path ?? args.path };
       });
     },
   };
