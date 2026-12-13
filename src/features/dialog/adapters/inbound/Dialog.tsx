@@ -25,7 +25,7 @@ function DialogInner({
   footer,
   width = 'default',
   onDismiss,
-  interactionPolicy,
+  interactionPolicy: _interactionPolicy,
   ...props
 }: DialogProps) {
   const hasHeader = title !== undefined || description !== undefined;
@@ -51,7 +51,7 @@ function DialogInner({
   );
 
   return (
-    <SurfaceModal {...props} onDismiss={stableOnDismiss} interactionPolicy={interactionPolicy}>
+    <SurfaceModal {...props} onDismiss={stableOnDismiss}>
       {gradientRenderer ? (
         <GradientRendererProvider renderer={gradientRenderer}>{content}</GradientRendererProvider>
       ) : (

@@ -3,6 +3,23 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 await mock.module('@ankhorage/surface', () => ({
+  Grid: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+  ScrollView: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+  ThemeScope: ({ children }: React.PropsWithChildren) => children,
+  View: ({ children, direction }: React.PropsWithChildren<{ direction?: string }>) => (
+    <div data-direction={direction}>{children}</div>
+  ),
+  useTheme: () => ({
+    colors: {},
+    config: {},
+    radii: {},
+    shadows: {},
+    spacing: {},
+    typography: { headings: {}, sizes: {}, weights: {} },
+  }),
+}));
+
+await mock.module('@ankhorage/surface/button', () => ({
   Button: ({
     children,
     leadingIcon,
@@ -12,7 +29,9 @@ await mock.module('@ankhorage/surface', () => ({
       {children}
     </button>
   ),
-  Divider: ({ orientation }: { orientation?: string }) => <hr data-orientation={orientation} />,
+}));
+
+await mock.module('@ankhorage/surface/icon-button', () => ({
   IconButton: ({
     accessibilityLabel,
     icon,
@@ -29,20 +48,16 @@ await mock.module('@ankhorage/surface', () => ({
       data-policy={interactionPolicy}
     />
   ),
-  Grid: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
-  ScrollView: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
-  ThemeScope: ({ children }: React.PropsWithChildren) => children,
+}));
+
+await mock.module('@ankhorage/surface/divider', () => ({
+  Divider: ({ orientation }: { orientation?: string }) => <hr data-orientation={orientation} />,
+}));
+
+await mock.module('@ankhorage/surface/view', () => ({
   View: ({ children, direction }: React.PropsWithChildren<{ direction?: string }>) => (
     <div data-direction={direction}>{children}</div>
   ),
-  useTheme: () => ({
-    colors: {},
-    config: {},
-    radii: {},
-    shadows: {},
-    spacing: {},
-    typography: { headings: {}, sizes: {}, weights: {} },
-  }),
 }));
 
 await mock.module('react-native', () => ({

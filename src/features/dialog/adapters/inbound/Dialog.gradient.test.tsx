@@ -49,6 +49,34 @@ await mock.module('@ankhorage/surface', () => ({
   }),
 }));
 
+await mock.module('@ankhorage/surface/gradient-renderer-provider', () => ({
+  GradientRendererProvider: ({ children }: React.PropsWithChildren) => children,
+}));
+
+await mock.module('@ankhorage/surface/modal', () => ({
+  Modal: ({ children }: React.PropsWithChildren) => {
+    React.useEffect(() => {
+      portal.root?.render(children);
+      return () => portal.root?.render(null);
+    }, [children]);
+    return null;
+  },
+}));
+
+await mock.module('@ankhorage/surface/popover', () => ({
+  Popover: ({ children }: React.PropsWithChildren) => {
+    React.useEffect(() => {
+      portal.root?.render(children);
+      return () => portal.root?.render(null);
+    }, [children]);
+    return null;
+  },
+}));
+
+await mock.module('@ankhorage/surface/view', () => ({
+  View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+}));
+
 await mock.module('react-native', () => ({
   Platform: { OS: 'web' },
   StyleSheet: { create: <T,>(styles: T) => styles },

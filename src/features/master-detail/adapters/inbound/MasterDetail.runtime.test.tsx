@@ -50,6 +50,58 @@ await mock.module('@ankhorage/surface', () => ({
   useBreakpoint: () => runtimeEnvironment.breakpoint,
 }));
 
+await mock.module('@ankhorage/surface/divider', () => ({
+  Divider: () => <hr />,
+}));
+
+await mock.module('@ankhorage/surface/grid', () => ({
+  Grid: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+}));
+
+await mock.module('@ankhorage/surface/scroll-view', () => ({
+  ScrollView: ({
+    children,
+    flex,
+    minHeight,
+    testID,
+  }: React.PropsWithChildren<{
+    readonly flex?: number;
+    readonly minHeight?: number;
+    readonly testID?: string;
+  }>) => (
+    <div data-flex={flex} data-min-height={minHeight} data-scroll={testID}>
+      {children}
+    </div>
+  ),
+}));
+
+await mock.module('@ankhorage/surface/view', () => ({
+  View: ({
+    children,
+    flex,
+    minHeight,
+    minWidth,
+    selectionDecoration,
+    testID,
+  }: React.PropsWithChildren<{
+    readonly flex?: number;
+    readonly minHeight?: number;
+    readonly minWidth?: number;
+    readonly selectionDecoration?: { readonly selected: boolean };
+    readonly testID?: string;
+  }>) => (
+    <div
+      data-flex={flex}
+      data-min-height={minHeight}
+      data-min-width={minWidth}
+      data-selection={selectionDecoration?.selected ? 'selected' : undefined}
+      data-view={testID}
+    >
+      {children}
+    </div>
+  ),
+}));
+
 await mock.module('react-native', () => ({
   Platform: { OS: 'web' },
   StyleSheet: { create: <T,>(styles: T) => styles },
