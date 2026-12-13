@@ -1,5 +1,11 @@
 # Changelog
 
+## 31.2.1
+
+### Patch Changes
+
+- 9d5010d: Update dependencies: `@ankhorage/runtime`.
+
 ## 31.2.0
 
 ### Minor Changes
