@@ -1,6 +1,6 @@
 // Managed by @ankhorage/devtools.
 {
-  "extends": "./tsconfig.base.json",
+  "extends": ["./tsconfig.base.json", "./tsconfig.source.json"],
   "compilerOptions": {
     "jsx": "react-native",
     "outDir": "dist",

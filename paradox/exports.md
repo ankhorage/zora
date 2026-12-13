@@ -991,9 +991,9 @@ Surface's accessible-name contract: empty children require an explicit `accessib
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:31:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:35:14`
 
-Renders controlled month, week, and day Calendar views through GridView and TimeGrid.
+Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
 ## CalendarDensity
 

@@ -2,7 +2,7 @@ import type { ZoraBaseProps } from './base';
 import type { TemporalDate, TemporalEvent, TemporalTimeZone } from './temporal';
 
 export type CalendarDensity = 'regular' | 'compact';
-export type CalendarView = 'day' | 'month' | 'week';
+export type CalendarView = 'agenda' | 'day' | 'month' | 'week';
 export type CalendarWeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 /** Serializable payload for a controlled Calendar date. */

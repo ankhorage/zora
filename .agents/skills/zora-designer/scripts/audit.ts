@@ -1,7 +1,10 @@
 #!/usr/bin/env bun
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+
+import { assertRecord } from './utils/assertRecord.ts';
+import { isRecord } from './utils/isRecord.ts';
+import { runSkillCli } from './utils/runSkillCli.ts';
 
 const RUBRIC_URL = new URL('../assets/audit-rubric.json', import.meta.url);
 const HUMAN_SECTIONS = [
@@ -25,7 +28,7 @@ interface AuditRubric {
   confidenceFactors: Record<string, number>;
   releaseGates: ReleaseGateDefinition[];
   rules: RuleDefinition[];
-  statusFactors: Record<string, number | null>;
+  statusFactors: Record<string, null | number>;
 }
 
 interface RuleDefinition {
@@ -55,27 +58,27 @@ interface EvidenceItem extends Record<string, unknown> {
 
 interface CriterionResult {
   applicable: boolean;
-  confidenceFactor: number | null;
+  confidenceFactor: null | number;
   essentialEvidenceIds: string[];
   evidenceIds: string[];
   id: string;
   reason: string;
   status: string;
-  statusFactor: number | null;
+  statusFactor: null | number;
 }
 
 interface RuleResult {
   applicableCount: number;
   assessedCount: number;
   assessedWeight: number;
-  assessmentFraction: number | null;
-  confidence: { label: string | null; value: number | null };
+  assessmentFraction: null | number;
+  confidence: { label: null | string; value: null | number };
   criteria: CriterionResult[];
   earnedWeight: number;
   name: string;
   rule: string;
   status: string;
-  statusFactor: number | null;
+  statusFactor: null | number;
   weight: number;
 }
 
@@ -116,11 +119,11 @@ interface Finding extends Record<string, unknown> {
 interface AuditTotals {
   applicableWeight: number;
   assessedWeight: number;
-  confidence: number | null;
+  confidence: null | number;
+  coverage: null | number;
   earnedWeight: number;
-  possibleRange: { lower: number | null; upper: number | null };
-  score: number | null;
-  coverage: number | null;
+  possibleRange: { lower: null | number; upper: null | number };
+  score: null | number;
 }
 
 /*** Load the single canonical audit rubric and verify its invariant total weight. */
@@ -158,37 +161,37 @@ export async function calculateAudit(input: unknown) {
   );
 
   return {
-    status: totals.assessedWeight === totals.applicableWeight ? 'complete' : 'partial',
-    score: totals.score,
-    coverage: totals.coverage,
-    coverageLabel: labelCoverage(totals.coverage),
-    provisional: totals.coverage !== null && totals.coverage < 60,
     applicableWeight: totals.applicableWeight,
     assessedWeight: roundDecimal(totals.assessedWeight, 4),
-    earnedWeight: roundDecimal(totals.earnedWeight, 4),
-    rounding: 'half-up',
     confidence: {
-      value: totals.confidence === null ? null : roundDecimal(totals.confidence, 4),
       label: labelConfidence(totals.confidence),
+      value: totals.confidence === null ? null : roundDecimal(totals.confidence, 4),
     },
-    possibleRange: totals.possibleRange,
-    releaseGate,
-    releaseGateCriteria,
-    ruleResults,
+    coverage: totals.coverage,
+    coverageLabel: labelCoverage(totals.coverage),
+    earnedWeight: roundDecimal(totals.earnedWeight, 4),
     findings,
-    risks: Array.isArray(input.risks) ? input.risks.map(normalizeRisk) : [],
-    passedRules: ruleResults
-      .filter((rule) => rule.assessmentFraction === 1 && rule.status === 'pass')
-      .map((rule) => rule.rule),
     notAssessable: ruleResults.flatMap((rule) =>
       rule.criteria
         .filter((criterion) => criterion.applicable && criterion.status === 'not-assessable')
         .map((criterion) => ({
-          rule: rule.rule,
           criterionId: criterion.id,
           missingEvidence: criterion.reason,
+          rule: rule.rule,
         })),
     ),
+    passedRules: ruleResults
+      .filter((rule) => rule.assessmentFraction === 1 && rule.status === 'pass')
+      .map((rule) => rule.rule),
+    possibleRange: totals.possibleRange,
+    provisional: totals.coverage !== null && totals.coverage < 60,
+    releaseGate,
+    releaseGateCriteria,
+    risks: Array.isArray(input.risks) ? input.risks.map(normalizeRisk) : [],
+    rounding: 'half-up',
+    ruleResults,
+    score: totals.score,
+    status: totals.assessedWeight === totals.applicableWeight ? 'complete' : 'partial',
   };
 }
 
@@ -197,49 +200,49 @@ export function serializeArtifact(input: unknown, audit: unknown) {
   assertRecord(input, 'Artifact input');
   const documentKind = input.documentKind === 'audit' ? 'audit' : 'configuration';
   const frontmatter = {
-    schema: 'zora-designer/v1',
-    documentKind,
-    status: input.status ?? (documentKind === 'audit' ? 'audited' : 'draft'),
-    language: input.language ?? 'en',
-    source: input.source ?? { mode: documentKind, inputs: [], evidence: [] },
-    config: input.config ?? {},
-    derivation: input.derivation ?? {
-      provenance: [],
-      diagnostics: [],
-      assumptions: [],
-      unsupported: [],
-      ownerRuntimeDrift: [],
-    },
-    tokens: input.tokens ?? {},
-    components: input.components ?? { stateRequirements: [], recipeDecisions: {} },
-    screens: input.screens ?? [],
-    assets: input.assets ?? { bundlePath: null, status: 'not-run', entries: [] },
-    validation: input.validation ?? {
-      scope: documentKind === 'audit' ? 'audit' : 'configuration',
-      status: 'not-run',
-      gates: [],
-      applicationGate: 'not-assessable',
-      ownerRuntimeDrift: [],
-      blockers: [],
-    },
+    assets: input.assets ?? { bundlePath: null, entries: [], status: 'not-run' },
     audit: audit ?? {
-      status: 'not-run',
-      score: null,
-      coverage: null,
       applicableWeight: null,
       assessedWeight: null,
-      rounding: 'half-up',
-      confidence: { value: null, label: null },
+      confidence: { label: null, value: null },
+      coverage: null,
+      findings: [],
+      notAssessable: [],
+      passedRules: [],
       possibleRange: { lower: null, upper: null },
       releaseGate: 'not-assessable',
       releaseGateCriteria: [],
-      ruleResults: [],
-      findings: [],
       risks: [],
-      passedRules: [],
-      notAssessable: [],
+      rounding: 'half-up',
+      ruleResults: [],
+      score: null,
+      status: 'not-run',
     },
+    components: input.components ?? { recipeDecisions: {}, stateRequirements: [] },
+    config: input.config ?? {},
+    derivation: input.derivation ?? {
+      assumptions: [],
+      diagnostics: [],
+      ownerRuntimeDrift: [],
+      provenance: [],
+      unsupported: [],
+    },
+    documentKind,
+    language: input.language ?? 'en',
     openDecisions: input.openDecisions ?? [],
+    schema: 'zora-designer/v1',
+    screens: input.screens ?? [],
+    source: input.source ?? { evidence: [], inputs: [], mode: documentKind },
+    status: input.status ?? (documentKind === 'audit' ? 'audited' : 'draft'),
+    tokens: input.tokens ?? {},
+    validation: input.validation ?? {
+      applicationGate: 'not-assessable',
+      blockers: [],
+      gates: [],
+      ownerRuntimeDrift: [],
+      scope: documentKind === 'audit' ? 'audit' : 'configuration',
+      status: 'not-run',
+    },
   };
   const summaries = isRecord(input.summarySections) ? input.summarySections : {};
   const report = HUMAN_SECTIONS.map((section) => {
@@ -255,7 +258,7 @@ function calculateRule(
   rule: RuleDefinition,
   rawAssessments: unknown,
   evidenceById: Map<string, EvidenceItem>,
-  statusFactors: Record<string, number | null>,
+  statusFactors: Record<string, null | number>,
 ): RuleResult {
   const assessmentRecord = isRecord(rawAssessments) ? rawAssessments : {};
   const criteria = rule.criteria.map((criterionId) =>
@@ -285,21 +288,21 @@ function calculateRule(
       : assessed.reduce((sum, criterion) => sum + criterion.confidenceFactor, 0) / assessedCount;
 
   return {
-    rule: rule.id,
-    name: rule.name,
-    weight: rule.weight,
-    status: labelRuleStatus(criteria, statusFactor, applicableCount),
-    statusFactor: statusFactor === null ? null : roundDecimal(statusFactor, 4),
     applicableCount,
     assessedCount,
+    assessedWeight: roundDecimal(assessedWeight, 4),
     assessmentFraction: assessmentFraction === null ? null : roundDecimal(assessmentFraction, 4),
     confidence: {
-      value: confidenceValue === null ? null : roundDecimal(confidenceValue, 4),
       label: labelConfidence(confidenceValue),
+      value: confidenceValue === null ? null : roundDecimal(confidenceValue, 4),
     },
-    assessedWeight: roundDecimal(assessedWeight, 4),
-    earnedWeight: roundDecimal(earnedWeight, 4),
     criteria,
+    earnedWeight: roundDecimal(earnedWeight, 4),
+    name: rule.name,
+    rule: rule.id,
+    status: labelRuleStatus(criteria, statusFactor, applicableCount),
+    statusFactor: statusFactor === null ? null : roundDecimal(statusFactor, 4),
+    weight: rule.weight,
   };
 }
 
@@ -308,7 +311,7 @@ function normalizeCriterion(
   criterionId: string,
   rawAssessment: unknown,
   evidenceById: Map<string, EvidenceItem>,
-  statusFactors: Record<string, number | null>,
+  statusFactors: Record<string, null | number>,
 ): CriterionResult {
   const assessment = isRecord(rawAssessment) ? rawAssessment : {};
   const applicable = assessment.applicable !== false;
@@ -346,19 +349,19 @@ function normalizeCriterion(
           ),
         );
   return {
-    id: criterionId,
     applicable,
-    status,
-    statusFactor,
-    evidenceIds,
-    essentialEvidenceIds,
     confidenceFactor,
+    essentialEvidenceIds,
+    evidenceIds,
+    id: criterionId,
     reason:
       typeof assessment.reason === 'string' && assessment.reason !== ''
         ? assessment.reason
         : status === 'not-assessable'
           ? 'Required evidence was not supplied.'
           : '',
+    status,
+    statusFactor,
   };
 }
 
@@ -387,22 +390,22 @@ function calculateTotals(ruleResults: RuleResult[]): AuditTotals {
     return {
       applicableWeight: 0,
       assessedWeight: 0,
-      earnedWeight: 0,
-      score: null,
-      coverage: null,
       confidence: null,
+      coverage: null,
+      earnedWeight: 0,
       possibleRange: { lower: null, upper: null },
+      score: null,
     };
   }
   if (assessedWeight === 0) {
     return {
       applicableWeight,
       assessedWeight,
-      earnedWeight,
-      score: null,
-      coverage: 0,
       confidence: null,
+      coverage: 0,
+      earnedWeight,
       possibleRange: { lower: 0, upper: 100 },
+      score: null,
     };
   }
   const confidenceNumerator = ruleResults.reduce((sum, rule) => {
@@ -420,16 +423,16 @@ function calculateTotals(ruleResults: RuleResult[]): AuditTotals {
   return {
     applicableWeight,
     assessedWeight,
-    earnedWeight,
-    score: roundHalfUp((100 * earnedWeight) / assessedWeight),
-    coverage: roundHalfUp((100 * assessedWeight) / applicableWeight),
     confidence: confidenceNumerator / assessedWeight,
+    coverage: roundHalfUp((100 * assessedWeight) / applicableWeight),
+    earnedWeight,
     possibleRange: {
       lower: roundHalfUp((100 * earnedWeight) / applicableWeight),
       upper: roundHalfUp(
         (100 * (earnedWeight + applicableWeight - assessedWeight)) / applicableWeight,
       ),
     },
+    score: roundHalfUp((100 * earnedWeight) / assessedWeight),
   };
 }
 
@@ -455,7 +458,7 @@ function validateEvidence(
       }
     }
     if (
-      !['measured', 'observed', 'estimated', 'inferred', 'not-assessable'].includes(
+      !['estimated', 'inferred', 'measured', 'not-assessable', 'observed'].includes(
         item.evidenceLevel,
       )
     ) {
@@ -492,7 +495,7 @@ function calculateReleaseGate(
     const applicable = raw.applicable !== false;
     const status = applicable ? readReleaseCriterionStatus(raw.status) : 'not-applicable';
     const evidenceIds = readStringArray(raw.evidenceIds);
-    if (['pass', 'fail'].includes(status) && evidenceIds.length === 0) {
+    if (['fail', 'pass'].includes(status) && evidenceIds.length === 0) {
       throw new Error(`Release criterion ${criterionId} requires evidence for status ${status}.`);
     }
     for (const evidenceId of evidenceIds) {
@@ -503,11 +506,11 @@ function calculateReleaseGate(
       }
     }
     return {
-      id: criterionId,
       applicable,
-      status,
       evidenceIds,
+      id: criterionId,
       reason: typeof raw.reason === 'string' ? raw.reason : '',
+      status,
     };
   });
   const applicableCriteria = criteria.filter((criterion) => criterion.applicable);
@@ -520,13 +523,13 @@ function calculateReleaseGate(
           ? 'pass'
           : 'not-assessable';
   return {
+    applicable: applicableCriteria.length > 0,
+    criteria,
+    evidenceIds: [...new Set(criteria.flatMap((criterion) => criterion.evidenceIds))].sort(),
     id: gate.id,
     name: gate.name,
-    applicable: applicableCriteria.length > 0,
-    status,
-    evidenceIds: [...new Set(criteria.flatMap((criterion) => criterion.evidenceIds))].sort(),
     reason: typeof gateInput.reason === 'string' ? gateInput.reason : '',
-    criteria,
+    status,
   };
 }
 
@@ -642,7 +645,7 @@ function validateFinding(
 /*** Label rule status from assessed factors while preserving explicit critical evidence. */
 function labelRuleStatus(
   criteria: CriterionResult[],
-  meanFactor: number | null,
+  meanFactor: null | number,
   applicableCount: number,
 ): string {
   if (applicableCount === 0) return 'not-applicable';
@@ -655,7 +658,7 @@ function labelRuleStatus(
 }
 
 /*** Label evidence coverage without conflating it with confidence. */
-function labelCoverage(value: number | null): string | null {
+function labelCoverage(value: null | number): null | string {
   if (value === null) return null;
   if (value >= 85) return 'high';
   if (value >= 60) return 'medium';
@@ -663,7 +666,7 @@ function labelCoverage(value: number | null): string | null {
 }
 
 /*** Label aggregate evidence confidence from the canonical numeric thresholds. */
-function labelConfidence(value: number | null): string | null {
+function labelConfidence(value: null | number): null | string {
   if (value === null) return null;
   if (value >= 0.8) return 'high';
   if (value >= 0.5) return 'medium';
@@ -757,7 +760,7 @@ function isNumberRecord(value: unknown): value is Record<string, number> {
 }
 
 /*** Return whether every record value is numeric or explicitly unassessed. */
-function isNullableNumberRecord(value: unknown): value is Record<string, number | null> {
+function isNullableNumberRecord(value: unknown): value is Record<string, null | number> {
   return (
     isRecord(value) &&
     Object.values(value).every((item) => item === null || typeof item === 'number')
@@ -774,16 +777,6 @@ function readStringArray(value: unknown): string[] {
   return Array.isArray(value)
     ? value.filter((item): item is string => typeof item === 'string')
     : [];
-}
-
-/*** Narrow an unknown value to a non-array record. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/*** Require an object-shaped input value. */
-function assertRecord(value: unknown, label: string): asserts value is Record<string, unknown> {
-  if (!isRecord(value)) throw new Error(`${label} must be an object.`);
 }
 
 /*** Run catalog inspection or deterministic artifact generation from the command line. */
@@ -805,9 +798,4 @@ async function main() {
   throw new Error('Usage: audit.ts catalog | audit.ts audit <input.json> [output.md]');
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  main().catch((error) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  });
-}
+runSkillCli(import.meta.url, main);

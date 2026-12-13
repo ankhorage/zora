@@ -3979,7 +3979,7 @@
   {
     "name": "Calendar",
     "title": null,
-    "description": "Renders controlled month, week, and day Calendar views through GridView and TimeGrid.",
+    "description": "Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -3987,7 +3987,7 @@
     "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
     "sourceLocation": {
       "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-      "line": 31,
+      "line": 35,
       "column": 14
     },
     "exportPaths": [
