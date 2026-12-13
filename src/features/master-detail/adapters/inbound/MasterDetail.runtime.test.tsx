@@ -102,6 +102,10 @@ await mock.module('@ankhorage/surface/view', () => ({
   ),
 }));
 
+await mock.module('@ankhorage/surface/use-breakpoint', () => ({
+  useBreakpoint: () => runtimeEnvironment.breakpoint,
+}));
+
 await mock.module('react-native', () => ({
   Platform: { OS: 'web' },
   StyleSheet: { create: <T,>(styles: T) => styles },

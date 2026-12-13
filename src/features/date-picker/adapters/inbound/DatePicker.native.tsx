@@ -1,3 +1,4 @@
+import { formatLocalDate } from '@ankhorage/utility/date';
 import React from 'react';
 
 import type { DatePickerProps } from '../../../../types/date-picker';
@@ -6,7 +7,6 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { DatePickerContent } from '../../composition/DatePickerContent';
 import { DatePickerField } from '../../composition/DatePickerField';
 import { DatePickerTrigger } from '../../composition/DatePickerTrigger';
-import { formatLocalDate } from '../../utils/localDate';
 
 /*** Renders DatePicker with native BottomSheet presentation. */
 export const DatePicker = withZoraThemeScope(DatePickerInner);

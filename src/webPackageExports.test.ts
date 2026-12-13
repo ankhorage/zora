@@ -6,8 +6,6 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as ts from 'typescript';
 
-import { rewriteSurfaceWebSpecifiers } from '../scripts/web-artifacts/createWebBuildPlugins';
-
 const forbiddenWebDependencies = [
   'expo-document-picker',
   'expo-image-picker',
@@ -61,8 +59,8 @@ test('publishes every generated web-only artifact through the web package facade
   expect(facade).not.toContain('@ankhorage/surface');
 });
 
-/** Verifies that web artifacts preserve individual Surface entrypoints and root hook identity. */
-test('preserves canonical Surface entrypoints with only the root hook web boundary', async () => {
+/** Verifies that web artifacts preserve individual Surface entrypoints and provider identity. */
+test('preserves canonical Surface entrypoints without aggregate rewrites', async () => {
   const files = [
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.js').scan())),
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.d.ts').scan())),
@@ -71,7 +69,7 @@ test('preserves canonical Surface entrypoints with only the root hook web bounda
     files.map(async (file) => ({ file, source: await Bun.file(file).text() })),
   );
 
-  for (const { file, source } of artifacts) {
+  for (const { file, source } of artifacts.filter(({ file }) => file.endsWith('.js'))) {
     expect(source, file).not.toMatch(/(['"])@ankhorage\/surface\1/u);
     expect(source, file).not.toContain('node_modules/@ankhorage/surface');
     expect(source, file).not.toContain('node_modules/react-native-web');
@@ -81,7 +79,7 @@ test('preserves canonical Surface entrypoints with only the root hook web bounda
   );
   expect(
     artifacts.some(({ source }) => /from\s+['"]@ankhorage\/surface\/web['"]/u.test(source)),
-  ).toBe(true);
+  ).toBe(false);
   expect(
     artifacts.some(({ source }) =>
       /from\s+['"]@ankhorage\/surface\/(?:button|pressable|view)['"]/u.test(source),
@@ -92,19 +90,6 @@ test('preserves canonical Surface entrypoints with only the root hook web bounda
       source.includes('useResponsiveRuntime must be used within a ResponsiveProvider'),
     ),
   ).toBe(false);
-});
-
-test('rewrites only the root Surface hook boundary', () => {
-  const declarations = [
-    "export { useTheme } from '@ankhorage/surface';",
-    "export { Button } from '@ankhorage/surface/button';",
-    'export type { Theme } from "@ankhorage/surface/theme";',
-    "export { BottomSheetProvider } from '@ankhorage/surface/bottom-sheet';",
-  ];
-
-  expect(rewriteSurfaceWebSpecifiers(declarations.join('\n'))).toBe(
-    ["export { useTheme } from '@ankhorage/surface/web';", ...declarations.slice(1)].join('\n'),
-  );
 });
 
 /** Verifies that each generated package subpath exposes exactly its discovered component contract. */
