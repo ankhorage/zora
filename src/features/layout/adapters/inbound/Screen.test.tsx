@@ -2,6 +2,8 @@ import { expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
+import { SAFE_AREA_EDGES } from '../../constants';
+
 await mock.module('@ankhorage/surface', () => ({
   ThemeScope: ({ children }: React.PropsWithChildren) => children,
 }));
@@ -41,7 +43,7 @@ test('Screen delegates default and explicit safe-area selections to its padded V
   const disabledMarkup = renderToStaticMarkup(<Screen safeArea={[]} testID="fullscreen" />);
 
   expect(defaultMarkup).toContain(
-    'data-safe-area="[&quot;top&quot;,&quot;right&quot;,&quot;bottom&quot;,&quot;left&quot;]"',
+    `data-safe-area="${JSON.stringify(SAFE_AREA_EDGES).replaceAll('"', '&quot;')}"`,
   );
   expect(explicitMarkup).toContain('data-safe-area="[&quot;bottom&quot;,&quot;left&quot;]"');
   expect(disabledMarkup).toContain('data-safe-area="[]"');

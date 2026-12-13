@@ -1,15 +1,16 @@
 import { describe, expect, test } from 'bun:test';
 
+import { SAFE_AREA_EDGES } from './constants';
 import { viewMeta } from './viewMeta';
 
 describe('View authoring metadata', () => {
-  test('exposes the serializable safe-area contract with View disabled by default', () => {
+  test('exposes the serializable safe-area contract with no View edges by default', () => {
     expect(viewMeta.props.safeArea).toEqual({
       type: 'array',
       category: 'Layout',
       label: 'Safe area edges',
-      enum: ['top', 'right', 'bottom', 'left'],
-      default: false,
+      enum: SAFE_AREA_EDGES,
+      default: [],
     });
   });
 

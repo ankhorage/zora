@@ -29,7 +29,7 @@ export const screenMeta = {
       category: 'Layout',
       label: 'Safe area edges',
       enum: SAFE_AREA_EDGES,
-      default: true,
+      default: SAFE_AREA_EDGES,
     },
   },
 } as const satisfies ZoraComponentMeta;

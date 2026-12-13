@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { ScreenProps } from '../../../../types/layout';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { SAFE_AREA_EDGES } from '../../constants';
 import { resolvePageMaxWidth } from '../../utils/resolvePageMaxWidth';
 
 import { ScrollView } from './ScrollView';
@@ -13,7 +14,7 @@ function ScreenInner({
   interactionPolicy: _interactionPolicy,
   children,
   footer,
-  safeArea = ['top', 'right', 'bottom', 'left'],
+  safeArea = SAFE_AREA_EDGES,
   scroll = true,
   selectionDecoration,
   width = 'default',

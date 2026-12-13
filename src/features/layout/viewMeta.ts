@@ -4,7 +4,6 @@ import {
   GAME_ALLOWED_CHILDREN,
 } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-<<<<<<< HEAD
 
 import { LAYOUT_PROPS, SAFE_AREA_EDGES } from './constants';
 
