@@ -3,6 +3,7 @@ import { Image as ReactNativeImage } from 'react-native';
 
 import type { HeadlessTabsIcon, HeadlessTabsItem } from '@ankhorage/navigator/tabs';
 import type { IconProps } from '@ankhorage/surface/icon';
+import { Tooltip } from '@ankhorage/surface/tooltip';
 
 import type { ZoraNavigatorProps } from '../../../../types/navigator';
 import { Icon } from '../../../icon/public';
@@ -21,6 +22,7 @@ export const ZoraNavigator = withZoraThemeScope(ZoraNavigatorInner);
 function ZoraNavigatorInner({
   sidebarBackground,
   sidebarCollapse,
+  orientation,
   presentation,
   renderItem,
   routes,
@@ -29,7 +31,6 @@ function ZoraNavigatorInner({
   const { theme } = useZoraTheme();
   const compact =
     presentation === 'rail' || (presentation === 'sidebar' && sidebarCollapse?.collapsed);
-  const horizontal = presentation === 'top' || presentation === 'bottom';
   const showsLabels = !compact;
   const leftPresentation = presentation === 'sidebar' || presentation === 'rail';
 
@@ -39,13 +40,12 @@ function ZoraNavigatorInner({
       bg={theme.semantics.neutral.surface}
       borderColor={theme.semantics.neutral.divider}
       borderWidth={1}
-      direction={horizontal ? 'row' : 'column'}
+      direction={orientation === 'horizontal' ? 'row' : 'column'}
       gap="xs"
       overflow="hidden"
       p="xs"
       position="relative"
       testID={testID}
-      width={leftPresentation ? (compact ? 64 : 256) : '100%'}
     >
       {leftPresentation && sidebarBackground ? (
         <ReactNativeImage
@@ -74,9 +74,9 @@ function ZoraNavigatorInner({
       {routes.map((route) =>
         renderItem(route, (item) => (
           <NavigatorItem
-            horizontal={horizontal}
             item={item}
             key={item.name}
+            orientation={orientation}
             showLabel={showsLabels}
             testID={testID ? `${testID}-${item.name}` : undefined}
           />
@@ -88,29 +88,29 @@ function ZoraNavigatorInner({
 
 /*** Render one live Navigator tab item while preserving its supplied semantics and action. */
 function NavigatorItem({
-  horizontal,
   item,
+  orientation,
   showLabel,
   testID,
 }: {
-  horizontal: boolean;
   item: HeadlessTabsItem;
+  orientation: ZoraNavigatorProps['orientation'];
   showLabel: boolean;
   testID?: string;
 }) {
   const { theme } = useZoraTheme();
   const background = item.active ? theme.semantics.selection.background : 'transparent';
 
-  return (
+  const control = (
     <Pressable
       accessibilityLabel={item.label}
       accessibilityRole="tab"
       accessibilityState={item.accessibilityState}
       align="center"
       bg={background}
-      direction={horizontal ? 'column' : 'row'}
+      direction={orientation === 'horizontal' ? 'column' : 'row'}
       disabled={item.disabled}
-      flex={horizontal ? 1 : undefined}
+      flex={orientation === 'horizontal' ? 1 : undefined}
       gap="xs"
       justify="center"
       p="s"
@@ -127,6 +127,8 @@ function NavigatorItem({
       {item.badge}
     </Pressable>
   );
+
+  return showLabel ? control : <Tooltip content={item.label}>{control}</Tooltip>;
 }
 
 /*** Render a Navigator portable icon when it resolves to a supported ZORA or native image source. */
