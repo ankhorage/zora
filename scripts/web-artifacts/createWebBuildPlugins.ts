@@ -11,21 +11,6 @@ const safeAreaEntry = join(safeAreaPackageRoot, safeAreaPackage.module ?? 'lib/m
 const svgWebEntry = require.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js');
 const svgWebElements = require.resolve('react-native-svg/lib/module/elements.web.js');
 const SURFACE_AUTHORING_CONTROLS_SPECIFIER = '@ankhorage/surface/authoring-controls';
-const SURFACE_ROOT_SPECIFIER = '@ankhorage/surface';
-const SURFACE_WEB_SPECIFIER = '@ankhorage/surface/web';
-
-/*** Resolve the root-only shared hook boundary to Surface's published browser contract. */
-function resolveSurfaceWebSpecifier(specifier: string): string {
-  return specifier === SURFACE_ROOT_SPECIFIER ? SURFACE_WEB_SPECIFIER : specifier;
-}
-
-/*** Rewrite only the root Surface hook boundary, retaining individual public entrypoints. */
-export function rewriteSurfaceWebSpecifiers(source: string): string {
-  return source
-    .replaceAll(`'${SURFACE_ROOT_SPECIFIER}'`, `'${SURFACE_WEB_SPECIFIER}'`)
-    .replaceAll(`"${SURFACE_ROOT_SPECIFIER}"`, `"${SURFACE_WEB_SPECIFIER}"`);
-}
-
 /*** Create portable resolution plugins for standalone React Native Web artifacts. */
 export function createWebBuildPlugins() {
   return [
@@ -50,7 +35,7 @@ function createSurfaceWebBoundaryPlugin() {
         if (args.path === SURFACE_AUTHORING_CONTROLS_SPECIFIER) {
           return { external: true, path: SURFACE_AUTHORING_CONTROLS_SPECIFIER };
         }
-        return { external: true, path: resolveSurfaceWebSpecifier(args.path) };
+        return { external: true, path: args.path };
       });
     },
   };

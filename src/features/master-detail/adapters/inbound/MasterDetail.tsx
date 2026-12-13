@@ -1,4 +1,4 @@
-import { useBreakpoint } from '@ankhorage/surface';
+import { useBreakpoint } from '@ankhorage/surface/use-breakpoint';
 import React from 'react';
 
 import type { MasterDetailProps } from '../../../../types/master-detail';

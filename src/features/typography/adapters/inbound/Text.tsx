@@ -1,4 +1,5 @@
-import { resolveResponsive, useResponsiveRuntime } from '@ankhorage/surface';
+import { resolveResponsive } from '@ankhorage/surface/resolve-responsive';
+import { useResponsiveRuntime } from '@ankhorage/surface/use-responsive-runtime';
 import React from 'react';
 import { Platform, Text as ReactNativeText, type TextStyle } from 'react-native';
 

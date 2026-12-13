@@ -13,7 +13,7 @@ test('Toast stays imperative and installs its host only when the ZoraProvider ca
 
   expect(toastMeta.directManifestNode).toBe(false);
   expect(toastProviderMeta.directManifestNode).toBe(false);
-  expect(publicSource).toContain("useToast } from '@ankhorage/surface'");
+  expect(publicSource).toContain("useToast } from '@ankhorage/surface/use-toast'");
   expect(providerSource).toContain('toast = false');
   expect(webCapabilities).toContain('if (!toast)');
   expect(nativeCapabilities).toContain('toast ?');

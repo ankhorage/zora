@@ -1,5 +1,6 @@
+import { formatLocalDate } from '@ankhorage/utility/date';
+
 import type { CalendarWeekStart } from '../../../types/calendar';
-import { formatCalendarDate } from '../utils/formatCalendarDate';
 
 export type CalendarMonthCell = Readonly<{
   date: Date;
@@ -19,7 +20,7 @@ export function createCalendarMonth(
     const date = new Date(firstDay.getFullYear(), firstDay.getMonth(), index - leadingDays + 1);
     return {
       date,
-      id: formatCalendarDate(date),
+      id: formatLocalDate(date),
       inDisplayedMonth: date.getMonth() === firstDay.getMonth(),
     };
   });

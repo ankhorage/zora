@@ -1,5 +1,36 @@
 # Changelog
 
+## 31.2.1
+
+### Patch Changes
+
+- 9d5010d: Update dependencies: `@ankhorage/runtime`.
+
+## 31.2.0
+
+### Minor Changes
+
+- a8efaf5: Add a monthly `agenda` view to Calendar that lists the displayed month's non-empty days with chronologically ordered all-day, multi-day, and timed events, honoring the Calendar timezone and activating events through `onEventActivate`.
+
+## 31.1.4
+
+### Patch Changes
+
+- 19ed4e0: Update dependencies: `@ankhorage/contracts`.
+- 8a1984f: Update dependencies: `@ankhorage/runtime`.
+
+## 31.1.3
+
+### Patch Changes
+
+- 1d87f46: Update dependencies: `@ankhorage/runtime`.
+
+## 31.1.2
+
+### Patch Changes
+
+- d102720: Update dependencies: `@ankhorage/utility`.
+
 ## 31.1.1
 
 ### Patch Changes

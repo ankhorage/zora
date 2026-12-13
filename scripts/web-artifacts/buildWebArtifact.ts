@@ -4,7 +4,7 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { toPortablePath } from '@ankhorage/utility/node/path';
 import * as ts from 'typescript';
 
-import { createWebBuildPlugins, rewriteSurfaceWebSpecifiers } from './createWebBuildPlugins';
+import { createWebBuildPlugins } from './createWebBuildPlugins';
 import { getDeclarationModuleSpecifier } from '../utils/getDeclarationModuleSpecifier';
 import type { WebArtifactManifestEntry, WebArtifactTarget } from './types';
 
@@ -394,9 +394,8 @@ class DeclarationDependencies {
       (current, [from, to]) => replaceDeclarationSpecifierIfPresent(current, from, to),
       surface,
     );
-    const webBoundary = rewriteSurfaceWebSpecifiers(rewritten);
-    assertStandaloneDeclaration(webBoundary, sourcePath, [...localReplacements.values()]);
-    return webBoundary;
+    assertStandaloneDeclaration(rewritten, sourcePath, [...localReplacements.values()]);
+    return rewritten;
   }
 
   /*** Assign and write the local declaration module needed by one relative import. */

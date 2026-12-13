@@ -3,7 +3,8 @@ import type { ZoraComponentMeta } from '../../types/authoring';
 export const calendarMeta = {
   name: 'Calendar',
   category: 'component',
-  description: 'Serializable Calendar with GridView month and TimeGrid day/week views.',
+  description:
+    'Serializable Calendar with GridView month, TimeGrid day/week and agenda list views.',
   directManifestNode: true,
   allowedChildren: [],
   blueprint: {
@@ -41,7 +42,7 @@ export const calendarMeta = {
   props: {
     displayedDate: { type: 'string', category: 'State', label: 'Displayed date' },
     defaultDisplayedDate: { type: 'string', category: 'State', label: 'Initial displayed date' },
-    view: { type: 'enum', category: 'State', enum: ['day', 'week', 'month'] },
+    view: { type: 'enum', category: 'State', enum: ['agenda', 'day', 'week', 'month'] },
     timeZone: { type: 'string', category: 'State', label: 'Timezone' },
     events: { type: 'array', category: 'Data', label: 'Events' },
     locale: { type: 'string', category: 'Content', label: 'Locale' },
