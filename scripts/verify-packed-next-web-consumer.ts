@@ -13,6 +13,8 @@ import { join, resolve } from 'node:path';
 
 import { isRecord } from '@ankhorage/utility/object';
 
+import { ChromeDevToolsProtocol, createChromeDevToolsProtocolAsync } from './utils/chromeDevToolsProtocol';
+
 type SpinnerMeasurement = Readonly<{
   readonly animation: string;
   readonly color: string;
@@ -335,57 +337,19 @@ async function assertIndicatorVariantsAsync(
 }
 
 /*** Drive Chromium through CDP so server-only and hydrated frames use the same real browser engine. */
-class ChromeSession {
-  readonly consoleErrors: string[] = [];
-  readonly exceptions: string[] = [];
-  private nextId = 1;
-  private readonly pending = new Map<
-    number,
-    { reject(error: Error): void; resolve(value: unknown): void }
-  >();
-
+class ChromeSession extends ChromeDevToolsProtocol {
   private constructor(
-    private readonly process: ReturnType<typeof Bun.spawn>,
-    private readonly socket: WebSocket,
+    process: ReturnType<typeof Bun.spawn>,
+    socket: WebSocket,
   ) {
-    socket.onmessage = (event) => this.handleMessage(event.data);
+    super(process, socket);
   }
 
   static async createAsync(port: number): Promise<ChromeSession> {
-    const process = Bun.spawn(
-      [
-        chromiumCommand,
-        '--headless=new',
-        '--no-first-run',
-        '--no-default-browser-check',
-        '--remote-debugging-address=127.0.0.1',
-        `--remote-debugging-port=${port}`,
-        `--user-data-dir=${join(temporaryRoot, `chrome-${port}`)}`,
-        'about:blank',
-      ],
-      { stderr: 'pipe', stdout: 'pipe' },
+    return createChromeDevToolsProtocolAsync(
+      { chromeCommand: chromiumCommand, debugPort: port, userDataDirectory: join(temporaryRoot, `chrome-${port}`) },
+      (process, socket) => new ChromeSession(process, socket),
     );
-    try {
-      await waitForHttpAsync(`http://127.0.0.1:${port}/json/version`);
-      const response = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {
-        method: 'PUT',
-      });
-      const target = (await response.json()) as { readonly webSocketDebuggerUrl?: string };
-      assert.ok(target.webSocketDebuggerUrl, 'Chrome did not create a DevTools target.');
-      const socket = new WebSocket(target.webSocketDebuggerUrl);
-      await new Promise<void>((resolve, reject) => {
-        socket.onopen = () => resolve();
-        socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
-      });
-      const session = new ChromeSession(process, socket);
-      await Promise.all(
-        ['Page.enable', 'Runtime.enable', 'Log.enable'].map((method) => session.sendAsync(method)),
-      );
-      return session;
-    } catch (error) {
-      process.kill();
-      throw error;
-    }
   }
 
   async clearReducedMotionAsync() {
@@ -403,10 +367,6 @@ class ChromeSession {
     await this.evaluateAsync(
       `(() => { const node = document.querySelector('[data-testid="${testId}"]'); if (!(node instanceof HTMLElement)) throw new Error('missing ${testId}'); node.click(); return true; })()`,
     );
-  }
-  close() {
-    this.socket.close();
-    this.process.kill();
   }
   async emulateReducedMotionAsync() {
     await this.sendAsync('Emulation.setEmulatedMedia', {
@@ -450,9 +410,6 @@ class ChromeSession {
       `({ count: document.querySelectorAll('style#react-native-stylesheet').length, preserved: document.documentElement.getAttribute('data-rnw-stylesheet-shared') === 'true', updated: document.documentElement.getAttribute('data-rnw-stylesheet-updated') === 'true' })`,
     );
   }
-  async navigateAsync(url: string) {
-    await this.sendAsync('Page.navigate', { url });
-  }
   async setScriptsEnabledAsync(enabled: boolean) {
     await this.sendAsync('Emulation.setScriptExecutionDisabled', { value: !enabled });
   }
@@ -473,45 +430,6 @@ class ChromeSession {
   }
   async waitForHydrationAsync() {
     await this.waitForAsync(`document.documentElement.getAttribute('data-hydrated') === 'true'`);
-  }
-  private async evaluateAsync<T>(expression: string): Promise<T> {
-    const response = await this.sendAsync('Runtime.evaluate', {
-      awaitPromise: true,
-      expression,
-      returnByValue: true,
-    });
-    assert.ok(
-      isRecord(response) && isRecord(response.result) && 'value' in response.result,
-      `Chrome returned no value for ${expression}`,
-    );
-    return response.result.value as T;
-  }
-  private handleMessage(data: unknown) {
-    const message = JSON.parse(String(data)) as {
-      readonly id?: number;
-      readonly method?: string;
-      readonly params?: {
-        readonly exceptionDetails?: { readonly text?: string };
-        readonly entry?: { readonly level?: string; readonly text?: string };
-      };
-      readonly result?: unknown;
-    };
-    if (message.method === 'Runtime.exceptionThrown')
-      this.exceptions.push(message.params?.exceptionDetails?.text ?? 'Unknown exception');
-    if (message.method === 'Log.entryAdded' && message.params?.entry?.level === 'error')
-      this.consoleErrors.push(message.params.entry.text ?? 'Unknown console error');
-    if (message.id === undefined) return;
-    const pending = this.pending.get(message.id);
-    if (!pending) return;
-    this.pending.delete(message.id);
-    pending.resolve(message.result);
-  }
-  private sendAsync(method: string, params: Record<string, unknown> = {}): Promise<unknown> {
-    const id = this.nextId++;
-    return new Promise((resolve, reject) => {
-      this.pending.set(id, { reject, resolve });
-      this.socket.send(JSON.stringify({ id, method, params }));
-    });
   }
   private async waitForAsync(expression: string) {
     const deadline = Date.now() + 30_000;
