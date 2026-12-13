@@ -3,6 +3,7 @@
 // process-wide in Bun, so this file relies on the repository's `bun test --isolate` script;
 // DOM globals are restored in afterAll.
 import { afterAll, expect, mock, test } from 'bun:test';
+
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -67,7 +68,7 @@ const viewport = {
 };
 const items = [{ height: 2, id: 'a', width: 3, x: 1, y: 1 }];
 
-type TouchType = 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel';
+type TouchType = 'touchcancel' | 'touchend' | 'touchmove' | 'touchstart';
 interface PageOptions {
   readonly interactionPolicy?: 'passive';
   readonly interactions?: boolean;
@@ -107,10 +108,10 @@ function mountPage(): Page {
         <GridInteractions
           interactionPolicy={interactionPolicy}
           items={items}
-          onIntent={(intent) => intents.push(intent)}
           selectedIds={['a']}
           testID="surface"
           viewport={viewport}
+          onIntent={(intent) => intents.push(intent)}
         >
           <span>slate</span>
         </GridInteractions>

@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'bun:test';
+
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -83,7 +84,7 @@ test('PaletteIcon renders a vertical icon-above-label Button with a soft default
 
 test('PaletteIcon supports icon-only content with an explicit accessible name', () => {
   captured.length = 0;
-  renderToStaticMarkup(<PaletteIcon icon={{ name: 'star' }} accessibilityLabel="Favorites" />);
+  renderToStaticMarkup(<PaletteIcon accessibilityLabel="Favorites" icon={{ name: 'star' }} />);
   expect(captured[0]).toMatchObject({
     accessibilityLabel: 'Favorites',
     leadingIcon: { name: 'star' },

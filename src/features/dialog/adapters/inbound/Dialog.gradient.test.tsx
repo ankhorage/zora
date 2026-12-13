@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'bun:test';
+
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -14,7 +15,7 @@ Object.assign(globalThis, {
 });
 
 const portal = { root: undefined as Root | undefined };
-const modalRequests: { onRequestClose?: () => void; transparent?: boolean }[] = [];
+const modalRequests: { transparent?: boolean; onRequestClose?: () => void }[] = [];
 const backdropRequests: { onPress?: () => void }[] = [];
 
 await mock.module('@ankhorage/surface', () => ({
@@ -60,7 +61,7 @@ await mock.module('@ankhorage/surface/modal', () => ({
     children,
     onRequestClose,
     transparent,
-  }: React.PropsWithChildren<{ onRequestClose?: () => void; transparent?: boolean }>) => {
+  }: React.PropsWithChildren<{ transparent?: boolean; onRequestClose?: () => void }>) => {
     modalRequests.push({ onRequestClose, transparent });
     React.useEffect(() => {
       portal.root?.render(children);
@@ -157,7 +158,7 @@ test('preserves Dialog dismissal policy through the React Native Modal boundary'
 
   try {
     await act(async () => {
-      root.render(<Dialog onDismiss={() => dismissals.push('enabled')} visible />);
+      root.render(<Dialog visible onDismiss={() => dismissals.push('enabled')} />);
       await Promise.resolve();
     });
     const enabledRequest = modalRequests.at(-1)?.onRequestClose;
@@ -169,7 +170,7 @@ test('preserves Dialog dismissal policy through the React Native Modal boundary'
 
     await act(async () => {
       root.render(
-        <Dialog closeOnBackdrop={false} onDismiss={() => dismissals.push('closed')} visible />,
+        <Dialog visible closeOnBackdrop={false} onDismiss={() => dismissals.push('closed')} />,
       );
       await Promise.resolve();
     });
@@ -180,7 +181,7 @@ test('preserves Dialog dismissal policy through the React Native Modal boundary'
 
     await act(async () => {
       root.render(
-        <Dialog interactionPolicy="passive" onDismiss={() => dismissals.push('passive')} visible />,
+        <Dialog visible interactionPolicy="passive" onDismiss={() => dismissals.push('passive')} />,
       );
       await Promise.resolve();
     });

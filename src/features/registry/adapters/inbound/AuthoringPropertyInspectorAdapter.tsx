@@ -1,6 +1,7 @@
+import React from 'react';
+
 import { Field } from '@ankhorage/surface/field';
 import { View } from '@ankhorage/surface/view';
-import React from 'react';
 
 import type { AuthoringPropertyInspectorAdapterProps } from '../../../../types/authoring-adapters';
 
@@ -24,9 +25,9 @@ export function AuthoringPropertyInspectorAdapter<TNode>({
         const required = isPropertyRequired?.(node, name, schema) === true;
         return (
           <Field
-            key={name}
-            helperText={schema.label === undefined ? undefined : schema.category}
             disabled={controlDisabled}
+            helperText={schema.label === undefined ? undefined : schema.category}
+            key={name}
             label={schema.label ?? name}
             required={required}
           >

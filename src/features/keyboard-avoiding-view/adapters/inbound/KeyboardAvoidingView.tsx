@@ -1,5 +1,6 @@
-import { KeyboardAvoidingView as SurfaceKeyboardAvoidingView } from '@ankhorage/surface/keyboard-avoiding-view';
 import React from 'react';
+
+import { KeyboardAvoidingView as SurfaceKeyboardAvoidingView } from '@ankhorage/surface/keyboard-avoiding-view';
 
 import type { KeyboardAvoidingViewProps } from '../../../../types/keyboard-avoiding-view';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

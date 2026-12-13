@@ -1,15 +1,17 @@
+import React from 'react';
+
 import type {
   RuntimeAuthoringOverlayAdapter,
   RuntimeAuthoringOverlayNodeArgs,
 } from '@ankhorage/runtime';
 import type { ViewProps as SurfaceViewProps } from '@ankhorage/surface';
 import { SelectionDecoration } from '@ankhorage/surface/selection-decoration';
-import React from 'react';
 
 import type {
   CreateRuntimeAuthoringOverlayAdapterOptions,
   RuntimeAuthoringOverlayProps,
 } from '../../../../types/selection';
+
 import { SelectionProvider, useSelection } from './SelectionProvider';
 
 /*** Provides controlled, single-node selection to Runtime-rendered content without creating a second renderer tree. */
@@ -23,8 +25,8 @@ export function RuntimeAuthoringOverlay({
     <SelectionProvider
       disabled={mode === 'preview'}
       mode="single"
-      onSelectionChange={(ids) => onSelectionChange?.(ids[0])}
       selectedIds={selectedComponentId === undefined ? [] : [selectedComponentId]}
+      onSelectionChange={(ids) => onSelectionChange?.(ids[0])}
     >
       {children}
     </SelectionProvider>
@@ -63,8 +65,8 @@ function RuntimeAuthoringOverlayNode({
   return (
     <SelectionDecoration
       interactionPolicy={mode === 'edit' ? 'enabled' : 'passive'}
-      onPress={handlePress}
       selected={selected}
+      onPress={handlePress}
     >
       {target}
     </SelectionDecoration>

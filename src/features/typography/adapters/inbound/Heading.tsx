@@ -1,7 +1,8 @@
-import { resolveResponsive } from '@ankhorage/surface/resolve-responsive';
-import { useResponsiveRuntime } from '@ankhorage/surface/use-responsive-runtime';
 import React from 'react';
 import { Platform, Text as ReactNativeText, type TextStyle } from 'react-native';
+
+import { resolveResponsive } from '@ankhorage/surface/resolve-responsive';
+import { useResponsiveRuntime } from '@ankhorage/surface/use-responsive-runtime';
 
 import type { HeadingProps } from '../../../../types/heading';
 import { View } from '../../../layout/adapters/inbound/View';
@@ -38,7 +39,7 @@ function resolveHeadingContent({
   children,
   text,
   i18nKey,
-}: Pick<HeadingProps, 'children' | 'text' | 'i18nKey'>) {
+}: Pick<HeadingProps, 'children' | 'i18nKey' | 'text'>) {
   if (children !== undefined) return children;
   if (text !== undefined) return text;
   if (i18nKey === undefined || i18nKey === '') return null;
@@ -93,7 +94,6 @@ function HeadingInner({
       nativeID={nativeID}
       numberOfLines={numberOfLines}
       selectable={selectable}
-      testID={testID}
       style={[
         headingLayoutStyle,
         resolveHeadingRecipe(theme, {
@@ -107,6 +107,7 @@ function HeadingInner({
         }),
         style,
       ]}
+      testID={testID}
     >
       {content}
     </ReactNativeText>

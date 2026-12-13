@@ -1,6 +1,7 @@
+import React from 'react';
+
 import type { ButtonIconSpec } from '@ankhorage/surface';
 import { AppBar as SurfaceAppBar } from '@ankhorage/surface/app-bar';
-import React from 'react';
 
 import type { AppBarMode, AppBarOverflowMenu, AppBarProps } from '../../../../types/app-bar';
 import { IconButton } from '../../../button/public';
@@ -66,7 +67,7 @@ function resolveMode(mode: AppBarMode | undefined): AppBarMode {
 }
 
 /*** Formats the active selection label with its optional count. */
-function resolveSelectionLabel({ count, label }: { count?: number; label: string }): string {
+function resolveSelectionLabel({ count, label }: { label: string; count?: number }): string {
   if (count === undefined) return label;
   return `${label} (${count})`;
 }
@@ -94,9 +95,9 @@ function resolveSelectionLeading(
       icon={mode.cancelIcon ?? DEFAULT_CANCEL_ICON}
       interactionPolicy={interactionPolicy}
       label={resolveCancelLabel(mode)}
-      onPress={mode.onCancel}
       size="m"
       variant="ghost"
+      onPress={mode.onCancel}
     />
   );
 }
@@ -114,7 +115,6 @@ function resolveOverflowMenu(
       actions={overflow.actions}
       closeOnSelect={overflow.closeOnSelect}
       interactionPolicy={interactionPolicy}
-      onDismiss={overflow.onDismiss}
       testID={testID ? `${testID}-overflow` : undefined}
       trigger={({ toggle }) => (
         <IconButton
@@ -123,11 +123,12 @@ function resolveOverflowMenu(
           icon={overflow.icon ?? DEFAULT_OVERFLOW_ICON}
           interactionPolicy={interactionPolicy}
           label={resolveOverflowLabel(overflow)}
-          onPress={toggle}
           size="m"
           variant="ghost"
+          onPress={toggle}
         />
       )}
+      onDismiss={overflow.onDismiss}
     />
   );
 }
@@ -136,7 +137,7 @@ function resolveOverflowMenu(
 function resolveTrailing(actions: React.ReactNode, overflowMenu: React.ReactNode): React.ReactNode {
   if (!actions && !overflowMenu) return undefined;
   return (
-    <View direction="row" align="center" gap="s" wrap="nowrap">
+    <View align="center" direction="row" gap="s" wrap="nowrap">
       {actions}
       {overflowMenu}
     </View>

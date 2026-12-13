@@ -1,5 +1,6 @@
-import { Pressable } from '@ankhorage/surface/pressable';
 import React from 'react';
+
+import { Pressable } from '@ankhorage/surface/pressable';
 
 import type {
   MessageBubbleAvatar,
@@ -17,8 +18,8 @@ function resolveAvatarName({
   avatar,
   authorName,
 }: {
-  avatar: MessageBubbleAvatar | undefined;
   authorName: React.ReactNode | undefined;
+  avatar: MessageBubbleAvatar | undefined;
 }): string | undefined {
   if (avatar?.name) return avatar.name;
   return typeof authorName === 'string' ? authorName : undefined;
@@ -109,21 +110,21 @@ function MessageAvatar({
   authorName,
   compact,
 }: {
-  avatar: MessageBubbleAvatar;
   authorName: React.ReactNode | undefined;
+  avatar: MessageBubbleAvatar;
   compact: boolean;
 }) {
   const avatarName = resolveAvatarName({ avatar, authorName });
 
   return (
     <Avatar
+      color={avatar.color}
       initials={avatar.initials}
       label={avatar.label ?? avatarName}
       name={avatarName}
       shape={avatar.shape}
       size={avatar.size ?? (compact ? 'xs' : 's')}
       source={avatar.source}
-      color={avatar.color}
     />
   );
 }
@@ -161,7 +162,7 @@ function MessageBubbleInner({
   const hasAvatar = authorAvatar != null && !isOutgoing && !isSystem;
   const hasMetaRow = timestamp != null || meta != null || renderedStatus != null;
 
-  const renderBubble = ({ pressed, hovered }: { pressed: boolean; hovered: boolean }) => {
+  const renderBubble = ({ pressed, hovered }: { hovered: boolean; pressed: boolean }) => {
     const styles = resolveBubbleStyles({ direction, disabled, hovered, pressed, selected, theme });
 
     return (
@@ -188,8 +189,8 @@ function MessageBubbleInner({
           {children != null ? <View width="100%">{children}</View> : null}
           {hasMetaRow ? (
             <View
-              direction="row"
               align="center"
+              direction="row"
               gap="xs"
               justify={isOutgoing ? 'flex-end' : isSystem ? 'center' : 'flex-start'}
               wrap="wrap"
@@ -227,9 +228,9 @@ function MessageBubbleInner({
       accessibilityState={{ disabled, selected }}
       disabled={disabled}
       interactionPolicy={interactionPolicy}
-      onPress={onPress}
       radius={isSystem ? 'm' : 'l'}
       testID={testID}
+      onPress={onPress}
     >
       {(state) => renderBubble({ pressed: state.pressed, hovered: state.hovered })}
     </Pressable>
@@ -240,8 +241,8 @@ function MessageBubbleInner({
   return (
     <View gap="xs" style={{ width: '100%' }}>
       <View
-        direction="row"
         align="flex-end"
+        direction="row"
         gap="s"
         justify={isSystem ? 'center' : isOutgoing ? 'flex-end' : 'flex-start'}
         wrap="nowrap"
@@ -250,7 +251,7 @@ function MessageBubbleInner({
           <View>
             {leading ??
               (hasAvatar ? (
-                <MessageAvatar avatar={authorAvatar} authorName={authorName} compact={compact} />
+                <MessageAvatar authorName={authorName} avatar={authorAvatar} compact={compact} />
               ) : null)}
           </View>
         ) : null}

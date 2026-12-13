@@ -1,7 +1,8 @@
+import React from 'react';
+
 import { type HexColor, isHexColor } from '@ankhorage/color-theory';
 import { useClipboardWriter, writeClipboardTextAsync } from '@ankhorage/runtime';
 import { TextInput } from '@ankhorage/surface/text-input';
-import React from 'react';
 
 import { IconButton } from '../button/public';
 import { View } from '../layout/public';
@@ -15,8 +16,8 @@ export function ColorHexField({
   value,
 }: {
   readonly disabled: boolean;
-  readonly onChange: (color: HexColor) => void;
   readonly value: HexColor;
+  readonly onChange: (color: HexColor) => void;
 }) {
   const [input, setInput] = React.useState<string>(value);
   const [previousValue, setPreviousValue] = React.useState(value);
@@ -43,12 +44,9 @@ export function ColorHexField({
             width={30}
           />
         }
-        onChangeText={(nextValue) => {
-          setInput(nextValue);
-          if (isHexColor(nextValue)) onChange(nextValue);
-        }}
         trailingAccessory={
           <IconButton
+            disabled={disabled}
             iconName={
               copyFeedback === 'Color hex copied.'
                 ? 'checkmark'
@@ -57,7 +55,7 @@ export function ColorHexField({
                   : 'copy-outline'
             }
             label={copyFeedback ?? 'Copy color hex value'}
-            disabled={disabled}
+            variant="ghost"
             onPress={() => {
               void writeClipboardTextAsync(clipboardWriter, value).then((result) => {
                 setCopyFeedback(
@@ -69,10 +67,13 @@ export function ColorHexField({
                 );
               });
             }}
-            variant="ghost"
           />
         }
         value={input}
+        onChangeText={(nextValue) => {
+          setInput(nextValue);
+          if (isHexColor(nextValue)) onChange(nextValue);
+        }}
       />
       {copyFeedback ? (
         <Text

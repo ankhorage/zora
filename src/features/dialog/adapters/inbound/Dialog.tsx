@@ -1,6 +1,7 @@
-import { Modal as SurfaceModal } from '@ankhorage/surface/modal';
 import React from 'react';
-import { Pressable, StyleSheet, View as ReactNativeView } from 'react-native';
+import { Pressable, View as ReactNativeView, StyleSheet } from 'react-native';
+
+import { Modal as SurfaceModal } from '@ankhorage/surface/modal';
 
 import type { DialogProps } from '../../../../types/dialog';
 import {
@@ -55,9 +56,9 @@ function DialogInner({
   );
 
   return (
-    <SurfaceModal {...props} onRequestClose={onRequestClose} transparent>
+    <SurfaceModal {...props} transparent onRequestClose={onRequestClose}>
       <ReactNativeView style={styles.overlay}>
-        <Pressable onPress={onBackdropPress} style={styles.backdrop} />
+        <Pressable style={styles.backdrop} onPress={onBackdropPress} />
         <ReactNativeView pointerEvents="box-none" style={styles.overlay}>
           <View align="center" justify="center" p="l" style={styles.center}>
             {gradientRenderer ? (

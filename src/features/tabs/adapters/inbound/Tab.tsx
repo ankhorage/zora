@@ -1,5 +1,6 @@
-import { Tab as SurfaceTab } from '@ankhorage/surface/tab';
 import React from 'react';
+
+import { Tab as SurfaceTab } from '@ankhorage/surface/tab';
 
 import type { TabProps } from '../../../../types/tabs';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

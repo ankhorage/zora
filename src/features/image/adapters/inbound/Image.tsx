@@ -1,5 +1,6 @@
-import { Image as SurfaceImage, type SurfaceImageSource } from '@ankhorage/surface/image';
 import React from 'react';
+
+import { Image as SurfaceImage, type SurfaceImageSource } from '@ankhorage/surface/image';
 
 import type { ImageProps } from '../../../../types/image';
 import type { UploadAsset } from '../../../../types/upload';
@@ -32,8 +33,8 @@ function ImageInner({
   const { theme } = useZoraTheme();
   const resolvedSource = resolveImageSource(source);
   const sourceKey = resolveImageSourceKey(source);
-  const firstFailureKeyRef = React.useRef<string | null>(null);
-  const [failedSourceKey, setFailedSourceKey] = React.useState<string | null>(null);
+  const firstFailureKeyRef = React.useRef<null | string>(null);
+  const [failedSourceKey, setFailedSourceKey] = React.useState<null | string>(null);
   const showPlaceholder = resolvedSource === null || failedSourceKey === sourceKey;
   const resolvedAlt = alt ?? (isUploadAsset(source) ? source.alt : undefined);
   const placeholderLabel = accessibilityLabel ?? resolvedAlt;
@@ -50,8 +51,6 @@ function ImageInner({
         height={height}
         overflow="hidden"
         radius={radius}
-        testID={testID}
-        width={width}
         style={[
           {
             alignItems: 'center',
@@ -60,6 +59,8 @@ function ImageInner({
           },
           style,
         ]}
+        testID={testID}
+        width={width}
       >
         <Icon color={theme.semantics.content.muted} name="image-outline" size={24} />
       </View>
@@ -74,6 +75,11 @@ function ImageInner({
       aspectRatio={aspectRatio}
       fallbackSource={fallbackSource}
       height={height}
+      radius={radius}
+      source={resolvedSource}
+      style={style}
+      testID={testID}
+      width={width}
       onError={(event) => {
         onError?.(event);
 
@@ -88,17 +94,12 @@ function ImageInner({
 
         setFailedSourceKey(sourceKey);
       }}
-      radius={radius}
-      source={resolvedSource}
-      style={style}
-      testID={testID}
-      width={width}
     />
   );
 }
 
 /*** Resolves a generic upload asset into a source understood by the Surface Image primitive. */
-function resolveImageSource(source: ImageProps['source']): SurfaceImageSource | null | undefined {
+function resolveImageSource(source: ImageProps['source']): null | SurfaceImageSource | undefined {
   if (!isUploadAsset(source)) {
     return source;
   }
@@ -114,7 +115,7 @@ function resolveImageSource(source: ImageProps['source']): SurfaceImageSource | 
 }
 
 /*** Produces a stable-enough key for tracking image failures across source changes. */
-function resolveImageSourceKey(source: ImageProps['source']): string | null {
+function resolveImageSourceKey(source: ImageProps['source']): null | string {
   if (source === null || source === undefined) {
     return null;
   }
