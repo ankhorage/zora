@@ -1,4 +1,5 @@
 import type { GridRectItem } from '@ankhorage/grid-view';
+import { formatDateInTimeZone, formatLocalDate } from '@ankhorage/utility/date';
 import React from 'react';
 import { useWindowDimensions, View as NativeView } from 'react-native';
 
@@ -15,8 +16,11 @@ import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
+import { createCalendarAgenda } from '../../application/createCalendarAgenda';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
+import { resolveCalendarDurationMilliseconds } from '../../application/resolveCalendarDurationMilliseconds';
+import { CalendarAgenda } from './CalendarAgenda';
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 6;
@@ -27,7 +31,7 @@ const MINIMUM_DAY_WIDTH = 96;
 const MINIMUM_TIME_GRID_HEIGHT = 360;
 const MAXIMUM_TIME_GRID_HEIGHT = 720;
 
-/*** Renders controlled month, week, and day Calendar views through GridView and TimeGrid. */
+/*** Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list. */
 export const Calendar = withZoraThemeScope(CalendarInner);
 
 /*** Connects serializable manifest state and the DatePicker-compatible code API to Calendar views. */
@@ -65,7 +69,7 @@ function CalendarInner(props: CalendarProps) {
       if (controlledDisplayedDate === undefined && controlledDisplayedMonth === undefined)
         setUncontrolledDate(next);
       onDisplayedMonthChange?.(startOfLocalMonth(next));
-      onDateChange?.({ date: formatCalendarDate(next) });
+      onDateChange?.({ date: formatLocalDate(next) as TemporalDate });
     },
     [controlledDisplayedDate, controlledDisplayedMonth, onDateChange, onDisplayedMonthChange],
   );
@@ -79,7 +83,7 @@ function CalendarInner(props: CalendarProps) {
   const navigate = React.useCallback(
     (offset: number) =>
       setDisplayedDate(
-        view === 'month'
+        view === 'month' || view === 'agenda'
           ? addMonths(displayedDate, offset)
           : addDays(displayedDate, offset * (view === 'week' ? 7 : 1)),
       ),
@@ -115,7 +119,7 @@ function CalendarInner(props: CalendarProps) {
         </Button>
       </View>
       <View direction="row" justify="space-between">
-        {(['day', 'week', 'month'] as const).map((candidate) => (
+        {(['agenda', 'day', 'week', 'month'] as const).map((candidate) => (
           <Button
             key={candidate}
             interactionPolicy={props.interactionPolicy}
@@ -150,6 +154,14 @@ function CalendarInner(props: CalendarProps) {
             setDisplayedDate(date);
             props.onSelectedDateChange?.(date);
           }}
+        />
+      ) : view === 'agenda' ? (
+        <CalendarAgenda
+          days={createCalendarAgenda({ displayedDate, events, locale, timeZone })}
+          density={density}
+          interactionPolicy={props.interactionPolicy}
+          onEventActivate={(id) => onEventActivate?.({ eventId: id })}
+          testID={props.testID}
         />
       ) : (
         <CalendarTimeView
@@ -204,7 +216,7 @@ function CalendarMonth({
   );
   const cellsById = React.useMemo(() => new Map(cells.map((cell) => [cell.id, cell])), [cells]);
   const disabledDateIds = React.useMemo(
-    () => new Set((props.disabledDates ?? []).map(formatCalendarDate)),
+    () => new Set((props.disabledDates ?? []).map(formatLocalDate)),
     [props.disabledDates],
   );
   const eventsByDate = React.useMemo(
@@ -349,7 +361,7 @@ function CalendarTimeView({
           intervals={intervals}
           lanes={[
             { height: TIME_AXIS_WIDTH, id: 'time-axis' },
-            ...dates.map((date) => ({ height: dayWidth, id: formatCalendarDate(date) })),
+            ...dates.map((date) => ({ height: dayWidth, id: formatLocalDate(date) })),
           ]}
           onIntervalPress={(interval) => {
             const event = eventByIntervalId.get(interval.id);
@@ -403,7 +415,7 @@ function CalendarTimeGridGeometry({
   return (
     <NativeView pointerEvents="none" style={{ height: layer.height, width: layer.width }}>
       {dates.map((date, index) => (
-        <React.Fragment key={formatCalendarDate(date)}>
+        <React.Fragment key={formatLocalDate(date)}>
           <NativeView
             style={{
               borderLeftWidth: 1,
@@ -490,8 +502,10 @@ function createEventsByDate(
 ): ReadonlyMap<string, readonly TemporalEvent[]> {
   return new Map(
     dates.map((date) => [
-      formatCalendarDate(date),
-      events.filter((event) => eventIntersectsDate(event, formatCalendarDate(date), timeZone)),
+      formatLocalDate(date),
+      events.filter((event) =>
+        eventIntersectsDate(event, formatLocalDate(date) as TemporalDate, timeZone),
+      ),
     ]),
   );
 }
@@ -504,7 +518,7 @@ function createTimeGridIntervals(
 ) {
   return dates.flatMap((date) =>
     events.flatMap((event) => {
-      const dateId = formatCalendarDate(date);
+      const dateId = formatLocalDate(date) as TemporalDate;
       if (!isTemporalTimedEvent(event)) return [];
       if (!eventIntersectsDate(event, dateId, timeZone)) return [];
       const zone = timeZone ?? event.range.timeZone;
@@ -538,7 +552,9 @@ function eventIntersectsDate(
   const zone = timeZone ?? event.range.timeZone;
   return (
     getZonedDateTimeParts(event.range.start, zone).date <= date &&
-    date <= getZonedDateTimeParts(resolveTimedEnd(event), zone).date
+    date <=
+      getZonedDateTimeParts(new Date(Date.parse(resolveTimedEnd(event)) - 1).toISOString(), zone)
+        .date
   );
 }
 
@@ -552,7 +568,7 @@ function resolveTimedEnd(event: TemporalTimedEvent): string {
   return (
     event.range.end ??
     new Date(
-      Date.parse(event.range.start) + parseDurationMinutes(event.range.duration) * 60_000,
+      Date.parse(event.range.start) + resolveCalendarDurationMilliseconds(event.range.duration),
     ).toISOString()
   );
 }
@@ -563,36 +579,30 @@ function getZonedDateTimeParts(
   timeZone: TemporalTimeZone,
 ): { date: TemporalDate; hour: number; minute: number } {
   const parts = new Intl.DateTimeFormat('en-CA', {
-    day: '2-digit',
     hour: '2-digit',
     hourCycle: 'h23',
     minute: '2-digit',
-    month: '2-digit',
     timeZone,
-    year: 'numeric',
   }).formatToParts(new Date(instant));
   const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
   return {
-    date: `${values.year}-${values.month}-${values.day}` as TemporalDate,
+    date: formatDateInTimeZone(new Date(instant), timeZone) as TemporalDate,
     hour: Number(values.hour),
     minute: Number(values.minute),
   };
 }
 
-/*** Parses the bounded hour-and-minute duration form used for Calendar placement. */
-function parseDurationMinutes(duration: string | undefined): number {
-  const match = /^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(duration ?? 'PT60M');
-  return match ? Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0) : 60;
-}
-
 /*** Adds a date-only duration without introducing a timezone. */
 function addDaysToDate(start: TemporalDate, duration: string | undefined): TemporalDate {
-  return formatCalendarDate(
+  return formatLocalDate(
     addDays(
       parseCalendarDate(start) ?? new Date(),
-      Math.max(1, Math.ceil(parseDurationMinutes(duration) / MINUTES_PER_DAY)),
+      Math.max(
+        1,
+        Math.ceil(resolveCalendarDurationMilliseconds(duration) / (MINUTES_PER_DAY * 60_000)),
+      ),
     ),
-  );
+  ) as TemporalDate;
 }
 
 /*** Parses a local YYYY-MM-DD date without UTC conversion. */
@@ -623,19 +633,15 @@ function startOfLocalMonth(value: Date): Date {
 function startOfLocalDay(value: Date): Date {
   return new Date(value.getFullYear(), value.getMonth(), value.getDate());
 }
-/*** Formats a Date as a timezone-independent local calendar identifier. */
-function formatCalendarDate(value: Date): TemporalDate {
-  return `${String(value.getFullYear()).padStart(4, '0')}-${String(value.getMonth() + 1).padStart(2, '0')}-${String(value.getDate()).padStart(2, '0')}` as TemporalDate;
-}
 /*** Compares local calendar dates using their canonical date-only identifiers. */
 function isSameLocalDay(left: Date, right: Date): boolean {
-  return formatCalendarDate(left) === formatCalendarDate(right);
+  return formatLocalDate(left) === formatLocalDate(right);
 }
 /*** Formats the controlled view title. */
 function formatViewLabel(value: Date, locale: string | undefined, view: CalendarView): string {
   return new Intl.DateTimeFormat(
     locale,
-    view === 'month'
+    view === 'month' || view === 'agenda'
       ? { month: 'long', year: 'numeric' }
       : { day: 'numeric', month: 'short', year: 'numeric' },
   ).format(value);

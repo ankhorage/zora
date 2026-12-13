@@ -1,6 +1,7 @@
+import { formatLocalDate } from '@ankhorage/utility/date';
 import { describe, expect, test } from 'bun:test';
 
-import { formatLocalDate, parseLocalDate } from './localDate';
+import { parseLocalDate } from './localDate';
 
 describe('local date serialization', () => {
   test('round-trips a valid YYYY-MM-DD value without a UTC conversion', () => {
