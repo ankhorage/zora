@@ -2403,12 +2403,12 @@
                 ],
                 "properties": {
                   "id": {
-                    "type": "string",
-                    "title": "Theme ID"
+                    "title": "Theme ID",
+                    "type": "string"
                   },
                   "name": {
-                    "type": "string",
-                    "title": "Theme name"
+                    "title": "Theme name",
+                    "type": "string"
                   },
                   "light": {
                     "type": "object",
@@ -2418,8 +2418,8 @@
                     ],
                     "properties": {
                       "primaryColor": {
-                        "type": "string",
-                        "title": "Primary color"
+                        "title": "Primary color",
+                        "type": "string"
                       },
                       "harmony": {
                         "type": "string",
@@ -2444,8 +2444,8 @@
                     ],
                     "properties": {
                       "primaryColor": {
-                        "type": "string",
-                        "title": "Primary color"
+                        "title": "Primary color",
+                        "type": "string"
                       },
                       "harmony": {
                         "type": "string",
@@ -2463,12 +2463,12 @@
                     }
                   },
                   "tokens": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "recipes": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   }
                 }
               },
@@ -2495,14 +2495,14 @@
                           "type": "string"
                         },
                         "target": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "additionalProperties": true,
+                          "type": "object"
                         },
                         "contexts": {
                           "type": "array",
                           "items": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "additionalProperties": true,
+                            "type": "object"
                           }
                         },
                         "tiePolicy": {
@@ -2530,14 +2530,14 @@
                           "type": "string"
                         },
                         "target": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "additionalProperties": true,
+                          "type": "object"
                         },
                         "contexts": {
                           "type": "array",
                           "items": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "additionalProperties": true,
+                            "type": "object"
                           }
                         },
                         "tiePolicy": {
@@ -2573,12 +2573,12 @@
                 ],
                 "properties": {
                   "id": {
-                    "type": "string",
-                    "title": "Theme ID"
+                    "title": "Theme ID",
+                    "type": "string"
                   },
                   "name": {
-                    "type": "string",
-                    "title": "Theme name"
+                    "title": "Theme name",
+                    "type": "string"
                   },
                   "light": {
                     "type": "object",
@@ -2588,8 +2588,8 @@
                     ],
                     "properties": {
                       "primaryColor": {
-                        "type": "string",
-                        "title": "Primary color"
+                        "title": "Primary color",
+                        "type": "string"
                       },
                       "harmony": {
                         "type": "string",
@@ -2614,8 +2614,8 @@
                     ],
                     "properties": {
                       "primaryColor": {
-                        "type": "string",
-                        "title": "Primary color"
+                        "title": "Primary color",
+                        "type": "string"
                       },
                       "harmony": {
                         "type": "string",
@@ -2633,12 +2633,12 @@
                     }
                   },
                   "tokens": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "recipes": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   }
                 }
               },
@@ -2661,12 +2661,12 @@
                     ]
                   },
                   "generated": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "surfaceTheme": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "selections": {
                     "type": "array",
@@ -2694,14 +2694,14 @@
                               "type": "string"
                             },
                             "target": {
-                              "type": "object",
-                              "additionalProperties": true
+                              "additionalProperties": true,
+                              "type": "object"
                             },
                             "contexts": {
                               "type": "array",
                               "items": {
-                                "type": "object",
-                                "additionalProperties": true
+                                "additionalProperties": true,
+                                "type": "object"
                               }
                             },
                             "tiePolicy": {
@@ -2710,9 +2710,9 @@
                           }
                         },
                         "result": {
-                          "type": "object",
                           "additionalProperties": true,
-                          "nullable": true
+                          "nullable": true,
+                          "type": "object"
                         }
                       }
                     }
@@ -2815,12 +2815,12 @@
                     ]
                   },
                   "generated": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "surfaceTheme": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "selections": {
                     "type": "array",
@@ -2848,14 +2848,14 @@
                               "type": "string"
                             },
                             "target": {
-                              "type": "object",
-                              "additionalProperties": true
+                              "additionalProperties": true,
+                              "type": "object"
                             },
                             "contexts": {
                               "type": "array",
                               "items": {
-                                "type": "object",
-                                "additionalProperties": true
+                                "additionalProperties": true,
+                                "type": "object"
                               }
                             },
                             "tiePolicy": {
@@ -2864,9 +2864,9 @@
                           }
                         },
                         "result": {
-                          "type": "object",
                           "additionalProperties": true,
-                          "nullable": true
+                          "nullable": true,
+                          "type": "object"
                         }
                       }
                     }
@@ -3056,16 +3056,16 @@
             ],
             "properties": {
               "id": {
-                "type": "string",
-                "title": "Theme ID"
+                "title": "Theme ID",
+                "type": "string"
               },
               "name": {
-                "type": "string",
-                "title": "Theme name"
+                "title": "Theme name",
+                "type": "string"
               },
               "primaryColor": {
-                "type": "string",
-                "title": "Primary color"
+                "title": "Primary color",
+                "type": "string"
               },
               "harmony": {
                 "type": "string",
@@ -3095,12 +3095,12 @@
             ],
             "properties": {
               "id": {
-                "type": "string",
-                "title": "Theme ID"
+                "title": "Theme ID",
+                "type": "string"
               },
               "name": {
-                "type": "string",
-                "title": "Theme name"
+                "title": "Theme name",
+                "type": "string"
               },
               "light": {
                 "type": "object",
@@ -3110,8 +3110,8 @@
                 ],
                 "properties": {
                   "primaryColor": {
-                    "type": "string",
-                    "title": "Primary color"
+                    "title": "Primary color",
+                    "type": "string"
                   },
                   "harmony": {
                     "type": "string",
@@ -3136,8 +3136,8 @@
                 ],
                 "properties": {
                   "primaryColor": {
-                    "type": "string",
-                    "title": "Primary color"
+                    "title": "Primary color",
+                    "type": "string"
                   },
                   "harmony": {
                     "type": "string",
@@ -3155,12 +3155,12 @@
                 }
               },
               "tokens": {
-                "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "type": "object"
               },
               "recipes": {
-                "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "type": "object"
               }
             }
           }
@@ -3169,11 +3169,13 @@
     ]
   },
   "scripts": {
-    "benchmark:flow-canvas": "bun scripts/benchmark-flow-canvas.ts",
     "build": "rm -rf dist web-dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun scripts/build-capabilities.ts && bun scripts/build-web-components.ts && bun scripts/normalize-node-esm-imports.ts",
+    "docs": "paradox",
+    "test": "bun run build && bun test src examples/grid-workspaces/time examples/grid-workspaces/plugins --isolate",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
+    "benchmark:flow-canvas": "bun scripts/benchmark-flow-canvas.ts",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "docs": "paradox",
     "examples:validate": "bun scripts/validate-example-projects.ts",
     "expo:candidate": "bun scripts/validate-expo-candidate.ts",
     "expo:reader-free": "bun scripts/validate-reader-free-expo.ts",
@@ -3183,7 +3185,6 @@
     "lint": "ankhorage-eslint . --max-warnings=0",
     "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "prepack": "bun run build",
-    "test": "bun run build && bun test src examples/grid-workspaces/time examples/grid-workspaces/plugins --isolate",
     "test:checkbox:chromium": "bun scripts/test-packed-checkbox-chromium.ts",
     "test:chess:chromium": "bun scripts/test-chess-chromium.ts",
     "test:color-picker:chromium": "bun scripts/test-packed-color-picker-chromium.ts",
@@ -3194,7 +3195,6 @@
     "test:packed-next-web-consumer": "bun scripts/verify-packed-next-web-consumer.ts",
     "test:packed-theme-consumer": "bun scripts/verify-packed-theme-consumer.ts",
     "test:packed-web-consumer": "bun scripts/verify-packed-web-consumer.ts",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
