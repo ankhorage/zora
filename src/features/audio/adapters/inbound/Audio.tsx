@@ -1,5 +1,6 @@
-import { Pressable } from '@ankhorage/surface/pressable';
 import React from 'react';
+
+import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { AudioProps } from '../../../../types/audio';
 import { IconButton } from '../../../button/public';
@@ -41,8 +42,8 @@ function AudioRange({
   readonly accessibilityLabel: string;
   readonly color: string;
   readonly disabled: boolean;
-  readonly onChange: (value: number) => void;
   readonly value: number;
+  readonly onChange: (value: number) => void;
 }) {
   const { theme } = useZoraTheme();
   const fraction = clampFraction(value);
@@ -55,11 +56,11 @@ function AudioRange({
       bg={theme.semantics.neutral.surface}
       disabled={disabled}
       height={16}
+      radius="full"
+      style={{ justifyContent: 'center', width: AUDIO_CONTROL_TRACK_WIDTH }}
       onPress={(event) =>
         onChange(clampFraction(event.nativeEvent.locationX / AUDIO_CONTROL_TRACK_WIDTH))
       }
-      radius="full"
-      style={{ justifyContent: 'center', width: AUDIO_CONTROL_TRACK_WIDTH }}
     >
       <View bg={color} height={4} radius="full" style={{ width: `${fraction * 100}%` }} />
     </Pressable>
@@ -134,8 +135,8 @@ function AudioInner({
           accessibilityLabel="Audio progress"
           color={theme.semantics.action.primary.base}
           disabled={disabled || duration <= 0}
-          onChange={seek}
           value={progress}
+          onChange={seek}
         />
         <Text accessibilityLiveRegion="polite" emphasis="muted" variant="caption">
           {`${formatAudioTime(currentTime)} / ${formatAudioTime(duration)}`}
@@ -149,8 +150,8 @@ function AudioInner({
           accessibilityLabel="Audio volume"
           color={theme.semantics.action.primary.base}
           disabled={disabled}
-          onChange={changeVolume}
           value={controller.volume}
+          onChange={changeVolume}
         />
       </View>
     </View>

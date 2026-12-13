@@ -1,5 +1,6 @@
-import type { InteractionPolicyProps } from '@ankhorage/surface';
 import type React from 'react';
+
+import type { InteractionPolicyProps } from '@ankhorage/surface';
 
 import type { ZoraComponentRegistry } from '../../types/registry';
 import { Accordion, AccordionItem } from '../accordion/public';
@@ -65,8 +66,8 @@ import { MissingElement } from '../missing-element/public';
 import { Modal } from '../modal/public';
 import { Pagination } from '../pagination/public';
 import { PaletteItem } from '../palette-item/public';
-import { Popover } from '../popover/public';
 import { PopoverMenu } from '../popover-menu/public';
+import { Popover } from '../popover/public';
 import { Progress, ProgressRing } from '../progress/public';
 import { Rating } from '../rating/public';
 import { Reader } from '../reader/public';

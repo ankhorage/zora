@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'bun:test';
+
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -24,8 +25,8 @@ await mock.module('@ankhorage/surface/button', () => ({
     children,
     leadingIcon,
     interactionPolicy,
-  }: React.PropsWithChildren<{ leadingIcon?: { name: string }; interactionPolicy?: string }>) => (
-    <button data-kind="button" data-icon={leadingIcon?.name} data-policy={interactionPolicy}>
+  }: React.PropsWithChildren<{ interactionPolicy?: string; leadingIcon?: { name: string } }>) => (
+    <button data-icon={leadingIcon?.name} data-kind="button" data-policy={interactionPolicy}>
       {children}
     </button>
   ),
@@ -42,9 +43,9 @@ await mock.module('@ankhorage/surface/icon-button', () => ({
     interactionPolicy?: string;
   }) => (
     <button
-      data-kind="icon"
       aria-label={accessibilityLabel}
       data-icon={icon.name}
+      data-kind="icon"
       data-policy={interactionPolicy}
     />
   ),
@@ -116,11 +117,11 @@ test('Toolbar composes action groups with dividers and vertical arrangement', ()
   const html = renderToStaticMarkup(
     <Toolbar
       dividers
-      orientation="vertical"
       groups={[
         { id: 'g1', actions: [actions[0]], presentation: 'icon' },
         { id: 'g2', actions: [actions[1]], presentation: 'icon' },
       ]}
+      orientation="vertical"
     />,
   );
   expect(html.match(/<hr/g)?.length).toBe(1);
@@ -140,11 +141,11 @@ test('ActionGroup forwards interactionPolicy to every generated button', () => {
 test('Toolbar forwards interactionPolicy through ActionGroup to generated buttons', () => {
   const html = renderToStaticMarkup(
     <Toolbar
-      interactionPolicy="passive"
       groups={[
         { id: 'g1', actions: [actions[0]], presentation: 'icon' },
         { id: 'g2', actions: [actions[1]] },
       ]}
+      interactionPolicy="passive"
     />,
   );
   expect(html.match(/data-policy="passive"/g)?.length).toBe(2);

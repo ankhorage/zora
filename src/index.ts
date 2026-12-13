@@ -91,6 +91,7 @@ export * from './features/missing-element/public';
 export * from './features/modal/public';
 export * from './features/pagination/public';
 export * from './features/palette-item/public';
+export * from './features/popover-menu/public';
 export type {
   PopoverAnchorRenderProps,
   PopoverPlacement,
@@ -98,7 +99,6 @@ export type {
 } from './features/popover/public';
 export { Popover } from './features/popover/public';
 export * from './features/popover/public';
-export * from './features/popover-menu/public';
 export * from './features/progress/public';
 export * from './features/rating/public';
 export type {

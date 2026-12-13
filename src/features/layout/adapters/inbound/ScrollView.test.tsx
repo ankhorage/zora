@@ -2,6 +2,7 @@
 // The module mocks below are process-wide in Bun, so this file relies on the repository's
 // `bun test --isolate` script; DOM globals are restored in afterAll.
 import { afterAll, expect, mock, test } from 'bun:test';
+
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -34,8 +35,8 @@ await mock.module('react-native', () => reactNativeWeb);
 // ZORA's ScrollView only needs Surface's ScrollView and ThemeScope; the real package would load
 // native-only peers, so the DOM-capable react-native-web ScrollView stands in for the primitive.
 type SurfaceScrollViewProps = React.ComponentProps<typeof reactNativeWeb.ScrollView> & {
-  readonly onRefresh?: () => void;
   readonly refreshing?: boolean;
+  readonly onRefresh?: () => void;
 };
 
 const surfaceScrollViewProps: SurfaceScrollViewProps[] = [];
@@ -106,9 +107,9 @@ function TrackedScrollView({
   mounted,
   scrollEnabled,
 }: {
-  readonly children?: React.ReactNode;
   readonly id: string;
   readonly mounted: Mounted;
+  readonly children?: React.ReactNode;
   readonly scrollEnabled?: boolean;
 }) {
   return (
@@ -238,7 +239,7 @@ test('never re-enables a ScrollView that the caller disabled explicitly', async 
     await release();
     expect(await mounted.swipe('page')).toBe(false);
 
-    await mounted.render(<TrackedScrollView id="page" mounted={mounted} scrollEnabled />);
+    await mounted.render(<TrackedScrollView scrollEnabled id="page" mounted={mounted} />);
     expect(await mounted.swipe('page')).toBe(true);
   } finally {
     await mounted.unmount();
@@ -251,7 +252,7 @@ test('forwards controlled refresh state and does not simulate a native pull gest
   const onRefresh = () => refreshSignals.push(undefined);
   try {
     await mounted.render(
-      <ScrollView refreshing={false} onRefresh={onRefresh} testID="refreshable-scroll-view" />,
+      <ScrollView refreshing={false} testID="refreshable-scroll-view" onRefresh={onRefresh} />,
     );
     expect(surfaceScrollViewProps.at(-1)?.refreshing).toBe(false);
     expect(surfaceScrollViewProps.at(-1)?.onRefresh).toBe(onRefresh);
@@ -263,12 +264,12 @@ test('forwards controlled refresh state and does not simulate a native pull gest
     expect(refreshSignals).toEqual([undefined]);
 
     await mounted.render(
-      <ScrollView refreshing onRefresh={onRefresh} testID="refreshable-scroll-view" />,
+      <ScrollView refreshing testID="refreshable-scroll-view" onRefresh={onRefresh} />,
     );
     expect(surfaceScrollViewProps.at(-1)?.refreshing).toBe(true);
 
     await mounted.render(
-      <ScrollView refreshing={false} onRefresh={onRefresh} testID="refreshable-scroll-view" />,
+      <ScrollView refreshing={false} testID="refreshable-scroll-view" onRefresh={onRefresh} />,
     );
     expect(surfaceScrollViewProps.at(-1)?.refreshing).toBe(false);
   } finally {
@@ -283,8 +284,8 @@ test('suppresses pull-to-refresh while the interaction policy is passive', async
     await mounted.render(
       <ScrollView
         interactionPolicy="passive"
-        onRefresh={onRefresh}
         testID="passive-refreshable-scroll-view"
+        onRefresh={onRefresh}
       />,
     );
 

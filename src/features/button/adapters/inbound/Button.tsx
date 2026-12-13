@@ -1,5 +1,6 @@
-import { Button as SurfaceButton } from '@ankhorage/surface/button';
 import React from 'react';
+
+import { Button as SurfaceButton } from '@ankhorage/surface/button';
 
 import type { ButtonProps } from '../../../../types/button';
 import { View } from '../../../layout/public';
@@ -33,9 +34,9 @@ function ButtonInner({
     <SurfaceButton
       {...props}
       color={recipe.color}
+      interactionPolicy={interactionPolicy}
       size={recipe.size}
       variant={recipe.variant}
-      interactionPolicy={interactionPolicy}
     />
   );
 

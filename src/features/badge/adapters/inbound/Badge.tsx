@@ -1,5 +1,6 @@
-import { Badge as SurfaceBadge } from '@ankhorage/surface/badge';
 import React from 'react';
+
+import { Badge as SurfaceBadge } from '@ankhorage/surface/badge';
 
 import type { BadgeProps } from '../../../../types/badge';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
@@ -24,8 +25,8 @@ function BadgeInner({
   return (
     <SurfaceBadge
       {...props}
-      content={children}
       color={recipe.color}
+      content={children}
       size={recipe.size}
       variant={recipe.variant}
     />

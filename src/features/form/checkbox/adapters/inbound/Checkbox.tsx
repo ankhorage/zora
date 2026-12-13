@@ -1,5 +1,6 @@
-import { Checkbox as SurfaceCheckbox } from '@ankhorage/surface/checkbox';
 import React from 'react';
+
+import { Checkbox as SurfaceCheckbox } from '@ankhorage/surface/checkbox';
 
 import type { CheckboxProps } from '../../../../../types/checkbox';
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';

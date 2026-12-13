@@ -1,7 +1,9 @@
-import type { MediaAssetReference } from '@ankhorage/contracts';
 import { describe, expect, test } from 'bun:test';
 
+import type { MediaAssetReference } from '@ankhorage/contracts';
+
 import type { AudioManifestProps, AudioProps } from '../../types/audio';
+
 import { audioMeta } from './audioMeta';
 
 describe('Audio public contract', () => {
