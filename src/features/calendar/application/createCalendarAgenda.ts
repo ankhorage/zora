@@ -1,4 +1,4 @@
-import { formatDateInTimeZone } from '@ankhorage/utility/date';
+import { formatDateInTimeZone, formatLocalDate } from '@ankhorage/utility/date';
 
 import type { CalendarAgendaDay } from '../../../types/calendarAgenda';
 import type { TemporalDate, TemporalEvent, TemporalTimeZone } from '../../../types/temporal';
@@ -31,7 +31,7 @@ export function createCalendarAgenda(input: {
     weekday: 'short',
   });
   return Array.from({ length: daysInMonth }, (_, index) => index + 1).flatMap((day) => {
-    const id = formatDate(year, month, day);
+    const id = formatLocalDate(new Date(year, month, day)) as TemporalDate;
     const entries = events.flatMap((event) => createEntry(event, id, locale, timeZone));
     return entries.length === 0
       ? []
@@ -113,10 +113,7 @@ function durationDays(duration: string | undefined): number {
 function addDays(date: TemporalDate, count: number): TemporalDate {
   const [year = 0, month = 1, day = 1] = date.split('-').map(Number);
   const next = new Date(Date.UTC(year, month - 1, day + count));
-  return formatDate(next.getUTCFullYear(), next.getUTCMonth(), next.getUTCDate());
-}
-
-/*** Formats a zero-based month and day as a `YYYY-MM-DD` identifier. */
-function formatDate(year: number, month: number, day: number): TemporalDate {
-  return `${String(year).padStart(4, '0')}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}` as TemporalDate;
+  return formatLocalDate(
+    new Date(next.getUTCFullYear(), next.getUTCMonth(), next.getUTCDate()),
+  ) as TemporalDate;
 }
