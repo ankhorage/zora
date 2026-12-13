@@ -1,5 +1,47 @@
 # Changelog
 
+## 31.1.1
+
+### Patch Changes
+
+- 4ef1593: Consolidate duplicated source into shared helpers for Calendar local-date formatting, game easing, system reduced-motion tracking, native list chrome props, link labels, GridView locked-scroll handling, DataTable selection state, and DataTable active-row and selection-event metadata shared by the DataTable and bindable registries. Serialized metadata is unchanged.
+
+## 31.1.0
+
+### Minor Changes
+
+- 4089cbb: Expose the themed `Pressable` with Surface feedback modes and manifest event metadata.
+
+## 31.0.8
+
+### Patch Changes
+
+- 03d7989: Update dependencies: `@ankhorage/surface`.
+
+## 31.0.7
+
+### Patch Changes
+
+- e48ab2f: Update dependencies: `@ankhorage/surface`.
+
+## 31.0.6
+
+### Patch Changes
+
+- 7767336: Update dependencies: `@ankhorage/surface`.
+
+## 31.0.5
+
+### Patch Changes
+
+- 2daac8e: Update dependencies: `@ankhorage/paradox`, `@ankhorage/runtime`.
+
+## 31.0.4
+
+### Patch Changes
+
+- d30731c: Update dependencies: `@ankhorage/contracts`, `@ankhorage/reader`.
+
 ## 31.0.3
 
 ### Patch Changes

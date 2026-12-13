@@ -792,6 +792,7 @@ Export paths: `src/index.ts`
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | direction | `Responsive<"row" \| "column"> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<string \| number> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -1159,6 +1160,7 @@ Export paths: `src/index.ts`
 | defaultChecked | `boolean \| undefined` | no | — |  |
 | direction | `Responsive<"row" \| "column"> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<string \| number> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -1488,6 +1490,7 @@ Export paths: `src/index.ts`
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -1849,7 +1852,7 @@ Export paths: `src/index.ts`
 
 ## FlatList
 
-Source: `src/features/list/adapters/inbound/FlatList.tsx:13:14`
+Source: `src/features/list/adapters/inbound/FlatList.tsx:11:14`
 
 Virtualizes keyed manifest children using React Native FlatList and the Runtime repeat contract.
 
@@ -2632,7 +2635,7 @@ Export paths: `src/index.ts`
 
 ## Link
 
-Source: `src/features/link/adapters/inbound/Link.web.tsx:14:14`
+Source: `src/features/link/adapters/inbound/Link.web.tsx:8:14`
 
 Renders a semantic browser anchor for internal navigation, external URLs, and downloads.
 
@@ -3086,6 +3089,7 @@ Export paths: `src/index.ts`
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | direction | `Responsive<'row' \| 'column'> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<number \| string> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -3280,6 +3284,80 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | tone | `ZoraCardTone \| undefined` | no | — |  |
 
+## Pressable
+
+Source: `src/features/pressable/adapters/inbound/Pressable.tsx:8:14`
+
+Exposes Surface press feedback through ZORA theme scopes without changing interaction semantics.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | `string \| undefined` | no | — |  |
+| accessibilityLabelledBy | `string \| string[] \| undefined` | no | — |  |
+| accessibilityRole | `string \| undefined` | no | — |  |
+| accessibilityState | `AccessibilityState \| undefined` | no | — |  |
+| accessible | `boolean \| undefined` | no | — |  |
+| align | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no | — |  |
+| alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no | — |  |
+| backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
+| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
+| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| borderWidth | `Responsive<number> \| undefined` | no | — |  |
+| bottom | `Responsive<number> \| undefined` | no | — |  |
+| children | `React.ReactNode \| ((state: InteractionState) => React.ReactNode)` | no | — |  |
+| columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| direction | `Responsive<"row" \| "column"> \| undefined` | no | — |  |
+| disabled | `boolean \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
+| flex | `Responsive<number> \| undefined` | no | — |  |
+| flexBasis | `Responsive<string \| number> \| undefined` | no | — |  |
+| flexGrow | `Responsive<number> \| undefined` | no | — |  |
+| flexShrink | `Responsive<number> \| undefined` | no | — |  |
+| gap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| height | `Responsive<string \| number> \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| justify | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no | — |  |
+| left | `Responsive<number> \| undefined` | no | — |  |
+| m | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| maxHeight | `Responsive<string \| number> \| undefined` | no | — |  |
+| maxWidth | `Responsive<string \| number> \| undefined` | no | — |  |
+| mb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| minHeight | `Responsive<string \| number> \| undefined` | no | — |  |
+| minWidth | `Responsive<string \| number> \| undefined` | no | — |  |
+| ml | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| mr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| my | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| nativeID | `string \| undefined` | no | — |  |
+| onLongPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| onPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
+| opacity | `Responsive<number> \| undefined` | no | — |  |
+| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| p | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| position | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no | — |  |
+| pr | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| pt | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| px | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| py | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| radius | `Responsive<RadiusValue> \| undefined` | no | — |  |
+| right | `Responsive<number> \| undefined` | no | — |  |
+| rowGap | `Responsive<SpaceValue> \| undefined` | no | — |  |
+| selectionDecoration | `SelectionDecoration \| undefined` | no | — |  |
+| style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+| top | `Responsive<number> \| undefined` | no | — |  |
+| width | `Responsive<string \| number> \| undefined` | no | — |  |
+| wrap | `Responsive<"wrap" \| "nowrap"> \| undefined` | no | — |  |
+| zIndex | `Responsive<number> \| undefined` | no | — |  |
+
 ## ProductCard
 
 Source: `src/features/card/adapters/inbound/ProductCard.tsx:13:14`
@@ -3383,6 +3461,7 @@ Export paths: `src/index.ts`
 | defaultChecked | `boolean \| undefined` | no | — |  |
 | direction | `Responsive<"row" \| "column"> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<string \| number> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |
@@ -3919,7 +3998,7 @@ Export paths: `src/index.ts`
 
 ## SectionList
 
-Source: `src/features/list/adapters/inbound/SectionList.tsx:14:14`
+Source: `src/features/list/adapters/inbound/SectionList.tsx:13:14`
 
 Virtualizes manifest children grouped by explicit section identities and child counts.
 
@@ -4316,6 +4395,7 @@ Export paths: `src/index.ts`
 | defaultChecked | `boolean \| undefined` | no | — |  |
 | direction | `Responsive<"row" \| "column"> \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
+| feedback | `PressableFeedback \| undefined` | no | — |  |
 | flex | `Responsive<number> \| undefined` | no | — |  |
 | flexBasis | `Responsive<string \| number> \| undefined` | no | — |  |
 | flexGrow | `Responsive<number> \| undefined` | no | — |  |

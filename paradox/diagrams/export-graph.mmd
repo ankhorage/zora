@@ -4,6 +4,8 @@ graph LR
   module_src_capabilities_createZoraCapabilities_ts["src/capabilities/createZoraCapabilities.ts"]
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_constants_authoring_ts["src/constants/authoring.ts"]
+  module_src_constants_dataTable_ts["src/constants/dataTable.ts"]
+  module_src_features_accessibility_utils_useSystemReducedMotion_ts["src/features/accessibility/utils/useSystemReducedMotion.ts"]
   module_src_features_accordion_accordionItemMeta_ts["src/features/accordion/accordionItemMeta.ts"]
   module_src_features_accordion_accordionMeta_ts["src/features/accordion/accordionMeta.ts"]
   module_src_features_accordion_adapters_inbound_Accordion_tsx["src/features/accordion/adapters/inbound/Accordion.tsx"]
@@ -83,6 +85,7 @@ graph LR
   module_src_features_calendar_application_isCalendarDateDisabled_ts["src/features/calendar/application/isCalendarDateDisabled.ts"]
   module_src_features_calendar_calendarMeta_ts["src/features/calendar/calendarMeta.ts"]
   module_src_features_calendar_public_ts["src/features/calendar/public.ts"]
+  module_src_features_calendar_utils_formatCalendarDate_ts["src/features/calendar/utils/formatCalendarDate.ts"]
   module_src_features_card_adapters_inbound_Card_tsx["src/features/card/adapters/inbound/Card.tsx"]
   module_src_features_card_adapters_inbound_MediaCard_tsx["src/features/card/adapters/inbound/MediaCard.tsx"]
   module_src_features_card_adapters_inbound_MetricCard_tsx["src/features/card/adapters/inbound/MetricCard.tsx"]
@@ -270,6 +273,7 @@ graph LR
   module_src_features_game_public_ts["src/features/game/public.ts"]
   module_src_features_game_utils_clampGamePercentage_ts["src/features/game/utils/clampGamePercentage.ts"]
   module_src_features_game_utils_measureGameEntity_ts["src/features/game/utils/measureGameEntity.ts"]
+  module_src_features_game_utils_resolveGameEntityEasing_ts["src/features/game/utils/resolveGameEntityEasing.ts"]
   module_src_features_game_utils_resolveGameEntityMotionPlan_ts["src/features/game/utils/resolveGameEntityMotionPlan.ts"]
   module_src_features_game_utils_toGamePercentage_ts["src/features/game/utils/toGamePercentage.ts"]
   module_src_features_game_utils_useAnimatedGameEntityValue_ts["src/features/game/utils/useAnimatedGameEntityValue.ts"]
@@ -376,9 +380,11 @@ graph LR
   module_src_features_link_adapters_inbound_Link_native_tsx["src/features/link/adapters/inbound/Link.native.tsx"]
   module_src_features_link_adapters_inbound_Link_tsx["src/features/link/adapters/inbound/Link.tsx"]
   module_src_features_link_adapters_inbound_Link_web_tsx["src/features/link/adapters/inbound/Link.web.tsx"]
+  module_src_features_link_adapters_inbound_LinkLabel_tsx["src/features/link/adapters/inbound/LinkLabel.tsx"]
   module_src_features_link_linkMeta_ts["src/features/link/linkMeta.ts"]
   module_src_features_link_public_ts["src/features/link/public.ts"]
   module_src_features_link_utils_linkThemeRecipeMeta_ts["src/features/link/utils/linkThemeRecipeMeta.ts"]
+  module_src_features_list_adapters_inbound_createNativeListChromeProps_tsx["src/features/list/adapters/inbound/createNativeListChromeProps.tsx"]
   module_src_features_list_adapters_inbound_FlatList_tsx["src/features/list/adapters/inbound/FlatList.tsx"]
   module_src_features_list_adapters_inbound_HorizontalListSeparator_tsx["src/features/list/adapters/inbound/HorizontalListSeparator.tsx"]
   module_src_features_list_adapters_inbound_List_tsx["src/features/list/adapters/inbound/List.tsx"]
@@ -429,6 +435,9 @@ graph LR
   module_src_features_popover_adapters_inbound_Popover_tsx["src/features/popover/adapters/inbound/Popover.tsx"]
   module_src_features_popover_popoverMeta_ts["src/features/popover/popoverMeta.ts"]
   module_src_features_popover_public_ts["src/features/popover/public.ts"]
+  module_src_features_pressable_adapters_inbound_Pressable_tsx["src/features/pressable/adapters/inbound/Pressable.tsx"]
+  module_src_features_pressable_pressableMeta_ts["src/features/pressable/pressableMeta.ts"]
+  module_src_features_pressable_public_ts["src/features/pressable/public.ts"]
   module_src_features_progress_adapters_inbound_Progress_tsx["src/features/progress/adapters/inbound/Progress.tsx"]
   module_src_features_progress_adapters_inbound_ProgressRing_tsx["src/features/progress/adapters/inbound/ProgressRing.tsx"]
   module_src_features_progress_progressMeta_ts["src/features/progress/progressMeta.ts"]
@@ -689,6 +698,7 @@ graph LR
   module_src_types_popover_menu_ts["src/types/popover-menu.ts"]
   module_src_types_popover_ts["src/types/popover.ts"]
   module_src_types_post_card_ts["src/types/post-card.ts"]
+  module_src_types_pressable_ts["src/types/pressable.ts"]
   module_src_types_product_card_ts["src/types/product-card.ts"]
   module_src_types_progress_ts["src/types/progress.ts"]
   module_src_types_provider_ts["src/types/provider.ts"]
@@ -1735,6 +1745,11 @@ graph LR
   export_PostCardProps -.-> export_PostAuthor
   export_PostCardProps -.-> export_PostCardMedia
   export_PostCardProps -.-> export_ZoraThemeMode
+  export_Pressable["Pressable"]
+  module_src_features_pressable_adapters_inbound_Pressable_tsx --> export_Pressable
+  export_PressableProps["PressableProps"]
+  module_src_types_pressable_ts --> export_PressableProps
+  export_PressableProps -.-> export_ZoraThemeMode
   export_ProductCard["ProductCard"]
   module_src_features_card_adapters_inbound_ProductCard_tsx --> export_ProductCard
   export_ProductCardProps["ProductCardProps"]

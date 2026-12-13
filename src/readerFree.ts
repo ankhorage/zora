@@ -397,6 +397,7 @@ export {
   type PopoverMenuActionIntent,
   type PopoverMenuProps,
 } from './features/popover-menu/public';
+export { Pressable, type PressableProps } from './features/pressable/public';
 export {
   Progress,
   type ProgressProps,

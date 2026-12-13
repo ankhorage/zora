@@ -1,7 +1,8 @@
 import React from 'react';
-import { Animated, Easing } from 'react-native';
+import { Animated } from 'react-native';
 
 import type { GameEntityEasing } from '../../../types/gamePresentation';
+import { resolveGameEntityEasing } from './resolveGameEntityEasing';
 import type { GameEntityMotionPlan } from './resolveGameEntityMotionPlan';
 
 interface MotionAnimationInput {
@@ -72,14 +73,14 @@ function createMotionAnimation(progress: Animated.Value, input: MotionAnimationI
     Animated.timing(progress, {
       toValue: 1,
       duration: input.durationMs,
-      easing: resolveMotionEasing(input.easing),
+      easing: resolveGameEntityEasing(input.easing),
       useNativeDriver: false,
     });
   const reverse = () =>
     Animated.timing(progress, {
       toValue: 0,
       duration: input.durationMs,
-      easing: resolveMotionEasing(input.easing),
+      easing: resolveGameEntityEasing(input.easing),
       useNativeDriver: false,
     });
   const movement = input.alternate
@@ -103,12 +104,4 @@ function createMotionSignature(plan: GameEntityMotionPlan): string {
     plan.motionRepeat,
     plan.motionAlternate,
   ].join(':');
-}
-
-/*** Map serializable timeline easing names onto React Native easing functions. */
-function resolveMotionEasing(easing: GameEntityEasing) {
-  if (easing === 'ease-in') return Easing.in((value) => Easing.ease(value));
-  if (easing === 'ease-out') return Easing.out((value) => Easing.ease(value));
-  if (easing === 'ease-in-out') return Easing.inOut((value) => Easing.ease(value));
-  return (value: number) => Easing.linear(value);
 }

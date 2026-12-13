@@ -7,7 +7,6 @@ import type { BarcodeScannerViewProps, ZoraComponentEventPayloadKind } from '.';
 import { ZORA_COMPONENT_META } from '.';
 
 const componentMetaByName = new Map(Object.entries(ZORA_COMPONENT_META));
-
 describe('ZORA_COMPONENT_META public API', () => {
   test('src/index.ts re-exports ZORA_COMPONENT_META', () => {
     expect(ZORA_COMPONENT_META).toBeDefined();
@@ -376,6 +375,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'TabPanel',
       'Toolbar',
       'Popover',
+      'Pressable',
     ]);
 
     for (const [key, meta] of Object.entries(ZORA_COMPONENT_META)) {
@@ -789,10 +789,9 @@ describe('ViewTransition authoring metadata', () => {
       { path: 'name', type: 'string', label: 'Transition name' },
       { path: 'types', type: 'unknown', label: 'Transition types' },
     ];
+    const events = [meta.events?.exit, meta.events?.update, meta.events?.share];
 
     expect(meta.events?.enter).toMatchObject({ eventType: 'viewTransition.enter' });
-    expect(meta.events?.exit.payloadFields).toEqual(expectedPayload);
-    expect(meta.events?.update.payloadFields).toEqual(expectedPayload);
-    expect(meta.events?.share.payloadFields).toEqual(expectedPayload);
+    for (const event of events) expect(event?.payloadFields).toEqual(expectedPayload);
   });
 });

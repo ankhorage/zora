@@ -1,3 +1,7 @@
+import {
+  DATA_TABLE_ACTIVE_ROW_ID_BINDING,
+  DATA_TABLE_SELECTION_EVENTS,
+} from '../../constants/dataTable';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const dataTableMeta = {
@@ -52,31 +56,9 @@ export const dataTableMeta = {
         acceptsFallback: true,
         acceptsTransforms: true,
       },
-      activeRowId: {
-        label: 'Active row ID',
-        description:
-          'Controlled stable row identity visibly activated independently of checkbox selection.',
-        value: { type: 'string' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
+      activeRowId: DATA_TABLE_ACTIVE_ROW_ID_BINDING,
     },
-    events: {
-      selectionChange: {
-        label: 'Selection change',
-        payload: {
-          eventType: 'dataTable.selectionChange',
-          fields: [{ path: 'selectedRowIds', type: 'unknown', label: 'Selected row IDs' }],
-        },
-      },
-      rowActivate: {
-        label: 'Activate row',
-        payload: {
-          eventType: 'dataTable.rowActivate',
-          fields: [{ path: 'rowId', type: 'string', label: 'Row ID' }],
-        },
-      },
-    },
+    events: DATA_TABLE_SELECTION_EVENTS,
   },
   props: {
     rows: { type: 'array', category: 'Data' },
