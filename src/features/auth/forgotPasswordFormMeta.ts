@@ -1,5 +1,7 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+import { AUTH_FORM_STATE_PROPS } from './constants/formMeta';
+
 export const forgotPasswordFormMeta = {
   name: 'ForgotPasswordForm',
   category: 'pattern',
@@ -42,8 +44,6 @@ export const forgotPasswordFormMeta = {
     identifierLabel: { category: 'Content', label: 'Identifier label', type: 'string' },
     signInLabel: { category: 'Content', label: 'Sign-in label', type: 'string' },
     submitLabel: { category: 'Content', label: 'Submit label', type: 'string' },
-    error: { category: 'State', label: 'Error', type: 'string' },
-    loading: { category: 'State', default: false, label: 'Loading', type: 'boolean' },
-    disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
+    ...AUTH_FORM_STATE_PROPS,
   },
 } as const satisfies ZoraComponentMeta;

@@ -1,5 +1,7 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+import { AUTH_FIELD_ITEM_SCHEMA, AUTH_FORM_STATE_PROPS } from './constants/formMeta';
+
 export const signUpFormMeta = {
   name: 'SignUpForm',
   category: 'pattern',
@@ -32,36 +34,10 @@ export const signUpFormMeta = {
       type: 'array',
       category: 'Authentication',
       label: 'Fields',
-      itemSchema: [
-        { key: 'name', schema: { category: 'Identity', label: 'Name', type: 'string' } },
-        { key: 'label', schema: { category: 'Content', label: 'Label', type: 'string' } },
-        {
-          key: 'type',
-          schema: {
-            type: 'enum',
-            category: 'Authentication',
-            label: 'Type',
-            enum: ['email', 'number', 'otp', 'password', 'tel', 'text', 'url'],
-          },
-        },
-        {
-          key: 'placeholder',
-          schema: { category: 'Content', label: 'Placeholder', type: 'string' },
-        },
-        {
-          key: 'required',
-          schema: { category: 'Validation', label: 'Required', type: 'boolean' },
-        },
-        {
-          key: 'disabled',
-          schema: { category: 'State', label: 'Disabled', type: 'boolean' },
-        },
-      ],
+      itemSchema: AUTH_FIELD_ITEM_SCHEMA,
     },
     signInLabel: { category: 'Content', label: 'Sign-in label', type: 'string' },
     submitLabel: { category: 'Content', label: 'Submit label', type: 'string' },
-    error: { category: 'State', label: 'Error', type: 'string' },
-    loading: { category: 'State', default: false, label: 'Loading', type: 'boolean' },
-    disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
+    ...AUTH_FORM_STATE_PROPS,
   },
 } as const satisfies ZoraComponentMeta;

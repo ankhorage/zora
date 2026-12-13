@@ -1,6 +1,8 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 import { ZORA_COLORS } from '../theme/colorModel';
 
+import { AUTH_LOADING_DISABLED_PROPS, AUTH_PROVIDER_ITEM_SCHEMA } from './constants/formMeta';
+
 export const oauthProviderListMeta = {
   name: 'OAuthProviderList',
   category: 'pattern',
@@ -28,15 +30,9 @@ export const oauthProviderListMeta = {
       type: 'array',
       category: 'Authentication',
       label: 'Providers',
-      itemSchema: [
-        { key: 'id', schema: { category: 'Identity', label: 'Provider ID', type: 'string' } },
-        { key: 'label', schema: { category: 'Content', label: 'Label', type: 'string' } },
-        { key: 'disabled', schema: { category: 'State', label: 'Disabled', type: 'boolean' } },
-        { key: 'loading', schema: { category: 'State', label: 'Loading', type: 'boolean' } },
-      ],
+      itemSchema: AUTH_PROVIDER_ITEM_SCHEMA,
     },
-    disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
-    loading: { category: 'State', default: false, label: 'Loading', type: 'boolean' },
+    ...AUTH_LOADING_DISABLED_PROPS,
     fullWidth: { category: 'Layout', label: 'Full width', type: 'boolean' },
     layout: {
       type: 'enum',

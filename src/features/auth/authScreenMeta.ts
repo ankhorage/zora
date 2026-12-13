@@ -1,5 +1,11 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+import {
+  AUTH_FIELD_ITEM_SCHEMA,
+  AUTH_FORM_STATE_PROPS,
+  AUTH_PROVIDER_ITEM_SCHEMA,
+} from './constants/formMeta';
+
 export const authScreenMeta = {
   name: 'AuthScreen',
   category: 'pattern',
@@ -53,9 +59,7 @@ export const authScreenMeta = {
     title: { category: 'Content', label: 'Title', type: 'string' },
     description: { category: 'Content', label: 'Description', type: 'string' },
     info: { category: 'State', label: 'Info', type: 'string' },
-    error: { category: 'State', label: 'Error', type: 'string' },
-    loading: { category: 'State', default: false, label: 'Loading', type: 'boolean' },
-    disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
+    ...AUTH_FORM_STATE_PROPS,
     identifiers: {
       type: 'array',
       category: 'Authentication',
@@ -67,42 +71,13 @@ export const authScreenMeta = {
       type: 'array',
       category: 'Authentication',
       label: 'Sign-up fields',
-      itemSchema: [
-        { key: 'name', schema: { category: 'Identity', label: 'Name', type: 'string' } },
-        { key: 'label', schema: { category: 'Content', label: 'Label', type: 'string' } },
-        {
-          key: 'type',
-          schema: {
-            type: 'enum',
-            category: 'Authentication',
-            label: 'Type',
-            enum: ['email', 'number', 'otp', 'password', 'tel', 'text', 'url'],
-          },
-        },
-        {
-          key: 'placeholder',
-          schema: { category: 'Content', label: 'Placeholder', type: 'string' },
-        },
-        {
-          key: 'required',
-          schema: { category: 'Validation', label: 'Required', type: 'boolean' },
-        },
-        {
-          key: 'disabled',
-          schema: { category: 'State', label: 'Disabled', type: 'boolean' },
-        },
-      ],
+      itemSchema: AUTH_FIELD_ITEM_SCHEMA,
     },
     oauthProviders: {
       type: 'array',
       category: 'Authentication',
       label: 'OAuth providers',
-      itemSchema: [
-        { key: 'id', schema: { category: 'Identity', label: 'Provider ID', type: 'string' } },
-        { key: 'label', schema: { category: 'Content', label: 'Label', type: 'string' } },
-        { key: 'disabled', schema: { category: 'State', label: 'Disabled', type: 'boolean' } },
-        { key: 'loading', schema: { category: 'State', label: 'Loading', type: 'boolean' } },
-      ],
+      itemSchema: AUTH_PROVIDER_ITEM_SCHEMA,
     },
     oauthSeparatorLabel: {
       category: 'Content',
