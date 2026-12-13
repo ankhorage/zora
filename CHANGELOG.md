@@ -1,5 +1,11 @@
 # Changelog
 
+## 31.2.0
+
+### Minor Changes
+
+- a8efaf5: Add a monthly `agenda` view to Calendar that lists the displayed month's non-empty days with chronologically ordered all-day, multi-day, and timed events, honoring the Calendar timezone and activating events through `onEventActivate`.
+
 ## 31.1.4
 
 ### Patch Changes

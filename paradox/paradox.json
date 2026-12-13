@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.1.4",
+      "value": "v31.2.0",
       "color": "cb3837"
     },
     {
@@ -1252,8 +1252,11 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/button/public.ts",
+        "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "src/features/calendar/application/createCalendarAgenda.ts",
         "src/features/calendar/application/createCalendarMonth.ts",
         "src/features/calendar/application/isCalendarDateDisabled.ts",
+        "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
         "src/features/grid-view/public.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
@@ -1267,10 +1270,35 @@
       ]
     },
     {
+      "path": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/typography/public.ts",
+        "src/types/calendar.ts",
+        "src/types/calendarAgenda.ts"
+      ],
+      "exports": [
+        "CalendarAgenda"
+      ]
+    },
+    {
+      "path": "src/features/calendar/application/createCalendarAgenda.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
+        "src/types/calendarAgenda.ts",
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "createCalendarAgenda"
+      ]
+    },
+    {
       "path": "src/features/calendar/application/createCalendarMonth.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/calendar/utils/formatCalendarDate.ts",
         "src/types/calendar.ts"
       ],
       "exports": [
@@ -1282,11 +1310,18 @@
       "path": "src/features/calendar/application/isCalendarDateDisabled.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/calendar/utils/formatCalendarDate.ts",
         "src/types/calendar.ts"
       ],
       "exports": [
         "isCalendarDateDisabled"
+      ]
+    },
+    {
+      "path": "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveCalendarDurationMilliseconds"
       ]
     },
     {
@@ -1333,14 +1368,6 @@
         "TemporalTimedRange",
         "TemporalTimeZone",
         "TemporalTone"
-      ]
-    },
-    {
-      "path": "src/features/calendar/utils/formatCalendarDate.ts",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "formatCalendarDate"
       ]
     },
     {
@@ -2355,7 +2382,6 @@
         "src/features/date-picker/composition/DatePickerContent.tsx",
         "src/features/date-picker/composition/DatePickerField.tsx",
         "src/features/date-picker/composition/DatePickerTrigger.tsx",
-        "src/features/date-picker/utils/localDate.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/date-picker.ts"
       ],
@@ -2378,7 +2404,6 @@
         "src/features/date-picker/composition/DatePickerContent.tsx",
         "src/features/date-picker/composition/DatePickerField.tsx",
         "src/features/date-picker/composition/DatePickerTrigger.tsx",
-        "src/features/date-picker/utils/localDate.ts",
         "src/features/surface/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/date-picker.ts"
@@ -2450,7 +2475,6 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "formatLocalDate",
         "parseLocalDate"
       ]
     },
@@ -9537,6 +9561,14 @@
       ]
     },
     {
+      "path": "src/types/calendarAgenda.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CalendarAgendaDay"
+      ]
+    },
+    {
       "path": "src/types/card.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -14789,7 +14821,7 @@
     {
       "name": "Calendar",
       "title": null,
-      "description": "Renders controlled month, week, and day Calendar views through GridView and TimeGrid.",
+      "description": "Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -14797,7 +14829,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 31,
+        "line": 35,
         "column": 14
       },
       "exportPaths": [
@@ -55142,14 +55174,14 @@
     },
     {
       "name": "Calendar",
-      "description": "Renders controlled month, week, and day Calendar views through GridView and TimeGrid.",
+      "description": "Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 31,
+        "line": 35,
         "column": 14
       },
       "exportPaths": [
@@ -76475,7 +76507,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 34,
+        "line": 38,
         "column": 1
       }
     },
@@ -76486,7 +76518,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 172,
+        "line": 184,
         "column": 1
       }
     },
@@ -76497,7 +76529,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 289,
+        "line": 301,
         "column": 1
       }
     },
@@ -76508,7 +76540,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 385,
+        "line": 397,
         "column": 1
       }
     },
@@ -76519,7 +76551,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 471,
+        "line": 483,
         "column": 1
       }
     },
@@ -76530,7 +76562,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 480,
+        "line": 492,
         "column": 1
       }
     },
@@ -76541,7 +76573,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 486,
+        "line": 498,
         "column": 1
       }
     },
@@ -76552,7 +76584,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 500,
+        "line": 514,
         "column": 1
       }
     },
@@ -76563,7 +76595,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 528,
+        "line": 542,
         "column": 1
       }
     },
@@ -76574,7 +76606,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 546,
+        "line": 562,
         "column": 1
       }
     },
@@ -76585,7 +76617,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 551,
+        "line": 567,
         "column": 1
       }
     },
@@ -76596,18 +76628,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 561,
-        "column": 1
-      }
-    },
-    {
-      "name": "parseDurationMinutes",
-      "description": "Parses the bounded hour-and-minute duration form used for Calendar placement.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 583,
+        "line": 577,
         "column": 1
       }
     },
@@ -76618,7 +76639,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 589,
+        "line": 596,
         "column": 1
       }
     },
@@ -76629,7 +76650,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 599,
+        "line": 609,
         "column": 1
       }
     },
@@ -76640,7 +76661,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 608,
+        "line": 618,
         "column": 1
       }
     },
@@ -76651,7 +76672,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 612,
+        "line": 622,
         "column": 1
       }
     },
@@ -76662,7 +76683,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 619,
+        "line": 629,
         "column": 1
       }
     },
@@ -76673,18 +76694,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 623,
-        "column": 1
-      }
-    },
-    {
-      "name": "formatCalendarDate",
-      "description": "Formats a Date as a timezone-independent local calendar identifier.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 627,
+        "line": 633,
         "column": 1
       }
     },
@@ -76695,7 +76705,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 631,
+        "line": 637,
         "column": 1
       }
     },
@@ -76706,7 +76716,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 635,
+        "line": 641,
         "column": 1
       }
     },
@@ -76717,7 +76727,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 644,
+        "line": 650,
         "column": 1
       }
     },
@@ -76728,7 +76738,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 648,
+        "line": 654,
         "column": 1
       }
     },
@@ -76739,7 +76749,84 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 657,
+        "line": 663,
+        "column": 1
+      }
+    },
+    {
+      "name": "CalendarAgenda",
+      "description": "Renders non-empty days as a chronological list with stable event activation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCalendarAgenda",
+      "description": "Groups the displayed month's events into chronologically ordered, non-empty agenda days.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "createEntry",
+      "description": "Resolves an event's agenda entry for one date, or nothing when it does not occupy that date.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "compareEntries",
+      "description": "Orders all-day, continuing, then timed entries by start instant, with a stable title/id tiebreak.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "zonedDate",
+      "description": "Reads an instant as a calendar date in an IANA timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "durationDays",
+      "description": "Converts an all-day duration into whole days.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
+      "name": "addDays",
+      "description": "Adds whole days to a date-only value without involving a timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "line": 113,
         "column": 1
       }
     },
@@ -76750,7 +76837,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/createCalendarMonth.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -76761,7 +76848,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/createCalendarMonth.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       }
     },
@@ -76772,7 +76859,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/isCalendarDateDisabled.ts",
-        "line": 5,
+        "line": 6,
         "column": 1
       }
     },
@@ -76783,7 +76870,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/isCalendarDateDisabled.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -76794,18 +76881,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/isCalendarDateDisabled.ts",
-        "line": 32,
+        "line": 33,
         "column": 1
       }
     },
     {
-      "name": "formatCalendarDate",
-      "description": "Formats a Date as a timezone-independent local Calendar identifier.",
+      "name": "resolveCalendarDurationMilliseconds",
+      "description": "Resolves Calendar's default one-hour duration with Utility's ISO-8601 precision.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/calendar/utils/formatCalendarDate.ts",
-        "line": 2,
+        "filePath": "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -78775,17 +78862,6 @@
       "sourceLocation": {
         "filePath": "src/features/date-picker/utils/localDate.ts",
         "line": 4,
-        "column": 1
-      }
-    },
-    {
-      "name": "formatLocalDate",
-      "description": "Serialize a Date as a local calendar date suitable for manifest state.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/date-picker/utils/localDate.ts",
-        "line": 24,
         "column": 1
       }
     },
@@ -91898,23 +91974,28 @@
         "sourcePath": "src/features/button/utils/themeRecipeMeta.ts"
       },
       {
+        "fromPath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "toPath": "src/types/calendarAgenda.ts",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromPath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromPath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "toPath": "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
         "fromPath": "src/features/calendar/application/createCalendarMonth.ts",
         "toPath": "src/types/calendar.ts",
         "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
       },
       {
-        "fromPath": "src/features/calendar/application/createCalendarMonth.ts",
-        "toPath": "src/features/calendar/utils/formatCalendarDate.ts",
-        "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
-      },
-      {
         "fromPath": "src/features/calendar/application/isCalendarDateDisabled.ts",
         "toPath": "src/types/calendar.ts",
-        "sourcePath": "src/features/calendar/application/isCalendarDateDisabled.ts"
-      },
-      {
-        "fromPath": "src/features/calendar/application/isCalendarDateDisabled.ts",
-        "toPath": "src/features/calendar/utils/formatCalendarDate.ts",
         "sourcePath": "src/features/calendar/application/isCalendarDateDisabled.ts"
       },
       {
@@ -93524,6 +93605,11 @@
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/calendar/application/createCalendarAgenda.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toPath": "src/features/calendar/application/createCalendarMonth.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
@@ -93531,6 +93617,41 @@
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toPath": "src/features/calendar/application/isCalendarDateDisabled.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "toPath": "src/types/calendar.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "toPath": "src/types/calendarAgenda.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
       },
       {
         "fromPath": "src/features/card/adapters/inbound/Card.tsx",
@@ -94143,11 +94264,6 @@
         "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.native.tsx"
       },
       {
-        "fromPath": "src/features/date-picker/adapters/inbound/DatePicker.native.tsx",
-        "toPath": "src/features/date-picker/utils/localDate.ts",
-        "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.native.tsx"
-      },
-      {
         "fromPath": "src/features/date-picker/adapters/inbound/DatePicker.tsx",
         "toPath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx",
         "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.tsx"
@@ -94180,11 +94296,6 @@
       {
         "fromPath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx",
         "toPath": "src/features/date-picker/composition/DatePickerTrigger.tsx",
-        "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx"
-      },
-      {
-        "fromPath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx",
-        "toPath": "src/features/date-picker/utils/localDate.ts",
         "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx"
       },
       {
@@ -98663,6 +98774,60 @@
         "sourcePath": "src/features/button/utils/resolveButtonThemeRecipe.ts"
       },
       {
+        "fromSymbol": "src/features/calendar/application/createCalendarAgenda.ts",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/createCalendarAgenda.ts",
+        "toSymbol": "createEntry",
+        "callExpression": "createEntry",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "addDays",
+        "callExpression": "addDays",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "durationDays",
+        "callExpression": "durationDays",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "resolveCalendarDurationMilliseconds",
+        "callExpression": "resolveCalendarDurationMilliseconds",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "zonedDate",
+        "callExpression": "zonedDate",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromSymbol": "zonedDate",
+        "toSymbol": "formatDateInTimeZone",
+        "callExpression": "formatDateInTimeZone",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromSymbol": "durationDays",
+        "toSymbol": "resolveCalendarDurationMilliseconds",
+        "callExpression": "resolveCalendarDurationMilliseconds",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
+        "fromSymbol": "addDays",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
+        "sourcePath": "src/features/calendar/application/createCalendarAgenda.ts"
+      },
+      {
         "fromSymbol": "createCalendarMonth",
         "toSymbol": "startOfLocalMonth",
         "callExpression": "startOfLocalMonth",
@@ -98670,8 +98835,8 @@
       },
       {
         "fromSymbol": "src/features/calendar/application/createCalendarMonth.ts",
-        "toSymbol": "formatCalendarDate",
-        "callExpression": "formatCalendarDate",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
         "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
       },
       {
@@ -98682,8 +98847,8 @@
       },
       {
         "fromSymbol": "isCalendarDateDisabled",
-        "toSymbol": "formatCalendarDate",
-        "callExpression": "formatCalendarDate",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
         "sourcePath": "src/features/calendar/application/isCalendarDateDisabled.ts"
       },
       {
@@ -98697,6 +98862,18 @@
         "toSymbol": "startOfLocalDay",
         "callExpression": "startOfLocalDay",
         "sourcePath": "src/features/calendar/application/isCalendarDateDisabled.ts"
+      },
+      {
+        "fromSymbol": "resolveCalendarDurationMilliseconds",
+        "toSymbol": "parseIso8601Duration",
+        "callExpression": "parseIso8601Duration",
+        "sourcePath": "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts"
+      },
+      {
+        "fromSymbol": "resolveCalendarDurationMilliseconds",
+        "toSymbol": "toIso8601DurationMilliseconds",
+        "callExpression": "toIso8601DurationMilliseconds",
+        "sourcePath": "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts"
       },
       {
         "fromSymbol": "resolveCardThemeRecipe",
@@ -101292,8 +101469,8 @@
       },
       {
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "formatCalendarDate",
-        "callExpression": "formatCalendarDate",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -101366,6 +101543,12 @@
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toSymbol": "onSelectedDateChange",
         "callExpression": "props.onSelectedDateChange",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarInner",
+        "toSymbol": "createCalendarAgenda",
+        "callExpression": "createCalendarAgenda",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -101514,14 +101697,20 @@
       },
       {
         "fromSymbol": "resolveTimedEnd",
-        "toSymbol": "parseDurationMinutes",
-        "callExpression": "parseDurationMinutes",
+        "toSymbol": "resolveCalendarDurationMilliseconds",
+        "callExpression": "resolveCalendarDurationMilliseconds",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "getZonedDateTimeParts",
+        "toSymbol": "formatDateInTimeZone",
+        "callExpression": "formatDateInTimeZone",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
         "fromSymbol": "addDaysToDate",
-        "toSymbol": "formatCalendarDate",
-        "callExpression": "formatCalendarDate",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -101538,15 +101727,21 @@
       },
       {
         "fromSymbol": "addDaysToDate",
-        "toSymbol": "parseDurationMinutes",
-        "callExpression": "parseDurationMinutes",
+        "toSymbol": "resolveCalendarDurationMilliseconds",
+        "callExpression": "resolveCalendarDurationMilliseconds",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
         "fromSymbol": "isSameLocalDay",
-        "toSymbol": "formatCalendarDate",
-        "callExpression": "formatCalendarDate",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "toSymbol": "onEventActivate",
+        "callExpression": "onEventActivate",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
       },
       {
         "fromSymbol": "src/features/card/adapters/inbound/Card.tsx",

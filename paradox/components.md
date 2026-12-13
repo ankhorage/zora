@@ -870,9 +870,9 @@ Export paths: `src/index.ts`
 
 ## Calendar
 
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:31:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:35:14`
 
-Renders controlled month, week, and day Calendar views through GridView and TimeGrid.
+Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
 Export paths: `src/index.ts`
 
