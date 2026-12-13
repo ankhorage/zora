@@ -1,0 +1,4 @@
+/*** Recognize record-shaped values within the independently distributed skill bundle. */
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
