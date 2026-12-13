@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.1.0",
+      "value": "v31.1.1",
       "color": "cb3837"
     },
     {
@@ -299,6 +299,23 @@
         "SCREEN_SECTION_ALLOWED_CHILDREN",
         "TABLETOP_ALLOWED_CHILDREN",
         "ZORA_THEME_TOKEN_FAMILIES"
+      ]
+    },
+    {
+      "path": "src/constants/dataTable.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "DATA_TABLE_ACTIVE_ROW_ID_BINDING",
+        "DATA_TABLE_SELECTION_EVENTS"
+      ]
+    },
+    {
+      "path": "src/features/accessibility/utils/useSystemReducedMotion.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "useSystemReducedMotion"
       ]
     },
     {
@@ -1253,6 +1270,7 @@
       "path": "src/features/calendar/application/createCalendarMonth.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/calendar/utils/formatCalendarDate.ts",
         "src/types/calendar.ts"
       ],
       "exports": [
@@ -1264,6 +1282,7 @@
       "path": "src/features/calendar/application/isCalendarDateDisabled.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/calendar/utils/formatCalendarDate.ts",
         "src/types/calendar.ts"
       ],
       "exports": [
@@ -1314,6 +1333,14 @@
         "TemporalTimedRange",
         "TemporalTimeZone",
         "TemporalTone"
+      ]
+    },
+    {
+      "path": "src/features/calendar/utils/formatCalendarDate.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "formatCalendarDate"
       ]
     },
     {
@@ -2285,6 +2312,7 @@
       "path": "src/features/data-table/dataTableMeta.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/dataTable.ts",
         "src/types/authoring.ts"
       ],
       "exports": [
@@ -3603,6 +3631,16 @@
       ]
     },
     {
+      "path": "src/features/game/utils/resolveGameEntityEasing.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/gamePresentation.ts"
+      ],
+      "exports": [
+        "resolveGameEntityEasing"
+      ]
+    },
+    {
       "path": "src/features/game/utils/resolveGameEntityMotionPlan.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -3627,6 +3665,7 @@
       "path": "src/features/game/utils/useAnimatedGameEntityValue.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/game/utils/resolveGameEntityEasing.ts",
         "src/types/gamePresentation.ts"
       ],
       "exports": [
@@ -3663,6 +3702,7 @@
       "path": "src/features/game/utils/useGameEntityMotionProgress.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/game/utils/resolveGameEntityEasing.ts",
         "src/features/game/utils/resolveGameEntityMotionPlan.ts",
         "src/types/gamePresentation.ts"
       ],
@@ -3673,7 +3713,9 @@
     {
       "path": "src/features/game/utils/useGameReducedMotion.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/accessibility/utils/useSystemReducedMotion.ts"
+      ],
       "exports": [
         "useGameReducedMotion"
       ]
@@ -4791,11 +4833,8 @@
       "path": "src/features/link/adapters/inbound/Link.native.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "src/features/link/adapters/inbound/LinkLabel.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
-        "src/features/theme/composition/useZoraThemeRecipe.ts",
-        "src/features/typography/public.ts",
-        "src/features/typography/utils/resolveTextThemeRecipe.ts",
         "src/types/link.ts"
       ],
       "exports": [
@@ -4814,15 +4853,26 @@
       "path": "src/features/link/adapters/inbound/Link.web.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "src/features/link/adapters/inbound/LinkLabel.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/types/link.ts"
+      ],
+      "exports": [
+        "Link"
+      ]
+    },
+    {
+      "path": "src/features/link/adapters/inbound/LinkLabel.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/link/utils/linkThemeRecipeMeta.ts",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
         "src/features/typography/public.ts",
         "src/features/typography/utils/resolveTextThemeRecipe.ts",
         "src/types/link.ts"
       ],
       "exports": [
-        "Link"
+        "LinkLabel"
       ]
     },
     {
@@ -4860,15 +4910,26 @@
       ]
     },
     {
-      "path": "src/features/list/adapters/inbound/FlatList.tsx",
+      "path": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/list/adapters/inbound/HorizontalListSeparator.tsx",
-        "src/features/list/adapters/inbound/useListVisibility.ts",
         "src/features/list/adapters/inbound/VerticalListSeparator.tsx",
+        "src/features/typography/public.ts",
+        "src/types/manifest-list.ts"
+      ],
+      "exports": [
+        "createNativeListChromeProps"
+      ]
+    },
+    {
+      "path": "src/features/list/adapters/inbound/FlatList.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
+        "src/features/list/adapters/inbound/useListVisibility.ts",
         "src/features/list/constants/virtualization.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
-        "src/features/typography/public.ts",
         "src/types/manifest-list.ts"
       ],
       "exports": [
@@ -4932,9 +4993,8 @@
       "path": "src/features/list/adapters/inbound/SectionList.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/list/adapters/inbound/HorizontalListSeparator.tsx",
+        "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
         "src/features/list/adapters/inbound/useListVisibility.ts",
-        "src/features/list/adapters/inbound/VerticalListSeparator.tsx",
         "src/features/list/application/use-cases/partitionListSections.ts",
         "src/features/list/constants/virtualization.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
@@ -5691,6 +5751,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/constants/authoring.ts",
+        "src/constants/dataTable.ts",
         "src/features/image/imageMeta.ts",
         "src/features/reader/meta.ts"
       ],
@@ -7964,7 +8025,9 @@
     {
       "path": "src/features/view-transition/utils/useViewTransitionReducedMotion.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/features/accessibility/utils/useSystemReducedMotion.ts"
+      ],
       "exports": [
         "useViewTransitionReducedMotion"
       ]
@@ -22632,7 +22695,7 @@
       "modulePath": "src/features/list/adapters/inbound/FlatList.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/FlatList.tsx",
-        "line": 13,
+        "line": 11,
         "column": 14
       },
       "exportPaths": [
@@ -28770,7 +28833,7 @@
       "modulePath": "src/features/link/adapters/inbound/Link.web.tsx",
       "sourceLocation": {
         "filePath": "src/features/link/adapters/inbound/Link.web.tsx",
-        "line": 14,
+        "line": 8,
         "column": 14
       },
       "exportPaths": [
@@ -38613,7 +38676,7 @@
       "modulePath": "src/features/list/adapters/inbound/SectionList.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/SectionList.tsx",
-        "line": 14,
+        "line": 13,
         "column": 14
       },
       "exportPaths": [
@@ -48764,7 +48827,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 7,
+        "line": 11,
         "column": 14
       },
       "exportPaths": [
@@ -49022,7 +49085,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 547,
+        "line": 529,
         "column": 1
       },
       "exportPaths": [
@@ -59564,7 +59627,7 @@
       "modulePath": "src/features/list/adapters/inbound/FlatList.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/FlatList.tsx",
-        "line": 13,
+        "line": 11,
         "column": 14
       },
       "exportPaths": [
@@ -63043,7 +63106,7 @@
       "modulePath": "src/features/link/adapters/inbound/Link.web.tsx",
       "sourceLocation": {
         "filePath": "src/features/link/adapters/inbound/Link.web.tsx",
-        "line": 14,
+        "line": 8,
         "column": 14
       },
       "exportPaths": [
@@ -69296,7 +69359,7 @@
       "modulePath": "src/features/list/adapters/inbound/SectionList.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/SectionList.tsx",
-        "line": 14,
+        "line": 13,
         "column": 14
       },
       "exportPaths": [
@@ -75416,6 +75479,17 @@
       }
     },
     {
+      "name": "useSystemReducedMotion",
+      "description": "Track the cross-platform system reduced-motion preference, starting from the given initial state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/accessibility/utils/useSystemReducedMotion.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
       "name": "AccordionInner",
       "description": "Routes the public accordion union to its single or multiple Surface contract.",
       "see": [],
@@ -76676,18 +76750,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/createCalendarMonth.ts",
-        "line": 10,
-        "column": 1
-      }
-    },
-    {
-      "name": "formatLocalDate",
-      "description": "Formats a Date as a timezone-independent local calendar identifier.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/calendar/application/createCalendarMonth.ts",
-        "line": 28,
+        "line": 11,
         "column": 1
       }
     },
@@ -76698,7 +76761,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/createCalendarMonth.ts",
-        "line": 36,
+        "line": 29,
         "column": 1
       }
     },
@@ -76709,7 +76772,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/isCalendarDateDisabled.ts",
-        "line": 4,
+        "line": 5,
         "column": 1
       }
     },
@@ -76720,7 +76783,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/isCalendarDateDisabled.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -76731,18 +76794,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/isCalendarDateDisabled.ts",
-        "line": 31,
+        "line": 32,
         "column": 1
       }
     },
     {
       "name": "formatCalendarDate",
-      "description": "Formats a Date as a timezone-independent local calendar identifier.",
+      "description": "Formats a Date as a timezone-independent local Calendar identifier.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/calendar/application/isCalendarDateDisabled.ts",
-        "line": 36,
+        "filePath": "src/features/calendar/utils/formatCalendarDate.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -78485,13 +78548,24 @@
       }
     },
     {
+      "name": "useDataTableSelectionState",
+      "description": "Resolves stable row identities and the controlled checkbox-selection state shared by table presentations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "line": 429,
+        "column": 1
+      }
+    },
+    {
       "name": "DataTableDesktop",
       "description": "Presents rows as a virtualized table whose header, selection, actions and cells share one GridView layout.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 429,
+        "line": 464,
         "column": 1
       }
     },
@@ -78502,7 +78576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 487,
+        "line": 527,
         "column": 9
       }
     },
@@ -78513,7 +78587,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 585,
+        "line": 625,
         "column": 1
       }
     },
@@ -78524,7 +78598,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 620,
+        "line": 665,
         "column": 9
       }
     },
@@ -78535,7 +78609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 699,
+        "line": 744,
         "column": 1
       }
     },
@@ -80080,6 +80154,17 @@
       }
     },
     {
+      "name": "resolveGameEntityEasing",
+      "description": "Map serializable easing names onto React Native easing functions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/game/utils/resolveGameEntityEasing.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveGameEntityMotionPlan",
       "description": "Normalize serializable GameEntity motion props against the current reduced-motion preference.",
       "see": [],
@@ -80130,18 +80215,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/game/utils/useAnimatedGameEntityValue.ts",
-        "line": 7,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveGameEntityEasing",
-      "description": "Map serializable easing names onto React Native easing functions.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/game/utils/useAnimatedGameEntityValue.ts",
-        "line": 36,
+        "line": 8,
         "column": 1
       }
     },
@@ -80185,7 +80259,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/game/utils/useGameEntityMotionProgress.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -80196,7 +80270,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/game/utils/useGameEntityMotionProgress.ts",
-        "line": 70,
+        "line": 71,
         "column": 1
       }
     },
@@ -80207,7 +80281,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/game/utils/useGameEntityMotionProgress.ts",
-        "line": 71,
+        "line": 72,
         "column": 9
       }
     },
@@ -80218,7 +80292,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/game/utils/useGameEntityMotionProgress.ts",
-        "line": 78,
+        "line": 79,
         "column": 9
       }
     },
@@ -80229,18 +80303,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/game/utils/useGameEntityMotionProgress.ts",
-        "line": 97,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveMotionEasing",
-      "description": "Map serializable timeline easing names onto React Native easing functions.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/game/utils/useGameEntityMotionProgress.ts",
-        "line": 109,
+        "line": 98,
         "column": 1
       }
     },
@@ -80251,7 +80314,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/game/utils/useGameReducedMotion.ts",
-        "line": 5,
+        "line": 4,
         "column": 1
       }
     },
@@ -82148,13 +82211,24 @@
       }
     },
     {
+      "name": "restoreLockedScroll",
+      "description": "Restores a locked scroll axis to its mapped position and reports whether the signal was consumed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
+        "line": 179,
+        "column": 9
+      }
+    },
+    {
       "name": "handleNativeScroll",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 179,
+        "line": 191,
         "column": 9
       }
     },
@@ -82165,7 +82239,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 193,
+        "line": 197,
         "column": 9
       }
     },
@@ -82176,7 +82250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 207,
+        "line": 203,
         "column": 9
       }
     },
@@ -82187,7 +82261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 340,
+        "line": 328,
         "column": 9
       }
     },
@@ -82198,7 +82272,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 550,
+        "line": 538,
         "column": 1
       }
     },
@@ -82209,7 +82283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 567,
+        "line": 555,
         "column": 1
       }
     },
@@ -82220,7 +82294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 575,
+        "line": 563,
         "column": 1
       }
     },
@@ -82231,7 +82305,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 622,
+        "line": 610,
         "column": 1
       }
     },
@@ -82242,7 +82316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 638,
+        "line": 626,
         "column": 1
       }
     },
@@ -82253,7 +82327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 650,
+        "line": 638,
         "column": 1
       }
     },
@@ -82264,7 +82338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 655,
+        "line": 643,
         "column": 1
       }
     },
@@ -82275,7 +82349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/grid-view/adapters/inbound/GridView.tsx",
-        "line": 678,
+        "line": 666,
         "column": 1
       }
     },
@@ -82748,7 +82822,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/link/adapters/inbound/Link.native.tsx",
-        "line": 18,
+        "line": 13,
         "column": 1
       }
     },
@@ -82759,7 +82833,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/link/adapters/inbound/Link.web.tsx",
-        "line": 17,
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "LinkLabel",
+      "description": "Renders the underlined link label shared by the native and web link adapters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNativeListChromeProps",
+      "description": "Resolves the scroll, separator, indicator, and placeholder props shared by native list adapters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
+        "line": 9,
         "column": 1
       }
     },
@@ -82770,7 +82866,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/FlatList.tsx",
-        "line": 16,
+        "line": 14,
         "column": 1
       }
     },
@@ -82880,7 +82976,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/SectionList.tsx",
-        "line": 17,
+        "line": 16,
         "column": 1
       }
     },
@@ -86323,7 +86419,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/view-transition/utils/useViewTransitionReducedMotion.ts",
-        "line": 5,
+        "line": 4,
         "column": 1
       }
     },
@@ -89113,6 +89209,11 @@
       },
       {
         "fromPath": "src/features/data-table/dataTableMeta.ts",
+        "toPath": "src/constants/dataTable.ts",
+        "sourcePath": "src/features/data-table/dataTableMeta.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/dataTableMeta.ts",
         "toPath": "src/types/authoring.ts",
         "sourcePath": "src/features/data-table/dataTableMeta.ts"
       },
@@ -89939,6 +90040,11 @@
       {
         "fromPath": "src/features/registry/bindableComponentMeta.ts",
         "toPath": "src/constants/authoring.ts",
+        "sourcePath": "src/features/registry/bindableComponentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/bindableComponentMeta.ts",
+        "toPath": "src/constants/dataTable.ts",
         "sourcePath": "src/features/registry/bindableComponentMeta.ts"
       },
       {
@@ -91797,8 +91903,18 @@
         "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
       },
       {
+        "fromPath": "src/features/calendar/application/createCalendarMonth.ts",
+        "toPath": "src/features/calendar/utils/formatCalendarDate.ts",
+        "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
+      },
+      {
         "fromPath": "src/features/calendar/application/isCalendarDateDisabled.ts",
         "toPath": "src/types/calendar.ts",
+        "sourcePath": "src/features/calendar/application/isCalendarDateDisabled.ts"
+      },
+      {
+        "fromPath": "src/features/calendar/application/isCalendarDateDisabled.ts",
+        "toPath": "src/features/calendar/utils/formatCalendarDate.ts",
         "sourcePath": "src/features/calendar/application/isCalendarDateDisabled.ts"
       },
       {
@@ -92187,6 +92303,11 @@
         "sourcePath": "src/features/game/utils/measureGameEntity.ts"
       },
       {
+        "fromPath": "src/features/game/utils/resolveGameEntityEasing.ts",
+        "toPath": "src/types/gamePresentation.ts",
+        "sourcePath": "src/features/game/utils/resolveGameEntityEasing.ts"
+      },
+      {
         "fromPath": "src/features/game/utils/resolveGameEntityMotionPlan.ts",
         "toPath": "src/types/gamePresentation.ts",
         "sourcePath": "src/features/game/utils/resolveGameEntityMotionPlan.ts"
@@ -92199,6 +92320,11 @@
       {
         "fromPath": "src/features/game/utils/useAnimatedGameEntityValue.ts",
         "toPath": "src/types/gamePresentation.ts",
+        "sourcePath": "src/features/game/utils/useAnimatedGameEntityValue.ts"
+      },
+      {
+        "fromPath": "src/features/game/utils/useAnimatedGameEntityValue.ts",
+        "toPath": "src/features/game/utils/resolveGameEntityEasing.ts",
         "sourcePath": "src/features/game/utils/useAnimatedGameEntityValue.ts"
       },
       {
@@ -92248,8 +92374,18 @@
       },
       {
         "fromPath": "src/features/game/utils/useGameEntityMotionProgress.ts",
+        "toPath": "src/features/game/utils/resolveGameEntityEasing.ts",
+        "sourcePath": "src/features/game/utils/useGameEntityMotionProgress.ts"
+      },
+      {
+        "fromPath": "src/features/game/utils/useGameEntityMotionProgress.ts",
         "toPath": "src/features/game/utils/resolveGameEntityMotionPlan.ts",
         "sourcePath": "src/features/game/utils/useGameEntityMotionProgress.ts"
+      },
+      {
+        "fromPath": "src/features/game/utils/useGameReducedMotion.ts",
+        "toPath": "src/features/accessibility/utils/useSystemReducedMotion.ts",
+        "sourcePath": "src/features/game/utils/useGameReducedMotion.ts"
       },
       {
         "fromPath": "src/features/grid-interactions/application/createGridInteractionsController.ts",
@@ -92675,6 +92811,11 @@
         "fromPath": "src/features/view-transition/utils/resolveViewTransitionClass.ts",
         "toPath": "src/types/view-transition.ts",
         "sourcePath": "src/features/view-transition/utils/resolveViewTransitionClass.ts"
+      },
+      {
+        "fromPath": "src/features/view-transition/utils/useViewTransitionReducedMotion.ts",
+        "toPath": "src/features/accessibility/utils/useSystemReducedMotion.ts",
+        "sourcePath": "src/features/view-transition/utils/useViewTransitionReducedMotion.ts"
       },
       {
         "fromPath": "src/features/accordion/adapters/inbound/Accordion.tsx",
@@ -95083,22 +95224,7 @@
       },
       {
         "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
-        "toPath": "src/features/theme/composition/useZoraThemeRecipe.ts",
-        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
-      },
-      {
-        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
-        "toPath": "src/features/typography/public.ts",
-        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
-      },
-      {
-        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
-        "toPath": "src/features/typography/utils/resolveTextThemeRecipe.ts",
-        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
-      },
-      {
-        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
-        "toPath": "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "toPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
         "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
       },
       {
@@ -95118,23 +95244,53 @@
       },
       {
         "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "toPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "toPath": "src/types/link.ts",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
         "toPath": "src/features/theme/composition/useZoraThemeRecipe.ts",
-        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
       },
       {
-        "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
         "toPath": "src/features/typography/public.ts",
-        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
       },
       {
-        "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
         "toPath": "src/features/typography/utils/resolveTextThemeRecipe.ts",
-        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
       },
       {
-        "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
+        "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
         "toPath": "src/features/link/utils/linkThemeRecipeMeta.ts",
-        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
+        "toPath": "src/types/manifest-list.ts",
+        "sourcePath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
+        "toPath": "src/features/list/adapters/inbound/HorizontalListSeparator.tsx",
+        "sourcePath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx"
+      },
+      {
+        "fromPath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
+        "toPath": "src/features/list/adapters/inbound/VerticalListSeparator.tsx",
+        "sourcePath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx"
       },
       {
         "fromPath": "src/features/list/adapters/inbound/FlatList.tsx",
@@ -95148,27 +95304,17 @@
       },
       {
         "fromPath": "src/features/list/adapters/inbound/FlatList.tsx",
-        "toPath": "src/features/typography/public.ts",
-        "sourcePath": "src/features/list/adapters/inbound/FlatList.tsx"
-      },
-      {
-        "fromPath": "src/features/list/adapters/inbound/FlatList.tsx",
         "toPath": "src/features/list/constants/virtualization.ts",
         "sourcePath": "src/features/list/adapters/inbound/FlatList.tsx"
       },
       {
         "fromPath": "src/features/list/adapters/inbound/FlatList.tsx",
-        "toPath": "src/features/list/adapters/inbound/HorizontalListSeparator.tsx",
+        "toPath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
         "sourcePath": "src/features/list/adapters/inbound/FlatList.tsx"
       },
       {
         "fromPath": "src/features/list/adapters/inbound/FlatList.tsx",
         "toPath": "src/features/list/adapters/inbound/useListVisibility.ts",
-        "sourcePath": "src/features/list/adapters/inbound/FlatList.tsx"
-      },
-      {
-        "fromPath": "src/features/list/adapters/inbound/FlatList.tsx",
-        "toPath": "src/features/list/adapters/inbound/VerticalListSeparator.tsx",
         "sourcePath": "src/features/list/adapters/inbound/FlatList.tsx"
       },
       {
@@ -95283,17 +95429,12 @@
       },
       {
         "fromPath": "src/features/list/adapters/inbound/SectionList.tsx",
-        "toPath": "src/features/list/adapters/inbound/HorizontalListSeparator.tsx",
+        "toPath": "src/features/list/adapters/inbound/createNativeListChromeProps.tsx",
         "sourcePath": "src/features/list/adapters/inbound/SectionList.tsx"
       },
       {
         "fromPath": "src/features/list/adapters/inbound/SectionList.tsx",
         "toPath": "src/features/list/adapters/inbound/useListVisibility.ts",
-        "sourcePath": "src/features/list/adapters/inbound/SectionList.tsx"
-      },
-      {
-        "fromPath": "src/features/list/adapters/inbound/SectionList.tsx",
-        "toPath": "src/features/list/adapters/inbound/VerticalListSeparator.tsx",
         "sourcePath": "src/features/list/adapters/inbound/SectionList.tsx"
       },
       {
@@ -98529,8 +98670,8 @@
       },
       {
         "fromSymbol": "src/features/calendar/application/createCalendarMonth.ts",
-        "toSymbol": "formatLocalDate",
-        "callExpression": "formatLocalDate",
+        "toSymbol": "formatCalendarDate",
+        "callExpression": "formatCalendarDate",
         "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
       },
       {
@@ -99033,14 +99174,14 @@
       },
       {
         "fromSymbol": "forward",
-        "toSymbol": "resolveMotionEasing",
-        "callExpression": "resolveMotionEasing",
+        "toSymbol": "resolveGameEntityEasing",
+        "callExpression": "resolveGameEntityEasing",
         "sourcePath": "src/features/game/utils/useGameEntityMotionProgress.ts"
       },
       {
         "fromSymbol": "reverse",
-        "toSymbol": "resolveMotionEasing",
-        "callExpression": "resolveMotionEasing",
+        "toSymbol": "resolveGameEntityEasing",
+        "callExpression": "resolveGameEntityEasing",
         "sourcePath": "src/features/game/utils/useGameEntityMotionProgress.ts"
       },
       {
@@ -99054,6 +99195,12 @@
         "toSymbol": "reverse",
         "callExpression": "reverse",
         "sourcePath": "src/features/game/utils/useGameEntityMotionProgress.ts"
+      },
+      {
+        "fromSymbol": "useGameReducedMotion",
+        "toSymbol": "useSystemReducedMotion",
+        "callExpression": "useSystemReducedMotion",
+        "sourcePath": "src/features/game/utils/useGameReducedMotion.ts"
       },
       {
         "fromSymbol": "point",
@@ -100434,6 +100581,12 @@
         "toSymbol": "createObjectURL",
         "callExpression": "urlApi.createObjectURL",
         "sourcePath": "src/features/uploader/composition/createUploadPicker.web.ts"
+      },
+      {
+        "fromSymbol": "useViewTransitionReducedMotion",
+        "toSymbol": "useSystemReducedMotion",
+        "callExpression": "useSystemReducedMotion",
+        "sourcePath": "src/features/view-transition/utils/useViewTransitionReducedMotion.ts"
       },
       {
         "fromSymbol": "src/features/accordion/adapters/inbound/Accordion.tsx",
@@ -102176,15 +102329,21 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toSymbol": "resolveDataTableRowKey",
+        "callExpression": "resolveDataTableRowKey",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
         "fromSymbol": "DataTableDesktop",
         "toSymbol": "resolveRowPadding",
         "callExpression": "resolveRowPadding",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
-        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "resolveDataTableRowKey",
-        "callExpression": "resolveDataTableRowKey",
+        "fromSymbol": "DataTableDesktop",
+        "toSymbol": "useDataTableSelectionState",
+        "callExpression": "useDataTableSelectionState",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -102251,6 +102410,12 @@
         "fromSymbol": "renderRow",
         "toSymbol": "renderRowActions",
         "callExpression": "renderRowActions",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "DataTableMobile",
+        "toSymbol": "useDataTableSelectionState",
+        "callExpression": "useDataTableSelectionState",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -103532,21 +103697,27 @@
         "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
       },
       {
-        "fromSymbol": "handleNativeScroll",
+        "fromSymbol": "restoreLockedScroll",
         "toSymbol": "isActive",
         "callExpression": "scrollLock.isActive",
         "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
       },
       {
-        "fromSymbol": "handleNativeScroll",
+        "fromSymbol": "restoreLockedScroll",
         "toSymbol": "createScrollMapping",
         "callExpression": "createScrollMapping",
         "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
       },
       {
-        "fromSymbol": "handleNativeScroll",
+        "fromSymbol": "restoreLockedScroll",
         "toSymbol": "restore",
         "callExpression": "scrollSyncRef.current?.restore",
+        "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
+      },
+      {
+        "fromSymbol": "handleNativeScroll",
+        "toSymbol": "restoreLockedScroll",
+        "callExpression": "restoreLockedScroll",
         "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
       },
       {
@@ -103557,20 +103728,8 @@
       },
       {
         "fromSymbol": "handleNativeScrollBegan",
-        "toSymbol": "isActive",
-        "callExpression": "scrollLock.isActive",
-        "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
-      },
-      {
-        "fromSymbol": "handleNativeScrollBegan",
-        "toSymbol": "createScrollMapping",
-        "callExpression": "createScrollMapping",
-        "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
-      },
-      {
-        "fromSymbol": "handleNativeScrollBegan",
-        "toSymbol": "restore",
-        "callExpression": "scrollSyncRef.current?.restore",
+        "toSymbol": "restoreLockedScroll",
+        "callExpression": "restoreLockedScroll",
         "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
       },
       {
@@ -103581,20 +103740,8 @@
       },
       {
         "fromSymbol": "handleNativeScrollEnded",
-        "toSymbol": "isActive",
-        "callExpression": "scrollLock.isActive",
-        "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
-      },
-      {
-        "fromSymbol": "handleNativeScrollEnded",
-        "toSymbol": "createScrollMapping",
-        "callExpression": "createScrollMapping",
-        "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
-      },
-      {
-        "fromSymbol": "handleNativeScrollEnded",
-        "toSymbol": "restore",
-        "callExpression": "scrollSyncRef.current?.restore",
+        "toSymbol": "restoreLockedScroll",
+        "callExpression": "restoreLockedScroll",
         "sourcePath": "src/features/grid-view/adapters/inbound/GridView.tsx"
       },
       {
@@ -103970,18 +104117,6 @@
         "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
       },
       {
-        "fromSymbol": "LinkInner",
-        "toSymbol": "resolveTextThemeRecipe",
-        "callExpression": "resolveTextThemeRecipe",
-        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
-      },
-      {
-        "fromSymbol": "LinkInner",
-        "toSymbol": "useZoraThemeRecipe",
-        "callExpression": "useZoraThemeRecipe",
-        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
-      },
-      {
         "fromSymbol": "src/features/link/adapters/inbound/Link.native.tsx",
         "toSymbol": "onPress",
         "callExpression": "onPress",
@@ -103991,18 +104126,6 @@
         "fromSymbol": "src/features/link/adapters/inbound/Link.web.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
-        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
-      },
-      {
-        "fromSymbol": "LinkInner",
-        "toSymbol": "resolveTextThemeRecipe",
-        "callExpression": "resolveTextThemeRecipe",
-        "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
-      },
-      {
-        "fromSymbol": "LinkInner",
-        "toSymbol": "useZoraThemeRecipe",
-        "callExpression": "useZoraThemeRecipe",
         "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
       },
       {
@@ -104018,6 +104141,18 @@
         "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
       },
       {
+        "fromSymbol": "LinkLabel",
+        "toSymbol": "resolveTextThemeRecipe",
+        "callExpression": "resolveTextThemeRecipe",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromSymbol": "LinkLabel",
+        "toSymbol": "useZoraThemeRecipe",
+        "callExpression": "useZoraThemeRecipe",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
         "fromSymbol": "src/features/list/adapters/inbound/FlatList.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
@@ -104027,6 +104162,12 @@
         "fromSymbol": "FlatListInner",
         "toSymbol": "useListVisibility",
         "callExpression": "useListVisibility",
+        "sourcePath": "src/features/list/adapters/inbound/FlatList.tsx"
+      },
+      {
+        "fromSymbol": "FlatListInner",
+        "toSymbol": "createNativeListChromeProps",
+        "callExpression": "createNativeListChromeProps",
         "sourcePath": "src/features/list/adapters/inbound/FlatList.tsx"
       },
       {
@@ -104105,6 +104246,12 @@
         "fromSymbol": "SectionListInner",
         "toSymbol": "useListVisibility",
         "callExpression": "useListVisibility",
+        "sourcePath": "src/features/list/adapters/inbound/SectionList.tsx"
+      },
+      {
+        "fromSymbol": "SectionListInner",
+        "toSymbol": "createNativeListChromeProps",
+        "callExpression": "createNativeListChromeProps",
         "sourcePath": "src/features/list/adapters/inbound/SectionList.tsx"
       },
       {

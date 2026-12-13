@@ -1,5 +1,11 @@
 # Changelog
 
+## 31.1.1
+
+### Patch Changes
+
+- 4ef1593: Consolidate duplicated source into shared helpers for Calendar local-date formatting, game easing, system reduced-motion tracking, native list chrome props, link labels, GridView locked-scroll handling, DataTable selection state, and DataTable active-row and selection-event metadata shared by the DataTable and bindable registries. Serialized metadata is unchanged.
+
 ## 31.1.0
 
 ### Minor Changes

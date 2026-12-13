@@ -1852,7 +1852,7 @@ Export paths: `src/index.ts`
 
 ## FlatList
 
-Source: `src/features/list/adapters/inbound/FlatList.tsx:13:14`
+Source: `src/features/list/adapters/inbound/FlatList.tsx:11:14`
 
 Virtualizes keyed manifest children using React Native FlatList and the Runtime repeat contract.
 
@@ -2635,7 +2635,7 @@ Export paths: `src/index.ts`
 
 ## Link
 
-Source: `src/features/link/adapters/inbound/Link.web.tsx:14:14`
+Source: `src/features/link/adapters/inbound/Link.web.tsx:8:14`
 
 Renders a semantic browser anchor for internal navigation, external URLs, and downloads.
 
@@ -3998,7 +3998,7 @@ Export paths: `src/index.ts`
 
 ## SectionList
 
-Source: `src/features/list/adapters/inbound/SectionList.tsx:14:14`
+Source: `src/features/list/adapters/inbound/SectionList.tsx:13:14`
 
 Virtualizes manifest children grouped by explicit section identities and child counts.
 
