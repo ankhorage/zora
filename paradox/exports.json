@@ -11885,7 +11885,7 @@
     "modulePath": "src/features/list/adapters/inbound/FlatList.tsx",
     "sourceLocation": {
       "filePath": "src/features/list/adapters/inbound/FlatList.tsx",
-      "line": 13,
+      "line": 11,
       "column": 14
     },
     "exportPaths": [
@@ -18023,7 +18023,7 @@
     "modulePath": "src/features/link/adapters/inbound/Link.web.tsx",
     "sourceLocation": {
       "filePath": "src/features/link/adapters/inbound/Link.web.tsx",
-      "line": 14,
+      "line": 8,
       "column": 14
     },
     "exportPaths": [
@@ -27866,7 +27866,7 @@
     "modulePath": "src/features/list/adapters/inbound/SectionList.tsx",
     "sourceLocation": {
       "filePath": "src/features/list/adapters/inbound/SectionList.tsx",
-      "line": 14,
+      "line": 13,
       "column": 14
     },
     "exportPaths": [
@@ -38017,7 +38017,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 7,
+      "line": 11,
       "column": 14
     },
     "exportPaths": [
@@ -38275,7 +38275,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 547,
+      "line": 529,
       "column": 1
     },
     "exportPaths": [

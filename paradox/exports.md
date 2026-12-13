@@ -3001,7 +3001,7 @@ File and folder presentation using the exact same TileGrid and selection model.
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/FlatList.tsx`
-Source: `src/features/list/adapters/inbound/FlatList.tsx:13:14`
+Source: `src/features/list/adapters/inbound/FlatList.tsx:11:14`
 
 Virtualizes keyed manifest children using React Native FlatList and the Runtime repeat contract.
 
@@ -4432,7 +4432,7 @@ Arrange keyed tiles into responsive rows without constructing placeholder grid c
 
 Kind: `value`
 Module: `src/features/link/adapters/inbound/Link.web.tsx`
-Source: `src/features/link/adapters/inbound/Link.web.tsx:14:14`
+Source: `src/features/link/adapters/inbound/Link.web.tsx:8:14`
 
 Renders a semantic browser anchor for internal navigation, external URLs, and downloads.
 
@@ -6631,7 +6631,7 @@ Source: `src/types/section.ts:5:1`
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/SectionList.tsx`
-Source: `src/features/list/adapters/inbound/SectionList.tsx:14:14`
+Source: `src/features/list/adapters/inbound/SectionList.tsx:13:14`
 
 Virtualizes manifest children grouped by explicit section identities and child counts.
 
@@ -9208,7 +9208,7 @@ The core ZORA runtime component registry, excluding separately selected feature 
 
 Kind: `value`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:7:14`
+Source: `src/features/registry/bindableComponentMeta.ts:11:14`
 
 ## ZORA_COLORS
 
@@ -9280,7 +9280,7 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:547:1`
+Source: `src/features/registry/bindableComponentMeta.ts:529:1`
 
 ## ZoraColor
 
