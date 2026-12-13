@@ -343,7 +343,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'Accordion',
       'ViewTransition',
       'AccordionItem',
-      'Dialog',
+      'Modal',
       'Form',
       'Gradient',
       'Game',

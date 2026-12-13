@@ -39,7 +39,6 @@ import { contentRailMeta } from '../content-rail/contentRailMeta';
 import { dataTableMeta } from '../data-table/dataTableMeta';
 import { datePickerMeta } from '../date-picker/datePickerMeta';
 import { descriptionListMeta } from '../description-list/meta';
-import { dialogMeta } from '../dialog/dialogMeta';
 import { emptyStateMeta } from '../empty-state/emptyStateMeta';
 import { explorerMeta, fileExplorerMeta, mediaExplorerMeta } from '../explorer/meta';
 import { checkboxGroupMeta, checkboxMeta } from '../form/checkbox/checkboxMeta';
@@ -79,6 +78,7 @@ import { sectionListMeta } from '../list/sectionListMeta';
 import { masterDetailMeta } from '../master-detail/masterDetailMeta';
 import { matrixGridMeta } from '../matrix-grid/meta';
 import { missingElementMeta } from '../missing-element/missingElementMeta';
+import { modalMeta } from '../modal/modalMeta';
 import { paginationMeta } from '../pagination/paginationMeta';
 import { paletteItemMeta } from '../palette-item/paletteItemMeta';
 import { popoverMeta } from '../popover/popoverMeta';
@@ -156,7 +156,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   ChipGroup: chipGroupMeta,
   DataTable: dataTableMeta,
   DatePicker: datePickerMeta,
-  Dialog: dialogMeta,
+  Modal: modalMeta,
   Form: formMeta,
   FormActions: formActionsMeta,
   FormError: formErrorMeta,

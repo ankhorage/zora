@@ -60,8 +60,27 @@ test('existing interactive authoring retains bindings in core metadata', () => {
 
 test('final ownership data components retain bindings in core metadata', () => {
   const meta = ZORA_COMPONENT_META;
-  expect(meta.Dialog?.bindings?.props?.visible?.value.type).toBe('boolean');
-  expect(meta.Dialog?.bindings?.events?.dismiss?.payload?.eventType).toBe('dialog.dismiss');
+  expect(meta.Modal?.bindings?.props?.visible?.value.type).toBe('boolean');
+  expect(meta.Modal?.bindings?.events?.requestClose?.payload?.eventType).toBe('modal.requestClose');
+  expect(meta.Modal?.events).toMatchObject({
+    dismiss: { eventType: 'modal.dismiss' },
+    orientationChange: { eventType: 'modal.orientationChange' },
+    requestClose: { eventType: 'modal.requestClose' },
+    show: { eventType: 'modal.show' },
+  });
+  expect(meta.Modal?.props).toMatchObject({
+    allowSwipeDismissal: { category: 'iOS presentation', type: 'boolean' },
+    animationType: { enum: ['none', 'slide', 'fade'], type: 'enum' },
+    hardwareAccelerated: { category: 'Android presentation', type: 'boolean' },
+    navigationBarTranslucent: { category: 'Android presentation', type: 'boolean' },
+    presentationStyle: {
+      enum: ['fullScreen', 'pageSheet', 'formSheet', 'overFullScreen', 'overCurrentContext'],
+      type: 'enum',
+    },
+    statusBarTranslucent: { category: 'Android presentation', type: 'boolean' },
+    transparent: { type: 'boolean' },
+    visible: { type: 'boolean' },
+  });
   expect(meta.Pagination?.bindings?.props?.page?.value.type).toBe('number');
   expect(meta.Pagination?.bindings?.events?.pageChange?.payload?.eventType).toBe(
     'pagination.pageChange',
