@@ -14,6 +14,6 @@ test('Modal exposes the published React Native adapter and serializable manifest
   expect(modalMeta.events.orientationChange).toEqual({
     label: 'Orientation change',
     eventType: 'modal.orientationChange',
-    payloadFields: [{ path: 'orientation', type: 'string', label: 'Orientation' }],
+    payloadFields: [{ label: 'Orientation', path: 'orientation', type: 'string' }],
   });
 });

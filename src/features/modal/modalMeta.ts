@@ -42,7 +42,7 @@ export const modalMeta = {
         description: 'Runs on iOS when the modal orientation changes.',
         payload: {
           eventType: 'modal.orientationChange',
-          fields: [{ path: 'orientation', type: 'string', label: 'Orientation' }],
+          fields: [{ label: 'Orientation', path: 'orientation', type: 'string' }],
         },
       },
     },
@@ -54,19 +54,19 @@ export const modalMeta = {
     orientationChange: {
       label: 'Orientation change',
       eventType: 'modal.orientationChange',
-      payloadFields: [{ path: 'orientation', type: 'string', label: 'Orientation' }],
+      payloadFields: [{ label: 'Orientation', path: 'orientation', type: 'string' }],
     },
   },
   slots: {
     children: { label: 'Content', allowedChildren: [...CONTAINER_ALLOWED_CHILDREN] },
   },
   props: {
-    visible: { type: 'boolean', category: 'State', label: 'Visible', default: false },
+    visible: { category: 'State', default: false, label: 'Visible', type: 'boolean' },
     transparent: {
-      type: 'boolean',
       category: 'Presentation',
-      label: 'Transparent',
       default: false,
+      label: 'Transparent',
+      type: 'boolean',
     },
     animationType: {
       type: 'enum',
@@ -82,34 +82,34 @@ export const modalMeta = {
       enum: ['fullScreen', 'pageSheet', 'formSheet', 'overFullScreen', 'overCurrentContext'],
     },
     allowSwipeDismissal: {
-      type: 'boolean',
       category: 'iOS presentation',
-      label: 'Allow swipe dismissal',
       default: false,
+      label: 'Allow swipe dismissal',
+      type: 'boolean',
     },
     supportedOrientations: {
-      type: 'array',
       category: 'iOS presentation',
       label: 'Supported orientations',
+      type: 'array',
     },
     hardwareAccelerated: {
-      type: 'boolean',
       category: 'Android presentation',
-      label: 'Hardware accelerated',
       default: false,
+      label: 'Hardware accelerated',
+      type: 'boolean',
     },
     statusBarTranslucent: {
-      type: 'boolean',
       category: 'Android presentation',
-      label: 'Status bar translucent',
       default: false,
+      label: 'Status bar translucent',
+      type: 'boolean',
     },
     navigationBarTranslucent: {
-      type: 'boolean',
       category: 'Android presentation',
-      label: 'Navigation bar translucent',
       default: false,
+      label: 'Navigation bar translucent',
+      type: 'boolean',
     },
-    backdropColor: { type: 'string', category: 'Presentation', label: 'Backdrop color' },
+    backdropColor: { category: 'Presentation', label: 'Backdrop color', type: 'string' },
   },
 } as const satisfies ZoraComponentMeta;
