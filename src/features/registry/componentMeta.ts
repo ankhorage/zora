@@ -83,6 +83,7 @@ import { paginationMeta } from '../pagination/paginationMeta';
 import { paletteItemMeta } from '../palette-item/paletteItemMeta';
 import { popoverMeta } from '../popover/popoverMeta';
 import { popoverMenuMeta } from '../popover-menu/popoverMenuMeta';
+import { pressableMeta } from '../pressable/pressableMeta';
 import { progressMeta, progressRingMeta } from '../progress/progressMeta';
 import { ratingMeta } from '../rating/ratingMeta';
 import { readerMeta } from '../reader/meta';
@@ -180,6 +181,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Pagination: paginationMeta,
   Popover: popoverMeta,
   PopoverMenu: popoverMenuMeta,
+  Pressable: pressableMeta,
   Progress: progressMeta,
   ProgressRing: progressRingMeta,
   RichText: richTextMeta,

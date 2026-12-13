@@ -1534,6 +1534,7 @@ Source: `src/types/checkbox.ts:6:1`
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
@@ -3000,7 +3001,7 @@ File and folder presentation using the exact same TileGrid and selection model.
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/FlatList.tsx`
-Source: `src/features/list/adapters/inbound/FlatList.tsx:13:14`
+Source: `src/features/list/adapters/inbound/FlatList.tsx:11:14`
 
 Virtualizes keyed manifest children using React Native FlatList and the Runtime repeat contract.
 
@@ -4431,7 +4432,7 @@ Arrange keyed tiles into responsive rows without constructing placeholder grid c
 
 Kind: `value`
 Module: `src/features/link/adapters/inbound/Link.web.tsx`
-Source: `src/features/link/adapters/inbound/Link.web.tsx:14:14`
+Source: `src/features/link/adapters/inbound/Link.web.tsx:8:14`
 
 Renders a semantic browser anchor for internal navigation, external URLs, and downloads.
 
@@ -5553,6 +5554,90 @@ Source: `src/types/post-card.ts:60:1`
 | themeId | property | `string \| undefined` | no |  |
 | tone | property | `ZoraCardTone \| undefined` | no |  |
 
+## Pressable
+
+Kind: `value`
+Module: `src/features/pressable/adapters/inbound/Pressable.tsx`
+Source: `src/features/pressable/adapters/inbound/Pressable.tsx:8:14`
+
+Exposes Surface press feedback through ZORA theme scopes without changing interaction semantics.
+
+## PressableProps
+
+Kind: `type`
+Module: `src/types/pressable.ts`
+Source: `src/types/pressable.ts:6:1`
+
+The themed ZORA contract for Surface's canonical pressable primitive.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
+| accessibilityRole | property | `string \| undefined` | no |  |
+| accessibilityState | property | `AccessibilityState \| undefined` | no |  |
+| accessible | property | `boolean \| undefined` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
+| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
+| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| borderWidth | property | `Responsive<number> \| undefined` | no |  |
+| bottom | property | `Responsive<number> \| undefined` | no |  |
+| children | property | `React.ReactNode \| ((state: InteractionState) => React.ReactNode)` | no |  |
+| columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
+| disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
+| flex | property | `Responsive<number> \| undefined` | no |  |
+| flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
+| flexGrow | property | `Responsive<number> \| undefined` | no |  |
+| flexShrink | property | `Responsive<number> \| undefined` | no |  |
+| gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| height | property | `Responsive<string \| number> \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| left | property | `Responsive<number> \| undefined` | no |  |
+| m | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
+| maxWidth | property | `Responsive<string \| number> \| undefined` | no |  |
+| mb | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| minHeight | property | `Responsive<string \| number> \| undefined` | no |  |
+| minWidth | property | `Responsive<string \| number> \| undefined` | no |  |
+| ml | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| mr | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| mt | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| my | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| nativeID | property | `string \| undefined` | no |  |
+| onLongPress | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
+| onPress | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
+| opacity | property | `Responsive<number> \| undefined` | no |  |
+| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| p | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| position | property | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no |  |
+| pr | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| pt | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| px | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| py | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
+| right | property | `Responsive<number> \| undefined` | no |  |
+| rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
+| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| top | property | `Responsive<number> \| undefined` | no |  |
+| width | property | `Responsive<string \| number> \| undefined` | no |  |
+| wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
+| zIndex | property | `Responsive<number> \| undefined` | no |  |
+
 ## ProductCard
 
 Kind: `value`
@@ -5743,6 +5828,7 @@ Source: `src/types/radio.ts:7:1`
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
@@ -6545,7 +6631,7 @@ Source: `src/types/section.ts:5:1`
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/SectionList.tsx`
-Source: `src/features/list/adapters/inbound/SectionList.tsx:14:14`
+Source: `src/features/list/adapters/inbound/SectionList.tsx:13:14`
 
 Virtualizes manifest children grouped by explicit section identities and child counts.
 
@@ -7251,6 +7337,7 @@ Source: `src/types/switch.ts:5:1`
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
@@ -9113,7 +9200,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:259:14`
+Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:261:14`
 
 The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
 
@@ -9121,7 +9208,7 @@ The core ZORA runtime component registry, excluding separately selected feature 
 
 Kind: `value`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:7:14`
+Source: `src/features/registry/bindableComponentMeta.ts:11:14`
 
 ## ZORA_COLORS
 
@@ -9133,7 +9220,7 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:129:14`
+Source: `src/features/registry/componentMeta.ts:130:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
@@ -9171,7 +9258,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:190:14`
+Source: `src/constants/authoring.ts:192:14`
 
 ## ZoraBaseProps
 
@@ -9193,7 +9280,7 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:547:1`
+Source: `src/features/registry/bindableComponentMeta.ts:529:1`
 
 ## ZoraColor
 

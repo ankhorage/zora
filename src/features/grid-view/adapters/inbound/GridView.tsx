@@ -175,45 +175,33 @@ export function GridView({
     };
   }, []);
 
+  /*** Restores a locked scroll axis to its mapped position and reports whether the signal was consumed. */
+  const restoreLockedScroll = (axis: GridScrollAxis, offset: number): boolean => {
+    if (!scrollLock.isActive?.()) return false;
+    const mapping = createScrollMapping(viewportRef.current, constraints);
+    scrollSyncRef.current?.restore(
+      axis,
+      offset,
+      axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
+    );
+    return true;
+  };
+
   /** Routes native scroll events to the arbiter unless a pinch or an item gesture owns the scroll. */
   const handleNativeScroll = (axis: GridScrollAxis, offset: number) => {
-    if (scrollLock.isActive?.()) {
-      const mapping = createScrollMapping(viewportRef.current, constraints);
-      scrollSyncRef.current?.restore(
-        axis,
-        offset,
-        axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
-      );
-      return;
-    }
+    if (restoreLockedScroll(axis, offset)) return;
     if (!pinchGestureRef.current) scrollSyncRef.current?.scrolled(axis, offset);
   };
 
   /*** Keeps locked native lifecycle signals under the same restore ownership as their scroll frames. */
   const handleNativeScrollBegan = (axis: GridScrollAxis, offset: number) => {
-    if (scrollLock.isActive?.()) {
-      const mapping = createScrollMapping(viewportRef.current, constraints);
-      scrollSyncRef.current?.restore(
-        axis,
-        offset,
-        axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
-      );
-      return;
-    }
+    if (restoreLockedScroll(axis, offset)) return;
     scrollSyncRef.current?.dragBegan(axis, offset);
   };
 
   /*** Keeps locked native completion signals from settling a descendant gesture as a viewport pan. */
   const handleNativeScrollEnded = (axis: GridScrollAxis, offset: number) => {
-    if (scrollLock.isActive?.()) {
-      const mapping = createScrollMapping(viewportRef.current, constraints);
-      scrollSyncRef.current?.restore(
-        axis,
-        offset,
-        axis === 'x' ? mapping.horizontal.position : mapping.vertical.position,
-      );
-      return;
-    }
+    if (restoreLockedScroll(axis, offset)) return;
     scrollSyncRef.current?.scrollEnded(axis, offset);
   };
 

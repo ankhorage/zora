@@ -1,7 +1,8 @@
 import React from 'react';
-import { Animated, Easing } from 'react-native';
+import { Animated } from 'react-native';
 
 import type { GameEntityEasing } from '../../../types/gamePresentation';
+import { resolveGameEntityEasing } from './resolveGameEntityEasing';
 
 /*** Animate one bound numeric GameEntity presentation value toward its latest session-driven target. */
 export function useAnimatedGameEntityValue(
@@ -30,12 +31,4 @@ export function useAnimatedGameEntityValue(
   }, [durationMs, easing, target, value]);
 
   return value;
-}
-
-/*** Map serializable easing names onto React Native easing functions. */
-function resolveGameEntityEasing(easing: GameEntityEasing) {
-  if (easing === 'ease-in') return Easing.in((value) => Easing.ease(value));
-  if (easing === 'ease-out') return Easing.out((value) => Easing.ease(value));
-  if (easing === 'ease-in-out') return Easing.inOut((value) => Easing.ease(value));
-  return (value: number) => Easing.linear(value);
 }
