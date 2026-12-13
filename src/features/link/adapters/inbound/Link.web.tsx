@@ -1,35 +1,24 @@
 import React from 'react';
-import type { TextStyle } from 'react-native';
 
 import type { LinkProps } from '../../../../types/link';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
-import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
-import { Text } from '../../../typography/public';
-import { resolveTextThemeRecipe } from '../../../typography/utils/resolveTextThemeRecipe';
-import { linkThemeRecipeMeta } from '../../utils/linkThemeRecipeMeta';
-
-const linkTextStyle: TextStyle = { textDecorationLine: 'underline' };
+import { LinkLabel } from './LinkLabel';
 
 /*** Renders a semantic browser anchor for internal navigation, external URLs, and downloads. */
 export const Link = withZoraThemeScope(LinkInner);
 
 /*** Connects the web anchor to host press handling without replacing browser navigation semantics. */
-function LinkInner({
-  themeId: _themeId,
-  mode: _mode,
-  children,
-  href,
-  target,
-  download = false,
-  disabled = false,
-  interactionPolicy,
-  color,
-  variant,
-  weight,
-  accessibilityLabel,
-  onPress,
-}: LinkProps) {
-  const themeRecipe = resolveTextThemeRecipe(useZoraThemeRecipe(linkThemeRecipeMeta));
+function LinkInner(props: LinkProps) {
+  const {
+    children,
+    href,
+    target,
+    download = false,
+    disabled = false,
+    interactionPolicy,
+    accessibilityLabel,
+    onPress,
+  } = props;
   const inactive = disabled || interactionPolicy === 'passive';
   const handleClick = React.useCallback(
     (event: { preventDefault: () => void }) => {
@@ -55,13 +44,8 @@ function LinkInner({
       tabIndex: inactive ? -1 : undefined,
       target,
     },
-    <Text
-      color={color ?? themeRecipe.color ?? 'primary'}
-      style={linkTextStyle}
-      variant={variant ?? themeRecipe.variant}
-      weight={weight ?? themeRecipe.weight}
-    >
+    <LinkLabel color={props.color} variant={props.variant} weight={props.weight}>
       {children}
-    </Text>,
+    </LinkLabel>,
   );
 }

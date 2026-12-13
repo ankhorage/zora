@@ -1,4 +1,5 @@
 import type { CalendarWeekStart } from '../../../types/calendar';
+import { formatCalendarDate } from '../utils/formatCalendarDate';
 
 export type CalendarMonthCell = Readonly<{
   date: Date;
@@ -18,18 +19,10 @@ export function createCalendarMonth(
     const date = new Date(firstDay.getFullYear(), firstDay.getMonth(), index - leadingDays + 1);
     return {
       date,
-      id: formatLocalDate(date),
+      id: formatCalendarDate(date),
       inDisplayedMonth: date.getMonth() === firstDay.getMonth(),
     };
   });
-}
-
-/*** Formats a Date as a timezone-independent local calendar identifier. */
-function formatLocalDate(value: Date): string {
-  const year = String(value.getFullYear()).padStart(4, '0');
-  const month = String(value.getMonth() + 1).padStart(2, '0');
-  const day = String(value.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
 }
 
 /*** Normalizes a value to the first local day of its month. */

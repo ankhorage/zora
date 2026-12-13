@@ -3,6 +3,8 @@ import { dirname, extname, join, resolve } from 'node:path';
 
 import ts from 'typescript';
 
+import { getDeclarationModuleSpecifier } from './utils/getDeclarationModuleSpecifier';
+
 const repositoryRoot = resolve(import.meta.dir, '..');
 const emittedRoots = [join(repositoryRoot, 'dist'), join(repositoryRoot, 'web-dist')];
 
@@ -83,13 +85,8 @@ async function collectSpecifierReplacements(
 function collectModuleSpecifiers(sourceFile: ts.SourceFile): readonly ts.StringLiteral[] {
   const specifiers: ts.StringLiteral[] = [];
   const visit = (node: ts.Node): void => {
-    if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier !== undefined &&
-      ts.isStringLiteral(node.moduleSpecifier)
-    ) {
-      specifiers.push(node.moduleSpecifier);
-    }
+    const declarationSpecifier = getDeclarationModuleSpecifier(node);
+    if (declarationSpecifier !== undefined) specifiers.push(declarationSpecifier);
     if (
       ts.isCallExpression(node) &&
       node.expression.kind === ts.SyntaxKind.ImportKeyword &&

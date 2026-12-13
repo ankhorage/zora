@@ -425,6 +425,41 @@ type DataTablePresentationProps<TRow extends object> = DataTableProps<TRow> & {
   containerWidth: number | undefined;
 };
 
+/*** Resolves stable row identities and the controlled checkbox-selection state shared by table presentations. */
+function useDataTableSelectionState<TRow extends object>({
+  rows,
+  rowId,
+  rowKey,
+  selectedRowIds,
+  onSelectedRowIdsChange,
+  onSelectionChange,
+  interactionPolicy,
+}: Pick<
+  DataTableProps<TRow>,
+  | 'rows'
+  | 'rowId'
+  | 'rowKey'
+  | 'selectedRowIds'
+  | 'onSelectedRowIdsChange'
+  | 'onSelectionChange'
+  | 'interactionPolicy'
+>) {
+  const rowIds = React.useMemo(
+    () => rows.map((row, rowIndex) => resolveDataTableRowKey(row, rowIndex, rowKey, rowId)),
+    [rowId, rowKey, rows],
+  );
+  const controlledSelectedRowIds = selectedRowIds ?? [];
+  return {
+    rowIds,
+    controlledSelectedRowIds,
+    selectedRowIdSet: new Set(controlledSelectedRowIds),
+    selectionEnabled: selectedRowIds !== undefined,
+    selectionDisabled:
+      interactionPolicy === 'passive' ||
+      (onSelectedRowIdsChange === undefined && onSelectionChange === undefined),
+  };
+}
+
 /*** Presents rows as a virtualized table whose header, selection, actions and cells share one GridView layout. */
 function DataTableDesktop<TRow extends object>({
   columns,
@@ -445,16 +480,21 @@ function DataTableDesktop<TRow extends object>({
   interactionPolicy,
 }: DataTablePresentationProps<TRow>) {
   const padding = resolveRowPadding(density ?? 'comfortable');
-  const rowIds = React.useMemo(
-    () => rows.map((row, rowIndex) => resolveDataTableRowKey(row, rowIndex, rowKey, rowId)),
-    [rowId, rowKey, rows],
-  );
-  const controlledSelectedRowIds = selectedRowIds ?? [];
-  const selectedRowIdSet = new Set(controlledSelectedRowIds);
-  const selectionEnabled = selectedRowIds !== undefined;
-  const selectionDisabled =
-    interactionPolicy === 'passive' ||
-    (onSelectedRowIdsChange === undefined && onSelectionChange === undefined);
+  const {
+    rowIds,
+    controlledSelectedRowIds,
+    selectedRowIdSet,
+    selectionEnabled,
+    selectionDisabled,
+  } = useDataTableSelectionState({
+    rows,
+    rowId,
+    rowKey,
+    selectedRowIds,
+    onSelectedRowIdsChange,
+    onSelectionChange,
+    interactionPolicy,
+  });
   const hasRowActions = rows.some((row, rowIndex) => (rowActions?.(row, rowIndex).length ?? 0) > 0);
   const layout = resolveDataTableLayout({
     columns,
@@ -598,16 +638,21 @@ function DataTableMobile<TRow extends object>({
   interactionPolicy,
 }: DataTablePresentationProps<TRow>) {
   const [primaryColumn, ...detailColumns] = columns;
-  const rowIds = React.useMemo(
-    () => rows.map((row, rowIndex) => resolveDataTableRowKey(row, rowIndex, rowKey, rowId)),
-    [rowId, rowKey, rows],
-  );
-  const controlledSelectedRowIds = selectedRowIds ?? [];
-  const selectedRowIdSet = new Set(controlledSelectedRowIds);
-  const selectionEnabled = selectedRowIds !== undefined;
-  const selectionDisabled =
-    interactionPolicy === 'passive' ||
-    (onSelectedRowIdsChange === undefined && onSelectionChange === undefined);
+  const {
+    rowIds,
+    controlledSelectedRowIds,
+    selectedRowIdSet,
+    selectionEnabled,
+    selectionDisabled,
+  } = useDataTableSelectionState({
+    rows,
+    rowId,
+    rowKey,
+    selectedRowIds,
+    onSelectedRowIdsChange,
+    onSelectionChange,
+    interactionPolicy,
+  });
   const rowHeight = resolveDataTableRowHeight({
     density: 'comfortable',
     detailColumnCount: detailColumns.length,
