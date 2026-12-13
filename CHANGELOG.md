@@ -1,5 +1,11 @@
 # Changelog
 
+## 31.1.2
+
+### Patch Changes
+
+- d102720: Update dependencies: `@ankhorage/utility`.
+
 ## 31.1.1
 
 ### Patch Changes
