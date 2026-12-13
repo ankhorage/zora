@@ -1,5 +1,6 @@
-import { RuntimeRendererConfigProvider } from '@ankhorage/runtime';
 import React from 'react';
+
+import { RuntimeRendererConfigProvider } from '@ankhorage/runtime';
 
 import type { GameProps } from '../../../../types/gamePresentation';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
@@ -7,6 +8,7 @@ import { createGameBindingContext } from '../../composition/createGameBindingCon
 import { createGameMeasurementRegistry } from '../../composition/createGameMeasurementRegistry';
 import { GameRuntimeContext } from '../../composition/GameRuntimeContext';
 import { useGameRuntime } from '../../composition/useGameRuntime';
+
 import { GameField } from './GameField';
 
 /*** Bind one serializable game definition to a local transient session and presentation field. */

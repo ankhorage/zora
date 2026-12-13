@@ -4,10 +4,10 @@ import type { TileGridItem } from '../../../types/grid-view';
 
 /** A presentation-level spatial layout, expressed in engine-owned world rectangles. */
 export interface TileGridLayout {
+  readonly columns: number;
+  readonly height: number;
   readonly items: readonly GridRectItem[];
   readonly width: number;
-  readonly height: number;
-  readonly columns: number;
 }
 
 /*** Arrange keyed tiles into responsive rows without constructing placeholder grid cells. */

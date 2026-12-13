@@ -3,14 +3,14 @@ import type { ZoraBaseProps } from './base';
 export interface PaginationProps extends ZoraBaseProps {
   page: number;
   pageCount: number;
-  onPageChange?: (page: number) => void;
-  disabled?: boolean;
-  siblingCount?: number;
   boundaryCount?: number;
-  showFirstLast?: boolean;
-  previousLabel?: string;
-  nextLabel?: string;
+  compact?: boolean;
+  disabled?: boolean;
   firstLabel?: string;
   lastLabel?: string;
-  compact?: boolean;
+  nextLabel?: string;
+  previousLabel?: string;
+  showFirstLast?: boolean;
+  siblingCount?: number;
+  onPageChange?: (page: number) => void;
 }

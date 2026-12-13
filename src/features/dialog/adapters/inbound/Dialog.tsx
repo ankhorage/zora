@@ -1,6 +1,7 @@
-import { Modal as SurfaceModal } from '@ankhorage/surface';
 import React from 'react';
 import { StyleSheet } from 'react-native';
+
+import { Modal as SurfaceModal } from '@ankhorage/surface';
 
 import type { DialogProps } from '../../../../types/dialog';
 import {
@@ -51,7 +52,7 @@ function DialogInner({
   );
 
   return (
-    <SurfaceModal {...props} onDismiss={stableOnDismiss} interactionPolicy={interactionPolicy}>
+    <SurfaceModal {...props} interactionPolicy={interactionPolicy} onDismiss={stableOnDismiss}>
       {gradientRenderer ? (
         <GradientRendererProvider renderer={gradientRenderer}>{content}</GradientRendererProvider>
       ) : (

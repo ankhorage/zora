@@ -45,7 +45,7 @@ function BreadcrumbsInner({
   if (items.length === 0) return null;
 
   return (
-    <View direction="row" align="center" gap={compact ? 'xs' : 's'} testID={testID} wrap="wrap">
+    <View align="center" direction="row" gap={compact ? 'xs' : 's'} testID={testID} wrap="wrap">
       {renderItems.map((renderItem, index) => {
         const showSeparator = index !== renderItems.length - 1;
 
@@ -68,9 +68,9 @@ function BreadcrumbsInner({
             interactionPolicy={interactionPolicy}
             item={renderItem.item}
             key={renderItem.item.id}
-            onItemPress={onItemPress}
             separator={showSeparator ? separator : undefined}
             testID={testID}
+            onItemPress={onItemPress}
           />
         );
       })}
@@ -107,10 +107,10 @@ function BreadcrumbItemView({
           color="neutral"
           interactionPolicy={interactionPolicy}
           leadingIcon={item.icon}
-          onPress={() => onItemPress({ id: item.id })}
           size={compact ? 's' : 'm'}
           testID={testID ? `${testID}-item-${item.id}` : undefined}
           variant="ghost"
+          onPress={() => onItemPress({ id: item.id })}
         >
           {item.label}
         </Button>
@@ -123,11 +123,11 @@ function BreadcrumbItemView({
 }
 
 /*** Renders one non-interactive breadcrumb label. */
-function BreadcrumbLabel({ item, compact }: { item: BreadcrumbItem; compact: boolean }) {
+function BreadcrumbLabel({ item, compact }: { compact: boolean; item: BreadcrumbItem }) {
   const { theme } = useZoraTheme();
 
   return (
-    <View direction="row" align="center" gap="xs" wrap="nowrap">
+    <View align="center" direction="row" gap="xs" wrap="nowrap">
       {item.icon ? (
         <Icon
           {...item.icon}

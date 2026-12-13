@@ -40,14 +40,14 @@ export const dialogMeta = {
     },
   },
   props: {
-    visible: { type: 'boolean', category: 'State', label: 'Visible', default: false },
-    title: { type: 'string', category: 'Content', label: 'Title' },
-    description: { type: 'string', category: 'Content', label: 'Description' },
+    visible: { category: 'State', default: false, label: 'Visible', type: 'boolean' },
+    title: { category: 'Content', label: 'Title', type: 'string' },
+    description: { category: 'Content', label: 'Description', type: 'string' },
     closeOnBackdrop: {
-      type: 'boolean',
       category: 'Behavior',
-      label: 'Close on backdrop',
       default: true,
+      label: 'Close on backdrop',
+      type: 'boolean',
     },
     width: {
       type: 'enum',

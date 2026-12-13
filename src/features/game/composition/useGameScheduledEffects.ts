@@ -1,5 +1,6 @@
-import { advanceGameTime, type GameDefinition, type GameInput } from '@ankhorage/game';
 import React from 'react';
+
+import { advanceGameTime, type GameDefinition, type GameInput } from '@ankhorage/game';
 
 import type { GameRuntimeState } from '../../../types/gameRuntime';
 

@@ -10,19 +10,19 @@ export const heroMeta = {
     label: 'Hero',
     icon: { name: 'sparkles-outline' },
     defaultProps: {
-      eyebrow: 'New release',
-      title: 'Build product screens faster',
-      description: 'Use a responsive hero pattern with strong defaults and structured actions.',
       align: 'start',
+      description: 'Use a responsive hero pattern with strong defaults and structured actions.',
+      eyebrow: 'New release',
       layout: 'split',
+      title: 'Build product screens faster',
       tone: 'subtle',
     },
   },
   i18n: {
     fields: [
-      { keyProp: 'eyebrowI18nKey', defaultTextProp: 'eyebrow' },
-      { keyProp: 'titleI18nKey', defaultTextProp: 'title' },
-      { keyProp: 'descriptionI18nKey', defaultTextProp: 'description' },
+      { defaultTextProp: 'eyebrow', keyProp: 'eyebrowI18nKey' },
+      { defaultTextProp: 'title', keyProp: 'titleI18nKey' },
+      { defaultTextProp: 'description', keyProp: 'descriptionI18nKey' },
     ],
   },
   slots: {
@@ -37,22 +37,22 @@ export const heroMeta = {
   },
   props: {
     eyebrow: {
-      type: 'string',
       category: 'Content',
-      label: 'Eyebrow',
       default: 'New release',
+      label: 'Eyebrow',
+      type: 'string',
     },
     title: {
-      type: 'string',
       category: 'Content',
-      label: 'Title',
       default: 'Build product screens faster',
+      label: 'Title',
+      type: 'string',
     },
     description: {
-      type: 'string',
       category: 'Content',
-      label: 'Description',
       default: 'Use a responsive hero pattern with strong defaults and structured actions.',
+      label: 'Description',
+      type: 'string',
     },
     align: {
       type: 'enum',
@@ -76,20 +76,20 @@ export const heroMeta = {
       default: 'subtle',
     },
     compact: {
-      type: 'boolean',
       category: 'Layout',
-      label: 'Compact',
       default: false,
+      label: 'Compact',
+      type: 'boolean',
     },
     primaryAction: {
-      type: 'action',
       category: 'Actions',
       label: 'Primary action',
+      type: 'action',
     },
     secondaryAction: {
-      type: 'action',
       category: 'Actions',
       label: 'Secondary action',
+      type: 'action',
     },
   },
 } as const satisfies ZoraComponentMeta;

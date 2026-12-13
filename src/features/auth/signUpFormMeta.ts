@@ -9,17 +9,17 @@ export const signUpFormMeta = {
   blueprint: {
     label: 'Sign-up form',
     defaultProps: {
+      disabled: false,
+      loading: false,
       signInLabel: 'Sign in',
       submitLabel: 'Sign up',
-      loading: false,
-      disabled: false,
     },
   },
   events: {
     submit: {
       label: 'Submit',
       eventType: 'signUpForm.submit',
-      payloadFields: [{ path: 'values', type: 'record', label: 'Values' }],
+      payloadFields: [{ label: 'Values', path: 'values', type: 'record' }],
     },
     signIn: {
       label: 'Sign in',
@@ -33,8 +33,8 @@ export const signUpFormMeta = {
       category: 'Authentication',
       label: 'Fields',
       itemSchema: [
-        { key: 'name', schema: { type: 'string', category: 'Identity', label: 'Name' } },
-        { key: 'label', schema: { type: 'string', category: 'Content', label: 'Label' } },
+        { key: 'name', schema: { category: 'Identity', label: 'Name', type: 'string' } },
+        { key: 'label', schema: { category: 'Content', label: 'Label', type: 'string' } },
         {
           key: 'type',
           schema: {
@@ -46,22 +46,22 @@ export const signUpFormMeta = {
         },
         {
           key: 'placeholder',
-          schema: { type: 'string', category: 'Content', label: 'Placeholder' },
+          schema: { category: 'Content', label: 'Placeholder', type: 'string' },
         },
         {
           key: 'required',
-          schema: { type: 'boolean', category: 'Validation', label: 'Required' },
+          schema: { category: 'Validation', label: 'Required', type: 'boolean' },
         },
         {
           key: 'disabled',
-          schema: { type: 'boolean', category: 'State', label: 'Disabled' },
+          schema: { category: 'State', label: 'Disabled', type: 'boolean' },
         },
       ],
     },
-    signInLabel: { type: 'string', category: 'Content', label: 'Sign-in label' },
-    submitLabel: { type: 'string', category: 'Content', label: 'Submit label' },
-    error: { type: 'string', category: 'State', label: 'Error' },
-    loading: { type: 'boolean', category: 'State', label: 'Loading', default: false },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
+    signInLabel: { category: 'Content', label: 'Sign-in label', type: 'string' },
+    submitLabel: { category: 'Content', label: 'Submit label', type: 'string' },
+    error: { category: 'State', label: 'Error', type: 'string' },
+    loading: { category: 'State', default: false, label: 'Loading', type: 'boolean' },
+    disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;

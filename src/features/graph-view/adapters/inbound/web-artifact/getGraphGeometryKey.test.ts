@@ -11,7 +11,7 @@ test('uses body, padding, borders and labels while ignoring paint-only presentat
     style: [
       {
         selector: 'node',
-        style: { width: 'data(width)', height: 24, padding: 8, 'border-width': 2 },
+        style: { 'border-width': 2, height: 24, padding: 8, width: 'data(width)' },
       },
       { selector: 'node.highlight', style: { 'background-color': '#ff0000' } },
       { selector: 'node.hovered', style: { 'overlay-opacity': 0.4 } },

@@ -1,7 +1,8 @@
+import { describe, expect, test } from 'bun:test';
+
 import type { BindingExpression } from '@ankhorage/contracts';
 import type { GameSession } from '@ankhorage/game';
 import { resolveRuntimeBindingExpressionSync } from '@ankhorage/runtime/bindings';
-import { describe, expect, test } from 'bun:test';
 
 import { createGameBindingContext } from './createGameBindingContext';
 
@@ -14,12 +15,12 @@ const session: GameSession = {
     player: {
       id: 'player',
       templateId: 'actor',
-      state: { x: 42, y: 73, label: 'Player' },
+      state: { label: 'Player', x: 42, y: 73 },
     },
     shot: {
       id: 'shot',
       templateId: 'projectile',
-      state: { x: 50, y: 60, label: 'A' },
+      state: { label: 'A', x: 50, y: 60 },
     },
   },
   scheduled: [],

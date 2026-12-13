@@ -1,4 +1,5 @@
 import type { ZoraThemeRecipeMeta } from '../../../types/theme-recipe';
+
 import { typographyThemeRecipeFields } from './typographyThemeRecipeFields';
 
 export const headingThemeRecipeMeta = {

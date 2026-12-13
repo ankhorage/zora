@@ -9,20 +9,20 @@ export const richTextMeta = {
     'Portable normalized HTML rendered read-only or edited with the supported cross-platform WYSIWYG editor.',
   blueprint: {
     label: 'Rich text',
-    defaultProps: { html: '<p>Rich text</p>', editable: false },
+    defaultProps: { editable: false, html: '<p>Rich text</p>' },
   },
   events: {
     changeHtml: {
       label: 'HTML change',
       eventType: 'richText.changeHtml',
       description: 'Emitted when the editor produces normalized HTML.',
-      payloadFields: [{ path: 'html', type: 'string', label: 'HTML' }],
+      payloadFields: [{ label: 'HTML', path: 'html', type: 'string' }],
     },
     linkPress: {
       label: 'Link press',
       eventType: 'richText.linkPress',
       description: 'Requests host-owned navigation for a rich-text link.',
-      payloadFields: [{ path: 'url', type: 'string', label: 'URL' }],
+      payloadFields: [{ label: 'URL', path: 'url', type: 'string' }],
     },
   },
   props: {

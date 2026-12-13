@@ -20,7 +20,7 @@ export const oauthProviderListMeta = {
     providerPress: {
       label: 'Provider press',
       eventType: 'oauthProviderList.providerPress',
-      payloadFields: [{ path: 'providerId', type: 'string', label: 'Provider ID' }],
+      payloadFields: [{ label: 'Provider ID', path: 'providerId', type: 'string' }],
     },
   },
   props: {
@@ -29,15 +29,15 @@ export const oauthProviderListMeta = {
       category: 'Authentication',
       label: 'Providers',
       itemSchema: [
-        { key: 'id', schema: { type: 'string', category: 'Identity', label: 'Provider ID' } },
-        { key: 'label', schema: { type: 'string', category: 'Content', label: 'Label' } },
-        { key: 'disabled', schema: { type: 'boolean', category: 'State', label: 'Disabled' } },
-        { key: 'loading', schema: { type: 'boolean', category: 'State', label: 'Loading' } },
+        { key: 'id', schema: { category: 'Identity', label: 'Provider ID', type: 'string' } },
+        { key: 'label', schema: { category: 'Content', label: 'Label', type: 'string' } },
+        { key: 'disabled', schema: { category: 'State', label: 'Disabled', type: 'boolean' } },
+        { key: 'loading', schema: { category: 'State', label: 'Loading', type: 'boolean' } },
       ],
     },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
-    loading: { type: 'boolean', category: 'State', label: 'Loading', default: false },
-    fullWidth: { type: 'boolean', category: 'Layout', label: 'Full width' },
+    disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
+    loading: { category: 'State', default: false, label: 'Loading', type: 'boolean' },
+    fullWidth: { category: 'Layout', label: 'Full width', type: 'boolean' },
     layout: {
       type: 'enum',
       category: 'Layout',

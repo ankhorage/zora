@@ -8,7 +8,7 @@ export const textMeta = {
   directManifestNode: true,
   allowedChildren: [],
   blueprint: { label: 'Text', defaultProps: { text: 'Text' } },
-  i18n: { fields: [{ keyProp: 'i18nKey', defaultTextProp: 'text' }] },
+  i18n: { fields: [{ defaultTextProp: 'text', keyProp: 'i18nKey' }] },
   props: {
     text: {
       type: 'string',

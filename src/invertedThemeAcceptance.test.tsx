@@ -1,11 +1,12 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { getContrastRatio, parseHexColorOrThrow } from '@ankhorage/color-theory';
-import type { SurfaceTheme, ThemeMode } from '@ankhorage/surface';
 import { expect, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+
+import { getContrastRatio, parseHexColorOrThrow } from '@ankhorage/color-theory';
+import type { SurfaceTheme, ThemeMode } from '@ankhorage/surface';
 
 import type { AppHeader as AppHeaderComponent } from './features/app-header/public';
 import type { Breadcrumbs as BreadcrumbsComponent } from './features/breadcrumbs/public';
@@ -36,7 +37,7 @@ test.each(['light', 'dark'] as const)(
   async (mode) => {
     const { ZoraProvider, useZoraTheme } = (await import(
       pathToFileURL(join(webDist, 'runtime/ZoraProvider.js')).href
-    )) as { ZoraProvider: typeof ZoraProviderComponent; useZoraTheme: typeof useZoraThemeHook };
+    )) as { useZoraTheme: typeof useZoraThemeHook; ZoraProvider: typeof ZoraProviderComponent };
     const { View } = (await import(
       pathToFileURL(join(webDist, 'components/view/index.js')).href
     )) as {
@@ -64,7 +65,7 @@ test.each(['light', 'dark'] as const)(
     )) as { AppHeader: typeof AppHeaderComponent };
     const observed = new Map<
       string,
-      { mode: ThemeMode; inverted: boolean | undefined; theme: SurfaceTheme }
+      { inverted: boolean | undefined; mode: ThemeMode; theme: SurfaceTheme }
     >();
 
     function Probe({ id }: { id: string }) {
@@ -98,7 +99,6 @@ test.each(['light', 'dark'] as const)(
         </View>
         <AppHeader
           inverted
-          title="Workspace"
           actions={
             <>
               <IconButton iconName="add-outline" label="Header action" variant="ghost" />
@@ -107,14 +107,15 @@ test.each(['light', 'dark'] as const)(
               </Button>
             </>
           }
+          title="Workspace"
         >
           <Probe id="header" />
           <Breadcrumbs
             items={[{ id: 'header-home', label: 'Header home', icon: { name: 'home-outline' } }]}
           />
           <IconButton
-            inverted={false}
             iconName="close-outline"
+            inverted={false}
             label="Header reset"
             variant="ghost"
           />

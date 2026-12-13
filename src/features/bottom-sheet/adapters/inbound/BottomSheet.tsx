@@ -1,5 +1,6 @@
-import { useBottomSheet } from '@ankhorage/surface/bottom-sheet';
 import React from 'react';
+
+import { useBottomSheet } from '@ankhorage/surface/bottom-sheet';
 
 import type { BottomSheetProps } from '../../../../types/manifest-bottom-sheet';
 import { View } from '../../../layout/public';
@@ -46,7 +47,7 @@ function BottomSheetInner({
     if (!active || dismissed.current) return;
     present({
       content: (
-        <View mode={mode} themeId={themeId} testID={testID}>
+        <View mode={mode} testID={testID} themeId={themeId}>
           {children}
         </View>
       ),

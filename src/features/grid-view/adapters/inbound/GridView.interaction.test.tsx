@@ -1,11 +1,12 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import type { GridRectItem, GridViewport } from '@ankhorage/grid-view';
 import { expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
+
+import type { GridRectItem, GridViewport } from '@ankhorage/grid-view';
 
 import type { GridView as GridViewComponent } from './GridView';
 import type { TileGrid as TileGridComponent } from './TileGrid';
@@ -33,11 +34,11 @@ test('supports accessible pan and zoom controls and native scrolling without fee
             contentWidth={1000}
             height={100}
             items={items}
-            onViewportChange={(viewport) => changes.push(viewport)}
             renderItem={(item) => <span data-grid-item={item.id}>{item.id}</span>}
             testID="grid"
             viewportConstraints={constraints}
             width={100}
+            onViewportChange={(viewport) => changes.push(viewport)}
           />,
         ),
       );
@@ -78,11 +79,11 @@ test('deduplicates a controlled focus-reveal veto while allowing accepted moveme
             focusedItemId="far"
             height={100}
             items={[...items]}
-            onViewportChange={(viewport) => controlledChanges.push(viewport)}
             renderItem={(item) => <span>{item.id}</span>}
             viewport={controlledViewport}
             viewportConstraints={constraints}
             width={100}
+            onViewportChange={(viewport) => controlledChanges.push(viewport)}
           />,
         ),
       );
@@ -94,11 +95,11 @@ test('deduplicates a controlled focus-reveal veto while allowing accepted moveme
             focusedItemId="far"
             height={100}
             items={[...items]}
-            onViewportChange={(viewport) => controlledChanges.push(viewport)}
             renderItem={(item) => <span>{item.id}</span>}
             viewport={{ ...controlledViewport }}
             viewportConstraints={constraints}
             width={100}
+            onViewportChange={(viewport) => controlledChanges.push(viewport)}
           />,
         ),
       );
@@ -112,11 +113,11 @@ test('deduplicates a controlled focus-reveal veto while allowing accepted moveme
             focusedItemId="far"
             height={100}
             items={[...items]}
-            onViewportChange={(viewport) => controlledChanges.push(viewport)}
             renderItem={(item) => <span>{item.id}</span>}
             viewport={controlledChanges[0]}
             viewportConstraints={constraints}
             width={100}
+            onViewportChange={(viewport) => controlledChanges.push(viewport)}
           />,
         ),
       );
@@ -130,11 +131,11 @@ test('deduplicates a controlled focus-reveal veto while allowing accepted moveme
             focusedItemId="far"
             height={100}
             items={[...items]}
-            onViewportChange={(viewport) => controlledChanges.push(viewport)}
             renderItem={(item) => <span>{item.id}</span>}
             viewport={controlledViewport}
             viewportConstraints={constraints}
             width={100}
+            onViewportChange={(viewport) => controlledChanges.push(viewport)}
           />,
         ),
       );
@@ -148,11 +149,11 @@ test('deduplicates a controlled focus-reveal veto while allowing accepted moveme
             focusedItemId="far-other"
             height={100}
             items={[...items]}
-            onViewportChange={(viewport) => controlledChanges.push(viewport)}
             renderItem={(item) => <span>{item.id}</span>}
             viewport={controlledChanges.at(-1)}
             viewportConstraints={constraints}
             width={100}
+            onViewportChange={(viewport) => controlledChanges.push(viewport)}
           />,
         ),
       );
@@ -167,10 +168,10 @@ test('deduplicates a controlled focus-reveal veto while allowing accepted moveme
             focusedItemId="far"
             height={100}
             items={items}
-            onViewportChange={(viewport) => uncontrolledChanges.push(viewport)}
             renderItem={(item) => <span>{item.id}</span>}
             viewportConstraints={constraints}
             width={100}
+            onViewportChange={(viewport) => uncontrolledChanges.push(viewport)}
           />,
         ),
       );
@@ -215,7 +216,6 @@ test('maps centered bounds and overscroll to native positions and preserves a lo
             contentWidth={1000}
             height={100}
             items={items}
-            onViewportChange={(viewport) => changes.push(viewport)}
             renderItem={(item) => <span data-grid-item={item.id}>{item.id}</span>}
             testID="grid"
             viewport={createViewport({ offsetX: -20, offsetY: -20 })}
@@ -225,6 +225,7 @@ test('maps centered bounds and overscroll to native positions and preserves a lo
               world: { height: 1000, width: 1000, x: 0, y: 0 },
             }}
             width={100}
+            onViewportChange={(viewport) => changes.push(viewport)}
           />,
         ),
       );
@@ -294,10 +295,10 @@ test('keeps TileGrid placement synchronized with uncontrolled and controlled Gri
           <TileGrid
             height={300}
             items={tileItems}
-            onColumnsChange={(columns) => uncontrolledColumns.push(columns)}
             renderItem={(item) => <span data-tile={item.id}>{item.id}</span>}
             tileSize={100}
             width={500}
+            onColumnsChange={(columns) => uncontrolledColumns.push(columns)}
           />,
         ),
       );
@@ -316,11 +317,11 @@ test('keeps TileGrid placement synchronized with uncontrolled and controlled Gri
           <TileGrid
             height={300}
             items={tileItems}
-            onViewportChange={(nextViewport) => controlledChanges.push(nextViewport)}
             renderItem={(item) => <span data-tile={item.id}>{item.id}</span>}
             tileSize={100}
             viewport={controlledViewport}
             width={500}
+            onViewportChange={(nextViewport) => controlledChanges.push(nextViewport)}
           />,
         ),
       );
@@ -333,11 +334,11 @@ test('keeps TileGrid placement synchronized with uncontrolled and controlled Gri
           <TileGrid
             height={300}
             items={tileItems}
-            onViewportChange={(nextViewport) => controlledChanges.push(nextViewport)}
             renderItem={(item) => <span data-tile={item.id}>{item.id}</span>}
             tileSize={100}
             viewport={controlledChanges[0]}
             width={500}
+            onViewportChange={(nextViewport) => controlledChanges.push(nextViewport)}
           />,
         ),
       );
@@ -364,11 +365,11 @@ test('waits for the newest asynchronous viewport measurement before continuous p
             contentWidth={1000}
             height={100}
             items={items}
-            onViewportChange={(viewport) => changes.push(viewport)}
             renderItem={(item) => <span>{item.id}</span>}
             testID="grid"
             viewportConstraints={constraints}
             width={100}
+            onViewportChange={(viewport) => changes.push(viewport)}
           />,
         ),
       );
@@ -416,11 +417,11 @@ test('invalidates delayed pinch measurements after touch lifecycle completion', 
             contentWidth={1000}
             height={100}
             items={items}
-            onViewportChange={(viewport) => changes.push(viewport)}
             renderItem={(item) => <span>{item.id}</span>}
             testID="grid"
             viewportConstraints={constraints}
             width={100}
+            onViewportChange={(viewport) => changes.push(viewport)}
           />,
         ),
       );
@@ -492,11 +493,11 @@ test('invalidates a pending pinch update when GridView unmounts', async () => {
           contentWidth={1000}
           height={100}
           items={items}
-          onViewportChange={(viewport) => changes.push(viewport)}
           renderItem={(item) => <span>{item.id}</span>}
           testID="grid"
           viewportConstraints={constraints}
           width={100}
+          onViewportChange={(viewport) => changes.push(viewport)}
         />,
       ),
     );
@@ -572,12 +573,12 @@ async function withBrowserAsync(
 function dispatchTouchesAsync(
   browserWindow: Window,
   target: HTMLElement,
-  type: 'touchcancel' | 'touchend' | 'touchstart' | 'touchmove',
+  type: 'touchcancel' | 'touchend' | 'touchmove' | 'touchstart',
   touches: readonly Readonly<{
-    locationX?: number;
-    locationY?: number;
     pageX: number;
     pageY: number;
+    locationX?: number;
+    locationY?: number;
   }>[],
 ): Promise<void> {
   const event = new browserWindow.Event(type, { bubbles: true });

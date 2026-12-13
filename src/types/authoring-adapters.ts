@@ -8,41 +8,37 @@ import type {
 import type { ZoraThemeRecipeFieldMeta, ZoraThemeRecipeMetaRegistry } from './theme-recipe';
 
 export interface AuthoringSelectionItemState<TItem> {
+  readonly disabled: boolean;
   readonly item: TItem;
   readonly selected: boolean;
-  readonly disabled: boolean;
   readonly select: () => void;
 }
 
 export interface AuthoringSelectionAdapterProps<TItem> {
   readonly items: readonly TItem[];
+  readonly disabled?: boolean;
   readonly selectedItemId?: string;
   readonly getItemId: (item: TItem) => string;
-  readonly onSelectionChange?: (item: TItem | null) => void;
   readonly renderItem: (state: AuthoringSelectionItemState<TItem>) => React.ReactNode;
-  readonly disabled?: boolean;
+  readonly onSelectionChange?: (item: null | TItem) => void;
 }
 
 export interface AuthoringPropertyControlState<TNode> {
-  readonly node: TNode;
   readonly component: ZoraComponentMeta;
-  readonly name: string;
-  readonly schema: ZoraComponentPropSchema;
-  readonly value: ZoraComponentPropValue | undefined;
   readonly disabled: boolean;
+  readonly name: string;
+  readonly node: TNode;
   readonly required: boolean;
-  readonly onChange: (value: ZoraComponentPropValue | undefined) => void;
+  readonly schema: ZoraComponentPropSchema;
+  readonly value: undefined | ZoraComponentPropValue;
+  readonly onChange: (value: undefined | ZoraComponentPropValue) => void;
 }
 
 export interface AuthoringPropertyInspectorAdapterProps<TNode> {
-  readonly node: TNode | null;
-  readonly component: ZoraComponentMeta | null;
-  readonly getPropertyValue: (node: TNode, name: string) => ZoraComponentPropValue | undefined;
-  readonly onPropertyChange?: (
-    node: TNode,
-    name: string,
-    value: ZoraComponentPropValue | undefined,
-  ) => void;
+  readonly component: null | ZoraComponentMeta;
+  readonly node: null | TNode;
+  readonly disabled?: boolean;
+  readonly getPropertyValue: (node: TNode, name: string) => undefined | ZoraComponentPropValue;
   readonly renderProperty: (state: AuthoringPropertyControlState<TNode>) => React.ReactNode;
   readonly isPropertyDisabled?: (
     node: TNode,
@@ -54,59 +50,63 @@ export interface AuthoringPropertyInspectorAdapterProps<TNode> {
     name: string,
     schema: ZoraComponentPropSchema,
   ) => boolean;
-  readonly disabled?: boolean;
+  readonly onPropertyChange?: (
+    node: TNode,
+    name: string,
+    value: undefined | ZoraComponentPropValue,
+  ) => void;
 }
 
 export interface AuthoringBindingControlState<TNode, TBinding> {
-  readonly node: TNode;
-  readonly component: ZoraComponentMeta;
-  readonly name: string;
-  readonly label: string;
-  readonly description?: string;
   readonly binding: TBinding | undefined;
+  readonly component: ZoraComponentMeta;
   readonly disabled: boolean;
+  readonly label: string;
+  readonly name: string;
+  readonly node: TNode;
   readonly required: boolean;
+  readonly description?: string;
   readonly onChange: (binding: TBinding | undefined) => void;
 }
 
 export interface AuthoringBindingEditorAdapterProps<TNode, TBinding> {
-  readonly node: TNode | null;
-  readonly component: ZoraComponentMeta | null;
+  readonly component: null | ZoraComponentMeta;
+  readonly node: null | TNode;
+  readonly disabled?: boolean;
   readonly getBinding: (node: TNode, name: string) => TBinding | undefined;
-  readonly onBindingChange?: (node: TNode, name: string, binding: TBinding | undefined) => void;
   readonly renderBinding: (state: AuthoringBindingControlState<TNode, TBinding>) => React.ReactNode;
   readonly isBindingDisabled?: (node: TNode, name: string) => boolean;
   readonly isBindingRequired?: (node: TNode, name: string) => boolean;
-  readonly disabled?: boolean;
+  readonly onBindingChange?: (node: TNode, name: string, binding: TBinding | undefined) => void;
 }
 
 export interface ThemeRecipeFieldControlState<TTheme> {
-  readonly theme: TTheme;
-  readonly recipeName: string;
-  readonly fieldName: string;
-  readonly field: ZoraThemeRecipeFieldMeta;
-  readonly value: string | boolean | undefined;
   readonly disabled: boolean;
+  readonly field: ZoraThemeRecipeFieldMeta;
+  readonly fieldName: string;
+  readonly recipeName: string;
   readonly required: boolean;
-  readonly onChange: (value: string | boolean | undefined) => void;
+  readonly theme: TTheme;
+  readonly value: boolean | string | undefined;
+  readonly onChange: (value: boolean | string | undefined) => void;
 }
 
 export interface ThemeEditorAdapterProps<TTheme> {
-  readonly theme: TTheme | null;
+  readonly theme: null | TTheme;
+  readonly disabled?: boolean;
   readonly recipes?: ZoraThemeRecipeMetaRegistry;
   readonly getRecipeFieldValue: (
     theme: TTheme,
     recipeName: string,
     fieldName: string,
-  ) => string | boolean | undefined;
+  ) => boolean | string | undefined;
+  readonly renderField: (state: ThemeRecipeFieldControlState<TTheme>) => React.ReactNode;
+  readonly isFieldDisabled?: (theme: TTheme, recipeName: string, fieldName: string) => boolean;
+  readonly isFieldRequired?: (theme: TTheme, recipeName: string, fieldName: string) => boolean;
   readonly onRecipeFieldChange?: (
     theme: TTheme,
     recipeName: string,
     fieldName: string,
-    value: string | boolean | undefined,
+    value: boolean | string | undefined,
   ) => void;
-  readonly renderField: (state: ThemeRecipeFieldControlState<TTheme>) => React.ReactNode;
-  readonly isFieldDisabled?: (theme: TTheme, recipeName: string, fieldName: string) => boolean;
-  readonly isFieldRequired?: (theme: TTheme, recipeName: string, fieldName: string) => boolean;
-  readonly disabled?: boolean;
 }

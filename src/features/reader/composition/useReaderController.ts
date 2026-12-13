@@ -1,6 +1,7 @@
-import type { ReaderCommand, ReaderErrorEvent, ReaderViewportState } from '@ankhorage/reader';
 import React from 'react';
 import { Image } from 'react-native';
+
+import type { ReaderCommand, ReaderErrorEvent, ReaderViewportState } from '@ankhorage/reader';
 
 import type { ReaderProps } from '../../../types/reader';
 
@@ -14,17 +15,17 @@ const INITIAL_STATE: ReaderViewportState = {
 
 type ControllerProps = Pick<
   ReaderProps,
-  | 'source'
-  | 'format'
-  | 'location'
-  | 'readerColorScheme'
   | 'fontScale'
+  | 'format'
   | 'lineHeight'
-  | 'onNextPage'
-  | 'onPreviousPage'
+  | 'location'
   | 'onLocationChange'
+  | 'onNextPage'
   | 'onOpenExternalLink'
+  | 'onPreviousPage'
   | 'onReaderError'
+  | 'readerColorScheme'
+  | 'source'
 >;
 
 /*** Coordinate themed Reader chrome with the standalone ReaderView's controlled events. */
@@ -112,6 +113,6 @@ function resolveReaderSourceUri(source: ReaderProps['source']): string | undefin
 }
 
 /*** Extract the URI from either supported React Native asset-source result shape. */
-function resolveReaderAssetUri(asset: { readonly uri: string } | undefined): string | undefined {
+function resolveReaderAssetUri(asset: undefined | { readonly uri: string }): string | undefined {
   return asset?.uri;
 }

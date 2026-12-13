@@ -1,11 +1,3 @@
-export { createThemeCapabilityExecutor } from './capabilities/createThemeCapabilityExecutor';
-export type {
-  ZoraBaseProps,
-  ZoraProviderProps,
-  ZoraThemeScopeProps,
-  ZoraToastCapability,
-} from './runtime';
-export { useZoraTheme, withZoraThemeScope, ZoraProvider, ZoraThemeScope } from './runtime';
 export { compileZoraTheme } from '#zora/theme/application/use-cases/compileZoraTheme';
 export { createZoraThemeConfig } from '#zora/theme/application/use-cases/createZoraThemeConfig';
 export { zoraDefaultTheme } from '#zora/theme/zoraDefaultTheme';
@@ -28,3 +20,11 @@ export type {
   ZoraThemeSwatchRole,
   ZoraThemeValueOrigin,
 } from '#zora/types/theme';
+export { createThemeCapabilityExecutor } from './capabilities/createThemeCapabilityExecutor';
+export type {
+  ZoraBaseProps,
+  ZoraProviderProps,
+  ZoraThemeScopeProps,
+  ZoraToastCapability,
+} from './runtime';
+export { useZoraTheme, withZoraThemeScope, ZoraProvider, ZoraThemeScope } from './runtime';

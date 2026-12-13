@@ -1,15 +1,16 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { GameMeasurementBounds } from '../../../types/gameRuntime';
+
 import { createGameMeasurementRegistry } from './createGameMeasurementRegistry';
 
 const bounds: GameMeasurementBounds = {
+  bottom: 50,
+  height: 30,
   left: 10,
   right: 30,
   top: 20,
-  bottom: 50,
   width: 20,
-  height: 30,
 };
 
 describe('createGameMeasurementRegistry', () => {

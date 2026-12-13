@@ -4,6 +4,7 @@ import { FlatList as NativeFlatList } from 'react-native';
 import type { ManifestListProps } from '../../../../types/manifest-list';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { LIST_VIRTUALIZATION_DEFAULTS } from '../../constants/virtualization';
+
 import { createNativeListChromeProps } from './createNativeListChromeProps';
 import { useListVisibility } from './useListVisibility';
 
@@ -39,18 +40,18 @@ function FlatListInner({
   return (
     <NativeFlatList
       data={items}
-      renderItem={({ item }) => <>{item}</>}
+      horizontal={horizontal}
+      initialNumToRender={initialNumToRender}
       keyExtractor={(item, index) =>
         React.isValidElement(item) && item.key !== null ? String(item.key) : String(index)
       }
-      horizontal={horizontal}
+      maxToRenderPerBatch={maxToRenderPerBatch}
       refreshing={refreshing}
-      onRefresh={passive ? undefined : onRefresh}
+      renderItem={({ item }) => <>{item}</>}
+      windowSize={windowSize}
       onEndReached={passive ? undefined : onEndReached}
       onEndReachedThreshold={onEndReachedThreshold}
-      initialNumToRender={initialNumToRender}
-      maxToRenderPerBatch={maxToRenderPerBatch}
-      windowSize={windowSize}
+      onRefresh={passive ? undefined : onRefresh}
       onViewableItemsChanged={onViewableItemsChanged}
       {...createNativeListChromeProps({
         horizontal,

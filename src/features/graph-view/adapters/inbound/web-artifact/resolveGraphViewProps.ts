@@ -20,7 +20,7 @@ export function resolveGraphViewProps(props: GraphViewInput): ResolvedGraphViewP
 /*** Project canonical graph identity and payloads without placing presentation state in the domain. */
 export function projectCanonicalGraph(
   graph: Graph<unknown, unknown, GraphId, GraphId>,
-): Pick<ResolvedGraphViewProps, 'nodes' | 'edges'> {
+): Pick<ResolvedGraphViewProps, 'edges' | 'nodes'> {
   assertDistinctProjectedElementIds(graph);
   const nodes = graph.nodes
     .map((canonicalNode): GraphViewNode => ({

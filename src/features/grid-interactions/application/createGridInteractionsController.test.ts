@@ -3,16 +3,16 @@ import { describe, expect, test } from 'bun:test';
 import { createGridInteractionsController } from './createGridInteractionsController';
 
 const viewport = {
-  width: 100,
   height: 100,
   offsetX: 0,
   offsetY: 0,
   pixelsPerUnitX: 2,
   pixelsPerUnitY: 4,
+  width: 100,
 };
 const items = [
-  { id: 'a', x: 1, y: 1, width: 3, height: 2 },
-  { id: 'locked', x: 10, y: 1, width: 2, height: 2, locked: true },
+  { height: 2, id: 'a', width: 3, x: 1, y: 1 },
+  { height: 2, id: 'locked', locked: true, width: 2, x: 10, y: 1 },
 ];
 
 describe('createGridInteractionsController', () => {
@@ -26,7 +26,7 @@ describe('createGridInteractionsController', () => {
     controller.begin({ x: 3, y: 5 });
     controller.move({ x: 7, y: 13 });
     expect(intents).toEqual([
-      { type: 'move', itemIds: ['a'], rects: [{ id: 'a', x: 3, y: 3, width: 3, height: 2 }] },
+      { type: 'move', itemIds: ['a'], rects: [{ height: 2, id: 'a', width: 3, x: 3, y: 3 }] },
     ]);
     expect(items[0]).toEqual({ id: 'a', x: 1, y: 1, width: 3, height: 2 });
   });
@@ -42,7 +42,7 @@ describe('createGridInteractionsController', () => {
     controller.begin({ x: 24, y: 12 });
     controller.end({ x: 0, y: 0 });
     expect(intents).toEqual([
-      { type: 'marquee', itemIds: ['a'], marquee: { x: 0, y: 0, width: 12, height: 3 } },
+      { type: 'marquee', itemIds: ['a'], marquee: { height: 3, width: 12, x: 0, y: 0 } },
     ]);
   });
 
@@ -65,7 +65,7 @@ describe('createGridInteractionsController', () => {
 
     expect(initialIntents).toEqual([]);
     expect(rerenderedIntents).toEqual([
-      { type: 'move', itemIds: ['a'], rects: [{ id: 'a', x: 3, y: 3, width: 3, height: 2 }] },
+      { type: 'move', itemIds: ['a'], rects: [{ height: 2, id: 'a', width: 3, x: 3, y: 3 }] },
     ]);
   });
 
@@ -92,8 +92,8 @@ describe('createGridInteractionsController', () => {
     controller.end({ x: 7, y: 13 });
 
     expect(intents).toEqual([
-      { type: 'resize', itemIds: ['a'], rects: [{ id: 'a', x: 1, y: 1, width: 4, height: 2 }] },
-      { type: 'move', itemIds: ['a'], rects: [{ id: 'a', x: 1, y: 11, width: 3, height: 2 }] },
+      { type: 'resize', itemIds: ['a'], rects: [{ height: 2, id: 'a', width: 4, x: 1, y: 1 }] },
+      { type: 'move', itemIds: ['a'], rects: [{ height: 2, id: 'a', width: 3, x: 1, y: 11 }] },
     ]);
   });
 
@@ -109,13 +109,13 @@ describe('createGridInteractionsController', () => {
     controller.end({ x: 7, y: 13 });
 
     expect(intents).toEqual([
-      { type: 'resize', itemIds: ['a'], rects: [{ id: 'a', x: 1, y: 1, width: 5, height: 4 }] },
+      { type: 'resize', itemIds: ['a'], rects: [{ height: 4, id: 'a', width: 5, x: 1, y: 1 }] },
     ]);
   });
 
   test('does not compound controlled move previews or reapply the release endpoint', () => {
     const intents: unknown[] = [];
-    const initialItems = [{ id: 'a', x: 40, y: 40, width: 20, height: 20 }];
+    const initialItems = [{ height: 20, id: 'a', width: 20, x: 40, y: 40 }];
     const controller = createGridInteractionsController({
       viewport,
       items: initialItems,
@@ -126,20 +126,20 @@ describe('createGridInteractionsController', () => {
     controller.move({ x: 100, y: 160 });
     controller.update({
       viewport,
-      items: [{ id: 'a', x: 50, y: 40, width: 20, height: 20 }],
+      items: [{ height: 20, id: 'a', width: 20, x: 50, y: 40 }],
       onIntent: (intent) => intents.push(intent),
     });
     controller.move({ x: 120, y: 160 });
     controller.update({
       viewport,
-      items: [{ id: 'a', x: 60, y: 40, width: 20, height: 20 }],
+      items: [{ height: 20, id: 'a', width: 20, x: 60, y: 40 }],
       onIntent: (intent) => intents.push(intent),
     });
     controller.end({ x: 120, y: 160 });
 
     expect(intents).toEqual([
-      { type: 'move', itemIds: ['a'], rects: [{ id: 'a', x: 50, y: 40, width: 20, height: 20 }] },
-      { type: 'move', itemIds: ['a'], rects: [{ id: 'a', x: 60, y: 40, width: 20, height: 20 }] },
+      { type: 'move', itemIds: ['a'], rects: [{ height: 20, id: 'a', width: 20, x: 50, y: 40 }] },
+      { type: 'move', itemIds: ['a'], rects: [{ height: 20, id: 'a', width: 20, x: 60, y: 40 }] },
     ]);
   });
 
@@ -147,7 +147,7 @@ describe('createGridInteractionsController', () => {
     const resizeIntents: unknown[] = [];
     const resizeController = createGridInteractionsController({
       viewport,
-      items: [{ id: 'a', x: 40, y: 40, width: 20, height: 20 }],
+      items: [{ height: 20, id: 'a', width: 20, x: 40, y: 40 }],
       onIntent: (intent) => resizeIntents.push(intent),
     });
 
@@ -155,13 +155,13 @@ describe('createGridInteractionsController', () => {
     resizeController.move({ x: 140, y: 280 });
     resizeController.update({
       viewport,
-      items: [{ id: 'a', x: 40, y: 40, width: 30, height: 30 }],
+      items: [{ height: 30, id: 'a', width: 30, x: 40, y: 40 }],
       onIntent: (intent) => resizeIntents.push(intent),
     });
     resizeController.move({ x: 160, y: 320 });
     resizeController.update({
       viewport,
-      items: [{ id: 'a', x: 40, y: 40, width: 40, height: 40 }],
+      items: [{ height: 40, id: 'a', width: 40, x: 40, y: 40 }],
       onIntent: (intent) => resizeIntents.push(intent),
     });
     resizeController.end({ x: 160, y: 320 });
@@ -170,8 +170,8 @@ describe('createGridInteractionsController', () => {
     const moveController = createGridInteractionsController({
       viewport,
       items: [
-        { id: 'a', x: 40, y: 40, width: 20, height: 20 },
-        { id: 'b', x: 80, y: 40, width: 20, height: 20 },
+        { height: 20, id: 'a', width: 20, x: 40, y: 40 },
+        { height: 20, id: 'b', width: 20, x: 80, y: 40 },
       ],
       selectedIds: ['a', 'b'],
       onIntent: (intent) => moveIntents.push(intent),
@@ -200,16 +200,16 @@ describe('createGridInteractionsController', () => {
     panController.end({ x: 60, y: 120 });
 
     expect(resizeIntents).toEqual([
-      { type: 'resize', itemIds: ['a'], rects: [{ id: 'a', x: 40, y: 40, width: 30, height: 30 }] },
-      { type: 'resize', itemIds: ['a'], rects: [{ id: 'a', x: 40, y: 40, width: 40, height: 40 }] },
+      { type: 'resize', itemIds: ['a'], rects: [{ height: 30, id: 'a', width: 30, x: 40, y: 40 }] },
+      { type: 'resize', itemIds: ['a'], rects: [{ height: 40, id: 'a', width: 40, x: 40, y: 40 }] },
     ]);
     expect(moveIntents).toEqual([
       {
         type: 'move',
         itemIds: ['a', 'b'],
         rects: [
-          { id: 'a', x: 30, y: 30, width: 20, height: 20 },
-          { id: 'b', x: 70, y: 30, width: 20, height: 20 },
+          { height: 20, id: 'a', width: 20, x: 30, y: 30 },
+          { height: 20, id: 'b', width: 20, x: 70, y: 30 },
         ],
       },
     ]);

@@ -7,8 +7,8 @@ export const headingMeta = {
   category: 'component',
   directManifestNode: true,
   allowedChildren: [],
-  blueprint: { label: 'Heading', defaultProps: { text: 'Heading', level: 2 } },
-  i18n: { fields: [{ keyProp: 'i18nKey', defaultTextProp: 'text' }] },
+  blueprint: { label: 'Heading', defaultProps: { level: 2, text: 'Heading' } },
+  i18n: { fields: [{ defaultTextProp: 'text', keyProp: 'i18nKey' }] },
   props: {
     text: {
       type: 'string',

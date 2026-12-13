@@ -15,11 +15,11 @@ type AuthoringSelectionAdapter = <TItem>(
 ) => ReactElement;
 type AuthoringPropertyInspectorAdapter = <TNode>(
   props: AuthoringPropertyInspectorAdapterProps<TNode>,
-) => ReactElement | null;
+) => null | ReactElement;
 type AuthoringBindingEditorAdapter = <TNode, TBinding>(
   props: AuthoringBindingEditorAdapterProps<TNode, TBinding>,
-) => ReactElement | null;
-type ThemeEditorAdapter = <TTheme>(props: ThemeEditorAdapterProps<TTheme>) => ReactElement | null;
+) => null | ReactElement;
+type ThemeEditorAdapter = <TTheme>(props: ThemeEditorAdapterProps<TTheme>) => null | ReactElement;
 
 interface LoadedAdapters {
   readonly AuthoringBindingEditorAdapter: AuthoringBindingEditorAdapter;
@@ -34,7 +34,7 @@ const component: ZoraComponentMeta = {
   directManifestNode: true,
   allowedChildren: [],
   props: {
-    title: { type: 'string', category: 'Content', label: 'Title' },
+    title: { category: 'Content', label: 'Title', type: 'string' },
   },
   bindings: {
     props: {
@@ -53,7 +53,7 @@ const recipes: ZoraThemeRecipeMetaRegistry = {
     name: 'Example',
     kind: 'component',
     fields: {
-      color: { type: 'token', label: 'Color', tokenFamily: 'colors' },
+      color: { label: 'Color', tokenFamily: 'colors', type: 'token' },
     },
   },
 };
@@ -61,7 +61,7 @@ const recipes: ZoraThemeRecipeMetaRegistry = {
 describe('authoring adapters', () => {
   test('maps consumer-owned selection data back from ZORA selection ids', async () => {
     const { AuthoringSelectionAdapter } = await loadAdapters();
-    const selected: ({ id: string } | null)[] = [];
+    const selected: (null | { id: string })[] = [];
     const element = AuthoringSelectionAdapter({
       items: [{ id: 'first' }, { id: 'second' }],
       selectedItemId: 'first',
@@ -90,7 +90,7 @@ describe('authoring adapters', () => {
       onPropertyChange: (_node, name, value) => mutations.push([name, value as string | undefined]),
       isPropertyRequired: () => true,
       renderProperty: ({ disabled, onChange, required }) => (
-        <property disabled={disabled} onChange={onChange} required={required} />
+        <property disabled={disabled} required={required} onChange={onChange} />
       ),
     });
     const enabledControl = findElement(enabled, 'property');
@@ -129,7 +129,7 @@ describe('authoring adapters', () => {
       disabled: true,
       isBindingRequired: () => true,
       renderBinding: ({ disabled, onChange, required }) => (
-        <binding disabled={disabled} onChange={onChange} required={required} />
+        <binding disabled={disabled} required={required} onChange={onChange} />
       ),
     });
     const control = findElement(element, 'binding');
@@ -143,7 +143,7 @@ describe('authoring adapters', () => {
 
   test('passes theme field state and suppresses disabled theme mutations', async () => {
     const { ThemeEditorAdapter } = await loadAdapters();
-    const mutations: [string, string, string | boolean | undefined][] = [];
+    const mutations: [string, string, boolean | string | undefined][] = [];
     const element = ThemeEditorAdapter({
       theme: { color: 'primary' },
       recipes,
@@ -153,7 +153,7 @@ describe('authoring adapters', () => {
       disabled: true,
       isFieldRequired: () => true,
       renderField: ({ disabled, onChange, required }) => (
-        <theme-field disabled={disabled} onChange={onChange} required={required} />
+        <theme-field disabled={disabled} required={required} onChange={onChange} />
       ),
     });
     const control = findElement(element, 'theme-field');

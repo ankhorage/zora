@@ -4,7 +4,7 @@ import type { ZoraColor } from './theme';
 
 export interface RatingProps extends ZoraBaseProps {
   value: number;
-  max?: number;
   color?: ZoraColor;
+  max?: number;
   size?: ZoraControlSize;
 }

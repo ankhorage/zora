@@ -1,5 +1,6 @@
-import { Pressable } from '@ankhorage/surface';
 import React from 'react';
+
+import { Pressable } from '@ankhorage/surface';
 
 import type { ChatListAvatar, ChatListItemProps } from '../../../../types/chat';
 import { Avatar } from '../../../avatar/public';
@@ -34,11 +35,11 @@ function resolveContainerStyles({
   hovered,
   disabled,
 }: {
-  theme: ReturnType<typeof useZoraTheme>['theme'];
-  selected: boolean;
-  pressed: boolean;
-  hovered: boolean;
   disabled: boolean;
+  hovered: boolean;
+  pressed: boolean;
+  selected: boolean;
+  theme: ReturnType<typeof useZoraTheme>['theme'];
 }) {
   const borderColor = selected ? theme.semantics.border.focus : 'transparent';
 
@@ -62,7 +63,7 @@ function renderUnreadCount(unreadCount: React.ReactNode) {
   }
 
   return (
-    <Badge size="s" color="primary">
+    <Badge color="primary" size="s">
       {unreadCount}
     </Badge>
   );
@@ -99,7 +100,7 @@ function ChatListItemInner({
   const hasUnreadCount = unreadCount != null;
   const hasSecondaryRow = hasPreview || hasMeta || hasUnreadCount || hasTrailing;
 
-  const content = ({ pressed, hovered }: { pressed: boolean; hovered: boolean }) => {
+  const content = ({ pressed, hovered }: { hovered: boolean; pressed: boolean }) => {
     const styles = resolveContainerStyles({
       theme,
       selected,
@@ -118,26 +119,26 @@ function ChatListItemInner({
         radius="m"
         style={{ opacity: styles.opacity }}
       >
-        <View direction="row" align="center" gap="m" wrap="nowrap">
+        <View align="center" direction="row" gap="m" wrap="nowrap">
           {leading ?? (
             <Avatar
+              color={avatar?.color}
               initials={avatar?.initials}
               label={avatar?.label ?? avatarName}
               name={avatarName}
               shape={avatar?.shape}
               size={avatar?.size ?? (compact ? 's' : 'm')}
               source={avatar?.source}
-              color={avatar?.color}
             />
           )}
 
           <View flex={1}>
             <View gap="xxs">
-              <View direction="row" align="center" gap="s" justify="space-between" wrap="nowrap">
+              <View align="center" direction="row" gap="s" justify="space-between" wrap="nowrap">
                 <View flex={1}>
                   <Text
-                    numberOfLines={1}
                     emphasis={disabled ? 'muted' : 'default'}
+                    numberOfLines={1}
                     variant="bodySmall"
                     weight={unread || selected ? 'semiBold' : 'medium'}
                   >
@@ -146,9 +147,9 @@ function ChatListItemInner({
                 </View>
                 {hasTimestamp ? (
                   <Text
-                    numberOfLines={1}
                     color={unread ? 'primary' : undefined}
                     emphasis={unread ? 'default' : 'subtle'}
+                    numberOfLines={1}
                     variant="caption"
                     weight={unread ? 'semiBold' : 'regular'}
                   >
@@ -158,13 +159,13 @@ function ChatListItemInner({
               </View>
 
               {hasSecondaryRow ? (
-                <View direction="row" align="center" gap="s" justify="space-between" wrap="nowrap">
+                <View align="center" direction="row" gap="s" justify="space-between" wrap="nowrap">
                   <View flex={1}>
                     <View gap="xxs">
                       {hasPreview ? (
                         <Text
-                          numberOfLines={1}
                           emphasis={unread ? 'default' : 'muted'}
+                          numberOfLines={1}
                           variant="bodySmall"
                           weight={unread ? 'medium' : 'regular'}
                         >
@@ -172,7 +173,7 @@ function ChatListItemInner({
                         </Text>
                       ) : null}
                       {hasMeta ? (
-                        <Text numberOfLines={1} emphasis="subtle" variant="caption">
+                        <Text emphasis="subtle" numberOfLines={1} variant="caption">
                           {meta}
                         </Text>
                       ) : null}
@@ -180,7 +181,7 @@ function ChatListItemInner({
                   </View>
 
                   {hasUnreadCount || hasTrailing ? (
-                    <View direction="row" align="center" gap="s" wrap="nowrap">
+                    <View align="center" direction="row" gap="s" wrap="nowrap">
                       {renderUnreadCount(unreadCount)}
                       {trailing}
                     </View>
@@ -205,9 +206,9 @@ function ChatListItemInner({
       accessibilityState={{ disabled, selected }}
       disabled={disabled}
       interactionPolicy={interactionPolicy}
-      onPress={onPress}
       radius="m"
       testID={testID}
+      onPress={onPress}
     >
       {(state) =>
         content({

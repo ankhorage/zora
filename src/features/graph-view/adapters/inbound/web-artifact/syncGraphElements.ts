@@ -1,7 +1,9 @@
-import { isRecord } from '@ankhorage/utility/object';
 import type { Core } from 'cytoscape';
 
+import { isRecord } from '@ankhorage/utility/object';
+
 import type { GraphViewEdge, GraphViewNode } from '../../../../../types/graph-view';
+
 import { createRenderableGraphElements } from './createRenderableGraphElements';
 
 /***

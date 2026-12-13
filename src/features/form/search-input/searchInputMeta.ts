@@ -26,7 +26,7 @@ export const searchInputMeta = {
         description: 'Runs whenever the search query changes.',
         payload: {
           eventType: 'searchInput.valueChange',
-          fields: [{ path: 'value', type: 'string', label: 'Value' }],
+          fields: [{ label: 'Value', path: 'value', type: 'string' }],
         },
       },
       submit: {
@@ -34,7 +34,7 @@ export const searchInputMeta = {
         description: 'Runs when the user submits the search query.',
         payload: {
           eventType: 'searchInput.submit',
-          fields: [{ path: 'value', type: 'string', label: 'Value' }],
+          fields: [{ label: 'Value', path: 'value', type: 'string' }],
         },
       },
       clear: {
@@ -48,21 +48,21 @@ export const searchInputMeta = {
     valueChange: {
       label: 'Value change',
       eventType: 'searchInput.valueChange',
-      payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+      payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
     },
     submit: {
       label: 'Submit',
       eventType: 'searchInput.submit',
-      payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+      payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
     },
     clear: { label: 'Clear', eventType: 'searchInput.clear', payloadFields: [] },
   },
   props: {
-    value: { type: 'string', category: 'Content', label: 'Value', default: '' },
-    placeholder: { type: 'string', category: 'Content', label: 'Placeholder', default: 'Search' },
-    clearable: { type: 'boolean', category: 'Behavior', label: 'Clearable', default: true },
+    value: { category: 'Content', default: '', label: 'Value', type: 'string' },
+    placeholder: { category: 'Content', default: 'Search', label: 'Placeholder', type: 'string' },
+    clearable: { category: 'Behavior', default: true, label: 'Clearable', type: 'boolean' },
     size: { type: 'enum', category: 'Style', label: 'Size', enum: ['s', 'm', 'l'], default: 'l' },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled' },
-    readOnly: { type: 'boolean', category: 'State', label: 'Read only' },
+    disabled: { category: 'State', label: 'Disabled', type: 'boolean' },
+    readOnly: { category: 'State', label: 'Read only', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;

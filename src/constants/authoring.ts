@@ -1,7 +1,7 @@
 export const COMPONENT_THEME_AUTHORING = {
+  allowInstanceOverride: true,
   authority: 'theme',
   scope: 'component',
-  allowInstanceOverride: true,
 } as const;
 
 export const INVERTED_POLARITY_PROP = {

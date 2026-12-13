@@ -1,104 +1,105 @@
-import type { GameDefinition, GameInput, GameOutput } from '@ankhorage/game';
 import type React from 'react';
+
+import type { GameDefinition, GameInput, GameOutput } from '@ankhorage/game';
 
 import type { ZoraBaseProps } from './base';
 
-type GameOverlayCornerPlacement = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+type GameOverlayCornerPlacement = 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
 
 export type GamePointerEvents = 'auto' | 'box-none' | 'box-only' | 'none';
-export type GameEntityEasing = 'linear' | 'ease-in' | 'ease-out' | 'ease-in-out';
+export type GameEntityEasing = 'ease-in' | 'ease-in-out' | 'ease-out' | 'linear';
 
 export interface GameEntityMotionProps {
-  readonly transitionDurationMs?: number;
-  readonly transitionEasing?: GameEntityEasing;
+  readonly motionAlternate?: boolean;
+  readonly motionDelayMs?: number;
+  readonly motionDurationMs?: number;
+  readonly motionEasing?: GameEntityEasing;
+  readonly motionEssential?: boolean;
   readonly motionOffsetX?: number;
   readonly motionOffsetY?: number;
   readonly motionOpacityDelta?: number;
-  readonly motionScaleDelta?: number;
-  readonly motionRotationDelta?: number;
-  readonly motionDurationMs?: number;
-  readonly motionDelayMs?: number;
-  readonly motionEasing?: GameEntityEasing;
-  readonly motionRepeat?: boolean;
-  readonly motionAlternate?: boolean;
   readonly motionPaused?: boolean;
-  readonly motionEssential?: boolean;
+  readonly motionRepeat?: boolean;
+  readonly motionRotationDelta?: number;
+  readonly motionScaleDelta?: number;
+  readonly transitionDurationMs?: number;
+  readonly transitionEasing?: GameEntityEasing;
 }
 export type GameOverlayPlacement =
-  'fill' | 'center' | 'top' | 'bottom' | GameOverlayCornerPlacement;
+  'bottom' | 'center' | 'fill' | 'top' | GameOverlayCornerPlacement;
 
 export interface GameFieldProps extends ZoraBaseProps {
-  readonly children?: React.ReactNode;
-  readonly aspectRatio?: number;
-  readonly minHeight?: number;
-  readonly fill?: boolean;
-  readonly clip?: boolean;
   readonly accessibilityLabel?: string;
+  readonly aspectRatio?: number;
+  readonly children?: React.ReactNode;
+  readonly clip?: boolean;
+  readonly fill?: boolean;
+  readonly minHeight?: number;
   readonly testID?: string;
 }
 
 export interface GameEntityProps extends GameEntityMotionProps, ZoraBaseProps {
+  readonly accessibilityLabel?: string;
   readonly children?: React.ReactNode;
+  readonly height?: number;
+  readonly hidden?: boolean;
+  readonly measurementId?: string;
+  readonly opacity?: number;
+  readonly pointerEvents?: GamePointerEvents;
+  readonly rotation?: number;
+  readonly scale?: number;
+  readonly testID?: string;
+  readonly width?: number;
   readonly x?: number;
   readonly y?: number;
-  readonly width?: number;
-  readonly height?: number;
-  readonly opacity?: number;
-  readonly scale?: number;
-  readonly rotation?: number;
   readonly zIndex?: number;
-  readonly hidden?: boolean;
-  readonly pointerEvents?: GamePointerEvents;
-  readonly measurementId?: string;
-  readonly accessibilityLabel?: string;
-  readonly testID?: string;
 }
 
 export interface GameKeyboardBinding {
   readonly key: string;
-  readonly eventType?: string;
   readonly entityId?: string;
+  readonly eventType?: string;
   readonly preventDefault?: boolean;
 }
 
 export interface GameInputZoneProps extends ZoraBaseProps {
   readonly eventType: string;
+  readonly accessibilityLabel?: string;
+  readonly continuous?: boolean;
+  readonly enabled?: boolean;
   readonly entityId?: string;
+  readonly height?: number;
+  readonly keyboardBindings?: readonly GameKeyboardBinding[];
+  readonly testID?: string;
+  readonly width?: number;
   readonly x?: number;
   readonly y?: number;
-  readonly width?: number;
-  readonly height?: number;
   readonly zIndex?: number;
-  readonly enabled?: boolean;
-  readonly continuous?: boolean;
-  readonly keyboardBindings?: readonly GameKeyboardBinding[];
-  readonly accessibilityLabel?: string;
-  readonly testID?: string;
 }
 
 export interface GameMeasurementProbeProps extends ZoraBaseProps {
   readonly sourceId: string;
   readonly targetId: string;
-  readonly eventType?: string;
-  readonly entityId?: string;
   readonly delayMs?: number;
   readonly enabled?: boolean;
+  readonly entityId?: string;
+  readonly eventType?: string;
 }
 
 export interface GameOverlayProps extends ZoraBaseProps {
-  readonly children?: React.ReactNode;
-  readonly placement?: GameOverlayPlacement;
-  readonly blocking?: boolean;
-  readonly padding?: number;
   readonly accessibilityLabel?: string;
+  readonly blocking?: boolean;
+  readonly children?: React.ReactNode;
+  readonly padding?: number;
+  readonly placement?: GameOverlayPlacement;
   readonly testID?: string;
 }
 
 export interface GameProps extends GameFieldProps {
   readonly definition: GameDefinition;
-  readonly input?: GameInput;
-  readonly seed?: number;
-  readonly resetKey?: string;
   readonly autoAdvanceTime?: boolean;
+  readonly input?: GameInput;
+  readonly resetKey?: string;
+  readonly seed?: number;
   readonly onOutput?: (output: GameOutput) => void;
 }

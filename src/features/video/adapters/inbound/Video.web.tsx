@@ -20,7 +20,7 @@ function VideoWebInner({
   ...props
 }: VideoProps) {
   const { theme } = useZoraTheme();
-  const [NativeVideo, setNativeVideo] = React.useState<React.ComponentType<VideoProps> | null>(
+  const [NativeVideo, setNativeVideo] = React.useState<null | React.ComponentType<VideoProps>>(
     null,
   );
   const safeAspectRatio = Number.isFinite(aspectRatio) && aspectRatio > 0 ? aspectRatio : 16 / 9;

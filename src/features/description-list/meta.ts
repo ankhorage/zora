@@ -13,12 +13,12 @@ export const descriptionListMeta = {
       category: 'Content',
       label: 'Entries',
       itemSchema: [
-        { key: 'id', schema: { type: 'string', category: 'Identity', label: 'Entry ID' } },
-        { key: 'label', schema: { type: 'string', category: 'Content', label: 'Label' } },
-        { key: 'value', schema: { type: 'string', category: 'Content', label: 'Value' } },
+        { key: 'id', schema: { category: 'Identity', label: 'Entry ID', type: 'string' } },
+        { key: 'label', schema: { category: 'Content', label: 'Label', type: 'string' } },
+        { key: 'value', schema: { category: 'Content', label: 'Value', type: 'string' } },
         {
           key: 'icon',
-          schema: { type: 'object', category: 'Content', label: 'Icon' },
+          schema: { category: 'Content', label: 'Icon', type: 'object' },
         },
       ],
       authoring: { authority: 'instance' },

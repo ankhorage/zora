@@ -5,7 +5,7 @@ import { resolveCardThemeRecipe } from './resolveCardThemeRecipe';
 describe('resolveCardThemeRecipe', () => {
   test('preserves compact-aware padding when theme padding is unset', () => {
     expect(
-      resolveCardThemeRecipe({ themeFields: { tone: 'default', compact: true, radius: 'l' } }),
+      resolveCardThemeRecipe({ themeFields: { compact: true, radius: 'l', tone: 'default' } }),
     ).toEqual({
       tone: 'default',
       compact: true,
@@ -21,7 +21,7 @@ describe('resolveCardThemeRecipe', () => {
         compact: false,
         padding: 'hero',
         radius: 'pill',
-        themeFields: { tone: 'subtle', compact: true, padding: 'm', radius: 'l' },
+        themeFields: { compact: true, padding: 'm', radius: 'l', tone: 'subtle' },
       }),
     ).toEqual({ tone: 'outline', compact: false, padding: 'hero', radius: 'pill' });
   });

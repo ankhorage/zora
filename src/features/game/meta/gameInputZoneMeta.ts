@@ -11,14 +11,14 @@ export const gameInputZoneMeta = {
   blueprint: {
     label: 'Game input zone',
     defaultProps: {
+      continuous: true,
+      enabled: true,
       eventType: 'game.pointer',
+      height: 100,
+      width: 100,
       x: 0,
       y: 0,
-      width: 100,
-      height: 100,
       zIndex: 1,
-      enabled: true,
-      continuous: true,
     },
   },
   props: {

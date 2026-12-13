@@ -7,6 +7,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import type { ZoraProvider as ZoraProviderComponent } from '../../../theme/runtime';
+
 import type { DataTable as DataTableComponent } from './DataTable';
 
 interface Row {
@@ -28,11 +29,11 @@ test('mounts a bounded window of 10,000 rows through the real GridView at the ho
         root.render(
           <DataTable<Row>
             columns={[{ accessor: 'name', header: 'Name', id: 'name' }]}
+            rowKey="id"
             rows={Array.from({ length: 10_000 }, (_, index) => ({
               id: `row-${index}`,
               name: `Company ${index}`,
             }))}
-            rowKey="id"
             testID="table"
           />,
         ),
@@ -68,11 +69,11 @@ test('positions following rows by the measured height of multiline custom conten
                 renderCell: ({ row }) => <span>{`${row.name}\n${row.name}\n${row.name}`}</span>,
               },
             ]}
+            rowKey="id"
             rows={Array.from({ length: 6 }, (_, index) => ({
               id: `row-${index}`,
               name: `Company ${index}`,
             }))}
-            rowKey="id"
             testID="table"
           />,
         ),

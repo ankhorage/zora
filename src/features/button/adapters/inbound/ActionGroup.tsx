@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { ActionGroupProps } from '../../../../types/action-group';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { ActionGroupLayout } from './ActionGroupLayout';
 import { Button } from './Button';
 import { IconButton } from './IconButton';
@@ -38,8 +39,8 @@ function ActionGroupInner(props: ActionGroupProps) {
             icon={action.icon}
             label={action.label}
             loading={action.loading}
-            onPress={action.onPress}
             testID={action.testID}
+            onPress={action.onPress}
           />
         ));
       case 'icon-text':
@@ -50,8 +51,8 @@ function ActionGroupInner(props: ActionGroupProps) {
             disabled={action.disabled}
             leadingIcon={action.icon}
             loading={action.loading}
-            onPress={action.onPress}
             testID={action.testID}
+            onPress={action.onPress}
           >
             {action.label}
           </Button>
@@ -63,8 +64,8 @@ function ActionGroupInner(props: ActionGroupProps) {
             {...shared}
             disabled={action.disabled}
             loading={action.loading}
-            onPress={action.onPress}
             testID={action.testID}
+            onPress={action.onPress}
           >
             {action.label}
           </Button>

@@ -191,7 +191,7 @@ test('caps automatic label size for tiny graphs and expands manual zoom for larg
     styleEnabled: true,
     layout: { name: 'preset' },
     elements: [{ data: { id: 'a' } }],
-    style: [{ selector: 'node', style: { label: 'data(id)', 'font-size': 14 } }],
+    style: [{ selector: 'node', style: { 'font-size': 14, label: 'data(id)' } }],
   });
   cy.width = () => 1000;
   cy.height = () => 800;
@@ -234,7 +234,7 @@ test('measures requested rendered nodes without exposing Cytoscape', () => {
       { data: { id: 'a' }, position: { x: 40, y: 60 } },
       { data: { id: 'b' }, position: { x: 240, y: 180 } },
     ],
-    style: [{ selector: 'node', style: { width: 40, height: 30 } }],
+    style: [{ selector: 'node', style: { height: 30, width: 40 } }],
   });
   cy.width = () => 800;
   cy.height = () => 600;
@@ -245,7 +245,7 @@ test('measures requested rendered nodes without exposing Cytoscape', () => {
     const node = cy.getElementById('a');
 
     expect(measurement).toEqual({
-      viewport: { width: 800, height: 600 },
+      viewport: { height: 600, width: 800 },
       nodes: [
         {
           id: 'a',

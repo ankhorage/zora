@@ -1,5 +1,6 @@
-import { Pressable } from '@ankhorage/surface';
 import React from 'react';
+
+import { Pressable } from '@ankhorage/surface';
 
 import type { ChipInteractionState, ChipProps } from '../../../../types/chip';
 import { Icon } from '../../../icon/public';
@@ -15,8 +16,8 @@ import { resolveChipColors } from '../../utils/resolveChipColors';
 export const Chip = withZoraThemeScope(ChipInner);
 
 function resolveChipPadding(size: NonNullable<ChipProps['size']>): {
-  px: 's' | 'm';
-  py: 'xxs' | 'xs';
+  px: 'm' | 's';
+  py: 'xs' | 'xxs';
 } {
   switch (size) {
     case 's':
@@ -68,7 +69,7 @@ function ChipInner({
           opacity: colors.opacity,
         }}
       >
-        <View direction="row" align="center" gap="xs" wrap="nowrap">
+        <View align="center" direction="row" gap="xs" wrap="nowrap">
           {icon ? <Icon {...icon} color={colors.contentColor} size={iconSize} /> : null}
           <Text color={textColor} emphasis={textEmphasis} variant="label">
             {children}
@@ -86,9 +87,9 @@ function ChipInner({
     <Pressable
       disabled={disabled}
       interactionPolicy={interactionPolicy}
-      onPress={onPress}
       radius="full"
       testID={testID}
+      onPress={onPress}
     >
       {(state) => renderContent(state)}
     </Pressable>

@@ -1,11 +1,12 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import type { GridViewport } from '@ankhorage/grid-view';
 import { expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+
+import type { GridViewport } from '@ankhorage/grid-view';
 
 import type { GridLineOverlayProps, GridRulerProps } from '../../../../types/grid-rulers';
 import type { ZoraProviderProps } from '../../../theme/adapters/inbound/ZoraProvider';

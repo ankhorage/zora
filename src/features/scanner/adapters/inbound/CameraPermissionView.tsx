@@ -88,8 +88,8 @@ function CameraPermissionViewInner({
           {handleManualEntry ? (
             <Button
               color="neutral"
-              onPress={handleManualEntry}
               variant="soft"
+              onPress={handleManualEntry}
               {...manualEntryButtonProps}
               interactionPolicy={interactionPolicy}
             >

@@ -1,7 +1,8 @@
-import { Pressable } from '@ankhorage/surface';
-import type { SelectionIntent } from '@ankhorage/utility/selection';
 import React from 'react';
 import { Platform } from 'react-native';
+
+import { Pressable } from '@ankhorage/surface';
+import type { SelectionIntent } from '@ankhorage/utility/selection';
 
 import type { ZoraBaseProps } from '../../../../types/base';
 import type { TreeItemNode, TreeItemRenderProps } from '../../../../types/tree-view';
@@ -13,13 +14,13 @@ import { resolveSelectionEventIntent } from '../../../selection/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 
 interface TreeItemProps<TId extends string = string> extends ZoraBaseProps {
-  node: TreeItemNode<TId>;
   depth: number;
-  expansionIndicator: 'chevron' | 'folder';
-  selectedIds: readonly TId[];
   expandedIds: readonly TId[];
-  onSelect?: (id: TId, intent: SelectionIntent) => void;
+  expansionIndicator: 'chevron' | 'folder';
+  node: TreeItemNode<TId>;
+  selectedIds: readonly TId[];
   onToggleExpand: (id: TId) => void;
+  onSelect?: (id: TId, intent: SelectionIntent) => void;
   renderItem?: (props: TreeItemRenderProps<TId>) => React.ReactNode;
 }
 
@@ -88,9 +89,10 @@ function TreeItemInner<TId extends string = string>({
 
   return (
     <View testID={testID}>
-      <View direction="row" align="center" style={{ paddingLeft: depth * 16 }}>
+      <View align="center" direction="row" style={{ paddingLeft: depth * 16 }}>
         {hasChildren ? (
           <IconButton
+            disabled={node.disabled}
             icon={{
               name:
                 expansionIndicator === 'folder'
@@ -101,15 +103,14 @@ function TreeItemInner<TId extends string = string>({
                     ? 'chevron-down-outline'
                     : 'chevron-forward-outline',
             }}
-            disabled={node.disabled}
             interactionPolicy={interactionPolicy}
             label={isExpanded ? 'Collapse' : 'Expand'}
-            onPress={() => onToggleExpand(node.id)}
             size="s"
             variant="ghost"
+            onPress={() => onToggleExpand(node.id)}
           />
         ) : (
-          <View style={{ width: 32 }} align="center">
+          <View align="center" style={{ width: 32 }}>
             {expansionIndicator === 'folder' ? <Icon name="document-outline" size="s" /> : null}
           </View>
         )}
@@ -119,16 +120,16 @@ function TreeItemInner<TId extends string = string>({
         <View>
           {node.children?.map((child) => (
             <TreeItem
-              key={child.id}
               depth={depth + 1}
               expandedIds={expandedIds}
               expansionIndicator={expansionIndicator}
               interactionPolicy={interactionPolicy}
+              key={child.id}
               node={child}
-              onSelect={onSelect}
-              onToggleExpand={onToggleExpand}
               renderItem={renderItem}
               selectedIds={selectedIds}
+              onSelect={onSelect}
+              onToggleExpand={onToggleExpand}
             />
           ))}
         </View>

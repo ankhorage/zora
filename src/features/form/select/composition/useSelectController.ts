@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { SelectProps } from '../../../../types/select';
+
 import { getVisibleSelectOptions } from './getVisibleSelectOptions';
 
 /*** Resolves controlled or uncontrolled Select value state and the selected option. */

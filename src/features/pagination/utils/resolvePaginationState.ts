@@ -43,20 +43,20 @@ export function resolvePaginationState({
   return { currentPage, items, pageCount: normalizedPageCount };
 }
 
-type PaginationItem = number | 'ellipsis';
+type PaginationItem = 'ellipsis' | number;
 
 interface PaginationStateInput {
+  boundaryCount: number | undefined;
+  compact: boolean;
   page: number;
   pageCount: number;
   siblingCount: number | undefined;
-  boundaryCount: number | undefined;
-  compact: boolean;
 }
 
 interface PaginationState {
   currentPage: number;
-  pageCount: number;
   items: readonly PaginationItem[];
+  pageCount: number;
 }
 
 /*** Creates an inclusive numeric range for pagination boundaries and siblings. */

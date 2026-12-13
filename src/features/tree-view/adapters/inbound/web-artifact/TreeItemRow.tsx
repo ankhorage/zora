@@ -1,7 +1,9 @@
-import type { SelectionIntent } from '@ankhorage/utility/selection';
 import React from 'react';
 
+import type { SelectionIntent } from '@ankhorage/utility/selection';
+
 import { resolveSelectionEventIntent } from '../../../../selection/application/resolveSelectionEventIntent';
+
 import { TreeExpansionIndicator } from './TreeExpansionIndicator';
 import type { TreeItemNode, TreeItemRenderProps } from './TreeView';
 
@@ -31,18 +33,18 @@ export function TreeItemRow<TId extends string>(props: TreeItemRowProps<TId>) {
         aria-disabled={node.disabled === true ? true : undefined}
         aria-expanded={hasChildren ? expanded : undefined}
         aria-selected={selected}
-        onPointerUp={(event) => selectNode(event, props)}
+        role="treeitem"
+        style={createRowStyle(props.depth, selected, node.disabled, props.onSelect !== undefined)}
+        tabIndex={node.disabled || props.onSelect === undefined ? undefined : 0}
         onClick={(event) => selectNodeFromSyntheticClick(event, props)}
         onKeyDown={(event) => selectNodeFromKeyboard(event, props)}
-        role="treeitem"
-        tabIndex={node.disabled || props.onSelect === undefined ? undefined : 0}
-        style={createRowStyle(props.depth, selected, node.disabled, props.onSelect !== undefined)}
+        onPointerUp={(event) => selectNode(event, props)}
       >
         <TreeItemExpander
           disabled={node.disabled}
           expanded={expanded}
-          indicator={props.expansionIndicator}
           hasChildren={hasChildren}
+          indicator={props.expansionIndicator}
           nodeId={node.id}
           onToggleExpand={props.onToggleExpand}
         />
@@ -55,13 +57,13 @@ export function TreeItemRow<TId extends string>(props: TreeItemRowProps<TId>) {
 }
 
 interface TreeItemRowProps<TId extends string> {
-  readonly node: TreeItemNode<TId>;
   readonly depth: number;
-  readonly expansionIndicator: 'chevron' | 'folder';
-  readonly selectedIds: readonly TId[];
   readonly expandedIds: readonly TId[];
-  readonly onSelect?: (id: TId, intent: SelectionIntent) => void;
+  readonly expansionIndicator: 'chevron' | 'folder';
+  readonly node: TreeItemNode<TId>;
+  readonly selectedIds: readonly TId[];
   readonly onToggleExpand: (id: TId) => void;
+  readonly onSelect?: (id: TId, intent: SelectionIntent) => void;
   readonly renderItem?: (props: TreeItemRenderProps<TId>) => React.ReactNode;
 }
 
@@ -94,10 +96,10 @@ function TreeItemActions({ actions }: { readonly actions?: React.ReactNode }) {
   if (actions === undefined) return null;
   return (
     <span
-      onClick={(event) => event.stopPropagation()}
-      onPointerUp={(event) => event.stopPropagation()}
-      onKeyDown={(event) => event.stopPropagation()}
       style={INLINE_STYLE}
+      onClick={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
+      onPointerUp={(event) => event.stopPropagation()}
     >
       {actions}
     </span>
@@ -106,11 +108,11 @@ function TreeItemActions({ actions }: { readonly actions?: React.ReactNode }) {
 
 /*** Render the independent expansion control for a tree row with children. */
 function TreeItemExpander<TId extends string>(props: {
-  readonly disabled?: boolean;
   readonly expanded: boolean;
-  readonly indicator: 'chevron' | 'folder';
   readonly hasChildren: boolean;
+  readonly indicator: 'chevron' | 'folder';
   readonly nodeId: TId;
+  readonly disabled?: boolean;
   readonly onToggleExpand: (id: TId) => void;
 }) {
   const indicator = (
@@ -130,14 +132,14 @@ function TreeItemExpander<TId extends string>(props: {
     <button
       aria-label={props.expanded ? 'Collapse' : 'Expand'}
       disabled={props.disabled}
-      onKeyDown={(event) => event.stopPropagation()}
-      onPointerUp={(event) => event.stopPropagation()}
+      style={EXPANDER_STYLE}
+      type="button"
       onClick={(event) => {
         event.stopPropagation();
         props.onToggleExpand(props.nodeId);
       }}
-      style={EXPANDER_STYLE}
-      type="button"
+      onKeyDown={(event) => event.stopPropagation()}
+      onPointerUp={(event) => event.stopPropagation()}
     >
       {indicator}
     </button>

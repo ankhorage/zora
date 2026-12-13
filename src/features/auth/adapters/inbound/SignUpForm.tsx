@@ -5,6 +5,7 @@ import type { FormFieldConfig, FormValues } from '../../../../types/form';
 import { Button } from '../../../button/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { AuthForm } from './AuthForm';
 
 const defaultSignUpFields = [
@@ -54,14 +55,14 @@ function SignUpFormInner({
         onSignIn ? (
           <View direction="row" gap="s" wrap="wrap">
             <Button
+              color="neutral"
               disabled={disabled || loading}
+              interactionPolicy={interactionPolicy}
+              size="s"
               variant="ghost"
               onPress={() => {
                 void onSignIn();
               }}
-              size="s"
-              color="neutral"
-              interactionPolicy={interactionPolicy}
             >
               {signInLabel}
             </Button>
@@ -73,11 +74,11 @@ function SignUpFormInner({
       fields={fields}
       interactionPolicy={interactionPolicy}
       loading={loading}
-      onChange={setValues}
-      onSubmit={onSubmit}
       submitLabel={submitLabel}
       testID={testID}
       values={values}
+      onChange={setValues}
+      onSubmit={onSubmit}
     />
   );
 }

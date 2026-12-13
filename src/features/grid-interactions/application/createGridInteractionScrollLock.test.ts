@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { ScrollGestureLock } from '../../../types/layout';
+
 import { createGridInteractionScrollLock } from './createGridInteractionScrollLock';
 
 /*** Counts held and released ancestor scroll locks. */

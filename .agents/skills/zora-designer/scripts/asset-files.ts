@@ -30,14 +30,14 @@ export async function readAssetFile(root: string, path: string): Promise<Buffer>
 export function assertImageContent(bytes: Buffer, contentType: string): void {
   const text = bytes.toString('utf8');
   const signatures: Partial<Record<string, boolean>> = {
-    'image/png': bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a',
     'image/jpeg': bytes.subarray(0, 3).toString('hex') === 'ffd8ff',
-    'image/webp':
-      bytes.subarray(0, 4).toString() === 'RIFF' && bytes.subarray(8, 12).toString() === 'WEBP',
+    'image/png': bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a',
     'image/svg+xml':
       /<svg\b[^>]*\bviewBox=["'][^"']+["']/u.test(text) &&
       /<\/svg>\s*$/u.test(text) &&
       !/<(?:image|script|foreignObject)\b|<!DOCTYPE|data:image|\b(?:href|onload)\s*=/iu.test(text),
+    'image/webp':
+      bytes.subarray(0, 4).toString() === 'RIFF' && bytes.subarray(8, 12).toString() === 'WEBP',
   };
   if (new Map(Object.entries(signatures)).get(contentType) !== true) {
     throw new Error(`Asset bytes do not match a supported standalone image: ${contentType}`);

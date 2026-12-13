@@ -39,9 +39,9 @@ export function selectId({
   ids,
   id,
 }: {
-  mode: SelectionMode;
-  ids: readonly string[];
   id: string;
+  ids: readonly string[];
+  mode: SelectionMode;
 }): readonly string[] {
   if (mode === 'single') return [id];
   if (ids.includes(id)) return ids;

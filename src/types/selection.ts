@@ -1,54 +1,55 @@
+import type React from 'react';
+
 import type { RuntimeAuthoringMode } from '@ankhorage/runtime';
 import type { InteractionPolicy } from '@ankhorage/surface';
 import type { SelectionIntent } from '@ankhorage/utility/selection';
-import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
 
-export type SelectionMode = 'single' | 'multi';
+export type SelectionMode = 'multi' | 'single';
 
-export type SelectionTrigger = 'press' | 'longPress' | 'manual';
+export type SelectionTrigger = 'longPress' | 'manual' | 'press';
 
 export interface SelectionProviderProps {
   children: React.ReactNode;
-  selectedIds?: readonly string[];
   defaultSelectedIds?: readonly string[];
-  mode?: SelectionMode;
   disabled?: boolean;
-  onSelectionChange?: (ids: readonly string[]) => void;
   interactionPolicy?: InteractionPolicy;
+  mode?: SelectionMode;
+  selectedIds?: readonly string[];
+  onSelectionChange?: (ids: readonly string[]) => void;
 }
 
 export interface UseSelectionResult {
-  mode: SelectionMode;
   disabled: boolean;
-  selectedIds: readonly string[];
-  selectedCount: number;
   hasSelection: boolean;
-  isSelected: (id: string) => boolean;
+  mode: SelectionMode;
+  selectedCount: number;
+  selectedIds: readonly string[];
   activate: (id: string, intent: SelectionIntent) => void;
+  clear: () => void;
+  isSelected: (id: string) => boolean;
   select: (id: string) => void;
   toggle: (id: string) => void;
-  clear: () => void;
 }
 
 export interface SelectableItemState {
-  id: string;
-  selected: boolean;
   disabled: boolean;
+  id: string;
   mode: SelectionMode;
+  selected: boolean;
   activate: (intent: SelectionIntent) => void;
+  clear: () => void;
   select: () => void;
   toggle: () => void;
-  clear: () => void;
 }
 
 export interface SelectableItemProps extends ZoraBaseProps {
+  children: ((state: SelectableItemState) => React.ReactNode) | React.ReactNode;
   id: string;
-  trigger?: SelectionTrigger;
   disabled?: boolean;
   interactionPolicy?: InteractionPolicy;
-  children: React.ReactNode | ((state: SelectableItemState) => React.ReactNode);
+  trigger?: SelectionTrigger;
 }
 
 /** Controls generic Runtime node selection without assigning application policy to ZORA. */

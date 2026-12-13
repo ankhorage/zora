@@ -3,11 +3,11 @@ import type { ThemeRecipeOverrideValue } from '@ankhorage/contracts';
 import type { ZoraCardTone } from '../../../types/card';
 
 export function resolveCardThemeRecipe(input: {
-  readonly tone?: ZoraCardTone;
+  readonly themeFields: Readonly<Record<string, ThemeRecipeOverrideValue>>;
   readonly compact?: boolean;
   readonly padding?: string;
   readonly radius?: string;
-  readonly themeFields: Readonly<Record<string, ThemeRecipeOverrideValue>>;
+  readonly tone?: ZoraCardTone;
 }) {
   const tone = input.tone ?? readTone(input.themeFields.tone) ?? 'default';
   const compact = input.compact ?? readBoolean(input.themeFields.compact) ?? false;
@@ -19,7 +19,7 @@ export function resolveCardThemeRecipe(input: {
   };
 }
 
-function readTone(value: ThemeRecipeOverrideValue | undefined): ZoraCardTone | undefined {
+function readTone(value: ThemeRecipeOverrideValue | undefined): undefined | ZoraCardTone {
   if (value === 'default' || value === 'subtle' || value === 'outline') return value;
   return undefined;
 }

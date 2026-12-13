@@ -1,6 +1,7 @@
 import type { ThemeRecipeOverrideValue } from '@ankhorage/contracts';
 
 import type { HeadingSize } from '../../../types/heading';
+
 import { resolveTypographyThemeRecipeFields } from './resolveTypographyThemeRecipeFields';
 
 export function resolveHeadingThemeRecipe(

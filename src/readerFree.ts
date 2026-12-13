@@ -386,17 +386,17 @@ export { Pagination, type PaginationProps } from './features/pagination/public';
 export type { PaletteItemProps } from './features/palette-item/public';
 export { PaletteItem } from './features/palette-item/public';
 export {
-  Popover,
-  type PopoverAnchorRenderProps,
-  type PopoverPlacement,
-  type PopoverProps,
-} from './features/popover/public';
-export {
   PopoverMenu,
   type PopoverMenuAction,
   type PopoverMenuActionIntent,
   type PopoverMenuProps,
 } from './features/popover-menu/public';
+export {
+  Popover,
+  type PopoverAnchorRenderProps,
+  type PopoverPlacement,
+  type PopoverProps,
+} from './features/popover/public';
 export { Pressable, type PressableProps } from './features/pressable/public';
 export {
   Progress,

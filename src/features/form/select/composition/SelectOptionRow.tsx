@@ -26,9 +26,9 @@ export function SelectOptionRow<TValue extends string>({
         accessibilityLabel={option.label}
         disabled={option.disabled}
         interactionPolicy={interactionPolicy}
-        onPress={() => onSelect(option.value)}
         style={{ alignSelf: 'stretch' }}
         testID={testID ? `${testID}-option-${option.value}` : undefined}
+        onPress={() => onSelect(option.value)}
       >
         <View
           align="center"
@@ -55,14 +55,14 @@ export function SelectOptionRow<TValue extends string>({
 
   return (
     <Button
+      fullWidth
       color={selected ? 'primary' : 'neutral'}
       disabled={option.disabled}
-      fullWidth
       interactionPolicy={interactionPolicy}
-      onPress={() => onSelect(option.value)}
       testID={testID ? `${testID}-option-${option.value}` : undefined}
       trailingIcon={selected ? SELECTED_ICON : undefined}
       variant={selected ? 'soft' : 'ghost'}
+      onPress={() => onSelect(option.value)}
     >
       {option.label}
     </Button>
@@ -71,8 +71,8 @@ export function SelectOptionRow<TValue extends string>({
 
 interface SelectOptionRowProps<TValue extends string> {
   interactionPolicy: SelectProps<TValue>['interactionPolicy'];
-  onSelect: (value: TValue) => void;
   option: SelectOption<TValue>;
   selected: boolean;
   testID: string | undefined;
+  onSelect: (value: TValue) => void;
 }

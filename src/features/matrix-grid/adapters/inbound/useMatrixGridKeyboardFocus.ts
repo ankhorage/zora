@@ -11,9 +11,9 @@ export function useMatrixGridKeyboardFocus(
   isNavigable: (id: string) => boolean,
   onNavigate: (targetId: string, originId: string, shiftKey: boolean) => void,
 ) {
-  const [focusedId, setFocusedId] = React.useState<string | null>(null);
-  const focusedRef = React.useRef<string | null>(null);
-  const pendingFocusRef = React.useRef<string | null>(null);
+  const [focusedId, setFocusedId] = React.useState<null | string>(null);
+  const focusedRef = React.useRef<null | string>(null);
+  const pendingFocusRef = React.useRef<null | string>(null);
   const cellRefs = React.useRef(new Map<string, FocusableCell>());
   const visibleIdSet = React.useMemo(() => new Set(visibleIds), [visibleIds]);
   const tabStopId =
@@ -51,7 +51,7 @@ export function useMatrixGridKeyboardFocus(
 
   const onKeyDown = React.useCallback(
     (id: string, key: string, shiftKey: boolean): boolean => {
-      if (disabled || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) {
+      if (disabled || !['ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowUp'].includes(key)) {
         return false;
       }
       const originId = focusedRef.current ?? id;
@@ -82,7 +82,7 @@ function resolveNextNavigableId(
   originId: string,
   key: string,
   isNavigable: (id: string) => boolean,
-): string | null {
+): null | string {
   let candidate = getMatrixGridNextFocusId(index, originId, key);
   while (candidate !== null && candidate !== originId && !isNavigable(candidate)) {
     const nextCandidate = getMatrixGridNextFocusId(index, candidate, key);

@@ -14,9 +14,9 @@ export const selectMeta = {
       placeholder: 'Select',
       defaultValue: 'option-b',
       options: [
-        { value: 'option-a', label: 'First option' },
-        { value: 'option-b', label: 'Second option' },
-        { value: 'option-c', label: 'Third option' },
+        { label: 'First option', value: 'option-a' },
+        { label: 'Second option', value: 'option-b' },
+        { label: 'Third option', value: 'option-c' },
       ],
       disabled: false,
       readOnly: false,
@@ -47,9 +47,9 @@ export const selectMeta = {
           type: 'array',
           itemType: 'object',
           fields: [
-            { path: '[].value', type: 'string', label: 'Value' },
-            { path: '[].label', type: 'string', label: 'Label' },
-            { path: '[].disabled', type: 'boolean', label: 'Disabled' },
+            { label: 'Value', path: '[].value', type: 'string' },
+            { label: 'Label', path: '[].label', type: 'string' },
+            { label: 'Disabled', path: '[].disabled', type: 'boolean' },
           ],
         },
         acceptsFallback: true,
@@ -76,7 +76,7 @@ export const selectMeta = {
         description: 'Runs when the selected option value changes.',
         payload: {
           eventType: 'select.valueChange',
-          fields: [{ path: 'value', type: 'string', label: 'Value' }],
+          fields: [{ label: 'Value', path: 'value', type: 'string' }],
         },
       },
       searchChange: {
@@ -84,7 +84,7 @@ export const selectMeta = {
         description: 'Runs when the searchable option query changes.',
         payload: {
           eventType: 'select.searchChange',
-          fields: [{ path: 'value', type: 'string', label: 'Value' }],
+          fields: [{ label: 'Value', path: 'value', type: 'string' }],
         },
       },
     },
@@ -94,13 +94,13 @@ export const selectMeta = {
       label: 'Value change',
       eventType: 'select.valueChange',
       description: 'Emitted when the selected option value changes.',
-      payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+      payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
     },
     searchChange: {
       label: 'Search change',
       eventType: 'select.searchChange',
       description: 'Emitted when the searchable option query changes.',
-      payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+      payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
     },
   },
   props: {
@@ -123,11 +123,11 @@ export const selectMeta = {
       itemSchema: [
         {
           key: 'value',
-          schema: { type: 'string', category: 'Content', label: 'Value' },
+          schema: { category: 'Content', label: 'Value', type: 'string' },
         },
         {
           key: 'label',
-          schema: { type: 'string', category: 'Content', label: 'Label' },
+          schema: { category: 'Content', label: 'Label', type: 'string' },
         },
         {
           key: 'leadingMedia',
@@ -141,10 +141,10 @@ export const selectMeta = {
         {
           key: 'disabled',
           schema: {
-            type: 'boolean',
             category: 'State',
-            label: 'Disabled',
             default: false,
+            label: 'Disabled',
+            type: 'boolean',
           },
         },
       ],

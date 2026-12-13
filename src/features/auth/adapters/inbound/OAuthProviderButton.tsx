@@ -32,12 +32,12 @@ function OAuthProviderButtonInner({
       interactionPolicy={interactionPolicy}
       leadingIcon={resolvedIcon}
       loading={loading}
-      onPress={() => {
-        void onPress?.(providerId);
-      }}
       size={size}
       testID={testID}
       variant={variant}
+      onPress={() => {
+        void onPress?.(providerId);
+      }}
     >
       {resolvedLabel}
     </Button>

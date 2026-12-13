@@ -1,5 +1,6 @@
-import type { SurfaceTheme } from '@ankhorage/surface';
 import type { TextStyle } from 'react-native';
+
+import type { SurfaceTheme } from '@ankhorage/surface';
 
 import type {
   HeadingAlign,
@@ -9,6 +10,7 @@ import type {
   HeadingSize,
   HeadingWeight,
 } from '../../../types/heading';
+
 import { resolveHeadingSizeFromLevel } from './resolveHeadingSizeFromLevel';
 import { resolveTypographyStyleTokens } from './resolveTypographyStyleTokens';
 export function resolveHeadingRecipe(
@@ -46,12 +48,12 @@ export function resolveHeadingRecipe(
 
 interface ResolveHeadingRecipeOptions {
   level: HeadingLevel;
-  size?: HeadingSize;
+  align?: HeadingAlign;
   color?: HeadingColor;
   emphasis?: HeadingEmphasis;
-  align?: HeadingAlign;
-  weight?: HeadingWeight;
   italic?: boolean;
+  size?: HeadingSize;
+  weight?: HeadingWeight;
 }
 
 interface HeadingRecipe {

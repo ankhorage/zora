@@ -3,34 +3,34 @@ import type { ViewProps } from './layout';
 
 export type SkeletonRadius = ViewProps['radius'];
 export type SkeletonDimension = ViewProps['width'];
-export type SkeletonListVariant = 'divider' | 'card';
+export type SkeletonListVariant = 'card' | 'divider';
 
 export interface SkeletonProps extends ZoraBaseProps {
-  width?: SkeletonDimension;
   height?: ViewProps['height'];
   radius?: SkeletonRadius;
+  width?: SkeletonDimension;
 }
 
 export interface SkeletonTextProps extends ZoraBaseProps {
-  lines?: number;
-  lineHeight?: number;
   gap?: ViewProps['gap'];
-  width?: SkeletonDimension;
   lastLineWidth?: SkeletonDimension;
+  lineHeight?: number;
+  lines?: number;
+  width?: SkeletonDimension;
 }
 
 export interface SkeletonCardProps extends ZoraBaseProps {
-  media?: boolean;
   actions?: boolean;
-  lines?: number;
   compact?: boolean;
+  lines?: number;
+  media?: boolean;
 }
 
 export interface SkeletonListProps extends ZoraBaseProps {
-  rows?: number;
   avatar?: boolean;
-  media?: boolean;
-  lines?: number;
-  variant?: SkeletonListVariant;
   compact?: boolean;
+  lines?: number;
+  media?: boolean;
+  rows?: number;
+  variant?: SkeletonListVariant;
 }

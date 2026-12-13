@@ -14,6 +14,6 @@ export function resolveRatingSegments({ value, max }: ResolveRatingSegmentsInput
 }
 
 interface ResolveRatingSegmentsInput {
-  value: number;
   max: number;
+  value: number;
 }

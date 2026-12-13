@@ -18,7 +18,7 @@ export function ZoraWebStyleSheet() {
 }
 
 /*** Reads React Native Web's public stylesheet without changing native rendering. */
-function getReactNativeWebStyleSheet(): ReactNativeWebStyleSheet | null {
+function getReactNativeWebStyleSheet(): null | ReactNativeWebStyleSheet {
   if (Platform.OS !== 'web' || !('getSheet' in StyleSheet)) return null;
 
   return (StyleSheet.getSheet as () => ReactNativeWebStyleSheet)();

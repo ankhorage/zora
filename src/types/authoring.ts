@@ -6,24 +6,24 @@ import type {
   UiComponentPropType,
 } from '@ankhorage/contracts';
 
-export type ZoraComponentCategory = 'foundation' | 'component' | 'pattern' | 'layout';
+export type ZoraComponentCategory = 'component' | 'foundation' | 'layout' | 'pattern';
 
 /** ZORA authoring additionally describes serializable object-shaped values. */
-export type ZoraComponentPropType = UiComponentPropType | 'object';
+export type ZoraComponentPropType = 'object' | UiComponentPropType;
 
 export type ZoraComponentPropValue =
-  | string
-  | number
   | boolean
   | null
+  | number
   | readonly ZoraComponentPropValue[]
+  | string
   | { readonly [key: string]: ZoraComponentPropValue };
 
 export type ZoraComponentPropAuthoring =
   | { readonly authority: 'instance' }
   | {
       readonly authority: 'theme';
-      readonly scope: 'global' | 'component' | 'pattern';
+      readonly scope: 'component' | 'global' | 'pattern';
       readonly allowInstanceOverride?: boolean;
     };
 
@@ -33,24 +33,24 @@ export interface ZoraComponentPropArrayItemSchema {
 }
 
 export interface ZoraComponentPropSchema {
-  type: ZoraComponentPropType;
   category: string;
-  label?: string;
-  enum?: readonly (string | number)[];
-  default?: ZoraComponentPropValue;
-  itemSchema?: readonly ZoraComponentPropArrayItemSchema[];
-  mediaKinds?: readonly MediaAssetKind[];
+  type: ZoraComponentPropType;
   authoring?: ZoraComponentPropAuthoring;
+  default?: ZoraComponentPropValue;
+  enum?: readonly (number | string)[];
+  itemSchema?: readonly ZoraComponentPropArrayItemSchema[];
+  label?: string;
+  mediaKinds?: readonly MediaAssetKind[];
 }
 
 export interface ZoraComponentBlueprint {
   label: string;
-  icon?: { name: string; provider?: string };
   defaultProps?: Readonly<Record<string, ZoraComponentPropValue>>;
+  icon?: { name: string; provider?: string };
 }
 
 export interface ZoraComponentI18nMeta {
-  fields: readonly { keyProp: string; defaultTextProp: string }[];
+  fields: readonly { defaultTextProp: string; keyProp: string }[];
 }
 
 export type ZoraComponentEventPayloadKind = ComponentEventDtoKind | (string & {});
@@ -60,43 +60,43 @@ export type ZoraComponentEventPayloadFieldType =
 export interface ZoraComponentEventPayloadFieldMeta {
   readonly path: string;
   readonly type: ZoraComponentEventPayloadFieldType;
-  readonly label?: string;
   readonly description?: string;
+  readonly label?: string;
 }
 
 export interface ZoraComponentEventMeta {
-  readonly label: string;
   readonly eventType: ZoraComponentEventPayloadKind;
+  readonly label: string;
   readonly description?: string;
   readonly payloadFields?: readonly ZoraComponentEventPayloadFieldMeta[];
 }
 
 export interface ZoraComponentSlotMeta {
-  label?: string;
   allowedChildren?: readonly string[];
+  label?: string;
 }
 
 export interface ZoraComponentManifestPolicy {
-  kind: 'unresolved-element';
   availability: 'draft-only';
+  kind: 'unresolved-element';
   releaseGate: 'blocked';
 }
 
 export interface ZoraComponentMeta {
-  name: string;
-  category: ZoraComponentCategory;
-  description?: string;
-  directManifestNode: boolean;
   allowedChildren: readonly string[];
+  category: ZoraComponentCategory;
+  directManifestNode: boolean;
+  name: string;
+  props: Readonly<Record<string, ZoraComponentPropSchema>>;
   bindings?: UiComponentBindingMeta;
-  manifestPolicy?: ZoraComponentManifestPolicy;
-  requirements?: ComponentRequirements;
   blueprint?: ZoraComponentBlueprint;
+  description?: string;
   events?: Readonly<Record<string, ZoraComponentEventMeta>>;
   i18n?: ZoraComponentI18nMeta;
-  slots?: Readonly<Record<string, ZoraComponentSlotMeta>>;
+  manifestPolicy?: ZoraComponentManifestPolicy;
   note?: string;
-  props: Readonly<Record<string, ZoraComponentPropSchema>>;
+  requirements?: ComponentRequirements;
+  slots?: Readonly<Record<string, ZoraComponentSlotMeta>>;
 }
 
 export type ZoraComponentMetaRegistry = Readonly<Record<string, ZoraComponentMeta>>;

@@ -1,5 +1,6 @@
 import { CONTENT_RAIL_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { CONTENT_RAIL_SPACING_VALUES } from './constants';
 
 export const contentRailMeta = {
@@ -13,16 +14,16 @@ export const contentRailMeta = {
     label: 'Content rail',
     icon: { name: 'albums-outline' },
     defaultProps: {
-      itemSize: 'responsive',
+      accessibilityLabel: 'Content rail',
+      direction: 'auto',
       gap: 'm',
+      itemSize: 'responsive',
+      motion: 'system',
+      nextLabel: 'Next items',
       padding: 'm',
       peek: 32,
-      showControls: true,
-      direction: 'auto',
-      motion: 'system',
-      accessibilityLabel: 'Content rail',
       previousLabel: 'Previous items',
-      nextLabel: 'Next items',
+      showControls: true,
     },
   },
   events: {
@@ -31,8 +32,8 @@ export const contentRailMeta = {
       eventType: 'contentRail.controlPress',
       description: 'Emitted after a previous or next control requests a target item.',
       payloadFields: [
-        { path: 'direction', type: 'string', label: 'Direction' },
-        { path: 'targetIndex', type: 'number', label: 'Target index' },
+        { label: 'Direction', path: 'direction', type: 'string' },
+        { label: 'Target index', path: 'targetIndex', type: 'number' },
       ],
     },
     visibleRangeChange: {
@@ -40,9 +41,9 @@ export const contentRailMeta = {
       eventType: 'contentRail.visibleRangeChange',
       description: 'Emitted when the zero-based visible item range changes.',
       payloadFields: [
-        { path: 'firstVisibleIndex', type: 'number', label: 'First visible index' },
-        { path: 'lastVisibleIndex', type: 'number', label: 'Last visible index' },
-        { path: 'itemCount', type: 'number', label: 'Item count' },
+        { label: 'First visible index', path: 'firstVisibleIndex', type: 'number' },
+        { label: 'Last visible index', path: 'lastVisibleIndex', type: 'number' },
+        { label: 'Item count', path: 'itemCount', type: 'number' },
       ],
     },
   },
@@ -53,8 +54,8 @@ export const contentRailMeta = {
     },
   },
   props: {
-    bounces: { type: 'boolean', category: 'Behavior', label: 'Bounce (iOS)' },
-    showsScrollIndicator: { type: 'boolean', category: 'Style', label: 'Show scroll indicator' },
+    bounces: { category: 'Behavior', label: 'Bounce (iOS)', type: 'boolean' },
+    showsScrollIndicator: { category: 'Style', label: 'Show scroll indicator', type: 'boolean' },
     itemSize: {
       type: 'enum',
       category: 'Layout',
@@ -77,16 +78,16 @@ export const contentRailMeta = {
       default: 'm',
     },
     peek: {
-      type: 'number',
       category: 'Layout',
-      label: 'Partial next item',
       default: 32,
+      label: 'Partial next item',
+      type: 'number',
     },
     showControls: {
-      type: 'boolean',
       category: 'Controls',
-      label: 'Show controls',
       default: true,
+      label: 'Show controls',
+      type: 'boolean',
     },
     direction: {
       type: 'enum',
@@ -103,32 +104,32 @@ export const contentRailMeta = {
       default: 'system',
     },
     accessibilityLabel: {
-      type: 'string',
       category: 'Accessibility',
-      label: 'Rail label',
       default: 'Content rail',
+      label: 'Rail label',
+      type: 'string',
     },
     previousLabel: {
-      type: 'string',
       category: 'Accessibility',
-      label: 'Previous control label',
       default: 'Previous items',
+      label: 'Previous control label',
+      type: 'string',
     },
     nextLabel: {
-      type: 'string',
       category: 'Accessibility',
-      label: 'Next control label',
       default: 'Next items',
+      label: 'Next control label',
+      type: 'string',
     },
     onControlPress: {
-      type: 'action',
       category: 'Events',
       label: 'Control press action',
+      type: 'action',
     },
     onVisibleRangeChange: {
-      type: 'action',
       category: 'Events',
       label: 'Visible range change action',
+      type: 'action',
     },
   },
 } as const satisfies ZoraComponentMeta;

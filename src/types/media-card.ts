@@ -6,37 +6,37 @@ import type { ZoraCardTone } from './card';
 
 interface MediaCardWithImageSource {
   imageSource: ImageSourcePropType;
-  imageLabel?: string;
   image?: never;
+  imageLabel?: string;
 }
 
 interface MediaCardWithImageSlot {
   image: React.ReactNode;
-  imageSource?: never;
   imageLabel?: never;
+  imageSource?: never;
 }
 
 interface MediaCardWithoutImage {
   image?: never;
-  imageSource?: never;
   imageLabel?: never;
+  imageSource?: never;
 }
 
 export type MediaCardImageProps =
-  MediaCardWithImageSource | MediaCardWithImageSlot | MediaCardWithoutImage;
+  MediaCardWithImageSlot | MediaCardWithImageSource | MediaCardWithoutImage;
 
 interface MediaCardBaseProps extends ZoraBaseProps {
   title: React.ReactNode;
+  actions?: React.ReactNode;
+  badges?: React.ReactNode;
+  children?: React.ReactNode;
+  compact?: boolean;
   description?: React.ReactNode;
   eyebrow?: React.ReactNode;
-  badges?: React.ReactNode;
-  actions?: React.ReactNode;
   footer?: React.ReactNode;
-  children?: React.ReactNode;
-  tone?: ZoraCardTone;
-  compact?: boolean;
-  onPress?: () => void;
   imageAspectRatio?: number;
+  tone?: ZoraCardTone;
+  onPress?: () => void;
 }
 
 export type MediaCardProps = MediaCardBaseProps & MediaCardImageProps;

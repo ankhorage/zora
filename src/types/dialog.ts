@@ -5,11 +5,11 @@ import type { ZoraContentWidth } from './layout';
 
 export interface DialogProps extends ZoraBaseProps {
   visible: boolean;
-  onDismiss?: () => void;
-  closeOnBackdrop?: boolean;
   children?: React.ReactNode;
-  title?: React.ReactNode;
+  closeOnBackdrop?: boolean;
   description?: React.ReactNode;
   footer?: React.ReactNode;
+  title?: React.ReactNode;
   width?: ZoraContentWidth;
+  onDismiss?: () => void;
 }

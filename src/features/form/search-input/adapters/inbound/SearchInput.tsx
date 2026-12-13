@@ -40,8 +40,6 @@ function SearchInputInner({
       disabled={disabled}
       interactionPolicy={interactionPolicy}
       leadingIcon={{ name: 'search-outline' }}
-      onChangeText={onValueChange}
-      onSubmitEditing={onSubmit ? (passive ? undefined : () => onSubmit(value)) : undefined}
       placeholder={placeholder}
       readOnly={readOnly}
       returnKeyType="search"
@@ -49,6 +47,8 @@ function SearchInputInner({
       testID={testID}
       trailingAction={trailingAction}
       value={value}
+      onChangeText={onValueChange}
+      onSubmitEditing={onSubmit ? (passive ? undefined : () => onSubmit(value)) : undefined}
     />
   );
 }

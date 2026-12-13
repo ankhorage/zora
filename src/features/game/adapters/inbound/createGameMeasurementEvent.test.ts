@@ -1,24 +1,25 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { GameMeasurementBounds } from '../../../../types/gameRuntime';
+
 import { createGameMeasurementEvent } from './createGameMeasurementEvent';
 
 const source: GameMeasurementBounds = {
+  bottom: 50,
+  height: 10,
   left: 20,
   right: 30,
   top: 40,
-  bottom: 50,
   width: 10,
-  height: 10,
 };
 
 const target: GameMeasurementBounds = {
+  bottom: 65,
+  height: 20,
   left: 25,
   right: 45,
   top: 45,
-  bottom: 65,
   width: 20,
-  height: 20,
 };
 
 describe('createGameMeasurementEvent', () => {
@@ -36,8 +37,8 @@ describe('createGameMeasurementEvent', () => {
     expect(event.payload).toEqual({
       sourceId: 'projectile:1',
       targetId: 'player',
-      source: { left: 20, right: 30, top: 40, bottom: 50, width: 10, height: 10 },
-      target: { left: 25, right: 45, top: 45, bottom: 65, width: 20, height: 20 },
+      source: { bottom: 50, height: 10, left: 20, right: 30, top: 40, width: 10 },
+      target: { bottom: 65, height: 20, left: 25, right: 45, top: 45, width: 20 },
     });
   });
 

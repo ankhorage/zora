@@ -15,8 +15,8 @@ import { resolveRichTextHtmlStyle } from '../../utils/resolveRichTextHtmlStyle';
 import { sanitizeRichTextHtml } from '../../utils/sanitizeRichTextHtml';
 
 interface RichTextSelection {
-  readonly start: number;
   readonly end: number;
+  readonly start: number;
   readonly text: string;
 }
 
@@ -75,10 +75,10 @@ export function RichTextClient({
     return (
       <EnrichedText
         htmlStyle={htmlStyle}
-        onLinkPress={onLinkPress === undefined || passive ? undefined : handleLinkPress}
         selectable={!passive}
         style={contentStyle}
         testID={testID}
+        onLinkPress={onLinkPress === undefined || passive ? undefined : handleLinkPress}
       >
         {sanitizedHtml}
       </EnrichedText>
@@ -97,10 +97,10 @@ export function RichTextClient({
         <View align="center" direction="row" gap="s">
           <TextInput
             disabled={!canEdit}
-            onChangeText={setLinkUrl}
             placeholder="https://example.com"
             size="m"
             value={linkUrl}
+            onChangeText={setLinkUrl}
           />
           <IconButton
             color="primary"
@@ -121,6 +121,12 @@ export function RichTextClient({
         defaultValue={sanitizedHtml}
         editable={canEdit}
         htmlStyle={htmlStyle}
+        placeholder={placeholder}
+        placeholderTextColor={theme.semantics.content.muted}
+        ref={editorRef}
+        selectionColor={theme.semantics.action.primary.softBg}
+        style={contentStyle}
+        testID={testID}
         onChangeHtml={(event) => {
           const nextHtml = sanitizeRichTextHtml(event.nativeEvent.value);
           currentHtml.current = nextHtml;
@@ -128,12 +134,6 @@ export function RichTextClient({
         }}
         onChangeSelection={(event) => setSelection(event.nativeEvent)}
         onLinkPress={onLinkPress === undefined || passive ? undefined : handleLinkPress}
-        placeholder={placeholder}
-        placeholderTextColor={theme.semantics.content.muted}
-        ref={editorRef}
-        selectionColor={theme.semantics.action.primary.softBg}
-        style={contentStyle}
-        testID={testID}
       />
     </View>
   );

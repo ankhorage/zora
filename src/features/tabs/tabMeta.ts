@@ -8,8 +8,8 @@ export const tabMeta = {
   description: 'One labeled selectable tab within a TabList.',
   blueprint: { label: 'Tab', defaultProps: { label: 'Tab', value: 'tab' } },
   props: {
-    value: { type: 'string', category: 'State', label: 'Value' },
-    label: { type: 'string', category: 'Content', label: 'Label' },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled' },
+    value: { category: 'State', label: 'Value', type: 'string' },
+    label: { category: 'Content', label: 'Label', type: 'string' },
+    disabled: { category: 'State', label: 'Disabled', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;

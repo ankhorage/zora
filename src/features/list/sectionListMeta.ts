@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { flatListMeta } from './flatListMeta';
 
 export const sectionListMeta = {
@@ -24,11 +25,11 @@ export const sectionListMeta = {
       type: 'array',
       category: 'Data',
       itemSchema: [
-        { key: 'key', schema: { type: 'string', category: 'Identity' } },
-        { key: 'title', schema: { type: 'string', category: 'Content' } },
-        { key: 'itemCount', schema: { type: 'number', category: 'Data' } },
+        { key: 'key', schema: { category: 'Identity', type: 'string' } },
+        { key: 'title', schema: { category: 'Content', type: 'string' } },
+        { key: 'itemCount', schema: { category: 'Data', type: 'number' } },
       ],
     },
-    stickySectionHeadersEnabled: { type: 'boolean', category: 'Behavior' },
+    stickySectionHeadersEnabled: { category: 'Behavior', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;

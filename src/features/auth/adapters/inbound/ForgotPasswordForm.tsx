@@ -12,6 +12,7 @@ import {
   resolveIdentifierRules,
   resolveIdentifierType,
 } from '../../utils/authForm';
+
 import { AuthForm } from './AuthForm';
 
 type ForgotPasswordFieldName = 'identifier';
@@ -62,14 +63,14 @@ function ForgotPasswordFormInner({
         onSignIn ? (
           <View direction="row" gap="s" wrap="wrap">
             <Button
+              color="neutral"
               disabled={disabled || loading}
+              interactionPolicy={interactionPolicy}
+              size="s"
               variant="ghost"
               onPress={() => {
                 void onSignIn();
               }}
-              size="s"
-              color="neutral"
-              interactionPolicy={interactionPolicy}
             >
               {signInLabel}
             </Button>
@@ -81,11 +82,11 @@ function ForgotPasswordFormInner({
       fields={fields}
       interactionPolicy={interactionPolicy}
       loading={loading}
-      onChange={setValues}
-      onSubmit={handleSubmit}
       submitLabel={submitLabel}
       testID={testID}
       values={values}
+      onChange={setValues}
+      onSubmit={handleSubmit}
     />
   );
 }

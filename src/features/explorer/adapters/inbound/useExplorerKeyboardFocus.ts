@@ -11,9 +11,9 @@ export function useExplorerKeyboardFocus(
   visibleIds: readonly string[],
   onNavigate: (targetId: string, originId: string, shiftKey: boolean) => void,
 ) {
-  const [focusedId, setFocusedId] = React.useState<string | null>(null);
-  const focusedRef = React.useRef<string | null>(null);
-  const pendingFocusRef = React.useRef<string | null>(null);
+  const [focusedId, setFocusedId] = React.useState<null | string>(null);
+  const focusedRef = React.useRef<null | string>(null);
+  const pendingFocusRef = React.useRef<null | string>(null);
   const tileRefs = React.useRef(new Map<string, FocusableTile>());
   const ids = React.useMemo(() => items.map(({ id }) => id), [items]);
   const idSet = React.useMemo(() => new Set(ids), [ids]);
@@ -48,7 +48,7 @@ export function useExplorerKeyboardFocus(
   const onKeyDown = React.useCallback(
     (id: string, key: string, shiftKey: boolean): boolean => {
       if (disabled) return false;
-      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(key))
+      if (!['ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'End', 'Home'].includes(key))
         return false;
       const originId = focusedRef.current ?? id;
       const nextId = getExplorerNextFocusId(ids, originId, key, columns, disabledIds);

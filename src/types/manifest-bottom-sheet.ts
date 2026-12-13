@@ -4,14 +4,14 @@ import type { ZoraBaseProps } from './base';
 
 export interface BottomSheetProps extends ZoraBaseProps {
   children?: React.ReactNode;
-  open?: boolean;
-  snapPoints?: readonly (number | string)[];
-  initialIndex?: number;
+  dismissOnBackdropPress?: boolean;
   enableDynamicSizing?: boolean;
   enablePanDownToClose?: boolean;
-  dismissOnBackdropPress?: boolean;
+  initialIndex?: number;
   keyboardBehavior?: 'extend' | 'fillParent' | 'interactive';
   keyboardBlurBehavior?: 'none' | 'restore';
+  open?: boolean;
+  snapPoints?: readonly (number | string)[];
   onDismiss?: () => void;
   onIndexChange?: (event: { index: number }) => void;
 }

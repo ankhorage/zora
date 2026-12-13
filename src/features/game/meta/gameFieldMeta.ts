@@ -9,7 +9,7 @@ export const gameFieldMeta = {
   allowedChildren: ['GameEntity', 'GameOverlay', 'Gradient', 'Image', 'View'],
   blueprint: {
     label: 'Game field',
-    defaultProps: { minHeight: 320, clip: true },
+    defaultProps: { clip: true, minHeight: 320 },
   },
   props: {
     aspectRatio: {

@@ -7,7 +7,7 @@ type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K>
 /*** Button props with a fixed vertical icon layout; the optional label is `children`. */
 export type PaletteIconProps = DistributiveOmit<
   ButtonProps,
-  'orientation' | 'leadingIcon' | 'trailingIcon'
+  'leadingIcon' | 'orientation' | 'trailingIcon'
 > & {
   icon?: ButtonIconSpec;
   iconName?: Extract<ButtonIconSpec, { provider?: 'Ionicons' }>['name'];

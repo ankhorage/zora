@@ -2,6 +2,7 @@ import type React from 'react';
 
 import type { RichTextProps } from '../../../../types/rich-text';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { RichTextClient } from './RichTextClient';
 
 /**
@@ -11,5 +12,5 @@ import { RichTextClient } from './RichTextClient';
  * platform text-control history. The upstream public editor handle exposes no
  * programmatic undo or redo controls.
  */
-export const RichText: (props: RichTextProps) => React.ReactElement | null =
+export const RichText: (props: RichTextProps) => null | React.ReactElement =
   withZoraThemeScope(RichTextClient);

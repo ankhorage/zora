@@ -1,5 +1,6 @@
-import { List as SurfaceList } from '@ankhorage/surface';
 import React from 'react';
+
+import { List as SurfaceList } from '@ankhorage/surface';
 
 import type {
   ListItemProps,
@@ -10,14 +11,15 @@ import type {
 import { Divider, View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { resolveListSeparator } from '../../utils/resolveListSeparator';
+
 import { ListItem } from './ListItem';
 
 function resolveItemVariant({
   item,
   defaultVariant,
 }: {
-  item: ListItemProps;
   defaultVariant: ListItemVariant;
+  item: ListItemProps;
 }): ListItemVariant {
   return item.variant ?? defaultVariant;
 }
@@ -26,8 +28,8 @@ function resolveItemCompact({
   item,
   compact,
 }: {
-  item: ListItemProps;
   compact: boolean | undefined;
+  item: ListItemProps;
 }): boolean {
   return item.compact ?? compact ?? false;
 }

@@ -35,7 +35,7 @@ function createPointerDownSnapshot(event: unknown): GraphPointerDownSnapshot | n
 }
 
 /*** Read Cytoscape's underlying browser event without trusting programmatic event shapes. */
-function readRendererPointerId(value: unknown): number | null {
+function readRendererPointerId(value: unknown): null | number {
   if (!isRecord(value)) return null;
   const { originalEvent } = value;
   if (!isRecord(originalEvent) || typeof originalEvent.pointerId !== 'number') return null;

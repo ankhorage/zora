@@ -1,9 +1,11 @@
-import type { GridViewport } from '@ankhorage/grid-view';
 import React from 'react';
 import { View as NativeView } from 'react-native';
 
+import type { GridViewport } from '@ankhorage/grid-view';
+
 import type { TileGridProps } from '../../../../types/grid-view';
 import { layoutTileGrid } from '../../application/layoutTileGrid';
+
 import { GridView } from './GridView';
 
 /*** Composes a responsive, virtualized tile presentation over the generic GridView renderer. */
@@ -54,32 +56,32 @@ export function TileGrid({
 
   return (
     <NativeView
-      onLayout={(event) => setMeasuredWidth(event.nativeEvent.layout.width)}
       style={{ width, height, overflow: 'hidden' }}
       testID={testID}
+      onLayout={(event) => setMeasuredWidth(event.nativeEvent.layout.width)}
     >
       {resolvedWidth > 0 ? (
         <GridView
           contentHeight={layout.height}
           contentWidth={Math.max(resolvedWidth / pixelsPerUnitX, layout.width)}
           defaultViewport={defaultViewport}
-          height={height}
           focusedItemId={focusedItemId}
+          height={height}
           interactionPolicy={interactionPolicy}
           items={layout.items}
-          onVisibleItemIdsChange={onVisibleItemIdsChange}
-          onViewportChange={handleViewportChange}
           overscanPixels={overscanPixels}
           renderItem={(item) => {
             const source = itemLookup.get(item.id);
             return source ? renderItem(source) : null;
           }}
           revealPaddingPixels={revealPaddingPixels}
-          width={resolvedWidth}
           viewport={viewport}
           viewportConstraints={viewportConstraints}
-          zoomLimits={zoomLimits}
+          width={resolvedWidth}
           zoom={zoom}
+          zoomLimits={zoomLimits}
+          onViewportChange={handleViewportChange}
+          onVisibleItemIdsChange={onVisibleItemIdsChange}
         />
       ) : null}
     </NativeView>
