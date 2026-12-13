@@ -69,6 +69,7 @@ import { Popover } from '../popover/public';
 import { PopoverMenu } from '../popover-menu/public';
 import { Progress, ProgressRing } from '../progress/public';
 import { Rating } from '../rating/public';
+import { Reader } from '../reader/public';
 import { RichText } from '../rich-text/public';
 import { BarcodeScannerView, CameraPermissionView, ScanOverlay } from '../scanner/public';
 import { ScreenSection, SectionHeader } from '../section/public';
@@ -97,8 +98,8 @@ import { Uploader } from '../uploader/public';
 import { Video } from '../video/public';
 import { ViewTransition } from '../view-transition/public';
 
-type ComponentPropsFor<K extends keyof typeof _ZORA_BASE_COMPONENT_REGISTRY> = React.ComponentProps<
-  (typeof _ZORA_BASE_COMPONENT_REGISTRY)[K]
+type ComponentPropsFor<K extends keyof typeof _ZORA_COMPONENT_REGISTRY> = React.ComponentProps<
+  (typeof _ZORA_COMPONENT_REGISTRY)[K]
 >;
 
 type AcceptsSurfaceInteractionPolicyProps<P> = 'interactionPolicy' extends keyof P
@@ -110,17 +111,17 @@ type AcceptsSurfaceInteractionPolicyProps<P> = 'interactionPolicy' extends keyof
   : false;
 
 type RegistryInteractionPolicyContract = {
-  [K in keyof typeof _ZORA_BASE_COMPONENT_REGISTRY]: AcceptsSurfaceInteractionPolicyProps<
+  [K in keyof typeof _ZORA_COMPONENT_REGISTRY]: AcceptsSurfaceInteractionPolicyProps<
     ComponentPropsFor<K>
   >;
 };
 
 type _AssertTrue<T extends true> = T;
 type _RegistryInteractionPolicyCheck = _AssertTrue<
-  RegistryInteractionPolicyContract[keyof typeof _ZORA_BASE_COMPONENT_REGISTRY]
+  RegistryInteractionPolicyContract[keyof typeof _ZORA_COMPONENT_REGISTRY]
 >;
 
-const _ZORA_BASE_COMPONENT_REGISTRY = {
+const _ZORA_COMPONENT_REGISTRY = {
   Accordion,
   AccordionItem,
   ActionGroup,
@@ -174,6 +175,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   Radio,
   RadioGroup,
   Rating,
+  Reader,
   SearchInput,
   SegmentedControl,
   Select,
@@ -255,5 +257,5 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   TreeView,
 } as const satisfies ZoraComponentRegistry;
 
-/*** The core ZORA runtime component registry, excluding separately selected feature entries such as Reader. */
-export const ZORA_BASE_COMPONENT_REGISTRY: ZoraComponentRegistry = _ZORA_BASE_COMPONENT_REGISTRY;
+/*** The complete ZORA runtime component registry for deliberate whole-library consumption. */
+export const ZORA_COMPONENT_REGISTRY: ZoraComponentRegistry = _ZORA_COMPONENT_REGISTRY;

@@ -54,18 +54,13 @@ async function listRuntimeRegistryEntries(): Promise<readonly string[]> {
 }
 
 async function listPublicConcreteComponentExports(): Promise<readonly string[]> {
-  const source = await Bun.file('src/readerFree.ts').text();
-  const componentExports = Array.from(
-    source.matchAll(
-      /export\s+\{([^}]+)\}\s+from '\.\/(components\/[^']+|features\/[^']+|foundation|layout\/[^']+|patterns\/[^']+)';/g,
-    ),
-  )
-    .flatMap((match) => match[1].split(',').map((item) => item.trim()))
-    .map((item) => item.split(' as ')[0].trim())
-    .filter((name) => /^[A-Z][A-Za-z0-9]+$/.test(name))
+  const source = await Bun.file('src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts').text();
+  const registrySource = source.split('const _ZORA_COMPONENT_REGISTRY = {')[1] ?? '';
+  const componentExports = Array.from(registrySource.matchAll(/^\s{2}([A-Z][A-Za-z0-9]+),$/gmu))
+    .map((match) => match[1])
     .filter((name) => !NON_RUNTIME_COMPONENT_EXPORTS.has(name));
 
-  return [...componentExports, 'Reader', ...RUNTIME_THEME_COMPONENT_EXPORTS].sort();
+  return componentExports.sort();
 }
 
 describe('ZORA_COMPONENT_REGISTRY', () => {
@@ -82,37 +77,22 @@ describe('ZORA_COMPONENT_REGISTRY', () => {
     expect(source).toContain('ZORA_COMPONENT_REGISTRY');
   });
 
-  test('publishes Reader-free registry and root-surface composition boundaries', async () => {
-    const [baseSource, compositionSource, packageJson, readerFreeSource, readerFreeRootSource] =
-      await Promise.all([
-        Bun.file('src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts').text(),
-        Bun.file('src/features/registry/createZoraComponentRegistry.ts').text(),
-        Bun.file('package.json').json() as Promise<{ readonly exports: Record<string, unknown> }>,
-        Bun.file('src/features/registry/readerFreeRegistry.ts').text(),
-        Bun.file('src/readerFree.ts').text(),
-      ]);
+  test('publishes selected and complete registries without a Reader-free exception', async () => {
+    const [registrySource, packageJson] = await Promise.all([
+      Bun.file('src/features/registry/createZoraComponentRegistry.ts').text(),
+      Bun.file('package.json').json() as Promise<{ readonly exports: Record<string, unknown> }>,
+    ]);
 
-    expect(baseSource).not.toContain("from '../reader/public'");
-    expect(compositionSource).toContain('ZORA_BASE_COMPONENT_REGISTRY');
-    expect(readerFreeSource).toContain('ZORA_BASE_COMPONENT_REGISTRY');
-    expect(readerFreeSource).toContain('createZoraComponentRegistry');
-    expect(readerFreeSource).not.toContain('ZORA_COMPONENT_REGISTRY');
-    expect(readerFreeRootSource).not.toContain("from './features/reader/public'");
-    expect(readerFreeRootSource).not.toContain('ZORA_COMPONENT_REGISTRY');
+    expect(registrySource).not.toContain('ZORA_BASE_COMPONENT_REGISTRY');
+    expect(registrySource).toContain('return { ...components };');
     expect(packageJson.exports['./registry']).toEqual({
-      'react-native': './src/features/registry/readerFreeRegistry.ts',
-      browser: './src/features/registry/readerFreeRegistry.ts',
-      types: './dist/features/registry/readerFreeRegistry.d.ts',
-      import: './dist/features/registry/readerFreeRegistry.js',
-      default: './dist/features/registry/readerFreeRegistry.js',
+      'react-native': './src/features/registry/runtimeRegistry.ts',
+      browser: './src/features/registry/runtimeRegistry.ts',
+      types: './dist/features/registry/runtimeRegistry.d.ts',
+      import: './dist/features/registry/runtimeRegistry.js',
+      default: './dist/features/registry/runtimeRegistry.js',
     });
-    expect(packageJson.exports['./reader-free']).toEqual({
-      'react-native': './src/readerFree.ts',
-      browser: './src/readerFree.ts',
-      types: './dist/readerFree.d.ts',
-      import: './dist/readerFree.js',
-      default: './dist/readerFree.js',
-    });
+    expect(packageJson.exports['./reader-free']).toBeUndefined();
   });
 
   test('covers every public concrete ZORA component export supported for runtime rendering', async () => {
@@ -128,14 +108,14 @@ describe('ZORA_COMPONENT_REGISTRY', () => {
     expect(registryEntries).not.toContain('SelectionProvider');
   });
 
-  test('keeps public authoring adapters outside the reader-free runtime catalog', async () => {
-    const [authoringSource, readerFreeSource] = await Promise.all([
+  test('keeps public authoring adapters outside the runtime catalog', async () => {
+    const [authoringSource, registrySource] = await Promise.all([
       Bun.file('src/authoring.ts').text(),
-      Bun.file('src/readerFree.ts').text(),
+      Bun.file('src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts').text(),
     ]);
 
     expect(authoringSource).toContain("from './features/registry/adapters/inbound/");
-    expect(readerFreeSource).not.toContain('AuthoringSelectionAdapter');
+    expect(registrySource).not.toContain('AuthoringSelectionAdapter');
     expect(await listRuntimeRegistryEntries()).not.toContain('AuthoringSelectionAdapter');
   });
 });
