@@ -11,6 +11,8 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { isRecord } from '@ankhorage/utility/object';
+
 type SpinnerMeasurement = Readonly<{
   readonly animation: string;
   readonly color: string;
@@ -519,11 +521,6 @@ class ChromeSession {
     }
     throw new Error(`Timed out waiting for ${expression}`);
   }
-}
-
-/*** Narrow untyped CDP response values before accessing their nested result payload. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
 }
 
 /*** Read the canonical Surface range that the packed consumer must satisfy directly. */

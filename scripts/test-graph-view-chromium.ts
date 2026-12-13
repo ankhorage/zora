@@ -2,6 +2,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { isRecord } from '@ankhorage/utility/object';
+
 import { assert } from './utils/assert';
 
 type JsonRecord = Record<string, unknown>;
@@ -296,10 +298,6 @@ async function dynamicPortAsync(): Promise<number> {
   return port;
 }
 
-/*** Narrow the browser fixture's serializable public GraphView state. */
-function isRecord(value: unknown): value is JsonRecord {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
 
 /*** Require the stable public rendered-node measurement used for native input coordinates. */
 function requireMeasurement(state: GraphAcceptanceState): GraphMeasurement {

@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 
+import { isRecord } from '@ankhorage/utility/object';
+
 import { assert } from './utils/assert';
 
 type JsonObject = Record<string, unknown>;
@@ -226,9 +228,6 @@ async function readStreamAsync(
   }
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
 
 function parseChromeProtocolMessage(data: unknown): ChromeProtocolMessage | null {
   const source =

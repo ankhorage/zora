@@ -2,6 +2,8 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { isRecord } from '@ankhorage/utility/object';
+
 import { assert } from './utils/assert';
 
 type Rect = Readonly<{ height: number; width: number; x: number; y: number }>;
@@ -608,9 +610,6 @@ async function waitForAsync(url: string): Promise<void> {
     await Bun.sleep(25);
   }
   throw new Error(`Timed out waiting for Chrome at ${url}.`);
-}
-function isRecord(value: unknown): value is JsonRecord {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 try {
   await testFlowCanvasChromiumAsync();
