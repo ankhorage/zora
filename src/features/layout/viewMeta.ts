@@ -4,8 +4,9 @@ import {
   GAME_ALLOWED_CHILDREN,
 } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+<<<<<<< HEAD
 
-import { LAYOUT_PROPS } from './constants';
+import { LAYOUT_PROPS, SAFE_AREA_EDGES } from './constants';
 
 export const viewMeta = {
   name: 'View',
@@ -18,6 +19,13 @@ export const viewMeta = {
   ],
   props: {
     ...LAYOUT_PROPS,
+    safeArea: {
+      category: 'Layout',
+      default: [],
+      enum: SAFE_AREA_EDGES,
+      label: 'Safe area edges',
+      type: 'array',
+    },
     direction: { type: 'enum', category: 'Layout', enum: ['row', 'column'] },
     gap: { category: 'Spacing', type: 'spacing' },
     rowGap: { category: 'Spacing', type: 'spacing' },

@@ -13,6 +13,7 @@ function ScreenInner({
   interactionPolicy: _interactionPolicy,
   children,
   footer,
+  safeArea = true,
   scroll = true,
   selectionDecoration,
   width = 'default',
@@ -28,6 +29,7 @@ function ScreenInner({
       minWidth={scroll ? undefined : 0}
       px={{ base: 16, lg: 32, md: 24 }}
       py="xl"
+      safeArea={safeArea}
       selectionDecoration={selectionDecoration}
       testID={testID}
       width="100%"

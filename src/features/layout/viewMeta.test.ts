@@ -3,6 +3,16 @@ import { describe, expect, test } from 'bun:test';
 import { viewMeta } from './viewMeta';
 
 describe('View authoring metadata', () => {
+  test('exposes the serializable safe-area contract with View disabled by default', () => {
+    expect(viewMeta.props.safeArea).toEqual({
+      type: 'array',
+      category: 'Layout',
+      label: 'Safe area edges',
+      enum: ['top', 'right', 'bottom', 'left'],
+      default: false,
+    });
+  });
+
   test('exposes ordered background layers as portable serializable item fields', () => {
     const { backgroundLayers } = viewMeta.props;
 
