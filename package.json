@@ -186,9 +186,11 @@
   },
   "scripts": {
     "build": "rm -rf dist web-dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun scripts/build-capabilities.ts && bun scripts/build-web-components.ts && bun scripts/normalize-node-esm-imports.ts",
+    "docs": "paradox",
+    "test": "bun run build && bun test src examples/grid-workspaces/time examples/grid-workspaces/plugins --isolate",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "docs": "paradox",
     "knip:check": "ankhorage-knip",
     "examples:validate": "bun scripts/validate-example-projects.ts",
     "expo:candidate": "bun scripts/validate-expo-candidate.ts",
@@ -198,7 +200,6 @@
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
     "prepack": "bun run build",
-    "test": "bun run build && bun test src examples/grid-workspaces/time examples/grid-workspaces/plugins --isolate",
     "test:packed-web-consumer": "bun scripts/verify-packed-web-consumer.ts",
     "test:packed-next-web-consumer": "bun scripts/verify-packed-next-web-consumer.ts",
     "test:packed-theme-consumer": "bun scripts/verify-packed-theme-consumer.ts",
@@ -210,11 +211,10 @@
     "benchmark:flow-canvas": "bun scripts/benchmark-flow-canvas.ts",
     "test:graph-view:chromium": "bun scripts/test-graph-view-chromium.ts",
     "test:color-picker:chromium": "bun scripts/test-packed-color-picker-chromium.ts",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
     "version-packages": "ankhorage-changeset version"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.17.2",
+    "@ankhorage/devtools": "^2.18.4",
     "@ankhorage/paradox": "^0.7.5",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
     "@react-native-vector-icons/fontawesome5": "^14.0.0",
@@ -1395,6 +1395,48 @@
                 "title": "Open"
               }
             }
+          }
+        }
+      },
+      {
+        "id": "pressable.longPress",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Long press",
+        "description": "Emitted when the long press action runs.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      {
+        "id": "pressable.press",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Press",
+        "description": "Emitted when the press action runs.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {}
           }
         }
       },
