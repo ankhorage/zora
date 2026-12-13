@@ -53,6 +53,27 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      - name: Enforce managed file ownership
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+            bun src/cli/bin/repository.ts status .
+          else
+            bun ./node_modules/.bin/ankh devtools status .
+          fi
+
+      - name: Reject release-generated documentation edits
+        if: github.event_name == 'pull_request'
+        run: |
+          base_sha='${{ github.event.pull_request.base.sha }}'
+          head_sha='${{ github.event.pull_request.head.sha }}'
+          merge_base="$(git merge-base "$base_sha" "$head_sha")"
+          generated_files="$(git diff --name-only "$merge_base" "$head_sha" -- README.md paradox)"
+          if [ -n "$generated_files" ]; then
+            echo 'Release-generated documentation must be changed by the release workflow, not a pull request:'
+            echo "$generated_files"
+            exit 1
+          fi
+
       - name: Reject package version rollback
         if: github.event_name == 'pull_request'
         run: |
