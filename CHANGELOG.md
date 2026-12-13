@@ -1,5 +1,12 @@
 # Changelog
 
+## 31.1.4
+
+### Patch Changes
+
+- 19ed4e0: Update dependencies: `@ankhorage/contracts`.
+- 8a1984f: Update dependencies: `@ankhorage/runtime`.
+
 ## 31.1.3
 
 ### Patch Changes
