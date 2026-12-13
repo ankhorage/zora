@@ -61,8 +61,8 @@ test('publishes every generated web-only artifact through the web package facade
   expect(facade).not.toContain('@ankhorage/surface');
 });
 
-/** Verifies that every emitted web artifact shares Surface's published browser runtime contract. */
-test('routes generated web artifacts through the shared Surface web contract', async () => {
+/** Verifies that web artifacts keep component entrypoints while sharing Surface's provider contract. */
+test('preserves canonical Surface component entrypoints and its shared web contract', async () => {
   const files = [
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.js').scan())),
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.d.ts').scan())),
@@ -72,9 +72,7 @@ test('routes generated web artifacts through the shared Surface web contract', a
   );
 
   for (const { file, source } of artifacts) {
-    expect(source, file).not.toMatch(
-      /(['"])@ankhorage\/surface(?=[/'"])(?!\/(?:authoring-controls|web)\1)/u,
-    );
+    expect(source, file).not.toMatch(/(['"])@ankhorage\/surface\1/u);
     expect(source, file).not.toContain('node_modules/@ankhorage/surface');
     expect(source, file).not.toContain('node_modules/react-native-web');
   }
@@ -86,12 +84,17 @@ test('routes generated web artifacts through the shared Surface web contract', a
   ).toBe(true);
   expect(
     artifacts.some(({ source }) =>
+      /from\s+['"]@ankhorage\/surface\/(?:button|pressable|view)['"]/u.test(source),
+    ),
+  ).toBe(true);
+  expect(
+    artifacts.some(({ source }) =>
       source.includes('useResponsiveRuntime must be used within a ResponsiveProvider'),
     ),
   ).toBe(false);
 });
 
-test('rewrites every Surface specifier while preserving authoring controls and unrelated imports', () => {
+test('rewrites shared Surface boundaries while preserving component entrypoints', () => {
   const declarations = [
     "export { Button } from '@ankhorage/surface';",
     "export { Button } from '@ankhorage/surface/button';",
@@ -106,11 +109,9 @@ test('rewrites every Surface specifier while preserving authoring controls and u
   expect(rewriteSurfaceWebSpecifiers(declarations.join('\n'))).toBe(
     [
       "export { Button } from '@ankhorage/surface/web';",
-      "export { Button } from '@ankhorage/surface/web';",
-      "export { View } from '@ankhorage/surface/web';",
+      ...declarations.slice(1, 3),
       'export type { Theme } from "@ankhorage/surface/web";',
-      "export { SelectionDecoration } from '@ankhorage/surface/authoring-controls';",
-      ...declarations.slice(5),
+      ...declarations.slice(4),
     ].join('\n'),
   );
 });

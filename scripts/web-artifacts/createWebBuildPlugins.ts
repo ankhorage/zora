@@ -11,31 +11,29 @@ const safeAreaEntry = join(safeAreaPackageRoot, safeAreaPackage.module ?? 'lib/m
 const svgWebEntry = require.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js');
 const svgWebElements = require.resolve('react-native-svg/lib/module/elements.web.js');
 const SURFACE_AUTHORING_CONTROLS_SPECIFIER = '@ankhorage/surface/authoring-controls';
-const SURFACE_SELECTION_DECORATION_SPECIFIER = '@ankhorage/surface/selection-decoration';
 const SURFACE_WEB_SPECIFIER = '@ankhorage/surface/web';
+const SURFACE_WEB_IMPORTS = [
+  '@ankhorage/surface',
+  '@ankhorage/surface/bottom-sheet',
+  '@ankhorage/surface/color',
+  '@ankhorage/surface/theme',
+];
 
-/*** Resolve every Surface browser boundary to a published contract sharing Surface's provider state. */
+/*** Resolve Surface's shared browser boundaries to its provider-owning web contract. */
 function resolveSurfaceWebSpecifier(specifier: string): string | undefined {
-  if (specifier === SURFACE_SELECTION_DECORATION_SPECIFIER) {
-    return SURFACE_AUTHORING_CONTROLS_SPECIFIER;
-  }
-  return specifier === '@ankhorage/surface' || specifier.startsWith('@ankhorage/surface/')
+  return specifier === SURFACE_WEB_SPECIFIER || SURFACE_WEB_IMPORTS.includes(specifier)
     ? SURFACE_WEB_SPECIFIER
     : undefined;
 }
 
-/*** Rewrite every Surface declaration boundary to its provider-sharing browser contract. */
+/*** Rewrite only Surface's shared browser boundaries without changing component entrypoints. */
 export function rewriteSurfaceWebSpecifiers(source: string): string {
-  return source.replaceAll(
-    /(['"])@ankhorage\/surface(?<subpath>\/[^'"]+)?\1/gu,
-    (specifier, quote: string, subpath: string | undefined) =>
-      subpath === '/authoring-controls'
-        ? specifier
-        : `${quote}${
-            subpath === '/selection-decoration'
-              ? SURFACE_AUTHORING_CONTROLS_SPECIFIER
-              : SURFACE_WEB_SPECIFIER
-          }${quote}`,
+  return SURFACE_WEB_IMPORTS.reduce(
+    (declaration, specifier) =>
+      declaration
+        .replaceAll(`'${specifier}'`, `'${SURFACE_WEB_SPECIFIER}'`)
+        .replaceAll(`"${specifier}"`, `"${SURFACE_WEB_SPECIFIER}"`),
+    source,
   );
 }
 

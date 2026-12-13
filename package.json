@@ -525,6 +525,13 @@
       "import": "./dist/features/popover-menu/public.js",
       "default": "./dist/features/popover-menu/public.js"
     },
+    "./pressable": {
+      "react-native": "./src/features/pressable/public.ts",
+      "browser": "./src/features/pressable/public.ts",
+      "types": "./dist/features/pressable/public.d.ts",
+      "import": "./dist/features/pressable/public.js",
+      "default": "./dist/features/pressable/public.js"
+    },
     "./progress": {
       "react-native": "./src/features/progress/public.ts",
       "browser": "./src/features/progress/public.ts",
