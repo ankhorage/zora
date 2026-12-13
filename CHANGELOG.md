@@ -1,5 +1,11 @@
 # Changelog
 
+## 31.1.0
+
+### Minor Changes
+
+- 4089cbb: Expose the themed `Pressable` with Surface feedback modes and manifest event metadata.
+
 ## 31.0.8
 
 ### Patch Changes
