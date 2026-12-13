@@ -13,7 +13,7 @@ function ScreenInner({
   interactionPolicy: _interactionPolicy,
   children,
   footer,
-  safeArea = true,
+  safeArea = ['top', 'right', 'bottom', 'left'],
   scroll = true,
   selectionDecoration,
   width = 'default',

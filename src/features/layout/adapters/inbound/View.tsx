@@ -15,7 +15,7 @@ function ViewInner({
   mode: _mode,
   interactionPolicy: _interactionPolicy,
   backgroundLayers,
-  safeArea = false,
+  safeArea = [],
   ...props
 }: ViewProps) {
   return (

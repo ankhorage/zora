@@ -16,7 +16,7 @@ await mock.module('@ankhorage/surface/view', () => ({
     safeArea,
     testID,
   }: React.PropsWithChildren<{
-    readonly safeArea?: boolean | readonly string[];
+    readonly safeArea?: readonly string[];
     readonly testID?: string;
   }>) => (
     <div data-safe-area={JSON.stringify(safeArea)} data-testid={testID}>
@@ -27,10 +27,10 @@ await mock.module('@ankhorage/surface/view', () => ({
 
 const [{ Screen }, { View }] = await Promise.all([import('./Screen'), import('./View')]);
 
-test('View disables safe-area consumption unless callers opt in', () => {
+test('View consumes no safe-area edges unless callers opt in', () => {
   const markup = renderToStaticMarkup(<View testID="view" />);
 
-  expect(markup).toContain('data-safe-area="false"');
+  expect(markup).toContain('data-safe-area="[]"');
 });
 
 test('Screen delegates default and explicit safe-area selections to its padded View host', () => {
@@ -38,9 +38,11 @@ test('Screen delegates default and explicit safe-area selections to its padded V
   const explicitMarkup = renderToStaticMarkup(
     <Screen safeArea={['bottom', 'left']} testID="explicit-screen" />,
   );
-  const disabledMarkup = renderToStaticMarkup(<Screen safeArea={false} testID="fullscreen" />);
+  const disabledMarkup = renderToStaticMarkup(<Screen safeArea={[]} testID="fullscreen" />);
 
-  expect(defaultMarkup).toContain('data-safe-area="true"');
+  expect(defaultMarkup).toContain(
+    'data-safe-area="[&quot;top&quot;,&quot;right&quot;,&quot;bottom&quot;,&quot;left&quot;]"',
+  );
   expect(explicitMarkup).toContain('data-safe-area="[&quot;bottom&quot;,&quot;left&quot;]"');
-  expect(disabledMarkup).toContain('data-safe-area="false"');
+  expect(disabledMarkup).toContain('data-safe-area="[]"');
 });
