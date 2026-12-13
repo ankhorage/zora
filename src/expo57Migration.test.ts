@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { SEMVER_PATTERNS } from '@ankhorage/utility/semver';
@@ -29,11 +29,59 @@ const RNVI_PLUGINS = [
   '@react-native-vector-icons/fontawesome6',
   '@react-native-vector-icons/ionicons',
 ] as const;
-const EXPO_57_GRID_WORKSPACES_CONTRACT = {
-  expo: '~57.0.33',
-  metroConfig: '0.86.3',
-  typesReact: '~19.2.18',
+const EXPO_58_GRID_WORKSPACES_CONTRACT = {
+  expo: '58.1.3',
+  metroConfig: '0.88.2',
+  typesReact: '~19.3.3',
 } as const;
+// Mirrors EXPO_PLATFORM from the published @ankhorage/expo-runtime@9.0.5 (Expo SDK 58).
+const EXPO_58_SCAFFOLD_CONTRACT = {
+  navigator: '^3.9.12',
+  expo: '58.1.3',
+  expoAsset: '~58.0.21',
+  expoAudio: '~58.0.12',
+  expoConstants: '~58.0.16',
+  expoDocumentPicker: '~58.0.5',
+  expoFont: '~58.0.12',
+  expoImagePicker: '~58.0.10',
+  expoLinking: '~58.0.17',
+  expoRouter: '~58.1.0',
+  expoStatusBar: '~58.0.6',
+  expoVideo: '~58.0.14',
+  react: '19.3.0',
+  reactNative: '0.88.2',
+  reactNativeGestureHandler: '~3.3.0',
+  reactNativeReanimated: '4.7.1',
+  reactNativeSafeArea: '~5.11.1',
+  reactNativeScreens: '~4.31.0',
+  reactNativeSvg: '~15.16.2',
+  reactNativeWorklets: '0.13.0',
+  reactNativeWeb: '~0.21.4',
+  reactNativeVectorIcons: '^13.1.4',
+  typesReact: '~19.3.3',
+  typescript: '~6.0.3',
+} as const;
+// Native modules ZORA accepts at Expo 57 or 58; active examples pin the Expo 58 platform version.
+const EXPO_58_NATIVE_MODULES = {
+  'expo-asset': '~58.0.21',
+  'expo-audio': '~58.0.12',
+  'expo-constants': '~58.0.16',
+  'expo-document-picker': '~58.0.5',
+  'expo-image-picker': '~58.0.10',
+  'expo-video': '~58.0.14',
+} as const;
+const EXPO_58_LOCKED_EXAMPLE_DIRS = [
+  'examples/basic-app',
+  'examples/expo-showcase',
+  'examples/grid-workspaces',
+] as const;
+const ACTIVE_RENOVATE_MANIFESTS = [
+  'package.json',
+  'examples/basic-app/package.json',
+  'examples/expo-showcase/package.json',
+  'examples/game-presentation/package.json',
+  'examples/grid-workspaces/package.json',
+] as const;
 const GRID_WORKSPACES_MANIFEST = 'examples/grid-workspaces/package.json';
 
 function readRenovatePackageRule(packageName: string): string {
@@ -147,30 +195,39 @@ describe('Expo example boundary', () => {
       }
     }
 
+    // The committed generated examples stay on their coherent published-ZORA Expo 57 set.
     expect(expoVersions.size).toBe(1);
-    const [expoVersion] = expoVersions;
     const scaffoldSource = readFileSync(
       join(ROOT, 'scripts', 'scaffold-zora-example-app.ts'),
       'utf8',
     );
-    expect(scaffoldSource).toContain(`expo: '${expoVersion}',`);
-    expect(scaffoldSource).toContain("navigator: '^3.2.3'");
+    const scaffoldBlock = /const EXPO_58_SCAFFOLD_VERSIONS = \{([^}]*)\} as const;/u.exec(
+      scaffoldSource,
+    )?.[1];
+    expect(scaffoldBlock).toBeDefined();
+    const scaffoldVersions: Record<string, string | undefined> = {};
+    for (const match of (scaffoldBlock ?? '').matchAll(/(\w+): '([^']+)',/gu)) {
+      const [, key, value] = match;
+      scaffoldVersions[key ?? ''] = value;
+    }
+    expect(scaffoldVersions).toEqual(EXPO_58_SCAFFOLD_CONTRACT);
+    expect(scaffoldSource).not.toContain('EXPO_57_SCAFFOLD_VERSIONS');
     expect(scaffoldSource).toContain("from 'expo-router/unstable-native-tabs'");
     expect(scaffoldSource).toContain('<GestureHandlerRootView style={{ flex: 1 }}>');
     expect(scaffoldSource).not.toContain('ZoraTabBar');
   });
 
-  test('pins Grid Workspaces native tooling to the Expo 57 React Native contract', () => {
+  test('pins Grid Workspaces native tooling to the Expo 58 React Native contract', () => {
     const packageJson = readExamplePackage('examples/grid-workspaces');
     const dependencies = readRecord(packageJson, 'dependencies');
     const development = readRecord(packageJson, 'devDependencies');
 
-    expect(dependencies.expo).toBe(EXPO_57_GRID_WORKSPACES_CONTRACT.expo);
+    expect(dependencies.expo).toBe(EXPO_58_GRID_WORKSPACES_CONTRACT.expo);
     expect(dependencies['@ankhorage/zora']).toMatch(SEMVER_PATTERNS.exact);
     expect(dependencies['@react-native/metro-config']).toBe(
-      EXPO_57_GRID_WORKSPACES_CONTRACT.metroConfig,
+      EXPO_58_GRID_WORKSPACES_CONTRACT.metroConfig,
     );
-    expect(development['@types/react']).toBe(EXPO_57_GRID_WORKSPACES_CONTRACT.typesReact);
+    expect(development['@types/react']).toBe(EXPO_58_GRID_WORKSPACES_CONTRACT.typesReact);
   });
 
   test('limits Grid Workspaces native-tooling Renovate constraints to its manifest', () => {
@@ -178,8 +235,8 @@ describe('Expo example boundary', () => {
     const development = readRecord(packageJson, 'devDependencies');
 
     for (const [packageName, allowedVersion] of [
-      ['@react-native/metro-config', EXPO_57_GRID_WORKSPACES_CONTRACT.metroConfig],
-      ['@types/react', EXPO_57_GRID_WORKSPACES_CONTRACT.typesReact],
+      ['@react-native/metro-config', EXPO_58_GRID_WORKSPACES_CONTRACT.metroConfig],
+      ['@types/react', EXPO_58_GRID_WORKSPACES_CONTRACT.typesReact],
     ]) {
       const renovateRule = readRenovatePackageRule(packageName);
 
@@ -187,7 +244,74 @@ describe('Expo example boundary', () => {
       expect(renovateRule).toContain(`allowedVersions: '${allowedVersion}',`);
     }
 
-    expect(development['@types/react']).not.toBe(EXPO_57_GRID_WORKSPACES_CONTRACT.typesReact);
+    expect(development['@types/react']).not.toBe(EXPO_58_GRID_WORKSPACES_CONTRACT.typesReact);
+  });
+
+  test('scopes Expo 58 Renovate baseline rules to the active manifests', () => {
+    const renovateSource = readFileSync(join(ROOT, 'renovate.json5'), 'utf8');
+    const rules = renovateSource.split('\n    {\n').slice(1);
+    const baselineRules = rules.filter((rule) => rule.includes('allowedVersions:'));
+    const activeMatcher = `matchFileNames: [${ACTIVE_RENOVATE_MANIFESTS.map(
+      (manifest) => `\n        '${manifest}',`,
+    ).join('')}\n      ],`;
+
+    expect(baselineRules.length).toBeGreaterThan(0);
+
+    for (const rule of baselineRules) {
+      const gridOnly = rule.includes(`matchFileNames: ['${GRID_WORKSPACES_MANIFEST}'],`);
+      expect(gridOnly || rule.includes(activeMatcher)).toBe(true);
+    }
+
+    for (const legacy of ['food_drink/restaurant', 'shopping_commerce', 'social_community']) {
+      expect(renovateSource).not.toContain(`examples/${legacy}`);
+    }
+  });
+
+  test('pins Expo 58 native modules and locks no Expo 57 resolutions in active examples', () => {
+    for (const directory of EXPO_58_LOCKED_EXAMPLE_DIRS) {
+      const dependencies = readRecord(readExamplePackage(directory), 'dependencies');
+      const lockfile = readFileSync(join(ROOT, directory, 'bun.lock'), 'utf8');
+
+      for (const [name, version] of Object.entries(EXPO_58_NATIVE_MODULES)) {
+        expect(readValue(dependencies, name)).toBe(version);
+      }
+
+      expect(lockfile).not.toMatch(/"(?:expo-[a-z-]+|@expo\/[a-z-]+)@57\./);
+    }
+  });
+
+  test('pins Expo 58 native modules in game-presentation without introducing a lockfile', () => {
+    const dependencies = readRecord(
+      readExamplePackage('examples/game-presentation'),
+      'dependencies',
+    );
+
+    for (const [name, version] of Object.entries(EXPO_58_NATIVE_MODULES)) {
+      expect(readValue(dependencies, name)).toBe(version);
+    }
+
+    expect(existsSync(join(ROOT, 'examples', 'game-presentation', 'bun.lock'))).toBe(false);
+  });
+
+  test('scaffolds the Expo 58 native module pins into new example manifests', () => {
+    const scaffoldSource = readFileSync(
+      join(ROOT, 'scripts', 'scaffold-zora-example-app.ts'),
+      'utf8',
+    );
+    const scaffoldKeys = {
+      'expo-asset': 'expoAsset',
+      'expo-audio': 'expoAudio',
+      'expo-constants': 'expoConstants',
+      'expo-document-picker': 'expoDocumentPicker',
+      'expo-image-picker': 'expoImagePicker',
+      'expo-video': 'expoVideo',
+    } as const;
+
+    for (const [name, key] of Object.entries(scaffoldKeys)) {
+      expect(scaffoldSource).toContain(
+        `"${name}": \${JSON.stringify(EXPO_58_SCAFFOLD_VERSIONS.${key})},`,
+      );
+    }
   });
 
   test('uses Navigator native tabs in every router example', () => {
