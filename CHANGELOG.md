@@ -1,5 +1,17 @@
 # Changelog
 
+## 31.0.5
+
+### Patch Changes
+
+- 2daac8e: Update dependencies: `@ankhorage/paradox`, `@ankhorage/runtime`.
+
+## 31.0.4
+
+### Patch Changes
+
+- d30731c: Update dependencies: `@ankhorage/contracts`, `@ankhorage/reader`.
+
 ## 31.0.3
 
 ### Patch Changes

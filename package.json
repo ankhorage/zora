@@ -1,7 +1,7 @@
 {
   "name": "@ankhorage/zora",
   "type": "module",
-  "version": "31.0.3",
+  "version": "31.0.5",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "homepage": "https://github.com/ankhorage/zora#readme",
   "bugs": {
@@ -44,12 +44,12 @@
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/color-theory": "^0.4.0",
-    "@ankhorage/contracts": "^28.6.0",
+    "@ankhorage/contracts": "^28.7.0",
     "@ankhorage/game": "^0.1.4",
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
-    "@ankhorage/reader": "^0.1.4",
-    "@ankhorage/runtime": "^5.10.4",
+    "@ankhorage/reader": "^0.1.5",
+    "@ankhorage/runtime": "^5.10.5",
     "@ankhorage/surface": "^10.0.1",
     "@ankhorage/utility": "^1.11.0",
     "expo-asset": "~57.0.21 || ~58.0.21",
@@ -215,7 +215,7 @@
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.17.2",
-    "@ankhorage/paradox": "^0.7.3",
+    "@ankhorage/paradox": "^0.7.5",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
     "@react-native-vector-icons/fontawesome5": "^14.0.0",
     "@react-native-vector-icons/fontawesome6": "^14.0.0",
