@@ -6211,6 +6211,13 @@
         "description": null
       },
       {
+        "name": "feedback",
+        "kind": "property",
+        "type": "PressableFeedback | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "flex",
         "kind": "property",
         "type": "Responsive<number> | undefined",
@@ -23487,6 +23494,13 @@
         "description": null
       },
       {
+        "name": "feedback",
+        "kind": "property",
+        "type": "PressableFeedback | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "flex",
         "kind": "property",
         "type": "Responsive<number> | undefined",
@@ -30172,6 +30186,13 @@
         "name": "disabled",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "feedback",
+        "kind": "property",
+        "type": "PressableFeedback | undefined",
         "required": false,
         "description": null
       },

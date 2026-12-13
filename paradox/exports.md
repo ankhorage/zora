@@ -1534,6 +1534,7 @@ Source: `src/types/checkbox.ts:6:1`
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
@@ -5743,6 +5744,7 @@ Source: `src/types/radio.ts:7:1`
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |
@@ -7251,6 +7253,7 @@ Source: `src/types/switch.ts:5:1`
 | defaultChecked | property | `boolean \| undefined` | no |  |
 | direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
+| feedback | property | `PressableFeedback \| undefined` | no |  |
 | flex | property | `Responsive<number> \| undefined` | no |  |
 | flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
 | flexGrow | property | `Responsive<number> \| undefined` | no |  |

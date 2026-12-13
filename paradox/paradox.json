@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v31.0.5",
+      "value": "v31.0.6",
       "color": "cb3837"
     },
     {
@@ -16907,6 +16907,13 @@
           "name": "disabled",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "kind": "property",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -34187,6 +34194,13 @@
           "description": null
         },
         {
+          "name": "feedback",
+          "kind": "property",
+          "type": "PressableFeedback | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "flex",
           "kind": "property",
           "type": "Responsive<number> | undefined",
@@ -40872,6 +40886,13 @@
           "name": "disabled",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "kind": "property",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -54118,6 +54139,12 @@
           "description": null
         },
         {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "flex",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -55858,6 +55885,12 @@
           "description": null
         },
         {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "flex",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -57295,6 +57328,12 @@
         {
           "name": "disabled",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -64337,6 +64376,12 @@
           "description": null
         },
         {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "flex",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -65648,6 +65693,12 @@
         {
           "name": "disabled",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -70012,6 +70063,12 @@
         {
           "name": "disabled",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "feedback",
+          "type": "PressableFeedback | undefined",
           "required": false,
           "description": null
         },
@@ -109327,6 +109384,11 @@
       },
       {
         "fromSymbol": "CheckboxProps",
+        "toType": "PressableFeedback",
+        "sourcePath": "src/types/checkbox.ts"
+      },
+      {
+        "fromSymbol": "CheckboxProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/checkbox.ts"
       },
@@ -109697,6 +109759,11 @@
       },
       {
         "fromSymbol": "RadioProps",
+        "toType": "PressableFeedback",
+        "sourcePath": "src/types/radio.ts"
+      },
+      {
+        "fromSymbol": "RadioProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/radio.ts"
       },
@@ -109823,6 +109890,11 @@
       {
         "fromSymbol": "SwitchProps",
         "toType": "InteractionPolicy",
+        "sourcePath": "src/types/switch.ts"
+      },
+      {
+        "fromSymbol": "SwitchProps",
+        "toType": "PressableFeedback",
         "sourcePath": "src/types/switch.ts"
       },
       {
