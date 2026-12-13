@@ -6,6 +6,7 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { Text } from '../../../typography/public';
 import { partitionListSections } from '../../application/use-cases/partitionListSections';
 import { LIST_VIRTUALIZATION_DEFAULTS } from '../../constants/virtualization';
+import { getListItemKey } from '../../utils/getListItemKey';
 
 import { createNativeListChromeProps } from './createNativeListChromeProps';
 import { useListVisibility } from './useListVisibility';
@@ -45,9 +46,7 @@ function SectionListInner({
     <NativeSectionList
       horizontal={horizontal}
       initialNumToRender={initialNumToRender}
-      keyExtractor={(item, index) =>
-        React.isValidElement(item) && item.key !== null ? String(item.key) : String(index)
-      }
+      keyExtractor={getListItemKey}
       maxToRenderPerBatch={maxToRenderPerBatch}
       refreshing={refreshing}
       renderItem={({ item }) => <>{item}</>}
