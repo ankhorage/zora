@@ -1,5 +1,6 @@
 import { SCREEN_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { SAFE_AREA_EDGES } from './constants';
 
 export const screenMeta = {
