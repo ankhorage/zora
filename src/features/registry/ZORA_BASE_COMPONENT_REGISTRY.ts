@@ -67,6 +67,7 @@ import { Pagination } from '../pagination/public';
 import { PaletteItem } from '../palette-item/public';
 import { Popover } from '../popover/public';
 import { PopoverMenu } from '../popover-menu/public';
+import { Pressable } from '../pressable/public';
 import { Progress, ProgressRing } from '../progress/public';
 import { Rating } from '../rating/public';
 import { RichText } from '../rich-text/public';
@@ -168,6 +169,7 @@ const _ZORA_BASE_COMPONENT_REGISTRY = {
   Pagination,
   Popover,
   PopoverMenu,
+  Pressable,
   Progress,
   ProgressRing,
   RichText,
