@@ -140,4 +140,19 @@ describe('createCalendarAgenda', () => {
 
     expect(agenda([event]).map((day) => day.id)).toEqual(['2026-05-10', '2026-05-11']);
   });
+
+  test('preserves second-precision durations while keeping their end exclusive', () => {
+    const event = {
+      id: 'seconds',
+      title: 'seconds',
+      range: {
+        allDay: false,
+        start: '2026-05-10T23:59:30Z',
+        duration: 'PT30S',
+        timeZone: 'UTC',
+      },
+    } as TemporalEvent;
+
+    expect(agenda([event]).map((day) => day.id)).toEqual(['2026-05-10']);
+  });
 });

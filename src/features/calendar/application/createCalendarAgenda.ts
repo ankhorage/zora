@@ -1,7 +1,9 @@
+import { formatDateInTimeZone } from '@ankhorage/utility/date';
+
 import type { CalendarAgendaDay } from '../../../types/calendarAgenda';
 import type { TemporalDate, TemporalEvent, TemporalTimeZone } from '../../../types/temporal';
+import { resolveCalendarDurationMilliseconds } from './resolveCalendarDurationMilliseconds';
 
-const MINUTE_MS = 60_000;
 const MINUTES_PER_DAY = 24 * 60;
 
 interface AgendaEntry {
@@ -65,7 +67,7 @@ function createEntry(
   const startMs = Date.parse(range.start);
   const endMs =
     range.end === undefined
-      ? startMs + durationMinutes(range.duration) * MINUTE_MS
+      ? startMs + resolveCalendarDurationMilliseconds(range.duration)
       : Date.parse(range.end);
   // The end instant is exclusive, so an event ending exactly at midnight does not occupy the next day.
   const lastDate = zonedDate(Math.max(startMs, endMs - 1), zone);
@@ -99,26 +101,12 @@ function compareEntries(left: AgendaEntry, right: AgendaEntry): number {
 
 /*** Reads an instant as a calendar date in an IANA timezone. */
 function zonedDate(instantMs: number, timeZone: TemporalTimeZone): TemporalDate {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    day: '2-digit',
-    month: '2-digit',
-    timeZone,
-    year: 'numeric',
-  }).formatToParts(new Date(instantMs));
-  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return `${values.year}-${values.month}-${values.day}` as TemporalDate;
-}
-
-/*** Parses the bounded hour-and-minute duration form used for Calendar placement. */
-function durationMinutes(duration: string | undefined): number {
-  const match = /^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(duration ?? 'PT60M');
-  return match ? Number(match[1] ?? 0) * 60 + Number(match[2] ?? 0) : 60;
+  return formatDateInTimeZone(new Date(instantMs), timeZone) as TemporalDate;
 }
 
 /*** Converts an all-day duration into whole days. */
 function durationDays(duration: string | undefined): number {
-  const days = /^P(\d+)D$/.exec(duration ?? '');
-  return days ? Number(days[1]) : Math.ceil(durationMinutes(duration) / MINUTES_PER_DAY);
+  return Math.ceil(resolveCalendarDurationMilliseconds(duration) / (MINUTES_PER_DAY * 60_000));
 }
 
 /*** Adds whole days to a date-only value without involving a timezone. */

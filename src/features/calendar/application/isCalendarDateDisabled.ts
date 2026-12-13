@@ -1,5 +1,6 @@
+import { formatLocalDate } from '@ankhorage/utility/date';
+
 import type { CalendarProps } from '../../../types/calendar';
-import { formatCalendarDate } from '../utils/formatCalendarDate';
 
 /*** Resolves whether local-date range and disabled-date policy prevent selecting a calendar day. */
 export function isCalendarDateDisabled({
@@ -18,7 +19,7 @@ export function isCalendarDateDisabled({
   return (
     (minDate !== undefined && compareLocalDates(date, minDate) < 0) ||
     (maxDate !== undefined && compareLocalDates(date, maxDate) > 0) ||
-    disabledDateIds.has(formatCalendarDate(date)) ||
+    disabledDateIds.has(formatLocalDate(date)) ||
     isDateDisabled?.(date) === true
   );
 }
