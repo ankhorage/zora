@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { useRovingFocusState } from '../../../../utils/useRovingFocusState';
+import { useRovingFocusState } from '../../../accessibility/utils/useRovingFocusState';
 import type { MatrixGridSparseIndex } from '../../application/createMatrixGridSparseIndex';
 import { getMatrixGridNextFocusId } from '../../application/getMatrixGridNextFocusId';
 

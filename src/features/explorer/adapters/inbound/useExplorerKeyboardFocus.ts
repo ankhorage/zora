@@ -1,7 +1,7 @@
 import React from 'react';
 
 import type { ExplorerItem } from '../../../../types/explorer';
-import { useRovingFocusState } from '../../../../utils/useRovingFocusState';
+import { useRovingFocusState } from '../../../accessibility/utils/useRovingFocusState';
 import { getExplorerNextFocusId } from '../../application/getExplorerNextFocusId';
 
 /*** Tracks the one keyboard tab stop and restores focus only after a virtualized tile mounts. */
