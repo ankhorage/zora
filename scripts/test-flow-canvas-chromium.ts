@@ -1,8 +1,9 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { assert } from './utils/assert';
+import { createReactNativeWebBunPlugin } from './utils/createReactNativeWebBunPlugin';
 import {
   allocateChromeDebugPortAsync,
   ChromeDevToolsProtocol,
@@ -54,23 +55,7 @@ async function testFlowCanvasChromiumAsync() {
     format: 'esm',
     naming: 'flow-canvas-acceptance.js',
     outdir: temporaryRoot,
-    plugins: [
-      {
-        name: 'react-native-web',
-        setup(build) {
-          build.onResolve({ filter: /^react-native$/ }, () => ({ path: reactNativeWebEntry }));
-          build.onResolve({ filter: /^react-native-svg$/ }, () => ({
-            path: reactNativeSvgWebEntry,
-          }));
-          build.onResolve({ filter: /^\.\// }, (args) => {
-            const webPath = resolve(args.resolveDir, `${args.path}.web.js`);
-            return args.resolveDir.includes('react-native-svg/lib/module') && existsSync(webPath)
-              ? { path: webPath }
-              : undefined;
-          });
-        },
-      },
-    ],
+    plugins: [createReactNativeWebBunPlugin(reactNativeWebEntry, reactNativeSvgWebEntry)],
     target: 'browser',
   });
   assert(build.success, build.logs.map(({ message }) => message).join('\n'));
