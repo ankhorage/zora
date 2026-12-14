@@ -1,5 +1,12 @@
 import type { ZoraComponentMeta } from '../../../types/authoring';
 
+import { createSelectBindingMeta } from './createSelectBindingMeta';
+
+const selectBindingMeta = createSelectBindingMeta({
+  valueChangeDescription: 'Runs when the selected option value changes.',
+  valueDescription: 'Currently selected option value.',
+});
+
 export const selectMeta = {
   name: 'Select',
   category: 'component',
@@ -24,85 +31,7 @@ export const selectMeta = {
       searchable: false,
     },
   },
-  bindings: {
-    props: {
-      value: {
-        label: 'Value',
-        description: 'Currently selected option value.',
-        value: { type: 'string' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-      disabled: {
-        label: 'Disabled',
-        description: 'Whether the select is disabled.',
-        value: { type: 'boolean' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-      options: {
-        label: 'Options',
-        description: 'Reactive serializable options rendered by the select.',
-        value: {
-          type: 'array',
-          itemType: 'object',
-          fields: [
-            { label: 'Value', path: '[].value', type: 'string' },
-            { label: 'Label', path: '[].label', type: 'string' },
-            { label: 'Disabled', path: '[].disabled', type: 'boolean' },
-          ],
-        },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-      searchValue: {
-        label: 'Search value',
-        description: 'Current query for the searchable option list.',
-        value: { type: 'string' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-      searchable: {
-        label: 'Searchable',
-        description: 'Whether the option list exposes a search control.',
-        value: { type: 'boolean' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-    },
-    events: {
-      valueChange: {
-        label: 'Value change',
-        description: 'Runs when the selected option value changes.',
-        payload: {
-          eventType: 'select.valueChange',
-          fields: [{ label: 'Value', path: 'value', type: 'string' }],
-        },
-      },
-      searchChange: {
-        label: 'Search change',
-        description: 'Runs when the searchable option query changes.',
-        payload: {
-          eventType: 'select.searchChange',
-          fields: [{ label: 'Value', path: 'value', type: 'string' }],
-        },
-      },
-    },
-  },
-  events: {
-    valueChange: {
-      label: 'Value change',
-      eventType: 'select.valueChange',
-      description: 'Emitted when the selected option value changes.',
-      payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
-    },
-    searchChange: {
-      label: 'Search change',
-      eventType: 'select.searchChange',
-      description: 'Emitted when the searchable option query changes.',
-      payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
-    },
-  },
+  ...selectBindingMeta,
   props: {
     defaultValue: {
       type: 'string',

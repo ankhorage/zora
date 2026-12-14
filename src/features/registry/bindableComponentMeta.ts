@@ -5,6 +5,7 @@ import {
   DATA_TABLE_ACTIVE_ROW_ID_BINDING,
   DATA_TABLE_SELECTION_EVENTS,
 } from '../../constants/dataTable';
+import { createSelectBindingMeta } from '../form/select/createSelectBindingMeta';
 import { imageMeta } from '../image/imageMeta';
 import { readerMeta } from '../reader/meta';
 
@@ -179,90 +180,15 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     },
   },
   Select: {
+    ...createSelectBindingMeta({
+      valueChangeDescription: 'Runs when the selected value changes.',
+      valueDescription: 'Current selected value.',
+    }),
     name: 'Select',
     category: 'component',
     description: 'Captures one selected string value with optional searchable options.',
     directManifestNode: true,
     allowedChildren: [],
-    bindings: {
-      props: {
-        value: {
-          label: 'Value',
-          description: 'Current selected value.',
-          value: { type: 'string' },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-        disabled: {
-          label: 'Disabled',
-          description: 'Whether the select is disabled.',
-          value: { type: 'boolean' },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-        options: {
-          label: 'Options',
-          description: 'Reactive serializable options rendered by the select.',
-          value: {
-            type: 'array',
-            itemType: 'object',
-            fields: [
-              { label: 'Value', path: '[].value', type: 'string' },
-              { label: 'Label', path: '[].label', type: 'string' },
-              { label: 'Disabled', path: '[].disabled', type: 'boolean' },
-            ],
-          },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-        searchValue: {
-          label: 'Search value',
-          description: 'Current query for the searchable option list.',
-          value: { type: 'string' },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-        searchable: {
-          label: 'Searchable',
-          description: 'Whether the option list exposes a search control.',
-          value: { type: 'boolean' },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-      },
-      events: {
-        valueChange: {
-          label: 'Value change',
-          description: 'Runs when the selected value changes.',
-          payload: {
-            eventType: 'select.valueChange',
-            fields: [{ label: 'Value', path: 'value', type: 'string' }],
-          },
-        },
-        searchChange: {
-          label: 'Search change',
-          description: 'Runs when the searchable option query changes.',
-          payload: {
-            eventType: 'select.searchChange',
-            fields: [{ label: 'Value', path: 'value', type: 'string' }],
-          },
-        },
-      },
-    },
-    events: {
-      valueChange: {
-        label: 'Value change',
-        eventType: 'select.valueChange',
-        description: 'Emitted when the selected value changes.',
-        payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
-      },
-      searchChange: {
-        label: 'Search change',
-        eventType: 'select.searchChange',
-        description: 'Emitted when the searchable option query changes.',
-        payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
-      },
-    },
     props: {
       inverted: INVERTED_POLARITY_PROP,
       value: {
