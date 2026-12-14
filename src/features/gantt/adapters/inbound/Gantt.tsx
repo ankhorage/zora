@@ -68,8 +68,8 @@ function GanttInner({
     Math.min(windowHeight || MINIMUM_HEIGHT, rows.length * ROW_HEIGHT),
   );
   const lanes = React.useMemo(
-    () => rows.map(({ task }) => ({ height: ROW_HEIGHT, id: task.id })),
-    [rows],
+    () => rows.map(({ task }) => ({ height: ROW_HEIGHT / timeline.pixelsPerUnit, id: task.id })),
+    [rows, timeline.pixelsPerUnit],
   );
   const taskById = React.useMemo(() => new Map(tasks.map((task) => [task.id, task])), [tasks]);
   const interactionItems = React.useMemo(
@@ -81,7 +81,7 @@ function GanttInner({
     offsetX: 0,
     offsetY: 0,
     pixelsPerUnitX: timeline.pixelsPerUnit,
-    pixelsPerUnitY: 1,
+    pixelsPerUnitY: timeline.pixelsPerUnit,
     width: timelineWidth,
   }));
   const handleViewportChange = React.useCallback((next: GridViewport) => setViewport(next), []);
@@ -90,6 +90,7 @@ function GanttInner({
       ...viewport,
       height,
       pixelsPerUnitX: timeline.pixelsPerUnit,
+      pixelsPerUnitY: timeline.pixelsPerUnit,
       width: timelineWidth,
     }),
     [height, timeline.pixelsPerUnit, timelineWidth, viewport],
@@ -97,10 +98,12 @@ function GanttInner({
   const interactionViewport = React.useMemo(
     () => ({
       ...timelineViewport,
+      height: height + TIME_AXIS_HEIGHT,
       offsetX: timelineViewport.offsetX - TASK_LIST_WIDTH / timelineViewport.pixelsPerUnitX,
+      offsetY: timelineViewport.offsetY - TIME_AXIS_HEIGHT / timelineViewport.pixelsPerUnitY,
       width,
     }),
-    [timelineViewport, width],
+    [height, timelineViewport, width],
   );
   const setExpanded = React.useCallback(
     (next: readonly string[]) => {
