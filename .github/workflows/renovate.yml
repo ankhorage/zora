@@ -25,7 +25,7 @@ jobs:
       (github.event.pull_request.user.login == 'renovate[bot]' || github.event.pull_request.user.login == 'ankhorage-renovate-sync[bot]') &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.event.pull_request.head.ref, 'renovate/')
-    uses: ankhorage/renovate/.github/workflows/changeset.yml@df9a278db66aa8e298d17f434fd5c743e7704bb7 # renovate: workflow=v0.3.22
+    uses: ankhorage/renovate/.github/workflows/changeset.yml@7a7193f29d29bc209d27a8dd2fbd2c094935af43 # renovate: workflow=v0.3.23
     with:
       renovate_sync_client_id: ${{ vars.ANKHORAGE_RENOVATE_SYNC_CLIENT_ID }}
     secrets:
