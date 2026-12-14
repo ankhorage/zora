@@ -3,8 +3,8 @@ import { describe, expect, test } from 'bun:test';
 import { getVisibleSelectOptions } from './getVisibleSelectOptions';
 
 const options = [
-  { value: 'atlas', label: 'Atlas' },
-  { value: 'zora', label: 'ZORA' },
+  { label: 'Atlas', value: 'atlas' },
+  { label: 'ZORA', value: 'zora' },
 ] as const;
 
 describe('getVisibleSelectOptions', () => {

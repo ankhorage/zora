@@ -1,5 +1,7 @@
-import { Field, View } from '@ankhorage/surface/authoring-controls';
 import React from 'react';
+
+import { Field } from '@ankhorage/surface/field';
+import { View } from '@ankhorage/surface/view';
 
 import type { AuthoringBindingEditorAdapterProps } from '../../../../types/authoring-adapters';
 
@@ -25,9 +27,9 @@ export function AuthoringBindingEditorAdapter<TNode, TBinding>({
         const required = isBindingRequired?.(node, name) === true;
         return (
           <Field
-            key={name}
-            helperText={meta.description}
             disabled={controlDisabled}
+            helperText={meta.description}
+            key={name}
             label={meta.label ?? name}
             required={required}
           >

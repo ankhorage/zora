@@ -30,8 +30,8 @@ test('expands from the leading control without selecting the row, including keyb
       root.render(
         <TreeView
           nodes={[{ id: 'src', label: 'source', children: [{ id: 'leaf', label: 'leaf' }] }]}
-          onSelect={(id, intent) => selected.push([id, intent])}
           onExpandedChange={(ids) => expanded.push(ids)}
+          onSelect={(id, intent) => selected.push([id, intent])}
         />,
       ),
     );
@@ -179,8 +179,8 @@ test('reveals a controlled selection when expansion makes the row renderable', a
 test('renders a standalone web tree without a ZORA or React Native provider', () => {
   const markup = renderToStaticMarkup(
     <TreeView
-      expansionIndicator="chevron"
       defaultExpandedIds={['src']}
+      expansionIndicator="chevron"
       nodes={[
         {
           id: 'src',
@@ -204,8 +204,8 @@ test('renders a standalone web tree without a ZORA or React Native provider', ()
 test('supports folder/file indicators without duplicating supplied row icons', () => {
   const markup = renderToStaticMarkup(
     <TreeView
-      expansionIndicator="folder"
       defaultExpandedIds={['src']}
+      expansionIndicator="folder"
       nodes={[
         {
           id: 'src',
@@ -232,7 +232,7 @@ test('renders the expanded node icon while a chevron node is open', () => {
   };
   const collapsed = renderToStaticMarkup(<TreeView expansionIndicator="chevron" nodes={[node]} />);
   const expanded = renderToStaticMarkup(
-    <TreeView expansionIndicator="chevron" defaultExpandedIds={['src']} nodes={[node]} />,
+    <TreeView defaultExpandedIds={['src']} expansionIndicator="chevron" nodes={[node]} />,
   );
 
   expect(collapsed).toContain('closed-folder');

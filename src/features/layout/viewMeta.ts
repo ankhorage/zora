@@ -4,7 +4,8 @@ import {
   GAME_ALLOWED_CHILDREN,
 } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { LAYOUT_PROPS } from './constants';
+
+import { LAYOUT_PROPS, SAFE_AREA_EDGES } from './constants';
 
 export const viewMeta = {
   name: 'View',
@@ -17,10 +18,17 @@ export const viewMeta = {
   ],
   props: {
     ...LAYOUT_PROPS,
+    safeArea: {
+      category: 'Layout',
+      default: [],
+      enum: SAFE_AREA_EDGES,
+      label: 'Safe area edges',
+      type: 'array',
+    },
     direction: { type: 'enum', category: 'Layout', enum: ['row', 'column'] },
-    gap: { type: 'spacing', category: 'Spacing' },
-    rowGap: { type: 'spacing', category: 'Spacing' },
-    columnGap: { type: 'spacing', category: 'Spacing' },
+    gap: { category: 'Spacing', type: 'spacing' },
+    rowGap: { category: 'Spacing', type: 'spacing' },
+    columnGap: { category: 'Spacing', type: 'spacing' },
     align: {
       type: 'enum',
       category: 'Layout',
@@ -32,9 +40,9 @@ export const viewMeta = {
       enum: ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'],
     },
     wrap: { type: 'enum', category: 'Layout', enum: ['nowrap', 'wrap'] },
-    bg: { type: 'color', category: 'Style' },
-    borderColor: { type: 'color', category: 'Style' },
-    borderWidth: { type: 'number', category: 'Style' },
+    bg: { category: 'Style', type: 'color' },
+    borderColor: { category: 'Style', type: 'color' },
+    borderWidth: { category: 'Style', type: 'number' },
     backgroundLayers: {
       type: 'array',
       category: 'Style',
@@ -49,7 +57,7 @@ export const viewMeta = {
             enum: ['color', 'image', 'gradient'],
           },
         },
-        { key: 'color', schema: { type: 'color', category: 'Style', label: 'Color' } },
+        { key: 'color', schema: { category: 'Style', label: 'Color', type: 'color' } },
         {
           key: 'source',
           schema: { type: 'media', category: 'Style', label: 'Image', mediaKinds: ['image'] },
@@ -63,13 +71,13 @@ export const viewMeta = {
             enum: ['cover', 'contain', 'stretch', 'center'],
           },
         },
-        { key: 'colors', schema: { type: 'array', category: 'Style', label: 'Gradient colors' } },
+        { key: 'colors', schema: { category: 'Style', label: 'Gradient colors', type: 'array' } },
         {
           key: 'locations',
-          schema: { type: 'array', category: 'Style', label: 'Gradient locations' },
+          schema: { category: 'Style', label: 'Gradient locations', type: 'array' },
         },
-        { key: 'start', schema: { type: 'object', category: 'Style', label: 'Gradient start' } },
-        { key: 'end', schema: { type: 'object', category: 'Style', label: 'Gradient end' } },
+        { key: 'start', schema: { category: 'Style', label: 'Gradient start', type: 'object' } },
+        { key: 'end', schema: { category: 'Style', label: 'Gradient end', type: 'object' } },
       ],
     },
   },

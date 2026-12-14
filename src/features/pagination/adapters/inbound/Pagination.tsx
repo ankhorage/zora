@@ -51,10 +51,10 @@ function PaginationInner({
         <Button
           disabled={navigationDisabled || state.currentPage === 1}
           interactionPolicy={interactionPolicy}
-          onPress={() => changePage(1)}
           size="s"
           testID={testID ? `${testID}-first` : undefined}
           variant="ghost"
+          onPress={() => changePage(1)}
         >
           {firstLabel}
         </Button>
@@ -62,16 +62,16 @@ function PaginationInner({
       <Button
         disabled={navigationDisabled || !canGoPrevious}
         interactionPolicy={interactionPolicy}
-        onPress={() => changePage(state.currentPage - 1)}
         size="s"
         testID={testID ? `${testID}-previous` : undefined}
         variant="ghost"
+        onPress={() => changePage(state.currentPage - 1)}
       >
         {previousLabel}
       </Button>
       {state.items.map((item, index) =>
         item === 'ellipsis' ? (
-          <Text key={`ellipsis-${index}`} emphasis="muted" variant="bodySmall">
+          <Text emphasis="muted" key={`ellipsis-${index}`} variant="bodySmall">
             …
           </Text>
         ) : (
@@ -80,10 +80,10 @@ function PaginationInner({
             disabled={disabled}
             interactionPolicy={interactionPolicy}
             key={item}
-            onPress={() => changePage(item)}
             size="s"
             testID={testID ? `${testID}-page-${item}` : undefined}
             variant={item === state.currentPage ? 'solid' : 'ghost'}
+            onPress={() => changePage(item)}
           >
             {item}
           </Button>
@@ -92,10 +92,10 @@ function PaginationInner({
       <Button
         disabled={navigationDisabled || !canGoNext}
         interactionPolicy={interactionPolicy}
-        onPress={() => changePage(state.currentPage + 1)}
         size="s"
         testID={testID ? `${testID}-next` : undefined}
         variant="ghost"
+        onPress={() => changePage(state.currentPage + 1)}
       >
         {nextLabel}
       </Button>
@@ -103,10 +103,10 @@ function PaginationInner({
         <Button
           disabled={navigationDisabled || state.currentPage === state.pageCount}
           interactionPolicy={interactionPolicy}
-          onPress={() => changePage(state.pageCount)}
           size="s"
           testID={testID ? `${testID}-last` : undefined}
           variant="ghost"
+          onPress={() => changePage(state.pageCount)}
         >
           {lastLabel}
         </Button>

@@ -1,13 +1,15 @@
+import { expect, test } from 'bun:test';
+
 import { isSerializableValue } from '@ankhorage/contracts';
 import type { RuntimeCapabilityExecutionResult } from '@ankhorage/runtime';
-import { expect, test } from 'bun:test';
 
 import { compileZoraTheme } from '../application/use-cases/compileZoraTheme';
 import { createZoraThemeConfig } from '../application/use-cases/createZoraThemeConfig';
+
 import { createThemeCapabilityExecutor } from './createThemeCapabilityExecutor';
 
 const execute = createThemeCapabilityExecutor();
-const seed = { id: 'brand', name: 'Brand', primaryColor: '#0f766e', harmony: 'analogous' };
+const seed = { harmony: 'analogous', id: 'brand', name: 'Brand', primaryColor: '#0f766e' };
 
 function expectOk(result: RuntimeCapabilityExecutionResult): unknown {
   if (!result.ok) throw new Error(JSON.stringify(result.diagnostics));
@@ -21,8 +23,8 @@ test('zora.theme.createConfig returns the canonical serializable theme config', 
   expect(data).toEqual({
     id: 'brand',
     name: 'Brand',
-    light: { primaryColor: '#0f766e', harmony: 'analogous' },
-    dark: { primaryColor: '#0f766e', harmony: 'analogous' },
+    light: { harmony: 'analogous', primaryColor: '#0f766e' },
+    dark: { harmony: 'analogous', primaryColor: '#0f766e' },
   });
   expect(isSerializableValue(data)).toBe(true);
 });
@@ -46,8 +48,8 @@ test('zora.theme.compile returns the serializable compilation result', async () 
 const validTarget = {
   id: 'accent',
   swatch: 'quaternary',
-  target: { lightness: 0.6, chroma: 0.1 },
-  contexts: [{ id: 'page', against: '#ffffff', minimumContrast: 3 }],
+  target: { chroma: 0.1, lightness: 0.6 },
+  contexts: [{ against: '#ffffff', id: 'page', minimumContrast: 3 }],
   tiePolicy: 'lower-step',
 };
 
@@ -73,10 +75,10 @@ test('zora.theme.compile rejects malformed selection targets as invalid-config',
     { ...validTarget, id: 1 },
     { ...validTarget, swatch: 'doesNotExist' },
     { ...validTarget, target: undefined },
-    { ...validTarget, target: { lightness: '0.6', chroma: 0.1 } },
+    { ...validTarget, target: { chroma: 0.1, lightness: '0.6' } },
     { ...validTarget, target: { lightness: 0.6, chroma: Number.NaN } },
     { ...validTarget, contexts: undefined },
-    { ...validTarget, contexts: [{ id: 'page', against: 'white', minimumContrast: 3 }] },
+    { ...validTarget, contexts: [{ against: 'white', id: 'page', minimumContrast: 3 }] },
     { ...validTarget, tiePolicy: 'lowest-step' },
   ];
 

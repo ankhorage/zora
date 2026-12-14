@@ -1,6 +1,7 @@
-import type { RoleSemantics, SurfaceTheme } from '@ankhorage/surface';
 import React from 'react';
 import { Image } from 'react-native';
+
+import type { RoleSemantics, SurfaceTheme } from '@ankhorage/surface';
 
 import type { AvatarProps, AvatarShape, AvatarSize } from '../../../../types/avatar';
 import type { ZoraColor } from '../../../../types/theme';
@@ -57,7 +58,7 @@ function resolveRoleSemantics(theme: SurfaceTheme, color: ZoraColor): RoleSemant
   }
 }
 
-function resolveTextColor(color: ZoraColor): ZoraColor | undefined {
+function resolveTextColor(color: ZoraColor): undefined | ZoraColor {
   return color === 'neutral' ? undefined : color;
 }
 
@@ -125,13 +126,13 @@ function AvatarInner({
       bg={backgroundColor}
       height={resolvedSize}
       radius={radius}
-      testID={testID}
-      width={resolvedSize}
       style={{
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
       }}
+      testID={testID}
+      width={resolvedSize}
     >
       {source ? (
         <Image

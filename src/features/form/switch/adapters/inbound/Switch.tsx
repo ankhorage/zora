@@ -1,5 +1,6 @@
-import { Switch as SurfaceSwitch } from '@ankhorage/surface';
 import React from 'react';
+
+import { Switch as SurfaceSwitch } from '@ankhorage/surface/switch';
 
 import type { SwitchProps } from '../../../../../types/switch';
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';

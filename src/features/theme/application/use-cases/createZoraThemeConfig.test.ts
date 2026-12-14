@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { zoraDefaultTheme } from '../../zoraDefaultTheme';
+
 import { createZoraThemeConfig } from './createZoraThemeConfig';
 
 describe('createZoraThemeConfig', () => {

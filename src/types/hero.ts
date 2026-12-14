@@ -4,28 +4,28 @@ import type { ZoraBaseProps } from './base';
 import type { ZoraButtonLabel, ZoraButtonVariant } from './button';
 import type { ZoraColor } from './theme';
 
-export type HeroAlign = 'start' | 'center';
-export type HeroLayout = 'stack' | 'split' | 'mediaFirst';
-export type HeroTone = 'default' | 'subtle' | 'outline';
+export type HeroAlign = 'center' | 'start';
+export type HeroLayout = 'mediaFirst' | 'split' | 'stack';
+export type HeroTone = 'default' | 'outline' | 'subtle';
 
 export interface HeroAction {
   label: ZoraButtonLabel;
-  onPress: () => void;
   color?: ZoraColor;
-  variant?: ZoraButtonVariant;
   disabled?: boolean;
+  variant?: ZoraButtonVariant;
+  onPress: () => void;
 }
 
 export interface HeroProps extends ZoraBaseProps {
   title: React.ReactNode;
+  align?: HeroAlign;
+  compact?: boolean;
   description?: React.ReactNode;
   eyebrow?: React.ReactNode;
+  footer?: React.ReactNode;
+  layout?: HeroLayout;
+  media?: React.ReactNode;
   primaryAction?: HeroAction;
   secondaryAction?: HeroAction;
-  media?: React.ReactNode;
-  footer?: React.ReactNode;
-  align?: HeroAlign;
-  layout?: HeroLayout;
   tone?: HeroTone;
-  compact?: boolean;
 }

@@ -8,27 +8,27 @@ export const sectionHeaderMeta = {
   blueprint: {
     label: 'Section header',
     defaultProps: {
-      title: 'Section title',
       description: 'Short description.',
+      title: 'Section title',
     },
   },
   props: {
     title: {
-      type: 'string',
       category: 'Content',
-      label: 'Title',
       default: 'Section title',
+      label: 'Title',
+      type: 'string',
     },
     description: {
-      type: 'string',
       category: 'Content',
-      label: 'Description',
       default: 'Short description.',
+      label: 'Description',
+      type: 'string',
     },
     eyebrow: {
-      type: 'string',
       category: 'Content',
       label: 'Eyebrow',
+      type: 'string',
     },
   },
 } as const satisfies ZoraComponentMeta;

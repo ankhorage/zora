@@ -1,17 +1,18 @@
-import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 import { expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
+import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
+
 interface CapturedPopoverProps {
+  readonly children?: React.ReactNode;
+  readonly open?: boolean;
   readonly anchor: (controls: {
-    close: () => void;
     open: boolean;
+    close: () => void;
     toggle: () => void;
   }) => React.ReactNode;
-  readonly children?: React.ReactNode;
   readonly onOpenChange?: (open: boolean) => void;
-  readonly open?: boolean;
 }
 
 let capturedPopoverProps: CapturedPopoverProps | undefined;
@@ -48,6 +49,28 @@ await mock.module('@ankhorage/surface', () => ({
     spacing: {},
     typography: { headings: {}, sizes: {}, weights: {} },
   }),
+}));
+
+await mock.module('@ankhorage/surface/button', () => ({
+  Button: ({ children, disabled }: React.PropsWithChildren<{ readonly disabled?: boolean }>) => (
+    <button disabled={disabled}>{children}</button>
+  ),
+}));
+
+await mock.module('@ankhorage/surface/popover', () => ({
+  Popover: (props: CapturedPopoverProps) => {
+    capturedPopoverProps = props;
+    return (
+      <section>
+        {props.anchor({
+          close: () => props.onOpenChange?.(false),
+          open: props.open ?? false,
+          toggle: () => undefined,
+        })}
+        {props.children}
+      </section>
+    );
+  },
 }));
 
 await mock.module('react-native', () => ({
@@ -116,21 +139,21 @@ test('drives controlled manifest Popover opening and closing through StateAdapte
   const render = () =>
     renderToStaticMarkup(
       <RuntimeRenderer
+        isRoot
         dataBindings={popoverBindings}
         executeCapability={executeCapability}
-        isRoot
         node={popoverNode}
-        onDiagnostics={(nextDiagnostics) => diagnostics.push(...nextDiagnostics)}
-        resolveEventCapability={({ eventName }) =>
-          eventName === 'openChange' ? 'popover.openChange' : undefined
-        }
         registry={{
           Popover,
           Select: ({ searchable }: { readonly searchable?: boolean }) => (
             <output data-searchable={searchable}>Searchable select</output>
           ),
         }}
+        resolveEventCapability={({ eventName }) =>
+          eventName === 'openChange' ? 'popover.openChange' : undefined
+        }
         stateAdapter={stateAdapter}
+        onDiagnostics={(nextDiagnostics) => diagnostics.push(...nextDiagnostics)}
       />,
     );
 

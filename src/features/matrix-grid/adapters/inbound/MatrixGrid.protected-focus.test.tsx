@@ -36,10 +36,10 @@ type MatrixGridComponent = React.ComponentType<{
   readonly cells: readonly MatrixCell[];
   readonly height: number;
   readonly layout: MatrixLayout;
-  readonly protectedCellIds?: readonly string[];
-  readonly renderCell: (cell: MatrixCell) => React.ReactNode;
   readonly testID: string;
   readonly width: number;
+  readonly protectedCellIds?: readonly string[];
+  readonly renderCell: (cell: MatrixCell) => React.ReactNode;
 }>;
 type ZoraProviderComponent = React.ComponentType<{ readonly children: React.ReactNode }>;
 
@@ -135,9 +135,9 @@ test('retains focus when protected terminal cells block all four arrow direction
               height={60}
               layout={layout}
               protectedCellIds={['left', 'right', 'up', 'down']}
+              renderCell={(cell) => <span>{cell.id}</span>}
               testID="terminal-protected-matrix"
               width={60}
-              renderCell={(cell) => <span>{cell.id}</span>}
             />
           </ZoraProvider>,
         ),
@@ -179,9 +179,9 @@ test('skips consecutive protected cells and retains the origin when a direction 
           height={20}
           layout={layout}
           protectedCellIds={protectedCellIds}
+          renderCell={(cell) => <span>{cell.id}</span>}
           testID={testID}
           width={80}
-          renderCell={(cell) => <span>{cell.id}</span>}
         />
       </ZoraProvider>
     );
@@ -245,9 +245,9 @@ test('reconciles roving focus when protected cells change and leaves fully prote
             height={20}
             layout={layout}
             protectedCellIds={protectedCellIds}
+            renderCell={(cell) => <span>{cell.id}</span>}
             testID="dynamic-protected-matrix"
             width={60}
-            renderCell={(cell) => <span>{cell.id}</span>}
           />
         </ZoraProvider>
       );

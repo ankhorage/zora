@@ -8,11 +8,11 @@ test('uses rendered label bounds, retains padding, and releases sizing when disa
     headless: true,
     styleEnabled: true,
     elements: [{ data: { id: 'long-label' } }],
-    style: [{ selector: 'node', style: { width: 30, height: 20, padding: 12 } }],
+    style: [{ selector: 'node', style: { height: 20, padding: 12, width: 30 } }],
   });
   const sized = new Set<string>();
   const node = cy.getElementById('long-label');
-  const bounds = { width: 201.2, height: 18.4 };
+  const bounds = { height: 18.4, width: 201.2 };
   // The headless renderer cannot measure text; supply its public label-bounds result at this boundary.
   node.boundingBox = (options) => {
     expect(options?.includeNodes).toBe(false);
@@ -42,7 +42,7 @@ test('keeps mathematically whole fractional label metrics idempotent while growi
     headless: true,
     styleEnabled: true,
     elements: [{ data: { id: 'fractional-label' } }],
-    style: [{ selector: 'node', style: { width: 30, height: 20 } }],
+    style: [{ selector: 'node', style: { height: 20, width: 30 } }],
   });
   const sized = new Set<string>();
   const node = cy.getElementById('fractional-label');

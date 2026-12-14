@@ -11,9 +11,9 @@ export const skeletonMeta = {
     defaultProps: { height: 16, radius: 'm' },
   },
   props: {
-    width: { type: 'number', category: 'Layout', label: 'Width' },
-    height: { type: 'number', category: 'Layout', label: 'Height', default: 16 },
-    radius: { type: 'radius', category: 'Appearance', label: 'Radius', default: 'm' },
+    width: { category: 'Layout', label: 'Width', type: 'number' },
+    height: { category: 'Layout', default: 16, label: 'Height', type: 'number' },
+    radius: { category: 'Appearance', default: 'm', label: 'Radius', type: 'radius' },
   },
 } as const satisfies ZoraComponentMeta;
 
@@ -25,14 +25,14 @@ export const skeletonTextMeta = {
   allowedChildren: [],
   blueprint: {
     label: 'Skeleton text',
-    defaultProps: { lines: 3, lineHeight: 12, gap: 'xs' },
+    defaultProps: { gap: 'xs', lineHeight: 12, lines: 3 },
   },
   props: {
-    lines: { type: 'number', category: 'Content', label: 'Lines', default: 3 },
-    lineHeight: { type: 'number', category: 'Layout', label: 'Line height', default: 12 },
-    gap: { type: 'spacing', category: 'Spacing', label: 'Gap', default: 'xs' },
-    width: { type: 'number', category: 'Layout', label: 'Width' },
-    lastLineWidth: { type: 'number', category: 'Layout', label: 'Last line width' },
+    lines: { category: 'Content', default: 3, label: 'Lines', type: 'number' },
+    lineHeight: { category: 'Layout', default: 12, label: 'Line height', type: 'number' },
+    gap: { category: 'Spacing', default: 'xs', label: 'Gap', type: 'spacing' },
+    width: { category: 'Layout', label: 'Width', type: 'number' },
+    lastLineWidth: { category: 'Layout', label: 'Last line width', type: 'number' },
   },
 } as const satisfies ZoraComponentMeta;
 
@@ -44,13 +44,13 @@ export const skeletonCardMeta = {
   allowedChildren: [],
   blueprint: {
     label: 'Skeleton card',
-    defaultProps: { media: false, actions: false, lines: 3, compact: false },
+    defaultProps: { actions: false, compact: false, lines: 3, media: false },
   },
   props: {
-    media: { type: 'boolean', category: 'Content', label: 'Media', default: false },
-    actions: { type: 'boolean', category: 'Content', label: 'Actions', default: false },
-    lines: { type: 'number', category: 'Content', label: 'Lines', default: 3 },
-    compact: { type: 'boolean', category: 'Layout', label: 'Compact', default: false },
+    media: { category: 'Content', default: false, label: 'Media', type: 'boolean' },
+    actions: { category: 'Content', default: false, label: 'Actions', type: 'boolean' },
+    lines: { category: 'Content', default: 3, label: 'Lines', type: 'number' },
+    compact: { category: 'Layout', default: false, label: 'Compact', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;
 
@@ -63,19 +63,19 @@ export const skeletonListMeta = {
   blueprint: {
     label: 'Skeleton list',
     defaultProps: {
-      rows: 5,
       avatar: false,
-      media: false,
-      lines: 2,
-      variant: 'divider',
       compact: false,
+      lines: 2,
+      media: false,
+      rows: 5,
+      variant: 'divider',
     },
   },
   props: {
-    rows: { type: 'number', category: 'Content', label: 'Rows', default: 5 },
-    avatar: { type: 'boolean', category: 'Content', label: 'Avatar', default: false },
-    media: { type: 'boolean', category: 'Content', label: 'Media', default: false },
-    lines: { type: 'number', category: 'Content', label: 'Lines', default: 2 },
+    rows: { category: 'Content', default: 5, label: 'Rows', type: 'number' },
+    avatar: { category: 'Content', default: false, label: 'Avatar', type: 'boolean' },
+    media: { category: 'Content', default: false, label: 'Media', type: 'boolean' },
+    lines: { category: 'Content', default: 2, label: 'Lines', type: 'number' },
     variant: {
       type: 'enum',
       category: 'Appearance',
@@ -83,6 +83,6 @@ export const skeletonListMeta = {
       enum: ['divider', 'card'],
       default: 'divider',
     },
-    compact: { type: 'boolean', category: 'Layout', label: 'Compact', default: false },
+    compact: { category: 'Layout', default: false, label: 'Compact', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;

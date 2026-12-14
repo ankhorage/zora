@@ -4,10 +4,10 @@ import type React from 'react';
 export function TimeGridKeyboardProxy({ children, onKeyDown }: TimeGridKeyboardProxyProps) {
   return (
     <div
+      style={{ display: 'flex', flex: 1 }}
       onKeyDown={(event) => {
         if (onKeyDown(event.key)) event.preventDefault();
       }}
-      style={{ display: 'flex', flex: 1 }}
     >
       {children}
     </div>

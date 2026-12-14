@@ -4,8 +4,8 @@
  * payloads and dispatch conventions before extracting a cross-component contract.
  */
 export const GRAPH_VIEW_EVENTS = {
-  ready: 'zora-graph-view-ready',
   layoutComplete: 'zora-graph-view-layout-complete',
+  ready: 'zora-graph-view-ready',
 } as const;
 
 export type GraphViewDomControllerEventName =

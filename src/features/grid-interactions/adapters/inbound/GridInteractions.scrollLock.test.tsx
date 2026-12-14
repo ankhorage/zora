@@ -35,13 +35,15 @@ await mock.module('react-native', () => reactNativeWeb);
 // The layout feature only needs these Surface primitives; the real package would load
 // native-only peers, so DOM-capable react-native-web primitives stand in for them.
 await mock.module('@ankhorage/surface', () => ({
-  Divider: reactNativeWeb.View,
-  Grid: reactNativeWeb.View,
-  ScrollView: reactNativeWeb.ScrollView,
   ThemeScope: ({ children }: { readonly children: React.ReactNode }) => children,
-  View: reactNativeWeb.View,
   useTheme: () => ({}),
 }));
+await mock.module('@ankhorage/surface/divider', () => ({ Divider: reactNativeWeb.View }));
+await mock.module('@ankhorage/surface/grid', () => ({ Grid: reactNativeWeb.View }));
+await mock.module('@ankhorage/surface/scroll-view', () => ({
+  ScrollView: reactNativeWeb.ScrollView,
+}));
+await mock.module('@ankhorage/surface/view', () => ({ View: reactNativeWeb.View }));
 const { ScrollView } = await import('../../../layout/public');
 const { GridInteractions } = await import('./GridInteractions');
 const defaultScrollLockModule = await import('./useGridInteractionScrollLock');
@@ -65,7 +67,7 @@ const viewport = {
 };
 const items = [{ height: 2, id: 'a', width: 3, x: 1, y: 1 }];
 
-type TouchType = 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel';
+type TouchType = 'touchcancel' | 'touchend' | 'touchmove' | 'touchstart';
 interface PageOptions {
   readonly interactionPolicy?: 'passive';
   readonly interactions?: boolean;
@@ -105,10 +107,10 @@ function mountPage(): Page {
         <GridInteractions
           interactionPolicy={interactionPolicy}
           items={items}
-          onIntent={(intent) => intents.push(intent)}
           selectedIds={['a']}
           testID="surface"
           viewport={viewport}
+          onIntent={(intent) => intents.push(intent)}
         >
           <span>slate</span>
         </GridInteractions>

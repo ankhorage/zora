@@ -5,7 +5,7 @@ import type { ReactNativeComponentInstance } from '../../../types/react-native';
 
 /*** Measure one rendered React Native or React Native Web game entity in window coordinates. */
 export function measureGameEntity(
-  element: ReactNativeComponentInstance<typeof View> | null,
+  element: null | ReactNativeComponentInstance<typeof View>,
 ): Promise<GameMeasurementBounds | undefined> {
   if (element === null) return Promise.resolve(undefined);
 

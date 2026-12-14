@@ -8,6 +8,7 @@ import type {
   GraphViewRenderedNode,
 } from '../../../../../types/graph-view';
 import { GRAPH_VIEW_EVENTS } from '../../../constants/events';
+
 import { createGraphPointerDownReader } from './createGraphPointerDownReader';
 import { createGraphRuntime, type GraphRuntime } from './createGraphRuntime';
 import { createGraphViewDomCallbacks } from './createGraphViewDomCallbacks';
@@ -49,13 +50,9 @@ export function GraphView(props: GraphViewInput) {
 
   return (
     <div
-      ref={hostRef}
-      onPointerDown={(event) => {
-        pointerDownReader.write(event.nativeEvent);
-      }}
-      onPointerCancel={pointerDownReader.clear}
       aria-label={resolvedProps.ariaLabel ?? 'Graph'}
       className={resolvedProps.className}
+      ref={hostRef}
       role="application"
       style={{
         height: '100%',
@@ -64,6 +61,10 @@ export function GraphView(props: GraphViewInput) {
         position: 'relative',
         width: '100%',
         ...resolvedProps.style,
+      }}
+      onPointerCancel={pointerDownReader.clear}
+      onPointerDown={(event) => {
+        pointerDownReader.write(event.nativeEvent);
       }}
     >
       <div ref={containerRef} style={{ height: '100%', width: '100%' }} />
@@ -91,7 +92,7 @@ function useGraphViewRuntime(
   hostRef: React.RefObject<HTMLDivElement | null>,
   pointerDownReader: ReturnType<typeof createGraphPointerDownReader>,
 ) {
-  const containerRef = React.useRef<GraphContainer | null>(null);
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
   const runtimeRef = React.useRef<GraphRuntime | null>(null);
   const callbacksRef = useGraphCallbacksRef(props, hostRef);
   const [renderedNodes, setRenderedNodes] = React.useState<readonly GraphViewRenderedNode[]>([]);

@@ -13,19 +13,19 @@ export const GameEntity = withZoraThemeScope(GameEntityInner);
 
 /*** Render the positioned entity inside the inherited ZORA theme scope. */
 function GameEntityInner(props: GameEntityProps) {
-  const elementRef = React.useRef<ReactNativeComponentInstance<typeof View> | null>(null);
+  const elementRef = React.useRef<null | ReactNativeComponentInstance<typeof View>>(null);
   const animatedStyle = useGameEntityAnimatedStyle(props);
   useGameEntityMeasurement(elementRef, props.measurementId);
 
   return (
     <Animated.View
-      ref={elementRef}
       accessibilityLabel={props.accessibilityLabel}
-      testID={props.testID}
       pointerEvents={
         props.interactionPolicy === 'passive' ? 'none' : (props.pointerEvents ?? 'auto')
       }
+      ref={elementRef}
       style={[styles.root, createEntityStaticStyle(props), animatedStyle]}
+      testID={props.testID}
     >
       {props.children}
     </Animated.View>

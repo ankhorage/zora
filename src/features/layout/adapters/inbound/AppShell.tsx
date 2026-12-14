@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { AppShellProps } from '../../../../types/layout';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { View } from './View';
 
 function AppShellInner({

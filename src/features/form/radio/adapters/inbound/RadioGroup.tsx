@@ -1,7 +1,8 @@
-import { Radio } from '@ankhorage/surface';
 import React from 'react';
 import type { Pressable } from 'react-native';
 import { StyleSheet } from 'react-native';
+
+import { Radio } from '@ankhorage/surface/radio';
 
 import type { RadioGroupProps } from '../../../../../types/radio';
 import type { ReactNativeComponentInstance } from '../../../../../types/react-native';
@@ -11,6 +12,7 @@ import { useZoraThemeRecipe } from '../../../../theme/composition/useZoraThemeRe
 import { Text } from '../../../../typography/public';
 import { radioGroupThemeRecipeMeta } from '../../themeRecipeMeta';
 import { resolveRadioGroupThemeRecipe } from '../../utils/resolveRadioGroupThemeRecipe';
+
 import { RadioOptionControl } from './RadioOptionControl';
 
 /*** Present one controlled single-choice group as inline radios or icon radio options. */
@@ -44,7 +46,7 @@ function RadioGroupInner<TValue extends string>({
   };
   const onCardOptionRef = (
     value: TValue,
-    element: ReactNativeComponentInstance<typeof Pressable> | null,
+    element: null | ReactNativeComponentInstance<typeof Pressable>,
   ) => {
     if (element === null) cardOptionRefs.current.delete(value);
     else cardOptionRefs.current.set(value, element);
@@ -59,18 +61,18 @@ function RadioGroupInner<TValue extends string>({
     props.options.slice(index * columns, (index + 1) * columns),
   );
   return (
-    <View testID={props.testID} accessibilityRole="radiogroup">
+    <View accessibilityRole="radiogroup" testID={props.testID}>
       <View gap={recipe.gap}>
         {rows.map((options, index) => (
-          <View key={index} direction="row" gap={recipe.gap}>
+          <View direction="row" gap={recipe.gap} key={index}>
             {options.map((option) => (
               <View key={option.value} style={styles.option}>
                 <RadioGroupItem
                   {...selectedProps}
                   {...recipe}
+                  option={option}
                   onNavigate={onNavigateCardOption}
                   onOptionRef={onCardOptionRef}
-                  option={option}
                 />
               </View>
             ))}
@@ -87,7 +89,7 @@ function RadioGroupInner<TValue extends string>({
 /*** Preserve ordinary radio wrapping independently of the icon-option grid. */
 function RadioGroupInline<TValue extends string>(props: RadioGroupProps<TValue>) {
   return (
-    <View testID={props.testID} accessibilityRole="radiogroup">
+    <View accessibilityRole="radiogroup" testID={props.testID}>
       <View
         direction={props.orientation === 'horizontal' ? 'row' : 'column'}
         gap={props.gap}
@@ -104,12 +106,12 @@ function RadioGroupInline<TValue extends string>(props: RadioGroupProps<TValue>)
 /*** Delegate icon options to their composed radio boundary and ordinary options to Surface Radio. */
 function RadioGroupItem<TValue extends string>(
   props: RadioGroupProps<TValue> & {
+    option: RadioGroupProps<TValue>['options'][number];
     onNavigate?: (currentValue: TValue, direction: -1 | 1) => void;
     onOptionRef?: (
       value: TValue,
-      element: ReactNativeComponentInstance<typeof Pressable> | null,
+      element: null | ReactNativeComponentInstance<typeof Pressable>,
     ) => void;
-    option: RadioGroupProps<TValue>['options'][number];
   },
 ) {
   const { option, value, onValueChange, interactionPolicy, color, size, onNavigate, onOptionRef } =
@@ -128,9 +130,9 @@ function RadioGroupItem<TValue extends string>(
         {...props}
         checked={checked}
         disabled={inactive}
-        readOnly={readOnly}
         invalid={invalid}
         layout={props.contentOrientation ?? 'horizontal'}
+        readOnly={readOnly}
         onNavigate={(direction) => onNavigate?.(option.value, direction)}
         onOptionRef={(element) => onOptionRef?.(option.value, element)}
         onSelect={onSelect}
@@ -140,11 +142,11 @@ function RadioGroupItem<TValue extends string>(
   return (
     <Radio
       checked={checked}
-      disabled={inactive}
-      readOnly={readOnly}
-      invalid={invalid}
-      interactionPolicy={interactionPolicy}
       color={color}
+      disabled={inactive}
+      interactionPolicy={interactionPolicy}
+      invalid={invalid}
+      readOnly={readOnly}
       size={size}
       testID={option.testID}
       onCheckedChange={onSelect}

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { ScrollGestureLock } from '../../../../types/layout';
+
 import { ScrollGestureLockContext } from './ScrollGestureLockContext';
 
 const unlockedScrollGesture: ScrollGestureLock = { acquire: () => () => undefined };

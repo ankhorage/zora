@@ -4,20 +4,16 @@ import { progressRingMeta } from '../../progressMeta';
 
 describe('ProgressRing public contract', () => {
   test('is exported from the component and package entrypoints', async () => {
-    const [componentIndex, rootIndex, readerFreeIndex] = await Promise.all([
+    const [componentIndex, rootIndex] = await Promise.all([
       Bun.file('src/features/progress/public.ts').text(),
       Bun.file('src/index.ts').text(),
-      Bun.file('src/readerFree.ts').text(),
     ]);
 
     expect(componentIndex).toContain(
       "export { ProgressRing } from './adapters/inbound/ProgressRing';",
     );
     expect(componentIndex).toContain('ProgressRingProps');
-    const rootSurface = `${rootIndex}\n${readerFreeIndex}`;
-    expect(rootSurface).toContain("} from './features/progress/public';");
-    expect(rootSurface).toContain('type ProgressProps');
-    expect(rootSurface).toContain('type ProgressRingProps');
+    expect(rootIndex).toContain("export * from './features/progress/public';");
   });
 
   test('exposes native progress semantics and uses canonical normalization and colors', async () => {

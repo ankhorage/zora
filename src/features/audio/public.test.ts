@@ -1,7 +1,9 @@
-import type { MediaAssetReference } from '@ankhorage/contracts';
 import { describe, expect, test } from 'bun:test';
 
+import type { MediaAssetReference } from '@ankhorage/contracts';
+
 import type { AudioManifestProps, AudioProps } from '../../types/audio';
+
 import { audioMeta } from './audioMeta';
 
 describe('Audio public contract', () => {
@@ -15,20 +17,18 @@ describe('Audio public contract', () => {
   });
 
   test('publishes the SDK 57 audio boundary and authoring metadata', async () => {
-    const [packageJson, rootSource, readerFreeSource, publicSource, nativeControllerSource] =
-      await Promise.all([
-        Bun.file('package.json').json() as Promise<{
-          dependencies: Readonly<Record<string, string>>;
-        }>,
-        Bun.file('src/index.ts').text(),
-        Bun.file('src/readerFree.ts').text(),
-        Bun.file('src/features/audio/public.ts').text(),
-        Bun.file('src/features/audio/composition/useAudioController.ts').text(),
-      ]);
+    const [packageJson, rootSource, publicSource, nativeControllerSource] = await Promise.all([
+      Bun.file('package.json').json() as Promise<{
+        dependencies: Readonly<Record<string, string>>;
+      }>,
+      Bun.file('src/index.ts').text(),
+      Bun.file('src/features/audio/public.ts').text(),
+      Bun.file('src/features/audio/composition/useAudioController.ts').text(),
+    ]);
 
     expect(packageJson.dependencies['expo-audio']).toMatch(/^~57\.0\./u);
     expect(packageJson.dependencies['expo-asset']).toMatch(/^~57\./u);
-    expect(`${rootSource}\n${readerFreeSource}`).toContain("from './features/audio/public'");
+    expect(rootSource).toContain("export * from './features/audio/public';");
     expect(publicSource).toContain('export { Audio }');
     expect(nativeControllerSource).toContain("from 'expo-audio'");
     expect(audioMeta.props.source).toMatchObject({ type: 'media', mediaKinds: ['audio'] });

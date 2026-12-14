@@ -1,4 +1,4 @@
-import { Tabs as SurfaceTabs } from '@ankhorage/surface';
+import { Tabs as SurfaceTabs } from '@ankhorage/surface/tabs';
 
 import type { TabsProps } from '../../../../types/tabs';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

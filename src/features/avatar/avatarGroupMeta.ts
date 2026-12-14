@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { avatarMeta } from './avatarMeta';
 
 export const avatarGroupMeta = {
@@ -12,13 +13,13 @@ export const avatarGroupMeta = {
       type: 'array',
       category: 'Content',
       itemSchema: [
-        { key: 'id', schema: { type: 'string', category: 'Identity' } },
+        { key: 'id', schema: { category: 'Identity', type: 'string' } },
         ...Object.entries(avatarMeta.props)
           .filter(([key]) => key !== 'size' && key !== 'shape')
           .map(([key, schema]) => ({ key, schema })),
       ],
     },
-    max: { type: 'number', category: 'Layout' },
+    max: { category: 'Layout', type: 'number' },
     size: avatarMeta.props.size,
     shape: avatarMeta.props.shape,
   },

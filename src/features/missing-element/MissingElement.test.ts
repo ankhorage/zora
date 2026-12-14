@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { cardMeta } from '../card/cardMeta';
 import { emptyStateMeta } from '../empty-state/emptyStateMeta';
+
 import { missingElementMeta } from './missingElementMeta';
 
 describe('MissingElement draft contract', () => {

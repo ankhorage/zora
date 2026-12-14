@@ -1,6 +1,8 @@
 import { SCREEN_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+import { SAFE_AREA_EDGES } from './constants';
+
 export const screenMeta = {
   name: 'Screen',
   category: 'layout',
@@ -18,10 +20,17 @@ export const screenMeta = {
       default: 'default',
     },
     scroll: {
-      type: 'boolean',
       category: 'Layout',
-      label: 'Scroll',
       default: true,
+      label: 'Scroll',
+      type: 'boolean',
+    },
+    safeArea: {
+      type: 'array',
+      category: 'Layout',
+      label: 'Safe area edges',
+      enum: SAFE_AREA_EDGES,
+      default: SAFE_AREA_EDGES,
     },
   },
 } as const satisfies ZoraComponentMeta;

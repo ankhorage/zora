@@ -1,5 +1,6 @@
-import { ListItem as SurfaceListItem } from '@ankhorage/surface';
 import React from 'react';
+
+import { ListItem as SurfaceListItem } from '@ankhorage/surface/list-item';
 
 import type { ListItemProps, ListItemVariant } from '../../../../types/list';
 import { View } from '../../../layout/public';
@@ -47,10 +48,10 @@ function ListItemInner({
         disabled={disabled}
         interactionPolicy={interactionPolicy}
         leading={leading}
-        onPress={action ? undefined : onPress}
         selected={selected}
         testID={testID}
         trailing={trailingContent}
+        onPress={action ? undefined : onPress}
       >
         <View gap="xxs">
           <Text

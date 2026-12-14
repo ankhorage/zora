@@ -1,5 +1,6 @@
-import type { ButtonIconSpec } from '@ankhorage/surface';
 import type React from 'react';
+
+import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ButtonProps, ZoraButtonLabel } from './button';
@@ -11,27 +12,27 @@ export type AuthScreenMode = 'signIn' | 'signUp';
 
 export interface AuthScreenProps extends ZoraBaseProps {
   authMode: AuthScreenMode;
-  title?: React.ReactNode;
   description?: React.ReactNode;
-  info?: React.ReactNode;
-  error?: React.ReactNode;
-  loading?: boolean;
   disabled?: boolean;
-  identifiers?: readonly AuthIdentifierKind[];
+  error?: React.ReactNode;
   identifierLabel?: React.ReactNode;
-  signUpFields?: readonly SignUpFormField[];
+  identifiers?: readonly AuthIdentifierKind[];
+  info?: React.ReactNode;
+  loading?: boolean;
   oauthProviders?: readonly OAuthProviderItem[];
   oauthSeparatorLabel?: React.ReactNode;
-  onModeChange?: (mode: AuthScreenMode) => void | Promise<void>;
-  onOAuthProviderPress?: (providerId: string) => void | Promise<void>;
-  onSignInSubmit?: (values: SignInFormValues) => void | Promise<void>;
-  onSignUpSubmit?: (values: SignUpFormValues) => void | Promise<void>;
+  signUpFields?: readonly SignUpFormField[];
+  title?: React.ReactNode;
+  onModeChange?: (mode: AuthScreenMode) => Promise<void> | void;
+  onOAuthProviderPress?: (providerId: string) => Promise<void> | void;
+  onSignInSubmit?: (values: SignInFormValues) => Promise<void> | void;
+  onSignUpSubmit?: (values: SignUpFormValues) => Promise<void> | void;
 }
 
 export interface AuthFormBaseProps extends ZoraBaseProps {
-  loading?: boolean;
   disabled?: boolean;
   error?: React.ReactNode;
+  loading?: boolean;
   submitLabel?: ZoraButtonLabel;
 }
 
@@ -42,14 +43,14 @@ export interface SignInFormValues {
 }
 
 export interface SignInFormProps extends AuthFormBaseProps {
-  identifiers?: readonly AuthIdentifierKind[];
-  identifierLabel?: React.ReactNode;
-  secretLabel?: React.ReactNode;
   forgotPasswordLabel?: ZoraButtonLabel;
+  identifierLabel?: React.ReactNode;
+  identifiers?: readonly AuthIdentifierKind[];
+  secretLabel?: React.ReactNode;
   signUpLabel?: ZoraButtonLabel;
-  onSubmit?: (values: SignInFormValues) => void | Promise<void>;
-  onForgotPassword?: () => void | Promise<void>;
-  onSignUp?: () => void | Promise<void>;
+  onForgotPassword?: () => Promise<void> | void;
+  onSignUp?: () => Promise<void> | void;
+  onSubmit?: (values: SignInFormValues) => Promise<void> | void;
 }
 
 export type SignUpFormValues = FormValues;
@@ -58,8 +59,8 @@ export type SignUpFormField = FormFieldConfig;
 export interface SignUpFormProps extends AuthFormBaseProps {
   fields?: readonly SignUpFormField[];
   signInLabel?: ZoraButtonLabel;
-  onSubmit?: (values: SignUpFormValues) => void | Promise<void>;
-  onSignIn?: () => void | Promise<void>;
+  onSignIn?: () => Promise<void> | void;
+  onSubmit?: (values: SignUpFormValues) => Promise<void> | void;
 }
 
 export interface ForgotPasswordFormValues {
@@ -68,11 +69,11 @@ export interface ForgotPasswordFormValues {
 }
 
 export interface ForgotPasswordFormProps extends AuthFormBaseProps {
-  identifiers?: readonly AuthIdentifierKind[];
   identifierLabel?: React.ReactNode;
+  identifiers?: readonly AuthIdentifierKind[];
   signInLabel?: ZoraButtonLabel;
-  onSubmit?: (values: ForgotPasswordFormValues) => void | Promise<void>;
-  onSignIn?: () => void | Promise<void>;
+  onSignIn?: () => Promise<void> | void;
+  onSubmit?: (values: ForgotPasswordFormValues) => Promise<void> | void;
 }
 
 export interface OtpFormValues {
@@ -82,46 +83,46 @@ export interface OtpFormValues {
 export interface OtpFormProps extends AuthFormBaseProps {
   length?: number;
   otpLabel?: React.ReactNode;
-  resendLabel?: ZoraButtonLabel;
   resendDisabled?: boolean;
+  resendLabel?: ZoraButtonLabel;
   resendLoading?: boolean;
-  onSubmit?: (values: OtpFormValues) => void | Promise<void>;
-  onResend?: () => void | Promise<void>;
+  onResend?: () => Promise<void> | void;
+  onSubmit?: (values: OtpFormValues) => Promise<void> | void;
 }
 
 export type OAuthProviderIconSpec = ButtonIconSpec;
 
 export interface OAuthProviderItem {
   id: string;
-  label?: ZoraButtonLabel;
-  icon?: OAuthProviderIconSpec;
   disabled?: boolean;
+  icon?: OAuthProviderIconSpec;
+  label?: ZoraButtonLabel;
   loading?: boolean;
 }
 
 export interface OAuthProviderButtonProps extends ZoraBaseProps {
   providerId: string;
-  label?: ZoraButtonLabel;
-  icon?: OAuthProviderIconSpec;
+  color?: ButtonProps['color'];
   disabled?: boolean;
-  loading?: boolean;
   fullWidth?: boolean;
+  icon?: OAuthProviderIconSpec;
+  label?: ZoraButtonLabel;
+  loading?: boolean;
   size?: ButtonProps['size'];
   variant?: ButtonProps['variant'];
-  color?: ButtonProps['color'];
-  onPress?: (providerId: string) => void | Promise<void>;
+  onPress?: (providerId: string) => Promise<void> | void;
 }
 
-export type OAuthProviderListLayout = 'stack' | 'inline';
+export type OAuthProviderListLayout = 'inline' | 'stack';
 
 export interface OAuthProviderListProps extends ZoraBaseProps {
   providers: readonly OAuthProviderItem[];
+  color?: ButtonProps['color'];
   disabled?: boolean;
-  loading?: boolean;
   fullWidth?: boolean;
   layout?: OAuthProviderListLayout;
+  loading?: boolean;
   size?: ButtonProps['size'];
   variant?: ButtonProps['variant'];
-  color?: ButtonProps['color'];
-  onProviderPress?: (providerId: string) => void | Promise<void>;
+  onProviderPress?: (providerId: string) => Promise<void> | void;
 }

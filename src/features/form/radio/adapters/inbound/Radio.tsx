@@ -1,5 +1,6 @@
-import { Radio as SurfaceRadio } from '@ankhorage/surface';
 import React from 'react';
+
+import { Radio as SurfaceRadio } from '@ankhorage/surface/radio';
 
 import type { RadioProps } from '../../../../../types/radio';
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';

@@ -4,6 +4,7 @@ import { Circle, Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { View } from '../layout/public';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
 import { Text } from '../typography/public';
+
 import { ColorHorizontalPointerProxy } from './ColorHorizontalPointerProxy';
 import { resolveOklchColor } from './utils/resolveOklchColor';
 
@@ -35,13 +36,13 @@ export function ColorSpectrumSlider({
         <Text variant="label">{label}</Text>
         <Text variant="label">{`${Math.round(hue)}°`}</Text>
       </View>
-      <ColorHorizontalPointerProxy disabled={disabled} onChange={changeAt} width={SPECTRUM_WIDTH}>
+      <ColorHorizontalPointerProxy disabled={disabled} width={SPECTRUM_WIDTH} onChange={changeAt}>
         <Svg
           accessibilityLabel={`${label} spectrum`}
           height={36}
-          onLayout={(event) => setTrackWidth(Math.max(1, event.nativeEvent.layout.width))}
           viewBox={`0 0 ${SPECTRUM_WIDTH} 36`}
           width="100%"
+          onLayout={(event) => setTrackWidth(Math.max(1, event.nativeEvent.layout.width))}
         >
           <Defs>
             <LinearGradient id={gradientId} x1="0" x2="1" y1="0" y2="0">
@@ -66,11 +67,11 @@ export function ColorSpectrumSlider({
           <Rect
             fill="transparent"
             height={36}
+            width={SPECTRUM_WIDTH}
             onResponderGrant={(event) => changeAt(event.nativeEvent.locationX)}
             onResponderMove={(event) => changeAt(event.nativeEvent.locationX)}
             onResponderRelease={(event) => changeAt(event.nativeEvent.locationX)}
             onStartShouldSetResponder={() => !disabled}
-            width={SPECTRUM_WIDTH}
           />
         </Svg>
       </ColorHorizontalPointerProxy>

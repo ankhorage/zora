@@ -1,5 +1,6 @@
-import { Card as SurfaceCard } from '@ankhorage/surface';
 import React from 'react';
+
+import { Card as SurfaceCard } from '@ankhorage/surface/card';
 
 import type { CardProps } from '../../../../types/card';
 import { View } from '../../../layout/public';
@@ -47,10 +48,10 @@ function CardInner({
   return (
     <SurfaceCard
       {...props}
-      onPress={isInteractive && !passive ? onPress : undefined}
       p={recipe.padding}
       radius={recipe.radius}
       variant={resolveCardVariant(recipe.tone)}
+      onPress={isInteractive && !passive ? onPress : undefined}
     >
       <View gap={gap}>
         {hasHeader ? (

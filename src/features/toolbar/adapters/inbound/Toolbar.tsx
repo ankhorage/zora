@@ -28,8 +28,8 @@ function ToolbarInner({
     <Card
       compact={compact}
       interactionPolicy={interactionPolicy}
-      tone={floating ? 'default' : 'subtle'}
       testID={testID}
+      tone={floating ? 'default' : 'subtle'}
     >
       <View
         align={horizontal ? 'center' : 'flex-start'}

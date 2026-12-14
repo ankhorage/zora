@@ -4,11 +4,11 @@ import type React from 'react';
 export function MatrixGridKeyboardProxy({ children, onKeyDown }: MatrixGridKeyboardProxyProps) {
   return (
     <div
+      style={{ display: 'flex', flex: 1 }}
       onKeyDownCapture={(event) => {
         if (isNestedInteractiveElement(event.target, event.currentTarget)) return;
         if (onKeyDown(event)) event.preventDefault();
       }}
-      style={{ display: 'flex', flex: 1 }}
     >
       {children}
     </div>

@@ -1,5 +1,6 @@
-import type { CheckboxProps as SurfaceCheckboxProps } from '@ankhorage/surface';
 import type React from 'react';
+
+import type { CheckboxProps as SurfaceCheckboxProps } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 
@@ -7,8 +8,8 @@ export interface CheckboxProps
   extends ZoraBaseProps, Omit<SurfaceCheckboxProps, 'mode' | 'themeId'> {}
 
 export interface CheckboxGroupOption<TValue extends string> {
-  value: TValue;
   label: React.ReactNode;
+  value: TValue;
   description?: React.ReactNode;
   disabled?: boolean;
   testID?: string;
@@ -19,11 +20,11 @@ export interface CheckboxGroupProps<TValue extends string>
     ZoraBaseProps,
     Pick<
       Omit<SurfaceCheckboxProps, 'mode' | 'themeId'>,
-      'color' | 'size' | 'invalid' | 'readOnly' | 'disabled'
+      'color' | 'disabled' | 'invalid' | 'readOnly' | 'size'
     > {
-  value: readonly TValue[];
-  onValueChange: (value: TValue[]) => void;
   options: readonly CheckboxGroupOption<TValue>[];
+  value: readonly TValue[];
+  gap?: 'l' | 'm' | 's' | 'xs';
   orientation?: 'horizontal' | 'vertical';
-  gap?: 'xs' | 's' | 'm' | 'l';
+  onValueChange: (value: TValue[]) => void;
 }

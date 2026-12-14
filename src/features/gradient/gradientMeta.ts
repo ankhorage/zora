@@ -12,15 +12,15 @@ export const gradientMeta = {
   },
   props: {
     colors: {
-      type: 'array',
       category: 'Style',
       label: 'Colors',
+      type: 'array',
     },
-    locations: { type: 'array', category: 'Style', label: 'Locations' },
-    width: { type: 'number', category: 'Layout', label: 'Width' },
-    height: { type: 'number', category: 'Layout', label: 'Height' },
-    minHeight: { type: 'number', category: 'Layout', label: 'Minimum height' },
-    radius: { type: 'radius', category: 'Style', label: 'Corner radius' },
-    p: { type: 'spacing', category: 'Layout', label: 'Padding' },
+    locations: { category: 'Style', label: 'Locations', type: 'array' },
+    width: { category: 'Layout', label: 'Width', type: 'number' },
+    height: { category: 'Layout', label: 'Height', type: 'number' },
+    minHeight: { category: 'Layout', label: 'Minimum height', type: 'number' },
+    radius: { category: 'Style', label: 'Corner radius', type: 'radius' },
+    p: { category: 'Layout', label: 'Padding', type: 'spacing' },
   },
 } as const satisfies ZoraComponentMeta;

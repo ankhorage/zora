@@ -7,8 +7,8 @@ const gradient = { type: 'gradient', colors: ['#111111', '#222222'] } as const;
 describe('resolveBackgroundLayers', () => {
   test('keeps valid layers in order and passes undefined through', () => {
     const layers = [
-      { type: 'color', color: '#fff' },
-      { type: 'image', source: 'https://example.test/a.png' },
+      { color: '#fff', type: 'color' },
+      { source: 'https://example.test/a.png', type: 'image' },
       { ...gradient, locations: [0, 1], start: { x: 0, y: 0 }, end: { x: 1, y: 1 } },
     ] as const;
 
@@ -29,7 +29,7 @@ describe('resolveBackgroundLayers', () => {
     ['a color layer without color', { type: 'color' }],
     ['an image layer without source', { type: 'image' }],
   ])('drops a layer with %s and keeps valid siblings', (_name, layer) => {
-    const valid = { type: 'color', color: '#fff' } as const;
+    const valid = { color: '#fff', type: 'color' } as const;
 
     expect(resolveBackgroundLayers([layer, valid] as never)).toEqual([valid]);
   });

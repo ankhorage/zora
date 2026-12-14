@@ -1,10 +1,11 @@
+import type React from 'react';
+
 import type {
   ReaderDocumentFormat,
   ReaderErrorEvent,
   ReaderLocationChangeEvent,
   ReaderStatus,
 } from '@ankhorage/reader';
-import type React from 'react';
 
 export type {
   ReaderDocumentFormat,
@@ -17,51 +18,51 @@ export type {
 
 import type { ZoraBaseProps } from './base';
 
-export type ReaderColorScheme = 'system' | 'light' | 'dark' | 'sepia';
+export type ReaderColorScheme = 'dark' | 'light' | 'sepia' | 'system';
 
 export type ReaderLineHeight = 'compact' | 'normal' | 'relaxed';
 
-export type ReaderResolvedSource = string | number | { readonly uri: string };
+export type ReaderResolvedSource = number | string | { readonly uri: string };
 
 export interface ReaderExternalLinkEvent {
   url: string;
 }
 
 export interface ReaderProps extends ZoraBaseProps {
-  source?: ReaderResolvedSource | null;
   format: ReaderDocumentFormat;
+  appearanceLabel?: string;
+  canGoNext?: boolean;
+  canGoPrevious?: boolean;
+  chapterLabel?: string;
+  contentsLabel?: string;
+  errorTitle?: string;
+  fontScale?: number;
+  footerActions?: React.ReactNode;
+  headerActions?: React.ReactNode;
+  highlighted?: boolean;
+  highlightLabel?: string;
+  lineHeight?: ReaderLineHeight;
+  loadingLabel?: string;
   location?: string;
-  status?: ReaderStatus;
+  nextPageLabel?: string;
   page?: number;
   pageCount?: number;
-  progress?: number;
-  canGoPrevious?: boolean;
-  canGoNext?: boolean;
-  title?: string;
-  subtitle?: string;
-  chapterLabel?: string;
   pageLabel?: string;
   previousPageLabel?: string;
-  nextPageLabel?: string;
-  contentsLabel?: string;
-  appearanceLabel?: string;
-  highlightLabel?: string;
-  loadingLabel?: string;
-  errorTitle?: string;
-  unavailableTitle?: string;
-  showChrome?: boolean;
+  progress?: number;
   readerColorScheme?: ReaderColorScheme;
-  fontScale?: number;
-  lineHeight?: ReaderLineHeight;
-  highlighted?: boolean;
-  headerActions?: React.ReactNode;
-  footerActions?: React.ReactNode;
-  onPreviousPage?: () => void | Promise<void>;
-  onNextPage?: () => void | Promise<void>;
-  onLocationChange?: (event: ReaderLocationChangeEvent) => void | Promise<void>;
-  onOpenContents?: () => void | Promise<void>;
-  onOpenAppearance?: () => void | Promise<void>;
-  onToggleHighlight?: () => void | Promise<void>;
-  onOpenExternalLink?: (event: ReaderExternalLinkEvent) => void | Promise<void>;
-  onReaderError?: (event: ReaderErrorEvent) => void | Promise<void>;
+  showChrome?: boolean;
+  source?: null | ReaderResolvedSource;
+  status?: ReaderStatus;
+  subtitle?: string;
+  title?: string;
+  unavailableTitle?: string;
+  onLocationChange?: (event: ReaderLocationChangeEvent) => Promise<void> | void;
+  onNextPage?: () => Promise<void> | void;
+  onOpenAppearance?: () => Promise<void> | void;
+  onOpenContents?: () => Promise<void> | void;
+  onOpenExternalLink?: (event: ReaderExternalLinkEvent) => Promise<void> | void;
+  onPreviousPage?: () => Promise<void> | void;
+  onReaderError?: (event: ReaderErrorEvent) => Promise<void> | void;
+  onToggleHighlight?: () => Promise<void> | void;
 }

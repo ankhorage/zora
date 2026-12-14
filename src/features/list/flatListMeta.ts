@@ -1,5 +1,6 @@
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { LIST_VIRTUALIZATION_DEFAULTS } from './constants/virtualization';
 
 export const flatListMeta = {
@@ -24,17 +25,17 @@ export const flatListMeta = {
     },
   },
   props: {
-    horizontal: { type: 'boolean', category: 'Layout' },
-    refreshing: { type: 'boolean', category: 'State' },
-    initialNumToRender: { type: 'number', category: 'Virtualization' },
-    maxToRenderPerBatch: { type: 'number', category: 'Virtualization' },
-    windowSize: { type: 'number', category: 'Virtualization' },
-    onEndReachedThreshold: { type: 'number', category: 'Behavior' },
-    showsScrollIndicator: { type: 'boolean', category: 'Style' },
-    bounces: { type: 'boolean', category: 'Behavior' },
-    showSeparators: { type: 'boolean', category: 'Style' },
-    headerText: { type: 'string', category: 'Content' },
-    footerText: { type: 'string', category: 'Content' },
-    emptyText: { type: 'string', category: 'Content' },
+    horizontal: { category: 'Layout', type: 'boolean' },
+    refreshing: { category: 'State', type: 'boolean' },
+    initialNumToRender: { category: 'Virtualization', type: 'number' },
+    maxToRenderPerBatch: { category: 'Virtualization', type: 'number' },
+    windowSize: { category: 'Virtualization', type: 'number' },
+    onEndReachedThreshold: { category: 'Behavior', type: 'number' },
+    showsScrollIndicator: { category: 'Style', type: 'boolean' },
+    bounces: { category: 'Behavior', type: 'boolean' },
+    showSeparators: { category: 'Style', type: 'boolean' },
+    headerText: { category: 'Content', type: 'string' },
+    footerText: { category: 'Content', type: 'string' },
+    emptyText: { category: 'Content', type: 'string' },
   },
 } as const satisfies ZoraComponentMeta;

@@ -15,24 +15,24 @@ export const calendarMeta = {
     dateChange: {
       label: 'Date change',
       eventType: 'calendar.dateChange',
-      payloadFields: [{ path: 'date', type: 'string', label: 'Date' }],
+      payloadFields: [{ label: 'Date', path: 'date', type: 'string' }],
     },
     viewChange: {
       label: 'View change',
       eventType: 'calendar.viewChange',
-      payloadFields: [{ path: 'view', type: 'string', label: 'View' }],
+      payloadFields: [{ label: 'View', path: 'view', type: 'string' }],
     },
     eventActivate: {
       label: 'Activate event',
       eventType: 'calendar.eventActivate',
-      payloadFields: [{ path: 'eventId', type: 'string', label: 'Event ID' }],
+      payloadFields: [{ label: 'Event ID', path: 'eventId', type: 'string' }],
     },
   },
   bindings: {
     props: {
       displayedDate: { value: { type: 'string' }, acceptsFallback: true, acceptsTransforms: true },
       events: {
-        value: { type: 'array', itemType: 'object' },
+        value: { itemType: 'object', type: 'array' },
         acceptsFallback: true,
         acceptsTransforms: true,
       },
@@ -40,13 +40,13 @@ export const calendarMeta = {
     },
   },
   props: {
-    displayedDate: { type: 'string', category: 'State', label: 'Displayed date' },
-    defaultDisplayedDate: { type: 'string', category: 'State', label: 'Initial displayed date' },
+    displayedDate: { category: 'State', label: 'Displayed date', type: 'string' },
+    defaultDisplayedDate: { category: 'State', label: 'Initial displayed date', type: 'string' },
     view: { type: 'enum', category: 'State', enum: ['agenda', 'day', 'week', 'month'] },
-    timeZone: { type: 'string', category: 'State', label: 'Timezone' },
-    events: { type: 'array', category: 'Data', label: 'Events' },
-    locale: { type: 'string', category: 'Content', label: 'Locale' },
-    weekStartsOn: { type: 'number', category: 'Layout', label: 'Week starts on' },
+    timeZone: { category: 'State', label: 'Timezone', type: 'string' },
+    events: { category: 'Data', label: 'Events', type: 'array' },
+    locale: { category: 'Content', label: 'Locale', type: 'string' },
+    weekStartsOn: { category: 'Layout', label: 'Week starts on', type: 'number' },
     density: { type: 'enum', category: 'Layout', enum: ['regular', 'compact'] },
   },
 } as const satisfies ZoraComponentMeta;

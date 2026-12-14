@@ -10,29 +10,29 @@ export const scanOverlayMeta = {
   blueprint: {
     label: 'Scan overlay',
     defaultProps: {
-      title: 'Align the barcode',
-      description: 'Hold the barcode inside the frame. Scanning starts automatically.',
       cornerLabel: 'SCAN',
+      description: 'Hold the barcode inside the frame. Scanning starts automatically.',
+      title: 'Align the barcode',
     },
   },
   props: {
     title: {
-      type: 'string',
       category: 'Content',
-      label: 'Title',
       default: 'Align the barcode',
+      label: 'Title',
+      type: 'string',
     },
     description: {
-      type: 'string',
       category: 'Content',
-      label: 'Description',
       default: 'Hold the barcode inside the frame. Scanning starts automatically.',
+      label: 'Description',
+      type: 'string',
     },
     cornerLabel: {
-      type: 'string',
       category: 'Content',
-      label: 'Corner label',
       default: 'SCAN',
+      label: 'Corner label',
+      type: 'string',
     },
   },
 } as const satisfies ZoraComponentMeta;
@@ -49,9 +49,9 @@ export const cameraPermissionViewMeta = {
   blueprint: {
     label: 'Camera permission',
     defaultProps: {
-      status: 'unknown',
-      requestLabel: 'Allow camera access',
       manualEntryLabel: 'Enter barcode manually',
+      requestLabel: 'Allow camera access',
+      status: 'unknown',
     },
   },
   props: {
@@ -63,42 +63,42 @@ export const cameraPermissionViewMeta = {
       default: 'unknown',
     },
     title: {
-      type: 'string',
       category: 'Content',
       label: 'Title',
+      type: 'string',
     },
     description: {
-      type: 'string',
       category: 'Content',
       label: 'Description',
+      type: 'string',
     },
     requestLabel: {
-      type: 'string',
       category: 'Content',
-      label: 'Request label',
       default: 'Allow camera access',
+      label: 'Request label',
+      type: 'string',
     },
     deniedLabel: {
-      type: 'string',
       category: 'Content',
-      label: 'Denied label',
       default: 'Open settings',
+      label: 'Denied label',
+      type: 'string',
     },
     manualEntryLabel: {
-      type: 'string',
       category: 'Content',
-      label: 'Manual entry label',
       default: 'Enter barcode manually',
+      label: 'Manual entry label',
+      type: 'string',
     },
     onRequestPermission: {
-      type: 'action',
       category: 'Events',
       label: 'Request permission action',
+      type: 'action',
     },
     onManualEntry: {
-      type: 'action',
       category: 'Events',
       label: 'Manual entry action',
+      type: 'action',
     },
   },
 } as const satisfies ZoraComponentMeta;
@@ -117,9 +117,9 @@ export const barcodeScannerViewMeta = {
   blueprint: {
     label: 'Barcode scanner',
     defaultProps: {
+      description: 'Point the camera at a barcode to continue.',
       permissionStatus: 'unknown',
       title: 'Scan barcode',
-      description: 'Point the camera at a barcode to continue.',
     },
   },
   slots: {
@@ -141,46 +141,46 @@ export const barcodeScannerViewMeta = {
       default: 'unknown',
     },
     title: {
-      type: 'string',
       category: 'Content',
-      label: 'Title',
       default: 'Scan barcode',
+      label: 'Title',
+      type: 'string',
     },
     description: {
-      type: 'string',
       category: 'Content',
-      label: 'Description',
       default: 'Point the camera at a barcode to continue.',
+      label: 'Description',
+      type: 'string',
     },
     overlayTitle: {
-      type: 'string',
       category: 'Content',
       label: 'Overlay title',
+      type: 'string',
     },
     overlayDescription: {
-      type: 'string',
       category: 'Content',
       label: 'Overlay description',
+      type: 'string',
     },
     requestPermissionLabel: {
-      type: 'string',
       category: 'Content',
       label: 'Request permission label',
+      type: 'string',
     },
     manualEntryLabel: {
-      type: 'string',
       category: 'Content',
       label: 'Manual entry label',
+      type: 'string',
     },
     onRequestPermission: {
-      type: 'action',
       category: 'Events',
       label: 'Request permission action',
+      type: 'action',
     },
     onManualEntry: {
-      type: 'action',
       category: 'Events',
       label: 'Manual entry action',
+      type: 'action',
     },
   },
 } as const satisfies ZoraComponentMeta;

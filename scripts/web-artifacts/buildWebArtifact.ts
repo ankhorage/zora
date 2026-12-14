@@ -4,11 +4,12 @@ import { dirname, join, relative, resolve, sep } from 'node:path';
 import { toPortablePath } from '@ankhorage/utility/node/path';
 import * as ts from 'typescript';
 
-import { createWebBuildPlugins, rewriteSurfaceWebSpecifiers } from './createWebBuildPlugins';
+import { createWebBuildPlugins } from './createWebBuildPlugins';
 import { getDeclarationModuleSpecifier } from '../utils/getDeclarationModuleSpecifier';
 import type { WebArtifactManifestEntry, WebArtifactTarget } from './types';
 
 const WEB_RUNTIME_EXTERNALS = new Set([
+  '@ankhorage/maps',
   '@ankhorage/runtime',
   'react-native-enriched-html',
   'react-native-web',
@@ -270,8 +271,8 @@ function isAllowedRuntimeImport(specifier: string): boolean {
     specifier.startsWith('react/') ||
     specifier === 'react-dom' ||
     specifier.startsWith('react-dom/') ||
-    specifier === '@ankhorage/surface/web' ||
-    specifier === '@ankhorage/surface/authoring-controls' ||
+    specifier === '@ankhorage/surface' ||
+    specifier.startsWith('@ankhorage/surface/') ||
     WEB_RUNTIME_EXTERNALS.has(specifier)
   );
 }
@@ -394,9 +395,8 @@ class DeclarationDependencies {
       (current, [from, to]) => replaceDeclarationSpecifierIfPresent(current, from, to),
       surface,
     );
-    const webBoundary = rewriteSurfaceWebSpecifiers(rewritten);
-    assertStandaloneDeclaration(webBoundary, sourcePath, [...localReplacements.values()]);
-    return webBoundary;
+    assertStandaloneDeclaration(rewritten, sourcePath, [...localReplacements.values()]);
+    return rewritten;
   }
 
   /*** Assign and write the local declaration module needed by one relative import. */

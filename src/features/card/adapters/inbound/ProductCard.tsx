@@ -41,17 +41,17 @@ function ProductCardInner({
 
   return (
     <Card
-      onPress={isInteractive ? onPress : undefined}
       interactionPolicy={interactionPolicy}
+      onPress={isInteractive ? onPress : undefined}
       {...rest}
     >
       <View gap="m">
         {imageUrl ? (
           <Image
             accessibilityLabel={imageAlt ?? title}
-            source={{ uri: imageUrl }}
             aspectRatio={1}
             radius="m"
+            source={{ uri: imageUrl }}
           />
         ) : null}
 
@@ -59,13 +59,13 @@ function ProductCardInner({
           {hasHeaderInfo ? (
             <View gap="xxs">
               {eyebrow ? (
-                <Text variant="caption" weight="semiBold" emphasis="muted">
+                <Text emphasis="muted" variant="caption" weight="semiBold">
                   {eyebrow}
                 </Text>
               ) : null}
               <Heading level={4}>{title}</Heading>
               {subtitle ? (
-                <Text variant="bodySmall" emphasis="muted">
+                <Text emphasis="muted" variant="bodySmall">
                   {subtitle}
                 </Text>
               ) : null}
@@ -94,8 +94,8 @@ function ProductCardInner({
           <View gap="xs">
             <Divider />
             {meta.map((item, index) => (
-              <View direction="row" key={`${item.label}-${index}`} justify="space-between">
-                <Text variant="bodySmall" emphasis="muted">
+              <View direction="row" justify="space-between" key={`${item.label}-${index}`}>
+                <Text emphasis="muted" variant="bodySmall">
                   {item.label}
                 </Text>
                 <Text variant="bodySmall" weight="semiBold">
@@ -113,20 +113,20 @@ function ProductCardInner({
               {secondaryActionLabel ? (
                 <Button
                   interactionPolicy={interactionPolicy}
+                  size="s"
                   variant="ghost"
                   onPress={onSecondaryAction}
-                  size="s"
                 >
                   {secondaryActionLabel}
                 </Button>
               ) : null}
               {primaryActionLabel ? (
                 <Button
+                  flex={1}
                   interactionPolicy={interactionPolicy}
+                  size="s"
                   variant="solid"
                   onPress={onPrimaryAction}
-                  size="s"
-                  flex={1}
                 >
                   {primaryActionLabel}
                 </Button>

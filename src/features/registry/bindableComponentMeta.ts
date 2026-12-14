@@ -5,8 +5,9 @@ import {
   DATA_TABLE_ACTIVE_ROW_ID_BINDING,
   DATA_TABLE_SELECTION_EVENTS,
 } from '../../constants/dataTable';
+import { createSelectBindingMeta } from '../form/select/createSelectBindingMeta';
 import { imageMeta } from '../image/imageMeta';
-import { readerMeta } from '../reader/meta';
+import { READER_LOCATION_CHANGE_FIELDS, readerMeta } from '../reader/meta';
 
 export const ZORA_BINDABLE_COMPONENT_META = {
   Text: {
@@ -29,9 +30,9 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     props: {
       inverted: INVERTED_POLARITY_PROP,
       text: {
-        type: 'string',
         category: 'Content',
         label: 'Text',
+        type: 'string',
       },
     },
   },
@@ -55,9 +56,9 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     props: {
       inverted: INVERTED_POLARITY_PROP,
       text: {
-        type: 'string',
         category: 'Content',
         label: 'Text',
+        type: 'string',
       },
     },
   },
@@ -106,14 +107,14 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     props: {
       inverted: INVERTED_POLARITY_PROP,
       children: {
-        type: 'string',
         category: 'Content',
         label: 'Label',
+        type: 'string',
       },
       disabled: {
-        type: 'boolean',
         category: 'State',
         label: 'Disabled',
+        type: 'boolean',
       },
     },
   },
@@ -128,10 +129,10 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           value: {
             type: 'imageAsset',
             fields: [
-              { path: 'uri', type: 'string', label: 'URI' },
-              { path: 'width', type: 'number', label: 'Width' },
-              { path: 'height', type: 'number', label: 'Height' },
-              { path: 'alt', type: 'string', label: 'Alt text' },
+              { label: 'URI', path: 'uri', type: 'string' },
+              { label: 'Width', path: 'width', type: 'number' },
+              { label: 'Height', path: 'height', type: 'number' },
+              { label: 'Alt text', path: 'alt', type: 'string' },
             ],
           },
           acceptsFallback: true,
@@ -167,128 +168,53 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     props: {
       inverted: INVERTED_POLARITY_PROP,
       value: {
-        type: 'string',
         category: 'Content',
         label: 'Value',
+        type: 'string',
       },
       disabled: {
-        type: 'boolean',
         category: 'State',
         label: 'Disabled',
+        type: 'boolean',
       },
     },
   },
   Select: {
+    ...createSelectBindingMeta({
+      valueChangeDescription: 'Runs when the selected value changes.',
+      valueDescription: 'Current selected value.',
+    }),
     name: 'Select',
     category: 'component',
     description: 'Captures one selected string value with optional searchable options.',
     directManifestNode: true,
     allowedChildren: [],
-    bindings: {
-      props: {
-        value: {
-          label: 'Value',
-          description: 'Current selected value.',
-          value: { type: 'string' },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-        disabled: {
-          label: 'Disabled',
-          description: 'Whether the select is disabled.',
-          value: { type: 'boolean' },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-        options: {
-          label: 'Options',
-          description: 'Reactive serializable options rendered by the select.',
-          value: {
-            type: 'array',
-            itemType: 'object',
-            fields: [
-              { path: '[].value', type: 'string', label: 'Value' },
-              { path: '[].label', type: 'string', label: 'Label' },
-              { path: '[].disabled', type: 'boolean', label: 'Disabled' },
-            ],
-          },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-        searchValue: {
-          label: 'Search value',
-          description: 'Current query for the searchable option list.',
-          value: { type: 'string' },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-        searchable: {
-          label: 'Searchable',
-          description: 'Whether the option list exposes a search control.',
-          value: { type: 'boolean' },
-          acceptsFallback: true,
-          acceptsTransforms: true,
-        },
-      },
-      events: {
-        valueChange: {
-          label: 'Value change',
-          description: 'Runs when the selected value changes.',
-          payload: {
-            eventType: 'select.valueChange',
-            fields: [{ path: 'value', type: 'string', label: 'Value' }],
-          },
-        },
-        searchChange: {
-          label: 'Search change',
-          description: 'Runs when the searchable option query changes.',
-          payload: {
-            eventType: 'select.searchChange',
-            fields: [{ path: 'value', type: 'string', label: 'Value' }],
-          },
-        },
-      },
-    },
-    events: {
-      valueChange: {
-        label: 'Value change',
-        eventType: 'select.valueChange',
-        description: 'Emitted when the selected value changes.',
-        payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
-      },
-      searchChange: {
-        label: 'Search change',
-        eventType: 'select.searchChange',
-        description: 'Emitted when the searchable option query changes.',
-        payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
-      },
-    },
     props: {
       inverted: INVERTED_POLARITY_PROP,
       value: {
-        type: 'string',
         category: 'Content',
         label: 'Value',
+        type: 'string',
       },
       disabled: {
-        type: 'boolean',
         category: 'State',
         label: 'Disabled',
+        type: 'boolean',
       },
       options: {
-        type: 'array',
         category: 'Content',
         label: 'Options',
+        type: 'array',
       },
       searchable: {
-        type: 'boolean',
         category: 'Behavior',
         label: 'Searchable',
+        type: 'boolean',
       },
       searchValue: {
-        type: 'string',
         category: 'State',
         label: 'Search value',
+        type: 'string',
       },
     },
   },
@@ -319,14 +245,14 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     props: {
       inverted: INVERTED_POLARITY_PROP,
       checked: {
-        type: 'boolean',
         category: 'State',
         label: 'Checked',
+        type: 'boolean',
       },
       disabled: {
-        type: 'boolean',
         category: 'State',
         label: 'Disabled',
+        type: 'boolean',
       },
     },
   },
@@ -356,8 +282,8 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     },
     props: {
       inverted: INVERTED_POLARITY_PROP,
-      checked: { type: 'boolean', category: 'State', label: 'Checked' },
-      disabled: { type: 'boolean', category: 'State', label: 'Disabled' },
+      checked: { category: 'State', label: 'Checked', type: 'boolean' },
+      disabled: { category: 'State', label: 'Disabled', type: 'boolean' },
     },
   },
   List: {
@@ -372,8 +298,8 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           label: 'Items',
           description: 'Collection rendered by the list.',
           value: {
-            type: 'array',
             itemType: 'object',
+            type: 'array',
           },
           acceptsFallback: true,
           acceptsTransforms: true,
@@ -383,9 +309,9 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     props: {
       inverted: INVERTED_POLARITY_PROP,
       items: {
-        type: 'array',
         category: 'Data',
         label: 'Items',
+        type: 'array',
       },
     },
   },
@@ -400,14 +326,14 @@ export const ZORA_BINDABLE_COMPONENT_META = {
         rows: {
           label: 'Rows',
           description: 'Rows rendered by the table.',
-          value: { type: 'array', itemType: 'record' },
+          value: { itemType: 'record', type: 'array' },
           acceptsFallback: true,
           acceptsTransforms: true,
         },
         selectedRowIds: {
           label: 'Selected row IDs',
           description: 'Controlled stable row identities selected with the checkbox column.',
-          value: { type: 'array', itemType: 'string' },
+          value: { itemType: 'string', type: 'array' },
           acceptsFallback: true,
           acceptsTransforms: true,
         },
@@ -417,9 +343,9 @@ export const ZORA_BINDABLE_COMPONENT_META = {
     },
     props: {
       inverted: INVERTED_POLARITY_PROP,
-      rows: { type: 'array', category: 'Data', label: 'Rows' },
-      selectedRowIds: { type: 'array', category: 'Selection', label: 'Selected row IDs' },
-      activeRowId: { type: 'string', category: 'Selection', label: 'Active row ID' },
+      rows: { category: 'Data', label: 'Rows', type: 'array' },
+      selectedRowIds: { category: 'Selection', label: 'Selected row IDs', type: 'array' },
+      activeRowId: { category: 'Selection', label: 'Active row ID', type: 'string' },
     },
   },
   Reader: {
@@ -479,16 +405,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           description: 'Runs after the adapter displays a destination.',
           payload: {
             eventType: 'reader.locationChange',
-            fields: [
-              { path: 'format', type: 'string', label: 'Format' },
-              { path: 'locator', type: 'string', label: 'Opaque locator' },
-              { path: 'page', type: 'number', label: 'Page' },
-              { path: 'pageCount', type: 'number', label: 'Page count' },
-              { path: 'progression', type: 'number', label: 'Progression' },
-              { path: 'chapterId', type: 'string', label: 'Chapter ID' },
-              { path: 'chapterTitle', type: 'string', label: 'Chapter title' },
-              { path: 'trigger', type: 'string', label: 'Navigation trigger' },
-            ],
+            fields: READER_LOCATION_CHANGE_FIELDS,
           },
         },
         openContents: {
@@ -507,7 +424,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           label: 'Open external link',
           payload: {
             eventType: 'reader.openExternalLink',
-            fields: [{ path: 'url', type: 'string', label: 'URL' }],
+            fields: [{ label: 'URL', path: 'url', type: 'string' }],
           },
         },
         readerError: {
@@ -515,9 +432,9 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           payload: {
             eventType: 'reader.error',
             fields: [
-              { path: 'code', type: 'string', label: 'Error code' },
-              { path: 'format', type: 'string', label: 'Format' },
-              { path: 'message', type: 'string', label: 'Message' },
+              { label: 'Error code', path: 'code', type: 'string' },
+              { label: 'Format', path: 'format', type: 'string' },
+              { label: 'Message', path: 'message', type: 'string' },
             ],
           },
         },

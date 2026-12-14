@@ -1,12 +1,12 @@
 {
   "name": "zora-flow-canvas-native-acceptance",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "main": "expo/AppEntry",
   "scripts": {
-    "start": "expo start --clear",
     "android": "expo run:android",
-    "ios": "expo run:ios"
+    "ios": "expo run:ios",
+    "start": "expo start --clear"
   },
   "dependencies": {
     "@ankhorage/zora": "0.0.0-acceptance-candidate",

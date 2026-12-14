@@ -1,5 +1,6 @@
-import type { ButtonIconSpec, ButtonProps as SurfaceButtonProps } from '@ankhorage/surface';
 import type { ReactNode } from 'react';
+
+import type { ButtonIconSpec, ButtonProps as SurfaceButtonProps } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraControlSize } from './control';
@@ -14,15 +15,15 @@ type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K>
 
 interface ZoraButtonOwnProps extends ZoraBaseProps {
   color?: ZoraColor;
-  variant?: ZoraButtonVariant;
-  size?: ZoraControlSize;
   leadingIcon?: ButtonIconSpec;
+  size?: ZoraControlSize;
   trailingIcon?: ButtonIconSpec;
+  variant?: ZoraButtonVariant;
 }
 
 /*** Surface's accessible-name contract: empty children require an explicit `accessibilityLabel`. */
 export type ButtonProps = ZoraButtonOwnProps &
-  DistributiveOmit<SurfaceButtonProps, 'size' | 'color' | 'variant'>;
+  DistributiveOmit<SurfaceButtonProps, 'color' | 'size' | 'variant'>;
 
 /*** CTA accepts the full Button contract and only changes the default emphasis. */
 export type CTAProps = ButtonProps;

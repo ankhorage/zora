@@ -1,5 +1,6 @@
-import { Checkbox } from '@ankhorage/surface';
 import React from 'react';
+
+import { Checkbox } from '@ankhorage/surface/checkbox';
 
 import type { CheckboxGroupOption, CheckboxGroupProps } from '../../../../../types/checkbox';
 import { View } from '../../../../layout/public';
@@ -27,11 +28,11 @@ function CheckboxGroupInner<TValue extends string>({
 
   return (
     <View
-      testID={testID}
       style={{
         flexDirection: isHorizontal ? 'row' : 'column',
         flexWrap: isHorizontal ? 'wrap' : 'nowrap',
       }}
+      testID={testID}
     >
       <View
         direction={isHorizontal ? 'row' : 'column'}
@@ -40,17 +41,17 @@ function CheckboxGroupInner<TValue extends string>({
       >
         {options.map((option) => (
           <CheckboxGroupItem
+            checked={selectedValues.has(option.value)}
+            color={color}
+            disabled={disabled || option.disabled === true}
+            interactionPolicy={interactionPolicy}
+            invalid={invalid}
             key={option.value}
             option={option}
-            checked={selectedValues.has(option.value)}
-            disabled={disabled || option.disabled === true}
-            invalid={invalid}
             readOnly={readOnly}
             size={size}
-            color={color}
             value={value}
             onValueChange={onValueChange}
-            interactionPolicy={interactionPolicy}
           />
         ))}
       </View>
@@ -75,28 +76,28 @@ function CheckboxGroupItem<TValue extends string>({
   onValueChange,
   interactionPolicy,
 }: {
-  option: CheckboxGroupOption<TValue>;
   checked: boolean;
+  color: NonNullable<CheckboxGroupProps<TValue>['color']>;
   disabled: boolean;
+  interactionPolicy: CheckboxGroupProps<TValue>['interactionPolicy'];
   invalid: boolean;
+  option: CheckboxGroupOption<TValue>;
   readOnly: boolean;
   size: NonNullable<CheckboxGroupProps<TValue>['size']>;
-  color: NonNullable<CheckboxGroupProps<TValue>['color']>;
   value: readonly TValue[];
   onValueChange: (value: TValue[]) => void;
-  interactionPolicy: CheckboxGroupProps<TValue>['interactionPolicy'];
 }) {
   const passive = interactionPolicy === 'passive';
 
   return (
     <Checkbox
-      interactionPolicy={interactionPolicy}
       checked={checked}
+      color={color}
       disabled={disabled}
+      interactionPolicy={interactionPolicy}
       invalid={invalid}
       readOnly={readOnly}
       size={size}
-      color={color}
       testID={option.testID}
       onCheckedChange={(nextChecked) => {
         if (passive) return;

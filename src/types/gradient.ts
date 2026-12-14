@@ -14,30 +14,30 @@ export interface GradientPoint {
 }
 
 export interface GradientRendererProps {
-  children?: React.ReactNode;
   colors: GradientColors;
+  children?: React.ReactNode;
+  end?: GradientPoint;
   locations?: GradientLocations;
   start?: GradientPoint;
-  end?: GradientPoint;
   style?: StyleProp<ViewStyle>;
 }
 
 export type GradientRenderer = React.ComponentType<GradientRendererProps>;
 
 export interface GradientRendererProviderProps {
-  children?: React.ReactNode;
   renderer: GradientRenderer;
+  children?: React.ReactNode;
 }
 
 export interface GradientProps extends ZoraBaseProps {
-  children?: React.ReactNode;
   colors: GradientColors;
-  locations?: GradientLocations;
-  start?: GradientPoint;
+  children?: React.ReactNode;
   end?: GradientPoint;
-  width?: ViewProps['width'];
   height?: ViewProps['height'];
+  locations?: GradientLocations;
   minHeight?: ViewProps['minHeight'];
-  radius?: ViewProps['radius'];
   p?: ViewProps['p'];
+  radius?: ViewProps['radius'];
+  start?: GradientPoint;
+  width?: ViewProps['width'];
 }

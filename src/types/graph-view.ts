@@ -1,26 +1,27 @@
+import type React from 'react';
+
 import type { Graph, GraphEdge, GraphId, GraphNode } from '@ankhorage/graph';
 import type { SelectionIntent } from '@ankhorage/utility/selection';
-import type React from 'react';
 
 export type GraphViewLayoutName = 'breadthfirst' | 'circle' | 'concentric' | 'elk' | 'grid';
 export type GraphViewTopologyUpdatePolicy = 'preserve-positions';
 export type GraphViewElementEventType =
-  'press' | 'double-press' | 'select' | 'unselect' | 'pointer-enter' | 'pointer-leave';
+  'double-press' | 'pointer-enter' | 'pointer-leave' | 'press' | 'select' | 'unselect';
 
 export interface GraphViewNode {
   readonly id: string;
-  readonly label?: string;
-  readonly parentId?: string;
   readonly classes?: string;
   readonly data?: Readonly<Record<string, unknown>>;
+  readonly label?: string;
+  readonly parentId?: string;
 }
 
 export interface GraphViewEdge {
-  readonly id?: string;
   readonly source: string;
   readonly target: string;
   readonly classes?: string;
   readonly data?: Readonly<Record<string, unknown>>;
+  readonly id?: string;
 }
 
 /*** Preserve one canonical graph node alongside its GraphView presentation projection. */
@@ -48,8 +49,8 @@ export interface GraphViewPoint {
 }
 
 export interface GraphViewSize {
-  readonly width: number;
   readonly height: number;
+  readonly width: number;
 }
 
 export interface GraphViewNodeRenderContext {
@@ -79,17 +80,17 @@ export interface GraphViewMeasurement {
 }
 
 export interface GraphViewViewport {
-  readonly zoom: number;
   readonly pan: GraphViewPoint;
+  readonly zoom: number;
 }
 
 export interface GraphViewFitOptions {
+  readonly nodeIds?: readonly string[];
   /**
    * Optimize effective rendered fit without rerunning the layout algorithm; whole-graph fits only.
    * Stops at the configured fit-size target and keeps semantic labels collision-safe.
    */
   readonly optimizeSpacing?: boolean;
-  readonly nodeIds?: readonly string[];
   readonly padding?: number;
 }
 
@@ -101,13 +102,13 @@ export interface GraphViewElementEvent {
 
 export interface GraphViewController {
   fit(options?: GraphViewFitOptions): void;
-  /** Measure rendered node geometry without exposing the backing graph engine. */
-  measureNodes?(nodeIds: readonly string[]): GraphViewMeasurement | null;
   getViewport(): GraphViewViewport;
-  getZoomRange(): { readonly min: number; readonly max: number };
+  getZoomRange(): { readonly max: number; readonly min: number };
   setPan(pan: GraphViewPoint): void;
   setZoom(zoom: number): void;
   zoomBy(factor: number): void;
+  /** Measure rendered node geometry without exposing the backing graph engine. */
+  measureNodes?(nodeIds: readonly string[]): GraphViewMeasurement | null;
 }
 
 /*** The browser lifecycle events carry only the existing public graph controller. */
@@ -116,55 +117,55 @@ export interface GraphViewDomControllerEventDetail {
 }
 
 interface GraphViewSharedProps {
+  readonly ariaLabel?: string;
+  readonly className?: string;
+  readonly fitPadding?: number;
   readonly layout?: GraphViewLayoutName;
   readonly layoutOptions?: Readonly<Record<string, unknown>>;
+  readonly maxFitLabelSize?: number;
+  readonly maxZoom?: number;
+  readonly minReadableLabelSize?: number;
+  readonly minZoom?: number;
+  readonly selectedNodeIds?: readonly string[];
+  /** Measure plain labels before layout instead of estimating width from character count. */
+  readonly sizeNodesToLabels?: boolean;
+  readonly spacingFactor?: number;
+  readonly style?: React.CSSProperties;
+  readonly styleRules?: readonly GraphViewStyleRule[];
   /**
    * Preserve the settled viewport and retained-node positions during controlled topology updates.
    * New nodes receive a deterministic initial position; call controller.fit() or change layout to
    * intentionally fit or relayout the graph. Without this opt-in, topology changes relayout.
    */
   readonly topologyUpdatePolicy?: GraphViewTopologyUpdatePolicy;
-  readonly spacingFactor?: number;
-  readonly styleRules?: readonly GraphViewStyleRule[];
-  readonly selectedNodeIds?: readonly string[];
-  readonly renderNode?: (context: GraphViewNodeRenderContext) => React.ReactNode;
-  readonly getNodeSize?: (node: GraphViewNode) => GraphViewSize | undefined;
-  readonly fitPadding?: number;
-  readonly minZoom?: number;
-  readonly maxZoom?: number;
-  readonly minReadableLabelSize?: number;
-  readonly maxFitLabelSize?: number;
   /** Zoom values and bounds use the full-node fit as 1 when fit-relative is selected. */
   readonly zoomMode?: 'absolute' | 'fit-relative';
-  /** Measure plain labels before layout instead of estimating width from character count. */
-  readonly sizeNodesToLabels?: boolean;
-  readonly className?: string;
-  readonly style?: React.CSSProperties;
-  readonly ariaLabel?: string;
-  readonly onReady?: (controller: GraphViewController) => void;
+  readonly getNodeSize?: (node: GraphViewNode) => GraphViewSize | undefined;
+  readonly onEdgeEvent?: (event: GraphViewElementEvent) => void;
   readonly onLayoutComplete?: (controller: GraphViewController) => void;
   readonly onNodeEvent?: (event: GraphViewElementEvent) => void;
-  readonly onEdgeEvent?: (event: GraphViewElementEvent) => void;
-  readonly onViewportChange?: (viewport: GraphViewViewport) => void;
+  readonly onReady?: (controller: GraphViewController) => void;
   readonly onSpacingFactorChange?: (spacingFactor: number) => void;
+  readonly onViewportChange?: (viewport: GraphViewViewport) => void;
+  readonly renderNode?: (context: GraphViewNodeRenderContext) => React.ReactNode;
 }
 
 /*** Retain the original GraphView nodes and edges input contract. */
 export interface GraphViewProps extends GraphViewSharedProps {
-  readonly nodes: readonly GraphViewNode[];
   readonly edges: readonly GraphViewEdge[];
+  readonly nodes: readonly GraphViewNode[];
   readonly graph?: never;
 }
 
 /*** Accept a published canonical graph without introducing a second domain graph model. */
 export interface GraphViewCanonicalGraphProps extends GraphViewSharedProps {
   readonly graph: Graph<unknown, unknown, GraphId, GraphId>;
-  readonly nodes?: never;
   readonly edges?: never;
+  readonly nodes?: never;
 }
 
 /*** Accept either the established presentation elements or one canonical Ankhorage graph. */
-export type GraphViewInput = GraphViewProps | GraphViewCanonicalGraphProps;
+export type GraphViewInput = GraphViewCanonicalGraphProps | GraphViewProps;
 
 /*** Describe the resolved element input consumed by the existing GraphView runtime. */
 export type ResolvedGraphViewProps = GraphViewProps;
@@ -175,6 +176,6 @@ export type GraphViewCallbacks = Pick<
   | 'onLayoutComplete'
   | 'onNodeEvent'
   | 'onReady'
-  | 'onViewportChange'
   | 'onSpacingFactorChange'
+  | 'onViewportChange'
 >;

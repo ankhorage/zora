@@ -1,8 +1,9 @@
+import React from 'react';
+
 import {
   PopoverMenu as SurfacePopoverMenu,
   type PopoverMenuAction as SurfacePopoverMenuAction,
-} from '@ankhorage/surface';
-import React from 'react';
+} from '@ankhorage/surface/popover-menu';
 
 import type { PopoverMenuAction, PopoverMenuProps } from '../../../../types/popover-menu';
 import { Icon } from '../../../icon/public';

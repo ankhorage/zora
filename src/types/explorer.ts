@@ -1,25 +1,25 @@
 import type { ZoraBaseProps } from './base';
 
 /** Portable catalogue row. Providers retain permissions, pagination and storage objects. */
-export type ExplorerItemKind = 'image' | 'video' | 'audio' | 'document' | 'file' | 'folder';
+export type ExplorerItemKind = 'audio' | 'document' | 'file' | 'folder' | 'image' | 'video';
 
 export interface ExplorerItem {
   readonly id: string;
   readonly kind: ExplorerItemKind;
   readonly name: string;
-  readonly thumbnailUri?: string;
-  readonly uri?: string;
   readonly contentType?: string;
-  readonly sizeBytes?: number;
+  readonly disabled?: boolean;
   readonly durationSeconds?: number;
   readonly providerId?: string;
-  readonly disabled?: boolean;
+  readonly sizeBytes?: number;
+  readonly thumbnailUri?: string;
+  readonly uri?: string;
 }
 
-export type ExplorerSelectionMode = 'single' | 'multi';
+export type ExplorerSelectionMode = 'multi' | 'single';
 
 /** Provider-owned access state projected into the portable explorer presentation. */
-export type ExplorerPermissionStatus = 'granted' | 'limited' | 'denied' | 'unavailable';
+export type ExplorerPermissionStatus = 'denied' | 'granted' | 'limited' | 'unavailable';
 
 export interface ExplorerActivateEvent {
   readonly id: string;
@@ -36,18 +36,14 @@ export interface ExplorerPageRequestEvent {
 
 export interface ExplorerProps extends ZoraBaseProps {
   items: readonly ExplorerItem[];
-  selectionMode?: ExplorerSelectionMode;
-  selectedIds?: readonly string[];
   defaultSelectedIds?: readonly string[];
-  onSelectionChange?: (event: ExplorerSelectionChangeEvent) => void;
-  onActivate?: (event: ExplorerActivateEvent) => void;
-  width?: number;
-  height?: number;
-  tileSize?: number;
-  zoom?: number;
-  loading?: boolean;
+  disabled?: boolean;
+  emptyText?: string;
+  errorText?: string;
   /** Provider paging remains application-owned; Explorer only requests the next page near its end. */
   hasMore?: boolean;
+  height?: number;
+  loading?: boolean;
   loadingMore?: boolean;
   /**
    * Stable serializable identity for a provider collection.
@@ -63,13 +59,17 @@ export interface ExplorerProps extends ZoraBaseProps {
    * retry loops.
    */
   pagingRetryToken?: string;
-  onLoadMore?: (event: ExplorerPageRequestEvent) => void;
   /** Never pass a native permission object through this presentation boundary. */
   permissionStatus?: ExplorerPermissionStatus;
   permissionText?: string;
-  onRequestPermission?: () => void;
-  errorText?: string;
-  emptyText?: string;
-  disabled?: boolean;
   readOnly?: boolean;
+  selectedIds?: readonly string[];
+  selectionMode?: ExplorerSelectionMode;
+  tileSize?: number;
+  width?: number;
+  zoom?: number;
+  onActivate?: (event: ExplorerActivateEvent) => void;
+  onLoadMore?: (event: ExplorerPageRequestEvent) => void;
+  onRequestPermission?: () => void;
+  onSelectionChange?: (event: ExplorerSelectionChangeEvent) => void;
 }

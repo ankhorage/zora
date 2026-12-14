@@ -25,7 +25,7 @@ export function AuthoringSelectionAdapter<TItem>({
       {items.map((item) => {
         const id = getItemId(item);
         return (
-          <SelectableItem key={id} id={id} trigger="press">
+          <SelectableItem id={id} key={id} trigger="press">
             {(state) =>
               renderItem({
                 item,

@@ -1,19 +1,21 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+export const SAFE_AREA_EDGES = ['top', 'right', 'bottom', 'left'] as const;
+
 export const LAYOUT_PROPS = {
-  p: { type: 'spacing', category: 'Spacing' },
-  px: { type: 'spacing', category: 'Spacing' },
-  py: { type: 'spacing', category: 'Spacing' },
-  pt: { type: 'spacing', category: 'Spacing' },
-  pb: { type: 'spacing', category: 'Spacing' },
-  m: { type: 'spacing', category: 'Spacing' },
-  width: { type: 'number', category: 'Layout' },
-  height: { type: 'number', category: 'Layout' },
-  minWidth: { type: 'number', category: 'Layout' },
-  maxWidth: { type: 'number', category: 'Layout' },
-  minHeight: { type: 'number', category: 'Layout' },
-  maxHeight: { type: 'number', category: 'Layout' },
-  flex: { type: 'number', category: 'Layout' },
-  radius: { type: 'radius', category: 'Style' },
-  accessibilityLabel: { type: 'string', category: 'Accessibility' },
+  p: { category: 'Spacing', type: 'spacing' },
+  px: { category: 'Spacing', type: 'spacing' },
+  py: { category: 'Spacing', type: 'spacing' },
+  pt: { category: 'Spacing', type: 'spacing' },
+  pb: { category: 'Spacing', type: 'spacing' },
+  m: { category: 'Spacing', type: 'spacing' },
+  width: { category: 'Layout', type: 'number' },
+  height: { category: 'Layout', type: 'number' },
+  minWidth: { category: 'Layout', type: 'number' },
+  maxWidth: { category: 'Layout', type: 'number' },
+  minHeight: { category: 'Layout', type: 'number' },
+  maxHeight: { category: 'Layout', type: 'number' },
+  flex: { category: 'Layout', type: 'number' },
+  radius: { category: 'Style', type: 'radius' },
+  accessibilityLabel: { category: 'Accessibility', type: 'string' },
 } as const satisfies ZoraComponentMeta['props'];

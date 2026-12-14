@@ -1,11 +1,12 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import type { GridRectItem, GridViewport } from '@ankhorage/grid-view';
 import { expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
+
+import type { GridRectItem, GridViewport } from '@ankhorage/grid-view';
 
 import type { GridView as GridViewComponent } from './GridView';
 
@@ -213,11 +214,11 @@ function createRevealHarness(
               focusedItemId={focusedItemId}
               height={100}
               items={gridItems}
-              onViewportChange={(viewport) => changes.push(viewport)}
               renderItem={(item) => <span data-grid-item={item.id}>{item.id}</span>}
               testID="grid"
               viewportConstraints={constraints}
               width={100}
+              onViewportChange={(viewport) => changes.push(viewport)}
             />
           </Wrapper>,
         ),
@@ -227,12 +228,12 @@ function createRevealHarness(
       if (!vertical || !horizontal) throw new Error('Missing scroll surfaces');
       // RNW scrollTo({ y }) reaches the host as scroll({ top, left: 0 }), and scrollTo({ x }) as
       // scroll({ top: 0, left }): only the requested axis carries a nonzero offset.
-      vertical.scroll = (options?: ScrollToOptions | number) => {
+      vertical.scroll = (options?: number | ScrollToOptions) => {
         if (typeof options === 'object' && options.top !== undefined) {
           requestedTops.push(options.top);
         }
       };
-      horizontal.scroll = (options?: ScrollToOptions | number) => {
+      horizontal.scroll = (options?: number | ScrollToOptions) => {
         if (typeof options === 'object' && options.left !== undefined) {
           requestedLefts.push(options.left);
         }

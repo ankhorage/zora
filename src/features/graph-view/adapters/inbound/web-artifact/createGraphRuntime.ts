@@ -1,5 +1,6 @@
-import type { SelectionIntent } from '@ankhorage/utility/selection';
 import cytoscape, { type Core, type CytoscapeOptions } from 'cytoscape';
+
+import type { SelectionIntent } from '@ankhorage/utility/selection';
 
 import type {
   GraphViewCallbacks,
@@ -10,6 +11,7 @@ import type {
   GraphViewStyleRule,
 } from '../../../../../types/graph-view';
 import type { GraphRuntimeUpdate } from '../../../../../types/graphViewRuntime';
+
 import { bindGraphEvents } from './bindGraphEvents';
 import { compactGraphSpacing } from './compactGraphSpacing';
 import { createGraphController } from './createGraphController';
@@ -44,32 +46,32 @@ export interface GraphRuntime {
 }
 
 interface GraphRuntimeState {
-  readonly fitRequestRef: { current: GraphViewFitOptions | null };
-  readonly optimizedSpacingRef: { current: number | null };
   readonly callbacksRef: { current: GraphViewCallbacks };
   readonly controller: ReturnType<typeof createGraphController>['controller'];
-  readonly viewport: ReturnType<typeof createGraphController>;
   readonly cy: Core;
   readonly fitPaddingRef: { current: number };
+  readonly fitRequestRef: { current: GraphViewFitOptions | null };
   readonly generationRef: { current: number };
-  readonly geometryRef: { current: string | null };
+  readonly geometryRef: { current: null | string };
   readonly hoveredNodeIds: Set<string>;
   readonly initialLayoutScheduledRef: { current: boolean };
-  readonly latestUpdateRef: { current: GraphRuntimeUpdate | null };
-  readonly layoutRef: { current: ReturnType<typeof runGraphLayout> | null };
-  readonly layoutRunningRef: { current: boolean };
-  readonly nodeSizes: Map<string, GraphViewSize>;
   readonly labelSizedNodeIds: Set<string>;
+  readonly latestUpdateRef: { current: GraphRuntimeUpdate | null };
+  readonly layoutRef: { current: null | ReturnType<typeof runGraphLayout> };
+  readonly layoutRunningRef: { current: boolean };
   readonly loopSizer: ReturnType<typeof createGraphLoopSizer>;
+  readonly nodeSizes: Map<string, GraphViewSize>;
+  readonly optimizedSpacingRef: { current: null | number };
   readonly pendingInitialFitRef: { current: boolean };
-  readonly preservedTopologyRef: { current: boolean };
   readonly preservedTopologyMeasurementRef: { current: boolean };
+  readonly preservedTopologyRef: { current: boolean };
   readonly readyRef: { current: boolean };
-  readonly settledLayoutRef: { current: GraphRuntimeUpdate['layout'] | null };
-  readonly settledTopologyRef: { current: string | null };
   readonly relayoutScheduledRef: { current: boolean };
   readonly renderedNodeListeners: Set<RenderedNodeListener>;
   readonly resizeObserver: GraphResizeObserver | null;
+  readonly settledLayoutRef: { current: GraphRuntimeUpdate['layout'] | null };
+  readonly settledTopologyRef: { current: null | string };
+  readonly viewport: ReturnType<typeof createGraphController>;
   readonly unbindEvents: () => void;
 }
 
@@ -118,18 +120,18 @@ function createRuntimeState(
   const renderedNodeListeners = new Set<RenderedNodeListener>();
   const stateBase = {
     fitRequestRef: { current: null as GraphViewFitOptions | null },
-    optimizedSpacingRef: { current: null as number | null },
+    optimizedSpacingRef: { current: null as null | number },
     callbacksRef,
     controller,
     viewport,
     cy,
     fitPaddingRef,
     generationRef: { current: 0 },
-    geometryRef: { current: null as string | null },
+    geometryRef: { current: null as null | string },
     hoveredNodeIds: new Set<string>(),
     initialLayoutScheduledRef: { current: false },
     latestUpdateRef: { current: null as GraphRuntimeUpdate | null },
-    layoutRef: { current: null as ReturnType<typeof runGraphLayout> | null },
+    layoutRef: { current: null as null | ReturnType<typeof runGraphLayout> },
     layoutRunningRef,
     nodeSizes: new Map<string, GraphViewSize>(),
     labelSizedNodeIds: new Set<string>(),
@@ -139,7 +141,7 @@ function createRuntimeState(
     preservedTopologyMeasurementRef: { current: false },
     readyRef,
     settledLayoutRef: { current: null as GraphRuntimeUpdate['layout'] | null },
-    settledTopologyRef: { current: null as string | null },
+    settledTopologyRef: { current: null as null | string },
     relayoutScheduledRef: { current: false },
     renderedNodeListeners,
   };
@@ -283,7 +285,7 @@ function getRetainedNodeIds(
   previous: GraphRuntimeUpdate | null,
   input: GraphRuntimeUpdate,
   preservesTopology: boolean,
-): ReadonlySet<string> | null {
+): null | ReadonlySet<string> {
   if (!preservesTopology || previous === null) return null;
   const nextNodeIds = new Set(input.nodes.map((node) => node.id));
   const nextParentIds = new Set(

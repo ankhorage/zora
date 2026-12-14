@@ -11,7 +11,7 @@ export const tabsMeta = {
     valueChange: {
       label: 'Value change',
       eventType: 'tabs.valueChange',
-      payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+      payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
     },
   },
   bindings: {
@@ -30,7 +30,7 @@ export const tabsMeta = {
         description: 'Runs when the active tab changes.',
         payload: {
           eventType: 'tabs.valueChange',
-          fields: [{ path: 'value', type: 'string', label: 'Value' }],
+          fields: [{ label: 'Value', path: 'value', type: 'string' }],
         },
       },
     },
@@ -38,7 +38,7 @@ export const tabsMeta = {
   props: {
     ...LAYOUT_PROPS,
     overflow: { type: 'enum', category: 'Layout', enum: ['visible', 'hidden'] },
-    value: { type: 'string', category: 'State', label: 'Value' },
-    defaultValue: { type: 'string', category: 'State', label: 'Default value' },
+    value: { category: 'State', label: 'Value', type: 'string' },
+    defaultValue: { category: 'State', label: 'Default value', type: 'string' },
   },
 } as const satisfies ZoraComponentMeta;

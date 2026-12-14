@@ -7,4 +7,4 @@ export type {
 } from '../../types/toast';
 export { Toast } from './adapters/inbound/Toast';
 export { ToastProvider } from './adapters/inbound/ToastProvider';
-export { useToast } from '@ankhorage/surface';
+export { useToast } from '@ankhorage/surface/use-toast';

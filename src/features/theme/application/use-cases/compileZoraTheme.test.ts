@@ -1,10 +1,11 @@
+import { describe, expect, test } from 'bun:test';
+
 import {
   COLOR_HARMONIES,
   generateThemeModeColors,
   parseHexColorOrThrow,
 } from '@ankhorage/color-theory';
 import type { ThemeConfig } from '@ankhorage/contracts';
-import { describe, expect, test } from 'bun:test';
 
 import {
   compileZoraTheme,
@@ -15,8 +16,8 @@ import {
 const baseConfig: ThemeConfig = {
   id: 'compiler-test',
   name: 'Compiler test',
-  light: { primaryColor: '#2563eb', harmony: 'analogous' },
-  dark: { primaryColor: '#f97316', harmony: 'square' },
+  light: { harmony: 'analogous', primaryColor: '#2563eb' },
+  dark: { harmony: 'square', primaryColor: '#f97316' },
 };
 
 function selectionTarget(
@@ -25,7 +26,7 @@ function selectionTarget(
   return {
     id: 'primary-action',
     swatch: 'primary',
-    target: { lightness: 0.55, chroma: 0.15 },
+    target: { chroma: 0.15, lightness: 0.55 },
     contexts: [
       {
         id: 'canvas',

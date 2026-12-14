@@ -5,8 +5,8 @@ import type { GameKeyboardBinding } from '../../../../types/gamePresentation';
 interface CreateGameKeyboardEventInput {
   readonly bindings: readonly GameKeyboardBinding[];
   readonly fallbackEventType: string;
-  readonly fallbackEntityId?: string;
   readonly key: string;
+  readonly fallbackEntityId?: string;
 }
 
 interface GameKeyboardEventResult {

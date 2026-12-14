@@ -1,44 +1,45 @@
-import type { Responsive } from '@ankhorage/surface';
-import type { ViewProps as SurfaceViewProps } from '@ankhorage/surface';
 import type React from 'react';
 import type {
   AccessibilityRole,
-  StyleProp,
   TextProps as ReactNativeTextProps,
+  StyleProp,
   TextStyle,
 } from 'react-native';
+
+import type { Responsive } from '@ankhorage/surface';
+import type { ViewProps as SurfaceViewProps } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraColor, ZoraEmphasis } from './theme';
 
-export type TextVariant = 'body' | 'lead' | 'bodySmall' | 'caption' | 'label' | 'eyebrow' | 'code';
+export type TextVariant = 'body' | 'bodySmall' | 'caption' | 'code' | 'eyebrow' | 'label' | 'lead';
 
 export type TextColor = ZoraColor;
 export type TextEmphasis = ZoraEmphasis;
 
-export type TextWeight = 'regular' | 'medium' | 'semiBold' | 'bold';
+export type TextWeight = 'bold' | 'medium' | 'regular' | 'semiBold';
 
 export type TextAlign = NonNullable<TextStyle['textAlign']>;
 
 export interface TextProps extends ZoraBaseProps {
-  children?: React.ReactNode;
-  text?: string;
-  i18nKey?: string;
-  variant?: Responsive<TextVariant>;
-  color?: Responsive<TextColor>;
-  emphasis?: Responsive<TextEmphasis>;
-  align?: Responsive<TextAlign>;
-  weight?: Responsive<TextWeight>;
-  italic?: boolean;
-  numberOfLines?: number;
-  ellipsizeMode?: 'head' | 'middle' | 'tail' | 'clip';
-  selectable?: boolean;
-  style?: StyleProp<TextStyle>;
-  accessibilityLabel?: string;
   accessibilityHint?: string;
-  accessibilityRole?: AccessibilityRole;
+  accessibilityLabel?: string;
   accessibilityLiveRegion?: ReactNativeTextProps['accessibilityLiveRegion'];
+  accessibilityRole?: AccessibilityRole;
+  align?: Responsive<TextAlign>;
+  children?: React.ReactNode;
+  color?: Responsive<TextColor>;
+  ellipsizeMode?: 'clip' | 'head' | 'middle' | 'tail';
+  emphasis?: Responsive<TextEmphasis>;
+  i18nKey?: string;
+  italic?: boolean;
   nativeID?: string;
+  numberOfLines?: number;
+  selectable?: boolean;
   /** Internal authoring selection decoration applied to the text host. */
   selectionDecoration?: SurfaceViewProps['selectionDecoration'];
+  style?: StyleProp<TextStyle>;
+  text?: string;
+  variant?: Responsive<TextVariant>;
+  weight?: Responsive<TextWeight>;
 }

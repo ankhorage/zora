@@ -6,13 +6,21 @@ import { createRoot } from 'react-dom/client';
 let mobilePresentation = false;
 
 const browser = new Window();
-const globals = ['window', 'document', 'Node', 'navigator', 'IS_REACT_ACT_ENVIRONMENT'] as const;
+const globals = [
+  'window',
+  'document',
+  'Node',
+  'ShadowRoot',
+  'navigator',
+  'IS_REACT_ACT_ENVIRONMENT',
+] as const;
 const previousGlobals = globals.map(
   (key) => [key, Object.getOwnPropertyDescriptor(globalThis, key)] as const,
 );
 Object.assign(globalThis, {
   IS_REACT_ACT_ENVIRONMENT: true,
   Node: browser.Node,
+  ShadowRoot: browser.ShadowRoot,
   document: browser.document,
   navigator: browser.navigator,
   window: browser,
@@ -25,9 +33,9 @@ const View = ({
   testID,
 }: {
   children?: React.ReactNode;
-  onLayout?: (event: { nativeEvent: { layout: { height: number; width: number } } }) => void;
   style?: object;
   testID?: string;
+  onLayout?: (event: { nativeEvent: { layout: { height: number; width: number } } }) => void;
 }) => {
   React.useEffect(() => {
     onLayout?.({ nativeEvent: { layout: { height: 600, width: 800 } } });
@@ -60,8 +68,8 @@ await mock.module('react-native', () => ({
     <button
       aria-label={accessibilityLabel}
       disabled={disabled}
-      onClick={(event) => onPress?.(event)}
       role={accessibilityRole}
+      onClick={(event) => onPress?.(event)}
     >
       {children}
     </button>
@@ -102,10 +110,10 @@ await mock.module('../../../card/public', () => ({
     accessibilityLabel?: string;
     actions?: React.ReactNode;
     children?: React.ReactNode;
-    onPress?: () => void;
     title?: React.ReactNode;
+    onPress?: () => void;
   }) => (
-    <div aria-label={accessibilityLabel} onClick={onPress} role={onPress ? 'button' : undefined}>
+    <div aria-label={accessibilityLabel} role={onPress ? 'button' : undefined} onClick={onPress}>
       {title}
       {actions}
       {children}
@@ -142,8 +150,8 @@ await mock.module('../../../form/checkbox/public', () => ({
       aria-checked={checked}
       aria-label={accessibilityLabel}
       disabled={disabled}
-      onClick={() => onCheckedChange?.(!checked)}
       role="checkbox"
+      onClick={() => onCheckedChange?.(!checked)}
     />
   ),
 }));
@@ -166,6 +174,11 @@ await mock.module('../../../typography/public', () => ({
   ),
 }));
 await mock.module('@ankhorage/surface', () => ({
+  Show: ({ children, fallback }: { children?: React.ReactNode; fallback?: React.ReactNode }) => (
+    <>{mobilePresentation ? fallback : children}</>
+  ),
+}));
+await mock.module('@ankhorage/surface/show', () => ({
   Show: ({ children, fallback }: { children?: React.ReactNode; fallback?: React.ReactNode }) => (
     <>{mobilePresentation ? fallback : children}</>
   ),
@@ -205,14 +218,14 @@ test('uses stable row identities for controlled checkbox and all-visible selecti
     await mounted.render(
       <DataTable
         columns={[{ accessor: 'name', header: 'Company', id: 'company' }]}
-        onSelectedRowIdsChange={onSelectedRowIdsChange}
-        onRowActivate={(event) => activations.push(event)}
         rowKey="id"
         rows={[
           { id: 'acme', name: 'Acme' },
           { id: 'zora', name: 'ZORA' },
         ]}
         selectedRowIds={['acme']}
+        onRowActivate={(event) => activations.push(event)}
+        onSelectedRowIdsChange={onSelectedRowIdsChange}
       />,
     );
 
@@ -236,13 +249,13 @@ test('uses stable row identities for controlled checkbox and all-visible selecti
     await mounted.render(
       <DataTable
         columns={[{ accessor: 'name', header: 'Company', id: 'company' }]}
-        onSelectedRowIdsChange={onSelectedRowIdsChange}
         rowKey="id"
         rows={[
           { id: 'zora', name: 'ZORA' },
           { id: 'acme', name: 'Acme' },
         ]}
         selectedRowIds={['acme', 'zora']}
+        onSelectedRowIdsChange={onSelectedRowIdsChange}
       />,
     );
     expect(all?.getAttribute('aria-checked')).toBe('true');
@@ -265,10 +278,10 @@ test('keeps controlled selection visibly disabled in passive mode', async () => 
       <DataTable
         columns={[{ accessor: 'name', header: 'Company', id: 'company' }]}
         interactionPolicy="passive"
-        onSelectedRowIdsChange={(selectedRowIds) => changes.push([...selectedRowIds])}
         rowKey="id"
         rows={[{ id: 'acme', name: 'Acme' }]}
         selectedRowIds={[]}
+        onSelectedRowIdsChange={(selectedRowIds) => changes.push([...selectedRowIds])}
       />,
     );
 
@@ -289,7 +302,7 @@ test('renders reactive row replacements while retaining supported loading and em
   const columns = [{ accessor: 'name' as const, header: 'Company', id: 'company' }];
 
   try {
-    await mounted.render(<DataTable columns={columns} loading rowKey="id" rows={[]} />);
+    await mounted.render(<DataTable loading columns={columns} rowKey="id" rows={[]} />);
     expect(mounted.host.textContent).not.toContain('No data');
 
     await mounted.render(
@@ -357,9 +370,6 @@ test('uses desktop stable row ids and the controlled callback in mobile cards', 
           },
           { accessor: 'location', header: 'Location', id: 'location' },
         ]}
-        onSelectedRowIdsChange={(selectedRowIds) => changes.push([...selectedRowIds])}
-        onRowActivate={(event) => activationEvents.push(event)}
-        onSelectionChange={(event) => selectionEvents.push(event)}
         rowId={(row) => `company-${row.id}`}
         rows={[
           {
@@ -378,6 +388,9 @@ test('uses desktop stable row ids and the controlled callback in mobile cards', 
           },
         ]}
         selectedRowIds={['company-acme']}
+        onRowActivate={(event) => activationEvents.push(event)}
+        onSelectedRowIdsChange={(selectedRowIds) => changes.push([...selectedRowIds])}
+        onSelectionChange={(event) => selectionEvents.push(event)}
       />,
     );
 
@@ -426,10 +439,10 @@ test('keeps mobile row activation and row actions independent', async () => {
     await mounted.render(
       <DataTable
         columns={[{ accessor: 'name', header: 'Company', id: 'company' }]}
-        onRowActivate={(event) => activationEvents.push(event)}
         rowActions={() => [{ id: 'archive', onPress: () => undefined, title: 'Archive' }]}
         rowKey="id"
         rows={[{ id: 'acme', name: 'Acme' }]}
+        onRowActivate={(event) => activationEvents.push(event)}
       />,
     );
 

@@ -42,23 +42,23 @@ function MetricCardInner({
     <Card
       compact={compact}
       interactionPolicy={interactionPolicy}
-      onPress={isInteractive ? onPress : undefined}
       testID={testID}
       tone={tone}
+      onPress={isInteractive ? onPress : undefined}
     >
       <View gap={compact ? 's' : 'm'}>
-        <View direction="row" align="flex-start" gap="m" justify="space-between">
+        <View align="flex-start" direction="row" gap="m" justify="space-between">
           <View flex={1} gap="xs">
-            <View direction="row" align="center" gap="xs" wrap="wrap">
+            <View align="center" direction="row" gap="xs" wrap="wrap">
               {icon ? <Icon {...icon} color={iconColor} size={resolveIconSize('s')} /> : null}
               <Text emphasis="muted" variant="caption" weight="semiBold">
                 {label}
               </Text>
               {delta != null ? (
                 <Badge
-                  variant={badgeRecipe.variant}
-                  size={badgeRecipe.size}
                   color={badgeRecipe.color}
+                  size={badgeRecipe.size}
+                  variant={badgeRecipe.variant}
                 >
                   {delta}
                 </Badge>

@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import type { DescriptionListLayout } from '../../types/description-list';
 import type { ZoraProvider as ZoraProviderComponent } from '../theme/runtime';
+
 import type { DescriptionList as DescriptionListComponent } from './adapters/inbound/DescriptionList';
 
 const webDistRoot = join(import.meta.dir, '../../../web-dist');
@@ -27,7 +28,7 @@ const [{ DescriptionList }, { ZoraProvider }] = await Promise.all([
   }>,
 ]);
 
-const items = [{ id: 'name', label: 'Company', value: 'Acme Holdings', testID: 'entry' }];
+const items = [{ id: 'name', label: 'Company', testID: 'entry', value: 'Acme Holdings' }];
 
 interface RenderedEntry {
   entry: HTMLElement;

@@ -43,7 +43,7 @@ await mock.module('expo-video', () => ({
     }));
     return <video data-testid="expo-video" />;
   }),
-  useVideoPlayer: (source: string | null, configure: (value: typeof player) => void) => {
+  useVideoPlayer: (source: null | string, configure: (value: typeof player) => void) => {
     configure(player);
     return source === null ? { ...player, currentTime: 0, duration: 0 } : player;
   },
@@ -71,8 +71,8 @@ await mock.module('../../../button/public', () => ({
     label,
     onPress,
   }: {
-    disabled?: boolean;
     label: string;
+    disabled?: boolean;
     onPress?: () => void;
   }) => (
     <button aria-label={label} disabled={disabled} onClick={onPress}>

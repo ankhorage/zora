@@ -1,6 +1,7 @@
-import { Popover } from '@ankhorage/surface';
-import { formatLocalDate } from '@ankhorage/utility/date';
 import React from 'react';
+
+import { Popover } from '@ankhorage/surface/popover';
+import { formatLocalDate } from '@ankhorage/utility/date';
 
 import type { DatePickerProps } from '../../../../types/date-picker';
 import { Surface } from '../../../surface/public';
@@ -21,10 +22,10 @@ function DatePickerInner({ themeId: _themeId, mode: _mode, ...props }: DatePicke
       <Popover
         anchor={({ toggle }) => <DatePickerTrigger {...props} onPress={toggle} />}
         interactionPolicy={props.interactionPolicy}
-        onOpenChange={setOpen}
         open={open}
         placement="bottom-start"
         testID={props.testID ? `${props.testID}-popover` : undefined}
+        onOpenChange={setOpen}
       >
         <Surface variant="raised">
           <DatePickerContent
@@ -33,13 +34,13 @@ function DatePickerInner({ themeId: _themeId, mode: _mode, ...props }: DatePicke
             label={props.label}
             maxDate={props.maxDate}
             minDate={props.minDate}
+            testID={props.testID}
+            value={props.value}
             onDismiss={() => setOpen(false)}
             onSelect={(date) => {
               props.onValueChange?.(formatLocalDate(date));
               setOpen(false);
             }}
-            testID={props.testID}
-            value={props.value}
           />
         </Surface>
       </Popover>

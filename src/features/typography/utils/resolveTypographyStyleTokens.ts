@@ -25,11 +25,11 @@ export function resolveTypographyStyleTokens({
 }
 
 interface ResolveTypographyStyleTokensInput {
-  readonly theme: SurfaceTheme;
   readonly color: TypographyColor | undefined;
   readonly emphasis: TypographyEmphasis;
-  readonly weight: TypographyWeight;
   readonly italic: boolean;
+  readonly theme: SurfaceTheme;
+  readonly weight: TypographyWeight;
 }
 
 interface ResolveTypographyStyleTokensOutput {
@@ -40,7 +40,7 @@ interface ResolveTypographyStyleTokensOutput {
 
 type TypographyColor = ZoraColor;
 type TypographyEmphasis = ZoraEmphasis;
-type TypographyWeight = 'regular' | 'medium' | 'semiBold' | 'bold';
+type TypographyWeight = 'bold' | 'medium' | 'regular' | 'semiBold';
 
 function resolveRoleSemantics(theme: SurfaceTheme, color: TypographyColor): RoleSemantics {
   switch (color) {

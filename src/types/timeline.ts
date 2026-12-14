@@ -1,6 +1,7 @@
+import type React from 'react';
+
 import type { MediaAssetReference } from '@ankhorage/contracts';
 import type { ButtonIconSpec } from '@ankhorage/surface';
-import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
 import type { ImageProps } from './image';
@@ -11,11 +12,11 @@ export interface TimelineManifestItem {
   readonly id: string;
   readonly title: string;
   readonly description?: string;
-  readonly meta?: string;
-  readonly status?: ZoraColor;
   readonly icon?: Exclude<ButtonIconSpec, { readonly source: unknown }>;
   readonly marker?: MediaAssetReference;
   readonly markerAlt?: string;
+  readonly meta?: string;
+  readonly status?: ZoraColor;
 }
 
 /** Portable Timeline props accepted by an AppManifest component node. */
@@ -28,11 +29,11 @@ export interface TimelineItem {
   id: string;
   title: React.ReactNode;
   description?: React.ReactNode;
-  meta?: React.ReactNode;
-  status?: ZoraColor;
   icon?: ButtonIconSpec;
   marker?: ImageProps['source'];
   markerAlt?: string;
+  meta?: React.ReactNode;
+  status?: ZoraColor;
   testID?: string;
 }
 

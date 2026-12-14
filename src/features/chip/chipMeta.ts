@@ -14,16 +14,16 @@ export const chipMeta = {
   },
   props: {
     children: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     selected: {
-      type: 'boolean',
       category: 'State',
+      type: 'boolean',
     },
     disabled: {
-      type: 'boolean',
       category: 'State',
+      type: 'boolean',
     },
     color: {
       type: 'enum',

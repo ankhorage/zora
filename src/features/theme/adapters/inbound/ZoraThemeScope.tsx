@@ -1,5 +1,6 @@
-import { ThemeScope } from '@ankhorage/surface';
 import React, { useMemo } from 'react';
+
+import { ThemeScope } from '@ankhorage/surface/theme-scope';
 
 import type { ZoraThemeId, ZoraThemeMode } from '../../../../types/theme';
 import {
@@ -10,16 +11,16 @@ import { resolveZoraScopedThemeId } from '../../utils/resolveZoraScopedThemeId';
 
 export interface ZoraThemeScopeProps {
   children: React.ReactNode;
-  themeId?: ZoraThemeId;
-  mode?: ZoraThemeMode;
   inverted?: boolean;
+  mode?: ZoraThemeMode;
+  themeId?: ZoraThemeId;
 }
 
 /*** Applies nested ZORA theme overrides through the public Surface theme scope. */
 export function ZoraThemeScope({ children, themeId, mode, inverted }: ZoraThemeScopeProps) {
   if (mode === undefined && themeId === undefined && inverted === undefined) return children;
   return (
-    <ZoraThemeScopeInner mode={mode} themeId={themeId} inverted={inverted}>
+    <ZoraThemeScopeInner inverted={inverted} mode={mode} themeId={themeId}>
       {children}
     </ZoraThemeScopeInner>
   );
@@ -37,7 +38,7 @@ function ZoraThemeScopeInner({ children, themeId, mode, inverted }: ZoraThemeSco
     mode === undefined && inverted === undefined ? (
       children
     ) : (
-      <ThemeScope mode={mode} inverted={inverted}>
+      <ThemeScope inverted={inverted} mode={mode}>
         {children}
       </ThemeScope>
     );

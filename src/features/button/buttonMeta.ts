@@ -17,8 +17,8 @@ export const buttonMeta = {
     },
   },
   props: {
-    disabled: { type: 'boolean', category: 'State' },
-    loading: { type: 'boolean', category: 'State' },
+    disabled: { category: 'State', type: 'boolean' },
+    loading: { category: 'State', type: 'boolean' },
     children: {
       type: 'string',
       category: 'Content',
@@ -27,12 +27,12 @@ export const buttonMeta = {
       authoring: { authority: 'instance' },
     },
     accessibilityLabel: {
-      type: 'string',
       category: 'Accessibility',
       label: 'Accessible label',
+      type: 'string',
     },
-    leadingIcon: { type: 'object', category: 'Content', label: 'Leading icon' },
-    trailingIcon: { type: 'object', category: 'Content', label: 'Trailing icon' },
+    leadingIcon: { category: 'Content', label: 'Leading icon', type: 'object' },
+    trailingIcon: { category: 'Content', label: 'Trailing icon', type: 'object' },
     orientation: {
       type: 'enum',
       category: 'Layout',

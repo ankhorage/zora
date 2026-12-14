@@ -31,11 +31,11 @@ export function DatePickerContent({
         interactionPolicy={interactionPolicy}
         maxDate={resolvedMaxDate}
         minDate={resolvedMinDate}
-        onSelectedDateChange={onSelect}
         selectedDate={selectedDate ?? null}
         testID={testID}
+        onSelectedDateChange={onSelect}
       />
-      <Button fullWidth interactionPolicy={interactionPolicy} onPress={onDismiss} variant="ghost">
+      <Button fullWidth interactionPolicy={interactionPolicy} variant="ghost" onPress={onDismiss}>
         Cancel
       </Button>
     </View>

@@ -1,4 +1,4 @@
-import { Pressable } from '@ankhorage/surface';
+import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { SelectProps } from '../../../../types/select';
 import { Button } from '../../../button/public';
@@ -26,9 +26,9 @@ export function SelectTrigger<TValue extends string>({
         accessibilityLabel={displayLabel ?? props.placeholder ?? 'Select'}
         disabled={props.disabled}
         interactionPolicy={props.interactionPolicy}
-        onPress={props.readOnly ? undefined : onPress}
         style={{ alignSelf: 'stretch' }}
         testID={props.testID ? `${props.testID}-trigger` : undefined}
+        onPress={props.readOnly ? undefined : onPress}
       >
         <View
           align="center"
@@ -60,17 +60,17 @@ export function SelectTrigger<TValue extends string>({
 
   return (
     <Button
+      fullWidth
       color={props.invalid ? 'danger' : 'neutral'}
       disabled={props.disabled}
-      fullWidth
       interactionPolicy={props.interactionPolicy}
-      leadingIcon={props.leadingIcon}
       labelWeight={props.labelWeight ?? 'semiBold'}
-      onPress={props.readOnly ? undefined : onPress}
+      leadingIcon={props.leadingIcon}
       size={props.compact ? 's' : undefined}
       testID={props.testID ? `${props.testID}-trigger` : undefined}
       trailingIcon={SELECT_CHEVRON_ICON}
       variant="outline"
+      onPress={props.readOnly ? undefined : onPress}
     >
       {displayLabel ?? props.placeholder ?? 'Select'}
     </Button>
@@ -80,6 +80,6 @@ export function SelectTrigger<TValue extends string>({
 interface SelectTriggerProps<TValue extends string> {
   displayLabel: string | undefined;
   leadingMedia: SelectProps<TValue>['leadingMedia'];
-  onPress: () => void;
   props: SelectProps<TValue>;
+  onPress: () => void;
 }

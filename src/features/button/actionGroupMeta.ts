@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { buttonGroupMeta } from './buttonGroupMeta';
 
 export const actionGroupMeta = {

@@ -67,12 +67,12 @@ function ActivityIndicatorInner({
       >
         <svg
           aria-hidden="true"
+          className={animating ? animationClassName : undefined}
           focusable="false"
           height={dimension}
+          style={{ display: 'block' }}
           viewBox="0 0 32 32"
           width={dimension}
-          className={animating ? animationClassName : undefined}
-          style={{ display: 'block' }}
         >
           <circle
             cx="16"

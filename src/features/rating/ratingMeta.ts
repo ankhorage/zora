@@ -19,8 +19,8 @@ export const ratingMeta = {
     },
   },
   props: {
-    value: { type: 'number', category: 'Data', label: 'Value' },
-    max: { type: 'number', category: 'Data', label: 'Maximum', default: 5 },
+    value: { category: 'Data', label: 'Value', type: 'number' },
+    max: { category: 'Data', default: 5, label: 'Maximum', type: 'number' },
     color: {
       type: 'enum',
       category: 'Style',

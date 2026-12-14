@@ -1,5 +1,8 @@
-import { ResponsiveProvider, ThemeProvider, useTheme as useSurfaceTheme } from '@ankhorage/surface';
 import React from 'react';
+
+import { ResponsiveProvider } from '@ankhorage/surface/responsive-provider';
+import { ThemeProvider } from '@ankhorage/surface/theme-provider';
+import { useTheme as useSurfaceTheme } from '@ankhorage/surface/use-theme';
 
 import type { ZoraProviderProps } from '../../../../types/provider';
 import { createZoraThemeConfig } from '../../application/use-cases/createZoraThemeConfig';

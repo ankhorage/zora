@@ -18,11 +18,11 @@ Object.assign(globalThis, {
 
 let renderSheetContent: React.Dispatch<React.SetStateAction<React.ReactNode>> | undefined;
 let activeSheet:
+  | undefined
   | {
       readonly content: React.ReactNode;
       readonly onDismiss?: () => void;
-    }
-  | undefined;
+    };
 const dismissCalls: number[] = [];
 
 /*** Replaces the active request as another shared BottomSheet consumer would. */
@@ -83,8 +83,8 @@ await mock.module('../../composition/SelectOptionRow', () => ({
     onSelect,
     option,
   }: {
-    onSelect: (value: string) => void;
     option: { label: string; value: string };
+    onSelect: (value: string) => void;
   }) => <button onClick={() => onSelect(option.value)}>{option.label}</button>,
 }));
 await mock.module('../../composition/SelectSearchInput', () => ({
@@ -93,15 +93,15 @@ await mock.module('../../composition/SelectSearchInput', () => ({
     props,
     searchValue,
   }: {
-    onSearchChange: (value: string) => void;
     props: { searchable?: boolean };
     searchValue: string;
+    onSearchChange: (value: string) => void;
   }) =>
     props.searchable ? (
       <input
         aria-label="Search options"
-        onInput={(event) => onSearchChange(event.currentTarget.value)}
         value={searchValue}
+        onInput={(event) => onSearchChange(event.currentTarget.value)}
       />
     ) : null,
 }));
@@ -166,12 +166,12 @@ test('keeps an open native sheet reactive to search, options, and current select
   try {
     await mounted.render(
       <Select
-        onValueChange={(value) => initialSelection.push(value)}
+        searchable
         options={[
           { label: 'Alpha', value: 'alpha' },
           { label: 'Beta', value: 'beta' },
         ]}
-        searchable
+        onValueChange={(value) => initialSelection.push(value)}
       />,
     );
     await act(() => Promise.resolve().then(() => mounted.host.querySelector('button')?.click()));
@@ -189,13 +189,13 @@ test('keeps an open native sheet reactive to search, options, and current select
 
     await mounted.render(
       <Select
-        onValueChange={(value) => currentSelection.push(value)}
+        searchable
         options={[
           { label: 'Beta', value: 'beta' },
           { label: 'Gamma', value: 'gamma' },
         ]}
-        searchable
         searchValue="gamma"
+        onValueChange={(value) => currentSelection.push(value)}
       />,
     );
 
@@ -226,7 +226,7 @@ test('releases native sheet ownership when its Select unmounts or another sheet 
   activeSheet = undefined;
 
   try {
-    await mounted.render(<Select options={[{ label: 'Alpha', value: 'alpha' }]} searchable />);
+    await mounted.render(<Select searchable options={[{ label: 'Alpha', value: 'alpha' }]} />);
     await act(() => Promise.resolve().then(() => mounted.host.querySelector('button')?.click()));
     expect(mounted.host.querySelector('[data-testid="select-sheet"]')).not.toBeNull();
 
@@ -242,13 +242,13 @@ test('releases native sheet ownership when its Select unmounts or another sheet 
   activeSheet = undefined;
 
   try {
-    await replacement.render(<Select options={[{ label: 'Alpha', value: 'alpha' }]} searchable />);
+    await replacement.render(<Select searchable options={[{ label: 'Alpha', value: 'alpha' }]} />);
     await act(() =>
       Promise.resolve().then(() => replacement.host.querySelector('button')?.click()),
     );
     await act(() => Promise.resolve().then(() => replaceSheet(<div data-testid="other-sheet" />)));
 
-    await replacement.render(<Select options={[{ label: 'Beta', value: 'beta' }]} searchable />);
+    await replacement.render(<Select searchable options={[{ label: 'Beta', value: 'beta' }]} />);
     expect(replacement.host.querySelector('[data-testid="other-sheet"]')).not.toBeNull();
     expect(replacement.host.querySelector('[data-testid="select-sheet"]')).toBeNull();
 
@@ -266,11 +266,11 @@ test('does not reclaim a native sheet after external dismissal', async () => {
   activeSheet = undefined;
 
   try {
-    await mounted.render(<Select options={[{ label: 'Alpha', value: 'alpha' }]} searchable />);
+    await mounted.render(<Select searchable options={[{ label: 'Alpha', value: 'alpha' }]} />);
     await act(() => Promise.resolve().then(() => mounted.host.querySelector('button')?.click()));
     await act(() => Promise.resolve().then(() => dismissSheet()));
 
-    await mounted.render(<Select options={[{ label: 'Beta', value: 'beta' }]} searchable />);
+    await mounted.render(<Select searchable options={[{ label: 'Beta', value: 'beta' }]} />);
     expect(mounted.host.querySelector('[data-testid="select-sheet"]')).toBeNull();
     expect(dismissCalls).toHaveLength(0);
   } finally {
@@ -285,7 +285,7 @@ test('keeps its active native sheet through StrictMode effect cleanup and setup'
   activeSheet = undefined;
 
   try {
-    await mounted.render(<Select options={[{ label: 'Alpha', value: 'alpha' }]} searchable />);
+    await mounted.render(<Select searchable options={[{ label: 'Alpha', value: 'alpha' }]} />);
     await act(() => Promise.resolve().then(() => mounted.host.querySelector('button')?.click()));
 
     expect(mounted.host.querySelector('[data-testid="select-sheet"]')).not.toBeNull();
@@ -302,13 +302,13 @@ test('does not reclaim a replacement sheet when its previous Select receives upd
   activeSheet = undefined;
 
   try {
-    await mounted.render(<Select options={[{ label: 'Alpha', value: 'alpha' }]} searchable />);
+    await mounted.render(<Select searchable options={[{ label: 'Alpha', value: 'alpha' }]} />);
     await act(() => Promise.resolve().then(() => mounted.host.querySelector('button')?.click()));
 
     await act(() =>
       Promise.resolve().then(() => {
         replaceSheet(<div data-testid="other-sheet" />);
-        return mounted.render(<Select options={[{ label: 'Beta', value: 'beta' }]} searchable />);
+        return mounted.render(<Select searchable options={[{ label: 'Beta', value: 'beta' }]} />);
       }),
     );
 

@@ -5,7 +5,7 @@ import type { ButtonGroupProps } from './button-group';
 import type { ZoraControlSize } from './control';
 import type { ZoraColor } from './theme';
 
-export type ActionGroupPresentation = 'text' | 'icon' | 'icon-text';
+export type ActionGroupPresentation = 'icon' | 'icon-text' | 'text';
 
 export interface ActionGroupAction {
   /** Stable identity of the action within its group. */
@@ -14,8 +14,8 @@ export interface ActionGroupAction {
   label: string;
   disabled?: boolean;
   loading?: boolean;
-  onPress?: () => void;
   testID?: string;
+  onPress?: () => void;
 }
 
 /** Action of an `icon` or `icon-text` group, which must declare its icon. */
@@ -24,17 +24,17 @@ export interface ActionGroupIconAction extends ActionGroupAction {
 }
 
 export interface ActionGroupBaseProps extends ButtonGroupProps {
-  variant?: ZoraButtonVariant;
   color?: ZoraColor;
   size?: ZoraControlSize;
+  variant?: ZoraButtonVariant;
 }
 
 /** One presentation shared by every declarative action; icon presentations require icons. */
 export type ActionGroupContentProps =
   | {
-      presentation?: 'text';
       /** Declarative actions rendered before any `children`. */
       actions?: readonly ActionGroupAction[];
+      presentation?: 'text';
     }
   | {
       presentation: 'icon' | 'icon-text';

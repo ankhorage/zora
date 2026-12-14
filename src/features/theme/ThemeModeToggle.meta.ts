@@ -13,10 +13,10 @@ export const themeModeToggleMeta = {
   },
   props: {
     disabled: {
-      type: 'boolean',
       category: 'Behavior',
-      label: 'Disabled',
       default: false,
+      label: 'Disabled',
+      type: 'boolean',
     },
     size: {
       type: 'enum',

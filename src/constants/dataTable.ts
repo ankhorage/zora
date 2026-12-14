@@ -14,14 +14,14 @@ export const DATA_TABLE_SELECTION_EVENTS = {
     label: 'Selection change',
     payload: {
       eventType: 'dataTable.selectionChange',
-      fields: [{ path: 'selectedRowIds', type: 'unknown', label: 'Selected row IDs' }],
+      fields: [{ label: 'Selected row IDs', path: 'selectedRowIds', type: 'unknown' }],
     },
   },
   rowActivate: {
     label: 'Activate row',
     payload: {
       eventType: 'dataTable.rowActivate',
-      fields: [{ path: 'rowId', type: 'string', label: 'Row ID' }],
+      fields: [{ label: 'Row ID', path: 'rowId', type: 'string' }],
     },
   },
 } as const;

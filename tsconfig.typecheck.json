@@ -1,17 +1,17 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "target": "ES2022",
+    "exactOptionalPropertyTypes": false,
+    "forceConsistentCasingInFileNames": true,
     "lib": ["ES2022"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "strict": true,
+    "noEmit": true,
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": false,
-    "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "verbatimModuleSyntax": true,
-    "noEmit": true
+    "strict": true,
+    "target": "ES2022",
+    "verbatimModuleSyntax": true
   },
   "include": ["type-tests/**/*.ts"]
 }

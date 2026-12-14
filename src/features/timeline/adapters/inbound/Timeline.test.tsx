@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import type { TimelineProps } from '../../../../types/timeline';
 import type { ZoraProvider as ZoraProviderComponent } from '../../../theme/runtime';
+
 import type { Timeline as TimelineComponent } from './Timeline';
 
 const webDistRoot = join(import.meta.dir, '../../../../../web-dist');

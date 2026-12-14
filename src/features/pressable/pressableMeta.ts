@@ -23,7 +23,7 @@ export const pressableMeta = {
     },
   },
   props: {
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
+    disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
     feedback: {
       type: 'enum',
       category: 'Interaction',
@@ -32,9 +32,9 @@ export const pressableMeta = {
       default: 'auto',
     },
     accessibilityLabel: {
-      type: 'string',
       category: 'Accessibility',
       label: 'Accessible label',
+      type: 'string',
     },
   },
 } as const satisfies ZoraComponentMeta;

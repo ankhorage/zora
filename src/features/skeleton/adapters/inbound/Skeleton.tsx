@@ -22,9 +22,9 @@ function SkeletonInner({
       bg={theme.semantics.neutral.surfaceHover}
       height={height}
       radius={radius}
+      style={{ opacity: 0.72 }}
       testID={testID}
       width={width}
-      style={{ opacity: 0.72 }}
     />
   );
 }

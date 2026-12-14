@@ -8,27 +8,27 @@ export const emptyStateMeta = {
   blueprint: {
     label: 'Empty state',
     defaultProps: {
-      title: 'Nothing here yet',
       description: 'Try adding your first item.',
+      title: 'Nothing here yet',
     },
   },
   props: {
     title: {
-      type: 'string',
       category: 'Content',
-      label: 'Title',
       default: 'Nothing here yet',
+      label: 'Title',
+      type: 'string',
     },
     description: {
-      type: 'string',
       category: 'Content',
-      label: 'Description',
       default: 'Try adding your first item.',
+      label: 'Description',
+      type: 'string',
     },
     eyebrow: {
-      type: 'string',
       category: 'Content',
       label: 'Eyebrow',
+      type: 'string',
     },
   },
 } as const satisfies ZoraComponentMeta;

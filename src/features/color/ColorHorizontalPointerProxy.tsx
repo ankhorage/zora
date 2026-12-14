@@ -5,6 +5,6 @@ export { ColorHorizontalPointerProxy } from './ColorHorizontalPointerProxy.nativ
 export interface ColorHorizontalPointerProxyProps {
   readonly children: React.ReactNode;
   readonly disabled: boolean;
-  readonly onChange: (locationX: number) => void;
   readonly width: number;
+  readonly onChange: (locationX: number) => void;
 }

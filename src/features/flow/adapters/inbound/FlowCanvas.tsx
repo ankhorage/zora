@@ -1,3 +1,7 @@
+import React from 'react';
+import { Pressable, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+
 import {
   type GridPoint,
   type GridRect,
@@ -6,9 +10,6 @@ import {
   type GridViewportConstraints,
   viewportToWorld,
 } from '@ankhorage/grid-view';
-import React from 'react';
-import { Pressable, Text, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
 
 import type {
   FlowCanvasProps,
@@ -187,9 +188,9 @@ function FlowCanvasInner(props: FlowCanvasProps) {
       testID={props.testID}
     >
       <FlowToolbar
+        canDelete={(props.selectedNodeIds?.length ?? 0) > 0}
         canRedo={props.canRedo === true}
         canUndo={props.canUndo === true}
-        canDelete={(props.selectedNodeIds?.length ?? 0) > 0}
         readOnly={props.readOnly === true}
         onDelete={deleteSelectedNodes}
         onRedo={props.onRedo}
@@ -198,14 +199,14 @@ function FlowCanvasInner(props: FlowCanvasProps) {
         onZoomOut={() => setZoom(props.viewport.zoom - 0.1)}
       />
       <View
+        style={{ backgroundColor: theme.semantics.surface.default, flex: 1, minHeight: 300 }}
+        testID={props.testID ? `${props.testID}-viewport` : undefined}
         onLayout={(event) =>
           setSize({
             height: Math.round(event.nativeEvent.layout.height),
             width: Math.round(event.nativeEvent.layout.width),
           })
         }
-        testID={props.testID ? `${props.testID}-viewport` : undefined}
-        style={{ backgroundColor: theme.semantics.surface.default, flex: 1, minHeight: 300 }}
       >
         {size.width > 0 && size.height > 0 ? (
           <GridView
@@ -262,12 +263,12 @@ function createWorldBounds(items: readonly GridRectItem[], viewport: GridViewpor
 
 interface FlowToolbarProps {
   readonly canDelete: boolean;
-  readonly canUndo: boolean;
   readonly canRedo: boolean;
+  readonly canUndo: boolean;
+  readonly onRedo: (() => void) | undefined;
+  readonly onUndo: (() => void) | undefined;
   readonly readOnly: boolean;
   readonly onDelete: () => void;
-  readonly onUndo: (() => void) | undefined;
-  readonly onRedo: (() => void) | undefined;
   readonly onZoomIn: () => void;
   readonly onZoomOut: () => void;
 }
@@ -356,8 +357,8 @@ const FlowEdges = React.memo(function FlowEdges(props: {
   readonly connections: FlowCanvasProps['connections'];
   readonly layer: GridWorldLayerContext;
   readonly nodes: ReadonlyMap<string, FlowNodeData>;
-  readonly readOnly: boolean;
   readonly onDisconnect: FlowCanvasProps['onDisconnect'];
+  readonly readOnly: boolean;
 }) {
   const { theme } = useZoraTheme();
   const { layer } = props;
@@ -397,12 +398,12 @@ const FlowEdges = React.memo(function FlowEdges(props: {
       </Svg>
       {edges.map((edge) => (
         <FlowEdgeControl
-          key={edge.connection.id}
           connection={edge.connection}
-          onDisconnect={props.onDisconnect}
+          key={edge.connection.id}
           readOnly={props.readOnly}
           source={edge.source}
           target={edge.target}
+          onDisconnect={props.onDisconnect}
         />
       ))}
     </>
@@ -461,8 +462,8 @@ const FlowEdgeControl = React.memo(function FlowEdgeControl(props: {
 /** Render controlled palette insertion requests. */
 function FlowPalette(props: {
   readonly items: FlowCanvasProps['paletteItems'];
-  readonly readOnly: boolean;
   readonly onInsert: FlowCanvasProps['onInsert'];
+  readonly readOnly: boolean;
 }) {
   const { theme } = useZoraTheme();
   if (!props.items?.length) return null;
@@ -473,12 +474,12 @@ function FlowPalette(props: {
     >
       {props.items.map((item) => (
         <Pressable
-          key={item.id}
           accessibilityHint="Insert this node"
           accessibilityLabel={item.title}
           accessibilityRole="button"
           accessibilityState={{ disabled: props.readOnly || item.disabled }}
           disabled={props.readOnly || item.disabled}
+          key={item.id}
           style={{
             backgroundColor: theme.semantics.neutral.surface,
             borderRadius: 8,

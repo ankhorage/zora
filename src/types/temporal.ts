@@ -19,8 +19,8 @@ export type TemporalDataValue =
   | boolean
   | null
   | number
-  | string
   | readonly TemporalDataValue[]
+  | string
   | { readonly [key: string]: TemporalDataValue };
 
 /**
@@ -31,17 +31,17 @@ export type TemporalDataValue =
 export type TemporalTimedRange =
   | {
       readonly allDay: false;
+      readonly duration: TemporalDuration;
       readonly start: TemporalInstant;
-      readonly end: TemporalInstant;
-      readonly duration?: never;
       readonly timeZone: TemporalTimeZone;
+      readonly end?: never;
     }
   | {
       readonly allDay: false;
+      readonly end: TemporalInstant;
       readonly start: TemporalInstant;
-      readonly end?: never;
-      readonly duration: TemporalDuration;
       readonly timeZone: TemporalTimeZone;
+      readonly duration?: never;
     };
 
 /**
@@ -51,22 +51,22 @@ export type TemporalTimedRange =
 export type TemporalAllDayRange =
   | {
       readonly allDay: true;
+      readonly duration: TemporalDuration;
       readonly start: TemporalDate;
-      readonly end: TemporalDate;
-      readonly duration?: never;
+      readonly end?: never;
     }
   | {
       readonly allDay: true;
+      readonly end: TemporalDate;
       readonly start: TemporalDate;
-      readonly end?: never;
-      readonly duration: TemporalDuration;
+      readonly duration?: never;
     };
 
 /** A timed or all-day interval with exactly one way to define its exclusive end. */
 export type TemporalRange = TemporalAllDayRange | TemporalTimedRange;
 
 /** The availability an event contributes without disclosing its details. */
-export type TemporalAvailability = 'free' | 'busy' | 'tentative' | 'unavailable';
+export type TemporalAvailability = 'busy' | 'free' | 'tentative' | 'unavailable';
 
 /** A provider-neutral lifecycle state for a scheduled event. */
 export type TemporalEventStatus = 'cancelled' | 'confirmed' | 'draft' | 'tentative';
@@ -76,11 +76,11 @@ export type TemporalTone = 'accent' | 'critical' | 'info' | 'neutral' | 'positiv
 
 /** A person or organization participating in an event without provider-specific identity objects. */
 export interface TemporalParticipant {
+  readonly email?: string;
   readonly id?: string;
   readonly name?: string;
-  readonly email?: string;
-  readonly role?: 'optional' | 'organizer' | 'required' | 'resource';
   readonly response?: 'accepted' | 'declined' | 'delegated' | 'needs-action' | 'tentative';
+  readonly role?: 'optional' | 'organizer' | 'required' | 'resource';
 }
 
 /**
@@ -100,14 +100,14 @@ export interface TemporalReminder {
  */
 export interface TemporalRecurrenceRule<TValue extends TemporalDate | TemporalInstant> {
   readonly frequency: 'daily' | 'monthly' | 'weekly' | 'yearly';
-  readonly interval?: number;
   readonly count?: number;
+  readonly interval?: number;
+  readonly monthDays?: readonly number[];
+  readonly months?: readonly number[];
   readonly until?: TValue;
   readonly weekdays?: readonly (
     'friday' | 'monday' | 'saturday' | 'sunday' | 'thursday' | 'tuesday' | 'wednesday'
   )[];
-  readonly monthDays?: readonly number[];
-  readonly months?: readonly number[];
 }
 
 /**
@@ -144,20 +144,20 @@ export interface TemporalInteroperabilityData {
 interface TemporalEventBase {
   readonly id: string;
   readonly title: string;
-  readonly description?: string;
-  readonly location?: string;
-  readonly conferenceUrl?: string;
-  readonly calendarId?: string;
-  readonly tone?: TemporalTone;
-  readonly availability?: TemporalAvailability;
-  readonly status?: TemporalEventStatus;
-  readonly resourceIds?: readonly string[];
-  readonly organizer?: TemporalParticipant;
   readonly attendees?: readonly TemporalParticipant[];
-  readonly reminders?: readonly TemporalReminder[];
+  readonly availability?: TemporalAvailability;
+  readonly calendarId?: string;
+  readonly conferenceUrl?: string;
+  readonly description?: string;
   readonly editable?: boolean;
-  readonly metadata?: Readonly<Record<string, TemporalDataValue>>;
   readonly interoperability?: readonly TemporalInteroperabilityData[];
+  readonly location?: string;
+  readonly metadata?: Readonly<Record<string, TemporalDataValue>>;
+  readonly organizer?: TemporalParticipant;
+  readonly reminders?: readonly TemporalReminder[];
+  readonly resourceIds?: readonly string[];
+  readonly status?: TemporalEventStatus;
+  readonly tone?: TemporalTone;
 }
 
 /** A provider-neutral timed event with instant-based recurrence values. */

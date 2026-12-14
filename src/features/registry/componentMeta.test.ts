@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 import { ZORA_COLORS } from '../theme/colorModel';
+
 import type { BarcodeScannerViewProps, ZoraComponentEventPayloadKind } from '.';
 import { ZORA_COMPONENT_META } from '.';
 
@@ -169,7 +170,7 @@ describe('ZORA_COMPONENT_META event metadata', () => {
     });
     expect(ZORA_COMPONENT_META.TextInput.bindings?.events?.changeText.payload).toEqual({
       eventType: 'textInput.changeText',
-      fields: [{ path: 'value', type: 'string', label: 'Value' }],
+      fields: [{ label: 'Value', path: 'value', type: 'string' }],
     });
     expect(ZORA_COMPONENT_META.Checkbox.events?.checkedChange).toMatchObject({
       eventType: 'checkbox.checkedChange',
@@ -177,7 +178,7 @@ describe('ZORA_COMPONENT_META event metadata', () => {
     });
     expect(ZORA_COMPONENT_META.Checkbox.bindings?.events?.checkedChange.payload).toEqual({
       eventType: 'checkbox.checkedChange',
-      fields: [{ path: 'checked', type: 'boolean', label: 'Checked' }],
+      fields: [{ label: 'Checked', path: 'checked', type: 'boolean' }],
     });
     expect(ZORA_COMPONENT_META.Switch.events?.checkedChange).toMatchObject({
       eventType: 'switch.checkedChange',
@@ -185,7 +186,7 @@ describe('ZORA_COMPONENT_META event metadata', () => {
     });
     expect(ZORA_COMPONENT_META.Switch.bindings?.events?.checkedChange.payload).toEqual({
       eventType: 'switch.checkedChange',
-      fields: [{ path: 'checked', type: 'boolean', label: 'Checked' }],
+      fields: [{ label: 'Checked', path: 'checked', type: 'boolean' }],
     });
   });
 
@@ -266,6 +267,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
   test('direct manifest node leaf/container rules', () => {
     const expectedLeafNodes = new Set([
       'ActivityIndicator',
+      'Map',
       'Audio',
       'AuthScreen',
       'ForgotPasswordForm',
@@ -343,7 +345,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'Accordion',
       'ViewTransition',
       'AccordionItem',
-      'Dialog',
+      'Modal',
       'Form',
       'Gradient',
       'Game',
@@ -394,9 +396,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
         continue;
       }
 
-      throw new Error(
-        `Direct manifest node '${key}' must be categorized as leaf or container in the test.`,
-      );
+      throw new Error(`Direct manifest node '${key}' must be a leaf or container.`);
     }
   });
 
@@ -441,15 +441,15 @@ describe('ZORA_COMPONENT_META invariants', () => {
       type: 'array',
       itemType: 'object',
       fields: [
-        { path: '[].column', type: 'number', label: 'Column' },
-        { path: '[].row', type: 'number', label: 'Row' },
+        { label: 'Column', path: '[].column', type: 'number' },
+        { label: 'Row', path: '[].row', type: 'number' },
       ],
     });
     expect(ZORA_COMPONENT_META.ChessBoard.bindings?.props?.selectedCell?.value).toEqual({
       type: 'object',
       fields: [
-        { path: 'column', type: 'number', label: 'Column' },
-        { path: 'row', type: 'number', label: 'Row' },
+        { label: 'Column', path: 'column', type: 'number' },
+        { label: 'Row', path: 'row', type: 'number' },
       ],
     });
     expect(ZORA_COMPONENT_META.OpeningBook.bindings?.props?.moves?.value).toEqual({
@@ -560,13 +560,13 @@ describe('ZORA_COMPONENT_META invariants', () => {
     expect(timeline.allowedChildren).toEqual([]);
     expect(timeline.blueprint?.defaultProps).toEqual({ items: [] });
     expect(timeline.props.items?.itemSchema).toEqual([
-      { key: 'id', schema: { type: 'string', category: 'Identity', label: 'Event ID' } },
-      { key: 'title', schema: { type: 'string', category: 'Content', label: 'Title' } },
+      { key: 'id', schema: { category: 'Identity', label: 'Event ID', type: 'string' } },
+      { key: 'title', schema: { category: 'Content', label: 'Title', type: 'string' } },
       {
         key: 'description',
-        schema: { type: 'string', category: 'Content', label: 'Description' },
+        schema: { category: 'Content', label: 'Description', type: 'string' },
       },
-      { key: 'meta', schema: { type: 'string', category: 'Content', label: 'Date and time' } },
+      { key: 'meta', schema: { category: 'Content', label: 'Date and time', type: 'string' } },
       {
         key: 'status',
         schema: {
@@ -576,7 +576,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
           enum: ZORA_COLORS,
         },
       },
-      { key: 'icon', schema: { type: 'object', category: 'Content', label: 'Icon marker' } },
+      { key: 'icon', schema: { category: 'Content', label: 'Icon marker', type: 'object' } },
       {
         key: 'marker',
         schema: {
@@ -589,9 +589,9 @@ describe('ZORA_COMPONENT_META invariants', () => {
       {
         key: 'markerAlt',
         schema: {
-          type: 'string',
           category: 'Accessibility',
           label: 'Marker alternative text',
+          type: 'string',
         },
       },
     ]);
@@ -786,8 +786,8 @@ describe('ViewTransition authoring metadata', () => {
   test('declares serializable transition events without DOM instances', () => {
     const meta = ZORA_COMPONENT_META.ViewTransition;
     const expectedPayload = [
-      { path: 'name', type: 'string', label: 'Transition name' },
-      { path: 'types', type: 'unknown', label: 'Transition types' },
+      { label: 'Transition name', path: 'name', type: 'string' },
+      { label: 'Transition types', path: 'types', type: 'unknown' },
     ];
     const events = [meta.events?.exit, meta.events?.update, meta.events?.share];
 

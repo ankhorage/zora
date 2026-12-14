@@ -138,13 +138,13 @@ export const tabletopTableMeta = {
     props: {
       seats: {
         label: 'Seats',
-        value: { type: 'array', itemType: 'object' },
+        value: { itemType: 'object', type: 'array' },
         acceptsFallback: true,
         acceptsTransforms: true,
       },
       centerCards: {
         label: 'Center cards',
-        value: { type: 'array', itemType: 'object' },
+        value: { itemType: 'object', type: 'array' },
         acceptsFallback: true,
         acceptsTransforms: true,
       },
@@ -223,12 +223,12 @@ export const pokerTrainingTableMeta = {
         value: {
           type: 'object',
           fields: [
-            { path: 'blinds', type: 'object', label: 'Blinds' },
-            { path: 'heroPosition', type: 'string', label: 'Hero position' },
-            { path: 'heroCards', type: 'array', label: 'Hero cards' },
-            { path: 'communityCards', type: 'array', label: 'Community cards' },
-            { path: 'pot', type: 'number', label: 'Pot' },
-            { path: 'players', type: 'array', label: 'Players' },
+            { label: 'Blinds', path: 'blinds', type: 'object' },
+            { label: 'Hero position', path: 'heroPosition', type: 'string' },
+            { label: 'Hero cards', path: 'heroCards', type: 'array' },
+            { label: 'Community cards', path: 'communityCards', type: 'array' },
+            { label: 'Pot', path: 'pot', type: 'number' },
+            { label: 'Players', path: 'players', type: 'array' },
           ],
         },
         acceptsFallback: true,
