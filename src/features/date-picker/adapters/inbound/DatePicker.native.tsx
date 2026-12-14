@@ -1,5 +1,6 @@
-import { formatLocalDate } from '@ankhorage/utility/date';
 import React from 'react';
+
+import { formatLocalDate } from '@ankhorage/utility/date';
 
 import type { DatePickerProps } from '../../../../types/date-picker';
 import { useBottomSheet } from '../../../bottom-sheet/public';
@@ -26,13 +27,13 @@ function DatePickerInner({ themeId: _themeId, mode: _mode, ...props }: DatePicke
           label={props.label}
           maxDate={props.maxDate}
           minDate={props.minDate}
+          testID={props.testID}
+          value={props.value}
           onDismiss={dismiss}
           onSelect={(date) => {
             props.onValueChange?.(formatLocalDate(date));
             dismiss();
           }}
-          testID={props.testID}
-          value={props.value}
         />
       ),
     });

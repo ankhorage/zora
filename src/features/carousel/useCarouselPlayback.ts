@@ -16,7 +16,7 @@ export function useCarouselPlayback({
   reducedMotion,
 }: CarouselPlaybackOptions) {
   const [uncontrolledIndex, setUncontrolledIndex] = React.useState(defaultIndex);
-  const [direction, setDirection] = React.useState<1 | -1>(1);
+  const [direction, setDirection] = React.useState<-1 | 1>(1);
   const [progress] = React.useState(() => new Animated.Value(0));
   const systemReducedMotion = useSystemReducedMotion();
   const shouldReduceMotion = reducedMotion ?? systemReducedMotion;
@@ -28,7 +28,7 @@ export function useCarouselPlayback({
     autoPlay && !paused && slides.length > 1 && canAdvance && !controlledWithoutHandler;
 
   const navigate = React.useCallback(
-    (target: number, nextDirection: 1 | -1) => {
+    (target: number, nextDirection: -1 | 1) => {
       if (slides.length < 2 || controlledWithoutHandler) return;
       const next = loop
         ? (target + slides.length) % slides.length
@@ -75,15 +75,15 @@ export function useCarouselPlayback({
 
 type CarouselPlaybackOptions = Pick<
   CarouselProps,
-  | 'slides'
-  | 'index'
-  | 'defaultIndex'
-  | 'onIndexChange'
   | 'autoPlay'
-  | 'paused'
-  | 'loop'
+  | 'defaultIndex'
+  | 'index'
   | 'intervalMs'
+  | 'loop'
+  | 'onIndexChange'
+  | 'paused'
   | 'reducedMotion'
+  | 'slides'
 >;
 
 /*** Clamp a controlled index whenever the consumer changes the slide collection. */

@@ -2,6 +2,7 @@ import type { ThemeModeToggleProps } from '../../../../types/theme-mode-toggle';
 import { IconButton } from '../../../button/public';
 import { useZoraTheme } from '../../composition/useZoraTheme';
 import { resolveThemeModeToggleState } from '../../utils/resolveThemeModeToggleState';
+
 import { withZoraThemeScope } from './withZoraThemeScope';
 
 /*** Provide a theme mode control with inherited surface polarity. */
@@ -24,10 +25,10 @@ function ThemeModeToggleInner({
       icon={{ name: state.iconName }}
       interactionPolicy={interactionPolicy}
       label={state.label}
-      onPress={() => setMode(state.nextMode)}
       size={size}
       testID={testID}
       variant="ghost"
+      onPress={() => setMode(state.nextMode)}
     />
   );
 }

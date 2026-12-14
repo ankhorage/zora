@@ -15,7 +15,7 @@ test('resolves RadioGroup theme defaults while preserving instance overrides', (
       gap: 'l',
       color: 'danger',
       size: 's',
-      themeFields: { gap: 'xs', color: 'secondary', size: 'l' },
+      themeFields: { color: 'secondary', gap: 'xs', size: 'l' },
     }),
   ).toEqual({ gap: 'l', color: 'danger', size: 's' });
 });

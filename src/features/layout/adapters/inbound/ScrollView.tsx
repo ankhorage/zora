@@ -1,9 +1,11 @@
-import { ScrollView as SurfaceScrollView } from '@ankhorage/surface';
 import React from 'react';
+
+import { ScrollView as SurfaceScrollView } from '@ankhorage/surface';
 
 import type { ScrollViewProps } from '../../../../types/layout';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { createScrollGestureLock } from '../../utils/createScrollGestureLock';
+
 import { ScrollGestureLockContext } from './ScrollGestureLockContext';
 import { useScrollGestureLock } from './useScrollGestureLock';
 
@@ -31,8 +33,8 @@ function ScrollViewInner({
     <ScrollGestureLockContext.Provider value={lock}>
       <SurfaceScrollView
         {...props}
-        onRefresh={interactionPolicy === 'passive' ? undefined : onRefresh}
         scrollEnabled={scrollEnabled && activeGestures === 0}
+        onRefresh={interactionPolicy === 'passive' ? undefined : onRefresh}
       />
     </ScrollGestureLockContext.Provider>
   );

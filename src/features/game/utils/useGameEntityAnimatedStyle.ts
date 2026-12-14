@@ -1,18 +1,19 @@
 import { Animated } from 'react-native';
 
 import type { GameEntityProps } from '../../../types/gamePresentation';
+
 import { resolveGameEntityMotionPlan } from './resolveGameEntityMotionPlan';
 import { useAnimatedGameEntityValue } from './useAnimatedGameEntityValue';
 import { useGameEntityMotionProgress } from './useGameEntityMotionProgress';
 import { useGameReducedMotion } from './useGameReducedMotion';
 
 interface GameEntityAnimatedValues {
+  readonly opacity: Animated.Value;
+  readonly progress: Animated.Value;
+  readonly rotation: Animated.Value;
+  readonly scale: Animated.Value;
   readonly x: Animated.Value;
   readonly y: Animated.Value;
-  readonly opacity: Animated.Value;
-  readonly scale: Animated.Value;
-  readonly rotation: Animated.Value;
-  readonly progress: Animated.Value;
 }
 
 /*** Compose bound GameEntity values with optional relative presentation motion. */

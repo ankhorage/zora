@@ -1,4 +1,4 @@
-export function resolveProgressFraction({ value, max }: { value: number; max: number }): number {
+export function resolveProgressFraction({ value, max }: { max: number; value: number }): number {
   if (!Number.isFinite(value) || !Number.isFinite(max) || max <= 0) {
     return 0;
   }

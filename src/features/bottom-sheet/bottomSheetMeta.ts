@@ -17,12 +17,12 @@ export const bottomSheetMeta = {
     },
   },
   props: {
-    open: { type: 'boolean', category: 'State', default: false },
-    snapPoints: { type: 'array', category: 'Layout' },
-    initialIndex: { type: 'number', category: 'State' },
-    enableDynamicSizing: { type: 'boolean', category: 'Layout' },
-    enablePanDownToClose: { type: 'boolean', category: 'Behavior' },
-    dismissOnBackdropPress: { type: 'boolean', category: 'Behavior' },
+    open: { category: 'State', default: false, type: 'boolean' },
+    snapPoints: { category: 'Layout', type: 'array' },
+    initialIndex: { category: 'State', type: 'number' },
+    enableDynamicSizing: { category: 'Layout', type: 'boolean' },
+    enablePanDownToClose: { category: 'Behavior', type: 'boolean' },
+    dismissOnBackdropPress: { category: 'Behavior', type: 'boolean' },
     keyboardBehavior: {
       type: 'enum',
       category: 'Behavior',

@@ -1,5 +1,6 @@
-import type { RoleSemantics, SurfaceTheme } from '@ankhorage/surface';
 import React from 'react';
+
+import type { RoleSemantics, SurfaceTheme } from '@ankhorage/surface';
 
 import type { ZoraColor } from '../../../../types/theme';
 import type { TimelineItem, TimelineProps } from '../../../../types/timeline';
@@ -63,10 +64,10 @@ function TimelineInner({
 
     return (
       <View
-        direction="row"
-        key={item.id}
         align="stretch"
+        direction="row"
         gap="m"
+        key={item.id}
         testID={item.testID}
         wrap="nowrap"
       >
@@ -95,8 +96,8 @@ function TimelineInner({
               borderWidth={1}
               height={iconMarkerSize}
               radius="full"
-              width={iconMarkerSize}
               style={{ alignItems: 'center', justifyContent: 'center' }}
+              width={iconMarkerSize}
             >
               {item.icon ? (
                 <Icon
@@ -119,7 +120,7 @@ function TimelineInner({
         </View>
 
         <View flex={1} gap="xs" pb={showConnector ? gap : undefined} testID={testID}>
-          <View direction="row" align="flex-start" gap="s" justify="space-between" wrap="wrap">
+          <View align="flex-start" direction="row" gap="s" justify="space-between" wrap="wrap">
             <Heading level={compact ? 4 : 3}>{item.title}</Heading>
             {item.meta ? (
               <Text emphasis="muted" variant="caption">

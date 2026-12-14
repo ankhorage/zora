@@ -3,6 +3,7 @@ import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import type { GameInputZoneProps } from '../../../../types/gamePresentation';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { toGamePercentage } from '../../utils/toGamePercentage';
+
 import { useGameInputZoneResponder } from './useGameInputZoneResponder';
 
 /*** Capture pointer/touch geometry and optional keyboard input as normalized generic Game events. */
@@ -50,18 +51,18 @@ function GameInputZoneInner({
         ? { onResponderGrant: dispatchPointer, onResponderMove: dispatchPointer }
         : { onResponderRelease: dispatchPointer })}
       collapsable={false}
-      onLayout={handleLayout}
-      onStartShouldSetResponder={shouldSetResponder}
       pointerEvents={enabled && interactionPolicy !== 'passive' ? 'auto' : 'none'}
       style={createInputZoneStyle({ x, y, width, height, zIndex })}
+      onLayout={handleLayout}
+      onStartShouldSetResponder={shouldSetResponder}
     />
   );
 }
 
 interface GameInputZoneKeyboardPropsInput {
-  readonly dispatchKeyboard: (event: { readonly key: string; preventDefault(): void }) => void;
   readonly enabled: boolean;
   readonly keyboardBindings: GameInputZoneProps['keyboardBindings'];
+  readonly dispatchKeyboard: (event: { readonly key: string; preventDefault(): void }) => void;
 }
 
 /*** Add a focusable web keyboard target only when the input zone owns key bindings. */
@@ -90,10 +91,10 @@ interface GameInputZoneKeyboardEvent {
 }
 
 interface InputZoneStyleInput {
+  readonly height: number;
+  readonly width: number;
   readonly x: number;
   readonly y: number;
-  readonly width: number;
-  readonly height: number;
   readonly zIndex: number;
 }
 

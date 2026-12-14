@@ -25,11 +25,11 @@ describe('Tabletop presentation', () => {
       tableSize: '6max',
       heroPosition: 'CO',
       heroCards: [{ rank: 'A', suit: 'spades' }],
-      blinds: { small: 1, big: 2 },
+      blinds: { big: 2, small: 1 },
       pot: 24,
       players: [
         { position: 'CO', stack: 200 },
-        { position: 'BTN', folded: true },
+        { folded: true, position: 'BTN' },
       ],
     });
     expect(state.seatCount).toBe(6);
@@ -96,10 +96,10 @@ describe('Tabletop presentation', () => {
           testID="hand"
         />
         <TabletopTable
-          shape="circle"
           seats={[
             { id: 'hero', label: 'Hero', sublabel: '100 BB', selected: true, tokenLabel: 'D' },
           ]}
+          shape="circle"
           testID="table"
         />
         <PokerTrainingTable task={{ tableSize: '6max', heroPosition: 'CO' }} testID="poker" />

@@ -3,6 +3,7 @@ import React from 'react';
 import type { GradientProps } from '../../../../types/gradient';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { useGradientRenderer } from './GradientRendererContext';
 
 function GradientInner({
@@ -28,9 +29,9 @@ function GradientInner({
       height={height}
       minHeight={minHeight}
       radius={radius}
+      style={{ overflow: 'hidden' }}
       testID={testID}
       width={width}
-      style={{ overflow: 'hidden' }}
     >
       {React.createElement(
         gradientRenderer,

@@ -18,6 +18,7 @@ export function ColorHorizontalPointerProxy({
 
   return (
     <div
+      style={{ touchAction: 'none' }}
       onMouseDown={(event) => {
         if (disabled) return;
         dragging.current = true;
@@ -30,7 +31,6 @@ export function ColorHorizontalPointerProxy({
         if (!disabled && dragging.current) changeAt(event);
         dragging.current = false;
       }}
-      style={{ touchAction: 'none' }}
     >
       {children}
     </div>

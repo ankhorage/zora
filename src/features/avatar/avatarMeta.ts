@@ -12,16 +12,16 @@ export const avatarMeta = {
       mediaKinds: ['image'],
     },
     name: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     initials: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     label: {
-      type: 'string',
       category: 'Accessibility',
+      type: 'string',
     },
     size: {
       type: 'enum',

@@ -10,8 +10,8 @@ export function resolveBadgeRecipe({
   size = 'm',
 }: {
   color?: ZoraColor;
-  variant?: ZoraBadgeVariant;
   size?: ZoraControlSize;
-}): Pick<SurfaceBadgeProps, 'size' | 'color' | 'variant'> {
+  variant?: ZoraBadgeVariant;
+}): Pick<SurfaceBadgeProps, 'color' | 'size' | 'variant'> {
   return { size, color, variant };
 }

@@ -2,10 +2,10 @@ import React from 'react';
 
 import type { SignUpFormProps } from '../../../../types/auth';
 import type { FormFieldConfig, FormValues } from '../../../../types/form';
-import { Button } from '../../../button/public';
-import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { AuthForm } from './AuthForm';
+import { AuthFormSignInAction } from './AuthFormSignInAction';
 
 const defaultSignUpFields = [
   {
@@ -52,20 +52,13 @@ function SignUpFormInner({
     <AuthForm
       actions={
         onSignIn ? (
-          <View direction="row" gap="s" wrap="wrap">
-            <Button
-              disabled={disabled || loading}
-              variant="ghost"
-              onPress={() => {
-                void onSignIn();
-              }}
-              size="s"
-              color="neutral"
-              interactionPolicy={interactionPolicy}
-            >
-              {signInLabel}
-            </Button>
-          </View>
+          <AuthFormSignInAction
+            disabled={disabled}
+            interactionPolicy={interactionPolicy}
+            label={signInLabel}
+            loading={loading}
+            onSignIn={onSignIn}
+          />
         ) : undefined
       }
       disabled={disabled}
@@ -73,11 +66,11 @@ function SignUpFormInner({
       fields={fields}
       interactionPolicy={interactionPolicy}
       loading={loading}
-      onChange={setValues}
-      onSubmit={onSubmit}
       submitLabel={submitLabel}
       testID={testID}
       values={values}
+      onChange={setValues}
+      onSubmit={onSubmit}
     />
   );
 }

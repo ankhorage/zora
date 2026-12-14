@@ -8,7 +8,7 @@ const themeModeSchema: DataSchema = {
   type: 'object',
   required: ['primaryColor', 'harmony'],
   properties: {
-    primaryColor: { type: 'string', title: 'Primary color' },
+    primaryColor: { title: 'Primary color', type: 'string' },
     harmony: { type: 'string', title: 'Harmony', enum: [...COLOR_HARMONIES] },
   },
 };
@@ -18,12 +18,12 @@ const themeConfigSchema: DataSchema = {
   title: 'Theme config',
   required: ['id', 'name', 'light', 'dark'],
   properties: {
-    id: { type: 'string', title: 'Theme ID' },
-    name: { type: 'string', title: 'Theme name' },
+    id: { title: 'Theme ID', type: 'string' },
+    name: { title: 'Theme name', type: 'string' },
     light: themeModeSchema,
     dark: themeModeSchema,
-    tokens: { type: 'object', additionalProperties: true },
-    recipes: { type: 'object', additionalProperties: true },
+    tokens: { additionalProperties: true, type: 'object' },
+    recipes: { additionalProperties: true, type: 'object' },
   },
 };
 
@@ -33,8 +33,8 @@ const selectionTargetSchema: DataSchema = {
   properties: {
     id: { type: 'string' },
     swatch: { type: 'string' },
-    target: { type: 'object', additionalProperties: true },
-    contexts: { type: 'array', items: { type: 'object', additionalProperties: true } },
+    target: { additionalProperties: true, type: 'object' },
+    contexts: { type: 'array', items: { additionalProperties: true, type: 'object' } },
     tiePolicy: { type: 'string' },
   },
 };
@@ -91,8 +91,8 @@ const computedModeSchema: DataSchema = {
   required: ['mode', 'generated', 'surfaceTheme', 'selections', 'diagnostics', 'provenance'],
   properties: {
     mode: { type: 'string', enum: ['light', 'dark'] },
-    generated: { type: 'object', additionalProperties: true },
-    surfaceTheme: { type: 'object', additionalProperties: true },
+    generated: { additionalProperties: true, type: 'object' },
+    surfaceTheme: { additionalProperties: true, type: 'object' },
     selections: {
       type: 'array',
       items: {
@@ -100,7 +100,7 @@ const computedModeSchema: DataSchema = {
         required: ['request', 'result'],
         properties: {
           request: selectionTargetSchema,
-          result: { type: 'object', additionalProperties: true, nullable: true },
+          result: { additionalProperties: true, nullable: true, type: 'object' },
         },
       },
     },
@@ -155,9 +155,9 @@ export function createThemeCapabilities(): readonly Capability[] {
           type: 'object',
           required: ['id', 'name', 'primaryColor', 'harmony'],
           properties: {
-            id: { type: 'string', title: 'Theme ID' },
-            name: { type: 'string', title: 'Theme name' },
-            primaryColor: { type: 'string', title: 'Primary color' },
+            id: { title: 'Theme ID', type: 'string' },
+            name: { title: 'Theme name', type: 'string' },
+            primaryColor: { title: 'Primary color', type: 'string' },
             harmony: { type: 'string', title: 'Harmony', enum: [...COLOR_HARMONIES] },
           },
         },

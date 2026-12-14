@@ -50,15 +50,15 @@ function ChipGroupInner<TValue extends string = string>({
 
     return (
       <Chip
-        interactionPolicy={interactionPolicy}
-        key={item.value}
+        color={color}
         disabled={itemDisabled}
         icon={item.icon}
-        onPress={handlePress}
+        interactionPolicy={interactionPolicy}
+        key={item.value}
         selected={isSelected}
         size={size}
         testID={item.testID}
-        color={color}
+        onPress={handlePress}
       >
         {item.label}
       </Chip>
@@ -66,7 +66,7 @@ function ChipGroupInner<TValue extends string = string>({
   };
 
   return (
-    <View direction="row" align="center" gap="s" testID={testID} wrap={wrap ? 'wrap' : 'nowrap'}>
+    <View align="center" direction="row" gap="s" testID={testID} wrap={wrap ? 'wrap' : 'nowrap'}>
       {items.map(renderChip)}
     </View>
   );

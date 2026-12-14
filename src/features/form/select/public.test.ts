@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { SelectProps } from '../../../types/select';
+
 import { selectMeta } from './selectMeta';
 
 test('Select is a direct manifest node with controlled selection and search payloads', () => {
@@ -13,15 +14,15 @@ test('Select is a direct manifest node with controlled selection and search payl
     label: 'Search change',
     eventType: 'select.searchChange',
     description: 'Emitted when the searchable option query changes.',
-    payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+    payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
   });
   expect(selectMeta.bindings.props.options.value).toEqual({
     type: 'array',
     itemType: 'object',
     fields: [
-      { path: '[].value', type: 'string', label: 'Value' },
-      { path: '[].label', type: 'string', label: 'Label' },
-      { path: '[].disabled', type: 'boolean', label: 'Disabled' },
+      { label: 'Value', path: '[].value', type: 'string' },
+      { label: 'Label', path: '[].label', type: 'string' },
+      { label: 'Disabled', path: '[].disabled', type: 'boolean' },
     ],
   });
   expect(selectMeta.bindings.props.searchValue.value.type).toBe('string');

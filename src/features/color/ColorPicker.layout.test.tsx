@@ -24,14 +24,14 @@ test('renders the same 8-by-8 Grid geometry in both inherited theme modes', asyn
     { ColorPicker: typeof ColorPickerComponent },
     {
       GradientRendererProvider: React.ComponentType<{
-        readonly children?: React.ReactNode;
         readonly renderer: React.ComponentType<{ readonly children?: React.ReactNode }>;
+        readonly children?: React.ReactNode;
       }>;
     },
     {
       ZoraProvider: React.ComponentType<{
-        readonly children?: React.ReactNode;
         readonly mode: string;
+        readonly children?: React.ReactNode;
       }>;
     },
   ];
@@ -41,11 +41,11 @@ test('renders the same 8-by-8 Grid geometry in both inherited theme modes', asyn
       <GradientRendererProvider renderer={({ children }) => <div>{children}</div>}>
         <ZoraProvider mode={mode}>
           <ColorPicker
-            onDismiss={() => undefined}
-            onValueChange={() => undefined}
             primaryColor="#2563eb"
             testID={`picker-${mode}`}
             width={560}
+            onDismiss={() => undefined}
+            onValueChange={() => undefined}
           />
         </ZoraProvider>
       </GradientRendererProvider>,
@@ -84,14 +84,14 @@ test('renders duplicate catalog tones with human-readable qualifiers and stable 
     { ColorPicker: typeof ColorPickerComponent },
     {
       GradientRendererProvider: React.ComponentType<{
-        readonly children?: React.ReactNode;
         readonly renderer: React.ComponentType<{ readonly children?: React.ReactNode }>;
+        readonly children?: React.ReactNode;
       }>;
     },
     {
       ZoraProvider: React.ComponentType<{
-        readonly children?: React.ReactNode;
         readonly mode: string;
+        readonly children?: React.ReactNode;
       }>;
     },
   ];
@@ -105,8 +105,6 @@ test('renders duplicate catalog tones with human-readable qualifiers and stable 
       <GradientRendererProvider renderer={({ children }) => <div>{children}</div>}>
         <ZoraProvider mode="light">
           <ColorPicker
-            onDismiss={() => undefined}
-            onValueChange={() => undefined}
             primaryColor="#2563eb"
             tone={tone}
             tones={[
@@ -122,6 +120,8 @@ test('renders duplicate catalog tones with human-readable qualifiers and stable 
               },
             ]}
             width={560}
+            onDismiss={() => undefined}
+            onValueChange={() => undefined}
           />
         </ZoraProvider>
       </GradientRendererProvider>,

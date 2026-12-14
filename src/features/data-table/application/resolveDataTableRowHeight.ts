@@ -17,7 +17,7 @@ export function resolveDataTableRowHeight({
   density: DataTableDensity;
   detailColumnCount: number;
   hasSelection: boolean;
-  presentation: 'table' | 'list';
+  presentation: 'list' | 'table';
 }): number {
   if (presentation === 'table') {
     return density === 'compact'

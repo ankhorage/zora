@@ -19,8 +19,8 @@ function FormActionsInner({
   return (
     <View gap="s" testID={testID}>
       <Button
-        disabled={disabled}
         fullWidth
+        disabled={disabled}
         interactionPolicy={interactionPolicy}
         loading={loading}
         onPress={onSubmit}

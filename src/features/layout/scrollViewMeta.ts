@@ -1,5 +1,6 @@
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { LAYOUT_PROPS } from './constants';
 
 export const scrollViewMeta = {
@@ -17,7 +18,7 @@ export const scrollViewMeta = {
   },
   props: {
     ...LAYOUT_PROPS,
-    horizontal: { type: 'boolean', category: 'Layout', default: false },
-    refreshing: { type: 'boolean', category: 'State', default: false },
+    horizontal: { category: 'Layout', default: false, type: 'boolean' },
+    refreshing: { category: 'State', default: false, type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;

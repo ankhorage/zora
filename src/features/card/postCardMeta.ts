@@ -31,31 +31,31 @@ export const postCardMeta = {
         {
           key: 'name',
           schema: {
-            type: 'string',
             category: 'Content',
             label: 'Name',
+            type: 'string',
           },
         },
         {
           key: 'subtitle',
           schema: {
-            type: 'string',
             category: 'Content',
             label: 'Subtitle',
+            type: 'string',
           },
         },
       ],
     },
     text: {
-      type: 'string',
       category: 'Content',
       label: 'Text',
+      type: 'string',
     },
     compact: {
-      type: 'boolean',
       category: 'Layout',
-      label: 'Compact',
       default: false,
+      label: 'Compact',
+      type: 'boolean',
     },
     tone: {
       type: 'enum',

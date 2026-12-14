@@ -6,22 +6,22 @@ import type { ZoraColor } from './theme';
 
 export interface ProgressProps extends ZoraBaseProps {
   value: number;
-  max?: number;
   color?: ZoraColor;
+  max?: number;
   size?: ZoraControlSize;
 }
 
 export interface ProgressRingProps extends ZoraBaseProps {
   value: number;
-  max?: number;
-  color?: ZoraColor;
-  trackColor?: ZoraColor;
-  size?: number;
-  thickness?: number;
-  centerValue?: string;
-  centerLabel?: string;
   accessibilityLabel?: string;
   accessibilityValueText?: string;
+  centerLabel?: string;
+  centerValue?: string;
+  color?: ZoraColor;
+  max?: number;
+  size?: number;
+  thickness?: number;
+  trackColor?: ZoraColor;
 }
 
 export function resolveProgressRole(theme: SurfaceTheme, color: ZoraColor): RoleSemantics {

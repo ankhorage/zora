@@ -3,6 +3,7 @@ import type { GestureResponderEvent, LayoutChangeEvent } from 'react-native';
 
 import type { GameInputZoneProps } from '../../../../types/gamePresentation';
 import { GameRuntimeContext } from '../../composition/GameRuntimeContext';
+
 import { createGameKeyboardEvent } from './createGameKeyboardEvent';
 import { createGamePointerEvent } from './createGamePointerEvent';
 
@@ -12,8 +13,8 @@ interface GameKeyboardInputEvent {
 }
 
 interface MeasuredSize {
-  readonly width: number;
   readonly height: number;
+  readonly width: number;
 }
 
 /*** Own React Native responder measurement and event dispatch for one Game input zone. */

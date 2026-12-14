@@ -7,6 +7,7 @@ import type {
 } from '../../../../types/grid-interactions';
 import type { ReactNativeComponentInstance } from '../../../../types/react-native';
 import { createGridInteractionsController } from '../../application/createGridInteractionsController';
+
 import { createGridInteractionsPointerQueue } from './createGridInteractionsPointerQueue';
 import { GridInteractionsKeyboardProxy } from './GridInteractionsKeyboardProxy';
 import { resolveGridInteractionPointer } from './resolveGridInteractionPointer';

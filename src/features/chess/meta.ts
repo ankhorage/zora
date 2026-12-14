@@ -22,18 +22,18 @@ export const chessBoardMeta = {
       label: 'Cell press',
       eventType: 'chess.cellPress',
       payloadFields: [
-        { path: 'column', type: 'number', label: 'Column' },
-        { path: 'row', type: 'number', label: 'Row' },
+        { label: 'Column', path: 'column', type: 'number' },
+        { label: 'Row', path: 'row', type: 'number' },
       ],
     },
     moveAttempt: {
       label: 'Move attempt',
       eventType: 'chess.moveAttempt',
       payloadFields: [
-        { path: 'from.column', type: 'number', label: 'From column' },
-        { path: 'from.row', type: 'number', label: 'From row' },
-        { path: 'to.column', type: 'number', label: 'To column' },
-        { path: 'to.row', type: 'number', label: 'To row' },
+        { label: 'From column', path: 'from.column', type: 'number' },
+        { label: 'From row', path: 'from.row', type: 'number' },
+        { label: 'To column', path: 'to.column', type: 'number' },
+        { label: 'To row', path: 'to.row', type: 'number' },
       ],
     },
   },
@@ -53,7 +53,7 @@ export const chessBoardMeta = {
       },
       pieces: {
         label: 'Pieces',
-        value: { type: 'array', itemType: 'object' },
+        value: { itemType: 'object', type: 'array' },
         acceptsFallback: true,
         acceptsTransforms: true,
       },
@@ -62,8 +62,8 @@ export const chessBoardMeta = {
         value: {
           type: 'object',
           fields: [
-            { path: 'column', type: 'number', label: 'Column' },
-            { path: 'row', type: 'number', label: 'Row' },
+            { label: 'Column', path: 'column', type: 'number' },
+            { label: 'Row', path: 'row', type: 'number' },
           ],
         },
         acceptsFallback: true,
@@ -75,8 +75,8 @@ export const chessBoardMeta = {
           type: 'array',
           itemType: 'object',
           fields: [
-            { path: '[].column', type: 'number', label: 'Column' },
-            { path: '[].row', type: 'number', label: 'Row' },
+            { label: 'Column', path: '[].column', type: 'number' },
+            { label: 'Row', path: '[].row', type: 'number' },
           ],
         },
         acceptsFallback: true,
@@ -119,8 +119,8 @@ export const chessBoardMeta = {
       category: 'Board',
       label: 'Selected cell',
       itemSchema: [
-        { key: 'column', schema: { type: 'number', category: 'Cell' } },
-        { key: 'row', schema: { type: 'number', category: 'Cell' } },
+        { key: 'column', schema: { category: 'Cell', type: 'number' } },
+        { key: 'row', schema: { category: 'Cell', type: 'number' } },
       ],
       authoring: { authority: 'instance' },
     },
@@ -130,8 +130,8 @@ export const chessBoardMeta = {
       label: 'Legal targets',
       default: [],
       itemSchema: [
-        { key: 'column', schema: { type: 'number', category: 'Cell' } },
-        { key: 'row', schema: { type: 'number', category: 'Cell' } },
+        { key: 'column', schema: { category: 'Cell', type: 'number' } },
+        { key: 'row', schema: { category: 'Cell', type: 'number' } },
       ],
       authoring: { authority: 'instance' },
     },
@@ -178,9 +178,9 @@ export const openingBookMeta = {
       label: 'Move press',
       eventType: 'chess.openingMovePress',
       payloadFields: [
-        { path: 'san', type: 'string', label: 'SAN' },
-        { path: 'uci', type: 'string', label: 'UCI' },
-        { path: 'fen', type: 'string', label: 'Position' },
+        { label: 'SAN', path: 'san', type: 'string' },
+        { label: 'UCI', path: 'uci', type: 'string' },
+        { label: 'Position', path: 'fen', type: 'string' },
       ],
     },
   },
@@ -188,7 +188,7 @@ export const openingBookMeta = {
     props: {
       moves: {
         label: 'Moves',
-        value: { type: 'array', itemType: 'object' },
+        value: { itemType: 'object', type: 'array' },
         acceptsFallback: true,
         acceptsTransforms: true,
       },

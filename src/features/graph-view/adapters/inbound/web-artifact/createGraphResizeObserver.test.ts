@@ -15,7 +15,7 @@ test('settles a pending initial fit only after the viewport becomes usable', () 
   };
   const previousObserver = globals.ResizeObserver;
   const previousFrame = globals.requestAnimationFrame;
-  let callback: ResizeCallback | null = null;
+  let callback: null | ResizeCallback = null;
   let width = 0;
   let height = 0;
   const calls = { resize: 0, settle: [] as boolean[], completedPending: [] as boolean[] };
@@ -111,7 +111,7 @@ test('preserves the settled viewport on ordinary resizes', () => {
   };
   const previousObserver = globals.ResizeObserver;
   const previousFrame = globals.requestAnimationFrame;
-  let callback: ResizeCallback | null = null;
+  let callback: null | ResizeCallback = null;
   const calls = { settle: [] as boolean[] };
   const frames: (() => void)[] = [];
 
@@ -177,7 +177,7 @@ test('transfers a queued manual viewport resize to a newly started unchanged lay
   };
   const previousObserver = globals.ResizeObserver;
   const previousFrame = globals.requestAnimationFrame;
-  let callback: ResizeCallback | null = null;
+  let callback: null | ResizeCallback = null;
   const frames: (() => void)[] = [];
   const calls = {
     begin: [] as {

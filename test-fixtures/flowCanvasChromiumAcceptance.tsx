@@ -4,18 +4,10 @@ import { createRoot } from 'react-dom/client';
 import { ZoraProvider } from '../src/features/theme/runtime';
 import { FlowCanvas } from '@ankhorage/zora/flow';
 
-type FlowState = Readonly<{
-  readonly connections: number;
-  readonly events: readonly string[];
-  readonly nodeMoveChanges: number;
-  readonly nodes: readonly { readonly id: string; readonly x: number; readonly y: number }[];
-  readonly selected: readonly string[];
-  readonly viewportChanges: number;
-  readonly viewport: {
-    readonly pan: { readonly x: number; readonly y: number };
-    readonly zoom: number;
-  };
-}>;
+import {
+  deleteFlowCanvasNodes,
+  type FlowCanvasAcceptanceState as FlowState,
+} from './flowCanvasAcceptanceState';
 
 declare global {
   interface Window {
@@ -117,14 +109,7 @@ function FlowCanvasChromiumAcceptance() {
         record('insert');
       }}
       onNodesDelete={(nodeIds) => {
-        setConnections((current) =>
-          current.filter(
-            (connection) =>
-              !nodeIds.includes(connection.source.nodeId) &&
-              !nodeIds.includes(connection.target.nodeId),
-          ),
-        );
-        setNodes((current) => current.filter((node) => !nodeIds.includes(node.id)));
+        deleteFlowCanvasNodes(nodeIds, nodes, connections, setNodes, setConnections);
         setSelected([]);
         record('delete');
       }}

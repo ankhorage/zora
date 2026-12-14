@@ -3,6 +3,7 @@ import React from 'react';
 import type { OAuthProviderListProps } from '../../../../types/auth';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { OAuthProviderButton } from './OAuthProviderButton';
 
 function OAuthProviderListInner({
@@ -36,14 +37,14 @@ function OAuthProviderListInner({
           disabled={disabled || provider.disabled}
           fullWidth={resolvedFullWidth}
           icon={provider.icon}
+          interactionPolicy={interactionPolicy}
           key={provider.id}
           label={provider.label}
           loading={loading || provider.loading}
-          onPress={onProviderPress}
           providerId={provider.id}
           size={size}
           variant={variant}
-          interactionPolicy={interactionPolicy}
+          onPress={onProviderPress}
         />
       ))}
     </View>

@@ -1,3 +1,10 @@
+import type {
+  ZoraTheme,
+  ZoraThemeCompilationOptions,
+  ZoraThemeSelectionTarget,
+  ZoraThemeSwatchRole,
+} from '#zora/types/themeNode';
+
 import {
   COLOR_HARMONIES,
   type ColorContrastContext,
@@ -13,13 +20,6 @@ import type {
   RuntimeCapabilityExecutor,
 } from '@ankhorage/runtime';
 import { isRecord } from '@ankhorage/utility/object';
-
-import type {
-  ZoraTheme,
-  ZoraThemeCompilationOptions,
-  ZoraThemeSelectionTarget,
-  ZoraThemeSwatchRole,
-} from '#zora/types/themeNode';
 
 import { compileZoraTheme } from '../application/use-cases/compileZoraTheme';
 import { createZoraThemeConfig } from '../application/use-cases/createZoraThemeConfig';
@@ -127,15 +127,15 @@ function readThemeConfig(value: unknown): ThemeConfig {
 
 // Keyed by the owner types so a role or policy added upstream fails compilation until it is listed here.
 const SWATCH_ROLES = {
+  neutral: true,
   primary: true,
+  quaternary: true,
   secondary: true,
   tertiary: true,
-  quaternary: true,
-  neutral: true,
 } satisfies Record<ZoraThemeSwatchRole, true>;
 const TIE_POLICIES = {
-  'lower-step': true,
   'higher-step': true,
+  'lower-step': true,
 } satisfies Record<ColorSwatchTiePolicy, true>;
 
 function readKey<T extends string>(value: unknown, keys: Record<T, true>, path: string): T {
@@ -192,7 +192,7 @@ function readSelectionTargetEntry(value: unknown, path: string): ZoraThemeSelect
 function readSelectionTargets(
   value: unknown,
   path: string,
-): ZoraThemeSelectionTarget[] | undefined {
+): undefined | ZoraThemeSelectionTarget[] {
   if (value === undefined) return undefined;
   if (!Array.isArray(value)) throw new Error(`Expected ${path} to be an array.`);
   return (value as unknown[]).map((entry, index) =>

@@ -1,5 +1,6 @@
-import { IconButton as SurfaceIconButton } from '@ankhorage/surface';
 import React from 'react';
+
+import { IconButton as SurfaceIconButton } from '@ankhorage/surface';
 
 import type { IconButtonProps } from '../../../../types/icon-button';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
@@ -26,12 +27,12 @@ function IconButtonInner({
   return (
     <SurfaceIconButton
       {...props}
-      icon={icon ?? { name: iconName ?? 'add' }}
       accessibilityLabel={label}
       color={recipe.color}
+      icon={icon ?? { name: iconName ?? 'add' }}
+      interactionPolicy={interactionPolicy}
       size={recipe.size}
       variant={recipe.variant}
-      interactionPolicy={interactionPolicy}
     />
   );
 }

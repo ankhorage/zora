@@ -9,7 +9,7 @@ export const accordionItemMeta = {
   allowedChildren: [...CONTAINER_ALLOWED_CHILDREN],
   blueprint: {
     label: 'Accordion item',
-    defaultProps: { value: 'item', title: 'Accordion item' },
+    defaultProps: { title: 'Accordion item', value: 'item' },
   },
   slots: {
     actions: {
@@ -37,10 +37,10 @@ export const accordionItemMeta = {
       authoring: { authority: 'instance' },
     },
     disabled: {
-      type: 'boolean',
       category: 'State',
-      label: 'Disabled',
       default: false,
+      label: 'Disabled',
+      type: 'boolean',
     },
   },
 } as const satisfies ZoraComponentMeta;

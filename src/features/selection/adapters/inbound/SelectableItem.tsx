@@ -1,7 +1,8 @@
-import { Pressable } from '@ankhorage/surface/authoring-controls';
-import type { SelectionIntent } from '@ankhorage/utility/selection';
 import React from 'react';
 import { type GestureResponderEvent, Platform } from 'react-native';
+
+import { Pressable } from '@ankhorage/surface/authoring-controls';
+import type { SelectionIntent } from '@ankhorage/utility/selection';
 
 import type {
   SelectableItemProps,
@@ -10,6 +11,7 @@ import type {
 } from '../../../../types/selection';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { resolveSelectionEventIntent } from '../../application/resolveSelectionEventIntent';
+
 import { useSelection } from './SelectionProvider';
 
 /*** Resolve the configured selection trigger. */
@@ -88,10 +90,10 @@ function SelectableItemInner({
 
   return (
     <Pressable
-      interactionPolicy={interactionPolicy}
       accessibilityRole="button"
       accessibilityState={{ disabled: resolvedDisabled, selected }}
       disabled={resolvedDisabled}
+      interactionPolicy={interactionPolicy}
       onLongPress={resolvedTrigger === 'longPress' ? handleActivation : undefined}
       onPress={resolvedTrigger === 'press' ? handleActivation : undefined}
     >

@@ -1,8 +1,9 @@
-import type { GridRectItem, GridViewport } from '@ankhorage/grid-view';
 import { afterAll, afterEach, beforeEach, expect, jest, mock, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+
+import type { GridRectItem, GridViewport } from '@ankhorage/grid-view';
 
 import type { GridScrollAxis } from '../../../../types/grid-view';
 import type { ScrollGestureLock } from '../../../../types/layout';
@@ -12,10 +13,10 @@ type NativeScrollEvent = Readonly<{
   nativeEvent: Readonly<{ contentOffset: { x: number; y: number } }>;
 }>;
 type NativeScrollProps = Readonly<{
-  onScrollBeginDrag?: (event: NativeScrollEvent) => void;
+  testID?: string;
   onMomentumScrollEnd?: (event: NativeScrollEvent) => void;
   onScroll?: (event: NativeScrollEvent) => void;
-  testID?: string;
+  onScrollBeginDrag?: (event: NativeScrollEvent) => void;
 }>;
 type ScrollRequest = Readonly<{ animated?: boolean; x?: number; y?: number }>;
 
@@ -108,13 +109,13 @@ test('keeps late native animation frames out of viewport proposals after watchdo
         focusedItemId="far"
         height={100}
         items={items}
-        onViewportChange={(next) => {
-          published.push(next);
-        }}
         renderItem={() => null}
         testID="grid"
         viewportConstraints={{ world: { height: 1000, width: 1000, x: 0, y: 0 } }}
         width={100}
+        onViewportChange={(next) => {
+          published.push(next);
+        }}
       />
     );
   }

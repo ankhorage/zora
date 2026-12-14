@@ -17,7 +17,7 @@ async function loadLink() {
       Link: typeof LinkComponent;
     }>,
     import(pathToFileURL(join(webDistRoot, 'runtime/ZoraProvider.js')).href) as Promise<{
-      ZoraProvider: React.ComponentType<{ children?: React.ReactNode; mode: 'dark' | 'light' }>;
+      ZoraProvider: React.ComponentType<{ mode: 'dark' | 'light'; children?: React.ReactNode }>;
     }>,
   ]);
   return { Link: linkModule.Link, ZoraProvider: themeModule.ZoraProvider };

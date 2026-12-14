@@ -3,13 +3,13 @@ import type React from 'react';
 import type { ZoraBaseProps } from './base';
 import type { ViewProps } from './layout';
 
-export type ButtonGroupAlign = 'start' | 'center' | 'end' | 'stretch' | 'between';
-export type ButtonGroupOrientation = 'horizontal' | 'vertical' | 'responsive';
+export type ButtonGroupAlign = 'between' | 'center' | 'end' | 'start' | 'stretch';
+export type ButtonGroupOrientation = 'horizontal' | 'responsive' | 'vertical';
 
 export interface ButtonGroupProps extends ZoraBaseProps {
-  children?: React.ReactNode;
   align?: ButtonGroupAlign;
-  orientation?: ButtonGroupOrientation;
+  children?: React.ReactNode;
   gap?: ViewProps['gap'];
+  orientation?: ButtonGroupOrientation;
   reverse?: boolean;
 }

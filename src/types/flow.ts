@@ -1,5 +1,6 @@
-import type { FlowPortDescriptor } from '@ankhorage/contracts/flow';
 import type React from 'react';
+
+import type { FlowPortDescriptor } from '@ankhorage/contracts/flow';
 
 import type { ZoraBaseProps } from './base';
 
@@ -11,8 +12,8 @@ export interface FlowPoint {
 
 /** A typed connection endpoint owned by one flow node. */
 export interface FlowPort {
-  readonly id: string;
   readonly direction: 'input' | 'output';
+  readonly id: string;
   readonly label: string;
   /** The portable Contracts schema used to validate a prospective connection. */
   readonly data?: FlowPortDescriptor['data'];
@@ -29,9 +30,9 @@ export type FlowConnectionRejection =
 /** A caller-owned node rendered on the flow canvas. */
 export interface FlowNodeData {
   readonly id: string;
-  readonly title: string;
-  readonly position: FlowPoint;
   readonly ports: readonly FlowPort[];
+  readonly position: FlowPoint;
+  readonly title: string;
   readonly description?: string;
   readonly disabled?: boolean;
 }
@@ -71,20 +72,16 @@ export interface FlowNodeRenderState {
 
 /** Public controlled interaction contract for the shared React Native and React Native Web canvas. */
 export interface FlowCanvasProps extends ZoraBaseProps {
-  readonly nodes: readonly FlowNodeData[];
   readonly connections: readonly FlowConnection[];
+  readonly nodes: readonly FlowNodeData[];
   readonly viewport: FlowViewport;
-  readonly paletteItems?: readonly FlowPaletteItem[];
-  readonly selectedNodeIds?: readonly string[];
-  readonly readOnly?: boolean;
-  readonly canUndo?: boolean;
   readonly canRedo?: boolean;
-  readonly minZoom?: number;
+  readonly canUndo?: boolean;
   readonly maxZoom?: number;
-  readonly renderNode?: (node: FlowNodeData, state: FlowNodeRenderState) => React.ReactNode;
-  readonly onNodeSelectionChange?: (nodeIds: readonly string[]) => void;
-  readonly onNodesMove?: (nodes: readonly FlowNodeData[]) => void;
-  readonly onViewportChange?: (viewport: FlowViewport) => void;
+  readonly minZoom?: number;
+  readonly paletteItems?: readonly FlowPaletteItem[];
+  readonly readOnly?: boolean;
+  readonly selectedNodeIds?: readonly string[];
   readonly onConnect?: (source: FlowPortAddress, target: FlowPortAddress) => void;
   readonly onConnectionRejected?: (
     source: FlowPortAddress,
@@ -94,6 +91,10 @@ export interface FlowCanvasProps extends ZoraBaseProps {
   readonly onDisconnect?: (connectionId: string) => void;
   readonly onInsert?: (paletteItemId: string) => void;
   readonly onNodesDelete?: (nodeIds: readonly string[]) => void;
-  readonly onUndo?: () => void;
+  readonly onNodeSelectionChange?: (nodeIds: readonly string[]) => void;
+  readonly onNodesMove?: (nodes: readonly FlowNodeData[]) => void;
   readonly onRedo?: () => void;
+  readonly onUndo?: () => void;
+  readonly onViewportChange?: (viewport: FlowViewport) => void;
+  readonly renderNode?: (node: FlowNodeData, state: FlowNodeRenderState) => React.ReactNode;
 }

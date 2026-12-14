@@ -24,7 +24,7 @@ describe('createGameKeyboardEvent', () => {
   test('allows one key binding to override the event target', () => {
     expect(
       createGameKeyboardEvent({
-        bindings: [{ key: ' ', eventType: 'player.action', entityId: 'actor' }],
+        bindings: [{ entityId: 'actor', eventType: 'player.action', key: ' ' }],
         fallbackEventType: 'player.move',
         fallbackEntityId: 'player',
         key: ' ',

@@ -6,6 +6,7 @@ import type {
   PokerTrainingTaskTableData,
   TabletopGameParticipantState,
 } from '../../../types/tabletop';
+
 import { createTabletopGameSeats } from './createTabletopGameSeats';
 
 /***

@@ -14,59 +14,59 @@ interface Point {
 }
 
 interface Bounds {
-  readonly x1: number;
-  readonly y1: number;
-  readonly x2: number;
-  readonly y2: number;
-  readonly w: number;
   readonly h: number;
+  readonly w: number;
+  readonly x1: number;
+  readonly x2: number;
+  readonly y1: number;
+  readonly y2: number;
 }
 
 interface Insets {
+  readonly bottom: number;
   readonly left: number;
   readonly right: number;
   readonly top: number;
-  readonly bottom: number;
 }
 
 interface LeafGeometry {
-  readonly id: string;
   readonly ancestors: ReadonlySet<string>;
-  readonly position: Point;
   readonly fitBox: Bounds;
+  readonly id: string;
   readonly labelBox: Bounds | null;
+  readonly position: Point;
   readonly visualBox: Bounds;
 }
 
 interface GroupGeometry {
-  readonly id: string;
   readonly ancestors: ReadonlySet<string>;
   readonly descendantIds: readonly string[];
+  readonly id: string;
   readonly insets: Insets;
 }
 
 interface ResolvedLeafGeometry {
-  readonly id: string;
   readonly ancestors: ReadonlySet<string>;
   readonly fitBox: Bounds;
+  readonly id: string;
   readonly labelBox: Bounds | null;
   readonly visualBox: Bounds;
 }
 
 interface CollisionBox {
-  readonly id: string;
   readonly ancestors: ReadonlySet<string>;
-  readonly kind: 'group' | 'label' | 'visual';
   readonly box: Bounds;
+  readonly id: string;
+  readonly kind: 'group' | 'label' | 'visual';
 }
 
 interface SpacingContext {
   readonly center: Point;
   readonly fitPadding: number;
-  readonly leaves: readonly LeafGeometry[];
   readonly groups: readonly GroupGeometry[];
+  readonly leaves: readonly LeafGeometry[];
   readonly maxFitZoom: number;
-  readonly viewport: { readonly width: number; readonly height: number };
+  readonly viewport: { readonly height: number; readonly width: number };
 }
 
 /***

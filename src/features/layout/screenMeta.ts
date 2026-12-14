@@ -18,10 +18,10 @@ export const screenMeta = {
       default: 'default',
     },
     scroll: {
-      type: 'boolean',
       category: 'Layout',
-      label: 'Scroll',
       default: true,
+      label: 'Scroll',
+      type: 'boolean',
     },
   },
 } as const satisfies ZoraComponentMeta;

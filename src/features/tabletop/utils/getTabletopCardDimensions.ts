@@ -1,34 +1,34 @@
 import type { TabletopCardSize } from '../../../types/tabletop';
 
 interface TabletopCardDimensions {
-  readonly width: number;
   readonly height: number;
   readonly radius: number;
   readonly rankFontSize: number;
   readonly suitFontSize: number;
+  readonly width: number;
 }
 
 const cardDimensions: Readonly<Record<TabletopCardSize, TabletopCardDimensions>> = {
   large: {
-    width: 56,
     height: 80,
     radius: 8,
     rankFontSize: 20,
     suitFontSize: 16,
+    width: 56,
   },
   medium: {
-    width: 40,
     height: 56,
     radius: 6,
     rankFontSize: 15,
     suitFontSize: 12,
+    width: 40,
   },
   small: {
-    width: 28,
     height: 40,
     radius: 5,
     rankFontSize: 11,
     suitFontSize: 9,
+    width: 28,
   },
 };
 

@@ -1,5 +1,6 @@
-import { Popover } from '@ankhorage/surface';
 import React from 'react';
+
+import { Popover } from '@ankhorage/surface';
 
 import type { SelectProps } from '../../../../../types/select';
 import { View } from '../../../../layout/public';
@@ -41,28 +42,28 @@ function SelectInner<TValue extends string = string>({
           <SelectTrigger
             displayLabel={selectedOption?.label}
             leadingMedia={selectedOption?.leadingMedia}
-            onPress={toggle}
             props={props}
+            onPress={toggle}
           />
         )}
         interactionPolicy={props.interactionPolicy}
-        onOpenChange={setOpen}
         open={open}
         placement="bottom-start"
         testID={testID ? `${testID}-popover` : undefined}
+        onOpenChange={setOpen}
       >
         <Surface variant="raised">
           <View gap="xs" p="xs">
-            <SelectSearchInput onSearchChange={search} props={props} searchValue={searchValue} />
+            <SelectSearchInput props={props} searchValue={searchValue} onSearchChange={search} />
             <SelectOptionsList searchable={props.searchable}>
               {visibleOptions.map((option) => (
                 <SelectOptionRow
                   interactionPolicy={interactionPolicy}
                   key={option.value}
-                  onSelect={selectAndClose}
                   option={option}
                   selected={value === option.value}
                   testID={testID}
+                  onSelect={selectAndClose}
                 />
               ))}
             </SelectOptionsList>

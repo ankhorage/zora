@@ -1,25 +1,26 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "target": "ES2022",
+    "baseUrl": ".",
+    "exactOptionalPropertyTypes": false,
+    "forceConsistentCasingInFileNames": true,
+    "jsx": "react-native",
     "lib": ["ES2022", "DOM"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "jsx": "react-native",
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": false,
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-    "verbatimModuleSyntax": true,
-    "resolveJsonModule": true,
     "noEmit": true,
-    "baseUrl": ".",
-    "types": ["bun", "node"],
+    "noUncheckedIndexedAccess": true,
     "paths": {
       "@ankhorage/zora": ["src/index.ts"]
-    }
+    },
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2022",
+    "types": ["bun", "node"],
+    "verbatimModuleSyntax": true
   },
+  "exclude": ["dist", "node_modules", "examples/**/node_modules", "examples/**/dist"],
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
@@ -27,6 +28,5 @@
     "examples/**/*.tsx",
     "eslint.config.mjs",
     ".prettierrc.js"
-  ],
-  "exclude": ["dist", "node_modules", "examples/**/node_modules", "examples/**/dist"]
+  ]
 }

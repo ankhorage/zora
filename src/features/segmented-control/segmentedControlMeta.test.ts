@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import { ZORA_COMPONENT_META } from '../registry/componentMeta';
+
 import { segmentedControlMeta } from './segmentedControlMeta';
 
 test('SegmentedControl exposes controlled single-selection authoring metadata', () => {

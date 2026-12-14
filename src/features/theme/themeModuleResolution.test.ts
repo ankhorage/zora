@@ -56,8 +56,8 @@ test('routes strict NodeNext theme types through the Node-only declaration facad
     'react-native': './src/features/theme/public.ts',
     browser: './src/features/theme/public.ts',
     node: {
-      types: './dist/features/theme/node.d.ts',
       default: './dist/features/theme/node.js',
+      types: './dist/features/theme/node.d.ts',
     },
     types: './dist/features/theme/public.d.ts',
     import: './dist/features/theme/public.js',

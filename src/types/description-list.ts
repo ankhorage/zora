@@ -1,10 +1,11 @@
-import type { IconSource } from '@ankhorage/surface';
 import type React from 'react';
+
+import type { IconSource } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 
 /** Responsive behavior of the label/value arrangement. */
-export type DescriptionListLayout = 'responsive' | 'stacked' | 'inline';
+export type DescriptionListLayout = 'inline' | 'responsive' | 'stacked';
 
 /** Portable DescriptionList entry accepted by an AppManifest component node. */
 export interface DescriptionListManifestItem {
@@ -17,8 +18,8 @@ export interface DescriptionListManifestItem {
 /** Portable DescriptionList props accepted by an AppManifest component node. */
 export interface DescriptionListManifestProps {
   readonly items: readonly DescriptionListManifestItem[];
-  readonly layout?: DescriptionListLayout;
   readonly dividers?: boolean;
+  readonly layout?: DescriptionListLayout;
 }
 
 export interface DescriptionListItem {
@@ -31,8 +32,8 @@ export interface DescriptionListItem {
 
 export interface DescriptionListProps extends ZoraBaseProps {
   items: readonly DescriptionListItem[];
-  /** `responsive` stacks label above value on narrow screens and aligns them from `md` up. */
-  layout?: DescriptionListLayout;
   /** Draws a divider between entries. Defaults to `true`. */
   dividers?: boolean;
+  /** `responsive` stacks label above value on narrow screens and aligns them from `md` up. */
+  layout?: DescriptionListLayout;
 }

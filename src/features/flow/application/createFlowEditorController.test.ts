@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { FlowCanvasProps, FlowNodeData } from '../../../types/flow';
+
 import { createFlowEditorController } from './createFlowEditorController';
 
 const nodes: readonly FlowNodeData[] = [

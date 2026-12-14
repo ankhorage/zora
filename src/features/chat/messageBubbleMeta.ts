@@ -26,19 +26,19 @@ export const messageBubbleMeta = {
       default: 'incoming',
     },
     text: {
-      type: 'string',
       category: 'Content',
       label: 'Text',
+      type: 'string',
     },
     timestamp: {
-      type: 'string',
       category: 'Content',
       label: 'Timestamp',
+      type: 'string',
     },
     meta: {
-      type: 'string',
       category: 'Content',
       label: 'Meta',
+      type: 'string',
     },
     status: {
       type: 'enum',
@@ -47,22 +47,22 @@ export const messageBubbleMeta = {
       enum: ['sending', 'sent', 'delivered', 'read', 'failed'],
     },
     selected: {
-      type: 'boolean',
       category: 'State',
-      label: 'Selected',
       default: false,
+      label: 'Selected',
+      type: 'boolean',
     },
     disabled: {
-      type: 'boolean',
       category: 'State',
-      label: 'Disabled',
       default: false,
+      label: 'Disabled',
+      type: 'boolean',
     },
     compact: {
-      type: 'boolean',
       category: 'Layout',
-      label: 'Compact',
       default: false,
+      label: 'Compact',
+      type: 'boolean',
     },
   },
 } as const satisfies ZoraComponentMeta;

@@ -1,6 +1,7 @@
-import type { GridViewport } from '@ankhorage/grid-view';
 import React from 'react';
 import { type LayoutChangeEvent, View as NativeView } from 'react-native';
+
+import type { GridViewport } from '@ankhorage/grid-view';
 
 import { GridView } from '../../../grid-view/public';
 import {
@@ -35,11 +36,11 @@ export function DataTableGrid({
 }: {
   contentWidth: number;
   estimatedRowHeight: number;
-  header?: React.ReactNode;
-  renderRow: (rowIndex: number) => React.ReactNode;
   rowIds: readonly string[];
-  testID?: string;
   viewportWidth: number;
+  header?: React.ReactNode;
+  testID?: string;
+  renderRow: (rowIndex: number) => React.ReactNode;
 }) {
   // True while rendering on the server or hydrating, where no layout can be measured yet.
   const isServerRender = React.useSyncExternalStore(
@@ -84,9 +85,9 @@ export function DataTableGrid({
         </NativeView>
       ) : null}
       <NativeView
-        onLayout={handleBodyLayout}
         style={HOST_BOUNDED}
         testID={testID ? `${testID}-body` : undefined}
+        onLayout={handleBodyLayout}
       >
         <NativeView style={{ ...HOST_BOUNDED, height: contentHeight, width: viewportWidth }} />
         {hostHeight === undefined && !isServerRender ? null : (
@@ -97,14 +98,13 @@ export function DataTableGrid({
               defaultViewport={DEFAULT_VIEWPORT}
               height={resolveDataTableViewportHeight(contentHeight, hostHeight)}
               items={items}
-              onViewportChange={handleViewportChange}
               overscanPixels={estimatedRowHeight * 4}
               renderItem={(item) => (
                 <NativeView
+                  style={{ paddingBottom: DATA_TABLE_ROW_GAP, width: item.width }}
                   onLayout={(event: LayoutChangeEvent) =>
                     handleRowLayout(item.id, event.nativeEvent.layout.height)
                   }
-                  style={{ paddingBottom: DATA_TABLE_ROW_GAP, width: item.width }}
                 >
                   {renderRow(indexById.get(item.id) ?? 0)}
                 </NativeView>
@@ -113,6 +113,7 @@ export function DataTableGrid({
               viewportControls="hidden"
               width={viewportWidth}
               zoomLimits={FIXED_ZOOM}
+              onViewportChange={handleViewportChange}
             />
           </NativeView>
         )}

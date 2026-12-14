@@ -41,7 +41,7 @@ export const popoverMeta = {
         description: 'Runs when the popover requests a controlled open-state change.',
         payload: {
           eventType: 'popover.openChange',
-          fields: [{ path: 'open', type: 'boolean', label: 'Open' }],
+          fields: [{ label: 'Open', path: 'open', type: 'boolean' }],
         },
       },
     },
@@ -51,7 +51,7 @@ export const popoverMeta = {
       label: 'Open change',
       eventType: 'popover.openChange',
       description: 'Emitted when the popover requests a controlled open-state change.',
-      payloadFields: [{ path: 'open', type: 'boolean', label: 'Open' }],
+      payloadFields: [{ label: 'Open', path: 'open', type: 'boolean' }],
     },
   },
   props: {

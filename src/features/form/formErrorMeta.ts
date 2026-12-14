@@ -15,5 +15,5 @@ export const formErrorMeta = {
       },
     },
   },
-  props: { error: { type: 'string', category: 'Content', label: 'Error' } },
+  props: { error: { category: 'Content', label: 'Error', type: 'string' } },
 } as const satisfies ZoraComponentMeta;

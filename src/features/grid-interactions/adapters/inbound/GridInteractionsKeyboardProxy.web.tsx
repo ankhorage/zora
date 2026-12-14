@@ -18,6 +18,8 @@ export function GridInteractionsKeyboardProxy({
     <div
       aria-label="Grid interaction keyboard controls"
       role="group"
+      style={keyboardBoundaryStyle}
+      tabIndex={enabled ? 0 : -1}
       onBlur={() => onSpaceKeyChange(false)}
       onKeyDown={(event) => {
         if (!enabled) return;
@@ -38,8 +40,6 @@ export function GridInteractionsKeyboardProxy({
       onKeyUp={(event) => {
         if (isSpaceKey(event)) onSpaceKeyChange(false);
       }}
-      style={keyboardBoundaryStyle}
-      tabIndex={enabled ? 0 : -1}
     >
       {children}
     </div>

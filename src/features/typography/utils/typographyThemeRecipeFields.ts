@@ -19,5 +19,5 @@ export const typographyThemeRecipeFields = {
     label: 'Weight',
     options: ['regular', 'medium', 'semiBold', 'bold'],
   },
-  italic: { type: 'boolean', label: 'Italic', default: false },
+  italic: { default: false, label: 'Italic', type: 'boolean' },
 } as const;

@@ -65,7 +65,7 @@ const viewport = {
 };
 const items = [{ height: 2, id: 'a', width: 3, x: 1, y: 1 }];
 
-type TouchType = 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel';
+type TouchType = 'touchcancel' | 'touchend' | 'touchmove' | 'touchstart';
 interface PageOptions {
   readonly interactionPolicy?: 'passive';
   readonly interactions?: boolean;
@@ -105,10 +105,10 @@ function mountPage(): Page {
         <GridInteractions
           interactionPolicy={interactionPolicy}
           items={items}
-          onIntent={(intent) => intents.push(intent)}
           selectedIds={['a']}
           testID="surface"
           viewport={viewport}
+          onIntent={(intent) => intents.push(intent)}
         >
           <span>slate</span>
         </GridInteractions>

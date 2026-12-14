@@ -7,6 +7,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import type { ZoraProvider as ZoraProviderComponent } from '../theme/runtime';
+
 import type { GameEntity as GameEntityComponent, GameField as GameFieldComponent } from './public';
 
 const webDistRoot = join(import.meta.dir, '../../../web-dist');
@@ -51,7 +52,7 @@ test('generic web materialization renders Game field and entity without a plugin
   browser.document.body.innerHTML = renderToStaticMarkup(
     <ZoraProvider mode="light">
       <GameField testID="field">
-        <GameEntity x={25} y={40} testID="entity" />
+        <GameEntity testID="entity" x={25} y={40} />
       </GameField>
     </ZoraProvider>,
   );

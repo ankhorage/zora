@@ -4,10 +4,10 @@ import type React from 'react';
 export function ExplorerKeyboardProxy({ children, onKeyDown }: ExplorerKeyboardProxyProps) {
   return (
     <div
+      style={{ display: 'flex', flex: 1 }}
       onKeyDown={(event) => {
         if (onKeyDown(event.key, event.shiftKey)) event.preventDefault();
       }}
-      style={{ display: 'flex', flex: 1 }}
     >
       {children}
     </div>

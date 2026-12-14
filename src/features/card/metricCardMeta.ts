@@ -14,20 +14,20 @@ export const metricCardMeta = {
   },
   props: {
     label: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     value: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     description: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     delta: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     deltaColor: {
       type: 'enum',
@@ -40,8 +40,8 @@ export const metricCardMeta = {
       enum: ['default', 'subtle', 'outline'],
     },
     compact: {
-      type: 'boolean',
       category: 'Layout',
+      type: 'boolean',
     },
   },
 } as const satisfies ZoraComponentMeta;

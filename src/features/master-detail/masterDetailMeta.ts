@@ -13,9 +13,9 @@ export const masterDetailMeta = {
     defaultProps: {
       activePane: 'master',
       desktopMode: 'split',
-      masterWidth: 30,
-      masterScroll: true,
       detailScroll: true,
+      masterScroll: true,
+      masterWidth: 30,
     },
   },
   bindings: {
@@ -52,16 +52,16 @@ export const masterDetailMeta = {
       default: 30,
     },
     masterScroll: {
-      type: 'boolean',
       category: 'Layout',
-      label: 'Scroll master',
       default: true,
+      label: 'Scroll master',
+      type: 'boolean',
     },
     detailScroll: {
-      type: 'boolean',
       category: 'Layout',
-      label: 'Scroll detail',
       default: true,
+      label: 'Scroll detail',
+      type: 'boolean',
     },
   },
 } as const satisfies ZoraComponentMeta;

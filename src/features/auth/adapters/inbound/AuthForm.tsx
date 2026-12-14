@@ -5,21 +5,22 @@ import type { ZoraButtonLabel } from '../../../../types/button';
 import type { FormErrors, FormFieldConfig, FormValues } from '../../../../types/form';
 import { FormActions, FormError, useFormController } from '../../../form/public';
 import { View } from '../../../layout/public';
+
 import { AuthFormField } from './AuthFormField';
 
 interface AuthFormProps<TName extends string> {
   fields: readonly FormFieldConfig<TName>[];
   values: FormValues<TName>;
-  onChange: (values: FormValues<TName>) => void;
-  onSubmit?: (values: FormValues<TName>) => void | Promise<void>;
-  errors?: FormErrors<TName>;
-  error?: React.ReactNode;
-  loading?: boolean;
-  disabled?: boolean;
-  submitLabel?: ZoraButtonLabel;
   actions?: React.ReactNode;
-  testID?: string;
+  disabled?: boolean;
+  error?: React.ReactNode;
+  errors?: FormErrors<TName>;
   interactionPolicy?: ZoraBaseProps['interactionPolicy'];
+  loading?: boolean;
+  submitLabel?: ZoraButtonLabel;
+  testID?: string;
+  onChange: (values: FormValues<TName>) => void;
+  onSubmit?: (values: FormValues<TName>) => Promise<void> | void;
 }
 
 /*** Keeps config-driven field orchestration private to the auth patterns that own it. */
@@ -43,24 +44,24 @@ export function AuthForm<TName extends string>({
       <FormError error={error} />
       {fields.map((field) => (
         <AuthFormField
-          key={field.name}
           disabled={disabled}
           error={controller.errors[field.name]}
           field={field}
           interactionPolicy={interactionPolicy}
+          key={field.name}
           loading={loading}
-          onChange={controller.setFieldValue}
           value={values[field.name]}
+          onChange={controller.setFieldValue}
         />
       ))}
       <FormActions
         disabled={disabled}
         interactionPolicy={interactionPolicy}
         loading={loading}
+        submitLabel={submitLabel}
         onSubmit={() => {
           if (interactionPolicy !== 'passive') void controller.handleSubmit();
         }}
-        submitLabel={submitLabel}
       >
         {actions}
       </FormActions>

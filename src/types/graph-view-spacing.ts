@@ -11,6 +11,6 @@ export interface GraphSpacingCandidate {
 }
 
 export interface GraphSpacingEvaluator {
-  readonly evaluate: (factor: number) => GraphSpacingCandidate;
   readonly apply: (factor: number) => void;
+  readonly evaluate: (factor: number) => GraphSpacingCandidate;
 }

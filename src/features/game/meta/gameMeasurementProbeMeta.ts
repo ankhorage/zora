@@ -11,11 +11,11 @@ export const gameMeasurementProbeMeta = {
   blueprint: {
     label: 'Game measurement probe',
     defaultProps: {
-      sourceId: 'source',
-      targetId: 'target',
-      eventType: 'game.measurement',
       delayMs: 0,
       enabled: true,
+      eventType: 'game.measurement',
+      sourceId: 'source',
+      targetId: 'target',
     },
   },
   bindings: {

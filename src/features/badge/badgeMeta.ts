@@ -7,8 +7,8 @@ export const badgeMeta = {
   allowedChildren: [],
   props: {
     children: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     color: {
       type: 'enum',

@@ -1,12 +1,13 @@
 import type { Core, LayoutOptions, Layouts } from 'cytoscape';
 
 import type { GraphViewLayoutName } from '../../../../../types/graph-view';
+
 import { runDetachedGraphLayout } from './runDetachedGraphLayout';
 
 interface RunGraphLayoutInput {
   readonly layout: GraphViewLayoutName;
-  readonly layoutOptions?: Readonly<Record<string, unknown>>;
   readonly spacingFactor: number;
+  readonly layoutOptions?: Readonly<Record<string, unknown>>;
 }
 
 interface GraphLayoutSession {

@@ -9,9 +9,9 @@ interface PressProps {
   icon?: { name: string };
   label?: string;
   leadingIcon?: { name: string };
-  onPress?: () => void;
   testID?: string;
   variant?: string;
+  onPress?: () => void;
 }
 
 interface ViewProps {
@@ -38,13 +38,13 @@ function renderOption(kind: string, props: PressProps, text: string | undefined)
   if (props.testID !== undefined && props.onPress) pressHandlers.set(props.testID, props.onPress);
   return (
     <button
-      data-kind={kind}
-      data-role={props.accessibilityRole}
       data-checked={String(props.accessibilityState?.checked)}
       data-disabled={String(props.accessibilityState?.disabled)}
-      data-variant={props.variant}
       data-icon={props.icon?.name ?? props.leadingIcon?.name}
       data-id={props.testID}
+      data-kind={kind}
+      data-role={props.accessibilityRole}
+      data-variant={props.variant}
     >
       {text}
     </button>
@@ -59,7 +59,7 @@ await mock.module('../../../button/public', () => ({
 
 await mock.module('../../../layout/public', () => ({
   View: ({ accessibilityRole, children, testID }: ViewProps) => (
-    <div data-role={accessibilityRole} data-id={testID}>
+    <div data-id={testID} data-role={accessibilityRole}>
       {children}
     </div>
   ),
@@ -74,7 +74,7 @@ const { SegmentedControl } = await import('./SegmentedControl');
 const items = [
   { value: 'a', label: 'Alpha', icon: { name: 'home-outline' } as const, testID: 'a' },
   { value: 'b', label: 'Beta', icon: { name: 'star-outline' } as const, testID: 'b' },
-  { value: 'c', label: 'Gamma', testID: 'c' },
+  { label: 'Gamma', testID: 'c', value: 'c' },
 ] as const;
 
 const iconItems = items.slice(0, 2);
@@ -102,7 +102,7 @@ test.each(['text', 'icon', 'icon-text'] as const)(
 test('exposes the options as one radiogroup that owns the testID', () => {
   const markup = renderToStaticMarkup(<SegmentedControl items={items} testID="mode" value="a" />);
 
-  expect(markup).toContain('<div data-role="radiogroup" data-id="mode">');
+  expect(markup).toContain('<div data-id="mode" data-role="radiogroup">');
 });
 
 test('icon presentation renders every option as an icon button when all have icons', () => {
@@ -142,7 +142,7 @@ test('icon-text presentation shows leading icons on every option when all have i
 test('pressing another option emits its value; pressing the selected one does not', () => {
   const changes: string[] = [];
   renderToStaticMarkup(
-    <SegmentedControl items={items} onValueChange={(next) => changes.push(next)} value="a" />,
+    <SegmentedControl items={items} value="a" onValueChange={(next) => changes.push(next)} />,
   );
 
   press('a');
@@ -156,7 +156,7 @@ test('disabled and passive controls never emit changes', () => {
   const onValueChange = (next: string) => changes.push(next);
 
   renderToStaticMarkup(
-    <SegmentedControl disabled items={items} onValueChange={onValueChange} value="a" />,
+    <SegmentedControl disabled items={items} value="a" onValueChange={onValueChange} />,
   );
   press('b');
 
@@ -165,8 +165,8 @@ test('disabled and passive controls never emit changes', () => {
     <SegmentedControl
       interactionPolicy="passive"
       items={items}
-      onValueChange={onValueChange}
       value="a"
+      onValueChange={onValueChange}
     />,
   );
   press('b');
@@ -175,8 +175,8 @@ test('disabled and passive controls never emit changes', () => {
   renderToStaticMarkup(
     <SegmentedControl
       items={[{ value: 'x', label: 'X', disabled: true, testID: 'x' }]}
-      onValueChange={onValueChange}
       value="a"
+      onValueChange={onValueChange}
     />,
   );
   press('x');

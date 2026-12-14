@@ -1,10 +1,11 @@
+import type { TextStyle } from 'react-native';
+
 import {
   type Breakpoint,
   resolveResponsive,
   type Responsive,
   type SurfaceTheme,
 } from '@ankhorage/surface';
-import type { TextStyle } from 'react-native';
 
 import type {
   TextAlign,
@@ -13,6 +14,7 @@ import type {
   TextVariant,
   TextWeight,
 } from '../../../types/text';
+
 import { resolveTypographyStyleTokens } from './resolveTypographyStyleTokens';
 /*** Resolves responsive text variants and theme semantics into a native text style. */
 export function resolveTextStyle({
@@ -56,19 +58,19 @@ interface VariantRecipe {
   fontSize: number;
   lineHeight: number;
   weight: TextWeight;
-  textTransform?: TextStyle['textTransform'];
   letterSpacing?: number;
+  textTransform?: TextStyle['textTransform'];
 }
 
 interface ResolveTextStyleOptions {
-  theme: SurfaceTheme;
   breakpoint: Breakpoint;
-  variant?: Responsive<TextVariant>;
+  theme: SurfaceTheme;
+  align?: Responsive<TextAlign>;
   color?: Responsive<TextColor>;
   emphasis?: Responsive<TextEmphasis>;
-  weight?: Responsive<TextWeight>;
-  align?: Responsive<TextAlign>;
   italic?: boolean;
+  variant?: Responsive<TextVariant>;
+  weight?: Responsive<TextWeight>;
 }
 
 function isMediumBreakpointOrLarger(breakpoint: Breakpoint): boolean {

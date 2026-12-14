@@ -1,5 +1,6 @@
-import type { ButtonIconSpec } from '@ankhorage/surface';
 import type React from 'react';
+
+import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraControlSize } from './control';
@@ -7,10 +8,10 @@ import type { ZoraColor } from './theme';
 
 export interface ChipProps extends ZoraBaseProps {
   children: React.ReactNode;
+  color?: ZoraColor;
+  disabled?: boolean;
   icon?: ButtonIconSpec;
   selected?: boolean;
-  disabled?: boolean;
-  color?: ZoraColor;
   size?: ZoraControlSize;
   onPress?: () => void;
 }
@@ -23,8 +24,8 @@ export interface ChipColors {
 }
 
 export interface ChipInteractionState {
-  pressed: boolean;
-  hovered: boolean;
-  focused: boolean;
   disabled: boolean;
+  focused: boolean;
+  hovered: boolean;
+  pressed: boolean;
 }

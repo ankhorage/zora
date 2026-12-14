@@ -1,5 +1,6 @@
-import { getVisibleGridItems } from '@ankhorage/grid-view';
 import { describe, expect, test } from 'bun:test';
+
+import { getVisibleGridItems } from '@ankhorage/grid-view';
 
 import { sortSpatialGridItems } from './sortSpatialGridItems';
 

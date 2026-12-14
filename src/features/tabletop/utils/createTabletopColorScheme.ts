@@ -31,9 +31,9 @@ interface TabletopColorThemeShape {
 }
 
 interface RgbColor {
-  readonly red: number;
-  readonly green: number;
   readonly blue: number;
+  readonly green: number;
+  readonly red: number;
 }
 
 const MINIMUM_READABLE_CONTRAST = 4.5;
@@ -156,7 +156,7 @@ function uniqueColors(colors: readonly string[]): string[] {
 }
 
 /*** Measures contrast when both colors can be parsed as hex. */
-function getContrastRatio(background: string, foreground: string): number | null {
+function getContrastRatio(background: string, foreground: string): null | number {
   const backgroundColor = parseHexColor(background);
   const foregroundColor = parseHexColor(foreground);
 
@@ -171,7 +171,7 @@ function getContrastRatio(background: string, foreground: string): number | null
 }
 
 /*** Parses the hex colors supported by the tabletop palette. */
-function parseHexColor(color: string): RgbColor | null {
+function parseHexColor(color: string): null | RgbColor {
   const value = color.trim();
   const hex = value.startsWith('#') ? value.slice(1) : '';
   if (!isSupportedHexLength(hex) || !isHexColorValue(hex)) return null;

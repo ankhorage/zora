@@ -1,13 +1,15 @@
-import { type HexColor } from '@ankhorage/color-theory';
-import { Button, Pressable } from '@ankhorage/surface';
 import React from 'react';
 import { Circle, Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
+
+import { type HexColor } from '@ankhorage/color-theory';
+import { Button, Pressable } from '@ankhorage/surface';
 
 import type { ColorToneProps } from '../../types/color';
 import { View } from '../layout/public';
 import { withZoraThemeScope } from '../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
 import { Text } from '../typography/public';
+
 import { ColorHexField } from './ColorHexField';
 import { ColorSpectrumSlider } from './ColorSpectrumSlider';
 import { ColorWheelPointerProxy } from './ColorWheelPointerProxy';
@@ -66,7 +68,6 @@ function ColorToneInner({
             selected && selectedColor ? selectedColor : resolveOklchColor(tone.accentTarget, 0);
           return (
             <Pressable
-              key={tone.id}
               accessibilityLabel={tone.accent}
               accessibilityRole="radio"
               accessibilityState={{ checked: selected }}
@@ -75,9 +76,10 @@ function ColorToneInner({
               borderWidth={selected ? 3 : 1}
               disabled={interactionPolicy === 'passive'}
               height={56}
-              onPress={() => selectTone(tone)}
+              key={tone.id}
               radius="m"
               width={56}
+              onPress={() => selectTone(tone)}
             >
               <Text align="center" variant="caption">
                 {tone.accent}
@@ -105,7 +107,6 @@ function ColorToneInner({
           <View direction="row" gap="xs" wrap="wrap">
             {colors.map((color, index) => (
               <Pressable
-                key={`${color}-${index}`}
                 accessibilityLabel={`Selected ${selectedTone.accent} color ${index + 1}: ${color}`}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: currentEditingColorIndex === index }}
@@ -114,9 +115,10 @@ function ColorToneInner({
                 borderWidth={currentEditingColorIndex === index ? 3 : 1}
                 disabled={interactionPolicy === 'passive'}
                 height={44}
-                onPress={() => setEditingColorIndex(index)}
+                key={`${color}-${index}`}
                 radius="m"
                 width={44}
+                onPress={() => setEditingColorIndex(index)}
               />
             ))}
             {selectionMode === 'multiple' ? (
@@ -165,6 +167,7 @@ function ColorToneInner({
           <ColorHexField
             disabled={interactionPolicy === 'passive'}
             key={selectedColor}
+            value={selectedColor}
             onChange={(color) =>
               onChange({
                 toneId: selectedTone.id,
@@ -173,7 +176,6 @@ function ColorToneInner({
                 ),
               })
             }
-            value={selectedColor}
           />
         </>
       ) : null}
@@ -206,8 +208,8 @@ function ColorToneMap({
     <ColorWheelPointerProxy
       disabled={disabled}
       height={TONE_MAP_HEIGHT}
-      onChange={changeAt}
       width={TONE_MAP_WIDTH}
+      onChange={changeAt}
     >
       <Svg accessibilityLabel="Tone color plane" height={TONE_MAP_HEIGHT} width={TONE_MAP_WIDTH}>
         <Defs>
@@ -236,6 +238,7 @@ function ColorToneMap({
         <Rect
           fill="transparent"
           height={TONE_MAP_HEIGHT}
+          width={TONE_MAP_WIDTH}
           onResponderGrant={(event) =>
             changeAt(event.nativeEvent.locationX, event.nativeEvent.locationY)
           }
@@ -246,7 +249,6 @@ function ColorToneMap({
             changeAt(event.nativeEvent.locationX, event.nativeEvent.locationY)
           }
           onStartShouldSetResponder={() => !disabled}
-          width={TONE_MAP_WIDTH}
         />
       </Svg>
     </ColorWheelPointerProxy>

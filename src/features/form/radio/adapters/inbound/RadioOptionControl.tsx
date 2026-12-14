@@ -1,6 +1,7 @@
-import { useTheme } from '@ankhorage/surface';
 import React from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
+
+import { useTheme } from '@ankhorage/surface';
 
 import type { RadioGroupProps } from '../../../../../types/radio';
 import type { ReactNativeComponentInstance } from '../../../../../types/react-native';
@@ -48,18 +49,18 @@ export function RadioOptionControl<TValue extends string>(props: RadioOptionCont
   return (
     <Pressable
       {...keyboardProps}
-      ref={onOptionRef}
       accessibilityRole="radio"
       accessibilityState={{ checked, disabled }}
       aria-checked={checked}
       aria-disabled={disabled}
       aria-readonly={readOnly}
       disabled={disabled}
-      onPress={readOnly || interactionPolicy === 'passive' ? undefined : onSelect}
-      onFocus={() => setFocused(true)}
-      onBlur={() => setFocused(false)}
-      testID={option.testID}
+      ref={onOptionRef}
       style={controlStyle}
+      testID={option.testID}
+      onBlur={() => setFocused(false)}
+      onFocus={() => setFocused(true)}
+      onPress={readOnly || interactionPolicy === 'passive' ? undefined : onSelect}
     >
       {(state) => <RadioOptionControlBody {...props} pressed={state.pressed} />}
     </Pressable>
@@ -91,8 +92,8 @@ function RadioOptionControlBody<TValue extends string>(
       {props.option.iconSource || props.checked ? (
         <View style={props.layout === 'vertical' ? styles.corner : undefined}>
           <RadioOptionControlIndicator
-            checked={props.checked}
             accent={colors.accent}
+            checked={props.checked}
             onAccent={colors.onAccent}
           />
         </View>
@@ -103,16 +104,16 @@ function RadioOptionControlBody<TValue extends string>(
 
 interface RadioOptionControlProps<TValue extends string> extends Pick<
   RadioGroupProps<TValue>,
-  'color' | 'size' | 'interactionPolicy'
+  'color' | 'interactionPolicy' | 'size'
 > {
-  option: RadioGroupProps<TValue>['options'][number];
   checked: boolean;
   disabled: boolean;
-  readOnly: boolean;
   invalid: boolean;
   layout: 'horizontal' | 'vertical';
+  option: RadioGroupProps<TValue>['options'][number];
+  readOnly: boolean;
   onNavigate: (direction: -1 | 1) => void;
-  onOptionRef: (element: ReactNativeComponentInstance<typeof Pressable> | null) => void;
+  onOptionRef: (element: null | ReactNativeComponentInstance<typeof Pressable>) => void;
   onSelect: () => void;
 }
 
@@ -137,22 +138,22 @@ function RadioOptionControlContent<TValue extends string>({
     <>
       {option.iconSource ? (
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Icon source={option.iconSource} size={size === 'l' ? 36 : 28} color={colors.accent} />
+          <Icon color={colors.accent} size={size === 'l' ? 36 : 28} source={option.iconSource} />
         </View>
       ) : null}
       <View style={layout === 'horizontal' ? styles.label : styles.centerLabel}>
         <Text
+          align={layout === 'vertical' || !option.iconSource ? 'center' : 'left'}
           variant={size === 'l' ? 'body' : 'bodySmall'}
           weight="semiBold"
-          align={layout === 'vertical' || !option.iconSource ? 'center' : 'left'}
         >
           {option.label}
         </Text>
         {option.description ? (
           <Text
+            align={layout === 'vertical' || !option.iconSource ? 'center' : 'left'}
             emphasis="muted"
             variant="bodySmall"
-            align={layout === 'vertical' || !option.iconSource ? 'center' : 'left'}
           >
             {option.description}
           </Text>
@@ -168,8 +169,8 @@ function RadioOptionControlIndicator({
   accent,
   onAccent,
 }: {
-  checked: boolean;
   accent: string;
+  checked: boolean;
   onAccent: string;
 }) {
   const indicatorStyle = { backgroundColor: checked ? accent : 'transparent' };
@@ -185,23 +186,23 @@ function RadioOptionControlIndicator({
 }
 
 const styles = StyleSheet.create({
-  content: { gap: 16, flex: 1, minWidth: 0 },
-  horizontal: { flexDirection: 'row', alignItems: 'center' },
+  content: { flex: 1, gap: 16, minWidth: 0 },
+  horizontal: { alignItems: 'center', flexDirection: 'row' },
   vertical: {
-    flexDirection: 'column',
     alignItems: 'center',
+    flexDirection: 'column',
     justifyContent: 'center',
     paddingTop: 24,
   },
-  label: { flex: 1, minWidth: 0, gap: 4 },
+  label: { flex: 1, gap: 4, minWidth: 0 },
   centerLabel: { alignSelf: 'stretch', gap: 4 },
   corner: { position: 'absolute', right: 8, top: 8 },
   indicator: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
     alignItems: 'center',
+    borderRadius: 12,
+    height: 24,
     justifyContent: 'center',
+    width: 24,
   },
   check: {
     width: 7,

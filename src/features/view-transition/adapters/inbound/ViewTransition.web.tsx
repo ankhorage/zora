@@ -37,16 +37,16 @@ export function ViewTransition({
   const reduceMotion = useViewTransitionReducedMotion();
   return (
     <ReactViewTransition
-      name={name}
       default={resolveViewTransitionClass(defaultClass, reduceMotion)}
       enter={resolveViewTransitionClass(enter, reduceMotion)}
       exit={resolveViewTransitionClass(exit, reduceMotion)}
-      update={resolveViewTransitionClass(update, reduceMotion)}
+      name={name}
       share={resolveViewTransitionClass(share, reduceMotion)}
+      update={resolveViewTransitionClass(update, reduceMotion)}
       onEnter={toPortableHandler(onEnter)}
       onExit={toPortableHandler(onExit)}
-      onUpdate={toPortableHandler(onUpdate)}
       onShare={toPortableHandler(onShare)}
+      onUpdate={toPortableHandler(onUpdate)}
     >
       {children}
     </ReactViewTransition>

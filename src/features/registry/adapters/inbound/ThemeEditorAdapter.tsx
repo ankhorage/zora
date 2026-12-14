@@ -1,5 +1,6 @@
-import { Card, Field, Text, View } from '@ankhorage/surface/authoring-controls';
 import React from 'react';
+
+import { Card, Field, Text, View } from '@ankhorage/surface/authoring-controls';
 
 import type { ThemeEditorAdapterProps } from '../../../../types/authoring-adapters';
 import { ZORA_THEME_RECIPE_META } from '../../themeRecipeMeta';
@@ -30,9 +31,9 @@ export function ThemeEditorAdapter<TTheme>({
               const required = isFieldRequired?.(theme, recipeName, fieldName) === true;
               return (
                 <Field
-                  key={fieldName}
-                  helperText={field.description}
                   disabled={controlDisabled}
+                  helperText={field.description}
+                  key={fieldName}
                   label={field.label}
                   required={required}
                 >

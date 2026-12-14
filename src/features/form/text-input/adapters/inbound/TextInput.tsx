@@ -1,5 +1,6 @@
-import { Icon as SurfaceIcon, TextInput as SurfaceTextInput } from '@ankhorage/surface';
 import React from 'react';
+
+import { Icon as SurfaceIcon, TextInput as SurfaceTextInput } from '@ankhorage/surface';
 
 import type { TextInputProps } from '../../../../../types/text-input';
 import { IconButton } from '../../../../button/public';
@@ -36,13 +37,13 @@ function TextInputInner({
       trailingAccessory={
         trailingAction ? (
           <IconButton
+            color="neutral"
+            disabled={disabled ?? readOnly}
             icon={trailingAction.icon}
             interactionPolicy={interactionPolicy}
             label={trailingAction.label}
-            disabled={disabled ?? readOnly}
-            variant="ghost"
             size={size === 'l' ? 'm' : size}
-            color="neutral"
+            variant="ghost"
             onPress={trailingAction.onPress}
           />
         ) : trailingIcon ? (

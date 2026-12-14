@@ -1,6 +1,7 @@
-import { resolveResponsive, useResponsiveRuntime } from '@ankhorage/surface';
 import React from 'react';
 import { Platform, Text as ReactNativeText, type TextStyle } from 'react-native';
+
+import { resolveResponsive, useResponsiveRuntime } from '@ankhorage/surface';
 
 import type { TextProps } from '../../../../types/text';
 import { View } from '../../../layout/adapters/inbound/View';
@@ -38,8 +39,8 @@ function resolveTextContent({
   i18nKey,
 }: {
   children: TextProps['children'];
-  text: TextProps['text'];
   i18nKey: TextProps['i18nKey'];
+  text: TextProps['text'];
 }): React.ReactNode {
   if (children !== undefined) return children;
   if (text !== undefined) return text;
@@ -100,8 +101,8 @@ function TextInner({
       nativeID={nativeID}
       numberOfLines={numberOfLines}
       selectable={selectable}
-      testID={testID}
       style={[textLayoutStyle, resolvedStyle, style]}
+      testID={testID}
     >
       {content}
     </ReactNativeText>

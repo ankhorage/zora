@@ -5,6 +5,7 @@ import type { FormFieldConfig, FormValues } from '../../../../types/form';
 import { Button } from '../../../button/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { AuthForm } from './AuthForm';
 
 type OtpFieldName = 'otp';
@@ -57,15 +58,15 @@ function OtpFormInner({
         onResend ? (
           <View direction="row" gap="s" wrap="wrap">
             <Button
+              color="neutral"
               disabled={disabled || loading || resendDisabled}
-              variant="ghost"
+              interactionPolicy={interactionPolicy}
               loading={resendLoading}
+              size="s"
+              variant="ghost"
               onPress={() => {
                 void onResend();
               }}
-              size="s"
-              color="neutral"
-              interactionPolicy={interactionPolicy}
             >
               {resendLabel}
             </Button>
@@ -77,11 +78,11 @@ function OtpFormInner({
       fields={fields}
       interactionPolicy={interactionPolicy}
       loading={loading}
-      onChange={setValues}
-      onSubmit={handleSubmit}
       submitLabel={submitLabel}
       testID={testID}
       values={values}
+      onChange={setValues}
+      onSubmit={handleSubmit}
     />
   );
 }

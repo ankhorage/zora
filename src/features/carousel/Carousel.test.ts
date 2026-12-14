@@ -68,8 +68,8 @@ test('renders no slides or progress with an empty collection', () => {
 test('renders only the initial active image through the consumer renderer', () => {
   const html = renderCarousel({
     slides: [
-      { key: 'one', source: '/original.jpg', alt: 'Image' },
-      { key: 'two', source: '/deferred.jpg', alt: 'Deferred image' },
+      { alt: 'Image', key: 'one', source: '/original.jpg' },
+      { alt: 'Deferred image', key: 'two', source: '/deferred.jpg' },
     ],
     renderImage: (slide) =>
       React.createElement('img', {

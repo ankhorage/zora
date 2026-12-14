@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { ManifestListProps } from '../../../../types/manifest-list';
 import { Text } from '../../../typography/public';
+
 import { HorizontalListSeparator } from './HorizontalListSeparator';
 import { VerticalListSeparator } from './VerticalListSeparator';
 
@@ -18,13 +19,13 @@ export function createNativeListChromeProps({
   testID,
 }: Pick<
   ManifestListProps,
-  | 'horizontal'
   | 'bounces'
+  | 'emptyText'
+  | 'footerText'
+  | 'headerText'
+  | 'horizontal'
   | 'showSeparators'
   | 'showsScrollIndicator'
-  | 'headerText'
-  | 'footerText'
-  | 'emptyText'
   | 'testID'
 > & { passive: boolean }) {
   return {

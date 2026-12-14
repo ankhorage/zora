@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { PaletteIconProps } from '../../../../types/palette-icon';
+
 import { Button } from './Button';
 /***
  * Vertical icon-with-optional-text `Button` for palette-style tiles.
