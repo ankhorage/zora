@@ -3,8 +3,9 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { runBunCommand } from '@ankhorage/utility/bun/process';
+
 import { preparePackedConsumer } from './utils/preparePackedConsumer';
-import { runCommand } from './utils/runCommand';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-web-consumer-'));
@@ -573,17 +574,19 @@ try {
     writeWebConsumerAcceptance(consumerRoot);
     writeWebTypeConsumerAcceptance(consumerRoot);
   }
-  runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
-    BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
-    TMPDIR: temporaryRoot,
+  runBunCommand({
+    args: ['install', '--ignore-scripts'],
+    command: 'bun',
+    cwd: consumerRoot,
+    env: { BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'), TMPDIR: temporaryRoot },
   });
-  runCommand(['bun', 'acceptance.mjs'], consumerRoot);
+  runBunCommand({ args: ['acceptance.mjs'], command: 'bun', cwd: consumerRoot });
   if (!authoring) {
     verifyPackedWebDeclarationClosure(consumerRoot);
-    runCommand(['bunx', 'tsc', '--noEmit'], consumerRoot);
+    runBunCommand({ args: ['tsc', '--noEmit'], command: 'bunx', cwd: consumerRoot });
   }
   if (authoring) {
-    runCommand(['bunx', 'vite', 'build'], consumerRoot);
+    runBunCommand({ args: ['vite', 'build'], command: 'bunx', cwd: consumerRoot });
     console.log('Packed ZORA authoring consumer Vite/RNW render and controlled selection passed.');
   } else {
     console.log('Packed ZORA web consumer SSR, hydration, and Select interaction passed.');

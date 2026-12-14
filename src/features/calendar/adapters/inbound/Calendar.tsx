@@ -2,7 +2,14 @@ import React from 'react';
 import { View as NativeView, useWindowDimensions } from 'react-native';
 
 import type { GridRectItem } from '@ankhorage/grid-view';
-import { formatDateInTimeZone, formatLocalDate } from '@ankhorage/utility/date';
+import {
+  addLocalDays,
+  addLocalMonths,
+  formatDateInTimeZone,
+  formatLocalDate,
+  startOfLocalDay,
+  startOfLocalMonth,
+} from '@ankhorage/utility/date';
 
 import type { CalendarProps, CalendarView } from '../../../../types/calendar';
 import type {
@@ -86,8 +93,8 @@ function CalendarInner(props: CalendarProps) {
     (offset: number) =>
       setDisplayedDate(
         view === 'month' || view === 'agenda'
-          ? addMonths(displayedDate, offset)
-          : addDays(displayedDate, offset * (view === 'week' ? 7 : 1)),
+          ? addLocalMonths(displayedDate, offset)
+          : addLocalDays(displayedDate, offset * (view === 'week' ? 7 : 1)),
       ),
     [displayedDate, setDisplayedDate, view],
   );
@@ -486,14 +493,16 @@ function createWeekdayLabels(locale: string | undefined, weekStartsOn: number) {
   const formatter = new Intl.DateTimeFormat(locale, { weekday: 'short' });
   return Array.from({ length: GRID_COLUMNS }, (_, index) => ({
     id: String(index),
-    label: formatter.format(addDays(new Date(2023, 0, 1), (weekStartsOn + index) % GRID_COLUMNS)),
+    label: formatter.format(
+      addLocalDays(new Date(2023, 0, 1), (weekStartsOn + index) % GRID_COLUMNS),
+    ),
   }));
 }
 
 /*** Creates the visible local dates for a week view. */
 function createWeek(date: Date, weekStartsOn: number): readonly Date[] {
-  const first = addDays(date, -((date.getDay() - weekStartsOn + GRID_COLUMNS) % GRID_COLUMNS));
-  return Array.from({ length: GRID_COLUMNS }, (_, index) => addDays(first, index));
+  const first = addLocalDays(date, -((date.getDay() - weekStartsOn + GRID_COLUMNS) % GRID_COLUMNS));
+  return Array.from({ length: GRID_COLUMNS }, (_, index) => addLocalDays(first, index));
 }
 
 /*** Indexes events by each displayed local date they intersect in the Calendar timezone. */
@@ -597,7 +606,7 @@ function getZonedDateTimeParts(
 /*** Adds a date-only duration without introducing a timezone. */
 function addDaysToDate(start: TemporalDate, duration: string | undefined): TemporalDate {
   return formatLocalDate(
-    addDays(
+    addLocalDays(
       parseCalendarDate(start) ?? new Date(),
       Math.max(
         1,
@@ -616,25 +625,6 @@ function parseCalendarDate(value: string | undefined): Date | undefined {
     : new Date(year, month - 1, day);
 }
 
-/*** Moves a local calendar day. */
-function addDays(date: Date, count: number): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + count);
-}
-/*** Moves a local month without day overflow. */
-function addMonths(month: Date, count: number): Date {
-  const year = month.getFullYear();
-  const targetMonth = month.getMonth() + count;
-  const lastDay = new Date(year, targetMonth + 1, 0).getDate();
-  return new Date(year, targetMonth, Math.min(month.getDate(), lastDay));
-}
-/*** Normalizes a value to the first local day of its month. */
-function startOfLocalMonth(value: Date): Date {
-  return new Date(value.getFullYear(), value.getMonth(), 1);
-}
-/*** Normalizes a value to its local calendar date. */
-function startOfLocalDay(value: Date): Date {
-  return new Date(value.getFullYear(), value.getMonth(), value.getDate());
-}
 /*** Compares local calendar dates using their canonical date-only identifiers. */
 function isSameLocalDay(left: Date, right: Date): boolean {
   return formatLocalDate(left) === formatLocalDate(right);

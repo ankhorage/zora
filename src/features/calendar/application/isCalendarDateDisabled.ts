@@ -1,4 +1,4 @@
-import { formatLocalDate } from '@ankhorage/utility/date';
+import { formatLocalDate, startOfLocalDay } from '@ankhorage/utility/date';
 
 import type { CalendarProps } from '../../../types/calendar';
 
@@ -27,9 +27,4 @@ export function isCalendarDateDisabled({
 /*** Compares values by local calendar date rather than their instant or time of day. */
 function compareLocalDates(left: Date, right: Date): number {
   return startOfLocalDay(left).getTime() - startOfLocalDay(right).getTime();
-}
-
-/*** Removes a time-of-day component while retaining the caller's local calendar date. */
-function startOfLocalDay(value: Date): Date {
-  return new Date(value.getFullYear(), value.getMonth(), value.getDate());
 }

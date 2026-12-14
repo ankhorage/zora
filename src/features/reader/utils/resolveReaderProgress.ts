@@ -1,3 +1,5 @@
+import { clamp } from '@ankhorage/utility/number';
+
 export function resolveReaderProgress({
   progress,
   page,
@@ -8,7 +10,7 @@ export function resolveReaderProgress({
   progress?: number;
 }): number {
   if (progress !== undefined && Number.isFinite(progress)) {
-    return Math.min(1, Math.max(0, progress));
+    return clamp(progress, 0, 1);
   }
 
   if (
@@ -25,5 +27,5 @@ export function resolveReaderProgress({
     return 1;
   }
 
-  return Math.min(1, Math.max(0, (page - 1) / (pageCount - 1)));
+  return clamp((page - 1) / (pageCount - 1), 0, 1);
 }

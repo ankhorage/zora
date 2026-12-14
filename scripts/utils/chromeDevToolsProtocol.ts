@@ -1,3 +1,5 @@
+import { waitForHttp } from '@ankhorage/utility/http';
+import { reserveTcpPort } from '@ankhorage/utility/node/net';
 import { isRecord } from '@ankhorage/utility/object';
 
 type JsonRecord = Record<string, unknown>;
@@ -12,11 +14,7 @@ type ChromeDevToolsProtocolOptions = Readonly<{
 
 /*** Allocate a loopback port for a Chromium DevTools Protocol endpoint. */
 export async function allocateChromeDebugPortAsync(): Promise<number> {
-  const server = Bun.serve({ fetch: () => new Response(''), port: 0 });
-  const { port } = server;
-  server.stop();
-  if (port === undefined) throw new Error('Bun did not allocate a TCP port.');
-  return port;
+  return reserveTcpPort('Chromium DevTools');
 }
 
 /*** Drive a local Chromium instance through its public DevTools Protocol endpoint. */
@@ -172,7 +170,14 @@ export async function createChromeDevToolsProtocolAsync<T extends ChromeDevTools
     { stderr: 'pipe', stdout: 'pipe' },
   );
   try {
-    await waitForChromeEndpointAsync(`http://127.0.0.1:${options.debugPort}/json/version`);
+    const endpoint = `http://127.0.0.1:${options.debugPort}/json/version`;
+    await waitForHttp(endpoint, {
+      intervalMs: 25,
+      isReady: (response) => response.ok,
+      timeoutMs: 30_000,
+    }).catch(() => {
+      throw new Error(`Timed out waiting for Chrome at ${endpoint}.`);
+    });
     const response = await fetch(`http://127.0.0.1:${options.debugPort}/json/new?about:blank`, {
       method: 'PUT',
     });
@@ -191,18 +196,4 @@ export async function createChromeDevToolsProtocolAsync<T extends ChromeDevTools
     process.kill();
     throw error;
   }
-}
-
-/*** Wait for Chromium's loopback DevTools endpoint to become available. */
-async function waitForChromeEndpointAsync(url: string): Promise<void> {
-  const deadline = Date.now() + 30_000;
-  while (Date.now() < deadline) {
-    try {
-      if ((await fetch(url)).ok) return;
-    } catch {
-      // Chromium is starting.
-    }
-    await Bun.sleep(25);
-  }
-  throw new Error(`Timed out waiting for Chrome at ${url}.`);
 }
