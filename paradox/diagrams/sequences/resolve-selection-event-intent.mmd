@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant participant_isRecord as isRecord
+  participant participant_isTouchActivation as isTouchActivation
+  participant participant_readEventSource as readEventSource
+  participant participant_readInteractionModifiers as readInteractionModifiers
+  participant participant_resolveSelectionEventIntent as resolveSelectionEventIntent
+  participant participant_resolveSelectionIntent as resolveSelectionIntent
+  participant_resolveSelectionEventIntent->>participant_readEventSource: readEventSource()
+  participant_readEventSource->>participant_isRecord: isRecord()
+  participant_isRecord-->>participant_readEventSource: return
+  participant_readEventSource-->>participant_resolveSelectionEventIntent: return
+  participant_resolveSelectionEventIntent->>participant_isTouchActivation: isTouchActivation()
+  participant_isTouchActivation-->>participant_resolveSelectionEventIntent: return
+  participant_resolveSelectionEventIntent->>participant_readInteractionModifiers: readInteractionModifiers()
+  participant_readInteractionModifiers->>participant_isRecord: isRecord()
+  participant_isRecord-->>participant_readInteractionModifiers: return
+  participant_readInteractionModifiers-->>participant_resolveSelectionEventIntent: return
+  participant_resolveSelectionEventIntent->>participant_resolveSelectionIntent: resolveSelectionIntent()
+  participant_resolveSelectionIntent-->>participant_resolveSelectionEventIntent: return

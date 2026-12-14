@@ -1,4 +1,5 @@
 sequenceDiagram
+  participant participant_dedupeBy as dedupeBy
   participant participant_normalizeIds as normalizeIds
   participant participant_resolveDisabled as resolveDisabled
   participant participant_resolveMode as resolveMode
@@ -8,4 +9,6 @@ sequenceDiagram
   participant_SelectionProvider->>participant_resolveDisabled: resolveDisabled()
   participant_resolveDisabled-->>participant_SelectionProvider: return
   participant_SelectionProvider->>participant_normalizeIds: normalizeIds()
+  participant_normalizeIds->>participant_dedupeBy: dedupeBy()
+  participant_dedupeBy-->>participant_normalizeIds: return
   participant_normalizeIds-->>participant_SelectionProvider: return

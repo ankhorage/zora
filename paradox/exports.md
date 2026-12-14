@@ -4,7 +4,7 @@
 
 Kind: `value`
 Module: `src/features/accordion/adapters/inbound/Accordion.tsx`
-Source: `src/features/accordion/adapters/inbound/Accordion.tsx:13:14`
+Source: `src/features/accordion/adapters/inbound/Accordion.tsx:14:14`
 
 Renders a ZORA accordion backed by Surface expansion and accessibility mechanics.
 
@@ -12,7 +12,7 @@ Renders a ZORA accordion backed by Surface expansion and accessibility mechanics
 
 Kind: `value`
 Module: `src/features/accordion/adapters/inbound/AccordionItem.tsx`
-Source: `src/features/accordion/adapters/inbound/AccordionItem.tsx:17:14`
+Source: `src/features/accordion/adapters/inbound/AccordionItem.tsx:16:14`
 
 Renders one opinionated ZORA accordion item over Surface trigger/content primitives.
 
@@ -20,7 +20,7 @@ Renders one opinionated ZORA accordion item over Surface trigger/content primiti
 
 Kind: `unknown`
 Module: `src/types/accordion.ts`
-Source: `src/types/accordion.ts:26:1`
+Source: `src/types/accordion.ts:27:1`
 
 ## AccordionMode
 
@@ -32,25 +32,25 @@ Source: `node_modules/@ankhorage/surface/dist/types/accordion.d.ts:4:1`
 
 Kind: `unknown`
 Module: `src/types/accordion.ts`
-Source: `src/types/accordion.ts:19:1`
+Source: `src/types/accordion.ts:20:1`
 
 ## AccordionProps
 
 Kind: `unknown`
 Module: `src/types/accordion.ts`
-Source: `src/types/accordion.ts:24:1`
+Source: `src/types/accordion.ts:25:1`
 
 ## AccordionSingleProps
 
 Kind: `unknown`
 Module: `src/types/accordion.ts`
-Source: `src/types/accordion.ts:14:1`
+Source: `src/types/accordion.ts:15:1`
 
 ## ActionGroup
 
 Kind: `value`
 Module: `src/features/button/adapters/inbound/ActionGroup.tsx`
-Source: `src/features/button/adapters/inbound/ActionGroup.tsx:12:14`
+Source: `src/features/button/adapters/inbound/ActionGroup.tsx:13:14`
 
 Groups homogeneous text, icon or icon-plus-text actions with consistent spacing and alignment.
 
@@ -246,7 +246,7 @@ Source: `src/types/activity-indicator.ts:5:1`
 
 Kind: `value`
 Module: `src/features/app-bar/adapters/inbound/AppBar.tsx`
-Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:16:14`
+Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:18:14`
 
 Renders a top app bar with title/subtitle and optional leading/trailing actions.
 
@@ -254,13 +254,13 @@ Renders a top app bar with title/subtitle and optional leading/trailing actions.
 
 Kind: `unknown`
 Module: `src/types/app-bar.ts`
-Source: `src/types/app-bar.ts:7:1`
+Source: `src/types/app-bar.ts:8:1`
 
 ## AppBarOverflowMenu
 
 Kind: `type`
 Module: `src/types/app-bar.ts`
-Source: `src/types/app-bar.ts:20:1`
+Source: `src/types/app-bar.ts:21:1`
 
 ### Members
 
@@ -277,7 +277,7 @@ Source: `src/types/app-bar.ts:20:1`
 
 Kind: `type`
 Module: `src/types/app-bar.ts`
-Source: `src/types/app-bar.ts:29:1`
+Source: `src/types/app-bar.ts:30:1`
 
 ### Members
 
@@ -322,7 +322,7 @@ Source: `src/types/app-header.ts:3:1`
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/AppShell.tsx`
-Source: `src/features/layout/adapters/inbound/AppShell.tsx:44:14`
+Source: `src/features/layout/adapters/inbound/AppShell.tsx:45:14`
 
 Root application frame with explicit header, content, footer, and overlay slots.
 
@@ -330,7 +330,7 @@ Root application frame with explicit header, content, footer, and overlay slots.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:20:1`
+Source: `src/types/layout.ts:21:1`
 
 ### Members
 
@@ -350,7 +350,7 @@ Source: `src/types/layout.ts:20:1`
 
 Kind: `value`
 Module: `src/features/audio/adapters/inbound/Audio.tsx`
-Source: `src/features/audio/adapters/inbound/Audio.tsx:15:14`
+Source: `src/features/audio/adapters/inbound/Audio.tsx:16:14`
 
 ## AudioManifestProps
 
@@ -391,7 +391,7 @@ Source: `src/types/audio.ts:6:1`
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:31:1`
+Source: `src/types/auth.ts:32:1`
 
 ### Members
 
@@ -411,7 +411,7 @@ Source: `src/types/auth.ts:31:1`
 
 Kind: `unknown`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:8:1`
+Source: `src/types/auth.ts:9:1`
 
 ## AuthoringBindingControlState
 
@@ -437,7 +437,7 @@ Source: `src/types/authoring-adapters.ts:60:1`
 
 Kind: `function`
 Module: `src/features/registry/adapters/inbound/AuthoringBindingEditorAdapter.tsx`
-Source: `src/features/registry/adapters/inbound/AuthoringBindingEditorAdapter.tsx:7:1`
+Source: `src/features/registry/adapters/inbound/AuthoringBindingEditorAdapter.tsx:9:1`
 
 Presents canonical bindable properties while leaving binding representation and mutation ownership external.
 
@@ -498,7 +498,7 @@ Source: `src/types/authoring-adapters.ts:26:1`
 | disabled | property | `boolean` | yes |  |
 | name | property | `string` | yes |  |
 | node | property | `TNode` | yes |  |
-| onChange | property | `(value: ZoraComponentPropValue \| undefined) => void` | yes |  |
+| onChange | property | `(value: undefined \| ZoraComponentPropValue) => void` | yes |  |
 | required | property | `boolean` | yes |  |
 | schema | property | `ZoraComponentPropSchema` | yes |  |
 | value | property | `ZoraComponentPropValue \| undefined` | yes |  |
@@ -507,7 +507,7 @@ Source: `src/types/authoring-adapters.ts:26:1`
 
 Kind: `function`
 Module: `src/features/registry/adapters/inbound/AuthoringPropertyInspectorAdapter.tsx`
-Source: `src/features/registry/adapters/inbound/AuthoringPropertyInspectorAdapter.tsx:7:1`
+Source: `src/features/registry/adapters/inbound/AuthoringPropertyInspectorAdapter.tsx:9:1`
 
 Presents canonical component properties while keeping node storage and mutations with the consumer.
 
@@ -547,11 +547,11 @@ Source: `src/types/authoring-adapters.ts:37:1`
 | --- | --- | --- | --- | --- |
 | component | property | `ZoraComponentMeta \| null` | yes |  |
 | disabled | property | `boolean \| undefined` | no |  |
-| getPropertyValue | property | `(node: TNode, name: string) => ZoraComponentPropValue \| undefined` | yes |  |
+| getPropertyValue | property | `(node: TNode, name: string) => undefined \| ZoraComponentPropValue` | yes |  |
 | isPropertyDisabled | property | `((node: TNode, name: string, schema: ZoraComponentPropSchema) => boolean) \| undefined` | no |  |
 | isPropertyRequired | property | `((node: TNode, name: string, schema: ZoraComponentPropSchema) => boolean) \| undefined` | no |  |
 | node | property | `TNode \| null` | yes |  |
-| onPropertyChange | property | `((node: TNode, name: string, value: ZoraComponentPropValue \| undefined) => void) \| undefined` | no |  |
+| onPropertyChange | property | `((node: TNode, name: string, value: undefined \| ZoraComponentPropValue) => void) \| undefined` | no |  |
 | renderProperty | property | `(state: AuthoringPropertyControlState<TNode>) => React.ReactNode` | yes |  |
 
 ## AuthoringSelectionAdapter
@@ -595,7 +595,7 @@ Source: `src/types/authoring-adapters.ts:17:1`
 | disabled | property | `boolean \| undefined` | no |  |
 | getItemId | property | `(item: TItem) => string` | yes |  |
 | items | property | `readonly TItem[]` | yes |  |
-| onSelectionChange | property | `((item: TItem \| null) => void) \| undefined` | no |  |
+| onSelectionChange | property | `((item: null \| TItem) => void) \| undefined` | no |  |
 | renderItem | property | `(state: AuthoringSelectionItemState<TItem>) => React.ReactNode` | yes |  |
 | selectedItemId | property | `string \| undefined` | no |  |
 
@@ -618,7 +618,7 @@ Source: `src/types/authoring-adapters.ts:10:1`
 
 Kind: `value`
 Module: `src/features/auth/adapters/inbound/AuthScreen.tsx`
-Source: `src/features/auth/adapters/inbound/AuthScreen.tsx:20:14`
+Source: `src/features/auth/adapters/inbound/AuthScreen.tsx:21:14`
 
 Reusable authentication-screen composition for sign-in and sign-up flows.
 
@@ -629,13 +629,13 @@ sign-in/sign-up form composition while consumers retain routing and authenticati
 
 Kind: `unknown`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:10:1`
+Source: `src/types/auth.ts:11:1`
 
 ## AuthScreenProps
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:12:1`
+Source: `src/types/auth.ts:13:1`
 
 ### Members
 
@@ -654,10 +654,10 @@ Source: `src/types/auth.ts:12:1`
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | oauthProviders | property | `readonly OAuthProviderItem[] \| undefined` | no |  |
 | oauthSeparatorLabel | property | `React.ReactNode` | no |  |
-| onModeChange | property | `((mode: AuthScreenMode) => void \| Promise<void>) \| undefined` | no |  |
-| onOAuthProviderPress | property | `((providerId: string) => void \| Promise<void>) \| undefined` | no |  |
-| onSignInSubmit | property | `((values: SignInFormValues) => void \| Promise<void>) \| undefined` | no |  |
-| onSignUpSubmit | property | `((values: SignUpFormValues) => void \| Promise<void>) \| undefined` | no |  |
+| onModeChange | property | `((mode: AuthScreenMode) => Promise<void> \| void) \| undefined` | no |  |
+| onOAuthProviderPress | property | `((providerId: string) => Promise<void> \| void) \| undefined` | no |  |
+| onSignInSubmit | property | `((values: SignInFormValues) => Promise<void> \| void) \| undefined` | no |  |
+| onSignUpSubmit | property | `((values: SignUpFormValues) => Promise<void> \| void) \| undefined` | no |  |
 | signUpFields | property | `readonly SignUpFormField[] \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -667,7 +667,7 @@ Source: `src/types/auth.ts:12:1`
 
 Kind: `value`
 Module: `src/features/avatar/adapters/inbound/Avatar.tsx`
-Source: `src/features/avatar/adapters/inbound/Avatar.tsx:16:14`
+Source: `src/features/avatar/adapters/inbound/Avatar.tsx:17:14`
 
 Displays a user or entity avatar with image support and initials fallback.
 
@@ -683,7 +683,7 @@ Renders a compact group of avatars with optional overflow handling.
 
 Kind: `type`
 Module: `src/types/avatar-group.ts`
-Source: `src/types/avatar-group.ts:8:1`
+Source: `src/types/avatar-group.ts:9:1`
 
 ### Members
 
@@ -701,7 +701,7 @@ Source: `src/types/avatar-group.ts:8:1`
 
 Kind: `type`
 Module: `src/types/avatar-group.ts`
-Source: `src/types/avatar-group.ts:18:1`
+Source: `src/types/avatar-group.ts:19:1`
 
 ### Members
 
@@ -722,7 +722,7 @@ Source: `src/types/avatar-group.ts:18:1`
 
 Kind: `type`
 Module: `src/types/avatar.ts`
-Source: `src/types/avatar.ts:11:1`
+Source: `src/types/avatar.ts:12:1`
 
 ### Members
 
@@ -746,19 +746,19 @@ Source: `src/types/avatar.ts:11:1`
 
 Kind: `unknown`
 Module: `src/types/avatar.ts`
-Source: `src/types/avatar.ts:9:1`
+Source: `src/types/avatar.ts:10:1`
 
 ## AvatarSize
 
 Kind: `unknown`
 Module: `src/types/avatar.ts`
-Source: `src/types/avatar.ts:7:1`
+Source: `src/types/avatar.ts:8:1`
 
 ## Badge
 
 Kind: `value`
 Module: `src/features/badge/adapters/inbound/Badge.tsx`
-Source: `src/features/badge/adapters/inbound/Badge.tsx:10:14`
+Source: `src/features/badge/adapters/inbound/Badge.tsx:11:14`
 
 Shows a small status, label, or count indicator.
 
@@ -766,7 +766,7 @@ Shows a small status, label, or count indicator.
 
 Kind: `type`
 Module: `src/types/badge.ts`
-Source: `src/types/badge.ts:10:1`
+Source: `src/types/badge.ts:11:1`
 
 ### Members
 
@@ -786,7 +786,7 @@ Source: `src/types/badge.ts:10:1`
 
 Kind: `value`
 Module: `src/features/scanner/adapters/inbound/BarcodeScannerView.tsx`
-Source: `src/features/scanner/adapters/inbound/BarcodeScannerView.tsx:130:14`
+Source: `src/features/scanner/adapters/inbound/BarcodeScannerView.tsx:131:14`
 
 Composed ZORA scanner shell for barcode scanning experiences.
 
@@ -812,8 +812,8 @@ Source: `src/types/scanner.ts:32:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | manualEntryLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onManualEntry | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onRequestPermission | property | `(() => void \| Promise<void>) \| undefined` | no |  |
+| onManualEntry | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onRequestPermission | property | `(() => Promise<void> \| void) \| undefined` | no |  |
 | overlayDescription | property | `React.ReactNode` | no |  |
 | overlayTitle | property | `React.ReactNode` | no |  |
 | permissionStatus | property | `CameraPermissionStatus` | yes |  |
@@ -839,9 +839,59 @@ Source: `src/types/scanner.ts:8:1`
 
 Kind: `value`
 Module: `src/features/bottom-sheet/adapters/inbound/BottomSheet.tsx`
-Source: `src/features/bottom-sheet/adapters/inbound/BottomSheet.tsx:11:14`
+Source: `src/features/bottom-sheet/adapters/inbound/BottomSheet.tsx:12:14`
 
 Presents declarative manifest children through the shared Surface sheet host.
+
+## BottomSheetContentMode
+
+Kind: `unknown`
+Module: `node_modules/@ankhorage/surface/dist/types/bottomSheet.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/types/bottomSheet.d.ts:2:1`
+
+## BottomSheetController
+
+Kind: `type`
+Module: `node_modules/@ankhorage/surface/dist/types/bottomSheet.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/types/bottomSheet.d.ts:17:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dismiss | property | `() => void` | yes |  |
+| present | property | `(options: BottomSheetPresentOptions) => void` | yes |  |
+
+## BottomSheetFlatList
+
+Kind: `value`
+Module: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetFlatList.web.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetFlatList.web.d.ts:3:22`
+
+Exposes the portable React Native Web FlatList under the bottom-sheet contract.
+
+## BottomSheetPresentOptions
+
+Kind: `type`
+Module: `node_modules/@ankhorage/surface/dist/types/bottomSheet.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/types/bottomSheet.d.ts:3:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| content | property | `React.ReactNode` | yes |  |
+| contentMode | property | `BottomSheetContentMode \| undefined` | no |  |
+| dismissOnBackdropPress | property | `boolean \| undefined` | no |  |
+| enableDynamicSizing | property | `boolean \| undefined` | no |  |
+| enablePanDownToClose | property | `boolean \| undefined` | no |  |
+| initialIndex | property | `number \| undefined` | no |  |
+| keyboardBehavior | property | `"extend" \| "fillParent" \| "interactive" \| undefined` | no |  |
+| keyboardBlurBehavior | property | `"none" \| "restore" \| undefined` | no |  |
+| maxDynamicContentSize | property | `number \| undefined` | no |  |
+| onDismiss | property | `(() => void) \| undefined` | no |  |
+| onIndexChange | property | `((index: number) => void) \| undefined` | no |  |
+| snapPoints | property | `readonly (string \| number)[] \| undefined` | no |  |
 
 ## BottomSheetProps
 
@@ -869,6 +919,38 @@ Source: `src/types/manifest-bottom-sheet.ts:5:1`
 | snapPoints | property | `readonly (string \| number)[] \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+
+## BottomSheetScrollView
+
+Kind: `value`
+Module: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetScrollView.web.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetScrollView.web.d.ts:2:22`
+
+Exposes the portable React Native Web ScrollView under the bottom-sheet contract.
+
+## BottomSheetSectionList
+
+Kind: `value`
+Module: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetSectionList.web.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetSectionList.web.d.ts:3:22`
+
+Exposes the portable React Native Web SectionList under the bottom-sheet contract.
+
+## BottomSheetView
+
+Kind: `value`
+Module: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetView.web.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetView.web.d.ts:2:22`
+
+Exposes the portable React Native Web View under the bottom-sheet contract.
+
+## BottomSheetVirtualizedList
+
+Kind: `value`
+Module: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetVirtualizedList.web.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/BottomSheetVirtualizedList.web.d.ts:3:22`
+
+Exposes the portable React Native Web VirtualizedList under the bottom-sheet contract.
 
 ## BreadcrumbItem
 
@@ -931,7 +1013,7 @@ Source: `src/types/breadcrumbs.ts:16:1`
 
 Kind: `value`
 Module: `src/features/button/adapters/inbound/Button.tsx`
-Source: `src/features/button/adapters/inbound/Button.tsx:17:14`
+Source: `src/features/button/adapters/inbound/Button.tsx:18:14`
 
 Theme-aware action control for primary, secondary, destructive, and neutral actions.
 
@@ -942,7 +1024,7 @@ variant, and size recipes across React Native and React Native Web.
 
 Kind: `value`
 Module: `src/features/button/adapters/inbound/ButtonGroup.tsx`
-Source: `src/features/button/adapters/inbound/ButtonGroup.tsx:8:14`
+Source: `src/features/button/adapters/inbound/ButtonGroup.tsx:9:14`
 
 Groups multiple `Button` elements with consistent spacing and alignment.
 
@@ -983,7 +1065,7 @@ Source: `src/types/button-group.ts:9:1`
 
 Kind: `unknown`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:24:1`
+Source: `src/types/button.ts:25:1`
 
 Surface's accessible-name contract: empty children require an explicit `accessibilityLabel`.
 
@@ -991,15 +1073,58 @@ Surface's accessible-name contract: empty children require an explicit `accessib
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:35:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:44:14`
 
 Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
+
+## CalendarDateChangeEvent
+
+Kind: `type`
+Module: `src/types/calendar.ts`
+Source: `src/types/calendar.ts:9:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| date | property | ``${number}-${number}-${number}`` | yes |  |
 
 ## CalendarDensity
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
 Source: `src/types/calendar.ts:4:1`
+
+## CalendarEventActivateEvent
+
+Kind: `type`
+Module: `src/types/calendar.ts`
+Source: `src/types/calendar.ts:19:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| eventId | property | `string` | yes |  |
+
+## CalendarManifestProps
+
+Kind: `type`
+Module: `src/types/calendar.ts`
+Source: `src/types/calendar.ts:24:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| defaultDisplayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
+| density | property | `CalendarDensity \| undefined` | no |  |
+| displayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
+| events | property | `readonly TemporalEvent[] \| undefined` | no |  |
+| locale | property | `string \| undefined` | no |  |
+| timeZone | property | `string \| undefined` | no |  |
+| view | property | `CalendarView \| undefined` | no |  |
+| weekStartsOn | property | `CalendarWeekStart \| undefined` | no |  |
 
 ## CalendarProps
 
@@ -1044,6 +1169,18 @@ Kind: `unknown`
 Module: `src/types/calendar.ts`
 Source: `src/types/calendar.ts:5:1`
 
+## CalendarViewChangeEvent
+
+Kind: `type`
+Module: `src/types/calendar.ts`
+Source: `src/types/calendar.ts:14:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| view | property | `CalendarView` | yes |  |
+
 ## CalendarWeekStart
 
 Kind: `unknown`
@@ -1084,11 +1221,11 @@ Source: `src/types/scanner.ts:19:1`
 | manualEntryButtonProps | property | `Omit<ButtonProps, "children" \| "onPress"> \| undefined` | no |  |
 | manualEntryLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onManualEntry | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onRequestPermission | property | `(() => void \| Promise<void>) \| undefined` | no |  |
+| onManualEntry | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onRequestPermission | property | `(() => Promise<void> \| void) \| undefined` | no |  |
 | requestButtonProps | property | `Omit<ButtonProps, "children" \| "onPress"> \| undefined` | no |  |
 | requestLabel | property | `ZoraButtonLabel \| undefined` | no |  |
-| status | property | `"denied" \| "unknown" \| "requesting"` | yes |  |
+| status | property | `"unknown" \| "denied" \| "requesting"` | yes |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | title | property | `React.ReactNode` | no |  |
@@ -1097,7 +1234,7 @@ Source: `src/types/scanner.ts:19:1`
 
 Kind: `value`
 Module: `src/features/card/adapters/inbound/Card.tsx`
-Source: `src/features/card/adapters/inbound/Card.tsx:20:14`
+Source: `src/features/card/adapters/inbound/Card.tsx:21:14`
 
 Structured content container with built-in heading, description, actions, and footer slots.
 
@@ -1136,7 +1273,7 @@ Source: `src/types/tabletop.ts:62:1`
 
 Kind: `value`
 Module: `src/features/tabletop/adapters/inbound/CardHand.tsx`
-Source: `src/features/tabletop/adapters/inbound/CardHand.tsx:10:14`
+Source: `src/features/tabletop/adapters/inbound/CardHand.tsx:11:14`
 
 Renders a compact row of face-up and face-down cards.
 
@@ -1166,7 +1303,7 @@ Source: `src/types/tabletop.ts:68:1`
 
 Kind: `type`
 Module: `src/types/card.ts`
-Source: `src/types/card.ts:8:1`
+Source: `src/types/card.ts:9:1`
 
 ### Members
 
@@ -1228,6 +1365,7 @@ Source: `src/types/card.ts:8:1`
 | radius | property | `string \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1243,7 +1381,7 @@ Source: `src/types/card.ts:8:1`
 
 Kind: `function`
 Module: `src/features/carousel/Carousel.tsx`
-Source: `src/features/carousel/Carousel.tsx:12:1`
+Source: `src/features/carousel/Carousel.tsx:13:1`
 
 Present images, arbitrary React content, or both as a cross-platform slideshow.
 A published web artifact exposes the same API without consumer source imports.
@@ -1415,7 +1553,7 @@ Source: `src/types/chat.ts:8:1`
 
 Kind: `value`
 Module: `src/features/chat/adapters/inbound/ChatListItem.tsx`
-Source: `src/features/chat/adapters/inbound/ChatListItem.tsx:227:14`
+Source: `src/features/chat/adapters/inbound/ChatListItem.tsx:228:14`
 
 Chat-style list row with avatar, title, preview text, and unread indicators.
 
@@ -1453,7 +1591,7 @@ Source: `src/types/chat.ts:18:1`
 
 Kind: `value`
 Module: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx`
-Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:21:14`
+Source: `src/features/form/checkbox/adapters/inbound/Checkbox.tsx:22:14`
 
 Binary selection control for toggling a value on or off.
 
@@ -1461,7 +1599,7 @@ Binary selection control for toggling a value on or off.
 
 Kind: `value`
 Module: `src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx`
-Source: `src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx:64:14`
+Source: `src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx:65:14`
 
 Renders a group of checkboxes for multi-select values.
 
@@ -1469,7 +1607,7 @@ Renders a group of checkboxes for multi-select values.
 
 Kind: `type`
 Module: `src/types/checkbox.ts`
-Source: `src/types/checkbox.ts:9:1`
+Source: `src/types/checkbox.ts:10:1`
 
 ### Members
 
@@ -1485,7 +1623,7 @@ Source: `src/types/checkbox.ts:9:1`
 
 Kind: `type`
 Module: `src/types/checkbox.ts`
-Source: `src/types/checkbox.ts:17:1`
+Source: `src/types/checkbox.ts:18:1`
 
 ### Members
 
@@ -1511,7 +1649,7 @@ Source: `src/types/checkbox.ts:17:1`
 
 Kind: `type`
 Module: `src/types/checkbox.ts`
-Source: `src/types/checkbox.ts:6:1`
+Source: `src/types/checkbox.ts:7:1`
 
 ### Members
 
@@ -1575,6 +1713,7 @@ Source: `src/types/checkbox.ts:6:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -1753,14 +1892,14 @@ Source: `src/types/chess.ts:25:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | cell | property | `ChessBoardCell` | yes |  |
-| color | property | `"white" \| "black"` | yes |  |
+| color | property | `"black" \| "white"` | yes |  |
 | piece | property | `string` | yes |  |
 
 ## Chip
 
 Kind: `value`
 Module: `src/features/chip/adapters/inbound/Chip.tsx`
-Source: `src/features/chip/adapters/inbound/Chip.tsx:15:14`
+Source: `src/features/chip/adapters/inbound/Chip.tsx:16:14`
 
 Compact pill-like control for filters, tags, and quick selections.
 
@@ -1776,7 +1915,7 @@ Renders a row or wrap layout of `Chip` items.
 
 Kind: `type`
 Module: `src/types/chip-group.ts`
-Source: `src/types/chip-group.ts:8:1`
+Source: `src/types/chip-group.ts:9:1`
 
 ### Members
 
@@ -1792,13 +1931,13 @@ Source: `src/types/chip-group.ts:8:1`
 
 Kind: `unknown`
 Module: `src/types/chip-group.ts`
-Source: `src/types/chip-group.ts:36:1`
+Source: `src/types/chip-group.ts:37:1`
 
 ## ChipProps
 
 Kind: `type`
 Module: `src/types/chip.ts`
-Source: `src/types/chip.ts:8:1`
+Source: `src/types/chip.ts:9:1`
 
 ### Members
 
@@ -1873,7 +2012,7 @@ Source: `src/types/collection-editor.ts:6:1`
 
 Kind: `value`
 Module: `src/features/color/ColorHueScale.tsx`
-Source: `src/features/color/ColorHueScale.tsx:15:14`
+Source: `src/features/color/ColorHueScale.tsx:16:14`
 
 Edits the 500 base color and previews its canonical 50-to-950 swatch.
 
@@ -1899,7 +2038,7 @@ Source: `src/types/color.ts:51:1`
 
 Kind: `value`
 Module: `src/features/color/ColorPicker.tsx`
-Source: `src/features/color/ColorPicker.tsx:29:14`
+Source: `src/features/color/ColorPicker.tsx:31:14`
 
 Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
@@ -1931,7 +2070,7 @@ Source: `src/types/color.ts:56:1`
 | themeId | property | `string \| undefined` | no |  |
 | tone | property | `string \| undefined` | no |  |
 | tones | property | `readonly ColorToneDefinition[] \| undefined` | no |  |
-| wheel | property | `Omit<ColorWheelProps, "onChange" \| "value" \| "harmony"> \| undefined` | no |  |
+| wheel | property | `Omit<ColorWheelProps, "harmony" \| "onChange" \| "value"> \| undefined` | no |  |
 | width | property | `number \| undefined` | no |  |
 
 ## ColorPickerTab
@@ -1944,7 +2083,7 @@ Source: `src/types/color.ts:5:1`
 
 Kind: `value`
 Module: `src/features/color/ColorTone.tsx`
-Source: `src/features/color/ColorTone.tsx:24:14`
+Source: `src/features/color/ColorTone.tsx:27:14`
 
 Selects consumer-provided OKLCH tone targets while keeping hue adjustable.
 
@@ -1976,7 +2115,7 @@ Source: `src/types/color.ts:44:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onChange | property | `(selection: ColorToneSelection) => void` | yes |  |
-| selectionMode | property | `"single" \| "multiple" \| undefined` | no |  |
+| selectionMode | property | `"multiple" \| "single" \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | tones | property | `readonly ColorToneDefinition[]` | yes |  |
@@ -2012,7 +2151,7 @@ Source: `src/types/color.ts:8:1`
 
 Kind: `value`
 Module: `src/features/color/ColorWheel.tsx`
-Source: `src/features/color/ColorWheel.tsx:21:14`
+Source: `src/features/color/ColorWheel.tsx:23:14`
 
 Renders a size-owned, filled OKLCH wheel with controlled primary and harmony points.
 
@@ -2071,7 +2210,7 @@ This function is pure and does not mount React or reproduce owner algorithms.
 
 Kind: `value`
 Module: `src/features/content-rail/adapters/inbound/ContentRail.tsx`
-Source: `src/features/content-rail/adapters/inbound/ContentRail.tsx:31:14`
+Source: `src/features/content-rail/adapters/inbound/ContentRail.tsx:32:14`
 
 ## ContentRailControlPressEvent
 
@@ -2083,7 +2222,7 @@ Source: `src/types/content-rail.ts:10:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| direction | property | `"previous" \| "next"` | yes |  |
+| direction | property | `"next" \| "previous"` | yes |  |
 | targetIndex | property | `number` | yes |  |
 
 ## ContentRailDirection
@@ -2125,8 +2264,8 @@ Source: `src/types/content-rail.ts:21:1`
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | motion | property | `ContentRailMotion \| undefined` | no |  |
 | nextLabel | property | `string \| undefined` | no |  |
-| onControlPress | property | `((event: ContentRailControlPressEvent) => void \| Promise<void>) \| undefined` | no |  |
-| onVisibleRangeChange | property | `((event: ContentRailVisibleRangeChangeEvent) => void \| Promise<void>) \| undefined` | no |  |
+| onControlPress | property | `((event: ContentRailControlPressEvent) => Promise<void> \| void) \| undefined` | no |  |
+| onVisibleRangeChange | property | `((event: ContentRailVisibleRangeChangeEvent) => Promise<void> \| void) \| undefined` | no |  |
 | padding | property | `ContentRailSpacing \| undefined` | no |  |
 | peek | property | `number \| undefined` | no |  |
 | previousLabel | property | `string \| undefined` | no |  |
@@ -2192,7 +2331,7 @@ Create a platform-neutral controlled interaction controller using grid-view geom
 
 Kind: `function`
 Module: `src/features/chess/utils/createOpeningBookColorScheme.ts`
-Source: `src/features/chess/utils/createOpeningBookColorScheme.ts:11:1`
+Source: `src/features/chess/utils/createOpeningBookColorScheme.ts:12:1`
 
 Creates the theme-derived palette used by `OpeningBook`.
 
@@ -2210,7 +2349,7 @@ trainer panels should match the built-in book surface and selected-move states.
 
 Kind: `function`
 Module: `src/features/tabletop/utils/createPokerTrainingTableState.ts`
-Source: `src/features/tabletop/utils/createPokerTrainingTableState.ts:21:1`
+Source: `src/features/tabletop/utils/createPokerTrainingTableState.ts:22:1`
 
 Adapts the table-relevant subset of a poker training task to generic tabletop presentation state.
 
@@ -2244,7 +2383,7 @@ Source: `src/types/tabletop.ts:121:1`
 
 Kind: `function`
 Module: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx`
-Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:35:1`
+Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:37:1`
 
 Creates ZORA's visual and input adapter for Runtime's generic authoring-overlay hook.
 
@@ -2262,7 +2401,7 @@ Creates ZORA's visual and input adapter for Runtime's generic authoring-overlay 
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:63:1`
+Source: `src/types/selection.ts:64:1`
 
 ### Members
 
@@ -2349,14 +2488,14 @@ Executes the published ZORA theme capabilities through the canonical runtime exe
 
 Kind: `function`
 Module: `src/features/registry/createZoraComponentRegistry.ts`
-Source: `src/features/registry/createZoraComponentRegistry.ts:5:1`
+Source: `src/features/registry/createZoraComponentRegistry.ts:4:1`
 
-Build a runtime component registry from ZORA's Reader-free base and explicitly selected feature entries.
+Build a runtime component registry from exactly the components selected by an application manifest.
 
 ### Signatures
 
-- `(extensions?: Readonly<Record<string, import("react").ElementType<any, keyof import("react").JSX.IntrinsicElements>>>) => Readonly<Record<string, import("react").ElementType<any, keyof import("react").JSX.IntrinsicElements>>>`
-  - extensions: `Readonly<Record<string, import("react").ElementType<any, keyof import("react").JSX.IntrinsicElements>>>` (optional)
+- `(components: Readonly<Record<string, import("react").ElementType<any, keyof import("react").JSX.IntrinsicElements>>>) => Readonly<Record<string, import("react").ElementType<any, keyof import("react").JSX.IntrinsicElements>>>`
+  - components: `Readonly<Record<string, import("react").ElementType<any, keyof import("react").JSX.IntrinsicElements>>>`
   - returns: `Readonly<Record<string, import("react").ElementType<any, keyof import("react").JSX.IntrinsicElements>>>`
 
 ## createZoraThemeConfig
@@ -2377,7 +2516,7 @@ Convert the concise ZORA design seed into canonical persisted theme source.
 
 Kind: `function`
 Module: `src/features/button/adapters/inbound/CTA.tsx`
-Source: `src/features/button/adapters/inbound/CTA.tsx:11:1`
+Source: `src/features/button/adapters/inbound/CTA.tsx:12:1`
 
 Primary-emphasis call-to-action `Button`.
 
@@ -2394,7 +2533,7 @@ including `variant`, `color`, icons, `orientation`, and event bindings, remains 
 
 Kind: `unknown`
 Module: `src/types/button.ts`
-Source: `src/types/button.ts:28:1`
+Source: `src/types/button.ts:29:1`
 
 CTA accepts the full Button contract and only changes the default emphasis.
 
@@ -2402,7 +2541,7 @@ CTA accepts the full Button contract and only changes the default emphasis.
 
 Kind: `value`
 Module: `src/features/data-table/adapters/inbound/DataTable.tsx`
-Source: `src/features/data-table/adapters/inbound/DataTable.tsx:41:14`
+Source: `src/features/data-table/adapters/inbound/DataTable.tsx:43:14`
 
 Displays structured tabular data with responsive columns and optional controlled row selection.
 
@@ -2410,7 +2549,7 @@ Displays structured tabular data with responsive columns and optional controlled
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:47:1`
+Source: `src/types/data-table.ts:48:1`
 
 ### Members
 
@@ -2425,13 +2564,13 @@ Source: `src/types/data-table.ts:47:1`
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:16:1`
+Source: `src/types/data-table.ts:17:1`
 
 ## DataTableColumn
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:54:1`
+Source: `src/types/data-table.ts:55:1`
 
 ### Members
 
@@ -2451,19 +2590,19 @@ Source: `src/types/data-table.ts:54:1`
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:8:1`
+Source: `src/types/data-table.ts:9:1`
 
 ## DataTableDensity
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:9:1`
+Source: `src/types/data-table.ts:10:1`
 
 ## DataTableProps
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:85:1`
+Source: `src/types/data-table.ts:86:1`
 
 ### Members
 
@@ -2496,7 +2635,7 @@ Source: `src/types/data-table.ts:85:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:75:1`
+Source: `src/types/data-table.ts:76:1`
 
 ### Members
 
@@ -2514,7 +2653,7 @@ Source: `src/types/data-table.ts:75:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:71:1`
+Source: `src/types/data-table.ts:72:1`
 
 ### Members
 
@@ -2526,13 +2665,13 @@ Source: `src/types/data-table.ts:71:1`
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:13:1`
+Source: `src/types/data-table.ts:14:1`
 
 ## DataTableSelectionChangeEvent
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:67:1`
+Source: `src/types/data-table.ts:68:1`
 
 ### Members
 
@@ -2544,13 +2683,13 @@ Source: `src/types/data-table.ts:67:1`
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:10:1`
+Source: `src/types/data-table.ts:11:1`
 
 ## DataTableSortState
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:42:1`
+Source: `src/types/data-table.ts:43:1`
 
 ### Members
 
@@ -2563,7 +2702,7 @@ Source: `src/types/data-table.ts:42:1`
 
 Kind: `value`
 Module: `src/features/date-picker/adapters/inbound/DatePicker.web.tsx`
-Source: `src/features/date-picker/adapters/inbound/DatePicker.web.tsx:13:14`
+Source: `src/features/date-picker/adapters/inbound/DatePicker.web.tsx:14:14`
 
 Renders DatePicker with anchored web Popover presentation.
 
@@ -2621,7 +2760,7 @@ stack on narrow screens while aligning into columns on wider ones.
 
 Kind: `type`
 Module: `src/types/description-list.ts`
-Source: `src/types/description-list.ts:24:1`
+Source: `src/types/description-list.ts:25:1`
 
 ### Members
 
@@ -2637,13 +2776,13 @@ Source: `src/types/description-list.ts:24:1`
 
 Kind: `unknown`
 Module: `src/types/description-list.ts`
-Source: `src/types/description-list.ts:7:1`
+Source: `src/types/description-list.ts:8:1`
 
 ## DescriptionListManifestItem
 
 Kind: `type`
 Module: `src/types/description-list.ts`
-Source: `src/types/description-list.ts:10:1`
+Source: `src/types/description-list.ts:11:1`
 
 ### Members
 
@@ -2658,7 +2797,7 @@ Source: `src/types/description-list.ts:10:1`
 
 Kind: `type`
 Module: `src/types/description-list.ts`
-Source: `src/types/description-list.ts:18:1`
+Source: `src/types/description-list.ts:19:1`
 
 ### Members
 
@@ -2672,7 +2811,7 @@ Source: `src/types/description-list.ts:18:1`
 
 Kind: `type`
 Module: `src/types/description-list.ts`
-Source: `src/types/description-list.ts:32:1`
+Source: `src/types/description-list.ts:33:1`
 
 ### Members
 
@@ -2687,43 +2826,11 @@ Source: `src/types/description-list.ts:32:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
-## Dialog
-
-Kind: `value`
-Module: `src/features/dialog/adapters/inbound/Dialog.tsx`
-Source: `src/features/dialog/adapters/inbound/Dialog.tsx:16:14`
-
-Renders the product-level dialog composition on top of the Surface modal primitive.
-
-## DialogProps
-
-Kind: `type`
-Module: `src/types/dialog.ts`
-Source: `src/types/dialog.ts:6:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| children | property | `React.ReactNode` | no |  |
-| closeOnBackdrop | property | `boolean \| undefined` | no |  |
-| description | property | `React.ReactNode` | no |  |
-| footer | property | `React.ReactNode` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onDismiss | property | `(() => void) \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-| title | property | `React.ReactNode` | no |  |
-| visible | property | `boolean` | yes |  |
-| width | property | `ZoraContentWidth \| undefined` | no |  |
-
 ## Divider
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/Divider.tsx`
-Source: `src/features/layout/adapters/inbound/Divider.tsx:8:14`
+Source: `src/features/layout/adapters/inbound/Divider.tsx:9:14`
 
 Adapts the themed Surface Divider primitive to ZORA scope and interaction props.
 
@@ -2731,7 +2838,7 @@ Adapts the themed Surface Divider primitive to ZORA scope and interaction props.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:16:1`
+Source: `src/types/layout.ts:17:1`
 
 ### Members
 
@@ -2789,6 +2896,7 @@ Source: `src/types/layout.ts:16:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -2850,7 +2958,7 @@ Source: `src/types/empty-state.ts:14:1`
 
 Kind: `value`
 Module: `src/features/explorer/adapters/inbound/Explorer.tsx`
-Source: `src/features/explorer/adapters/inbound/Explorer.tsx:21:14`
+Source: `src/features/explorer/adapters/inbound/Explorer.tsx:22:14`
 
 Single canonical Explorer implementation for media and file catalogue presentation.
 
@@ -2892,6 +3000,24 @@ Source: `src/types/explorer.ts:6:1`
 Kind: `unknown`
 Module: `src/types/explorer.ts`
 Source: `src/types/explorer.ts:4:1`
+
+## ExplorerPageRequestEvent
+
+Kind: `type`
+Module: `src/types/explorer.ts`
+Source: `src/types/explorer.ts:33:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| loadedItemCount | property | `number` | yes |  |
+
+## ExplorerPermissionStatus
+
+Kind: `unknown`
+Module: `src/types/explorer.ts`
+Source: `src/types/explorer.ts:22:1`
 
 ## ExplorerProps
 
@@ -2954,7 +3080,7 @@ Source: `src/types/explorer.ts:19:1`
 
 Kind: `value`
 Module: `src/features/form/field/adapters/inbound/Field.tsx`
-Source: `src/features/form/field/adapters/inbound/Field.tsx:42:14`
+Source: `src/features/form/field/adapters/inbound/Field.tsx:43:14`
 
 Groups one form control with its label, description, helper text, and field error.
 
@@ -2962,7 +3088,7 @@ Groups one form control with its label, description, helper text, and field erro
 
 Kind: `type`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:48:1`
+Source: `src/types/form.ts:49:1`
 
 ### Members
 
@@ -2987,7 +3113,7 @@ Source: `src/types/form.ts:48:1`
 
 Kind: `function`
 Module: `src/features/explorer/adapters/inbound/FileExplorer.tsx`
-Source: `src/features/explorer/adapters/inbound/FileExplorer.tsx:7:1`
+Source: `src/features/explorer/adapters/inbound/FileExplorer.tsx:8:1`
 
 File and folder presentation using the exact same TileGrid and selection model.
 
@@ -3001,7 +3127,7 @@ File and folder presentation using the exact same TileGrid and selection model.
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/FlatList.tsx`
-Source: `src/features/list/adapters/inbound/FlatList.tsx:11:14`
+Source: `src/features/list/adapters/inbound/FlatList.tsx:13:14`
 
 Virtualizes keyed manifest children using React Native FlatList and the Runtime repeat contract.
 
@@ -3009,7 +3135,7 @@ Virtualizes keyed manifest children using React Native FlatList and the Runtime 
 
 Kind: `value`
 Module: `src/features/auth/adapters/inbound/ForgotPasswordForm.tsx`
-Source: `src/features/auth/adapters/inbound/ForgotPasswordForm.tsx:98:14`
+Source: `src/features/auth/adapters/inbound/ForgotPasswordForm.tsx:91:14`
 
 Password reset form pattern with validation and submit actions.
 
@@ -3017,7 +3143,7 @@ Password reset form pattern with validation and submit actions.
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:70:1`
+Source: `src/types/auth.ts:71:1`
 
 ### Members
 
@@ -3031,8 +3157,8 @@ Source: `src/types/auth.ts:70:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | loading | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onSignIn | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onSubmit | property | `((values: ForgotPasswordFormValues) => void \| Promise<void>) \| undefined` | no |  |
+| onSignIn | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onSubmit | property | `((values: ForgotPasswordFormValues) => Promise<void> \| void) \| undefined` | no |  |
 | signInLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | submitLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -3042,7 +3168,7 @@ Source: `src/types/auth.ts:70:1`
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:65:1`
+Source: `src/types/auth.ts:66:1`
 
 ### Members
 
@@ -3055,7 +3181,7 @@ Source: `src/types/auth.ts:65:1`
 
 Kind: `value`
 Module: `src/features/form/adapters/inbound/Form.tsx`
-Source: `src/features/form/adapters/inbound/Form.tsx:39:14`
+Source: `src/features/form/adapters/inbound/Form.tsx:40:14`
 
 Composes explicit form fields, form errors, and submit actions.
 
@@ -3071,7 +3197,7 @@ Standard submit/action area for forms.
 
 Kind: `type`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:60:1`
+Source: `src/types/form.ts:61:1`
 
 ### Members
 
@@ -3100,7 +3226,7 @@ Displays a form-level validation or submission error.
 
 Kind: `type`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:67:1`
+Source: `src/types/form.ts:68:1`
 
 ### Members
 
@@ -3117,20 +3243,20 @@ Source: `src/types/form.ts:67:1`
 
 Kind: `unknown`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:15:1`
+Source: `src/types/form.ts:16:1`
 
 ## FormFieldConfig
 
 Kind: `type`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:19:1`
+Source: `src/types/form.ts:20:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | autoCapitalize | property | `import("react-native").AutoCapitalize \| undefined` | no |  |
-| autoComplete | property | `"off" \| "email" \| "username" \| "name" \| "password" \| "tel" \| "url" \| "2fa-app-otp" \| "additional-name" \| "address-line1" \| "address-line2" \| "birthdate-day" \| "birthdate-full" \| "birthdate-month" \| "birthdate-year" \| "cc-csc" \| "cc-exp" \| "cc-exp-day" \| "cc-exp-month" \| "cc-exp-year" \| "cc-number" \| "cc-name" \| "cc-given-name" \| "cc-middle-name" \| "cc-family-name" \| "cc-type" \| "country" \| "current-password" \| "email-otp" \| "flight-confirmation-code" \| "flight-number" \| "family-name" \| "gender" \| "gift-card-number" \| "gift-card-pin" \| "given-name" \| "honorific-prefix" \| "honorific-suffix" \| "loyalty-account-number" \| "name-family" \| "name-given" \| "name-middle" \| "name-middle-initial" \| "name-prefix" \| "name-suffix" \| "new-password" \| "nickname" \| "one-time-code" \| "organization" \| "organization-title" \| "password-new" \| "postal-address" \| "postal-address-country" \| "postal-address-dependent-locality" \| "postal-address-extended" \| "postal-address-extended-postal-code" \| "postal-address-locality" \| "postal-address-region" \| "postal-address-unit" \| "postal-code" \| "promo-code" \| "street-address" \| "sms-otp" \| "tel-country-code" \| "tel-national" \| "tel-device" \| "upi-vpa" \| "wifi-password" \| "username-new" \| undefined` | no |  |
+| autoComplete | property | `"off" \| "email" \| "username" \| "name" \| "2fa-app-otp" \| "additional-name" \| "address-line1" \| "address-line2" \| "birthdate-day" \| "birthdate-full" \| "birthdate-month" \| "birthdate-year" \| "cc-csc" \| "cc-exp" \| "cc-exp-day" \| "cc-exp-month" \| "cc-exp-year" \| "cc-number" \| "cc-name" \| "cc-given-name" \| "cc-middle-name" \| "cc-family-name" \| "cc-type" \| "country" \| "current-password" \| "email-otp" \| "flight-confirmation-code" \| "flight-number" \| "family-name" \| "gender" \| "gift-card-number" \| "gift-card-pin" \| "given-name" \| "honorific-prefix" \| "honorific-suffix" \| "loyalty-account-number" \| "name-family" \| "name-given" \| "name-middle" \| "name-middle-initial" \| "name-prefix" \| "name-suffix" \| "new-password" \| "nickname" \| "one-time-code" \| "organization" \| "organization-title" \| "password" \| "password-new" \| "postal-address" \| "postal-address-country" \| "postal-address-dependent-locality" \| "postal-address-extended" \| "postal-address-extended-postal-code" \| "postal-address-locality" \| "postal-address-region" \| "postal-address-unit" \| "postal-code" \| "promo-code" \| "street-address" \| "sms-otp" \| "tel" \| "tel-country-code" \| "tel-national" \| "tel-device" \| "upi-vpa" \| "url" \| "wifi-password" \| "username-new" \| undefined` | no |  |
 | description | property | `React.ReactNode` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | helperText | property | `React.ReactNode` | no |  |
@@ -3151,13 +3277,13 @@ Source: `src/types/form.ts:19:1`
 
 Kind: `unknown`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:17:1`
+Source: `src/types/form.ts:18:1`
 
 ## FormProps
 
 Kind: `type`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:39:1`
+Source: `src/types/form.ts:40:1`
 
 ### Members
 
@@ -3170,7 +3296,7 @@ Source: `src/types/form.ts:39:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | loading | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onSubmit | property | `(() => void \| Promise<void>) \| undefined` | no |  |
+| onSubmit | property | `(() => Promise<void> \| void) \| undefined` | no |  |
 | submitLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -3179,13 +3305,13 @@ Source: `src/types/form.ts:39:1`
 
 Kind: `unknown`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:16:1`
+Source: `src/types/form.ts:17:1`
 
 ## FormValidationResult
 
 Kind: `type`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:70:1`
+Source: `src/types/form.ts:71:1`
 
 ### Members
 
@@ -3198,13 +3324,13 @@ Source: `src/types/form.ts:70:1`
 
 Kind: `unknown`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:14:1`
+Source: `src/types/form.ts:15:1`
 
 ## Game
 
 Kind: `value`
 Module: `src/features/game/adapters/inbound/Game.tsx`
-Source: `src/features/game/adapters/inbound/Game.tsx:13:14`
+Source: `src/features/game/adapters/inbound/Game.tsx:15:14`
 
 Bind one serializable game definition to a local transient session and presentation field.
 
@@ -3220,13 +3346,13 @@ Render one generic positioned game entity without owning gameplay semantics.
 
 Kind: `unknown`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:9:1`
+Source: `src/types/gamePresentation.ts:10:1`
 
 ## GameEntityMotionProps
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:11:1`
+Source: `src/types/gamePresentation.ts:12:1`
 
 ### Members
 
@@ -3251,7 +3377,7 @@ Source: `src/types/gamePresentation.ts:11:1`
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:40:1`
+Source: `src/types/gamePresentation.ts:41:1`
 
 ### Members
 
@@ -3302,7 +3428,7 @@ Render a bounded relative-positioning surface for game presentation content.
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:30:1`
+Source: `src/types/gamePresentation.ts:31:1`
 
 ### Members
 
@@ -3324,7 +3450,7 @@ Source: `src/types/gamePresentation.ts:30:1`
 
 Kind: `value`
 Module: `src/features/game/adapters/inbound/GameInputZone.tsx`
-Source: `src/features/game/adapters/inbound/GameInputZone.tsx:9:14`
+Source: `src/features/game/adapters/inbound/GameInputZone.tsx:10:14`
 
 Capture pointer/touch geometry and optional keyboard input as normalized generic Game events.
 
@@ -3332,7 +3458,7 @@ Capture pointer/touch geometry and optional keyboard input as normalized generic
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:64:1`
+Source: `src/types/gamePresentation.ts:65:1`
 
 ### Members
 
@@ -3359,7 +3485,7 @@ Source: `src/types/gamePresentation.ts:64:1`
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:57:1`
+Source: `src/types/gamePresentation.ts:58:1`
 
 ### Members
 
@@ -3374,7 +3500,7 @@ Source: `src/types/gamePresentation.ts:57:1`
 
 Kind: `value`
 Module: `src/features/game/adapters/inbound/GameMeasurementProbe.tsx`
-Source: `src/features/game/adapters/inbound/GameMeasurementProbe.tsx:10:14`
+Source: `src/features/game/adapters/inbound/GameMeasurementProbe.tsx:11:14`
 
 Measure two registered game entities and dispatch only their raw rendered geometry.
 
@@ -3382,7 +3508,7 @@ Measure two registered game entities and dispatch only their raw rendered geomet
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:79:1`
+Source: `src/types/gamePresentation.ts:80:1`
 
 ### Members
 
@@ -3412,13 +3538,13 @@ Render an absolute game presentation layer for HUD, feedback, and phase content.
 
 Kind: `unknown`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:27:1`
+Source: `src/types/gamePresentation.ts:28:1`
 
 ## GameOverlayProps
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:88:1`
+Source: `src/types/gamePresentation.ts:89:1`
 
 ### Members
 
@@ -3439,13 +3565,13 @@ Source: `src/types/gamePresentation.ts:88:1`
 
 Kind: `unknown`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:8:1`
+Source: `src/types/gamePresentation.ts:9:1`
 
 ## GameProps
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:97:1`
+Source: `src/types/gamePresentation.ts:98:1`
 
 ### Members
 
@@ -3469,11 +3595,30 @@ Source: `src/types/gamePresentation.ts:97:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
+## getExplorerNextFocusId
+
+Kind: `function`
+Module: `src/features/explorer/application/getExplorerNextFocusId.ts`
+Source: `src/features/explorer/application/getExplorerNextFocusId.ts:5:1`
+
+Resolve focus along actual tile positions while skipping unavailable items
+without collapsing the visual row geometry.
+
+### Signatures
+
+- `(ids: readonly string[], currentId: string | null, key: string, columns: number, disabledIds?: ReadonlySet<string>) => string | null`
+  - columns: `number`
+  - currentId: `string | null`
+  - disabledIds: `ReadonlySet<string>` (optional)
+  - ids: `readonly string[]`
+  - key: `string`
+  - returns: `string | null`
+
 ## Gradient
 
 Kind: `value`
 Module: `src/features/gradient/adapters/inbound/Gradient.tsx`
-Source: `src/features/gradient/adapters/inbound/Gradient.tsx:58:14`
+Source: `src/features/gradient/adapters/inbound/Gradient.tsx:59:14`
 
 Gradient background container for branded loading surfaces, hero blocks, and previews.
 
@@ -3564,7 +3709,7 @@ Source: `src/types/gradient.ts:16:1`
 
 Kind: `function`
 Module: `src/features/gradient/adapters/inbound/GradientRendererContext.tsx`
-Source: `src/features/gradient/adapters/inbound/GradientRendererContext.tsx:15:1`
+Source: `src/features/gradient/adapters/inbound/GradientRendererContext.tsx:16:1`
 
 Supplies the host-owned renderer used by `Gradient` and View gradient background layers.
 
@@ -3595,7 +3740,7 @@ Source: `src/types/gradient.ts:27:1`
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/Grid.tsx`
-Source: `src/features/layout/adapters/inbound/Grid.tsx:8:14`
+Source: `src/features/layout/adapters/inbound/Grid.tsx:9:14`
 
 Adapts the themed Surface Grid primitive to ZORA scope and interaction props.
 
@@ -3618,7 +3763,7 @@ Source: `src/types/grid-rulers.ts:30:1`
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:29:1`
+Source: `src/types/grid-interactions.ts:30:1`
 
 ### Members
 
@@ -3634,7 +3779,7 @@ Source: `src/types/grid-interactions.ts:29:1`
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:14:1`
+Source: `src/types/grid-interactions.ts:15:1`
 
 ### Members
 
@@ -3655,7 +3800,7 @@ Source: `src/types/grid-interactions.ts:14:1`
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:54:1`
+Source: `src/types/grid-interactions.ts:55:1`
 
 ### Members
 
@@ -3673,7 +3818,7 @@ Source: `src/types/grid-interactions.ts:54:1`
 
 Kind: `function`
 Module: `src/features/grid-interactions/adapters/inbound/GridInteractions.tsx`
-Source: `src/features/grid-interactions/adapters/inbound/GridInteractions.tsx:16:1`
+Source: `src/features/grid-interactions/adapters/inbound/GridInteractions.tsx:17:1`
 
 Adapts native responder and keyboard events to the controlled grid interaction boundary.
 
@@ -3699,7 +3844,7 @@ Adapts native responder and keyboard events to the controlled grid interaction b
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:65:1`
+Source: `src/types/grid-interactions.ts:66:1`
 
 ### Members
 
@@ -3716,13 +3861,13 @@ Source: `src/types/grid-interactions.ts:65:1`
 
 Kind: `unknown`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:51:1`
+Source: `src/types/grid-interactions.ts:52:1`
 
 ## GridInteractionSnap
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:20:1`
+Source: `src/types/grid-interactions.ts:21:1`
 
 ### Members
 
@@ -3738,7 +3883,7 @@ Source: `src/types/grid-interactions.ts:20:1`
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:38:1`
+Source: `src/types/grid-interactions.ts:39:1`
 
 ### Members
 
@@ -3792,7 +3937,7 @@ Source: `src/types/grid-rulers.ts:51:1`
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:18:1`
+Source: `src/types/layout.ts:19:1`
 
 ### Members
 
@@ -3853,6 +3998,7 @@ Source: `src/types/layout.ts:18:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -3903,7 +4049,7 @@ Source: `src/types/grid-rulers.ts:38:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | offset | property | `number \| undefined` | no |  |
-| position | property | `"start" \| "end" \| undefined` | no |  |
+| position | property | `"end" \| "start" \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | thickness | property | `number \| undefined` | no |  |
@@ -3920,7 +4066,7 @@ Source: `src/types/grid-rulers.ts:13:1`
 
 Kind: `function`
 Module: `src/features/grid-view/adapters/inbound/GridView.tsx`
-Source: `src/features/grid-view/adapters/inbound/GridView.tsx:43:1`
+Source: `src/features/grid-view/adapters/inbound/GridView.tsx:44:1`
 
 Renders a controlled or uncontrolled, virtualized 2D world through the canonical grid viewport engine.
 
@@ -3978,7 +4124,7 @@ Renders a controlled or uncontrolled, virtualized 2D world through the canonical
 
 Kind: `type`
 Module: `src/types/grid-view.ts`
-Source: `src/types/grid-view.ts:23:1`
+Source: `src/types/grid-view.ts:24:1`
 
 ### Members
 
@@ -4009,6 +4155,22 @@ Source: `src/types/grid-view.ts:23:1`
 | zoom | property | `number \| undefined` | no |  |
 | zoomLimits | property | `GridZoomLimits \| undefined` | no |  |
 
+## GridWorldLayerContext
+
+Kind: `type`
+Module: `src/types/grid-view.ts`
+Source: `src/types/grid-view.ts:13:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| height | property | `number` | yes |  |
+| origin | property | `{ readonly x: number; readonly y: number; }` | yes |  |
+| pixelsPerUnitX | property | `number` | yes |  |
+| pixelsPerUnitY | property | `number` | yes |  |
+| width | property | `number` | yes |  |
+
 ## hasRequiredRule
 
 Kind: `function`
@@ -4025,7 +4187,7 @@ Source: `src/features/form/utils/validation.ts:11:1`
 
 Kind: `value`
 Module: `src/features/typography/adapters/inbound/Heading.tsx`
-Source: `src/features/typography/adapters/inbound/Heading.tsx:21:14`
+Source: `src/features/typography/adapters/inbound/Heading.tsx:23:14`
 
 Structured title primitive for accessible page, section, and card headings.
 
@@ -4036,31 +4198,31 @@ responsive sizes, and theme-aware emphasis while preserving header semantics.
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:16:1`
+Source: `src/types/heading.ts:17:1`
 
 ## HeadingColor
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:13:1`
+Source: `src/types/heading.ts:14:1`
 
 ## HeadingEmphasis
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:14:1`
+Source: `src/types/heading.ts:15:1`
 
 ## HeadingLevel
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:9:1`
+Source: `src/types/heading.ts:10:1`
 
 ## HeadingProps
 
 Kind: `type`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:20:1`
+Source: `src/types/heading.ts:21:1`
 
 ### Members
 
@@ -4072,7 +4234,7 @@ Source: `src/types/heading.ts:20:1`
 | align | property | `Responsive<HeadingAlign> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | color | property | `Responsive<"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger"> \| undefined` | no |  |
-| ellipsizeMode | property | `"head" \| "middle" \| "tail" \| "clip" \| undefined` | no |  |
+| ellipsizeMode | property | `"head" \| "clip" \| "middle" \| "tail" \| undefined` | no |  |
 | emphasis | property | `Responsive<"default" \| "subtle" \| "muted" \| "inverse"> \| undefined` | no |  |
 | i18nKey | property | `string \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
@@ -4095,13 +4257,13 @@ Source: `src/types/heading.ts:20:1`
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:11:1`
+Source: `src/types/heading.ts:12:1`
 
 ## HeadingWeight
 
 Kind: `unknown`
 Module: `src/types/heading.ts`
-Source: `src/types/heading.ts:18:1`
+Source: `src/types/heading.ts:19:1`
 
 ## Hero
 
@@ -4176,7 +4338,7 @@ Source: `src/types/hero.ts:9:1`
 
 Kind: `value`
 Module: `src/features/icon/adapters/inbound/Icon.tsx`
-Source: `src/features/icon/adapters/inbound/Icon.tsx:8:14`
+Source: `src/features/icon/adapters/inbound/Icon.tsx:9:14`
 
 Adapts the themed Surface Icon primitive to ZORA scope and interaction props.
 
@@ -4184,7 +4346,7 @@ Adapts the themed Surface Icon primitive to ZORA scope and interaction props.
 
 Kind: `value`
 Module: `src/features/button/adapters/inbound/IconButton.tsx`
-Source: `src/features/button/adapters/inbound/IconButton.tsx:10:14`
+Source: `src/features/button/adapters/inbound/IconButton.tsx:11:14`
 
 Icon-only button for compact actions; requires an accessible `label`.
 
@@ -4192,7 +4354,7 @@ Icon-only button for compact actions; requires an accessible `label`.
 
 Kind: `type`
 Module: `src/types/icon-button.ts`
-Source: `src/types/icon-button.ts:9:1`
+Source: `src/types/icon-button.ts:10:1`
 
 ### Members
 
@@ -4203,7 +4365,7 @@ Source: `src/types/icon-button.ts:9:1`
 | color | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | icon | property | `import("@ankhorage/surface").IconSource \| undefined` | no |  |
-| iconName | property | `"repeat" \| "grid" \| "square" \| "body" \| "code" \| "link" \| "map" \| "menu" \| "search" \| "time" \| "location" \| "image" \| "text" \| "alert" \| "checkbox" \| "radio" \| "timer" \| "list" \| "document" \| "warning" \| "accessibility" \| "accessibility-outline" \| "accessibility-sharp" \| "add" \| "add-circle" \| "add-circle-outline" \| "add-circle-sharp" \| "add-outline" \| "add-sharp" \| "airplane" \| "airplane-outline" \| "airplane-sharp" \| "alarm" \| "alarm-outline" \| "alarm-sharp" \| "albums" \| "albums-outline" \| "albums-sharp" \| "alert-circle" \| "alert-circle-outline" \| "alert-circle-sharp" \| "alert-outline" \| "alert-sharp" \| "american-football" \| "american-football-outline" \| "american-football-sharp" \| "analytics" \| "analytics-outline" \| "analytics-sharp" \| "aperture" \| "aperture-outline" \| "aperture-sharp" \| "apps" \| "apps-outline" \| "apps-sharp" \| "archive" \| "archive-outline" \| "archive-sharp" \| "arrow-back" \| "arrow-back-circle" \| "arrow-back-circle-outline" \| "arrow-back-circle-sharp" \| "arrow-back-outline" \| "arrow-back-sharp" \| "arrow-down" \| "arrow-down-circle" \| "arrow-down-circle-outline" \| "arrow-down-circle-sharp" \| "arrow-down-left-box" \| "arrow-down-left-box-outline" \| "arrow-down-left-box-sharp" \| "arrow-down-outline" \| "arrow-down-right-box" \| "arrow-down-right-box-outline" \| "arrow-down-right-box-sharp" \| "arrow-down-sharp" \| "arrow-forward" \| "arrow-forward-circle" \| "arrow-forward-circle-outline" \| "arrow-forward-circle-sharp" \| "arrow-forward-outline" \| "arrow-forward-sharp" \| "arrow-redo" \| "arrow-redo-circle" \| "arrow-redo-circle-outline" \| "arrow-redo-circle-sharp" \| "arrow-redo-outline" \| "arrow-redo-sharp" \| "arrow-undo" \| "arrow-undo-circle" \| "arrow-undo-circle-outline" \| "arrow-undo-circle-sharp" \| "arrow-undo-outline" \| "arrow-undo-sharp" \| "arrow-up" \| "arrow-up-circle" \| "arrow-up-circle-outline" \| "arrow-up-circle-sharp" \| "arrow-up-left-box" \| "arrow-up-left-box-outline" \| "arrow-up-left-box-sharp" \| "arrow-up-outline" \| "arrow-up-right-box" \| "arrow-up-right-box-outline" \| "arrow-up-right-box-sharp" \| "arrow-up-sharp" \| "at" \| "at-circle" \| "at-circle-outline" \| "at-circle-sharp" \| "at-outline" \| "at-sharp" \| "attach" \| "attach-outline" \| "attach-sharp" \| "backspace" \| "backspace-outline" \| "backspace-sharp" \| "bag" \| "bag-add" \| "bag-add-outline" \| "bag-add-sharp" \| "bag-check" \| "bag-check-outline" \| "bag-check-sharp" \| "bag-handle" \| "bag-handle-outline" \| "bag-handle-sharp" \| "bag-outline" \| "bag-remove" \| "bag-remove-outline" \| "bag-remove-sharp" \| "bag-sharp" \| "balloon" \| "balloon-outline" \| "balloon-sharp" \| "ban" \| "ban-outline" \| "ban-sharp" \| "bandage" \| "bandage-outline" \| "bandage-sharp" \| "bar-chart" \| "bar-chart-outline" \| "bar-chart-sharp" \| "barbell" \| "barbell-outline" \| "barbell-sharp" \| "barcode" \| "barcode-outline" \| "barcode-sharp" \| "baseball" \| "baseball-outline" \| "baseball-sharp" \| "basket" \| "basket-outline" \| "basket-sharp" \| "basketball" \| "basketball-outline" \| "basketball-sharp" \| "battery-charging" \| "battery-charging-outline" \| "battery-charging-sharp" \| "battery-dead" \| "battery-dead-outline" \| "battery-dead-sharp" \| "battery-full" \| "battery-full-outline" \| "battery-full-sharp" \| "battery-half" \| "battery-half-outline" \| "battery-half-sharp" \| "beaker" \| "beaker-outline" \| "beaker-sharp" \| "bed" \| "bed-outline" \| "bed-sharp" \| "beer" \| "beer-outline" \| "beer-sharp" \| "bicycle" \| "bicycle-outline" \| "bicycle-sharp" \| "binoculars" \| "binoculars-outline" \| "binoculars-sharp" \| "bluetooth" \| "bluetooth-outline" \| "bluetooth-sharp" \| "boat" \| "boat-outline" \| "boat-sharp" \| "body-outline" \| "body-sharp" \| "bonfire" \| "bonfire-outline" \| "bonfire-sharp" \| "book" \| "book-outline" \| "book-sharp" \| "bookmark" \| "bookmark-outline" \| "bookmark-sharp" \| "bookmarks" \| "bookmarks-outline" \| "bookmarks-sharp" \| "bowling-ball" \| "bowling-ball-outline" \| "bowling-ball-sharp" \| "briefcase" \| "briefcase-outline" \| "briefcase-sharp" \| "browsers" \| "browsers-outline" \| "browsers-sharp" \| "brush" \| "brush-outline" \| "brush-sharp" \| "bug" \| "bug-outline" \| "bug-sharp" \| "build" \| "build-outline" \| "build-sharp" \| "bulb" \| "bulb-outline" \| "bulb-sharp" \| "bus" \| "bus-outline" \| "bus-sharp" \| "business" \| "business-outline" \| "business-sharp" \| "cafe" \| "cafe-outline" \| "cafe-sharp" \| "calculator" \| "calculator-outline" \| "calculator-sharp" \| "calendar" \| "calendar-clear" \| "calendar-clear-outline" \| "calendar-clear-sharp" \| "calendar-number" \| "calendar-number-outline" \| "calendar-number-sharp" \| "calendar-outline" \| "calendar-sharp" \| "call" \| "call-outline" \| "call-sharp" \| "camera" \| "camera-outline" \| "camera-reverse" \| "camera-reverse-outline" \| "camera-reverse-sharp" \| "camera-sharp" \| "car" \| "car-outline" \| "car-sharp" \| "car-sport" \| "car-sport-outline" \| "car-sport-sharp" \| "card" \| "card-outline" \| "card-sharp" \| "caret-back" \| "caret-back-circle" \| "caret-back-circle-outline" \| "caret-back-circle-sharp" \| "caret-back-outline" \| "caret-back-sharp" \| "caret-down" \| "caret-down-circle" \| "caret-down-circle-outline" \| "caret-down-circle-sharp" \| "caret-down-outline" \| "caret-down-sharp" \| "caret-forward" \| "caret-forward-circle" \| "caret-forward-circle-outline" \| "caret-forward-circle-sharp" \| "caret-forward-outline" \| "caret-forward-sharp" \| "caret-up" \| "caret-up-circle" \| "caret-up-circle-outline" \| "caret-up-circle-sharp" \| "caret-up-outline" \| "caret-up-sharp" \| "cart" \| "cart-outline" \| "cart-sharp" \| "cash" \| "cash-outline" \| "cash-sharp" \| "cellular" \| "cellular-outline" \| "cellular-sharp" \| "chatbox" \| "chatbox-ellipses" \| "chatbox-ellipses-outline" \| "chatbox-ellipses-sharp" \| "chatbox-outline" \| "chatbox-sharp" \| "chatbubble" \| "chatbubble-ellipses" \| "chatbubble-ellipses-outline" \| "chatbubble-ellipses-sharp" \| "chatbubble-outline" \| "chatbubble-sharp" \| "chatbubbles" \| "chatbubbles-outline" \| "chatbubbles-sharp" \| "checkbox-outline" \| "checkbox-sharp" \| "checkmark" \| "checkmark-circle" \| "checkmark-circle-outline" \| "checkmark-circle-sharp" \| "checkmark-done" \| "checkmark-done-circle" \| "checkmark-done-circle-outline" \| "checkmark-done-circle-sharp" \| "checkmark-done-outline" \| "checkmark-done-sharp" \| "checkmark-outline" \| "checkmark-sharp" \| "chevron-back" \| "chevron-back-circle" \| "chevron-back-circle-outline" \| "chevron-back-circle-sharp" \| "chevron-back-outline" \| "chevron-back-sharp" \| "chevron-collapse" \| "chevron-collapse-outline" \| "chevron-collapse-sharp" \| "chevron-down" \| "chevron-down-circle" \| "chevron-down-circle-outline" \| "chevron-down-circle-sharp" \| "chevron-down-outline" \| "chevron-down-sharp" \| "chevron-expand" \| "chevron-expand-outline" \| "chevron-expand-sharp" \| "chevron-forward" \| "chevron-forward-circle" \| "chevron-forward-circle-outline" \| "chevron-forward-circle-sharp" \| "chevron-forward-outline" \| "chevron-forward-sharp" \| "chevron-up" \| "chevron-up-circle" \| "chevron-up-circle-outline" \| "chevron-up-circle-sharp" \| "chevron-up-outline" \| "chevron-up-sharp" \| "clipboard" \| "clipboard-outline" \| "clipboard-sharp" \| "close" \| "close-circle" \| "close-circle-outline" \| "close-circle-sharp" \| "close-outline" \| "close-sharp" \| "cloud" \| "cloud-circle" \| "cloud-circle-outline" \| "cloud-circle-sharp" \| "cloud-done" \| "cloud-done-outline" \| "cloud-done-sharp" \| "cloud-download" \| "cloud-download-outline" \| "cloud-download-sharp" \| "cloud-offline" \| "cloud-offline-outline" \| "cloud-offline-sharp" \| "cloud-outline" \| "cloud-sharp" \| "cloud-upload" \| "cloud-upload-outline" \| "cloud-upload-sharp" \| "cloudy" \| "cloudy-night" \| "cloudy-night-outline" \| "cloudy-night-sharp" \| "cloudy-outline" \| "cloudy-sharp" \| "code-download" \| "code-download-outline" \| "code-download-sharp" \| "code-outline" \| "code-sharp" \| "code-slash" \| "code-slash-outline" \| "code-slash-sharp" \| "code-working" \| "code-working-outline" \| "code-working-sharp" \| "cog" \| "cog-outline" \| "cog-sharp" \| "color-fill" \| "color-fill-outline" \| "color-fill-sharp" \| "color-filter" \| "color-filter-outline" \| "color-filter-sharp" \| "color-palette" \| "color-palette-outline" \| "color-palette-sharp" \| "color-wand" \| "color-wand-outline" \| "color-wand-sharp" \| "compass" \| "compass-outline" \| "compass-sharp" \| "construct" \| "construct-outline" \| "construct-sharp" \| "contract" \| "contract-outline" \| "contract-sharp" \| "contrast" \| "contrast-outline" \| "contrast-sharp" \| "copy" \| "copy-outline" \| "copy-sharp" \| "create" \| "create-outline" \| "create-sharp" \| "crop" \| "crop-outline" \| "crop-sharp" \| "cube" \| "cube-outline" \| "cube-sharp" \| "cut" \| "cut-outline" \| "cut-sharp" \| "desktop" \| "desktop-outline" \| "desktop-sharp" \| "diamond" \| "diamond-outline" \| "diamond-sharp" \| "dice" \| "dice-outline" \| "dice-sharp" \| "disc" \| "disc-outline" \| "disc-sharp" \| "document-attach" \| "document-attach-outline" \| "document-attach-sharp" \| "document-lock" \| "document-lock-outline" \| "document-lock-sharp" \| "document-outline" \| "document-sharp" \| "document-text" \| "document-text-outline" \| "document-text-sharp" \| "documents" \| "documents-outline" \| "documents-sharp" \| "download" \| "download-outline" \| "download-sharp" \| "duplicate" \| "duplicate-outline" \| "duplicate-sharp" \| "ear" \| "ear-outline" \| "ear-sharp" \| "earth" \| "earth-outline" \| "earth-sharp" \| "easel" \| "easel-outline" \| "easel-sharp" \| "egg" \| "egg-outline" \| "egg-sharp" \| "ellipse" \| "ellipse-outline" \| "ellipse-sharp" \| "ellipsis-horizontal" \| "ellipsis-horizontal-circle" \| "ellipsis-horizontal-circle-outline" \| "ellipsis-horizontal-circle-sharp" \| "ellipsis-horizontal-outline" \| "ellipsis-horizontal-sharp" \| "ellipsis-vertical" \| "ellipsis-vertical-circle" \| "ellipsis-vertical-circle-outline" \| "ellipsis-vertical-circle-sharp" \| "ellipsis-vertical-outline" \| "ellipsis-vertical-sharp" \| "enter" \| "enter-outline" \| "enter-sharp" \| "exit" \| "exit-outline" \| "exit-sharp" \| "expand" \| "expand-outline" \| "expand-sharp" \| "extension-puzzle" \| "extension-puzzle-outline" \| "extension-puzzle-sharp" \| "eye" \| "eye-off" \| "eye-off-outline" \| "eye-off-sharp" \| "eye-outline" \| "eye-sharp" \| "eyedrop" \| "eyedrop-outline" \| "eyedrop-sharp" \| "fast-food" \| "fast-food-outline" \| "fast-food-sharp" \| "female" \| "female-outline" \| "female-sharp" \| "file-tray" \| "file-tray-full" \| "file-tray-full-outline" \| "file-tray-full-sharp" \| "file-tray-outline" \| "file-tray-sharp" \| "file-tray-stacked" \| "file-tray-stacked-outline" \| "file-tray-stacked-sharp" \| "film" \| "film-outline" \| "film-sharp" \| "filter" \| "filter-circle" \| "filter-circle-outline" \| "filter-circle-sharp" \| "filter-outline" \| "filter-sharp" \| "finger-print" \| "finger-print-outline" \| "finger-print-sharp" \| "fish" \| "fish-outline" \| "fish-sharp" \| "fitness" \| "fitness-outline" \| "fitness-sharp" \| "flag" \| "flag-outline" \| "flag-sharp" \| "flame" \| "flame-outline" \| "flame-sharp" \| "flash" \| "flash-off" \| "flash-off-outline" \| "flash-off-sharp" \| "flash-outline" \| "flash-sharp" \| "flashlight" \| "flashlight-outline" \| "flashlight-sharp" \| "flask" \| "flask-outline" \| "flask-sharp" \| "flower" \| "flower-outline" \| "flower-sharp" \| "folder" \| "folder-open" \| "folder-open-outline" \| "folder-open-sharp" \| "folder-outline" \| "folder-sharp" \| "football" \| "football-outline" \| "football-sharp" \| "footsteps" \| "footsteps-outline" \| "footsteps-sharp" \| "funnel" \| "funnel-outline" \| "funnel-sharp" \| "game-controller" \| "game-controller-outline" \| "game-controller-sharp" \| "gift" \| "gift-outline" \| "gift-sharp" \| "git-branch" \| "git-branch-outline" \| "git-branch-sharp" \| "git-commit" \| "git-commit-outline" \| "git-commit-sharp" \| "git-compare" \| "git-compare-outline" \| "git-compare-sharp" \| "git-merge" \| "git-merge-outline" \| "git-merge-sharp" \| "git-network" \| "git-network-outline" \| "git-network-sharp" \| "git-pull-request" \| "git-pull-request-outline" \| "git-pull-request-sharp" \| "glasses" \| "glasses-outline" \| "glasses-sharp" \| "globe" \| "globe-outline" \| "globe-sharp" \| "golf" \| "golf-outline" \| "golf-sharp" \| "grid-outline" \| "grid-sharp" \| "hammer" \| "hammer-outline" \| "hammer-sharp" \| "hand-left" \| "hand-left-outline" \| "hand-left-sharp" \| "hand-right" \| "hand-right-outline" \| "hand-right-sharp" \| "happy" \| "happy-outline" \| "happy-sharp" \| "hardware-chip" \| "hardware-chip-outline" \| "hardware-chip-sharp" \| "headset" \| "headset-outline" \| "headset-sharp" \| "heart" \| "heart-circle" \| "heart-circle-outline" \| "heart-circle-sharp" \| "heart-dislike" \| "heart-dislike-circle" \| "heart-dislike-circle-outline" \| "heart-dislike-circle-sharp" \| "heart-dislike-outline" \| "heart-dislike-sharp" \| "heart-half" \| "heart-half-outline" \| "heart-half-sharp" \| "heart-outline" \| "heart-sharp" \| "help" \| "help-buoy" \| "help-buoy-outline" \| "help-buoy-sharp" \| "help-circle" \| "help-circle-outline" \| "help-circle-sharp" \| "help-outline" \| "help-sharp" \| "home" \| "home-outline" \| "home-sharp" \| "hourglass" \| "hourglass-outline" \| "hourglass-sharp" \| "ice-cream" \| "ice-cream-outline" \| "ice-cream-sharp" \| "id-card" \| "id-card-outline" \| "id-card-sharp" \| "image-outline" \| "image-sharp" \| "images" \| "images-outline" \| "images-sharp" \| "infinite" \| "infinite-outline" \| "infinite-sharp" \| "information" \| "information-circle" \| "information-circle-outline" \| "information-circle-sharp" \| "information-outline" \| "information-sharp" \| "invert-mode" \| "invert-mode-outline" \| "invert-mode-sharp" \| "journal" \| "journal-outline" \| "journal-sharp" \| "key" \| "key-outline" \| "key-sharp" \| "keypad" \| "keypad-outline" \| "keypad-sharp" \| "language" \| "language-outline" \| "language-sharp" \| "laptop" \| "laptop-outline" \| "laptop-sharp" \| "layers" \| "layers-outline" \| "layers-sharp" \| "leaf" \| "leaf-outline" \| "leaf-sharp" \| "library" \| "library-outline" \| "library-sharp" \| "link-outline" \| "link-sharp" \| "list-circle" \| "list-circle-outline" \| "list-circle-sharp" \| "list-outline" \| "list-sharp" \| "locate" \| "locate-outline" \| "locate-sharp" \| "location-outline" \| "location-sharp" \| "lock-closed" \| "lock-closed-outline" \| "lock-closed-sharp" \| "lock-open" \| "lock-open-outline" \| "lock-open-sharp" \| "log-in" \| "log-in-outline" \| "log-in-sharp" \| "log-out" \| "log-out-outline" \| "log-out-sharp" \| "logo-alipay" \| "logo-amazon" \| "logo-amplify" \| "logo-android" \| "logo-angular" \| "logo-appflow" \| "logo-apple" \| "logo-apple-appstore" \| "logo-apple-ar" \| "logo-behance" \| "logo-bitbucket" \| "logo-bitcoin" \| "logo-buffer" \| "logo-capacitor" \| "logo-chrome" \| "logo-closed-captioning" \| "logo-codepen" \| "logo-css3" \| "logo-designernews" \| "logo-deviantart" \| "logo-discord" \| "logo-docker" \| "logo-dribbble" \| "logo-dropbox" \| "logo-edge" \| "logo-electron" \| "logo-euro" \| "logo-facebook" \| "logo-figma" \| "logo-firebase" \| "logo-firefox" \| "logo-flickr" \| "logo-foursquare" \| "logo-github" \| "logo-gitlab" \| "logo-google" \| "logo-google-playstore" \| "logo-hackernews" \| "logo-html5" \| "logo-instagram" \| "logo-ionic" \| "logo-ionitron" \| "logo-javascript" \| "logo-laravel" \| "logo-linkedin" \| "logo-markdown" \| "logo-mastodon" \| "logo-medium" \| "logo-microsoft" \| "logo-no-smoking" \| "logo-nodejs" \| "logo-npm" \| "logo-octocat" \| "logo-paypal" \| "logo-pinterest" \| "logo-playstation" \| "logo-pwa" \| "logo-python" \| "logo-react" \| "logo-reddit" \| "logo-rss" \| "logo-sass" \| "logo-skype" \| "logo-slack" \| "logo-snapchat" \| "logo-soundcloud" \| "logo-stackoverflow" \| "logo-steam" \| "logo-stencil" \| "logo-tableau" \| "logo-threads" \| "logo-tiktok" \| "logo-trapeze" \| "logo-tumblr" \| "logo-tux" \| "logo-twitch" \| "logo-twitter" \| "logo-usd" \| "logo-venmo" \| "logo-vercel" \| "logo-vimeo" \| "logo-vk" \| "logo-vue" \| "logo-web-component" \| "logo-wechat" \| "logo-whatsapp" \| "logo-windows" \| "logo-wordpress" \| "logo-x" \| "logo-xbox" \| "logo-xing" \| "logo-yahoo" \| "logo-yen" \| "logo-youtube" \| "magnet" \| "magnet-outline" \| "magnet-sharp" \| "mail" \| "mail-open" \| "mail-open-outline" \| "mail-open-sharp" \| "mail-outline" \| "mail-sharp" \| "mail-unread" \| "mail-unread-outline" \| "mail-unread-sharp" \| "male" \| "male-female" \| "male-female-outline" \| "male-female-sharp" \| "male-outline" \| "male-sharp" \| "man" \| "man-outline" \| "man-sharp" \| "map-outline" \| "map-sharp" \| "medal" \| "medal-outline" \| "medal-sharp" \| "medical" \| "medical-outline" \| "medical-sharp" \| "medkit" \| "medkit-outline" \| "medkit-sharp" \| "megaphone" \| "megaphone-outline" \| "megaphone-sharp" \| "menu-outline" \| "menu-sharp" \| "mic" \| "mic-circle" \| "mic-circle-outline" \| "mic-circle-sharp" \| "mic-off" \| "mic-off-circle" \| "mic-off-circle-outline" \| "mic-off-circle-sharp" \| "mic-off-outline" \| "mic-off-sharp" \| "mic-outline" \| "mic-sharp" \| "moon" \| "moon-outline" \| "moon-sharp" \| "move" \| "move-outline" \| "move-sharp" \| "musical-note" \| "musical-note-outline" \| "musical-note-sharp" \| "musical-notes" \| "musical-notes-outline" \| "musical-notes-sharp" \| "navigate" \| "navigate-circle" \| "navigate-circle-outline" \| "navigate-circle-sharp" \| "navigate-outline" \| "navigate-sharp" \| "newspaper" \| "newspaper-outline" \| "newspaper-sharp" \| "notifications" \| "notifications-circle" \| "notifications-circle-outline" \| "notifications-circle-sharp" \| "notifications-off" \| "notifications-off-circle" \| "notifications-off-circle-outline" \| "notifications-off-circle-sharp" \| "notifications-off-outline" \| "notifications-off-sharp" \| "notifications-outline" \| "notifications-sharp" \| "nuclear" \| "nuclear-outline" \| "nuclear-sharp" \| "nutrition" \| "nutrition-outline" \| "nutrition-sharp" \| "open" \| "open-outline" \| "open-sharp" \| "options" \| "options-outline" \| "options-sharp" \| "paper-plane" \| "paper-plane-outline" \| "paper-plane-sharp" \| "partly-sunny" \| "partly-sunny-outline" \| "partly-sunny-sharp" \| "pause" \| "pause-circle" \| "pause-circle-outline" \| "pause-circle-sharp" \| "pause-outline" \| "pause-sharp" \| "paw" \| "paw-outline" \| "paw-sharp" \| "pencil" \| "pencil-outline" \| "pencil-sharp" \| "people" \| "people-circle" \| "people-circle-outline" \| "people-circle-sharp" \| "people-outline" \| "people-sharp" \| "person" \| "person-add" \| "person-add-outline" \| "person-add-sharp" \| "person-circle" \| "person-circle-outline" \| "person-circle-sharp" \| "person-outline" \| "person-remove" \| "person-remove-outline" \| "person-remove-sharp" \| "person-sharp" \| "phone-landscape" \| "phone-landscape-outline" \| "phone-landscape-sharp" \| "phone-portrait" \| "phone-portrait-outline" \| "phone-portrait-sharp" \| "pie-chart" \| "pie-chart-outline" \| "pie-chart-sharp" \| "pin" \| "pin-outline" \| "pin-sharp" \| "pint" \| "pint-outline" \| "pint-sharp" \| "pizza" \| "pizza-outline" \| "pizza-sharp" \| "planet" \| "planet-outline" \| "planet-sharp" \| "play" \| "play-back" \| "play-back-circle" \| "play-back-circle-outline" \| "play-back-circle-sharp" \| "play-back-outline" \| "play-back-sharp" \| "play-circle" \| "play-circle-outline" \| "play-circle-sharp" \| "play-forward" \| "play-forward-circle" \| "play-forward-circle-outline" \| "play-forward-circle-sharp" \| "play-forward-outline" \| "play-forward-sharp" \| "play-outline" \| "play-sharp" \| "play-skip-back" \| "play-skip-back-circle" \| "play-skip-back-circle-outline" \| "play-skip-back-circle-sharp" \| "play-skip-back-outline" \| "play-skip-back-sharp" \| "play-skip-forward" \| "play-skip-forward-circle" \| "play-skip-forward-circle-outline" \| "play-skip-forward-circle-sharp" \| "play-skip-forward-outline" \| "play-skip-forward-sharp" \| "podium" \| "podium-outline" \| "podium-sharp" \| "power" \| "power-outline" \| "power-sharp" \| "pricetag" \| "pricetag-outline" \| "pricetag-sharp" \| "pricetags" \| "pricetags-outline" \| "pricetags-sharp" \| "print" \| "print-outline" \| "print-sharp" \| "prism" \| "prism-outline" \| "prism-sharp" \| "pulse" \| "pulse-outline" \| "pulse-sharp" \| "push" \| "push-outline" \| "push-sharp" \| "qr-code" \| "qr-code-outline" \| "qr-code-sharp" \| "radio-button-off" \| "radio-button-off-outline" \| "radio-button-off-sharp" \| "radio-button-on" \| "radio-button-on-outline" \| "radio-button-on-sharp" \| "radio-outline" \| "radio-sharp" \| "rainy" \| "rainy-outline" \| "rainy-sharp" \| "reader" \| "reader-outline" \| "reader-sharp" \| "receipt" \| "receipt-outline" \| "receipt-sharp" \| "recording" \| "recording-outline" \| "recording-sharp" \| "refresh" \| "refresh-circle" \| "refresh-circle-outline" \| "refresh-circle-sharp" \| "refresh-outline" \| "refresh-sharp" \| "reload" \| "reload-circle" \| "reload-circle-outline" \| "reload-circle-sharp" \| "reload-outline" \| "reload-sharp" \| "remove" \| "remove-circle" \| "remove-circle-outline" \| "remove-circle-sharp" \| "remove-outline" \| "remove-sharp" \| "reorder-four" \| "reorder-four-outline" \| "reorder-four-sharp" \| "reorder-three" \| "reorder-three-outline" \| "reorder-three-sharp" \| "reorder-two" \| "reorder-two-outline" \| "reorder-two-sharp" \| "repeat-outline" \| "repeat-sharp" \| "resize" \| "resize-outline" \| "resize-sharp" \| "restaurant" \| "restaurant-outline" \| "restaurant-sharp" \| "return-down-back" \| "return-down-back-outline" \| "return-down-back-sharp" \| "return-down-forward" \| "return-down-forward-outline" \| "return-down-forward-sharp" \| "return-up-back" \| "return-up-back-outline" \| "return-up-back-sharp" \| "return-up-forward" \| "return-up-forward-outline" \| "return-up-forward-sharp" \| "ribbon" \| "ribbon-outline" \| "ribbon-sharp" \| "rocket" \| "rocket-outline" \| "rocket-sharp" \| "rose" \| "rose-outline" \| "rose-sharp" \| "sad" \| "sad-outline" \| "sad-sharp" \| "save" \| "save-outline" \| "save-sharp" \| "scale" \| "scale-outline" \| "scale-sharp" \| "scan" \| "scan-circle" \| "scan-circle-outline" \| "scan-circle-sharp" \| "scan-outline" \| "scan-sharp" \| "school" \| "school-outline" \| "school-sharp" \| "search-circle" \| "search-circle-outline" \| "search-circle-sharp" \| "search-outline" \| "search-sharp" \| "send" \| "send-outline" \| "send-sharp" \| "server" \| "server-outline" \| "server-sharp" \| "settings" \| "settings-outline" \| "settings-sharp" \| "shapes" \| "shapes-outline" \| "shapes-sharp" \| "share" \| "share-outline" \| "share-sharp" \| "share-social" \| "share-social-outline" \| "share-social-sharp" \| "shield" \| "shield-checkmark" \| "shield-checkmark-outline" \| "shield-checkmark-sharp" \| "shield-half" \| "shield-half-outline" \| "shield-half-sharp" \| "shield-outline" \| "shield-sharp" \| "shirt" \| "shirt-outline" \| "shirt-sharp" \| "shuffle" \| "shuffle-outline" \| "shuffle-sharp" \| "skull" \| "skull-outline" \| "skull-sharp" \| "snow" \| "snow-outline" \| "snow-sharp" \| "sparkles" \| "sparkles-outline" \| "sparkles-sharp" \| "speedometer" \| "speedometer-outline" \| "speedometer-sharp" \| "square-outline" \| "square-sharp" \| "star" \| "star-half" \| "star-half-outline" \| "star-half-sharp" \| "star-outline" \| "star-sharp" \| "stats-chart" \| "stats-chart-outline" \| "stats-chart-sharp" \| "stop" \| "stop-circle" \| "stop-circle-outline" \| "stop-circle-sharp" \| "stop-outline" \| "stop-sharp" \| "stopwatch" \| "stopwatch-outline" \| "stopwatch-sharp" \| "storefront" \| "storefront-outline" \| "storefront-sharp" \| "subway" \| "subway-outline" \| "subway-sharp" \| "sunny" \| "sunny-outline" \| "sunny-sharp" \| "swap-horizontal" \| "swap-horizontal-outline" \| "swap-horizontal-sharp" \| "swap-vertical" \| "swap-vertical-outline" \| "swap-vertical-sharp" \| "sync" \| "sync-circle" \| "sync-circle-outline" \| "sync-circle-sharp" \| "sync-outline" \| "sync-sharp" \| "tablet-landscape" \| "tablet-landscape-outline" \| "tablet-landscape-sharp" \| "tablet-portrait" \| "tablet-portrait-outline" \| "tablet-portrait-sharp" \| "telescope" \| "telescope-outline" \| "telescope-sharp" \| "tennisball" \| "tennisball-outline" \| "tennisball-sharp" \| "terminal" \| "terminal-outline" \| "terminal-sharp" \| "text-outline" \| "text-sharp" \| "thermometer" \| "thermometer-outline" \| "thermometer-sharp" \| "thumbs-down" \| "thumbs-down-outline" \| "thumbs-down-sharp" \| "thumbs-up" \| "thumbs-up-outline" \| "thumbs-up-sharp" \| "thunderstorm" \| "thunderstorm-outline" \| "thunderstorm-sharp" \| "ticket" \| "ticket-outline" \| "ticket-sharp" \| "time-outline" \| "time-sharp" \| "timer-outline" \| "timer-sharp" \| "today" \| "today-outline" \| "today-sharp" \| "toggle" \| "toggle-outline" \| "toggle-sharp" \| "trail-sign" \| "trail-sign-outline" \| "trail-sign-sharp" \| "train" \| "train-outline" \| "train-sharp" \| "transgender" \| "transgender-outline" \| "transgender-sharp" \| "trash" \| "trash-bin" \| "trash-bin-outline" \| "trash-bin-sharp" \| "trash-outline" \| "trash-sharp" \| "trending-down" \| "trending-down-outline" \| "trending-down-sharp" \| "trending-up" \| "trending-up-outline" \| "trending-up-sharp" \| "triangle" \| "triangle-outline" \| "triangle-sharp" \| "trophy" \| "trophy-outline" \| "trophy-sharp" \| "tv" \| "tv-outline" \| "tv-sharp" \| "umbrella" \| "umbrella-outline" \| "umbrella-sharp" \| "unlink" \| "unlink-outline" \| "unlink-sharp" \| "videocam" \| "videocam-off" \| "videocam-off-outline" \| "videocam-off-sharp" \| "videocam-outline" \| "videocam-sharp" \| "volume-high" \| "volume-high-outline" \| "volume-high-sharp" \| "volume-low" \| "volume-low-outline" \| "volume-low-sharp" \| "volume-medium" \| "volume-medium-outline" \| "volume-medium-sharp" \| "volume-mute" \| "volume-mute-outline" \| "volume-mute-sharp" \| "volume-off" \| "volume-off-outline" \| "volume-off-sharp" \| "walk" \| "walk-outline" \| "walk-sharp" \| "wallet" \| "wallet-outline" \| "wallet-sharp" \| "warning-outline" \| "warning-sharp" \| "watch" \| "watch-outline" \| "watch-sharp" \| "water" \| "water-outline" \| "water-sharp" \| "wifi" \| "wifi-outline" \| "wifi-sharp" \| "wine" \| "wine-outline" \| "wine-sharp" \| "woman" \| "woman-outline" \| "woman-sharp" \| undefined` | no |  |
+| iconName | property | `"repeat" \| "grid" \| "square" \| "body" \| "code" \| "link" \| "map" \| "menu" \| "search" \| "time" \| "location" \| "image" \| "ellipse" \| "filter" \| "stop" \| "text" \| "alert" \| "checkbox" \| "radio" \| "timer" \| "list" \| "document" \| "warning" \| "accessibility" \| "accessibility-outline" \| "accessibility-sharp" \| "add" \| "add-circle" \| "add-circle-outline" \| "add-circle-sharp" \| "add-outline" \| "add-sharp" \| "airplane" \| "airplane-outline" \| "airplane-sharp" \| "alarm" \| "alarm-outline" \| "alarm-sharp" \| "albums" \| "albums-outline" \| "albums-sharp" \| "alert-circle" \| "alert-circle-outline" \| "alert-circle-sharp" \| "alert-outline" \| "alert-sharp" \| "american-football" \| "american-football-outline" \| "american-football-sharp" \| "analytics" \| "analytics-outline" \| "analytics-sharp" \| "aperture" \| "aperture-outline" \| "aperture-sharp" \| "apps" \| "apps-outline" \| "apps-sharp" \| "archive" \| "archive-outline" \| "archive-sharp" \| "arrow-back" \| "arrow-back-circle" \| "arrow-back-circle-outline" \| "arrow-back-circle-sharp" \| "arrow-back-outline" \| "arrow-back-sharp" \| "arrow-down" \| "arrow-down-circle" \| "arrow-down-circle-outline" \| "arrow-down-circle-sharp" \| "arrow-down-left-box" \| "arrow-down-left-box-outline" \| "arrow-down-left-box-sharp" \| "arrow-down-outline" \| "arrow-down-right-box" \| "arrow-down-right-box-outline" \| "arrow-down-right-box-sharp" \| "arrow-down-sharp" \| "arrow-forward" \| "arrow-forward-circle" \| "arrow-forward-circle-outline" \| "arrow-forward-circle-sharp" \| "arrow-forward-outline" \| "arrow-forward-sharp" \| "arrow-redo" \| "arrow-redo-circle" \| "arrow-redo-circle-outline" \| "arrow-redo-circle-sharp" \| "arrow-redo-outline" \| "arrow-redo-sharp" \| "arrow-undo" \| "arrow-undo-circle" \| "arrow-undo-circle-outline" \| "arrow-undo-circle-sharp" \| "arrow-undo-outline" \| "arrow-undo-sharp" \| "arrow-up" \| "arrow-up-circle" \| "arrow-up-circle-outline" \| "arrow-up-circle-sharp" \| "arrow-up-left-box" \| "arrow-up-left-box-outline" \| "arrow-up-left-box-sharp" \| "arrow-up-outline" \| "arrow-up-right-box" \| "arrow-up-right-box-outline" \| "arrow-up-right-box-sharp" \| "arrow-up-sharp" \| "at" \| "at-circle" \| "at-circle-outline" \| "at-circle-sharp" \| "at-outline" \| "at-sharp" \| "attach" \| "attach-outline" \| "attach-sharp" \| "backspace" \| "backspace-outline" \| "backspace-sharp" \| "bag" \| "bag-add" \| "bag-add-outline" \| "bag-add-sharp" \| "bag-check" \| "bag-check-outline" \| "bag-check-sharp" \| "bag-handle" \| "bag-handle-outline" \| "bag-handle-sharp" \| "bag-outline" \| "bag-remove" \| "bag-remove-outline" \| "bag-remove-sharp" \| "bag-sharp" \| "balloon" \| "balloon-outline" \| "balloon-sharp" \| "ban" \| "ban-outline" \| "ban-sharp" \| "bandage" \| "bandage-outline" \| "bandage-sharp" \| "bar-chart" \| "bar-chart-outline" \| "bar-chart-sharp" \| "barbell" \| "barbell-outline" \| "barbell-sharp" \| "barcode" \| "barcode-outline" \| "barcode-sharp" \| "baseball" \| "baseball-outline" \| "baseball-sharp" \| "basket" \| "basket-outline" \| "basket-sharp" \| "basketball" \| "basketball-outline" \| "basketball-sharp" \| "battery-charging" \| "battery-charging-outline" \| "battery-charging-sharp" \| "battery-dead" \| "battery-dead-outline" \| "battery-dead-sharp" \| "battery-full" \| "battery-full-outline" \| "battery-full-sharp" \| "battery-half" \| "battery-half-outline" \| "battery-half-sharp" \| "beaker" \| "beaker-outline" \| "beaker-sharp" \| "bed" \| "bed-outline" \| "bed-sharp" \| "beer" \| "beer-outline" \| "beer-sharp" \| "bicycle" \| "bicycle-outline" \| "bicycle-sharp" \| "binoculars" \| "binoculars-outline" \| "binoculars-sharp" \| "bluetooth" \| "bluetooth-outline" \| "bluetooth-sharp" \| "boat" \| "boat-outline" \| "boat-sharp" \| "body-outline" \| "body-sharp" \| "bonfire" \| "bonfire-outline" \| "bonfire-sharp" \| "book" \| "book-outline" \| "book-sharp" \| "bookmark" \| "bookmark-outline" \| "bookmark-sharp" \| "bookmarks" \| "bookmarks-outline" \| "bookmarks-sharp" \| "bowling-ball" \| "bowling-ball-outline" \| "bowling-ball-sharp" \| "briefcase" \| "briefcase-outline" \| "briefcase-sharp" \| "browsers" \| "browsers-outline" \| "browsers-sharp" \| "brush" \| "brush-outline" \| "brush-sharp" \| "bug" \| "bug-outline" \| "bug-sharp" \| "build" \| "build-outline" \| "build-sharp" \| "bulb" \| "bulb-outline" \| "bulb-sharp" \| "bus" \| "bus-outline" \| "bus-sharp" \| "business" \| "business-outline" \| "business-sharp" \| "cafe" \| "cafe-outline" \| "cafe-sharp" \| "calculator" \| "calculator-outline" \| "calculator-sharp" \| "calendar" \| "calendar-clear" \| "calendar-clear-outline" \| "calendar-clear-sharp" \| "calendar-number" \| "calendar-number-outline" \| "calendar-number-sharp" \| "calendar-outline" \| "calendar-sharp" \| "call" \| "call-outline" \| "call-sharp" \| "camera" \| "camera-outline" \| "camera-reverse" \| "camera-reverse-outline" \| "camera-reverse-sharp" \| "camera-sharp" \| "car" \| "car-outline" \| "car-sharp" \| "car-sport" \| "car-sport-outline" \| "car-sport-sharp" \| "card" \| "card-outline" \| "card-sharp" \| "caret-back" \| "caret-back-circle" \| "caret-back-circle-outline" \| "caret-back-circle-sharp" \| "caret-back-outline" \| "caret-back-sharp" \| "caret-down" \| "caret-down-circle" \| "caret-down-circle-outline" \| "caret-down-circle-sharp" \| "caret-down-outline" \| "caret-down-sharp" \| "caret-forward" \| "caret-forward-circle" \| "caret-forward-circle-outline" \| "caret-forward-circle-sharp" \| "caret-forward-outline" \| "caret-forward-sharp" \| "caret-up" \| "caret-up-circle" \| "caret-up-circle-outline" \| "caret-up-circle-sharp" \| "caret-up-outline" \| "caret-up-sharp" \| "cart" \| "cart-outline" \| "cart-sharp" \| "cash" \| "cash-outline" \| "cash-sharp" \| "cellular" \| "cellular-outline" \| "cellular-sharp" \| "chatbox" \| "chatbox-ellipses" \| "chatbox-ellipses-outline" \| "chatbox-ellipses-sharp" \| "chatbox-outline" \| "chatbox-sharp" \| "chatbubble" \| "chatbubble-ellipses" \| "chatbubble-ellipses-outline" \| "chatbubble-ellipses-sharp" \| "chatbubble-outline" \| "chatbubble-sharp" \| "chatbubbles" \| "chatbubbles-outline" \| "chatbubbles-sharp" \| "checkbox-outline" \| "checkbox-sharp" \| "checkmark" \| "checkmark-circle" \| "checkmark-circle-outline" \| "checkmark-circle-sharp" \| "checkmark-done" \| "checkmark-done-circle" \| "checkmark-done-circle-outline" \| "checkmark-done-circle-sharp" \| "checkmark-done-outline" \| "checkmark-done-sharp" \| "checkmark-outline" \| "checkmark-sharp" \| "chevron-back" \| "chevron-back-circle" \| "chevron-back-circle-outline" \| "chevron-back-circle-sharp" \| "chevron-back-outline" \| "chevron-back-sharp" \| "chevron-collapse" \| "chevron-collapse-outline" \| "chevron-collapse-sharp" \| "chevron-down" \| "chevron-down-circle" \| "chevron-down-circle-outline" \| "chevron-down-circle-sharp" \| "chevron-down-outline" \| "chevron-down-sharp" \| "chevron-expand" \| "chevron-expand-outline" \| "chevron-expand-sharp" \| "chevron-forward" \| "chevron-forward-circle" \| "chevron-forward-circle-outline" \| "chevron-forward-circle-sharp" \| "chevron-forward-outline" \| "chevron-forward-sharp" \| "chevron-up" \| "chevron-up-circle" \| "chevron-up-circle-outline" \| "chevron-up-circle-sharp" \| "chevron-up-outline" \| "chevron-up-sharp" \| "clipboard" \| "clipboard-outline" \| "clipboard-sharp" \| "close" \| "close-circle" \| "close-circle-outline" \| "close-circle-sharp" \| "close-outline" \| "close-sharp" \| "cloud" \| "cloud-circle" \| "cloud-circle-outline" \| "cloud-circle-sharp" \| "cloud-done" \| "cloud-done-outline" \| "cloud-done-sharp" \| "cloud-download" \| "cloud-download-outline" \| "cloud-download-sharp" \| "cloud-offline" \| "cloud-offline-outline" \| "cloud-offline-sharp" \| "cloud-outline" \| "cloud-sharp" \| "cloud-upload" \| "cloud-upload-outline" \| "cloud-upload-sharp" \| "cloudy" \| "cloudy-night" \| "cloudy-night-outline" \| "cloudy-night-sharp" \| "cloudy-outline" \| "cloudy-sharp" \| "code-download" \| "code-download-outline" \| "code-download-sharp" \| "code-outline" \| "code-sharp" \| "code-slash" \| "code-slash-outline" \| "code-slash-sharp" \| "code-working" \| "code-working-outline" \| "code-working-sharp" \| "cog" \| "cog-outline" \| "cog-sharp" \| "color-fill" \| "color-fill-outline" \| "color-fill-sharp" \| "color-filter" \| "color-filter-outline" \| "color-filter-sharp" \| "color-palette" \| "color-palette-outline" \| "color-palette-sharp" \| "color-wand" \| "color-wand-outline" \| "color-wand-sharp" \| "compass" \| "compass-outline" \| "compass-sharp" \| "construct" \| "construct-outline" \| "construct-sharp" \| "contract" \| "contract-outline" \| "contract-sharp" \| "contrast" \| "contrast-outline" \| "contrast-sharp" \| "copy" \| "copy-outline" \| "copy-sharp" \| "create" \| "create-outline" \| "create-sharp" \| "crop" \| "crop-outline" \| "crop-sharp" \| "cube" \| "cube-outline" \| "cube-sharp" \| "cut" \| "cut-outline" \| "cut-sharp" \| "desktop" \| "desktop-outline" \| "desktop-sharp" \| "diamond" \| "diamond-outline" \| "diamond-sharp" \| "dice" \| "dice-outline" \| "dice-sharp" \| "disc" \| "disc-outline" \| "disc-sharp" \| "document-attach" \| "document-attach-outline" \| "document-attach-sharp" \| "document-lock" \| "document-lock-outline" \| "document-lock-sharp" \| "document-outline" \| "document-sharp" \| "document-text" \| "document-text-outline" \| "document-text-sharp" \| "documents" \| "documents-outline" \| "documents-sharp" \| "download" \| "download-outline" \| "download-sharp" \| "duplicate" \| "duplicate-outline" \| "duplicate-sharp" \| "ear" \| "ear-outline" \| "ear-sharp" \| "earth" \| "earth-outline" \| "earth-sharp" \| "easel" \| "easel-outline" \| "easel-sharp" \| "egg" \| "egg-outline" \| "egg-sharp" \| "ellipse-outline" \| "ellipse-sharp" \| "ellipsis-horizontal" \| "ellipsis-horizontal-circle" \| "ellipsis-horizontal-circle-outline" \| "ellipsis-horizontal-circle-sharp" \| "ellipsis-horizontal-outline" \| "ellipsis-horizontal-sharp" \| "ellipsis-vertical" \| "ellipsis-vertical-circle" \| "ellipsis-vertical-circle-outline" \| "ellipsis-vertical-circle-sharp" \| "ellipsis-vertical-outline" \| "ellipsis-vertical-sharp" \| "enter" \| "enter-outline" \| "enter-sharp" \| "exit" \| "exit-outline" \| "exit-sharp" \| "expand" \| "expand-outline" \| "expand-sharp" \| "extension-puzzle" \| "extension-puzzle-outline" \| "extension-puzzle-sharp" \| "eye" \| "eye-off" \| "eye-off-outline" \| "eye-off-sharp" \| "eye-outline" \| "eye-sharp" \| "eyedrop" \| "eyedrop-outline" \| "eyedrop-sharp" \| "fast-food" \| "fast-food-outline" \| "fast-food-sharp" \| "female" \| "female-outline" \| "female-sharp" \| "file-tray" \| "file-tray-full" \| "file-tray-full-outline" \| "file-tray-full-sharp" \| "file-tray-outline" \| "file-tray-sharp" \| "file-tray-stacked" \| "file-tray-stacked-outline" \| "file-tray-stacked-sharp" \| "film" \| "film-outline" \| "film-sharp" \| "filter-circle" \| "filter-circle-outline" \| "filter-circle-sharp" \| "filter-outline" \| "filter-sharp" \| "finger-print" \| "finger-print-outline" \| "finger-print-sharp" \| "fish" \| "fish-outline" \| "fish-sharp" \| "fitness" \| "fitness-outline" \| "fitness-sharp" \| "flag" \| "flag-outline" \| "flag-sharp" \| "flame" \| "flame-outline" \| "flame-sharp" \| "flash" \| "flash-off" \| "flash-off-outline" \| "flash-off-sharp" \| "flash-outline" \| "flash-sharp" \| "flashlight" \| "flashlight-outline" \| "flashlight-sharp" \| "flask" \| "flask-outline" \| "flask-sharp" \| "flower" \| "flower-outline" \| "flower-sharp" \| "folder" \| "folder-open" \| "folder-open-outline" \| "folder-open-sharp" \| "folder-outline" \| "folder-sharp" \| "football" \| "football-outline" \| "football-sharp" \| "footsteps" \| "footsteps-outline" \| "footsteps-sharp" \| "funnel" \| "funnel-outline" \| "funnel-sharp" \| "game-controller" \| "game-controller-outline" \| "game-controller-sharp" \| "gift" \| "gift-outline" \| "gift-sharp" \| "git-branch" \| "git-branch-outline" \| "git-branch-sharp" \| "git-commit" \| "git-commit-outline" \| "git-commit-sharp" \| "git-compare" \| "git-compare-outline" \| "git-compare-sharp" \| "git-merge" \| "git-merge-outline" \| "git-merge-sharp" \| "git-network" \| "git-network-outline" \| "git-network-sharp" \| "git-pull-request" \| "git-pull-request-outline" \| "git-pull-request-sharp" \| "glasses" \| "glasses-outline" \| "glasses-sharp" \| "globe" \| "globe-outline" \| "globe-sharp" \| "golf" \| "golf-outline" \| "golf-sharp" \| "grid-outline" \| "grid-sharp" \| "hammer" \| "hammer-outline" \| "hammer-sharp" \| "hand-left" \| "hand-left-outline" \| "hand-left-sharp" \| "hand-right" \| "hand-right-outline" \| "hand-right-sharp" \| "happy" \| "happy-outline" \| "happy-sharp" \| "hardware-chip" \| "hardware-chip-outline" \| "hardware-chip-sharp" \| "headset" \| "headset-outline" \| "headset-sharp" \| "heart" \| "heart-circle" \| "heart-circle-outline" \| "heart-circle-sharp" \| "heart-dislike" \| "heart-dislike-circle" \| "heart-dislike-circle-outline" \| "heart-dislike-circle-sharp" \| "heart-dislike-outline" \| "heart-dislike-sharp" \| "heart-half" \| "heart-half-outline" \| "heart-half-sharp" \| "heart-outline" \| "heart-sharp" \| "help" \| "help-buoy" \| "help-buoy-outline" \| "help-buoy-sharp" \| "help-circle" \| "help-circle-outline" \| "help-circle-sharp" \| "help-outline" \| "help-sharp" \| "home" \| "home-outline" \| "home-sharp" \| "hourglass" \| "hourglass-outline" \| "hourglass-sharp" \| "ice-cream" \| "ice-cream-outline" \| "ice-cream-sharp" \| "id-card" \| "id-card-outline" \| "id-card-sharp" \| "image-outline" \| "image-sharp" \| "images" \| "images-outline" \| "images-sharp" \| "infinite" \| "infinite-outline" \| "infinite-sharp" \| "information" \| "information-circle" \| "information-circle-outline" \| "information-circle-sharp" \| "information-outline" \| "information-sharp" \| "invert-mode" \| "invert-mode-outline" \| "invert-mode-sharp" \| "journal" \| "journal-outline" \| "journal-sharp" \| "key" \| "key-outline" \| "key-sharp" \| "keypad" \| "keypad-outline" \| "keypad-sharp" \| "language" \| "language-outline" \| "language-sharp" \| "laptop" \| "laptop-outline" \| "laptop-sharp" \| "layers" \| "layers-outline" \| "layers-sharp" \| "leaf" \| "leaf-outline" \| "leaf-sharp" \| "library" \| "library-outline" \| "library-sharp" \| "link-outline" \| "link-sharp" \| "list-circle" \| "list-circle-outline" \| "list-circle-sharp" \| "list-outline" \| "list-sharp" \| "locate" \| "locate-outline" \| "locate-sharp" \| "location-outline" \| "location-sharp" \| "lock-closed" \| "lock-closed-outline" \| "lock-closed-sharp" \| "lock-open" \| "lock-open-outline" \| "lock-open-sharp" \| "log-in" \| "log-in-outline" \| "log-in-sharp" \| "log-out" \| "log-out-outline" \| "log-out-sharp" \| "logo-alipay" \| "logo-amazon" \| "logo-amplify" \| "logo-android" \| "logo-angular" \| "logo-appflow" \| "logo-apple" \| "logo-apple-appstore" \| "logo-apple-ar" \| "logo-behance" \| "logo-bitbucket" \| "logo-bitcoin" \| "logo-buffer" \| "logo-capacitor" \| "logo-chrome" \| "logo-closed-captioning" \| "logo-codepen" \| "logo-css3" \| "logo-designernews" \| "logo-deviantart" \| "logo-discord" \| "logo-docker" \| "logo-dribbble" \| "logo-dropbox" \| "logo-edge" \| "logo-electron" \| "logo-euro" \| "logo-facebook" \| "logo-figma" \| "logo-firebase" \| "logo-firefox" \| "logo-flickr" \| "logo-foursquare" \| "logo-github" \| "logo-gitlab" \| "logo-google" \| "logo-google-playstore" \| "logo-hackernews" \| "logo-html5" \| "logo-instagram" \| "logo-ionic" \| "logo-ionitron" \| "logo-javascript" \| "logo-laravel" \| "logo-linkedin" \| "logo-markdown" \| "logo-mastodon" \| "logo-medium" \| "logo-microsoft" \| "logo-no-smoking" \| "logo-nodejs" \| "logo-npm" \| "logo-octocat" \| "logo-paypal" \| "logo-pinterest" \| "logo-playstation" \| "logo-pwa" \| "logo-python" \| "logo-react" \| "logo-reddit" \| "logo-rss" \| "logo-sass" \| "logo-skype" \| "logo-slack" \| "logo-snapchat" \| "logo-soundcloud" \| "logo-stackoverflow" \| "logo-steam" \| "logo-stencil" \| "logo-tableau" \| "logo-threads" \| "logo-tiktok" \| "logo-trapeze" \| "logo-tumblr" \| "logo-tux" \| "logo-twitch" \| "logo-twitter" \| "logo-usd" \| "logo-venmo" \| "logo-vercel" \| "logo-vimeo" \| "logo-vk" \| "logo-vue" \| "logo-web-component" \| "logo-wechat" \| "logo-whatsapp" \| "logo-windows" \| "logo-wordpress" \| "logo-x" \| "logo-xbox" \| "logo-xing" \| "logo-yahoo" \| "logo-yen" \| "logo-youtube" \| "magnet" \| "magnet-outline" \| "magnet-sharp" \| "mail" \| "mail-open" \| "mail-open-outline" \| "mail-open-sharp" \| "mail-outline" \| "mail-sharp" \| "mail-unread" \| "mail-unread-outline" \| "mail-unread-sharp" \| "male" \| "male-female" \| "male-female-outline" \| "male-female-sharp" \| "male-outline" \| "male-sharp" \| "man" \| "man-outline" \| "man-sharp" \| "map-outline" \| "map-sharp" \| "medal" \| "medal-outline" \| "medal-sharp" \| "medical" \| "medical-outline" \| "medical-sharp" \| "medkit" \| "medkit-outline" \| "medkit-sharp" \| "megaphone" \| "megaphone-outline" \| "megaphone-sharp" \| "menu-outline" \| "menu-sharp" \| "mic" \| "mic-circle" \| "mic-circle-outline" \| "mic-circle-sharp" \| "mic-off" \| "mic-off-circle" \| "mic-off-circle-outline" \| "mic-off-circle-sharp" \| "mic-off-outline" \| "mic-off-sharp" \| "mic-outline" \| "mic-sharp" \| "moon" \| "moon-outline" \| "moon-sharp" \| "move" \| "move-outline" \| "move-sharp" \| "musical-note" \| "musical-note-outline" \| "musical-note-sharp" \| "musical-notes" \| "musical-notes-outline" \| "musical-notes-sharp" \| "navigate" \| "navigate-circle" \| "navigate-circle-outline" \| "navigate-circle-sharp" \| "navigate-outline" \| "navigate-sharp" \| "newspaper" \| "newspaper-outline" \| "newspaper-sharp" \| "notifications" \| "notifications-circle" \| "notifications-circle-outline" \| "notifications-circle-sharp" \| "notifications-off" \| "notifications-off-circle" \| "notifications-off-circle-outline" \| "notifications-off-circle-sharp" \| "notifications-off-outline" \| "notifications-off-sharp" \| "notifications-outline" \| "notifications-sharp" \| "nuclear" \| "nuclear-outline" \| "nuclear-sharp" \| "nutrition" \| "nutrition-outline" \| "nutrition-sharp" \| "open" \| "open-outline" \| "open-sharp" \| "options" \| "options-outline" \| "options-sharp" \| "paper-plane" \| "paper-plane-outline" \| "paper-plane-sharp" \| "partly-sunny" \| "partly-sunny-outline" \| "partly-sunny-sharp" \| "pause" \| "pause-circle" \| "pause-circle-outline" \| "pause-circle-sharp" \| "pause-outline" \| "pause-sharp" \| "paw" \| "paw-outline" \| "paw-sharp" \| "pencil" \| "pencil-outline" \| "pencil-sharp" \| "people" \| "people-circle" \| "people-circle-outline" \| "people-circle-sharp" \| "people-outline" \| "people-sharp" \| "person" \| "person-add" \| "person-add-outline" \| "person-add-sharp" \| "person-circle" \| "person-circle-outline" \| "person-circle-sharp" \| "person-outline" \| "person-remove" \| "person-remove-outline" \| "person-remove-sharp" \| "person-sharp" \| "phone-landscape" \| "phone-landscape-outline" \| "phone-landscape-sharp" \| "phone-portrait" \| "phone-portrait-outline" \| "phone-portrait-sharp" \| "pie-chart" \| "pie-chart-outline" \| "pie-chart-sharp" \| "pin" \| "pin-outline" \| "pin-sharp" \| "pint" \| "pint-outline" \| "pint-sharp" \| "pizza" \| "pizza-outline" \| "pizza-sharp" \| "planet" \| "planet-outline" \| "planet-sharp" \| "play" \| "play-back" \| "play-back-circle" \| "play-back-circle-outline" \| "play-back-circle-sharp" \| "play-back-outline" \| "play-back-sharp" \| "play-circle" \| "play-circle-outline" \| "play-circle-sharp" \| "play-forward" \| "play-forward-circle" \| "play-forward-circle-outline" \| "play-forward-circle-sharp" \| "play-forward-outline" \| "play-forward-sharp" \| "play-outline" \| "play-sharp" \| "play-skip-back" \| "play-skip-back-circle" \| "play-skip-back-circle-outline" \| "play-skip-back-circle-sharp" \| "play-skip-back-outline" \| "play-skip-back-sharp" \| "play-skip-forward" \| "play-skip-forward-circle" \| "play-skip-forward-circle-outline" \| "play-skip-forward-circle-sharp" \| "play-skip-forward-outline" \| "play-skip-forward-sharp" \| "podium" \| "podium-outline" \| "podium-sharp" \| "power" \| "power-outline" \| "power-sharp" \| "pricetag" \| "pricetag-outline" \| "pricetag-sharp" \| "pricetags" \| "pricetags-outline" \| "pricetags-sharp" \| "print" \| "print-outline" \| "print-sharp" \| "prism" \| "prism-outline" \| "prism-sharp" \| "pulse" \| "pulse-outline" \| "pulse-sharp" \| "push" \| "push-outline" \| "push-sharp" \| "qr-code" \| "qr-code-outline" \| "qr-code-sharp" \| "radio-button-off" \| "radio-button-off-outline" \| "radio-button-off-sharp" \| "radio-button-on" \| "radio-button-on-outline" \| "radio-button-on-sharp" \| "radio-outline" \| "radio-sharp" \| "rainy" \| "rainy-outline" \| "rainy-sharp" \| "reader" \| "reader-outline" \| "reader-sharp" \| "receipt" \| "receipt-outline" \| "receipt-sharp" \| "recording" \| "recording-outline" \| "recording-sharp" \| "refresh" \| "refresh-circle" \| "refresh-circle-outline" \| "refresh-circle-sharp" \| "refresh-outline" \| "refresh-sharp" \| "reload" \| "reload-circle" \| "reload-circle-outline" \| "reload-circle-sharp" \| "reload-outline" \| "reload-sharp" \| "remove" \| "remove-circle" \| "remove-circle-outline" \| "remove-circle-sharp" \| "remove-outline" \| "remove-sharp" \| "reorder-four" \| "reorder-four-outline" \| "reorder-four-sharp" \| "reorder-three" \| "reorder-three-outline" \| "reorder-three-sharp" \| "reorder-two" \| "reorder-two-outline" \| "reorder-two-sharp" \| "repeat-outline" \| "repeat-sharp" \| "resize" \| "resize-outline" \| "resize-sharp" \| "restaurant" \| "restaurant-outline" \| "restaurant-sharp" \| "return-down-back" \| "return-down-back-outline" \| "return-down-back-sharp" \| "return-down-forward" \| "return-down-forward-outline" \| "return-down-forward-sharp" \| "return-up-back" \| "return-up-back-outline" \| "return-up-back-sharp" \| "return-up-forward" \| "return-up-forward-outline" \| "return-up-forward-sharp" \| "ribbon" \| "ribbon-outline" \| "ribbon-sharp" \| "rocket" \| "rocket-outline" \| "rocket-sharp" \| "rose" \| "rose-outline" \| "rose-sharp" \| "sad" \| "sad-outline" \| "sad-sharp" \| "save" \| "save-outline" \| "save-sharp" \| "scale" \| "scale-outline" \| "scale-sharp" \| "scan" \| "scan-circle" \| "scan-circle-outline" \| "scan-circle-sharp" \| "scan-outline" \| "scan-sharp" \| "school" \| "school-outline" \| "school-sharp" \| "search-circle" \| "search-circle-outline" \| "search-circle-sharp" \| "search-outline" \| "search-sharp" \| "send" \| "send-outline" \| "send-sharp" \| "server" \| "server-outline" \| "server-sharp" \| "settings" \| "settings-outline" \| "settings-sharp" \| "shapes" \| "shapes-outline" \| "shapes-sharp" \| "share" \| "share-outline" \| "share-sharp" \| "share-social" \| "share-social-outline" \| "share-social-sharp" \| "shield" \| "shield-checkmark" \| "shield-checkmark-outline" \| "shield-checkmark-sharp" \| "shield-half" \| "shield-half-outline" \| "shield-half-sharp" \| "shield-outline" \| "shield-sharp" \| "shirt" \| "shirt-outline" \| "shirt-sharp" \| "shuffle" \| "shuffle-outline" \| "shuffle-sharp" \| "skull" \| "skull-outline" \| "skull-sharp" \| "snow" \| "snow-outline" \| "snow-sharp" \| "sparkles" \| "sparkles-outline" \| "sparkles-sharp" \| "speedometer" \| "speedometer-outline" \| "speedometer-sharp" \| "square-outline" \| "square-sharp" \| "star" \| "star-half" \| "star-half-outline" \| "star-half-sharp" \| "star-outline" \| "star-sharp" \| "stats-chart" \| "stats-chart-outline" \| "stats-chart-sharp" \| "stop-circle" \| "stop-circle-outline" \| "stop-circle-sharp" \| "stop-outline" \| "stop-sharp" \| "stopwatch" \| "stopwatch-outline" \| "stopwatch-sharp" \| "storefront" \| "storefront-outline" \| "storefront-sharp" \| "subway" \| "subway-outline" \| "subway-sharp" \| "sunny" \| "sunny-outline" \| "sunny-sharp" \| "swap-horizontal" \| "swap-horizontal-outline" \| "swap-horizontal-sharp" \| "swap-vertical" \| "swap-vertical-outline" \| "swap-vertical-sharp" \| "sync" \| "sync-circle" \| "sync-circle-outline" \| "sync-circle-sharp" \| "sync-outline" \| "sync-sharp" \| "tablet-landscape" \| "tablet-landscape-outline" \| "tablet-landscape-sharp" \| "tablet-portrait" \| "tablet-portrait-outline" \| "tablet-portrait-sharp" \| "telescope" \| "telescope-outline" \| "telescope-sharp" \| "tennisball" \| "tennisball-outline" \| "tennisball-sharp" \| "terminal" \| "terminal-outline" \| "terminal-sharp" \| "text-outline" \| "text-sharp" \| "thermometer" \| "thermometer-outline" \| "thermometer-sharp" \| "thumbs-down" \| "thumbs-down-outline" \| "thumbs-down-sharp" \| "thumbs-up" \| "thumbs-up-outline" \| "thumbs-up-sharp" \| "thunderstorm" \| "thunderstorm-outline" \| "thunderstorm-sharp" \| "ticket" \| "ticket-outline" \| "ticket-sharp" \| "time-outline" \| "time-sharp" \| "timer-outline" \| "timer-sharp" \| "today" \| "today-outline" \| "today-sharp" \| "toggle" \| "toggle-outline" \| "toggle-sharp" \| "trail-sign" \| "trail-sign-outline" \| "trail-sign-sharp" \| "train" \| "train-outline" \| "train-sharp" \| "transgender" \| "transgender-outline" \| "transgender-sharp" \| "trash" \| "trash-bin" \| "trash-bin-outline" \| "trash-bin-sharp" \| "trash-outline" \| "trash-sharp" \| "trending-down" \| "trending-down-outline" \| "trending-down-sharp" \| "trending-up" \| "trending-up-outline" \| "trending-up-sharp" \| "triangle" \| "triangle-outline" \| "triangle-sharp" \| "trophy" \| "trophy-outline" \| "trophy-sharp" \| "tv" \| "tv-outline" \| "tv-sharp" \| "umbrella" \| "umbrella-outline" \| "umbrella-sharp" \| "unlink" \| "unlink-outline" \| "unlink-sharp" \| "videocam" \| "videocam-off" \| "videocam-off-outline" \| "videocam-off-sharp" \| "videocam-outline" \| "videocam-sharp" \| "volume-high" \| "volume-high-outline" \| "volume-high-sharp" \| "volume-low" \| "volume-low-outline" \| "volume-low-sharp" \| "volume-medium" \| "volume-medium-outline" \| "volume-medium-sharp" \| "volume-mute" \| "volume-mute-outline" \| "volume-mute-sharp" \| "volume-off" \| "volume-off-outline" \| "volume-off-sharp" \| "walk" \| "walk-outline" \| "walk-sharp" \| "wallet" \| "wallet-outline" \| "wallet-sharp" \| "warning-outline" \| "warning-sharp" \| "watch" \| "watch-outline" \| "watch-sharp" \| "water" \| "water-outline" \| "water-sharp" \| "wifi" \| "wifi-outline" \| "wifi-sharp" \| "wine" \| "wine-outline" \| "wine-sharp" \| "woman" \| "woman-outline" \| "woman-sharp" \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | label | property | `string` | yes |  |
@@ -4225,7 +4387,7 @@ Source: `src/types/icon.ts:5:1`
 
 Kind: `value`
 Module: `src/features/image/adapters/inbound/Image.tsx`
-Source: `src/features/image/adapters/inbound/Image.tsx:12:14`
+Source: `src/features/image/adapters/inbound/Image.tsx:13:14`
 
 Displays an image asset and owns its missing, unrenderable, and failed presentation states.
 
@@ -4267,7 +4429,7 @@ Source: `src/types/image.ts:8:1`
 
 Kind: `value`
 Module: `src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx`
-Source: `src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx:8:14`
+Source: `src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx:9:14`
 
 Native keyboard-aware container exposed through the canonical ZORA feature boundary.
 
@@ -4432,7 +4594,7 @@ Arrange keyed tiles into responsive rows without constructing placeholder grid c
 
 Kind: `value`
 Module: `src/features/link/adapters/inbound/Link.web.tsx`
-Source: `src/features/link/adapters/inbound/Link.web.tsx:8:14`
+Source: `src/features/link/adapters/inbound/Link.web.tsx:9:14`
 
 Renders a semantic browser anchor for internal navigation, external URLs, and downloads.
 
@@ -4440,7 +4602,7 @@ Renders a semantic browser anchor for internal navigation, external URLs, and do
 
 Kind: `type`
 Module: `src/types/link.ts`
-Source: `src/types/link.ts:9:1`
+Source: `src/types/link.ts:10:1`
 
 ### Members
 
@@ -4454,7 +4616,7 @@ Source: `src/types/link.ts:9:1`
 
 Kind: `type`
 Module: `src/types/link.ts`
-Source: `src/types/link.ts:15:1`
+Source: `src/types/link.ts:16:1`
 
 ### Members
 
@@ -4480,13 +4642,13 @@ Source: `src/types/link.ts:15:1`
 
 Kind: `unknown`
 Module: `src/types/link.ts`
-Source: `src/types/link.ts:7:1`
+Source: `src/types/link.ts:8:1`
 
 ## List
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/List.tsx`
-Source: `src/features/list/adapters/inbound/List.tsx:77:14`
+Source: `src/features/list/adapters/inbound/List.tsx:79:14`
 
 List composition built on the Surface list boundary with ZORA item/separator policy.
 
@@ -4494,7 +4656,7 @@ List composition built on the Surface list boundary with ZORA item/separator pol
 
 Kind: `type`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:42:1`
+Source: `src/types/list.ts:43:1`
 
 ### Members
 
@@ -4511,7 +4673,7 @@ Source: `src/types/list.ts:42:1`
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/ListItem.tsx`
-Source: `src/features/list/adapters/inbound/ListItem.tsx:94:14`
+Source: `src/features/list/adapters/inbound/ListItem.tsx:95:14`
 
 Opinionated list item built on the Surface list-item interaction and geometry boundary.
 
@@ -4519,13 +4681,13 @@ Opinionated list item built on the Surface list-item interaction and geometry bo
 
 Kind: `unknown`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:33:1`
+Source: `src/types/list.ts:34:1`
 
 ## ListItemsProps
 
 Kind: `type`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:36:1`
+Source: `src/types/list.ts:37:1`
 
 ### Members
 
@@ -4544,19 +4706,19 @@ Source: `src/types/list.ts:36:1`
 
 Kind: `unknown`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:6:1`
+Source: `src/types/list.ts:7:1`
 
 ## ListProps
 
 Kind: `unknown`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:46:1`
+Source: `src/types/list.ts:47:1`
 
 ## ListSection
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/ListSection.tsx`
-Source: `src/features/list/adapters/inbound/ListSection.tsx:36:14`
+Source: `src/features/list/adapters/inbound/ListSection.tsx:37:14`
 
 Section wrapper for lists with optional ZORA section-heading semantics.
 
@@ -4564,7 +4726,7 @@ Section wrapper for lists with optional ZORA section-heading semantics.
 
 Kind: `unknown`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:66:1`
+Source: `src/types/list.ts:67:1`
 
 ## ManifestListProps
 
@@ -4646,35 +4808,140 @@ Source: `src/types/manifest-list.ts:30:1`
 | themeId | property | `string \| undefined` | no |  |
 | windowSize | property | `number \| undefined` | no |  |
 
+## Map
+
+Kind: `value`
+Module: `src/features/map/adapters/inbound/Map.tsx`
+Source: `src/features/map/adapters/inbound/Map.tsx:16:14`
+
+Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
+
+Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`)
+through the Runtime `resolveNodeProps` host boundary; it is never read from the manifest.
+
+## MapCamera
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| bearing | property | `number \| undefined` | no |  |
+| center | property | `MapCoordinate` | yes |  |
+| pitch | property | `number \| undefined` | no |  |
+| zoom | property | `number \| undefined` | no |  |
+
+## MapCameraChangeEvent
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:29:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| latitude | property | `number` | yes |  |
+| longitude | property | `number` | yes |  |
+| zoom | property | `number \| undefined` | no |  |
+
+## MapCoordinate
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:5:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| latitude | property | `number` | yes |  |
+| longitude | property | `number` | yes |  |
+
+## MapMarker
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:17:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| description | property | `string \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| latitude | property | `number` | yes |  |
+| longitude | property | `number` | yes |  |
+| title | property | `string \| undefined` | no |  |
+
+## MapMarkerPressEvent
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:25:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `string` | yes |  |
+
+## MapProps
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:35:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| camera | property | `MapCamera \| undefined` | no |  |
+| height | property | `number \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| markers | property | `readonly MapMarker[] \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onCameraChange | property | `((event: MapCameraChangeEvent) => void) \| undefined` | no |  |
+| onMarkerPress | property | `((event: MapMarkerPressEvent) => void) \| undefined` | no |  |
+| selectedMarkerId | property | `string \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| web | property | `MapWebConfiguration \| undefined` | no |  |
+
 ## MasterDetail
 
 Kind: `value`
 Module: `src/features/master-detail/adapters/inbound/MasterDetail.tsx`
-Source: `src/features/master-detail/adapters/inbound/MasterDetail.tsx:10:14`
+Source: `src/features/master-detail/adapters/inbound/MasterDetail.tsx:11:14`
 
 ## MasterDetailActivePane
 
 Kind: `unknown`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:7:1`
+Source: `src/types/master-detail.ts:8:1`
 
 ## MasterDetailDesktopMode
 
 Kind: `unknown`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:10:1`
+Source: `src/types/master-detail.ts:11:1`
 
 ## MasterDetailMasterWidth
 
 Kind: `unknown`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:13:1`
+Source: `src/types/master-detail.ts:14:1`
 
 ## MasterDetailProps
 
 Kind: `type`
 Module: `src/types/master-detail.ts`
-Source: `src/types/master-detail.ts:20:1`
+Source: `src/types/master-detail.ts:21:1`
 
 ### Members
 
@@ -4697,7 +4964,7 @@ Source: `src/types/master-detail.ts:20:1`
 
 Kind: `value`
 Module: `src/features/matrix-grid/adapters/inbound/MatrixGrid.tsx`
-Source: `src/features/matrix-grid/adapters/inbound/MatrixGrid.tsx:243:14`
+Source: `src/features/matrix-grid/adapters/inbound/MatrixGrid.tsx:245:14`
 
 A code-first generic sparse matrix grid; formulas and domain vocabulary remain external.
 
@@ -4705,7 +4972,7 @@ A code-first generic sparse matrix grid; formulas and domain vocabulary remain e
 
 Kind: `type`
 Module: `src/types/matrix-grid.ts`
-Source: `src/types/matrix-grid.ts:13:1`
+Source: `src/types/matrix-grid.ts:14:1`
 
 ### Members
 
@@ -4757,7 +5024,7 @@ Source: `src/types/media-card.ts:42:1`
 
 Kind: `function`
 Module: `src/features/explorer/adapters/inbound/MediaExplorer.tsx`
-Source: `src/features/explorer/adapters/inbound/MediaExplorer.tsx:7:1`
+Source: `src/features/explorer/adapters/inbound/MediaExplorer.tsx:8:1`
 
 Specialized media catalogue presentation sharing the canonical Explorer/TileGrid path.
 
@@ -4771,7 +5038,7 @@ Specialized media catalogue presentation sharing the canonical Explorer/TileGrid
 
 Kind: `value`
 Module: `src/features/chat/adapters/inbound/MessageBubble.tsx`
-Source: `src/features/chat/adapters/inbound/MessageBubble.tsx:276:14`
+Source: `src/features/chat/adapters/inbound/MessageBubble.tsx:277:14`
 
 Message bubble pattern for chat UIs with direction and status styling.
 
@@ -4861,7 +5128,7 @@ Highlights a key metric with label, value, and optional trend/actions.
 
 Kind: `type`
 Module: `src/types/metric-card.ts`
-Source: `src/types/metric-card.ts:8:1`
+Source: `src/types/metric-card.ts:9:1`
 
 ### Members
 
@@ -4915,6 +5182,20 @@ Source: `src/types/missing-element.ts:3:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
+## Modal
+
+Kind: `value`
+Module: `node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts:2:22`
+
+Exposes the native React Native Modal without Surface-owned presentation behavior.
+
+## ModalProps
+
+Kind: `unknown`
+Module: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts`
+Source: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts:134:1`
+
 ## OAuthProviderButton
 
 Kind: `value`
@@ -4930,7 +5211,7 @@ Adapters, redirects, and callback handling belong to app/runtime layers.
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:102:1`
+Source: `src/types/auth.ts:103:1`
 
 ### Members
 
@@ -4945,7 +5226,7 @@ Source: `src/types/auth.ts:102:1`
 | label | property | `ZoraButtonLabel \| undefined` | no |  |
 | loading | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onPress | property | `((providerId: string) => void \| Promise<void>) \| undefined` | no |  |
+| onPress | property | `((providerId: string) => Promise<void> \| void) \| undefined` | no |  |
 | providerId | property | `string` | yes |  |
 | size | property | `import("./control").ZoraControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -4956,13 +5237,13 @@ Source: `src/types/auth.ts:102:1`
 
 Kind: `unknown`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:92:1`
+Source: `src/types/auth.ts:93:1`
 
 ## OAuthProviderItem
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:94:1`
+Source: `src/types/auth.ts:95:1`
 
 ### Members
 
@@ -4978,7 +5259,7 @@ Source: `src/types/auth.ts:94:1`
 
 Kind: `value`
 Module: `src/features/auth/adapters/inbound/OAuthProviderList.tsx`
-Source: `src/features/auth/adapters/inbound/OAuthProviderList.tsx:56:14`
+Source: `src/features/auth/adapters/inbound/OAuthProviderList.tsx:57:14`
 
 Renders a group of OAuth provider buttons for sign-in and auth settings flows.
 
@@ -4986,13 +5267,13 @@ Renders a group of OAuth provider buttons for sign-in and auth settings flows.
 
 Kind: `unknown`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:115:1`
+Source: `src/types/auth.ts:116:1`
 
 ## OAuthProviderListProps
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:117:1`
+Source: `src/types/auth.ts:118:1`
 
 ### Members
 
@@ -5006,7 +5287,7 @@ Source: `src/types/auth.ts:117:1`
 | layout | property | `OAuthProviderListLayout \| undefined` | no |  |
 | loading | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onProviderPress | property | `((providerId: string) => void \| Promise<void>) \| undefined` | no |  |
+| onProviderPress | property | `((providerId: string) => Promise<void> \| void) \| undefined` | no |  |
 | providers | property | `readonly OAuthProviderItem[]` | yes |  |
 | size | property | `import("./control").ZoraControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -5100,7 +5381,7 @@ Source: `src/types/chess.ts:104:1`
 
 Kind: `value`
 Module: `src/features/auth/adapters/inbound/OtpForm.tsx`
-Source: `src/features/auth/adapters/inbound/OtpForm.tsx:94:14`
+Source: `src/features/auth/adapters/inbound/OtpForm.tsx:95:14`
 
 One-time passcode form pattern with digit input and submit actions.
 
@@ -5108,7 +5389,7 @@ One-time passcode form pattern with digit input and submit actions.
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:82:1`
+Source: `src/types/auth.ts:83:1`
 
 ### Members
 
@@ -5121,8 +5402,8 @@ Source: `src/types/auth.ts:82:1`
 | length | property | `number \| undefined` | no |  |
 | loading | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onResend | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onSubmit | property | `((values: OtpFormValues) => void \| Promise<void>) \| undefined` | no |  |
+| onResend | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onSubmit | property | `((values: OtpFormValues) => Promise<void> \| void) \| undefined` | no |  |
 | otpLabel | property | `React.ReactNode` | no |  |
 | resendDisabled | property | `boolean \| undefined` | no |  |
 | resendLabel | property | `ZoraButtonLabel \| undefined` | no |  |
@@ -5135,7 +5416,7 @@ Source: `src/types/auth.ts:82:1`
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:78:1`
+Source: `src/types/auth.ts:79:1`
 
 ### Members
 
@@ -5183,7 +5464,7 @@ Source: `src/types/pagination.ts:3:1`
 
 Kind: `function`
 Module: `src/features/button/adapters/inbound/PaletteIcon.tsx`
-Source: `src/features/button/adapters/inbound/PaletteIcon.tsx:12:1`
+Source: `src/features/button/adapters/inbound/PaletteIcon.tsx:13:1`
 
 Vertical icon-with-optional-text `Button` for palette-style tiles.
 
@@ -5217,7 +5498,7 @@ Tile item pattern for palettes and option grids.
 
 Kind: `type`
 Module: `src/types/palette-item.ts`
-Source: `src/types/palette-item.ts:6:1`
+Source: `src/types/palette-item.ts:7:1`
 
 ### Members
 
@@ -5306,7 +5587,7 @@ Source: `src/types/tabletop.ts:96:1`
 
 Kind: `value`
 Module: `src/features/tabletop/adapters/inbound/PokerTrainingTable.tsx`
-Source: `src/features/tabletop/adapters/inbound/PokerTrainingTable.tsx:9:14`
+Source: `src/features/tabletop/adapters/inbound/PokerTrainingTable.tsx:10:14`
 
 Maps a serializable training task to presentation without running poker or training policy.
 
@@ -5372,7 +5653,7 @@ Source: `src/types/tabletop.ts:105:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| blinds | property | `{ readonly small: number; readonly big: number; } \| undefined` | no |  |
+| blinds | property | `{ readonly big: number; readonly small: number; } \| undefined` | no |  |
 | communityCards | property | `readonly PlayingCardValue[] \| undefined` | no |  |
 | heroCards | property | `readonly PlayingCardValue[] \| undefined` | no |  |
 | heroPosition | property | `string \| undefined` | no |  |
@@ -5384,7 +5665,7 @@ Source: `src/types/tabletop.ts:105:1`
 
 Kind: `value`
 Module: `src/features/popover/adapters/inbound/Popover.tsx`
-Source: `src/features/popover/adapters/inbound/Popover.tsx:11:14`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:12:14`
 
 Presents arbitrary anchored content through the ZORA-owned popover boundary.
 
@@ -5398,7 +5679,7 @@ Source: `src/types/popover.ts:9:1`
 
 Kind: `value`
 Module: `src/features/popover-menu/adapters/inbound/PopoverMenu.tsx`
-Source: `src/features/popover-menu/adapters/inbound/PopoverMenu.tsx:15:14`
+Source: `src/features/popover-menu/adapters/inbound/PopoverMenu.tsx:16:14`
 
 Presents a ZORA-styled action list through the Surface PopoverMenu capability.
 
@@ -5406,7 +5687,7 @@ Presents a ZORA-styled action list through the Surface PopoverMenu capability.
 
 Kind: `type`
 Module: `src/types/popover-menu.ts`
-Source: `src/types/popover-menu.ts:12:1`
+Source: `src/types/popover-menu.ts:13:1`
 
 ### Members
 
@@ -5427,13 +5708,13 @@ Source: `src/types/popover-menu.ts:12:1`
 
 Kind: `unknown`
 Module: `src/types/popover-menu.ts`
-Source: `src/types/popover-menu.ts:10:1`
+Source: `src/types/popover-menu.ts:11:1`
 
 ## PopoverMenuProps
 
 Kind: `type`
 Module: `src/types/popover-menu.ts`
-Source: `src/types/popover-menu.ts:25:1`
+Source: `src/types/popover-menu.ts:26:1`
 
 ### Members
 
@@ -5467,7 +5748,7 @@ A custom anchor owns its own label; the default trigger button requires a `trigg
 
 Kind: `type`
 Module: `src/types/post-card.ts`
-Source: `src/types/post-card.ts:42:1`
+Source: `src/types/post-card.ts:43:1`
 
 ### Members
 
@@ -5485,7 +5766,7 @@ Source: `src/types/post-card.ts:42:1`
 
 Kind: `type`
 Module: `src/types/post-card.ts`
-Source: `src/types/post-card.ts:20:1`
+Source: `src/types/post-card.ts:21:1`
 
 ### Members
 
@@ -5499,7 +5780,7 @@ Source: `src/types/post-card.ts:20:1`
 
 Kind: `type`
 Module: `src/types/post-card.ts`
-Source: `src/types/post-card.ts:10:1`
+Source: `src/types/post-card.ts:11:1`
 
 ### Members
 
@@ -5525,13 +5806,13 @@ Social-style post card pattern with author, content, media, and actions.
 
 Kind: `unknown`
 Module: `src/types/post-card.ts`
-Source: `src/types/post-card.ts:40:1`
+Source: `src/types/post-card.ts:41:1`
 
 ## PostCardProps
 
 Kind: `type`
 Module: `src/types/post-card.ts`
-Source: `src/types/post-card.ts:60:1`
+Source: `src/types/post-card.ts:61:1`
 
 ### Members
 
@@ -5553,90 +5834,6 @@ Source: `src/types/post-card.ts:60:1`
 | text | property | `React.ReactNode` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | tone | property | `ZoraCardTone \| undefined` | no |  |
-
-## Pressable
-
-Kind: `value`
-Module: `src/features/pressable/adapters/inbound/Pressable.tsx`
-Source: `src/features/pressable/adapters/inbound/Pressable.tsx:8:14`
-
-Exposes Surface press feedback through ZORA theme scopes without changing interaction semantics.
-
-## PressableProps
-
-Kind: `type`
-Module: `src/types/pressable.ts`
-Source: `src/types/pressable.ts:6:1`
-
-The themed ZORA contract for Surface's canonical pressable primitive.
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabel | property | `string \| undefined` | no |  |
-| accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
-| accessibilityRole | property | `string \| undefined` | no |  |
-| accessibilityState | property | `AccessibilityState \| undefined` | no |  |
-| accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
-| backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderWidth | property | `Responsive<number> \| undefined` | no |  |
-| bottom | property | `Responsive<number> \| undefined` | no |  |
-| children | property | `React.ReactNode \| ((state: InteractionState) => React.ReactNode)` | no |  |
-| columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| direction | property | `Responsive<"row" \| "column"> \| undefined` | no |  |
-| disabled | property | `boolean \| undefined` | no |  |
-| feedback | property | `PressableFeedback \| undefined` | no |  |
-| flex | property | `Responsive<number> \| undefined` | no |  |
-| flexBasis | property | `Responsive<string \| number> \| undefined` | no |  |
-| flexGrow | property | `Responsive<number> \| undefined` | no |  |
-| flexShrink | property | `Responsive<number> \| undefined` | no |  |
-| gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| height | property | `Responsive<string \| number> \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
-| left | property | `Responsive<number> \| undefined` | no |  |
-| m | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
-| maxWidth | property | `Responsive<string \| number> \| undefined` | no |  |
-| mb | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| minHeight | property | `Responsive<string \| number> \| undefined` | no |  |
-| minWidth | property | `Responsive<string \| number> \| undefined` | no |  |
-| ml | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| mr | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| mt | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| my | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| nativeID | property | `string \| undefined` | no |  |
-| onLongPress | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| onPress | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
-| opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
-| p | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| position | property | `Responsive<"absolute" \| "relative" \| "static" \| undefined>` | no |  |
-| pr | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| pt | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| px | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| py | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
-| right | property | `Responsive<number> \| undefined` | no |  |
-| rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
-| selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
-| style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-| top | property | `Responsive<number> \| undefined` | no |  |
-| width | property | `Responsive<string \| number> \| undefined` | no |  |
-| wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
-| zIndex | property | `Responsive<number> \| undefined` | no |  |
 
 ## ProductCard
 
@@ -5742,7 +5939,7 @@ Source: `src/types/progress.ts:14:1`
 
 Kind: `value`
 Module: `src/features/form/radio/adapters/inbound/Radio.tsx`
-Source: `src/features/form/radio/adapters/inbound/Radio.tsx:14:14`
+Source: `src/features/form/radio/adapters/inbound/Radio.tsx:15:14`
 
 Single-choice selection control used within a radio group.
 
@@ -5750,7 +5947,7 @@ Single-choice selection control used within a radio group.
 
 Kind: `value`
 Module: `src/features/form/radio/adapters/inbound/RadioGroup.tsx`
-Source: `src/features/form/radio/adapters/inbound/RadioGroup.tsx:17:14`
+Source: `src/features/form/radio/adapters/inbound/RadioGroup.tsx:19:14`
 
 Present one controlled single-choice group as inline radios or icon radio options.
 
@@ -5758,7 +5955,7 @@ Present one controlled single-choice group as inline radios or icon radio option
 
 Kind: `type`
 Module: `src/types/radio.ts`
-Source: `src/types/radio.ts:9:1`
+Source: `src/types/radio.ts:10:1`
 
 ### Members
 
@@ -5775,7 +5972,7 @@ Source: `src/types/radio.ts:9:1`
 
 Kind: `type`
 Module: `src/types/radio.ts`
-Source: `src/types/radio.ts:19:1`
+Source: `src/types/radio.ts:20:1`
 
 ### Members
 
@@ -5805,7 +6002,7 @@ Source: `src/types/radio.ts:19:1`
 
 Kind: `type`
 Module: `src/types/radio.ts`
-Source: `src/types/radio.ts:7:1`
+Source: `src/types/radio.ts:8:1`
 
 ### Members
 
@@ -5869,6 +6066,7 @@ Source: `src/types/radio.ts:7:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -5910,7 +6108,7 @@ Source: `src/types/rating.ts:5:1`
 
 Kind: `value`
 Module: `src/features/reader/adapters/inbound/Reader.tsx`
-Source: `src/features/reader/adapters/inbound/Reader.tsx:383:14`
+Source: `src/features/reader/adapters/inbound/Reader.tsx:384:14`
 
 The themed EPUB/PDF Reader composed around the independent ReaderView engine.
 
@@ -5920,7 +6118,7 @@ Rendering, pagination and navigation remain owned by @ankhorage/reader.
 
 Kind: `unknown`
 Module: `src/types/reader.ts`
-Source: `src/types/reader.ts:20:1`
+Source: `src/types/reader.ts:21:1`
 
 ## ReaderDocumentFormat
 
@@ -5952,7 +6150,7 @@ Source: `node_modules/@ankhorage/reader/dist/types/reader.d.ts:16:1`
 
 Kind: `type`
 Module: `src/types/reader.ts`
-Source: `src/types/reader.ts:26:1`
+Source: `src/types/reader.ts:27:1`
 
 ### Members
 
@@ -5964,7 +6162,7 @@ Source: `src/types/reader.ts:26:1`
 
 Kind: `unknown`
 Module: `src/types/reader.ts`
-Source: `src/types/reader.ts:22:1`
+Source: `src/types/reader.ts:23:1`
 
 ## ReaderLocationChangeEvent
 
@@ -5995,7 +6193,7 @@ Source: `node_modules/@ankhorage/reader/dist/types/reader.d.ts:4:1`
 
 Kind: `type`
 Module: `src/types/reader.ts`
-Source: `src/types/reader.ts:30:1`
+Source: `src/types/reader.ts:31:1`
 
 ### Members
 
@@ -6020,14 +6218,14 @@ Source: `src/types/reader.ts:30:1`
 | location | property | `string \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | nextPageLabel | property | `string \| undefined` | no |  |
-| onLocationChange | property | `((event: ReaderLocationChangeEvent) => void \| Promise<void>) \| undefined` | no |  |
-| onNextPage | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onOpenAppearance | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onOpenContents | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onOpenExternalLink | property | `((event: ReaderExternalLinkEvent) => void \| Promise<void>) \| undefined` | no |  |
-| onPreviousPage | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onReaderError | property | `((event: ReaderErrorEvent) => void \| Promise<void>) \| undefined` | no |  |
-| onToggleHighlight | property | `(() => void \| Promise<void>) \| undefined` | no |  |
+| onLocationChange | property | `((event: ReaderLocationChangeEvent) => Promise<void> \| void) \| undefined` | no |  |
+| onNextPage | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onOpenAppearance | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onOpenContents | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onOpenExternalLink | property | `((event: ReaderExternalLinkEvent) => Promise<void> \| void) \| undefined` | no |  |
+| onPreviousPage | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onReaderError | property | `((event: ReaderErrorEvent) => Promise<void> \| void) \| undefined` | no |  |
+| onToggleHighlight | property | `(() => Promise<void> \| void) \| undefined` | no |  |
 | page | property | `number \| undefined` | no |  |
 | pageCount | property | `number \| undefined` | no |  |
 | pageLabel | property | `string \| undefined` | no |  |
@@ -6047,7 +6245,7 @@ Source: `src/types/reader.ts:30:1`
 
 Kind: `unknown`
 Module: `src/types/reader.ts`
-Source: `src/types/reader.ts:24:1`
+Source: `src/types/reader.ts:25:1`
 
 ## ReaderStatus
 
@@ -6078,10 +6276,10 @@ Range may replace or extend a multi-selection, but never affects the underlying 
 
 ### Signatures
 
-- `(orderedIds: readonly string[], currentIds: readonly string[], targetId: string, anchorId: string | null, intent: "toggle" | "replace" | "range", mode: ExplorerSelectionMode) => readonly string[]`
+- `(orderedIds: readonly string[], currentIds: readonly string[], targetId: string, anchorId: string | null, intent: "toggle" | "range" | "replace", mode: ExplorerSelectionMode) => readonly string[]`
   - anchorId: `string | null`
   - currentIds: `readonly string[]`
-  - intent: `"toggle" | "replace" | "range"`
+  - intent: `"toggle" | "range" | "replace"`
   - mode: `ExplorerSelectionMode`
   - orderedIds: `readonly string[]`
   - targetId: `string`
@@ -6091,7 +6289,7 @@ Range may replace or extend a multi-selection, but never affects the underlying 
 
 Kind: `function`
 Module: `src/features/grid-rulers/application/resolveGridRulerMarks.ts`
-Source: `src/features/grid-rulers/application/resolveGridRulerMarks.ts:13:1`
+Source: `src/features/grid-rulers/application/resolveGridRulerMarks.ts:14:1`
 
 Resolves bounded engine ticks into viewport-pixel ruler marks without changing interaction state.
 
@@ -6104,6 +6302,20 @@ Resolves bounded engine ticks into viewport-pixel ruler marks without changing i
   - tickSource: `GridRulerTickSource`
   - viewport: `GridViewport`
   - returns: `readonly GridRulerMark[]`
+
+## resolveMatrixGridContentSize
+
+Kind: `function`
+Module: `src/features/matrix-grid/application/resolveMatrixGridContentSize.ts`
+Source: `src/features/matrix-grid/application/resolveMatrixGridContentSize.ts:8:1`
+
+Resolve total sparse-matrix world extents without expanding its logical cells.
+
+### Signatures
+
+- `(layout: GridMatrixLayout) => { height: number; width: number; }`
+  - layout: `GridMatrixLayout`
+  - returns: `{ height: number; width: number; }`
 
 ## resolveOAuthProviderIcon
 
@@ -6133,7 +6345,7 @@ Source: `src/features/auth/utils/oauthProviders.ts:56:1`
 
 Kind: `function`
 Module: `src/features/reader/utils/resolveReaderProgress.ts`
-Source: `src/features/reader/utils/resolveReaderProgress.ts:1:1`
+Source: `src/features/reader/utils/resolveReaderProgress.ts:3:1`
 
 ### Signatures
 
@@ -6141,13 +6353,45 @@ Source: `src/features/reader/utils/resolveReaderProgress.ts:1:1`
   progress,
   page,
   pageCount,
-}: { progress?: number; page?: number; pageCount?: number; }) => number`
+}: { page?: number; pageCount?: number; progress?: number; }) => number`
   - {
   progress,
   page,
   pageCount,
-}: `{ progress?: number; page?: number; pageCount?: number; }`
+}: `{ page?: number; pageCount?: number; progress?: number; }`
   - returns: `number`
+
+## resolveSelectionEventIntent
+
+Kind: `function`
+Module: `src/features/selection/application/resolveSelectionEventIntent.ts`
+Source: `src/features/selection/application/resolveSelectionEventIntent.ts:11:1`
+
+Normalize DOM, React Native, and renderer events into one semantic selection intent.
+
+### Signatures
+
+- `(event: unknown, fallbackKind: SelectionActivationKind, nativeEvent?: unknown) => SelectionIntent`
+  - event: `unknown`
+  - fallbackKind: `SelectionActivationKind`
+  - nativeEvent: `unknown` (optional)
+  - returns: `SelectionIntent`
+
+## resolveTimeGridNextFocusId
+
+Kind: `function`
+Module: `src/features/time-grid/application/resolveTimeGridNextFocusId.ts`
+Source: `src/features/time-grid/application/resolveTimeGridNextFocusId.ts:4:1`
+
+Resolves a neighboring interval for keyboard movement without attaching domain meaning to lanes.
+
+### Signatures
+
+- `(placements: readonly GridLaneIntervalPlacement[], focusedId: string, direction: "left" | "right" | "down" | "up") => string | undefined`
+  - direction: `"left" | "right" | "down" | "up"`
+  - focusedId: `string`
+  - placements: `readonly GridLaneIntervalPlacement[]`
+  - returns: `string | undefined`
 
 ## resolveTimeGridVisibleIntervals
 
@@ -6170,7 +6414,7 @@ Resolves the ordered interval placements visible in both world-space axes.
 
 Kind: `value`
 Module: `src/features/rich-text/adapters/inbound/RichText.tsx`
-Source: `src/features/rich-text/adapters/inbound/RichText.tsx:14:14`
+Source: `src/features/rich-text/adapters/inbound/RichText.tsx:15:14`
 
 ## RichTextProps
 
@@ -6197,7 +6441,7 @@ Source: `src/types/rich-text.ts:4:1`
 
 Kind: `function`
 Module: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx`
-Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:16:1`
+Source: `src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.tsx:18:1`
 
 Provides controlled, single-node selection to Runtime-rendered content without creating a second renderer tree.
 
@@ -6221,7 +6465,7 @@ Provides controlled, single-node selection to Runtime-rendered content without c
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:55:1`
+Source: `src/types/selection.ts:56:1`
 
 ### Members
 
@@ -6266,7 +6510,7 @@ Source: `src/types/scanner.ts:13:1`
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/Screen.tsx`
-Source: `src/features/layout/adapters/inbound/Screen.tsx:55:14`
+Source: `src/features/layout/adapters/inbound/Screen.tsx:59:14`
 
 Screen content boundary with independent width policy and scroll ownership.
 
@@ -6274,7 +6518,7 @@ Screen content boundary with independent width policy and scroll ownership.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:27:1`
+Source: `src/types/layout.ts:28:1`
 
 ### Members
 
@@ -6285,6 +6529,7 @@ Source: `src/types/layout.ts:27:1`
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| safeArea | property | `readonly import("@ankhorage/surface").SafeAreaEdge[] \| undefined` | no |  |
 | scroll | property | `boolean \| undefined` | no |  |
 | selectionDecoration | property | `import("@ankhorage/surface/dist/types/selectionDecoration").SelectionDecoration \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -6295,7 +6540,7 @@ Source: `src/types/layout.ts:27:1`
 
 Kind: `value`
 Module: `src/features/section/adapters/inbound/ScreenSection.tsx`
-Source: `src/features/section/adapters/inbound/ScreenSection.tsx:27:14`
+Source: `src/features/section/adapters/inbound/ScreenSection.tsx:28:14`
 
 Screen section with optional heading, description, actions, and content.
 
@@ -6319,11 +6564,24 @@ Source: `src/types/section.ts:12:1`
 | themeId | property | `string \| undefined` | no |  |
 | title | property | `React.ReactNode` | no |  |
 
+## ScrollGestureLock
+
+Kind: `type`
+Module: `src/types/layout.ts`
+Source: `src/types/layout.ts:39:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| acquire | property | `() => () => void` | yes |  |
+| isActive | property | `(() => boolean) \| undefined` | no |  |
+
 ## ScrollView
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/ScrollView.tsx`
-Source: `src/features/layout/adapters/inbound/ScrollView.tsx:11:14`
+Source: `src/features/layout/adapters/inbound/ScrollView.tsx:13:14`
 
 Adapts the token-aware Surface ScrollView primitive to ZORA theme scope.
 
@@ -6331,7 +6589,7 @@ Adapts the token-aware Surface ScrollView primitive to ZORA theme scope.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:14:1`
+Source: `src/types/layout.ts:15:1`
 
 ### Members
 
@@ -6410,7 +6668,7 @@ Source: `src/types/layout.ts:14:1`
 | horizontal | property | `boolean \| undefined` | no |  |
 | id | property | `string \| undefined` | no |  |
 | importantForAccessibility | property | `"auto" \| "yes" \| "no" \| "no-hide-descendants" \| undefined` | no |  |
-| indicatorStyle | property | `"default" \| "white" \| "black" \| undefined` | no |  |
+| indicatorStyle | property | `"default" \| "black" \| "white" \| undefined` | no |  |
 | innerViewRef | property | `React.Ref<import("../../../src/private/webapis/dom/nodes/ReactNativeElement").default> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
@@ -6548,7 +6806,7 @@ Source: `src/types/layout.ts:14:1`
 | shouldRasterizeIOS | property | `boolean \| undefined` | no |  |
 | showsHorizontalScrollIndicator | property | `boolean \| undefined` | no |  |
 | showsVerticalScrollIndicator | property | `boolean \| undefined` | no |  |
-| snapToAlignment | property | `"center" \| "start" \| "end" \| undefined` | no |  |
+| snapToAlignment | property | `"center" \| "end" \| "start" \| undefined` | no |  |
 | snapToEnd | property | `boolean \| undefined` | no |  |
 | snapToInterval | property | `number \| undefined` | no |  |
 | snapToOffsets | property | `readonly number[] \| undefined` | no |  |
@@ -6631,7 +6889,7 @@ Source: `src/types/section.ts:5:1`
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/SectionList.tsx`
-Source: `src/features/list/adapters/inbound/SectionList.tsx:13:14`
+Source: `src/features/list/adapters/inbound/SectionList.tsx:15:14`
 
 Virtualizes manifest children grouped by explicit section identities and child counts.
 
@@ -6697,7 +6955,7 @@ Source: `src/types/segmented-control.ts:18:1`
 
 Kind: `value`
 Module: `src/features/form/select/adapters/inbound/Select.web.tsx`
-Source: `src/features/form/select/adapters/inbound/Select.web.tsx:16:14`
+Source: `src/features/form/select/adapters/inbound/Select.web.tsx:17:14`
 
 Renders Select with anchored Popover presentation on web.
 
@@ -6705,7 +6963,7 @@ Renders Select with anchored Popover presentation on web.
 
 Kind: `value`
 Module: `src/features/selection/adapters/inbound/SelectableItem.tsx`
-Source: `src/features/selection/adapters/inbound/SelectableItem.tsx:28:14`
+Source: `src/features/selection/adapters/inbound/SelectableItem.tsx:30:14`
 
 Adds selection behavior to arbitrary child content via render props.
 
@@ -6713,7 +6971,7 @@ Adds selection behavior to arbitrary child content via render props.
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:46:1`
+Source: `src/types/selection.ts:47:1`
 
 ### Members
 
@@ -6733,7 +6991,7 @@ Source: `src/types/selection.ts:46:1`
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:35:1`
+Source: `src/types/selection.ts:36:1`
 
 ### Members
 
@@ -6758,13 +7016,13 @@ Source: `node_modules/@ankhorage/utility/dist/selection/types.d.ts:1:1`
 
 Kind: `unknown`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:8:1`
+Source: `src/types/selection.ts:9:1`
 
 ## SelectionProvider
 
 Kind: `function`
 Module: `src/features/selection/adapters/inbound/SelectionProvider.tsx`
-Source: `src/features/selection/adapters/inbound/SelectionProvider.tsx:36:1`
+Source: `src/features/selection/adapters/inbound/SelectionProvider.tsx:37:1`
 
 Provides selection state for building selectable lists and grids.
 
@@ -6794,7 +7052,7 @@ Provides selection state for building selectable lists and grids.
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:12:1`
+Source: `src/types/selection.ts:13:1`
 
 ### Members
 
@@ -6812,7 +7070,7 @@ Source: `src/types/selection.ts:12:1`
 
 Kind: `unknown`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:10:1`
+Source: `src/types/selection.ts:11:1`
 
 ## SelectOption
 
@@ -6870,7 +7128,7 @@ Source: `src/types/select.ts:14:1`
 
 Kind: `value`
 Module: `src/features/auth/adapters/inbound/SignInForm.tsx`
-Source: `src/features/auth/adapters/inbound/SignInForm.tsx:126:14`
+Source: `src/features/auth/adapters/inbound/SignInForm.tsx:127:14`
 
 Sign-in form pattern with identifier and password fields.
 
@@ -6878,7 +7136,7 @@ Sign-in form pattern with identifier and password fields.
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:44:1`
+Source: `src/types/auth.ts:45:1`
 
 ### Members
 
@@ -6893,9 +7151,9 @@ Source: `src/types/auth.ts:44:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | loading | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onForgotPassword | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onSignUp | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onSubmit | property | `((values: SignInFormValues) => void \| Promise<void>) \| undefined` | no |  |
+| onForgotPassword | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onSignUp | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onSubmit | property | `((values: SignInFormValues) => Promise<void> \| void) \| undefined` | no |  |
 | secretLabel | property | `React.ReactNode` | no |  |
 | signUpLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | submitLabel | property | `ZoraButtonLabel \| undefined` | no |  |
@@ -6906,7 +7164,7 @@ Source: `src/types/auth.ts:44:1`
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:38:1`
+Source: `src/types/auth.ts:39:1`
 
 ### Members
 
@@ -6920,7 +7178,7 @@ Source: `src/types/auth.ts:38:1`
 
 Kind: `value`
 Module: `src/features/auth/adapters/inbound/SignUpForm.tsx`
-Source: `src/features/auth/adapters/inbound/SignUpForm.tsx:90:14`
+Source: `src/features/auth/adapters/inbound/SignUpForm.tsx:83:14`
 
 Sign-up form pattern with structured fields and validation.
 
@@ -6928,13 +7186,13 @@ Sign-up form pattern with structured fields and validation.
 
 Kind: `unknown`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:56:1`
+Source: `src/types/auth.ts:57:1`
 
 ## SignUpFormProps
 
 Kind: `type`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:58:1`
+Source: `src/types/auth.ts:59:1`
 
 ### Members
 
@@ -6947,8 +7205,8 @@ Source: `src/types/auth.ts:58:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | loading | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onSignIn | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onSubmit | property | `((values: SignUpFormValues) => void \| Promise<void>) \| undefined` | no |  |
+| onSignIn | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onSubmit | property | `((values: SignUpFormValues) => Promise<void> \| void) \| undefined` | no |  |
 | signInLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | submitLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -6958,7 +7216,7 @@ Source: `src/types/auth.ts:58:1`
 
 Kind: `unknown`
 Module: `src/types/auth.ts`
-Source: `src/types/auth.ts:55:1`
+Source: `src/types/auth.ts:56:1`
 
 ## Skeleton
 
@@ -6972,7 +7230,7 @@ Generic skeleton placeholder for loading states.
 
 Kind: `value`
 Module: `src/features/skeleton/adapters/inbound/SkeletonCard.tsx`
-Source: `src/features/skeleton/adapters/inbound/SkeletonCard.tsx:42:14`
+Source: `src/features/skeleton/adapters/inbound/SkeletonCard.tsx:43:14`
 
 Skeleton placeholder that matches the structure of a `Card`.
 
@@ -7006,7 +7264,7 @@ Source: `src/types/skeleton.ts:5:1`
 
 Kind: `value`
 Module: `src/features/skeleton/adapters/inbound/SkeletonList.tsx`
-Source: `src/features/skeleton/adapters/inbound/SkeletonList.tsx:57:14`
+Source: `src/features/skeleton/adapters/inbound/SkeletonList.tsx:58:14`
 
 Skeleton placeholder list for loading states in list views.
 
@@ -7067,7 +7325,7 @@ Source: `src/types/skeleton.ts:4:1`
 
 Kind: `value`
 Module: `src/features/skeleton/adapters/inbound/SkeletonText.tsx`
-Source: `src/features/skeleton/adapters/inbound/SkeletonText.tsx:50:14`
+Source: `src/features/skeleton/adapters/inbound/SkeletonText.tsx:51:14`
 
 Multi-line skeleton placeholder for text content.
 
@@ -7150,7 +7408,7 @@ Source: `src/features/spatial-grid/adapters/inbound/SpatialGrid.tsx:9:1`
 
 Kind: `type`
 Module: `src/types/spatial-grid.ts`
-Source: `src/types/spatial-grid.ts:7:1`
+Source: `src/types/spatial-grid.ts:8:1`
 
 ### Members
 
@@ -7169,7 +7427,7 @@ Source: `src/types/spatial-grid.ts:7:1`
 
 Kind: `type`
 Module: `src/types/spatial-grid.ts`
-Source: `src/types/spatial-grid.ts:17:1`
+Source: `src/types/spatial-grid.ts:18:1`
 
 ### Members
 
@@ -7183,7 +7441,7 @@ Source: `src/types/spatial-grid.ts:17:1`
 
 Kind: `type`
 Module: `src/types/spatial-grid.ts`
-Source: `src/types/spatial-grid.ts:24:1`
+Source: `src/types/spatial-grid.ts:25:1`
 
 ### Members
 
@@ -7217,7 +7475,7 @@ Source: `src/types/spatial-grid.ts:24:1`
 
 Kind: `value`
 Module: `src/features/surface/adapters/inbound/Surface.tsx`
-Source: `src/features/surface/adapters/inbound/Surface.tsx:8:14`
+Source: `src/features/surface/adapters/inbound/Surface.tsx:9:14`
 
 Adapts the themed Surface Surface primitive to ZORA scope and interaction props.
 
@@ -7286,6 +7544,7 @@ Source: `src/types/surface.ts:6:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -7306,7 +7565,7 @@ Source: `node_modules/@ankhorage/surface/dist/types/surface.d.ts:2:1`
 
 Kind: `value`
 Module: `src/features/form/switch/adapters/inbound/Switch.tsx`
-Source: `src/features/form/switch/adapters/inbound/Switch.tsx:8:14`
+Source: `src/features/form/switch/adapters/inbound/Switch.tsx:9:14`
 
 Renders the ZORA switch while preserving the canonical Surface switch contract.
 
@@ -7378,6 +7637,7 @@ Source: `src/types/switch.ts:5:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | size | property | `ControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -7391,7 +7651,7 @@ Source: `src/types/switch.ts:5:1`
 
 Kind: `value`
 Module: `src/features/tabs/adapters/inbound/Tab.tsx`
-Source: `src/features/tabs/adapters/inbound/Tab.tsx:9:14`
+Source: `src/features/tabs/adapters/inbound/Tab.tsx:10:14`
 
 Renders one labeled selectable tab backed by Surface accessibility semantics.
 
@@ -7506,7 +7766,7 @@ Source: `src/types/tabletop.ts:7:1`
 
 Kind: `value`
 Module: `src/features/tabletop/adapters/inbound/TabletopTable.tsx`
-Source: `src/features/tabletop/adapters/inbound/TabletopTable.tsx:13:14`
+Source: `src/features/tabletop/adapters/inbound/TabletopTable.tsx:14:14`
 
 Renders a responsive table surface and caller-owned seats.
 
@@ -7906,7 +8166,7 @@ Source: `src/types/temporal.ts:90:1`
 | channel | property | `"email" \| "push" \| "display" \| undefined` | no |  |
 | id | property | `string` | yes |  |
 | offset | property | `string` | yes |  |
-| reference | property | `"start" \| "end"` | yes |  |
+| reference | property | `"end" \| "start"` | yes |  |
 
 ## TemporalTimedEvent
 
@@ -7960,7 +8220,7 @@ Source: `src/types/temporal.ts:75:1`
 
 Kind: `value`
 Module: `src/features/typography/adapters/inbound/Text.tsx`
-Source: `src/features/typography/adapters/inbound/Text.tsx:20:14`
+Source: `src/features/typography/adapters/inbound/Text.tsx:22:14`
 
 Structured copy primitive for theme-aware app text.
 
@@ -7971,25 +8231,25 @@ consumers do not need to import lower-level Surface typography directly.
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:21:1`
+Source: `src/types/text.ts:22:1`
 
 ## TextColor
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:16:1`
+Source: `src/types/text.ts:17:1`
 
 ## TextEmphasis
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:17:1`
+Source: `src/types/text.ts:18:1`
 
 ## TextInput
 
 Kind: `value`
 Module: `src/features/form/text-input/adapters/inbound/TextInput.tsx`
-Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:62:14`
+Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:64:14`
 
 Theme-aware text input with semantic sizing and optional leading/trailing icon slots.
 
@@ -8019,7 +8279,7 @@ Source: `src/types/text-input.ts:6:1`
 
 Kind: `type`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:23:1`
+Source: `src/types/text.ts:24:1`
 
 ### Members
 
@@ -8032,7 +8292,7 @@ Source: `src/types/text.ts:23:1`
 | align | property | `Responsive<TextAlign> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | color | property | `Responsive<"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger"> \| undefined` | no |  |
-| ellipsizeMode | property | `"head" \| "middle" \| "tail" \| "clip" \| undefined` | no |  |
+| ellipsizeMode | property | `"head" \| "clip" \| "middle" \| "tail" \| undefined` | no |  |
 | emphasis | property | `Responsive<"default" \| "subtle" \| "muted" \| "inverse"> \| undefined` | no |  |
 | i18nKey | property | `string \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
@@ -8054,19 +8314,19 @@ Source: `src/types/text.ts:23:1`
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:14:1`
+Source: `src/types/text.ts:15:1`
 
 ## TextWeight
 
 Kind: `unknown`
 Module: `src/types/text.ts`
-Source: `src/types/text.ts:19:1`
+Source: `src/types/text.ts:20:1`
 
 ## ThemeEditorAdapter
 
 Kind: `function`
 Module: `src/features/registry/adapters/inbound/ThemeEditorAdapter.tsx`
-Source: `src/features/registry/adapters/inbound/ThemeEditorAdapter.tsx:8:1`
+Source: `src/features/registry/adapters/inbound/ThemeEditorAdapter.tsx:12:1`
 
 Presents ZORA recipe fields without taking ownership of a consumer's theme document.
 
@@ -8105,10 +8365,10 @@ Source: `src/types/authoring-adapters.ts:94:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | disabled | property | `boolean \| undefined` | no |  |
-| getRecipeFieldValue | property | `(theme: TTheme, recipeName: string, fieldName: string) => string \| boolean \| undefined` | yes |  |
+| getRecipeFieldValue | property | `(theme: TTheme, recipeName: string, fieldName: string) => boolean \| string \| undefined` | yes |  |
 | isFieldDisabled | property | `((theme: TTheme, recipeName: string, fieldName: string) => boolean) \| undefined` | no |  |
 | isFieldRequired | property | `((theme: TTheme, recipeName: string, fieldName: string) => boolean) \| undefined` | no |  |
-| onRecipeFieldChange | property | `((theme: TTheme, recipeName: string, fieldName: string, value: string \| boolean \| undefined) => void) \| undefined` | no |  |
+| onRecipeFieldChange | property | `((theme: TTheme, recipeName: string, fieldName: string, value: boolean \| string \| undefined) => void) \| undefined` | no |  |
 | recipes | property | `Readonly<Record<string, import("./theme-recipe").ZoraThemeRecipeMeta>> \| undefined` | no |  |
 | renderField | property | `(state: ThemeRecipeFieldControlState<TTheme>) => React.ReactNode` | yes |  |
 | theme | property | `TTheme \| null` | yes |  |
@@ -8117,7 +8377,7 @@ Source: `src/types/authoring-adapters.ts:94:1`
 
 Kind: `value`
 Module: `src/features/theme/adapters/inbound/ThemeModeToggle.tsx`
-Source: `src/features/theme/adapters/inbound/ThemeModeToggle.tsx:8:14`
+Source: `src/features/theme/adapters/inbound/ThemeModeToggle.tsx:9:14`
 
 Provide a theme mode control with inherited surface polarity.
 
@@ -8140,7 +8400,7 @@ Source: `src/types/authoring-adapters.ts:83:1`
 | disabled | property | `boolean` | yes |  |
 | field | property | `ZoraThemeRecipeFieldMeta` | yes |  |
 | fieldName | property | `string` | yes |  |
-| onChange | property | `(value: string \| boolean \| undefined) => void` | yes |  |
+| onChange | property | `(value: boolean \| string \| undefined) => void` | yes |  |
 | recipeName | property | `string` | yes |  |
 | required | property | `boolean` | yes |  |
 | theme | property | `TTheme` | yes |  |
@@ -8150,7 +8410,7 @@ Source: `src/types/authoring-adapters.ts:83:1`
 
 Kind: `function`
 Module: `src/features/grid-view/adapters/inbound/TileGrid.tsx`
-Source: `src/features/grid-view/adapters/inbound/TileGrid.tsx:10:1`
+Source: `src/features/grid-view/adapters/inbound/TileGrid.tsx:12:1`
 
 Composes a responsive, virtualized tile presentation over the generic GridView renderer.
 
@@ -8204,7 +8464,7 @@ Composes a responsive, virtualized tile presentation over the generic GridView r
 
 Kind: `type`
 Module: `src/types/grid-view.ts`
-Source: `src/types/grid-view.ts:64:1`
+Source: `src/types/grid-view.ts:65:1`
 
 ### Members
 
@@ -8216,7 +8476,7 @@ Source: `src/types/grid-view.ts:64:1`
 
 Kind: `type`
 Module: `src/types/grid-view.ts`
-Source: `src/types/grid-view.ts:69:1`
+Source: `src/types/grid-view.ts:70:1`
 
 ### Members
 
@@ -8249,7 +8509,7 @@ Source: `src/types/grid-view.ts:69:1`
 
 Kind: `function`
 Module: `src/features/time-grid/adapters/inbound/TimeGrid.tsx`
-Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:17:1`
+Source: `src/features/time-grid/adapters/inbound/TimeGrid.tsx:19:1`
 
 Presents virtualized variable-height interval lanes through ZORA's shared GridView renderer.
 
@@ -8309,19 +8569,19 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
 
 Kind: `unknown`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:11:1`
+Source: `src/types/time-grid.ts:12:1`
 
 ## TimeGridLane
 
 Kind: `unknown`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:8:1`
+Source: `src/types/time-grid.ts:9:1`
 
 ## TimeGridProps
 
 Kind: `type`
 Module: `src/types/time-grid.ts`
-Source: `src/types/time-grid.ts:17:1`
+Source: `src/types/time-grid.ts:18:1`
 
 ### Members
 
@@ -8357,7 +8617,7 @@ Source: `src/types/time-grid.ts:17:1`
 
 Kind: `value`
 Module: `src/features/timeline/adapters/inbound/Timeline.tsx`
-Source: `src/features/timeline/adapters/inbound/Timeline.tsx:148:14`
+Source: `src/features/timeline/adapters/inbound/Timeline.tsx:149:14`
 
 Timeline pattern for displaying a sequence of events.
 
@@ -8365,7 +8625,7 @@ Timeline pattern for displaying a sequence of events.
 
 Kind: `type`
 Module: `src/types/timeline.ts`
-Source: `src/types/timeline.ts:27:1`
+Source: `src/types/timeline.ts:28:1`
 
 ### Members
 
@@ -8385,7 +8645,7 @@ Source: `src/types/timeline.ts:27:1`
 
 Kind: `type`
 Module: `src/types/timeline.ts`
-Source: `src/types/timeline.ts:10:1`
+Source: `src/types/timeline.ts:11:1`
 
 ### Members
 
@@ -8404,7 +8664,7 @@ Source: `src/types/timeline.ts:10:1`
 
 Kind: `type`
 Module: `src/types/timeline.ts`
-Source: `src/types/timeline.ts:22:1`
+Source: `src/types/timeline.ts:23:1`
 
 ### Members
 
@@ -8417,7 +8677,7 @@ Source: `src/types/timeline.ts:22:1`
 
 Kind: `type`
 Module: `src/types/timeline.ts`
-Source: `src/types/timeline.ts:39:1`
+Source: `src/types/timeline.ts:40:1`
 
 ### Members
 
@@ -8435,7 +8695,7 @@ Source: `src/types/timeline.ts:39:1`
 
 Kind: `value`
 Module: `src/features/time-picker/adapters/inbound/TimePicker.web.tsx`
-Source: `src/features/time-picker/adapters/inbound/TimePicker.web.tsx:12:14`
+Source: `src/features/time-picker/adapters/inbound/TimePicker.web.tsx:13:14`
 
 Renders TimePicker with anchored web Popover presentation.
 
@@ -8477,7 +8737,7 @@ Source: `src/types/time-picker.ts:6:1`
 
 Kind: `value`
 Module: `src/features/toast/adapters/inbound/Toast.tsx`
-Source: `src/features/toast/adapters/inbound/Toast.tsx:8:14`
+Source: `src/features/toast/adapters/inbound/Toast.tsx:9:14`
 
 Renders a toast notification message with ZORA theme scoping.
 
@@ -8517,7 +8777,7 @@ Source: `src/types/toast.ts:16:1`
 
 Kind: `function`
 Module: `src/features/toast/adapters/inbound/ToastProvider.tsx`
-Source: `src/features/toast/adapters/inbound/ToastProvider.tsx:7:1`
+Source: `src/features/toast/adapters/inbound/ToastProvider.tsx:8:1`
 
 Provides toast state and rendering context through the Surface runtime host.
 
@@ -8585,7 +8845,7 @@ Source: `src/types/toolbar.ts:17:1`
 
 Kind: `value`
 Module: `src/features/tree-view/adapters/inbound/TreeItem.tsx`
-Source: `src/features/tree-view/adapters/inbound/TreeItem.tsx:141:14`
+Source: `src/features/tree-view/adapters/inbound/TreeItem.tsx:142:14`
 
 Single tree node row used within `TreeView`.
 
@@ -8593,7 +8853,7 @@ Single tree node row used within `TreeView`.
 
 Kind: `type`
 Module: `src/types/tree-view.ts`
-Source: `src/types/tree-view.ts:7:1`
+Source: `src/types/tree-view.ts:8:1`
 
 ### Members
 
@@ -8612,7 +8872,7 @@ Source: `src/types/tree-view.ts:7:1`
 
 Kind: `type`
 Module: `src/types/tree-view.ts`
-Source: `src/types/tree-view.ts:18:1`
+Source: `src/types/tree-view.ts:19:1`
 
 ### Members
 
@@ -8628,7 +8888,7 @@ Source: `src/types/tree-view.ts:18:1`
 
 Kind: `value`
 Module: `src/features/tree-view/adapters/inbound/TreeView.tsx`
-Source: `src/features/tree-view/adapters/inbound/TreeView.tsx:64:14`
+Source: `src/features/tree-view/adapters/inbound/TreeView.tsx:66:14`
 
 Tree view pattern for hierarchical navigation and expandable lists.
 expansionIndicator Select `folder` (default) or `chevron` for leading expansion controls.
@@ -8638,7 +8898,7 @@ Expansion controls are separate from row selection, including when rendering cus
 
 Kind: `type`
 Module: `src/types/tree-view.ts`
-Source: `src/types/tree-view.ts:26:1`
+Source: `src/types/tree-view.ts:27:1`
 
 ### Members
 
@@ -8686,7 +8946,7 @@ Source: `src/types/upload.ts:8:1`
 
 Kind: `value`
 Module: `src/features/uploader/adapters/inbound/Uploader.tsx`
-Source: `src/features/uploader/adapters/inbound/Uploader.tsx:19:14`
+Source: `src/features/uploader/adapters/inbound/Uploader.tsx:20:14`
 
 Picks, validates, uploads, previews, and removes one generic file asset.
 
@@ -8718,20 +8978,20 @@ Source: `src/types/upload.ts:48:1`
 | label | property | `React.ReactNode` | no |  |
 | maxSizeBytes | property | `number \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onChange | property | `((next: UploadAsset \| null) => void) \| undefined` | no |  |
-| onRemove | property | `((current: UploadAsset) => void \| Promise<void>) \| undefined` | no |  |
+| onChange | property | `((next: null \| UploadAsset) => void) \| undefined` | no |  |
+| onRemove | property | `((current: UploadAsset) => Promise<void> \| void) \| undefined` | no |  |
 | onRemoveRequest | property | `((event: { asset: UploadAsset; }) => void) \| undefined` | no |  |
 | onUpload | property | `((asset: UploadAsset, context: UploadProgressContext) => Promise<UploadAsset>) \| undefined` | no |  |
 | onUploadRequest | property | `((event: { asset: UploadAsset; }) => void) \| undefined` | no |  |
 | onValidationError | property | `((event: { message: string; }) => void) \| undefined` | no |  |
-| onValueChange | property | `((next: UploadAsset \| null) => void) \| undefined` | no |  |
+| onValueChange | property | `((next: null \| UploadAsset) => void) \| undefined` | no |  |
 | readOnly | property | `boolean \| undefined` | no |  |
 | required | property | `boolean \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | type | property | `UploadType \| undefined` | no |  |
 | uploadProgress | property | `number \| undefined` | no |  |
-| uploadState | property | `"idle" \| "uploading" \| "removing" \| undefined` | no |  |
+| uploadState | property | `"idle" \| "removing" \| "uploading" \| undefined` | no |  |
 | validatePicked | property | `((asset: UploadAsset) => string \| undefined) \| undefined` | no |  |
 | value | property | `UploadAsset \| null \| undefined` | no |  |
 
@@ -8745,7 +9005,7 @@ Source: `src/types/upload.ts:35:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| setProgress | property | `(progress: number \| null) => void` | yes |  |
+| setProgress | property | `(progress: null \| number) => void` | yes |  |
 
 ## UploadType
 
@@ -8753,11 +9013,24 @@ Kind: `unknown`
 Module: `src/types/upload.ts`
 Source: `src/types/upload.ts:6:1`
 
+## useBottomSheet
+
+Kind: `function`
+Module: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/useBottomSheet.d.ts`
+Source: `node_modules/@ankhorage/surface/dist/features/bottom-sheet/useBottomSheet.d.ts:3:1`
+
+Returns the shared bottom-sheet controller installed by BottomSheetProvider.
+
+### Signatures
+
+- `() => BottomSheetController`
+  - returns: `BottomSheetController`
+
 ## useFormController
 
 Kind: `function`
 Module: `src/features/form/useFormController.ts`
-Source: `src/features/form/useFormController.ts:24:1`
+Source: `src/features/form/useFormController.ts:25:1`
 
 ### Signatures
 
@@ -8785,7 +9058,7 @@ Source: `src/features/form/useFormController.ts:24:1`
 
 Kind: `type`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:74:1`
+Source: `src/types/form.ts:75:1`
 
 ### Members
 
@@ -8795,7 +9068,7 @@ Source: `src/types/form.ts:74:1`
 | fields | property | `readonly FormFieldConfig<TName>[]` | yes |  |
 | initialValues | property | `Partial<FormValues<TName>> \| undefined` | no |  |
 | onChange | property | `((values: FormValues<TName>) => void) \| undefined` | no |  |
-| onSubmit | property | `((values: FormValues<TName>) => void \| Promise<void>) \| undefined` | no |  |
+| onSubmit | property | `((values: FormValues<TName>) => Promise<void> \| void) \| undefined` | no |  |
 | validateOnChange | property | `boolean \| undefined` | no |  |
 | values | property | `FormValues<TName> \| undefined` | no |  |
 
@@ -8803,7 +9076,7 @@ Source: `src/types/form.ts:74:1`
 
 Kind: `type`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:83:1`
+Source: `src/types/form.ts:84:1`
 
 ### Members
 
@@ -8817,11 +9090,24 @@ Source: `src/types/form.ts:83:1`
 | validate | property | `() => FormValidationResult<TName>` | yes |  |
 | values | property | `FormValues<TName>` | yes |  |
 
+## useScrollGestureLock
+
+Kind: `function`
+Module: `src/features/layout/adapters/inbound/useScrollGestureLock.ts`
+Source: `src/features/layout/adapters/inbound/useScrollGestureLock.ts:10:1`
+
+Resolves the nearest ZORA ScrollView lock, or an inert lock when no scroll container exists.
+
+### Signatures
+
+- `() => ScrollGestureLock`
+  - returns: `ScrollGestureLock`
+
 ## useSelection
 
 Kind: `function`
 Module: `src/features/selection/adapters/inbound/SelectionProvider.tsx`
-Source: `src/features/selection/adapters/inbound/SelectionProvider.tsx:29:1`
+Source: `src/features/selection/adapters/inbound/SelectionProvider.tsx:30:1`
 
 Accesses selection state provided by `SelectionProvider`.
 
@@ -8834,7 +9120,7 @@ Accesses selection state provided by `SelectionProvider`.
 
 Kind: `type`
 Module: `src/types/selection.ts`
-Source: `src/types/selection.ts:22:1`
+Source: `src/types/selection.ts:23:1`
 
 ### Members
 
@@ -8957,7 +9243,7 @@ Source: `src/features/form/utils/validation.ts:15:1`
 
 Kind: `unknown`
 Module: `src/types/form.ts`
-Source: `src/types/form.ts:8:1`
+Source: `src/types/form.ts:9:1`
 
 ## Video
 
@@ -9021,7 +9307,7 @@ Source: `src/types/video.ts:18:1`
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/View.tsx`
-Source: `src/features/layout/adapters/inbound/View.tsx:9:14`
+Source: `src/features/layout/adapters/inbound/View.tsx:10:14`
 
 Adapts the token-aware Surface View primitive to ZORA theme scope.
 
@@ -9029,7 +9315,7 @@ Adapts the token-aware Surface View primitive to ZORA theme scope.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:13:1`
+Source: `src/types/layout.ts:14:1`
 
 ### Members
 
@@ -9087,6 +9373,7 @@ Source: `src/types/layout.ts:13:1`
 | radius | property | `Responsive<RadiusValue> \| undefined` | no |  |
 | right | property | `Responsive<number> \| undefined` | no |  |
 | rowGap | property | `Responsive<SpaceValue> \| undefined` | no |  |
+| safeArea | property | `readonly SafeAreaEdge[] \| undefined` | no |  |
 | selectionDecoration | property | `SelectionDecoration \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -9186,29 +9473,21 @@ Source: `src/types/view-transition.ts:18:1`
 
 Kind: `function`
 Module: `src/features/theme/adapters/inbound/withZoraThemeScope.tsx`
-Source: `src/features/theme/adapters/inbound/withZoraThemeScope.tsx:7:1`
+Source: `src/features/theme/adapters/inbound/withZoraThemeScope.tsx:8:1`
 
 Applies optional theme and polarity overrides to any ZORA component.
 
 ### Signatures
 
-- `(Component: (props: P) => React.ReactElement | null) => (props: P) => React.ReactElement | null`
-  - Component: `(props: P) => React.ReactElement | null`
-  - returns: `(props: P) => React.ReactElement | null`
-
-## ZORA_BASE_COMPONENT_REGISTRY
-
-Kind: `value`
-Module: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts:261:14`
-
-The core ZORA runtime component registry, excluding separately selected feature entries such as Reader.
+- `(Component: (props: P) => null | React.ReactElement) => (props: P) => null | React.ReactElement`
+  - Component: `(props: P) => null | React.ReactElement`
+  - returns: `(props: P) => null | React.ReactElement`
 
 ## ZORA_BINDABLE_COMPONENT_META
 
 Kind: `value`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:11:14`
+Source: `src/features/registry/bindableComponentMeta.ts:12:14`
 
 ## ZORA_COLORS
 
@@ -9220,15 +9499,15 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:130:14`
+Source: `src/features/registry/componentMeta.ts:132:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:6:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:264:14`
 
-The complete ZORA runtime component registry, including the public Reader component.
+The complete ZORA runtime component registry for deliberate whole-library consumption.
 
 ## ZORA_EMPHASES
 
@@ -9258,7 +9537,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:192:14`
+Source: `src/constants/authoring.ts:194:14`
 
 ## ZoraBaseProps
 
@@ -9280,7 +9559,7 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:529:1`
+Source: `src/features/registry/bindableComponentMeta.ts:446:1`
 
 ## ZoraColor
 
@@ -9360,7 +9639,7 @@ Source: `src/types/authoring.ts:52:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| fields | property | `readonly { keyProp: string; defaultTextProp: string; }[]` | yes |  |
+| fields | property | `readonly { defaultTextProp: string; keyProp: string; }[]` | yes |  |
 
 ## ZoraComponentManifestPolicy
 
@@ -9442,7 +9721,7 @@ Source: `src/types/authoring.ts:35:1`
 | enum | property | `readonly (string \| number)[] \| undefined` | no |  |
 | itemSchema | property | `readonly ZoraComponentPropArrayItemSchema[] \| undefined` | no |  |
 | label | property | `string \| undefined` | no |  |
-| mediaKinds | property | `readonly ("audio" \| "video" \| "image" \| "file" \| "font")[] \| undefined` | no |  |
+| mediaKinds | property | `readonly ("audio" \| "video" \| "image" \| "font" \| "file")[] \| undefined` | no |  |
 | type | property | `ZoraComponentPropType` | yes |  |
 
 ## ZoraComponentPropType
@@ -9521,6 +9800,32 @@ Kind: `unknown`
 Module: `src/types/theme.ts`
 Source: `src/types/theme.ts:43:1`
 
+## ZoraNavigator
+
+Kind: `value`
+Module: `src/features/navigator/adapters/inbound/ZoraNavigator.tsx`
+Source: `src/features/navigator/adapters/inbound/ZoraNavigator.tsx:19:14`
+
+Render Navigator-owned routes through ZORA chrome without taking ownership of navigation state.
+
+## ZoraNavigatorProps
+
+Kind: `type`
+Module: `src/types/navigator.ts`
+Source: `src/types/navigator.ts:5:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| orientation | property | `HeadlessTabsPresentationOrientation` | yes |  |
+| presentation | property | `HeadlessTabsPresentation` | yes |  |
+| renderItem | property | `(route: HeadlessTabsRoute, render: (item: HeadlessTabsItem) => ReactNode) => ReactNode` | yes |  |
+| routes | property | `readonly HeadlessTabsRoute[]` | yes |  |
+| sidebarBackground | property | `SurfaceImageSource \| undefined` | no |  |
+| sidebarCollapse | property | `HeadlessTabsSidebarCollapse \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+
 ## ZoraPaletteColor
 
 Kind: `unknown`
@@ -9531,7 +9836,7 @@ Source: `src/types/theme.ts:40:1`
 
 Kind: `function`
 Module: `src/features/theme/adapters/inbound/ZoraProvider.tsx`
-Source: `src/features/theme/adapters/inbound/ZoraProvider.tsx:13:1`
+Source: `src/features/theme/adapters/inbound/ZoraProvider.tsx:16:1`
 
 Installs the core ZORA theme runtime and explicitly enabled optional capabilities.
 
@@ -9561,7 +9866,7 @@ Installs the core ZORA theme runtime and explicitly enabled optional capabilitie
 
 Kind: `type`
 Module: `src/types/provider.ts`
-Source: `src/types/provider.ts:9:1`
+Source: `src/types/provider.ts:10:1`
 
 ### Members
 
@@ -9741,7 +10046,7 @@ Source: `src/types/theme-recipe.ts:10:1`
 
 Kind: `function`
 Module: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx`
-Source: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx:19:1`
+Source: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx:20:1`
 
 Applies nested ZORA theme overrides through the public Surface theme scope.
 
@@ -9755,7 +10060,7 @@ Applies nested ZORA theme overrides through the public Surface theme scope.
 
 Kind: `type`
 Module: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx`
-Source: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx:11:1`
+Source: `src/features/theme/adapters/inbound/ZoraThemeScope.tsx:12:1`
 
 ### Members
 
@@ -9817,7 +10122,7 @@ Source: `src/types/themeNode.ts:45:1`
 
 Kind: `unknown`
 Module: `src/types/provider.ts`
-Source: `src/types/provider.ts:7:1`
+Source: `src/types/provider.ts:8:1`
 
 ## ZoraWebStyleSheet
 

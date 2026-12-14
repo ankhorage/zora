@@ -5,6 +5,7 @@ graph LR
   module_src_capabilities_index_ts["src/capabilities/index.ts"]
   module_src_constants_authoring_ts["src/constants/authoring.ts"]
   module_src_constants_dataTable_ts["src/constants/dataTable.ts"]
+  module_src_features_accessibility_utils_useRovingFocusState_ts["src/features/accessibility/utils/useRovingFocusState.ts"]
   module_src_features_accessibility_utils_useSystemReducedMotion_ts["src/features/accessibility/utils/useSystemReducedMotion.ts"]
   module_src_features_accordion_accordionItemMeta_ts["src/features/accordion/accordionItemMeta.ts"]
   module_src_features_accordion_accordionMeta_ts["src/features/accordion/accordionMeta.ts"]
@@ -30,6 +31,7 @@ graph LR
   module_src_features_audio_public_ts["src/features/audio/public.ts"]
   module_src_features_auth_adapters_inbound_AuthForm_tsx["src/features/auth/adapters/inbound/AuthForm.tsx"]
   module_src_features_auth_adapters_inbound_AuthFormField_tsx["src/features/auth/adapters/inbound/AuthFormField.tsx"]
+  module_src_features_auth_adapters_inbound_AuthFormSignInAction_tsx["src/features/auth/adapters/inbound/AuthFormSignInAction.tsx"]
   module_src_features_auth_adapters_inbound_AuthScreen_tsx["src/features/auth/adapters/inbound/AuthScreen.tsx"]
   module_src_features_auth_adapters_inbound_ForgotPasswordForm_tsx["src/features/auth/adapters/inbound/ForgotPasswordForm.tsx"]
   module_src_features_auth_adapters_inbound_OAuthProviderButton_tsx["src/features/auth/adapters/inbound/OAuthProviderButton.tsx"]
@@ -38,6 +40,7 @@ graph LR
   module_src_features_auth_adapters_inbound_SignInForm_tsx["src/features/auth/adapters/inbound/SignInForm.tsx"]
   module_src_features_auth_adapters_inbound_SignUpForm_tsx["src/features/auth/adapters/inbound/SignUpForm.tsx"]
   module_src_features_auth_authScreenMeta_ts["src/features/auth/authScreenMeta.ts"]
+  module_src_features_auth_constants_formMeta_ts["src/features/auth/constants/formMeta.ts"]
   module_src_features_auth_forgotPasswordFormMeta_ts["src/features/auth/forgotPasswordFormMeta.ts"]
   module_src_features_auth_oauthProviderButtonMeta_ts["src/features/auth/oauthProviderButtonMeta.ts"]
   module_src_features_auth_oauthProviderListMeta_ts["src/features/auth/oauthProviderListMeta.ts"]
@@ -175,14 +178,9 @@ graph LR
   module_src_features_date_picker_composition_DatePickerTrigger_tsx["src/features/date-picker/composition/DatePickerTrigger.tsx"]
   module_src_features_date_picker_datePickerMeta_ts["src/features/date-picker/datePickerMeta.ts"]
   module_src_features_date_picker_public_ts["src/features/date-picker/public.ts"]
-  module_src_features_date_picker_utils_localDate_ts["src/features/date-picker/utils/localDate.ts"]
   module_src_features_description_list_adapters_inbound_DescriptionList_tsx["src/features/description-list/adapters/inbound/DescriptionList.tsx"]
   module_src_features_description_list_meta_ts["src/features/description-list/meta.ts"]
   module_src_features_description_list_public_ts["src/features/description-list/public.ts"]
-  module_src_features_dialog_adapters_inbound_Dialog_tsx["src/features/dialog/adapters/inbound/Dialog.tsx"]
-  module_src_features_dialog_dialogMeta_ts["src/features/dialog/dialogMeta.ts"]
-  module_src_features_dialog_public_ts["src/features/dialog/public.ts"]
-  module_src_features_dialog_utils_resolveDialogWidth_ts["src/features/dialog/utils/resolveDialogWidth.ts"]
   module_src_features_empty_state_adapters_inbound_EmptyState_tsx["src/features/empty-state/adapters/inbound/EmptyState.tsx"]
   module_src_features_empty_state_emptyStateMeta_ts["src/features/empty-state/emptyStateMeta.ts"]
   module_src_features_empty_state_public_ts["src/features/empty-state/public.ts"]
@@ -241,6 +239,7 @@ graph LR
   module_src_features_form_select_composition_SelectSearchInput_tsx["src/features/form/select/composition/SelectSearchInput.tsx"]
   module_src_features_form_select_composition_SelectTrigger_tsx["src/features/form/select/composition/SelectTrigger.tsx"]
   module_src_features_form_select_composition_useSelectController_ts["src/features/form/select/composition/useSelectController.ts"]
+  module_src_features_form_select_createSelectBindingMeta_ts["src/features/form/select/createSelectBindingMeta.ts"]
   module_src_features_form_select_public_ts["src/features/form/select/public.ts"]
   module_src_features_form_select_selectMeta_ts["src/features/form/select/selectMeta.ts"]
   module_src_features_form_switch_adapters_inbound_Switch_tsx["src/features/form/switch/adapters/inbound/Switch.tsx"]
@@ -250,6 +249,7 @@ graph LR
   module_src_features_form_text_input_public_ts["src/features/form/text-input/public.ts"]
   module_src_features_form_text_input_textInputMeta_ts["src/features/form/text-input/textInputMeta.ts"]
   module_src_features_form_useFormController_ts["src/features/form/useFormController.ts"]
+  module_src_features_form_utils_createOptionItemSchema_ts["src/features/form/utils/createOptionItemSchema.ts"]
   module_src_features_form_utils_validation_ts["src/features/form/utils/validation.ts"]
   module_src_features_game_adapters_inbound_createGameKeyboardEvent_ts["src/features/game/adapters/inbound/createGameKeyboardEvent.ts"]
   module_src_features_game_adapters_inbound_createGameMeasurementEvent_ts["src/features/game/adapters/inbound/createGameMeasurementEvent.ts"]
@@ -401,8 +401,12 @@ graph LR
   module_src_features_list_meta_ts["src/features/list/meta.ts"]
   module_src_features_list_public_ts["src/features/list/public.ts"]
   module_src_features_list_sectionListMeta_ts["src/features/list/sectionListMeta.ts"]
+  module_src_features_list_utils_getListItemKey_ts["src/features/list/utils/getListItemKey.ts"]
   module_src_features_list_utils_resolveListItemTitleLineCount_ts["src/features/list/utils/resolveListItemTitleLineCount.ts"]
   module_src_features_list_utils_resolveListSeparator_ts["src/features/list/utils/resolveListSeparator.ts"]
+  module_src_features_map_adapters_inbound_Map_tsx["src/features/map/adapters/inbound/Map.tsx"]
+  module_src_features_map_mapMeta_ts["src/features/map/mapMeta.ts"]
+  module_src_features_map_public_ts["src/features/map/public.ts"]
   module_src_features_master_detail_adapters_inbound_MasterDetail_tsx["src/features/master-detail/adapters/inbound/MasterDetail.tsx"]
   module_src_features_master_detail_application_resolveMasterDetailPresentation_ts["src/features/master-detail/application/resolveMasterDetailPresentation.ts"]
   module_src_features_master_detail_masterDetailMeta_ts["src/features/master-detail/masterDetailMeta.ts"]
@@ -421,6 +425,10 @@ graph LR
   module_src_features_missing_element_adapters_inbound_MissingElement_tsx["src/features/missing-element/adapters/inbound/MissingElement.tsx"]
   module_src_features_missing_element_missingElementMeta_ts["src/features/missing-element/missingElementMeta.ts"]
   module_src_features_missing_element_public_ts["src/features/missing-element/public.ts"]
+  module_src_features_modal_modalMeta_ts["src/features/modal/modalMeta.ts"]
+  module_src_features_modal_public_ts["src/features/modal/public.ts"]
+  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx["src/features/navigator/adapters/inbound/ZoraNavigator.tsx"]
+  module_src_features_navigator_public_ts["src/features/navigator/public.ts"]
   module_src_features_pagination_adapters_inbound_Pagination_tsx["src/features/pagination/adapters/inbound/Pagination.tsx"]
   module_src_features_pagination_paginationMeta_ts["src/features/pagination/paginationMeta.ts"]
   module_src_features_pagination_public_ts["src/features/pagination/public.ts"]
@@ -463,13 +471,12 @@ graph LR
   module_src_features_registry_componentMeta_ts["src/features/registry/componentMeta.ts"]
   module_src_features_registry_createEventCapabilities_ts["src/features/registry/createEventCapabilities.ts"]
   module_src_features_registry_createManifestBindings_ts["src/features/registry/createManifestBindings.ts"]
+  module_src_features_registry_createTemporalPickerMeta_ts["src/features/registry/createTemporalPickerMeta.ts"]
   module_src_features_registry_createZoraComponentRegistry_ts["src/features/registry/createZoraComponentRegistry.ts"]
   module_src_features_registry_finalizeFeatureMetadata_ts["src/features/registry/finalizeFeatureMetadata.ts"]
   module_src_features_registry_index_ts["src/features/registry/index.ts"]
   module_src_features_registry_public_ts["src/features/registry/public.ts"]
-  module_src_features_registry_readerFreeRegistry_ts["src/features/registry/readerFreeRegistry.ts"]
   module_src_features_registry_themeRecipeMeta_ts["src/features/registry/themeRecipeMeta.ts"]
-  module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts["src/features/registry/ZORA_BASE_COMPONENT_REGISTRY.ts"]
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts["src/features/registry/ZORA_COMPONENT_REGISTRY.ts"]
   module_src_features_rich_text_adapters_inbound_RichText_tsx["src/features/rich-text/adapters/inbound/RichText.tsx"]
   module_src_features_rich_text_adapters_inbound_RichText_web_tsx["src/features/rich-text/adapters/inbound/RichText.web.tsx"]
@@ -586,15 +593,16 @@ graph LR
   module_src_features_toolbar_public_ts["src/features/toolbar/public.ts"]
   module_src_features_toolbar_toolbarMeta_ts["src/features/toolbar/toolbarMeta.ts"]
   module_src_features_tree_view_adapters_inbound_TreeItem_tsx["src/features/tree-view/adapters/inbound/TreeItem.tsx"]
+  module_src_features_tree_view_adapters_inbound_treeItemRowProps_ts["src/features/tree-view/adapters/inbound/treeItemRowProps.ts"]
   module_src_features_tree_view_adapters_inbound_TreeView_tsx["src/features/tree-view/adapters/inbound/TreeView.tsx"]
   module_src_features_tree_view_adapters_inbound_web_artifact_TreeExpansionIndicator_tsx["src/features/tree-view/adapters/inbound/web-artifact/TreeExpansionIndicator.tsx"]
   module_src_features_tree_view_adapters_inbound_web_artifact_TreeItemRow_tsx["src/features/tree-view/adapters/inbound/web-artifact/TreeItemRow.tsx"]
   module_src_features_tree_view_adapters_inbound_web_artifact_TreeView_tsx["src/features/tree-view/adapters/inbound/web-artifact/TreeView.tsx"]
   module_src_features_tree_view_meta_ts["src/features/tree-view/meta.ts"]
   module_src_features_tree_view_public_ts["src/features/tree-view/public.ts"]
-  module_src_features_tree_view_utils_toggleExpandedIds_ts["src/features/tree-view/utils/toggleExpandedIds.ts"]
   module_src_features_typography_adapters_inbound_Heading_tsx["src/features/typography/adapters/inbound/Heading.tsx"]
   module_src_features_typography_adapters_inbound_Text_tsx["src/features/typography/adapters/inbound/Text.tsx"]
+  module_src_features_typography_constants_styleProps_ts["src/features/typography/constants/styleProps.ts"]
   module_src_features_typography_headingMeta_ts["src/features/typography/headingMeta.ts"]
   module_src_features_typography_public_ts["src/features/typography/public.ts"]
   module_src_features_typography_textMeta_ts["src/features/typography/textMeta.ts"]
@@ -631,7 +639,6 @@ graph LR
   module_src_features_view_transition_utils_useViewTransitionReducedMotion_ts["src/features/view-transition/utils/useViewTransitionReducedMotion.ts"]
   module_src_features_view_transition_viewTransitionMeta_ts["src/features/view-transition/viewTransitionMeta.ts"]
   module_src_index_ts["src/index.ts"]
-  module_src_readerFree_ts["src/readerFree.ts"]
   module_src_types_accordion_ts["src/types/accordion.ts"]
   module_src_types_action_group_ts["src/types/action-group.ts"]
   module_src_types_activity_indicator_ts["src/types/activity-indicator.ts"]
@@ -664,7 +671,6 @@ graph LR
   module_src_types_data_table_ts["src/types/data-table.ts"]
   module_src_types_date_picker_ts["src/types/date-picker.ts"]
   module_src_types_description_list_ts["src/types/description-list.ts"]
-  module_src_types_dialog_ts["src/types/dialog.ts"]
   module_src_types_empty_state_ts["src/types/empty-state.ts"]
   module_src_types_explorer_ts["src/types/explorer.ts"]
   module_src_types_flow_ts["src/types/flow.ts"]
@@ -690,11 +696,13 @@ graph LR
   module_src_types_list_ts["src/types/list.ts"]
   module_src_types_manifest_bottom_sheet_ts["src/types/manifest-bottom-sheet.ts"]
   module_src_types_manifest_list_ts["src/types/manifest-list.ts"]
+  module_src_types_map_ts["src/types/map.ts"]
   module_src_types_master_detail_ts["src/types/master-detail.ts"]
   module_src_types_matrix_grid_ts["src/types/matrix-grid.ts"]
   module_src_types_media_card_ts["src/types/media-card.ts"]
   module_src_types_metric_card_ts["src/types/metric-card.ts"]
   module_src_types_missing_element_ts["src/types/missing-element.ts"]
+  module_src_types_navigator_ts["src/types/navigator.ts"]
   module_src_types_pagination_ts["src/types/pagination.ts"]
   module_src_types_palette_icon_ts["src/types/palette-icon.ts"]
   module_src_types_palette_item_ts["src/types/palette-item.ts"]
@@ -886,9 +894,27 @@ graph LR
   module_src_types_scanner_ts --> export_BarcodeScanResult
   export_BottomSheet["BottomSheet"]
   module_src_features_bottom_sheet_adapters_inbound_BottomSheet_tsx --> export_BottomSheet
+  export_BottomSheetContentMode["BottomSheetContentMode"]
+  module_node_modules__ankhorage_surface_dist_types_bottomSheet_d_ts --> export_BottomSheetContentMode
+  export_BottomSheetController["BottomSheetController"]
+  module_node_modules__ankhorage_surface_dist_types_bottomSheet_d_ts --> export_BottomSheetController
+  export_BottomSheetController -.-> export_BottomSheetPresentOptions
+  export_BottomSheetFlatList["BottomSheetFlatList"]
+  module_node_modules__ankhorage_surface_dist_features_bottom_sheet_BottomSheetFlatList_web_d_ts --> export_BottomSheetFlatList
+  export_BottomSheetPresentOptions["BottomSheetPresentOptions"]
+  module_node_modules__ankhorage_surface_dist_types_bottomSheet_d_ts --> export_BottomSheetPresentOptions
+  export_BottomSheetPresentOptions -.-> export_BottomSheetContentMode
   export_BottomSheetProps["BottomSheetProps"]
   module_src_types_manifest_bottom_sheet_ts --> export_BottomSheetProps
   export_BottomSheetProps -.-> export_ZoraThemeMode
+  export_BottomSheetScrollView["BottomSheetScrollView"]
+  module_node_modules__ankhorage_surface_dist_features_bottom_sheet_BottomSheetScrollView_web_d_ts --> export_BottomSheetScrollView
+  export_BottomSheetSectionList["BottomSheetSectionList"]
+  module_node_modules__ankhorage_surface_dist_features_bottom_sheet_BottomSheetSectionList_web_d_ts --> export_BottomSheetSectionList
+  export_BottomSheetView["BottomSheetView"]
+  module_node_modules__ankhorage_surface_dist_features_bottom_sheet_BottomSheetView_web_d_ts --> export_BottomSheetView
+  export_BottomSheetVirtualizedList["BottomSheetVirtualizedList"]
+  module_node_modules__ankhorage_surface_dist_features_bottom_sheet_BottomSheetVirtualizedList_web_d_ts --> export_BottomSheetVirtualizedList
   export_BreadcrumbItem["BreadcrumbItem"]
   module_src_types_breadcrumbs_ts --> export_BreadcrumbItem
   export_BreadcrumbPressEvent["BreadcrumbPressEvent"]
@@ -917,17 +943,33 @@ graph LR
   module_src_types_button_ts --> export_ButtonProps
   export_Calendar["Calendar"]
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> export_Calendar
+  export_CalendarDateChangeEvent["CalendarDateChangeEvent"]
+  module_src_types_calendar_ts --> export_CalendarDateChangeEvent
   export_CalendarDensity["CalendarDensity"]
   module_src_types_calendar_ts --> export_CalendarDensity
+  export_CalendarEventActivateEvent["CalendarEventActivateEvent"]
+  module_src_types_calendar_ts --> export_CalendarEventActivateEvent
+  export_CalendarManifestProps["CalendarManifestProps"]
+  module_src_types_calendar_ts --> export_CalendarManifestProps
+  export_CalendarManifestProps -.-> export_CalendarDensity
+  export_CalendarManifestProps -.-> export_CalendarView
+  export_CalendarManifestProps -.-> export_CalendarWeekStart
+  export_CalendarManifestProps -.-> export_TemporalEvent
   export_CalendarProps["CalendarProps"]
   module_src_types_calendar_ts --> export_CalendarProps
+  export_CalendarProps -.-> export_CalendarDateChangeEvent
   export_CalendarProps -.-> export_CalendarDensity
+  export_CalendarProps -.-> export_CalendarEventActivateEvent
   export_CalendarProps -.-> export_CalendarView
+  export_CalendarProps -.-> export_CalendarViewChangeEvent
   export_CalendarProps -.-> export_CalendarWeekStart
   export_CalendarProps -.-> export_TemporalEvent
   export_CalendarProps -.-> export_ZoraThemeMode
   export_CalendarView["CalendarView"]
   module_src_types_calendar_ts --> export_CalendarView
+  export_CalendarViewChangeEvent["CalendarViewChangeEvent"]
+  module_src_types_calendar_ts --> export_CalendarViewChangeEvent
+  export_CalendarViewChangeEvent -.-> export_CalendarView
   export_CalendarWeekStart["CalendarWeekStart"]
   module_src_types_calendar_ts --> export_CalendarWeekStart
   export_CameraPermissionStatus["CameraPermissionStatus"]
@@ -1229,11 +1271,6 @@ graph LR
   export_DescriptionListProps -.-> export_DescriptionListItem
   export_DescriptionListProps -.-> export_DescriptionListLayout
   export_DescriptionListProps -.-> export_ZoraThemeMode
-  export_Dialog["Dialog"]
-  module_src_features_dialog_adapters_inbound_Dialog_tsx --> export_Dialog
-  export_DialogProps["DialogProps"]
-  module_src_types_dialog_ts --> export_DialogProps
-  export_DialogProps -.-> export_ZoraThemeMode
   export_Divider["Divider"]
   module_src_features_layout_adapters_inbound_Divider_tsx --> export_Divider
   export_DividerProps["DividerProps"]
@@ -1256,10 +1293,16 @@ graph LR
   export_ExplorerItem -.-> export_ExplorerItemKind
   export_ExplorerItemKind["ExplorerItemKind"]
   module_src_types_explorer_ts --> export_ExplorerItemKind
+  export_ExplorerPageRequestEvent["ExplorerPageRequestEvent"]
+  module_src_types_explorer_ts --> export_ExplorerPageRequestEvent
+  export_ExplorerPermissionStatus["ExplorerPermissionStatus"]
+  module_src_types_explorer_ts --> export_ExplorerPermissionStatus
   export_ExplorerProps["ExplorerProps"]
   module_src_types_explorer_ts --> export_ExplorerProps
   export_ExplorerProps -.-> export_ExplorerActivateEvent
   export_ExplorerProps -.-> export_ExplorerItem
+  export_ExplorerProps -.-> export_ExplorerPageRequestEvent
+  export_ExplorerProps -.-> export_ExplorerPermissionStatus
   export_ExplorerProps -.-> export_ExplorerSelectionChangeEvent
   export_ExplorerProps -.-> export_ExplorerSelectionMode
   export_ExplorerProps -.-> export_ZoraThemeMode
@@ -1361,6 +1404,8 @@ graph LR
   export_GameProps["GameProps"]
   module_src_types_gamePresentation_ts --> export_GameProps
   export_GameProps -.-> export_ZoraThemeMode
+  export_getExplorerNextFocusId["getExplorerNextFocusId"]
+  module_src_features_explorer_application_getExplorerNextFocusId_ts --> export_getExplorerNextFocusId
   export_Gradient["Gradient"]
   module_src_features_gradient_adapters_inbound_Gradient_tsx --> export_Gradient
   export_GradientColor["GradientColor"]
@@ -1443,7 +1488,10 @@ graph LR
   export_GridView -.-> export_GridViewProps
   export_GridViewProps["GridViewProps"]
   module_src_types_grid_view_ts --> export_GridViewProps
+  export_GridViewProps -.-> export_GridWorldLayerContext
   export_GridViewProps -.-> export_ZoraThemeMode
+  export_GridWorldLayerContext["GridWorldLayerContext"]
+  module_src_types_grid_view_ts --> export_GridWorldLayerContext
   export_hasRequiredRule["hasRequiredRule"]
   module_src_features_form_utils_validation_ts --> export_hasRequiredRule
   export_hasRequiredRule -.-> export_ValidationRule
@@ -1558,6 +1606,26 @@ graph LR
   module_src_types_manifest_list_ts --> export_ManifestSectionListProps
   export_ManifestSectionListProps -.-> export_ManifestListSection
   export_ManifestSectionListProps -.-> export_ZoraThemeMode
+  export_Map["Map"]
+  module_src_features_map_adapters_inbound_Map_tsx --> export_Map
+  export_MapCamera["MapCamera"]
+  module_src_types_map_ts --> export_MapCamera
+  export_MapCamera -.-> export_MapCoordinate
+  export_MapCameraChangeEvent["MapCameraChangeEvent"]
+  module_src_types_map_ts --> export_MapCameraChangeEvent
+  export_MapCoordinate["MapCoordinate"]
+  module_src_types_map_ts --> export_MapCoordinate
+  export_MapMarker["MapMarker"]
+  module_src_types_map_ts --> export_MapMarker
+  export_MapMarkerPressEvent["MapMarkerPressEvent"]
+  module_src_types_map_ts --> export_MapMarkerPressEvent
+  export_MapProps["MapProps"]
+  module_src_types_map_ts --> export_MapProps
+  export_MapProps -.-> export_MapCamera
+  export_MapProps -.-> export_MapCameraChangeEvent
+  export_MapProps -.-> export_MapMarker
+  export_MapProps -.-> export_MapMarkerPressEvent
+  export_MapProps -.-> export_ZoraThemeMode
   export_MasterDetail["MasterDetail"]
   module_src_features_master_detail_adapters_inbound_MasterDetail_tsx --> export_MasterDetail
   export_MasterDetailActivePane["MasterDetailActivePane"]
@@ -1615,6 +1683,10 @@ graph LR
   export_MissingElementProps["MissingElementProps"]
   module_src_types_missing_element_ts --> export_MissingElementProps
   export_MissingElementProps -.-> export_ZoraThemeMode
+  export_Modal["Modal"]
+  module_node_modules__ankhorage_surface_dist_features_modal_adapters_inbound_Modal_d_ts --> export_Modal
+  export_ModalProps["ModalProps"]
+  module_node_modules_react_native_types_generated_Libraries_Modal_Modal_d_ts --> export_ModalProps
   export_OAuthProviderButton["OAuthProviderButton"]
   module_src_features_auth_adapters_inbound_OAuthProviderButton_tsx --> export_OAuthProviderButton
   export_OAuthProviderButtonProps["OAuthProviderButtonProps"]
@@ -1748,11 +1820,6 @@ graph LR
   export_PostCardProps -.-> export_PostAuthor
   export_PostCardProps -.-> export_PostCardMedia
   export_PostCardProps -.-> export_ZoraThemeMode
-  export_Pressable["Pressable"]
-  module_src_features_pressable_adapters_inbound_Pressable_tsx --> export_Pressable
-  export_PressableProps["PressableProps"]
-  module_src_types_pressable_ts --> export_PressableProps
-  export_PressableProps -.-> export_ZoraThemeMode
   export_ProductCard["ProductCard"]
   module_src_features_card_adapters_inbound_ProductCard_tsx --> export_ProductCard
   export_ProductCardProps["ProductCardProps"]
@@ -1833,12 +1900,19 @@ graph LR
   module_src_features_grid_rulers_application_resolveGridRulerMarks_ts --> export_resolveGridRulerMarks
   export_resolveGridRulerMarks -.-> export_GridRulerMark
   export_resolveGridRulerMarks -.-> export_GridRulerTickSource
+  export_resolveMatrixGridContentSize["resolveMatrixGridContentSize"]
+  module_src_features_matrix_grid_application_resolveMatrixGridContentSize_ts --> export_resolveMatrixGridContentSize
   export_resolveOAuthProviderIcon["resolveOAuthProviderIcon"]
   module_src_features_auth_utils_oauthProviders_ts --> export_resolveOAuthProviderIcon
   export_resolveOAuthProviderLabel["resolveOAuthProviderLabel"]
   module_src_features_auth_utils_oauthProviders_ts --> export_resolveOAuthProviderLabel
   export_resolveReaderProgress["resolveReaderProgress"]
   module_src_features_reader_utils_resolveReaderProgress_ts --> export_resolveReaderProgress
+  export_resolveSelectionEventIntent["resolveSelectionEventIntent"]
+  module_src_features_selection_application_resolveSelectionEventIntent_ts --> export_resolveSelectionEventIntent
+  export_resolveSelectionEventIntent -.-> export_SelectionIntent
+  export_resolveTimeGridNextFocusId["resolveTimeGridNextFocusId"]
+  module_src_features_time_grid_application_resolveTimeGridNextFocusId_ts --> export_resolveTimeGridNextFocusId
   export_resolveTimeGridVisibleIntervals["resolveTimeGridVisibleIntervals"]
   module_src_features_time_grid_application_resolveTimeGridVisibleIntervals_ts --> export_resolveTimeGridVisibleIntervals
   export_RichText["RichText"]
@@ -1866,6 +1940,8 @@ graph LR
   export_ScreenSectionProps["ScreenSectionProps"]
   module_src_types_section_ts --> export_ScreenSectionProps
   export_ScreenSectionProps -.-> export_ZoraThemeMode
+  export_ScrollGestureLock["ScrollGestureLock"]
+  module_src_types_layout_ts --> export_ScrollGestureLock
   export_ScrollView["ScrollView"]
   module_src_features_layout_adapters_inbound_ScrollView_tsx --> export_ScrollView
   export_ScrollViewProps["ScrollViewProps"]
@@ -2177,6 +2253,7 @@ graph LR
   module_src_types_time_grid_ts --> export_TimeGridLane
   export_TimeGridProps["TimeGridProps"]
   module_src_types_time_grid_ts --> export_TimeGridProps
+  export_TimeGridProps -.-> export_GridWorldLayerContext
   export_TimeGridProps -.-> export_TimeGridInterval
   export_TimeGridProps -.-> export_TimeGridLane
   export_TimeGridProps -.-> export_ZoraThemeMode
@@ -2265,6 +2342,9 @@ graph LR
   module_src_types_upload_ts --> export_UploadProgressContext
   export_UploadType["UploadType"]
   module_src_types_upload_ts --> export_UploadType
+  export_useBottomSheet["useBottomSheet"]
+  module_node_modules__ankhorage_surface_dist_features_bottom_sheet_useBottomSheet_d_ts --> export_useBottomSheet
+  export_useBottomSheet -.-> export_BottomSheetController
   export_useFormController["useFormController"]
   module_src_features_form_useFormController_ts --> export_useFormController
   export_useFormController -.-> export_UseFormControllerOptions
@@ -2277,6 +2357,9 @@ graph LR
   module_src_types_form_ts --> export_UseFormControllerResult
   export_UseFormControllerResult -.-> export_FormValidationResult
   export_UseFormControllerResult -.-> export_FormValues
+  export_useScrollGestureLock["useScrollGestureLock"]
+  module_src_features_layout_adapters_inbound_useScrollGestureLock_ts --> export_useScrollGestureLock
+  export_useScrollGestureLock -.-> export_ScrollGestureLock
   export_useSelection["useSelection"]
   module_src_features_selection_adapters_inbound_SelectionProvider_tsx --> export_useSelection
   export_useSelection -.-> export_UseSelectionResult
@@ -2343,8 +2426,6 @@ graph LR
   export_ViewTransitionProps -.-> export_ViewTransitionEvent
   export_withZoraThemeScope["withZoraThemeScope"]
   module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx --> export_withZoraThemeScope
-  export_ZORA_BASE_COMPONENT_REGISTRY["ZORA_BASE_COMPONENT_REGISTRY"]
-  module_src_features_registry_ZORA_BASE_COMPONENT_REGISTRY_ts --> export_ZORA_BASE_COMPONENT_REGISTRY
   export_ZORA_BINDABLE_COMPONENT_META["ZORA_BINDABLE_COMPONENT_META"]
   module_src_features_registry_bindableComponentMeta_ts --> export_ZORA_BINDABLE_COMPONENT_META
   export_ZORA_COLORS["ZORA_COLORS"]
@@ -2435,6 +2516,11 @@ graph LR
   module_src_features_theme_zoraDefaultTheme_ts --> export_zoraDefaultTheme
   export_ZoraEmphasis["ZoraEmphasis"]
   module_src_types_theme_ts --> export_ZoraEmphasis
+  export_ZoraNavigator["ZoraNavigator"]
+  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx --> export_ZoraNavigator
+  export_ZoraNavigatorProps["ZoraNavigatorProps"]
+  module_src_types_navigator_ts --> export_ZoraNavigatorProps
+  export_ZoraNavigatorProps -.-> export_SurfaceImageSource
   export_ZoraPaletteColor["ZoraPaletteColor"]
   module_src_types_theme_ts --> export_ZoraPaletteColor
   export_ZoraProvider["ZoraProvider"]

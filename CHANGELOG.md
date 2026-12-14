@@ -1,5 +1,25 @@
 # Changelog
 
+## 32.0.0
+
+### Major Changes
+
+- 66bbdbc: Expose canonical component and selected-registry entrypoints, and remove the Reader-free public architecture.
+- ea67651: Keep GraphView browser-only through the `@ankhorage/zora/web` entrypoints and remove its universal package subpath.
+- 15501ca: Replace Dialog with the React Native-semantic Modal adapter and remove Dialog from public APIs.
+
+### Minor Changes
+
+- 2e1e0f2: Add delegated safe-area controls to View and Screen.
+- f2db07f: Add a metadata-backed `Map` element that composes the released `@ankhorage/maps` public API with serializable camera, marker and selected-marker props and a `map.markerPress` event.
+- 42cb013: Add the published ZoraNavigator headless tabs presentation for Navigator-owned routes and sidebar collapse state.
+
+### Patch Changes
+
+- 3ca4930: Compile the native and web targets from their managed source compiler configuration.
+- 3c8c8a2: Update dependencies: `@ankhorage/surface`.
+- b46b72d: Update dependencies: `@ankhorage/utility`.
+
 ## 31.2.1
 
 ### Patch Changes

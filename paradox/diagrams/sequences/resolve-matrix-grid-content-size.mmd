@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_getMatrixCellPlacement as getMatrixCellPlacement
+  participant participant_getVisibleMatrixCells as getVisibleMatrixCells
+  participant participant_resolveMatrixGridContentSize as resolveMatrixGridContentSize
+  participant_resolveMatrixGridContentSize->>participant_getVisibleMatrixCells: getVisibleMatrixCells()
+  participant_getVisibleMatrixCells-->>participant_resolveMatrixGridContentSize: return
+  participant_resolveMatrixGridContentSize->>participant_getMatrixCellPlacement: getMatrixCellPlacement()
+  participant_getMatrixCellPlacement-->>participant_resolveMatrixGridContentSize: return

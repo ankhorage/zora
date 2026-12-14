@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_getExplorerNextFocusId as getExplorerNextFocusId
+  participant participant_resolveFocusDelta as resolveFocusDelta
+  participant_getExplorerNextFocusId->>participant_resolveFocusDelta: resolveFocusDelta()
+  participant_resolveFocusDelta-->>participant_getExplorerNextFocusId: return
