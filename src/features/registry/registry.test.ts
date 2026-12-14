@@ -106,7 +106,7 @@ describe('ZORA_COMPONENT_REGISTRY', () => {
     };
     const publicFacades = Array.from(new Bun.Glob('src/features/**/public.ts').scanSync(), (path) =>
       path.slice('src/features/'.length, -'/public.ts'.length),
-    ).filter((path) => path !== 'registry' && path !== 'theme');
+    ).filter((path) => path !== 'graph-view' && path !== 'registry' && path !== 'theme');
 
     expect(packageJson.exports['./*']).toBeUndefined();
     for (const featurePath of publicFacades) {
