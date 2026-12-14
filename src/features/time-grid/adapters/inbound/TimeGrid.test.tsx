@@ -65,12 +65,12 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
             { extent: 10, id: 'drums', laneId: 'drums', start: 0 },
             { extent: 10, id: 'strings', laneId: 'strings', start: 0 },
           ]}
+          laneLabelWidth={40}
           lanes={[
             { height: 20, id: 'drums' },
             { height: 40, id: 'bass' },
             { height: 30, id: 'strings' },
           ]}
-          laneLabelWidth={40}
           overscanPixels={0}
           renderInterval={(interval, selected) => (
             <span data-selected={selected}>{interval.id}</span>
@@ -134,12 +134,12 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
             { extent: 10, id: 'drums', laneId: 'drums', start: 0 },
             { extent: 10, id: 'strings', laneId: 'strings', start: 0 },
           ]}
+          laneLabelWidth={40}
           lanes={[
             { height: 20, id: 'drums' },
             { height: 40, id: 'bass' },
             { height: 30, id: 'strings' },
           ]}
-          laneLabelWidth={40}
           overscanPixels={0}
           renderInterval={(interval, selected) => (
             <span data-selected={selected}>{interval.id}</span>
