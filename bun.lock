@@ -15,7 +15,7 @@
         "@ankhorage/navigator": "3.10.0",
         "@ankhorage/reader": "^0.1.5",
         "@ankhorage/runtime": "^6.0.0",
-        "@ankhorage/surface": "^12.1.0",
+        "@ankhorage/surface": "^12.1.1",
         "@ankhorage/utility": "^1.14.0",
         "expo-asset": "~57.0.21 || ~58.0.21",
         "expo-audio": "~57.0.5 || ~58.0.12",
