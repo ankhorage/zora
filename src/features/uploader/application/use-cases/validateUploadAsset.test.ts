@@ -3,11 +3,11 @@ import { describe, expect, test } from 'bun:test';
 import { validateUploadAsset } from './validateUploadAsset';
 
 const IMAGE_ASSET = {
-  kind: 'local',
-  uri: 'file://photo.png',
-  fileName: 'photo.png',
   contentType: 'image/png',
+  fileName: 'photo.png',
+  kind: 'local',
   sizeBytes: 2_000,
+  uri: 'file://photo.png',
 } as const;
 
 describe('validateUploadAsset', () => {

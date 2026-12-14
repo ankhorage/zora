@@ -6,6 +6,8 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { Text } from '../../../typography/public';
 import { partitionListSections } from '../../application/use-cases/partitionListSections';
 import { LIST_VIRTUALIZATION_DEFAULTS } from '../../constants/virtualization';
+import { getListItemKey } from '../../utils/getListItemKey';
+
 import { createNativeListChromeProps } from './createNativeListChromeProps';
 import { useListVisibility } from './useListVisibility';
 
@@ -42,23 +44,21 @@ function SectionListInner({
   const onViewableItemsChanged = useListVisibility(onVisibleItemsChange, passive);
   return (
     <NativeSectionList
-      sections={grouped}
+      horizontal={horizontal}
+      initialNumToRender={initialNumToRender}
+      keyExtractor={getListItemKey}
+      maxToRenderPerBatch={maxToRenderPerBatch}
+      refreshing={refreshing}
       renderItem={({ item }) => <>{item}</>}
-      keyExtractor={(item, index) =>
-        React.isValidElement(item) && item.key !== null ? String(item.key) : String(index)
-      }
       renderSectionHeader={({ section }) =>
         section.title ? <Text weight="semiBold">{section.title}</Text> : null
       }
-      horizontal={horizontal}
-      refreshing={refreshing}
-      onRefresh={passive ? undefined : onRefresh}
+      sections={grouped}
+      stickySectionHeadersEnabled={!horizontal && stickySectionHeadersEnabled}
+      windowSize={windowSize}
       onEndReached={passive ? undefined : onEndReached}
       onEndReachedThreshold={onEndReachedThreshold}
-      initialNumToRender={initialNumToRender}
-      maxToRenderPerBatch={maxToRenderPerBatch}
-      windowSize={windowSize}
-      stickySectionHeadersEnabled={!horizontal && stickySectionHeadersEnabled}
+      onRefresh={passive ? undefined : onRefresh}
       onViewableItemsChanged={onViewableItemsChanged}
       {...createNativeListChromeProps({
         horizontal,

@@ -9,24 +9,24 @@ export const progressMeta = {
   blueprint: {
     label: 'Progress',
     defaultProps: {
-      value: 50,
-      max: 100,
       color: 'primary',
+      max: 100,
       size: 'm',
+      value: 50,
     },
   },
   props: {
     value: {
-      type: 'number',
       category: 'State',
-      label: 'Value',
       default: 50,
+      label: 'Value',
+      type: 'number',
     },
     max: {
-      type: 'number',
       category: 'State',
-      label: 'Max',
       default: 100,
+      label: 'Max',
+      type: 'number',
     },
     color: {
       type: 'enum',
@@ -56,16 +56,16 @@ export const progressRingMeta = {
   blueprint: {
     label: 'Progress ring',
     defaultProps: {
-      value: 68,
-      max: 100,
-      color: 'primary',
-      trackColor: 'neutral',
-      size: 120,
-      thickness: 10,
-      centerValue: '68%',
-      centerLabel: 'Complete',
       accessibilityLabel: 'Progress',
       accessibilityValueText: '68% complete',
+      centerLabel: 'Complete',
+      centerValue: '68%',
+      color: 'primary',
+      max: 100,
+      size: 120,
+      thickness: 10,
+      trackColor: 'neutral',
+      value: 68,
     },
   },
   props: {

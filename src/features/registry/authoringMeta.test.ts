@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { INVERTED_POLARITY_PROP } from '../../constants/authoring';
+
 import { ZORA_COMPONENT_META, type ZoraComponentPropAuthoring } from '.';
 
 const componentMetaByName = new Map(Object.entries(ZORA_COMPONENT_META));
@@ -10,8 +11,8 @@ describe('ZORA component prop authoring authority', () => {
     const values: readonly ZoraComponentPropAuthoring[] = [
       { authority: 'instance' },
       { authority: 'theme', scope: 'global' },
-      { authority: 'theme', scope: 'component', allowInstanceOverride: true },
-      { authority: 'theme', scope: 'pattern', allowInstanceOverride: true },
+      { allowInstanceOverride: true, authority: 'theme', scope: 'component' },
+      { allowInstanceOverride: true, authority: 'theme', scope: 'pattern' },
     ];
     expect(values).toHaveLength(4);
   });

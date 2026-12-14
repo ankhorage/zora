@@ -1,8 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { SEMVER_PATTERNS } from '@ankhorage/utility/semver';
 import { describe, expect, test } from 'bun:test';
+
+import { SEMVER_PATTERNS } from '@ankhorage/utility/semver';
 
 const ROOT = process.cwd();
 const EXPO_EXAMPLE_DIRS = [
@@ -36,7 +37,6 @@ const EXPO_58_GRID_WORKSPACES_CONTRACT = {
 } as const;
 // Mirrors EXPO_PLATFORM from the published @ankhorage/expo-runtime@9.0.5 (Expo SDK 58).
 const EXPO_58_SCAFFOLD_CONTRACT = {
-  navigator: '^3.9.12',
   expo: '58.1.3',
   expoAsset: '~58.0.21',
   expoAudio: '~58.0.12',
@@ -48,6 +48,7 @@ const EXPO_58_SCAFFOLD_CONTRACT = {
   expoRouter: '~58.1.0',
   expoStatusBar: '~58.0.6',
   expoVideo: '~58.0.14',
+  navigator: '^3.9.12',
   react: '19.3.0',
   reactNative: '0.88.2',
   reactNativeGestureHandler: '~3.3.0',
@@ -55,11 +56,11 @@ const EXPO_58_SCAFFOLD_CONTRACT = {
   reactNativeSafeArea: '~5.11.1',
   reactNativeScreens: '~4.31.0',
   reactNativeSvg: '~15.16.2',
-  reactNativeWorklets: '0.13.0',
-  reactNativeWeb: '~0.21.4',
   reactNativeVectorIcons: '^13.1.4',
-  typesReact: '~19.3.3',
+  reactNativeWeb: '~0.21.4',
+  reactNativeWorklets: '0.13.0',
   typescript: '~6.0.3',
+  typesReact: '~19.3.3',
 } as const;
 // Native modules ZORA accepts at Expo 57 or 58; active examples pin the Expo 58 platform version.
 const EXPO_58_NATIVE_MODULES = {

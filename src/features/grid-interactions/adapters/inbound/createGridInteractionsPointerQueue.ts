@@ -62,8 +62,8 @@ export function createGridInteractionsPointerQueue() {
 
 interface GridInteractionPointerWork {
   readonly generation: number;
-  readonly handleOrigin: (origin: GridInteractionSurfaceOrigin) => void;
   readonly surface: GridInteractionSurface;
+  readonly handleOrigin: (origin: GridInteractionSurfaceOrigin) => void;
 }
 
 interface GridInteractionSurface {

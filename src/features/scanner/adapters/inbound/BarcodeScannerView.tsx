@@ -7,6 +7,7 @@ import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
+
 import { CameraPermissionView } from './CameraPermissionView';
 import { ScanOverlay } from './ScanOverlay';
 
@@ -41,13 +42,13 @@ function BarcodeScannerViewInner({
     return (
       <CameraPermissionView
         deniedLabel={deniedPermissionLabel}
+        interactionPolicy={interactionPolicy}
         manualEntryLabel={manualEntryLabel}
-        onManualEntry={onManualEntry}
-        onRequestPermission={onRequestPermission}
         requestLabel={requestPermissionLabel}
         status={permissionStatus}
         testID={testID}
-        interactionPolicy={interactionPolicy}
+        onManualEntry={onManualEntry}
+        onRequestPermission={onRequestPermission}
       />
     );
   }

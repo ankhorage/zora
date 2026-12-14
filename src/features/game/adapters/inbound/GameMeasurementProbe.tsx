@@ -4,6 +4,7 @@ import type { GameMeasurementProbeProps } from '../../../../types/gamePresentati
 import type { GameRuntimeContextValue } from '../../../../types/gameRuntime';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { GameRuntimeContext } from '../../composition/GameRuntimeContext';
+
 import { createGameMeasurementEvent } from './createGameMeasurementEvent';
 
 /*** Measure two registered game entities and dispatch only their raw rendered geometry. */
@@ -59,10 +60,10 @@ function GameMeasurementProbeInner({
 
 interface DispatchGameMeasurementInput {
   readonly dispatch: GameRuntimeContextValue['dispatch'];
+  readonly eventType: string;
   readonly measure: GameRuntimeContextValue['measure'];
   readonly sourceId: string;
   readonly targetId: string;
-  readonly eventType: string;
   readonly entityId?: string;
 }
 

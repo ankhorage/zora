@@ -5,8 +5,8 @@ import type { ZoraBaseProps } from './base';
 export interface BreadcrumbItem {
   id: string;
   label: string;
-  icon?: ButtonIconSpec;
   disabled?: boolean;
+  icon?: ButtonIconSpec;
 }
 
 export interface BreadcrumbPressEvent {
@@ -15,10 +15,10 @@ export interface BreadcrumbPressEvent {
 
 export interface BreadcrumbsProps extends ZoraBaseProps {
   items: readonly BreadcrumbItem[];
-  separator?: string;
-  maxItems?: number;
   compact?: boolean;
   disabled?: boolean;
-  onItemPress?: (event: BreadcrumbPressEvent) => void;
+  maxItems?: number;
+  separator?: string;
   testID?: string;
+  onItemPress?: (event: BreadcrumbPressEvent) => void;
 }

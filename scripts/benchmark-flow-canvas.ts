@@ -1,9 +1,16 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { existsSync } from 'node:fs';
 
 import { assert } from './utils/assert';
+import { buildBrowserFixtureAsync } from './utils/buildBrowserFixture';
+import { createReactNativeWebBunPlugin } from './utils/createReactNativeWebBunPlugin';
+import {
+  allocateChromeDebugPortAsync,
+  ChromeDevToolsProtocol,
+  createChromeDevToolsProtocolAsync,
+} from './utils/chromeDevToolsProtocol';
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
 
 type Sample = Readonly<{
   heapBytes?: number;
@@ -44,11 +51,7 @@ const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-flow-benchmark-'));
 const artifactDirectory =
   process.env.FLOW_BENCHMARK_ARTIFACT_DIR ?? join(temporaryRoot, 'artifacts');
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+const chromiumCommand = resolveChromeCommand();
 const reactNativeWebEntry = Bun.resolveSync('react-native-web', repositoryRoot);
 const reactNativeSvgWebEntry = Bun.resolveSync(
   'react-native-svg/lib/module/index.js',
@@ -57,31 +60,12 @@ const reactNativeSvgWebEntry = Bun.resolveSync(
 
 /** Measure mount, pan, zoom, node movement, and connection layout work on public FlowCanvas graphs. */
 async function benchmarkFlowCanvasAsync() {
-  const build = await Bun.build({
-    entrypoints: [join(repositoryRoot, 'test-fixtures', 'flowCanvasBenchmark.tsx')],
-    format: 'esm',
-    naming: 'benchmark.js',
-    outdir: temporaryRoot,
-    plugins: [
-      {
-        name: 'react-native-web',
-        setup(build) {
-          build.onResolve({ filter: /^react-native$/ }, () => ({ path: reactNativeWebEntry }));
-          build.onResolve({ filter: /^react-native-svg$/ }, () => ({
-            path: reactNativeSvgWebEntry,
-          }));
-          build.onResolve({ filter: /^\.\// }, (args) => {
-            const webPath = resolve(args.resolveDir, `${args.path}.web.js`);
-            return args.resolveDir.includes('react-native-svg/lib/module') && existsSync(webPath)
-              ? { path: webPath }
-              : undefined;
-          });
-        },
-      },
-    ],
-    target: 'browser',
-  });
-  assert(build.success, build.logs.map(({ message }) => message).join('\n'));
+  await buildBrowserFixtureAsync(
+    join(repositoryRoot, 'test-fixtures', 'flowCanvasBenchmark.tsx'),
+    temporaryRoot,
+    'benchmark.js',
+    [createReactNativeWebBunPlugin(reactNativeWebEntry, reactNativeSvgWebEntry)],
+  );
   const server = Bun.serve({
     port: 0,
     fetch: (request) =>
@@ -179,44 +163,21 @@ function percentile(values: readonly number[], percentile: number): number {
 }
 
 /** Drive Chromium through CDP so timing covers actual browser rendering and input dispatch. */
-class BenchmarkBrowser {
-  private nextId = 1;
-  private readonly pending = new Map<
-    number,
-    { reject(reason: unknown): void; resolve(value: unknown): void }
-  >();
-  private constructor(
-    private readonly process: ReturnType<typeof Bun.spawn>,
-    private readonly socket: WebSocket,
-  ) {
-    socket.onmessage = (event) => this.onMessage(event.data);
+class BenchmarkBrowser extends ChromeDevToolsProtocol {
+  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
+    super(process, socket);
   }
   static async createAsync() {
-    const port = await freePortAsync();
-    const process = Bun.spawn([
-      chromiumCommand,
-      '--headless=new',
-      '--remote-debugging-address=127.0.0.1',
-      `--remote-debugging-port=${port}`,
-      `--user-data-dir=${join(temporaryRoot, 'chrome')}`,
-      'about:blank',
-    ]);
-    await waitForAsync(`http://127.0.0.1:${port}/json/version`);
-    const target = (await (
-      await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })
-    ).json()) as { webSocketDebuggerUrl: string };
-    const socket = new WebSocket(target.webSocketDebuggerUrl);
-    await new Promise<void>((resolve, reject) => {
-      socket.onopen = () => resolve();
-      socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
-    });
-    const browser = new BenchmarkBrowser(process, socket);
-    await Promise.all(
-      ['Page.enable', 'Performance.enable', 'Runtime.enable'].map((method) =>
-        browser.sendAsync(method),
-      ),
+    const debugPort = await allocateChromeDebugPortAsync();
+    return createChromeDevToolsProtocolAsync(
+      {
+        chromeCommand: chromiumCommand,
+        debugPort,
+        enabledMethods: ['Page.enable', 'Performance.enable', 'Runtime.enable'],
+        userDataDirectory: join(temporaryRoot, 'chrome'),
+      },
+      (process, socket) => new BenchmarkBrowser(process, socket),
     );
-    return browser;
   }
   async sampleAsync(url: string): Promise<Sample> {
     const renderStart = performance.now();
@@ -331,18 +292,6 @@ class BenchmarkBrowser {
   private async readPointerEventsAsync(): Promise<readonly string[]> {
     return this.evaluateAsync<readonly string[]>('window.flowBenchmarkEvents ?? []');
   }
-  close() {
-    this.socket.close();
-    this.process.kill();
-  }
-  private async evaluateAsync<T>(expression: string): Promise<T> {
-    const result = (await this.sendAsync('Runtime.evaluate', {
-      awaitPromise: true,
-      expression,
-      returnByValue: true,
-    })) as { result: { value: T } };
-    return result.result.value;
-  }
   private async readStateAsync(): Promise<BenchmarkState> {
     return this.evaluateAsync<BenchmarkState>('window.flowBenchmark?.read()');
   }
@@ -368,10 +317,7 @@ class BenchmarkBrowser {
   private async clickAsync(
     rect: Readonly<{ height: number; width: number; x: number; y: number }>,
   ) {
-    const x = rect.x + rect.width / 2;
-    const y = rect.y + rect.height / 2;
-    await this.mouseAsync(x, y, 'mousePressed');
-    await this.mouseAsync(x, y, 'mouseReleased');
+    await this.clickAtAsync(rect.x + rect.width / 2, rect.y + rect.height / 2);
   }
   private async dragAsync(
     rect: Readonly<{ height: number; width: number; x: number; y: number }>,
@@ -380,59 +326,6 @@ class BenchmarkBrowser {
   ) {
     await this.dragFromAsync(rect.x + rect.width / 2, rect.y + rect.height / 2, deltaX, deltaY);
   }
-  private async dragFromAsync(x: number, y: number, deltaX: number, deltaY: number) {
-    await this.mouseAsync(x, y, 'mousePressed');
-    await this.mouseAsync(x + deltaX / 2, y + deltaY / 2, 'mouseMoved');
-    await this.mouseAsync(x + deltaX, y + deltaY, 'mouseMoved');
-    await this.mouseAsync(x + deltaX, y + deltaY, 'mouseReleased');
-  }
-  private async mouseAsync(
-    x: number,
-    y: number,
-    type: 'mousePressed' | 'mouseMoved' | 'mouseReleased',
-  ) {
-    await this.sendAsync('Input.dispatchMouseEvent', {
-      button: type === 'mouseMoved' ? 'none' : 'left',
-      buttons: type === 'mouseReleased' ? 0 : 1,
-      clickCount: type === 'mouseMoved' ? 0 : 1,
-      type,
-      x,
-      y,
-    });
-  }
-  private sendAsync(method: string, params: Record<string, unknown> = {}): Promise<unknown> {
-    const id = this.nextId++;
-    this.socket.send(JSON.stringify({ id, method, params }));
-    return new Promise((resolve, reject) => this.pending.set(id, { reject, resolve }));
-  }
-  private onMessage(data: unknown) {
-    const message = JSON.parse(String(data)) as { id?: number; error?: unknown; result?: unknown };
-    if (message.id === undefined) return;
-    const pending = this.pending.get(message.id);
-    if (!pending) return;
-    this.pending.delete(message.id);
-    if (message.error) pending.reject(message.error);
-    else pending.resolve(message.result);
-  }
-}
-
-/** Allocate an ephemeral loopback debugging port. */
-async function freePortAsync() {
-  const server = Bun.serve({ port: 0, fetch: () => new Response('') });
-  const port = server.port;
-  server.stop();
-  return port;
-}
-/** Wait for an HTTP endpoint to become ready. */
-async function waitForAsync(url: string) {
-  const deadline = Date.now() + 60_000;
-  while (Date.now() < deadline) {
-    try {
-      if ((await fetch(url)).ok) return;
-    } catch {}
-    await Bun.sleep(100);
-  }
-  throw new Error(`Timed out waiting for ${url}.`);
 }
 
 await benchmarkFlowCanvasAsync();

@@ -38,15 +38,15 @@ export function TimePickerContent({
               formatTime={formatTime}
               interactionPolicy={interactionPolicy}
               key={option}
-              onSelect={onSelect}
               option={option}
               selected={option === value}
               testID={testID}
+              onSelect={onSelect}
             />
           ))}
         </View>
       </ScrollView>
-      <Button fullWidth interactionPolicy={interactionPolicy} onPress={onDismiss} variant="ghost">
+      <Button fullWidth interactionPolicy={interactionPolicy} variant="ghost" onPress={onDismiss}>
         Cancel
       </Button>
     </View>
@@ -78,18 +78,18 @@ function TimePickerOption({
   selected,
   testID,
 }: Pick<TimePickerContentProps, 'formatTime' | 'interactionPolicy' | 'testID'> & {
-  onSelect: (value: string) => void;
   option: string;
   selected: boolean;
+  onSelect: (value: string) => void;
 }) {
   return (
     <Button
-      accessibilityState={{ selected }}
       fullWidth
+      accessibilityState={{ selected }}
       interactionPolicy={interactionPolicy}
-      onPress={() => onSelect(option)}
       testID={testID ? `${testID}-option-${option}` : undefined}
       variant={selected ? 'soft' : 'ghost'}
+      onPress={() => onSelect(option)}
     >
       {formatTime ? formatTime(option) : option}
     </Button>

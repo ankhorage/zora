@@ -1,7 +1,9 @@
-import type { Graph } from '@ankhorage/graph';
 import { expect, test } from 'bun:test';
 
+import type { Graph } from '@ankhorage/graph';
+
 import type { GraphViewInput, GraphViewProps } from '../../../../../types/graph-view';
+
 import { projectCanonicalGraph, resolveGraphViewProps } from './resolveGraphViewProps';
 
 test('projects numeric IDs, native labels and relationship types without changing canonical payloads', () => {

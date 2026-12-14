@@ -10,6 +10,6 @@ export const tabPanelMeta = {
   description: 'Content panel associated with one Tab value.',
   props: {
     ...LAYOUT_PROPS,
-    value: { type: 'string', category: 'State', label: 'Value' },
+    value: { category: 'State', label: 'Value', type: 'string' },
   },
 } as const satisfies ZoraComponentMeta;

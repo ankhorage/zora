@@ -1,15 +1,15 @@
 import type { GameEntityEasing, GameEntityMotionProps } from '../../../types/gamePresentation';
 
 export interface GameEntityMotionPlan {
-  readonly transitionDurationMs: number;
-  readonly transitionEasing: GameEntityEasing;
-  readonly motionDurationMs: number;
+  readonly motionAlternate: boolean;
   readonly motionDelayMs: number;
+  readonly motionDurationMs: number;
   readonly motionEasing: GameEntityEasing;
   readonly motionEnabled: boolean;
-  readonly motionRepeat: boolean;
-  readonly motionAlternate: boolean;
   readonly motionPaused: boolean;
+  readonly motionRepeat: boolean;
+  readonly transitionDurationMs: number;
+  readonly transitionEasing: GameEntityEasing;
 }
 
 /*** Normalize serializable GameEntity motion props against the current reduced-motion preference. */

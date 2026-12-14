@@ -1,20 +1,7 @@
 {
   "name": "@ankhorage/zora",
-  "type": "module",
   "version": "31.2.1",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
-  "homepage": "https://github.com/ankhorage/zora#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/zora/issues"
-  },
-  "license": "MIT",
-  "main": "./dist/index.js",
-  "sideEffects": false,
-  "types": "./dist/index.d.ts",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/zora.git"
-  },
   "keywords": [
     "ankhorage",
     "components",
@@ -25,64 +12,23 @@
     "surface",
     "ui-kit"
   ],
-  "peerDependencies": {
-    "@react-native-vector-icons/fontawesome": "^13.1.3 || ^14.0.0",
-    "@react-native-vector-icons/fontawesome5": "^13.1.3 || ^14.0.0",
-    "@react-native-vector-icons/fontawesome6": "^13.1.4 || ^14.0.0",
-    "@react-native-vector-icons/ionicons": "^13.1.3 || ^14.0.0",
-    "@react-native-vector-icons/material-design-icons": "^13.1.3 || ^14.0.0",
-    "expo": "^58.1.2",
-    "react": "19.3",
-    "react-native": "0.86.x || 0.88.x",
-    "react-native-gesture-handler": "~2.32.0 || ~3.3.0 || ~3.5.0",
-    "react-native-reanimated": "4.5.1 || 4.7.1 || 4.8",
-    "react-native-safe-area-context": "~5.7.0 || ~5.11.0",
-    "react-native-svg": "15.15.4 || 15.16.0 || 15.16.1 || 15.16.2",
-    "react-native-web": "~0.21.3",
-    "react-native-worklets": "0.10.1 || 0.13.0 || 0.14"
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/zora#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/zora.git"
   },
-  "dependencies": {
-    "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/color-theory": "^0.4.0",
-    "@ankhorage/contracts": "^28.7.1",
-    "@ankhorage/game": "^0.1.4",
-    "@ankhorage/graph": "^0.5.0",
-    "@ankhorage/grid-view": "^0.5.0",
-    "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^6.0.0",
-    "@ankhorage/surface": "^12.1.0",
-    "@ankhorage/utility": "^1.12.0",
-    "expo-asset": "~57.0.21 || ~58.0.21",
-    "expo-audio": "~57.0.5 || ~58.0.12",
-    "expo-document-picker": "~57.0.3 || ~58.0.5",
-    "expo-image-picker": "~57.0.20 || ~58.0.10",
-    "expo-video": "~57.0.5 || ~58.0.14",
-    "react-native-enriched-html": "1.3.0",
-    "xss": "^1.0.17"
+  "bugs": {
+    "url": "https://github.com/ankhorage/zora/issues"
   },
-  "files": [
-    "dist",
-    "web-dist",
-    "src",
-    "package.json",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE"
-  ],
-  "imports": {
-    "#zora/theme/*": {
-      "types": "./dist/features/theme/*.d.ts",
-      "react-native": "./src/features/theme/*.ts",
-      "browser": "./src/features/theme/*.ts",
-      "import": "./dist/features/theme/*.js",
-      "default": "./dist/features/theme/*.js"
-    },
-    "#zora/types/*": {
-      "types": "./dist/types/*.d.ts",
-      "import": "./dist/types/*.js",
-      "default": "./dist/types/*.js"
-    }
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
   },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "react-native": "./src/index.ts",
@@ -727,66 +673,29 @@
     },
     "./package.json": "./package.json"
   },
-  "publishConfig": {
-    "access": "public"
+  "imports": {
+    "#zora/theme/*": {
+      "types": "./dist/features/theme/*.d.ts",
+      "react-native": "./src/features/theme/*.ts",
+      "browser": "./src/features/theme/*.ts",
+      "import": "./dist/features/theme/*.js",
+      "default": "./dist/features/theme/*.js"
+    },
+    "#zora/types/*": {
+      "types": "./dist/types/*.d.ts",
+      "import": "./dist/types/*.js",
+      "default": "./dist/types/*.js"
+    }
   },
-  "scripts": {
-    "build": "rm -rf dist web-dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun scripts/build-capabilities.ts && bun scripts/build-web-components.ts && bun scripts/normalize-node-esm-imports.ts",
-    "docs": "paradox",
-    "test": "bun run build && bun test src examples/grid-workspaces/time examples/grid-workspaces/plugins --isolate",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "knip:check": "ankhorage-knip",
-    "examples:validate": "bun scripts/validate-example-projects.ts",
-    "expo:candidate": "bun scripts/validate-expo-candidate.ts",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "prepack": "bun run build",
-    "test:packed-web-consumer": "bun scripts/verify-packed-web-consumer.ts",
-    "test:packed-next-web-consumer": "bun scripts/verify-packed-next-web-consumer.ts",
-    "test:packed-theme-consumer": "bun scripts/verify-packed-theme-consumer.ts",
-    "test:packed-authoring-consumer": "bun scripts/verify-packed-web-consumer.ts --authoring",
-    "test:checkbox:chromium": "bun scripts/test-packed-checkbox-chromium.ts",
-    "test:chess:chromium": "bun scripts/test-chess-chromium.ts",
-    "test:flow-canvas:chromium": "bun scripts/test-flow-canvas-chromium.ts",
-    "test:flow-canvas:native": "bun scripts/test-packed-flow-canvas-native.ts",
-    "benchmark:flow-canvas": "bun scripts/benchmark-flow-canvas.ts",
-    "test:graph-view:chromium": "bun scripts/test-graph-view-chromium.ts",
-    "test:color-picker:chromium": "bun scripts/test-packed-color-picker-chromium.ts",
-    "version-packages": "ankhorage-changeset version"
-  },
-  "devDependencies": {
-    "@ankhorage/devtools": "^2.18.4",
-    "@ankhorage/paradox": "^0.7.7",
-    "@react-native-vector-icons/fontawesome": "^14.0.0",
-    "@react-native-vector-icons/fontawesome5": "^14.0.0",
-    "@react-native-vector-icons/fontawesome6": "^14.0.0",
-    "@react-native-vector-icons/ionicons": "^14.0.0",
-    "@react-native-vector-icons/material-design-icons": "^14.0.0",
-    "@types/bun": "^1.4.5",
-    "@types/culori": "^4.0.1",
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@types/react-native-web": "^0.19.3",
-    "cytoscape": "^3.35.1",
-    "cytoscape-elk": "^2.4.0",
-    "happy-dom": "^21.0.4",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-native": "0.88.2",
-    "react-native-gesture-handler": "~3.3.0",
-    "react-native-reanimated": "4.7.1",
-    "react-native-safe-area-context": "~5.11.1",
-    "react-native-svg": "15.16.2",
-    "react-native-web": "~0.21.4",
-    "react-native-worklets": "0.13.0",
-    "typescript": "~6.0.3"
-  },
-  "packageManager": "bun@1.4.5",
+  "files": [
+    "dist",
+    "web-dist",
+    "src",
+    "package.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "ankh": {
     "category": "zora",
     "capabilities": [
@@ -3040,12 +2949,12 @@
                 ],
                 "properties": {
                   "id": {
-                    "type": "string",
-                    "title": "Theme ID"
+                    "title": "Theme ID",
+                    "type": "string"
                   },
                   "name": {
-                    "type": "string",
-                    "title": "Theme name"
+                    "title": "Theme name",
+                    "type": "string"
                   },
                   "light": {
                     "type": "object",
@@ -3055,8 +2964,8 @@
                     ],
                     "properties": {
                       "primaryColor": {
-                        "type": "string",
-                        "title": "Primary color"
+                        "title": "Primary color",
+                        "type": "string"
                       },
                       "harmony": {
                         "type": "string",
@@ -3081,8 +2990,8 @@
                     ],
                     "properties": {
                       "primaryColor": {
-                        "type": "string",
-                        "title": "Primary color"
+                        "title": "Primary color",
+                        "type": "string"
                       },
                       "harmony": {
                         "type": "string",
@@ -3100,12 +3009,12 @@
                     }
                   },
                   "tokens": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "recipes": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   }
                 }
               },
@@ -3132,14 +3041,14 @@
                           "type": "string"
                         },
                         "target": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "additionalProperties": true,
+                          "type": "object"
                         },
                         "contexts": {
                           "type": "array",
                           "items": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "additionalProperties": true,
+                            "type": "object"
                           }
                         },
                         "tiePolicy": {
@@ -3167,14 +3076,14 @@
                           "type": "string"
                         },
                         "target": {
-                          "type": "object",
-                          "additionalProperties": true
+                          "additionalProperties": true,
+                          "type": "object"
                         },
                         "contexts": {
                           "type": "array",
                           "items": {
-                            "type": "object",
-                            "additionalProperties": true
+                            "additionalProperties": true,
+                            "type": "object"
                           }
                         },
                         "tiePolicy": {
@@ -3210,12 +3119,12 @@
                 ],
                 "properties": {
                   "id": {
-                    "type": "string",
-                    "title": "Theme ID"
+                    "title": "Theme ID",
+                    "type": "string"
                   },
                   "name": {
-                    "type": "string",
-                    "title": "Theme name"
+                    "title": "Theme name",
+                    "type": "string"
                   },
                   "light": {
                     "type": "object",
@@ -3225,8 +3134,8 @@
                     ],
                     "properties": {
                       "primaryColor": {
-                        "type": "string",
-                        "title": "Primary color"
+                        "title": "Primary color",
+                        "type": "string"
                       },
                       "harmony": {
                         "type": "string",
@@ -3251,8 +3160,8 @@
                     ],
                     "properties": {
                       "primaryColor": {
-                        "type": "string",
-                        "title": "Primary color"
+                        "title": "Primary color",
+                        "type": "string"
                       },
                       "harmony": {
                         "type": "string",
@@ -3270,12 +3179,12 @@
                     }
                   },
                   "tokens": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "recipes": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   }
                 }
               },
@@ -3298,12 +3207,12 @@
                     ]
                   },
                   "generated": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "surfaceTheme": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "selections": {
                     "type": "array",
@@ -3331,14 +3240,14 @@
                               "type": "string"
                             },
                             "target": {
-                              "type": "object",
-                              "additionalProperties": true
+                              "additionalProperties": true,
+                              "type": "object"
                             },
                             "contexts": {
                               "type": "array",
                               "items": {
-                                "type": "object",
-                                "additionalProperties": true
+                                "additionalProperties": true,
+                                "type": "object"
                               }
                             },
                             "tiePolicy": {
@@ -3347,9 +3256,9 @@
                           }
                         },
                         "result": {
-                          "type": "object",
                           "additionalProperties": true,
-                          "nullable": true
+                          "nullable": true,
+                          "type": "object"
                         }
                       }
                     }
@@ -3452,12 +3361,12 @@
                     ]
                   },
                   "generated": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "surfaceTheme": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "type": "object"
                   },
                   "selections": {
                     "type": "array",
@@ -3485,14 +3394,14 @@
                               "type": "string"
                             },
                             "target": {
-                              "type": "object",
-                              "additionalProperties": true
+                              "additionalProperties": true,
+                              "type": "object"
                             },
                             "contexts": {
                               "type": "array",
                               "items": {
-                                "type": "object",
-                                "additionalProperties": true
+                                "additionalProperties": true,
+                                "type": "object"
                               }
                             },
                             "tiePolicy": {
@@ -3501,9 +3410,9 @@
                           }
                         },
                         "result": {
-                          "type": "object",
                           "additionalProperties": true,
-                          "nullable": true
+                          "nullable": true,
+                          "type": "object"
                         }
                       }
                     }
@@ -3693,16 +3602,16 @@
             ],
             "properties": {
               "id": {
-                "type": "string",
-                "title": "Theme ID"
+                "title": "Theme ID",
+                "type": "string"
               },
               "name": {
-                "type": "string",
-                "title": "Theme name"
+                "title": "Theme name",
+                "type": "string"
               },
               "primaryColor": {
-                "type": "string",
-                "title": "Primary color"
+                "title": "Primary color",
+                "type": "string"
               },
               "harmony": {
                 "type": "string",
@@ -3732,12 +3641,12 @@
             ],
             "properties": {
               "id": {
-                "type": "string",
-                "title": "Theme ID"
+                "title": "Theme ID",
+                "type": "string"
               },
               "name": {
-                "type": "string",
-                "title": "Theme name"
+                "title": "Theme name",
+                "type": "string"
               },
               "light": {
                 "type": "object",
@@ -3747,8 +3656,8 @@
                 ],
                 "properties": {
                   "primaryColor": {
-                    "type": "string",
-                    "title": "Primary color"
+                    "title": "Primary color",
+                    "type": "string"
                   },
                   "harmony": {
                     "type": "string",
@@ -3773,8 +3682,8 @@
                 ],
                 "properties": {
                   "primaryColor": {
-                    "type": "string",
-                    "title": "Primary color"
+                    "title": "Primary color",
+                    "type": "string"
                   },
                   "harmony": {
                     "type": "string",
@@ -3792,17 +3701,108 @@
                 }
               },
               "tokens": {
-                "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "type": "object"
               },
               "recipes": {
-                "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "type": "object"
               }
             }
           }
         }
       }
     ]
+  },
+  "scripts": {
+    "benchmark:flow-canvas": "bun scripts/benchmark-flow-canvas.ts",
+    "build": "rm -rf dist web-dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun scripts/build-capabilities.ts && bun scripts/build-web-components.ts && bun scripts/normalize-node-esm-imports.ts",
+    "changeset": "ankhorage-changeset",
+    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "docs": "paradox",
+    "examples:validate": "bun scripts/validate-example-projects.ts",
+    "expo:candidate": "bun scripts/validate-expo-candidate.ts",
+    "format": "ankhorage-prettier --write .",
+    "format:check": "ankhorage-prettier --check .",
+    "knip:check": "ankhorage-knip",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "prepack": "bun run build",
+    "test": "bun run build && bun test src examples/grid-workspaces/time examples/grid-workspaces/plugins --isolate",
+    "test:checkbox:chromium": "bun scripts/test-packed-checkbox-chromium.ts",
+    "test:chess:chromium": "bun scripts/test-chess-chromium.ts",
+    "test:color-picker:chromium": "bun scripts/test-packed-color-picker-chromium.ts",
+    "test:flow-canvas:chromium": "bun scripts/test-flow-canvas-chromium.ts",
+    "test:flow-canvas:native": "bun scripts/test-packed-flow-canvas-native.ts",
+    "test:graph-view:chromium": "bun scripts/test-graph-view-chromium.ts",
+    "test:packed-authoring-consumer": "bun scripts/verify-packed-web-consumer.ts --authoring",
+    "test:packed-next-web-consumer": "bun scripts/verify-packed-next-web-consumer.ts",
+    "test:packed-theme-consumer": "bun scripts/verify-packed-theme-consumer.ts",
+    "test:packed-web-consumer": "bun scripts/verify-packed-web-consumer.ts",
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
+    "version-packages": "ankhorage-changeset version"
+  },
+  "dependencies": {
+    "@ankhorage/capability": "^0.2.3",
+    "@ankhorage/color-theory": "^0.4.0",
+    "@ankhorage/contracts": "^28.7.1",
+    "@ankhorage/game": "^0.1.4",
+    "@ankhorage/graph": "^0.5.0",
+    "@ankhorage/grid-view": "^0.5.0",
+    "@ankhorage/reader": "^0.1.5",
+    "@ankhorage/runtime": "^6.0.0",
+    "@ankhorage/surface": "^12.1.0",
+    "@ankhorage/utility": "^1.12.0",
+    "expo-asset": "~57.0.21 || ~58.0.21",
+    "expo-audio": "~57.0.5 || ~58.0.12",
+    "expo-document-picker": "~57.0.3 || ~58.0.5",
+    "expo-image-picker": "~57.0.20 || ~58.0.10",
+    "expo-video": "~57.0.5 || ~58.0.14",
+    "react-native-enriched-html": "1.3.0",
+    "xss": "^1.0.17"
+  },
+  "peerDependencies": {
+    "@react-native-vector-icons/fontawesome": "^13.1.3 || ^14.0.0",
+    "@react-native-vector-icons/fontawesome5": "^13.1.3 || ^14.0.0",
+    "@react-native-vector-icons/fontawesome6": "^13.1.4 || ^14.0.0",
+    "@react-native-vector-icons/ionicons": "^13.1.3 || ^14.0.0",
+    "@react-native-vector-icons/material-design-icons": "^13.1.3 || ^14.0.0",
+    "expo": "^58.1.2",
+    "react": "19.3",
+    "react-native": "0.86.x || 0.88.x",
+    "react-native-gesture-handler": "~2.32.0 || ~3.3.0 || ~3.5.0",
+    "react-native-reanimated": "4.5.1 || 4.7.1 || 4.8",
+    "react-native-safe-area-context": "~5.7.0 || ~5.11.0",
+    "react-native-svg": "15.15.4 || 15.16.0 || 15.16.1 || 15.16.2",
+    "react-native-web": "~0.21.3",
+    "react-native-worklets": "0.10.1 || 0.13.0 || 0.14"
+  },
+  "devDependencies": {
+    "@ankhorage/devtools": "^2.20.1",
+    "@ankhorage/paradox": "^0.7.7",
+    "@react-native-vector-icons/fontawesome": "^14.0.0",
+    "@react-native-vector-icons/fontawesome5": "^14.0.0",
+    "@react-native-vector-icons/fontawesome6": "^14.0.0",
+    "@react-native-vector-icons/ionicons": "^14.0.0",
+    "@react-native-vector-icons/material-design-icons": "^14.0.0",
+    "@types/bun": "^1.4.5",
+    "@types/culori": "^4.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-native-web": "^0.19.3",
+    "cytoscape": "^3.35.1",
+    "cytoscape-elk": "^2.4.0",
+    "happy-dom": "^21.0.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.2",
+    "react-native-web": "~0.21.4",
+    "react-native-worklets": "0.13.0",
+    "typescript": "~6.0.3"
   }
 }

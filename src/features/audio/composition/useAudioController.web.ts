@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { AudioProps } from '../../../types/audio';
+
 import type { AudioController } from './AudioController';
 
 interface ExpoAudioPlayer {
@@ -47,7 +48,7 @@ export function useAudioController(source: AudioProps['source']): AudioControlle
   React.useEffect(() => {
     let active = true;
     let resolvedPlayer: ExpoAudioPlayer | null = null;
-    let timer: ReturnType<typeof setInterval> | null = null;
+    let timer: null | ReturnType<typeof setInterval> = null;
 
     /** Publishes the latest lightweight Expo Audio player state. */
     const publish = () => {

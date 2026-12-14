@@ -16,11 +16,11 @@ import { assert } from './utils/assert';
 
 interface CandidateFixture {
   readonly doctor: boolean;
-  readonly expectedWebRoutes?: readonly string[];
   readonly name: string;
   readonly nativeFonts: boolean;
   readonly nativePrebuild: boolean;
   readonly project: string;
+  readonly expectedWebRoutes?: readonly string[];
 }
 
 type JsonObject = Record<string, unknown>;

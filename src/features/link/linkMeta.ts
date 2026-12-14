@@ -15,9 +15,9 @@ export const linkMeta = {
       eventType: 'link.press',
       description: 'Requests the host to handle link navigation.',
       payloadFields: [
-        { path: 'href', type: 'string', label: 'URL' },
-        { path: 'target', type: 'string', label: 'Target' },
-        { path: 'download', type: 'boolean', label: 'Download' },
+        { label: 'URL', path: 'href', type: 'string' },
+        { label: 'Target', path: 'target', type: 'string' },
+        { label: 'Download', path: 'download', type: 'boolean' },
       ],
     },
   },

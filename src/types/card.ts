@@ -1,20 +1,21 @@
-import type { CardProps as SurfaceCardProps } from '@ankhorage/surface';
 import type React from 'react';
+
+import type { CardProps as SurfaceCardProps } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 
-export type ZoraCardTone = 'default' | 'subtle' | 'outline';
+export type ZoraCardTone = 'default' | 'outline' | 'subtle';
 
 export interface CardProps
   extends ZoraBaseProps, Omit<SurfaceCardProps, 'children' | 'p' | 'radius' | 'variant'> {
+  actions?: React.ReactNode;
   children?: React.ReactNode;
-  title?: React.ReactNode;
+  compact?: boolean;
   description?: React.ReactNode;
   eyebrow?: React.ReactNode;
-  actions?: React.ReactNode;
   footer?: React.ReactNode;
-  tone?: ZoraCardTone;
-  compact?: boolean;
   padding?: string;
   radius?: string;
+  title?: React.ReactNode;
+  tone?: ZoraCardTone;
 }

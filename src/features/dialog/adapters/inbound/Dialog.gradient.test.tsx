@@ -1,5 +1,4 @@
 import { expect, mock, test } from 'bun:test';
-
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';

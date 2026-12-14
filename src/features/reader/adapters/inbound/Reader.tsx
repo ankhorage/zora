@@ -1,5 +1,6 @@
-import { ReaderView } from '@ankhorage/reader';
 import React from 'react';
+
+import { ReaderView } from '@ankhorage/reader';
 
 import type { ReaderProps, ReaderStatus } from '../../../../types/reader';
 import { AppBar } from '../../../app-bar/public';
@@ -13,7 +14,7 @@ import { Text } from '../../../typography/public';
 import { useReaderController } from '../../composition/useReaderController';
 import { resolveReaderProgress } from '../../utils/resolveReaderProgress';
 
-function resolvePageLabel(page: number | undefined, pageCount: number | undefined): string | null {
+function resolvePageLabel(page: number | undefined, pageCount: number | undefined): null | string {
   if (page === undefined || !Number.isFinite(page)) return null;
   if (pageCount === undefined || !Number.isFinite(pageCount)) return `Page ${page}`;
   return `Page ${page} of ${pageCount}`;
@@ -42,16 +43,16 @@ function ReaderEmptyState({
   errorTitle,
   unavailableTitle,
 }: {
-  status: ReaderStatus;
-  loadingLabel: string;
   errorTitle: string;
+  loadingLabel: string;
+  status: ReaderStatus;
   unavailableTitle: string;
 }) {
   const title =
     status === 'loading' ? loadingLabel : status === 'error' ? errorTitle : unavailableTitle;
 
   return (
-    <View align="center" justify="center" flex={1} minHeight={360} p="l">
+    <View align="center" flex={1} justify="center" minHeight={360} p="l">
       <Text align="center" emphasis="muted" variant="bodySmall">
         {title}
       </Text>
@@ -59,7 +60,7 @@ function ReaderEmptyState({
   );
 }
 
-function invokeReaderAction(action: (() => void | Promise<void>) | undefined): void {
+function invokeReaderAction(action: (() => Promise<void> | void) | undefined): void {
   void action?.();
 }
 
@@ -77,28 +78,28 @@ function ReaderHeader({
   onToggleHighlight,
 }: Pick<
   ReaderProps,
-  | 'interactionPolicy'
-  | 'title'
-  | 'subtitle'
-  | 'contentsLabel'
   | 'appearanceLabel'
-  | 'highlightLabel'
-  | 'highlighted'
+  | 'contentsLabel'
   | 'headerActions'
-  | 'onOpenContents'
+  | 'highlighted'
+  | 'highlightLabel'
+  | 'interactionPolicy'
   | 'onOpenAppearance'
+  | 'onOpenContents'
   | 'onToggleHighlight'
+  | 'subtitle'
+  | 'title'
 >) {
   const actions =
     onOpenContents || onOpenAppearance || onToggleHighlight || headerActions ? (
-      <View direction="row" align="center" gap="xs" wrap="nowrap">
+      <View align="center" direction="row" gap="xs" wrap="nowrap">
         {onOpenContents ? (
           <IconButton
             icon={{ name: 'list-outline' }}
             interactionPolicy={interactionPolicy}
             label={contentsLabel ?? 'Table of contents'}
-            onPress={() => invokeReaderAction(onOpenContents)}
             size="l"
+            onPress={() => invokeReaderAction(onOpenContents)}
           />
         ) : null}
         {onOpenAppearance ? (
@@ -106,8 +107,8 @@ function ReaderHeader({
             icon={{ name: 'text-outline' }}
             interactionPolicy={interactionPolicy}
             label={appearanceLabel ?? 'Reading appearance'}
-            onPress={() => invokeReaderAction(onOpenAppearance)}
             size="l"
+            onPress={() => invokeReaderAction(onOpenAppearance)}
           />
         ) : null}
         {onToggleHighlight ? (
@@ -116,8 +117,8 @@ function ReaderHeader({
             icon={{ name: highlighted ? 'bookmark' : 'bookmark-outline' }}
             interactionPolicy={interactionPolicy}
             label={highlightLabel ?? 'Toggle highlight'}
-            onPress={() => invokeReaderAction(onToggleHighlight)}
             size="l"
+            onPress={() => invokeReaderAction(onToggleHighlight)}
           />
         ) : null}
         {headerActions}
@@ -126,10 +127,10 @@ function ReaderHeader({
 
   return (
     <AppBar
-      actions={actions}
       divider
-      interactionPolicy={interactionPolicy}
       safeAreaTop
+      actions={actions}
+      interactionPolicy={interactionPolicy}
       subtitle={subtitle}
       title={title}
     />
@@ -153,20 +154,20 @@ function ReaderFooter({
   onNextPage,
 }: Pick<
   ReaderProps,
+  | 'canGoNext'
+  | 'canGoPrevious'
+  | 'chapterLabel'
+  | 'footerActions'
   | 'interactionPolicy'
-  | 'status'
+  | 'nextPageLabel'
+  | 'onNextPage'
+  | 'onPreviousPage'
   | 'page'
   | 'pageCount'
-  | 'progress'
-  | 'canGoPrevious'
-  | 'canGoNext'
-  | 'chapterLabel'
   | 'pageLabel'
   | 'previousPageLabel'
-  | 'nextPageLabel'
-  | 'footerActions'
-  | 'onPreviousPage'
-  | 'onNextPage'
+  | 'progress'
+  | 'status'
 >) {
   const { theme } = useZoraTheme();
   const resolvedProgress = resolveReaderProgress({ progress, page, pageCount });
@@ -184,15 +185,15 @@ function ReaderFooter({
       gap="s"
       p="m"
     >
-      <Progress value={resolvedProgress} max={1} size="s" />
+      <Progress max={1} size="s" value={resolvedProgress} />
       <View align="center" direction="row" gap="m" justify="space-between" wrap="nowrap">
         <IconButton
           disabled={!previousEnabled}
           icon={{ name: 'chevron-back' }}
           interactionPolicy={interactionPolicy}
           label={previousPageLabel ?? 'Previous page'}
-          onPress={() => invokeReaderAction(onPreviousPage)}
           size="l"
+          onPress={() => invokeReaderAction(onPreviousPage)}
         />
         <View flex={1} minWidth={0}>
           <View align="center" gap="xs">
@@ -224,8 +225,8 @@ function ReaderFooter({
           icon={{ name: 'chevron-forward' }}
           interactionPolicy={interactionPolicy}
           label={nextPageLabel ?? 'Next page'}
-          onPress={() => invokeReaderAction(onNextPage)}
           size="l"
+          onPress={() => invokeReaderAction(onNextPage)}
         />
       </View>
       {footerActions ? <View>{footerActions}</View> : null}
@@ -305,15 +306,15 @@ function ReaderInner({
   const viewportContent =
     reader.sourceUri !== undefined && status !== 'error' ? (
       <ReaderView
+        appearance={reader.appearance}
+        command={reader.command}
+        format={format}
+        initialLocation={location}
         key={`${reader.sourceUri}:${format}`}
         sourceUri={reader.sourceUri}
-        format={format}
-        appearance={reader.appearance}
-        initialLocation={location}
-        command={reader.command}
-        onStateChange={reader.handleStateChange}
         onError={reader.handleError}
         onOpenExternalLink={reader.handleOpenExternalLink}
+        onStateChange={reader.handleStateChange}
       />
     ) : (
       <ReaderEmptyState
@@ -327,9 +328,9 @@ function ReaderInner({
   return (
     <Surface
       radius="l"
+      style={{ minHeight: 480, overflow: 'hidden' }}
       testID={testID}
       variant="default"
-      style={{ minHeight: 480, overflow: 'hidden' }}
     >
       <View flex={1} gap={0}>
         {showChrome ? (
@@ -337,14 +338,14 @@ function ReaderInner({
             appearanceLabel={appearanceLabel}
             contentsLabel={contentsLabel}
             headerActions={headerActions}
-            highlightLabel={highlightLabel}
             highlighted={highlighted}
+            highlightLabel={highlightLabel}
             interactionPolicy={interactionPolicy}
+            subtitle={subtitle}
+            title={title}
             onOpenAppearance={onOpenAppearance}
             onOpenContents={onOpenContents}
             onToggleHighlight={onToggleHighlight}
-            subtitle={subtitle}
-            title={title}
           />
         ) : null}
 
@@ -360,14 +361,14 @@ function ReaderInner({
             footerActions={footerActions}
             interactionPolicy={interactionPolicy}
             nextPageLabel={nextPageLabel}
-            onNextPage={reader.goNext}
-            onPreviousPage={reader.goPrevious}
             page={page}
             pageCount={pageCount}
             pageLabel={pageLabel}
             previousPageLabel={previousPageLabel}
             progress={progress}
             status={status}
+            onNextPage={reader.goNext}
+            onPreviousPage={reader.goPrevious}
           />
         ) : null}
       </View>

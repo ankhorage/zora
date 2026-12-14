@@ -4,32 +4,27 @@ import type { ZoraBaseProps } from './base';
 import type { ImageProps } from './image';
 
 export interface SelectOption<TValue extends string = string> {
-  value: TValue;
   label: string;
+  value: TValue;
+  disabled?: boolean;
   /** Optional image rendered before this option label and in the trigger when selected. */
   leadingMedia?: ImageProps['source'];
-  disabled?: boolean;
 }
 
 export interface SelectProps<TValue extends string = string> extends ZoraBaseProps {
-  value?: TValue;
-  defaultValue?: TValue;
   options: readonly SelectOption<TValue>[];
-  onValueChange?: (value: TValue) => void;
-  /** Enables an inline search control that filters the currently supplied options. */
-  searchable?: boolean;
-  /** Controlled query for the optional inline search control. */
-  searchValue?: string;
+  /** Uses the compact control height for dense settings surfaces. */
+  compact?: boolean;
   /** Initial query when the optional inline search control is uncontrolled. */
   defaultSearchValue?: string;
-  /** Proposes an updated search query for local filtering or remote discovery. */
-  onSearchChange?: (value: string) => void;
-  /** Placeholder rendered by the optional inline search control. */
-  searchPlaceholder?: string;
-  label?: string;
-  helperText?: string;
+  defaultValue?: TValue;
+  disabled?: boolean;
   errorText?: string;
-  placeholder?: string;
+  helperText?: string;
+  invalid?: boolean;
+  label?: string;
+  /** Optional Surface Button label emphasis; defaults to semiBold. */
+  labelWeight?: ButtonLabelWeight;
   /** Optional Surface icon source rendered before the trigger label. */
   leadingIcon?: ButtonIconSpec;
   /**
@@ -37,13 +32,18 @@ export interface SelectProps<TValue extends string = string> extends ZoraBasePro
    * precedence. When present, media takes precedence over leadingIcon.
    */
   leadingMedia?: ImageProps['source'];
-  /** Optional Surface Button label emphasis; defaults to semiBold. */
-  labelWeight?: ButtonLabelWeight;
-  /** Uses the compact control height for dense settings surfaces. */
-  compact?: boolean;
-  required?: boolean;
-  disabled?: boolean;
+  placeholder?: string;
   readOnly?: boolean;
-  invalid?: boolean;
+  required?: boolean;
+  /** Enables an inline search control that filters the currently supplied options. */
+  searchable?: boolean;
+  /** Placeholder rendered by the optional inline search control. */
+  searchPlaceholder?: string;
+  /** Controlled query for the optional inline search control. */
+  searchValue?: string;
   testID?: string;
+  value?: TValue;
+  /** Proposes an updated search query for local filtering or remote discovery. */
+  onSearchChange?: (value: string) => void;
+  onValueChange?: (value: TValue) => void;
 }

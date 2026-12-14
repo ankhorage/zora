@@ -1,14 +1,16 @@
-import type { ThemeConfig } from '@ankhorage/contracts';
 import { describe, expect, test } from 'bun:test';
 
+import type { ThemeConfig } from '@ankhorage/contracts';
+
 import type { ZoraThemeRecipeMeta } from '../../../types/theme-recipe';
+
 import { resolveZoraThemeRecipe } from './resolveZoraThemeRecipe';
 
 const baseConfig: ThemeConfig = {
   id: 'test',
   name: 'Test',
-  light: { primaryColor: '#3B82F6', harmony: 'monochromatic' },
-  dark: { primaryColor: '#3B82F6', harmony: 'monochromatic' },
+  light: { harmony: 'monochromatic', primaryColor: '#3B82F6' },
+  dark: { harmony: 'monochromatic', primaryColor: '#3B82F6' },
   tokens: { spacing: { hero: 64 } },
 };
 
@@ -32,9 +34,9 @@ const cardRecipeMeta = {
       options: ['default', 'outline'],
       default: 'default',
     },
-    padding: { type: 'token', label: 'Padding', tokenFamily: 'spacing' },
-    radius: { type: 'token', label: 'Radius', tokenFamily: 'radii', default: 'l' },
-    compact: { type: 'boolean', label: 'Compact', default: false },
+    padding: { label: 'Padding', tokenFamily: 'spacing', type: 'token' },
+    radius: { default: 'l', label: 'Radius', tokenFamily: 'radii', type: 'token' },
+    compact: { default: false, label: 'Compact', type: 'boolean' },
   },
 } as const satisfies ZoraThemeRecipeMeta;
 
@@ -42,8 +44,8 @@ function runtimeTheme(config: ThemeConfig) {
   return {
     config,
     colors: { primary: '#3B82F6' },
-    spacing: { m: 16, l: 24, hero: 64 },
-    radii: { m: 8, l: 16 },
+    spacing: { hero: 64, l: 24, m: 16 },
+    radii: { l: 16, m: 8 },
     shadows: { soft: 2 },
     typography: {
       sizes: { m: 16 },
@@ -61,7 +63,7 @@ function withRecipes(recipes: ThemeConfig['recipes']): ThemeConfig {
 describe('resolveZoraThemeRecipe', () => {
   test('merges metadata defaults with persisted known fields', () => {
     const theme = runtimeTheme(
-      withRecipes({ components: { Card: { tone: 'outline', padding: 'hero' } } }),
+      withRecipes({ components: { Card: { padding: 'hero', tone: 'outline' } } }),
     );
     expect(resolveZoraThemeRecipe(theme, cardRecipeMeta)).toEqual({
       tone: 'outline',
@@ -73,7 +75,7 @@ describe('resolveZoraThemeRecipe', () => {
 
   test('ignores stale unknown persisted fields without guessing metadata', () => {
     const theme = runtimeTheme(
-      withRecipes({ components: { Button: { variant: 'soft', retiredField: 'legacy' } } }),
+      withRecipes({ components: { Button: { retiredField: 'legacy', variant: 'soft' } } }),
     );
     expect(resolveZoraThemeRecipe(theme, buttonRecipeMeta)).toEqual({
       color: 'primary',
@@ -99,7 +101,7 @@ describe('resolveZoraThemeRecipe', () => {
       name: 'Hero',
       kind: 'pattern',
       fields: {
-        compact: { type: 'boolean', label: 'Compact', default: false },
+        compact: { default: false, label: 'Compact', type: 'boolean' },
       },
     } as const satisfies ZoraThemeRecipeMeta;
     const theme = runtimeTheme(withRecipes({ patterns: { Hero: { compact: true } } }));

@@ -12,7 +12,7 @@ export function createUploadPicker(): UploadPickerPort {
 }
 
 /*** Opens one transient browser file input and maps the selected file to the portable upload contract. */
-function pickBrowserFileAsync(input: UploadPickerInput): Promise<UploadAsset | null> {
+function pickBrowserFileAsync(input: UploadPickerInput): Promise<null | UploadAsset> {
   const browser = globalThis as unknown as BrowserRuntime;
   const { document, URL: urlApi } = browser;
   const body = document?.body;
@@ -30,7 +30,7 @@ function pickBrowserFileAsync(input: UploadPickerInput): Promise<UploadAsset | n
     }
 
     /*** Completes one browser picker request and removes its transient input. */
-    const finish = (asset: UploadAsset | null) => {
+    const finish = (asset: null | UploadAsset) => {
       picker.remove();
       resolve(asset);
     };
@@ -78,12 +78,12 @@ interface BrowserDocument {
 
 interface BrowserFileInput {
   accept: string;
-  readonly files?: BrowserFileList | null;
   multiple: boolean;
   readonly style: {
     display: string;
   };
   type: string;
+  readonly files?: BrowserFileList | null;
   addEventListener(type: string, listener: () => void, options?: { readonly once?: boolean }): void;
   click(): void;
   remove(): void;

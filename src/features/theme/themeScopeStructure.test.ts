@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'bun:test';
 /**
  * Keep structural guards for the public Surface boundary alongside ZoraThemeScope behavior tests.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+
+import { describe, expect, it } from 'bun:test';
 
 const themeDir = import.meta.dir;
 const srcDir = join(themeDir, '..', '..');
@@ -181,7 +182,7 @@ describe('theme scope structure', () => {
     expect(themeScopeSource).toMatch(
       /import \{ ThemeScope \} from '@ankhorage\/surface\/theme-scope'/u,
     );
-    expect(themeScopeSource).toMatch(/<ThemeScope\s+mode=/u);
+    expect(themeScopeSource).toMatch(/<ThemeScope(?=[^>]*mode=)/u);
     expect(themeScopeSource).toMatch(/inverted=\{inverted\}/u);
     expect(themeScopeSource).not.toMatch(/ThemeContext/u);
     expect(themeScopeSource).not.toMatch(/useFontContext/u);

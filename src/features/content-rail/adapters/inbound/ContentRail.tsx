@@ -21,6 +21,7 @@ import { resolveContentRailItemWidth } from '../../utils/resolveContentRailItemW
 import { resolveContentRailPhysicalOffset } from '../../utils/resolveContentRailPhysicalOffset';
 import { resolveContentRailState } from '../../utils/resolveContentRailState';
 import { useContentRailReducedMotion } from '../../utils/useContentRailReducedMotion';
+
 import { ContentRailFlow } from './ContentRailFlow';
 /**
  * Horizontally browsable, manifest-authorable content with responsive item sizing.
@@ -145,7 +146,7 @@ function ContentRailCarousel({
     rtlInitializedRef.current = true;
   }, [contentWidth, isRtl, itemWidth, railState.maxOffset, viewportWidth]);
 
-  const scrollToIndex = (targetIndex: number, controlDirection: 'previous' | 'next') => {
+  const scrollToIndex = (targetIndex: number, controlDirection: 'next' | 'previous') => {
     if (passive || !hasOverflow) return;
     const clampedIndex = Math.min(Math.max(0, targetIndex), Math.max(0, items.length - 1));
     const targetOffset = Math.min(clampedIndex * railState.stride, railState.maxOffset);
@@ -202,27 +203,33 @@ function ContentRailCarousel({
               icon={{ name: isRtl ? 'chevron-forward' : 'chevron-back' }}
               interactionPolicy={interactionPolicy}
               label={previousLabel}
-              onPress={() => scrollToIndex(railState.anchorIndex - 1, 'previous')}
               size="l"
+              onPress={() => scrollToIndex(railState.anchorIndex - 1, 'previous')}
             />
             <IconButton
               disabled={passive || !railState.canGoNext}
               icon={{ name: isRtl ? 'chevron-back' : 'chevron-forward' }}
               interactionPolicy={interactionPolicy}
               label={nextLabel}
-              onPress={() => scrollToIndex(railState.anchorIndex + 1, 'next')}
               size="l"
+              onPress={() => scrollToIndex(railState.anchorIndex + 1, 'next')}
             />
           </View>
         </View>
       ) : null}
       <ScrollView
-        accessibilityLabel={accessibilityLabel}
-        accessibilityRole="list"
-        contentContainerStyle={contentStyle}
-        decelerationRate="fast"
         disableIntervalMomentum
         horizontal
+        accessibilityLabel={accessibilityLabel}
+        accessibilityRole="list"
+        bounces={bounces}
+        contentContainerStyle={contentStyle}
+        decelerationRate="fast"
+        ref={scrollViewRef}
+        scrollEnabled={!passive}
+        scrollEventThrottle={16}
+        showsHorizontalScrollIndicator={showsScrollIndicator}
+        snapToInterval={itemWidth > 0 ? itemWidth + gapValue : undefined}
         onContentSizeChange={(width) => {
           if (isRtl) rtlInitializedRef.current = false;
           setContentWidth(width);
@@ -232,12 +239,6 @@ function ContentRailCarousel({
           setViewportWidth(event.nativeEvent.layout.width);
         }}
         onScroll={handleScroll}
-        ref={scrollViewRef}
-        scrollEnabled={!passive}
-        scrollEventThrottle={16}
-        bounces={bounces}
-        showsHorizontalScrollIndicator={showsScrollIndicator}
-        snapToInterval={itemWidth > 0 ? itemWidth + gapValue : undefined}
       >
         {items.map((item, index) => (
           <View key={index} style={{ flexShrink: 0, width: itemWidth || undefined }}>
@@ -250,7 +251,7 @@ function ContentRailCarousel({
 }
 
 function resolveSpacingValue(
-  spacing: { none: number; xs: number; s: number; m: number; l: number; xl: number },
+  spacing: { l: number; m: number; none: number; s: number; xl: number; xs: number },
   token: NonNullable<ContentRailProps['gap']>,
 ): number {
   if (token === 'none') return spacing.none;

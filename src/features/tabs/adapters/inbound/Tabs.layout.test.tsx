@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import type { ScrollView as ScrollViewComponent } from '../../../layout/adapters/inbound/ScrollView';
 import type { ZoraProvider as ZoraProviderComponent } from '../../../theme/adapters/inbound/ZoraProvider';
+
 import type { Tab as TabComponent } from './Tab';
 import type { TabList as TabListComponent } from './TabList';
 import type { TabPanel as TabPanelComponent } from './TabPanel';

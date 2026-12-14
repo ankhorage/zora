@@ -26,9 +26,6 @@ function PaletteItemInner({
     <Card
       compact
       disabled={disabled}
-      onPress={onPress}
-      testID={testID}
-      tone={selected ? 'default' : 'subtle'}
       style={
         selected
           ? {
@@ -37,10 +34,13 @@ function PaletteItemInner({
             }
           : undefined
       }
+      testID={testID}
+      tone={selected ? 'default' : 'subtle'}
+      onPress={onPress}
     >
       <View p="xs" style={{ alignItems: 'center' }}>
         {icon ? <View pb="s">{/* Icon spec here */}</View> : null}
-        <Heading level={5} align="center">
+        <Heading align="center" level={5}>
           {title}
         </Heading>
         {description ? (

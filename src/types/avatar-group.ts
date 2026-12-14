@@ -1,24 +1,25 @@
-import type { ButtonIconSpec } from '@ankhorage/surface';
 import type { ImageSourcePropType } from 'react-native';
+
+import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { AvatarShape, AvatarSize } from './avatar';
 import type { ZoraBaseProps } from './base';
 import type { ZoraColor } from './theme';
 
 export interface AvatarGroupItem {
-  id?: string;
-  source?: ImageSourcePropType;
-  name?: string;
-  initials?: string;
-  iconFallback?: ButtonIconSpec;
-  label?: string;
   color?: ZoraColor;
+  iconFallback?: ButtonIconSpec;
+  id?: string;
+  initials?: string;
+  label?: string;
+  name?: string;
+  source?: ImageSourcePropType;
 }
 
 export interface AvatarGroupProps extends ZoraBaseProps {
   items: readonly AvatarGroupItem[];
   max?: number;
-  size?: AvatarSize;
   shape?: AvatarShape;
+  size?: AvatarSize;
   overflowLabel?: (overflowCount: number) => string;
 }

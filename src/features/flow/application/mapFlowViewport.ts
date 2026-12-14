@@ -5,7 +5,7 @@ import type { FlowViewport } from '../../../types/flow';
 /*** Map the public flow pan/zoom shape onto the canonical grid viewport at the single boundary. */
 export function flowViewportToGrid(
   viewport: FlowViewport,
-  size: { readonly width: number; readonly height: number },
+  size: { readonly height: number; readonly width: number },
 ): GridViewport {
   return {
     height: size.height,

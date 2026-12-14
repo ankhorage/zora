@@ -22,10 +22,10 @@ export function DatePickerTrigger({
     <Button
       disabled={disabled}
       interactionPolicy={interactionPolicy}
-      onPress={onPress}
       testID={testID ? `${testID}-trigger` : undefined}
       trailingIcon={{ name: 'calendar-outline' }}
       variant="outline"
+      onPress={onPress}
     >
       {displayValue}
     </Button>

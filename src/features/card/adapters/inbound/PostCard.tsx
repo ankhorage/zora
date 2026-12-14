@@ -57,15 +57,15 @@ function PostCardAuthor({ author, compact = false }: { author: PostAuthor; compa
   const { avatar } = author;
 
   return (
-    <View direction="row" align="center" gap="s" wrap="nowrap">
+    <View align="center" direction="row" gap="s" wrap="nowrap">
       <Avatar
+        color={avatar?.color}
         initials={avatar?.initials}
         label={avatar?.label ?? avatarName}
         name={avatarName}
         shape={avatar?.shape}
         size={avatar?.size ?? (compact ? 's' : 'm')}
         source={avatar?.source}
-        color={avatar?.color}
       />
       <View flex={1}>
         <View gap="xxs">
@@ -126,16 +126,16 @@ function PostCardActions({ actions }: { actions: readonly PostAction[] }) {
   }
 
   return (
-    <View direction="row" align="center" gap="s" wrap="wrap">
+    <View align="center" direction="row" gap="s" wrap="wrap">
       {actions.map((action) => (
         <Button
-          key={action.id}
-          disabled={action.disabled}
-          variant={action.selected ? 'soft' : 'ghost'}
-          leadingIcon={action.icon}
-          onPress={action.onPress}
-          size="s"
           color={action.selected ? 'primary' : 'neutral'}
+          disabled={action.disabled}
+          key={action.id}
+          leadingIcon={action.icon}
+          size="s"
+          variant={action.selected ? 'soft' : 'ghost'}
+          onPress={action.onPress}
         >
           <PostActionLabel action={action} />
         </Button>
@@ -146,8 +146,8 @@ function PostCardActions({ actions }: { actions: readonly PostAction[] }) {
 
 function PostCommentPreviewItem({ comment }: { comment: PostCommentPreview }) {
   return (
-    <View direction="row" align="flex-start" gap="s" wrap="nowrap">
-      {comment.author ? <PostCardAuthor author={comment.author} compact /> : null}
+    <View align="flex-start" direction="row" gap="s" wrap="nowrap">
+      {comment.author ? <PostCardAuthor compact author={comment.author} /> : null}
       <View flex={1}>
         <View gap="xxs">
           <Text variant="bodySmall">{comment.text}</Text>
@@ -171,7 +171,7 @@ function PostCardComments({ comments }: { comments: readonly PostCommentPreview[
   return (
     <View gap="s">
       {comments.map((comment) => (
-        <PostCommentPreviewItem key={comment.id} comment={comment} />
+        <PostCommentPreviewItem comment={comment} key={comment.id} />
       ))}
     </View>
   );
@@ -204,12 +204,12 @@ function PostCardInner({
     <Card
       compact={compact}
       interactionPolicy={interactionPolicy}
-      onPress={isInteractive ? onPress : undefined}
       testID={testID}
       tone={tone}
+      onPress={isInteractive ? onPress : undefined}
     >
       <View gap={gap}>
-        <View direction="row" align="center" gap="m" justify="space-between" wrap="nowrap">
+        <View align="center" direction="row" gap="m" justify="space-between" wrap="nowrap">
           <View flex={1}>
             <PostCardAuthor author={author} compact={compact} />
           </View>

@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 
+import { expect, test } from 'bun:test';
+
 import { isCapability, isCapabilityId } from '@ankhorage/capability';
 import type { Capability } from '@ankhorage/contracts/capability';
 import { isRecord } from '@ankhorage/utility/object';
-import { expect, test } from 'bun:test';
 
 import { ZORA_COMPONENT_META } from '../features/registry';
+
 import { CAPABILITIES } from './index';
 
 const packageJson: unknown = JSON.parse(

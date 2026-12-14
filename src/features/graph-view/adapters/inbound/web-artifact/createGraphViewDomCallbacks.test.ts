@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import { GRAPH_VIEW_EVENTS } from '../../../constants/events';
+
 import { createGraphViewDomCallbacks } from './createGraphViewDomCallbacks';
 
 test('exposes public controller on bubbling ready and layout events without changing React callbacks', () => {
@@ -64,12 +65,12 @@ function createController() {
       nodes: ids.map((id) => ({
         id,
         position: { x: 120, y: 80 },
-        size: { width: 100, height: 48 },
+        size: { height: 48, width: 100 },
       })),
-      viewport: { width: 800, height: 600 },
+      viewport: { height: 600, width: 800 },
     }),
     getViewport: () => ({ pan: { x: 0, y: 0 }, zoom: 1 }),
-    getZoomRange: () => ({ min: 0.5, max: 2 }),
+    getZoomRange: () => ({ max: 2, min: 0.5 }),
     setPan: () => undefined,
     setZoom: () => undefined,
     zoomBy: () => undefined,

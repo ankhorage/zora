@@ -27,9 +27,9 @@ function MissingElementInner({
 
   return (
     <View
+      accessible
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="text"
-      accessible
       bg={theme.semantics.warning.softBg}
       borderColor={theme.semantics.warning.base}
       borderWidth={1}

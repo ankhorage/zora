@@ -1,6 +1,7 @@
-import type { UiNode } from '@ankhorage/contracts';
 import { describe, expect, test } from 'bun:test';
 import { isValidElement, type ReactElement } from 'react';
+
+import type { UiNode } from '@ankhorage/contracts';
 
 const node: UiNode = { id: 'target-button', props: {}, type: 'Button' };
 
@@ -21,8 +22,8 @@ interface LoadedOverlay {
   readonly RuntimeAuthoringOverlay: (input: {
     readonly children: ReactElement;
     readonly mode: 'edit' | 'preview';
-    readonly onSelectionChange?: (componentId: string | undefined) => void;
     readonly selectedComponentId?: string;
+    readonly onSelectionChange?: (componentId: string | undefined) => void;
   }) => ReactElement;
 }
 
@@ -99,15 +100,15 @@ describe('RuntimeAuthoringOverlay', () => {
 /*** Reads the ZORA selection provider from a direct overlay result without mounting native controls. */
 function readProvider(element: ReactElement): ReactElement<{
   readonly disabled: boolean;
-  readonly onSelectionChange: (ids: readonly string[]) => void;
   readonly selectedIds: readonly string[];
+  readonly onSelectionChange: (ids: readonly string[]) => void;
 }> {
   if (!isValidElement(element))
     throw new Error('Runtime authoring overlay must return a provider.');
   return element as ReactElement<{
     readonly disabled: boolean;
-    readonly onSelectionChange: (ids: readonly string[]) => void;
     readonly selectedIds: readonly string[];
+    readonly onSelectionChange: (ids: readonly string[]) => void;
   }>;
 }
 

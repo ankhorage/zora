@@ -5,14 +5,15 @@ import { createRoot } from 'react-dom/client';
 
 import type { ExplorerItem } from '../../../../types/explorer';
 import { layoutTileGrid } from '../../../grid-view/application/layoutTileGrid';
+
 import { ExplorerKeyboardProxy } from './ExplorerKeyboardProxy.web';
 import { useExplorerKeyboardFocus } from './useExplorerKeyboardFocus';
 
 interface HarnessProps {
+  readonly columns: number;
   readonly items: readonly ExplorerItem[];
   readonly mountedIds: readonly string[];
-  readonly columns: number;
-  readonly navigation: { origin: string; target: string; extend: boolean }[];
+  readonly navigation: { extend: boolean; origin: string; target: string }[];
 }
 
 function FocusHarness({ items, mountedIds, columns, navigation }: HarnessProps) {
@@ -34,10 +35,10 @@ function FocusHarness({ items, mountedIds, columns, navigation }: HarnessProps) 
         >
           <button
             data-tile={id}
-            onFocus={() => keyboard.onFocus(id)}
             ref={(node) => keyboard.registerTile(id, node)}
             tabIndex={id === keyboard.tabStopId ? 0 : -1}
             type="button"
+            onFocus={() => keyboard.onFocus(id)}
           >
             {id}
           </button>
@@ -53,7 +54,7 @@ test('restores native DOM focus only after a far virtual tile mounts', () => {
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
-  const navigation: { origin: string; target: string; extend: boolean }[] = [];
+  const navigation: { extend: boolean; origin: string; target: string }[] = [];
   const items = Array.from({ length: 10000 }, (_, i): ExplorerItem => ({
     id: `tile-${i}`,
     name: `Tile ${i}`,
@@ -70,9 +71,9 @@ test('restores native DOM focus only after a far virtual tile mounts', () => {
     act(() => first.focus());
 
     const event = new browser.KeyboardEvent('keydown', {
-      key: 'End',
       bubbles: true,
       cancelable: true,
+      key: 'End',
     });
     act(() => {
       first.dispatchEvent(event);
@@ -99,14 +100,14 @@ test('restores focus after rapid navigation, resize and unavailable tiles', () =
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
-  const navigation: { origin: string; target: string; extend: boolean }[] = [];
+  const navigation: { extend: boolean; origin: string; target: string }[] = [];
   const items: readonly ExplorerItem[] = [
-    { id: 'a', name: 'A', kind: 'file' },
-    { id: 'b', name: 'B', kind: 'file' },
-    { id: 'c', name: 'C', kind: 'file', disabled: true },
-    { id: 'd', name: 'D', kind: 'file' },
-    { id: 'e', name: 'E', kind: 'file' },
-    { id: 'f', name: 'F', kind: 'file' },
+    { id: 'a', kind: 'file', name: 'A' },
+    { id: 'b', kind: 'file', name: 'B' },
+    { disabled: true, id: 'c', kind: 'file', name: 'C' },
+    { id: 'd', kind: 'file', name: 'D' },
+    { id: 'e', kind: 'file', name: 'E' },
+    { id: 'f', kind: 'file', name: 'F' },
   ];
   const render = (width: number, mountedIds: string[]) => (
     <FocusHarness
@@ -184,9 +185,9 @@ test('web proxy leaves non-navigation keys to ordinary activation', () => {
     const button = host.querySelector('button');
     if (!button) throw new Error('Missing action');
     const arrow = new browser.KeyboardEvent('keydown', {
-      key: 'ArrowRight',
       bubbles: true,
       cancelable: true,
+      key: 'ArrowRight',
     });
     act(() => {
       button.dispatchEvent(arrow);
@@ -194,9 +195,9 @@ test('web proxy leaves non-navigation keys to ordinary activation', () => {
     expect(arrow.defaultPrevented).toBe(true);
 
     const enter = new browser.KeyboardEvent('keydown', {
-      key: 'Enter',
       bubbles: true,
       cancelable: true,
+      key: 'Enter',
     });
     act(() => {
       button.dispatchEvent(enter);

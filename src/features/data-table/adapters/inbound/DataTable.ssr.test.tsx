@@ -6,6 +6,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import type { ZoraProvider as ZoraProviderComponent } from '../../../theme/runtime';
+
 import type { DataTable as DataTableComponent } from './DataTable';
 
 interface Row {
@@ -25,11 +26,11 @@ test('server rendering includes the table rows before any layout measurement', a
     <ZoraProvider mode="light">
       <DataTable<Row>
         columns={[{ accessor: 'name', header: 'Name', id: 'name' }]}
+        rowKey="id"
         rows={Array.from({ length: 3 }, (_, index) => ({
           id: `row-${index}`,
           name: `Company ${index}`,
         }))}
-        rowKey="id"
         testID="table"
       />
     </ZoraProvider>,

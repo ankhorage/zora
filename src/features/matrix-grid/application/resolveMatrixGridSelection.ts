@@ -2,14 +2,14 @@ import { applySelectionIntent, type SelectionIntent } from '@ankhorage/utility/s
 
 import type { SelectionMode } from '../../../types/selection';
 
-type MatrixGridSelectionIntent = SelectionIntent | 'range';
+type MatrixGridSelectionIntent = 'range' | SelectionIntent;
 
 /*** Apply ZORA's canonical selection intent while retaining the configured selection mode. */
 export function resolveMatrixGridSelection(
   cells: readonly MatrixGridSelectionCell[],
   selectedIds: readonly string[],
   cellId: string,
-  anchorId: string | null,
+  anchorId: null | string,
   intent: MatrixGridSelectionIntent,
   mode: SelectionMode,
   protectedCellIds: ReadonlySet<string>,

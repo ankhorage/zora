@@ -120,16 +120,14 @@ const cells = layout.rows.flatMap((row) =>
 type MatrixGridComponent = React.ComponentType<{
   readonly cells: typeof cells;
   readonly height: number;
-  readonly interactionPolicy?: 'passive';
   readonly layout: typeof layout;
-  readonly onSelectionChange?: (ids: readonly string[]) => void;
-  readonly onViewportChange?: (viewport: unknown) => void;
+  readonly testID: string;
+  readonly width: number;
+  readonly interactionPolicy?: 'passive';
   readonly protectedCellIds?: readonly string[];
-  readonly renderCell: (cell: { readonly id: string }) => React.ReactNode;
   readonly readOnly?: boolean;
   readonly selectedCellIds?: readonly string[];
   readonly selectionMode?: 'multi';
-  readonly testID: string;
   readonly viewport?: {
     readonly height: number;
     readonly offsetX: number;
@@ -138,9 +136,11 @@ type MatrixGridComponent = React.ComponentType<{
     readonly pixelsPerUnitY: number;
     readonly width: number;
   };
-  readonly width: number;
   readonly zoomX?: number;
   readonly zoomY?: number;
+  readonly renderCell: (cell: { readonly id: string }) => React.ReactNode;
+  readonly onSelectionChange?: (ids: readonly string[]) => void;
+  readonly onViewportChange?: (viewport: unknown) => void;
 }>;
 
 type ZoraProviderComponent = React.ComponentType<{ readonly children: React.ReactNode }>;
@@ -163,6 +163,7 @@ test('mounts only visible sparse cells with independent axis zoom and preserves 
               cells={cells}
               height={96}
               layout={layout}
+              renderCell={(cell) => <span>{cell.id}</span>}
               selectedCellIds={[]}
               selectionMode="multi"
               testID="matrix"
@@ -176,7 +177,6 @@ test('mounts only visible sparse cells with independent axis zoom and preserves 
               }}
               width={120}
               onSelectionChange={(ids) => selected.push(ids)}
-              renderCell={(cell) => <span>{cell.id}</span>}
             />
           </ZoraProvider>,
         ),
@@ -213,6 +213,7 @@ test('does not propose controlled viewports on mount or fresh parent callback id
           cells={cells}
           height={96}
           layout={layout}
+          renderCell={(cell) => <span>{cell.id}</span>}
           testID="controlled-matrix"
           viewport={{
             height: 96,
@@ -224,7 +225,6 @@ test('does not propose controlled viewports on mount or fresh parent callback id
           }}
           width={120}
           onViewportChange={(proposal) => proposals.push(proposal)}
-          renderCell={(cell) => <span>{cell.id}</span>}
         />
       </ZoraProvider>
     );
@@ -256,12 +256,12 @@ test('proposes an uncontrolled horizontal pan in world units while retaining ind
               cells={cells}
               height={96}
               layout={layout}
+              renderCell={(cell) => <span>{cell.id}</span>}
               testID="uncontrolled-matrix"
               width={120}
               zoomX={2}
               zoomY={3}
               onViewportChange={(proposal) => proposals.push(proposal)}
-              renderCell={(cell) => <span>{cell.id}</span>}
             />
           </ZoraProvider>,
         ),
@@ -328,6 +328,7 @@ test('navigates sparse cells by keyboard and applies range and modifier selectio
             cells={sparseCells}
             height={80}
             layout={sparseLayout}
+            renderCell={(cell) => <span>{cell.id}</span>}
             selectedCellIds={selectedIds}
             selectionMode="multi"
             testID="keyboard-matrix"
@@ -336,7 +337,6 @@ test('navigates sparse cells by keyboard and applies range and modifier selectio
               selections.push(ids);
               setSelectedIds(ids);
             }}
-            renderCell={(cell) => <span>{cell.id}</span>}
           />
         </ZoraProvider>
       );
@@ -411,6 +411,7 @@ test('keeps protected cells disabled, unselected, and out of keyboard ranges', a
             height={40}
             layout={protectedLayout}
             protectedCellIds={['b1']}
+            renderCell={(cell) => <span>{cell.id}</span>}
             selectedCellIds={selectedIds}
             selectionMode="multi"
             testID="protected-matrix"
@@ -419,7 +420,6 @@ test('keeps protected cells disabled, unselected, and out of keyboard ranges', a
               selections.push(ids);
               setSelectedIds(ids);
             }}
-            renderCell={(cell) => <span>{cell.id}</span>}
           />
         </ZoraProvider>
       );
@@ -477,14 +477,14 @@ test('does not capture keyboard input from interactive cell content and respects
         root.render(
           <ZoraProvider>
             <MatrixGrid
+              readOnly
               cells={oneCell}
               height={40}
               layout={oneCellLayout}
-              readOnly
+              renderCell={() => <input data-testid="matrix-editor" />}
               testID="interactive-matrix"
               width={40}
               onSelectionChange={(ids) => selections.push(ids)}
-              renderCell={() => <input data-testid="matrix-editor" />}
             />
           </ZoraProvider>,
         ),
@@ -541,10 +541,10 @@ test('suppresses selection from passive matrix cells', async () => {
               height={40}
               interactionPolicy="passive"
               layout={oneCellLayout}
+              renderCell={(cell) => <span>{cell.id}</span>}
               testID="passive-matrix"
               width={40}
               onSelectionChange={(ids) => selections.push(ids)}
-              renderCell={(cell) => <span>{cell.id}</span>}
             />
           </ZoraProvider>,
         ),
@@ -600,6 +600,7 @@ test('reveals an offscreen keyboard target through a controlled viewport with in
           height={20}
           layout={sparseLayout}
           overscanPixels={0}
+          renderCell={(cell) => <span>{cell.id}</span>}
           testID="controlled-keyboard-matrix"
           viewport={viewport}
           width={20}
@@ -607,7 +608,6 @@ test('reveals an offscreen keyboard target through a controlled viewport with in
             const nextViewport = proposal as MatrixGridViewport;
             setViewport(nextViewport);
           }}
-          renderCell={(cell) => <span>{cell.id}</span>}
         />
       );
     }

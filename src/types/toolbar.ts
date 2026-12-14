@@ -7,7 +7,7 @@ export type ToolbarOrientation = 'horizontal' | 'vertical';
 
 export type ToolbarActionGroup = Omit<
   ActionGroupBaseProps,
-  'themeId' | 'mode' | 'interactionPolicy' | 'orientation'
+  'interactionPolicy' | 'mode' | 'orientation' | 'themeId'
 > &
   ActionGroupContentProps & {
     /** Stable identity of the group within the toolbar. */
@@ -16,11 +16,11 @@ export type ToolbarActionGroup = Omit<
 
 export interface ToolbarProps extends ZoraBaseProps {
   children?: React.ReactNode;
-  floating?: boolean;
   compact?: boolean;
-  orientation?: ToolbarOrientation;
-  /** Declarative action groups rendered before any `children`. */
-  groups?: readonly ToolbarActionGroup[];
   /** Renders a `Divider` between consecutive groups. */
   dividers?: boolean;
+  floating?: boolean;
+  /** Declarative action groups rendered before any `children`. */
+  groups?: readonly ToolbarActionGroup[];
+  orientation?: ToolbarOrientation;
 }

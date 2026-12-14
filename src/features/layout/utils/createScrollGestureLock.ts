@@ -3,7 +3,7 @@ import type { ScrollGestureLock } from '../../../types/layout';
 /*** Creates a lock that reports each held gesture to its scroll container and also suspends every ancestor container. */
 export function createScrollGestureLock(
   parent: ScrollGestureLock,
-  onActiveGesturesChange: (delta: 1 | -1) => void,
+  onActiveGesturesChange: (delta: -1 | 1) => void,
 ): ScrollGestureLock {
   let activeGestures = 0;
   return {

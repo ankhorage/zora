@@ -21,23 +21,23 @@ import type {
 } from '../../../types/grid-interactions';
 
 type InteractionState =
-  | { readonly kind: 'idle' }
-  | { readonly kind: 'marquee'; readonly start: GridPoint; readonly viewport: GridViewport }
-  | { readonly kind: 'pan'; readonly start: GridPoint; readonly viewport: GridViewport }
   | {
-      readonly kind: 'move';
-      readonly start: GridPoint;
-      readonly viewport: GridViewport;
-      readonly itemIds: readonly string[];
-      readonly items: readonly GridInteractionItem[];
-    }
-  | {
+      readonly handle: GridResizeHandle;
+      readonly item: GridInteractionItem;
       readonly kind: 'resize';
       readonly start: GridPoint;
       readonly viewport: GridViewport;
-      readonly item: GridInteractionItem;
-      readonly handle: GridResizeHandle;
-    };
+    }
+  | {
+      readonly itemIds: readonly string[];
+      readonly items: readonly GridInteractionItem[];
+      readonly kind: 'move';
+      readonly start: GridPoint;
+      readonly viewport: GridViewport;
+    }
+  | { readonly kind: 'idle' }
+  | { readonly kind: 'marquee'; readonly start: GridPoint; readonly viewport: GridViewport }
+  | { readonly kind: 'pan'; readonly start: GridPoint; readonly viewport: GridViewport };
 
 /*** Create a platform-neutral controlled interaction controller using grid-view geometry only. */
 export function createGridInteractionsController(

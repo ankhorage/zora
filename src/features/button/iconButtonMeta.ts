@@ -14,20 +14,20 @@ export const iconButtonMeta = {
   },
   props: {
     iconName: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     label: {
-      type: 'string',
       category: 'Accessibility',
+      type: 'string',
     },
     disabled: {
-      type: 'boolean',
       category: 'State',
+      type: 'boolean',
     },
     loading: {
-      type: 'boolean',
       category: 'State',
+      type: 'boolean',
     },
     color: {
       type: 'enum',

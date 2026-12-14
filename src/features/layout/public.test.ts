@@ -1,6 +1,7 @@
-import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+
+import { describe, expect, test } from 'bun:test';
 
 const srcDir = join(import.meta.dir, '../..');
 const publicSource = readFileSync(join(import.meta.dir, 'public.ts'), 'utf8');

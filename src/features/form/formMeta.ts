@@ -6,7 +6,7 @@ export const formMeta = {
   allowedChildren: ['FormError', 'Field'],
   blueprint: {
     label: 'Form',
-    defaultProps: { submitLabel: 'Submit', loading: false, disabled: false },
+    defaultProps: { disabled: false, loading: false, submitLabel: 'Submit' },
   },
   bindings: {
     events: {
@@ -29,8 +29,8 @@ export const formMeta = {
     actions: { label: 'Actions', allowedChildren: ['Button', 'CTA', 'PaletteIcon', 'ButtonGroup'] },
   },
   props: {
-    submitLabel: { type: 'string', category: 'Content', label: 'Submit label', default: 'Submit' },
-    loading: { type: 'boolean', category: 'State', label: 'Loading', default: false },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
+    submitLabel: { category: 'Content', default: 'Submit', label: 'Submit label', type: 'string' },
+    loading: { category: 'State', default: false, label: 'Loading', type: 'boolean' },
+    disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;

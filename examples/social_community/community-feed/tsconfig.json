@@ -1,5 +1,4 @@
 {
-  "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "baseUrl": ".",
     "ignoreDeprecations": "6.0",
@@ -7,5 +6,6 @@
       "@ankhorage/zora": ["../../../dist/index.d.ts"]
     },
     "strict": true
-  }
+  },
+  "extends": "expo/tsconfig.base"
 }

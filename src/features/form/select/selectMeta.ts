@@ -1,4 +1,12 @@
 import type { ZoraComponentMeta } from '../../../types/authoring';
+import { createOptionItemSchema } from '../utils/createOptionItemSchema';
+
+import { createSelectBindingMeta } from './createSelectBindingMeta';
+
+const selectBindingMeta = createSelectBindingMeta({
+  valueChangeDescription: 'Runs when the selected option value changes.',
+  valueDescription: 'Currently selected option value.',
+});
 
 export const selectMeta = {
   name: 'Select',
@@ -14,9 +22,9 @@ export const selectMeta = {
       placeholder: 'Select',
       defaultValue: 'option-b',
       options: [
-        { value: 'option-a', label: 'First option' },
-        { value: 'option-b', label: 'Second option' },
-        { value: 'option-c', label: 'Third option' },
+        { label: 'First option', value: 'option-a' },
+        { label: 'Second option', value: 'option-b' },
+        { label: 'Third option', value: 'option-c' },
       ],
       disabled: false,
       readOnly: false,
@@ -24,85 +32,7 @@ export const selectMeta = {
       searchable: false,
     },
   },
-  bindings: {
-    props: {
-      value: {
-        label: 'Value',
-        description: 'Currently selected option value.',
-        value: { type: 'string' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-      disabled: {
-        label: 'Disabled',
-        description: 'Whether the select is disabled.',
-        value: { type: 'boolean' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-      options: {
-        label: 'Options',
-        description: 'Reactive serializable options rendered by the select.',
-        value: {
-          type: 'array',
-          itemType: 'object',
-          fields: [
-            { path: '[].value', type: 'string', label: 'Value' },
-            { path: '[].label', type: 'string', label: 'Label' },
-            { path: '[].disabled', type: 'boolean', label: 'Disabled' },
-          ],
-        },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-      searchValue: {
-        label: 'Search value',
-        description: 'Current query for the searchable option list.',
-        value: { type: 'string' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-      searchable: {
-        label: 'Searchable',
-        description: 'Whether the option list exposes a search control.',
-        value: { type: 'boolean' },
-        acceptsFallback: true,
-        acceptsTransforms: true,
-      },
-    },
-    events: {
-      valueChange: {
-        label: 'Value change',
-        description: 'Runs when the selected option value changes.',
-        payload: {
-          eventType: 'select.valueChange',
-          fields: [{ path: 'value', type: 'string', label: 'Value' }],
-        },
-      },
-      searchChange: {
-        label: 'Search change',
-        description: 'Runs when the searchable option query changes.',
-        payload: {
-          eventType: 'select.searchChange',
-          fields: [{ path: 'value', type: 'string', label: 'Value' }],
-        },
-      },
-    },
-  },
-  events: {
-    valueChange: {
-      label: 'Value change',
-      eventType: 'select.valueChange',
-      description: 'Emitted when the selected option value changes.',
-      payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
-    },
-    searchChange: {
-      label: 'Search change',
-      eventType: 'select.searchChange',
-      description: 'Emitted when the searchable option query changes.',
-      payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
-    },
-  },
+  ...selectBindingMeta,
   props: {
     defaultValue: {
       type: 'string',
@@ -120,15 +50,7 @@ export const selectMeta = {
       type: 'array',
       category: 'Content',
       label: 'Options',
-      itemSchema: [
-        {
-          key: 'value',
-          schema: { type: 'string', category: 'Content', label: 'Value' },
-        },
-        {
-          key: 'label',
-          schema: { type: 'string', category: 'Content', label: 'Label' },
-        },
+      itemSchema: createOptionItemSchema([
         {
           key: 'leadingMedia',
           schema: {
@@ -138,16 +60,7 @@ export const selectMeta = {
             mediaKinds: ['image'],
           },
         },
-        {
-          key: 'disabled',
-          schema: {
-            type: 'boolean',
-            category: 'State',
-            label: 'Disabled',
-            default: false,
-          },
-        },
-      ],
+      ]),
       authoring: { authority: 'instance' },
     },
     searchable: {

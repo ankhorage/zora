@@ -1,5 +1,6 @@
-import { isRecord } from '@ankhorage/utility/object';
 import cytoscape, { type Core, type LayoutOptions } from 'cytoscape';
+
+import { isRecord } from '@ankhorage/utility/object';
 
 /***
  * Isolate an uncancellable layout from the displayed core and discard stopped generations.
@@ -52,7 +53,7 @@ function createLayoutSnapshot(cy: Core): Core {
       const data: unknown = element.data();
       return { data: isRecord(data) ? { ...data } : {}, classes: element.classes() };
     }),
-    style: [{ selector: 'node', style: { label: '', padding: '0px', 'border-width': 0 } }],
+    style: [{ selector: 'node', style: { 'border-width': 0, label: '', padding: '0px' } }],
   });
   graph.batch(() => {
     cy.nodes().forEach((node) => {

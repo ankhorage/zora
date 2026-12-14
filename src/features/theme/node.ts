@@ -1,4 +1,3 @@
-export { createThemeCapabilityExecutor } from './capabilities/createThemeCapabilityExecutor';
 export { compileZoraTheme } from '#zora/theme/application/use-cases/compileZoraTheme';
 export { createZoraThemeConfig } from '#zora/theme/application/use-cases/createZoraThemeConfig';
 export { zoraDefaultTheme } from '#zora/theme/zoraDefaultTheme';
@@ -17,3 +16,4 @@ export type {
   ZoraThemeSwatchRole,
   ZoraThemeValueOrigin,
 } from '#zora/types/themeNode';
+export { createThemeCapabilityExecutor } from './capabilities/createThemeCapabilityExecutor';

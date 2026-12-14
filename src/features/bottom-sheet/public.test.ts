@@ -1,5 +1,6 @@
-import { SEMVER_PATTERNS } from '@ankhorage/utility/semver';
 import { describe, expect, test } from 'bun:test';
+
+import { SEMVER_PATTERNS } from '@ankhorage/utility/semver';
 
 describe('ZORA BottomSheet public contract', () => {
   test('publishes an explicit ZORA subpath backed by Surface', async () => {

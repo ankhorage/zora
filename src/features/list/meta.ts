@@ -24,8 +24,8 @@ export const listItemMeta = {
       eventType: 'collection.itemPress',
       description: 'Emitted when a collection item is selected.',
       payloadFields: [
-        { path: 'payload.itemId', type: 'string', label: 'Item ID' },
-        { path: 'payload.item', type: 'record', label: 'Item' },
+        { label: 'Item ID', path: 'payload.itemId', type: 'string' },
+        { label: 'Item', path: 'payload.item', type: 'record' },
       ],
     },
   },

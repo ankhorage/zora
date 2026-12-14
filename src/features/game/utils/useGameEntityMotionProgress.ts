@@ -2,15 +2,16 @@ import React from 'react';
 import { Animated } from 'react-native';
 
 import type { GameEntityEasing } from '../../../types/gamePresentation';
+
 import { resolveGameEntityEasing } from './resolveGameEntityEasing';
 import type { GameEntityMotionPlan } from './resolveGameEntityMotionPlan';
 
 interface MotionAnimationInput {
-  readonly durationMs: number;
+  readonly alternate: boolean;
   readonly delayMs: number;
+  readonly durationMs: number;
   readonly easing: GameEntityEasing;
   readonly repeat: boolean;
-  readonly alternate: boolean;
 }
 
 /*** Drive one optional relative GameEntity motion timeline without changing game-session state. */

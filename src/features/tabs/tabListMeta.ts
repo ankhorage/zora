@@ -7,6 +7,6 @@ export const tabListMeta = {
   allowedChildren: ['Tab'],
   description: 'Accessible list of selectable tabs.',
   props: {
-    fill: { type: 'boolean', category: 'Layout', label: 'Fill', default: false },
+    fill: { category: 'Layout', default: false, label: 'Fill', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;

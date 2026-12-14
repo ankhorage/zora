@@ -35,13 +35,14 @@ function AvatarGroupInner({
 
   const renderItem = (item: AvatarGroupItem, index: number) => (
     <View
+      borderColor={borderColor}
+      borderWidth={2}
       key={item.id ?? `${index}`}
       ml={index === 0 ? 0 : -overlap}
       radius="full"
-      borderWidth={2}
-      borderColor={borderColor}
     >
       <Avatar
+        color={item.color}
         iconFallback={item.iconFallback}
         initials={item.initials}
         label={item.label}
@@ -49,7 +50,6 @@ function AvatarGroupInner({
         shape={shape}
         size={size}
         source={item.source}
-        color={item.color}
       />
     </View>
   );
@@ -59,16 +59,16 @@ function AvatarGroupInner({
       {visibleItems.map(renderItem)}
       {overflowCount > 0 ? (
         <View
+          borderColor={borderColor}
+          borderWidth={2}
           ml={visibleItems.length === 0 ? 0 : -overlap}
           radius="full"
-          borderWidth={2}
-          borderColor={borderColor}
         >
           <Avatar
-            initials={overflowLabel(overflowCount)}
-            size={size}
-            shape={shape}
             color="neutral"
+            initials={overflowLabel(overflowCount)}
+            shape={shape}
+            size={size}
           />
         </View>
       ) : null}

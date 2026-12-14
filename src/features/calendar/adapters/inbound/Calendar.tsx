@@ -1,7 +1,8 @@
+import React from 'react';
+import { View as NativeView, useWindowDimensions } from 'react-native';
+
 import type { GridRectItem } from '@ankhorage/grid-view';
 import { formatDateInTimeZone, formatLocalDate } from '@ankhorage/utility/date';
-import React from 'react';
-import { useWindowDimensions, View as NativeView } from 'react-native';
 
 import type { CalendarProps, CalendarView } from '../../../../types/calendar';
 import type {
@@ -20,6 +21,7 @@ import { createCalendarAgenda } from '../../application/createCalendarAgenda';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
 import { resolveCalendarDurationMilliseconds } from '../../application/resolveCalendarDurationMilliseconds';
+
 import { CalendarAgenda } from './CalendarAgenda';
 
 const GRID_COLUMNS = 7;
@@ -98,10 +100,10 @@ function CalendarInner(props: CalendarProps) {
       <View align="center" direction="row" justify="space-between">
         <Button
           interactionPolicy={props.interactionPolicy}
-          onPress={() => navigate(-1)}
           size="s"
           testID={withTestId(props.testID, 'previous')}
           variant="ghost"
+          onPress={() => navigate(-1)}
         >
           Previous
         </Button>
@@ -110,10 +112,10 @@ function CalendarInner(props: CalendarProps) {
         </Text>
         <Button
           interactionPolicy={props.interactionPolicy}
-          onPress={() => navigate(1)}
           size="s"
           testID={withTestId(props.testID, 'next')}
           variant="ghost"
+          onPress={() => navigate(1)}
         >
           Next
         </Button>
@@ -121,22 +123,22 @@ function CalendarInner(props: CalendarProps) {
       <View direction="row" justify="space-between">
         {(['agenda', 'day', 'week', 'month'] as const).map((candidate) => (
           <Button
-            key={candidate}
             interactionPolicy={props.interactionPolicy}
-            onPress={() => setView(candidate)}
+            key={candidate}
             size="s"
             testID={withTestId(props.testID, `view-${candidate}`)}
             variant={view === candidate ? 'solid' : 'ghost'}
+            onPress={() => setView(candidate)}
           >
             {candidate}
           </Button>
         ))}
         <Button
           interactionPolicy={props.interactionPolicy}
-          onPress={() => setDisplayedDate(new Date())}
           size="s"
           testID={withTestId(props.testID, 'today')}
           variant="ghost"
+          onPress={() => setDisplayedDate(new Date())}
         >
           Today
         </Button>
@@ -160,8 +162,8 @@ function CalendarInner(props: CalendarProps) {
           days={createCalendarAgenda({ displayedDate, events, locale, timeZone })}
           density={density}
           interactionPolicy={props.interactionPolicy}
-          onEventActivate={(id) => onEventActivate?.({ eventId: id })}
           testID={props.testID}
+          onEventActivate={(id) => onEventActivate?.({ eventId: id })}
         />
       ) : (
         <CalendarTimeView
@@ -191,13 +193,13 @@ function CalendarMonth({
   weekStartsOn,
   ...props
 }: Omit<CalendarProps, 'displayedDate'> & {
-  readonly activateEvent: (eventId: string) => void;
   readonly cellSize: number;
   readonly displayedDate: Date;
   readonly events: readonly TemporalEvent[];
-  readonly onSelectDate: (date: Date) => void;
   readonly timeZone: TemporalTimeZone | undefined;
   readonly weekStartsOn: number;
+  readonly activateEvent: (eventId: string) => void;
+  readonly onSelectDate: (date: Date) => void;
 }) {
   const cells = React.useMemo(
     () => createCalendarMonth(displayedDate, weekStartsOn),
@@ -268,20 +270,20 @@ function CalendarMonth({
                 color={selected ? 'primary' : 'neutral'}
                 disabled={disabled}
                 interactionPolicy={props.interactionPolicy}
-                onPress={() => onSelectDate(cell.date)}
                 size="s"
                 testID={withTestId(props.testID, `day-${cell.id}`)}
                 variant={selected ? 'solid' : cell.inDisplayedMonth ? 'ghost' : 'outline'}
+                onPress={() => onSelectDate(cell.date)}
               >
                 {cell.date.getDate()}
               </Button>
               {props.density !== 'compact' && event ? (
                 <Button
                   interactionPolicy={props.interactionPolicy}
-                  onPress={() => activateEvent(event.id)}
                   size="s"
                   testID={withTestId(props.testID, `event-${event.id}`)}
                   variant="outline"
+                  onPress={() => activateEvent(event.id)}
                 >
                   {event.title}
                 </Button>
@@ -309,7 +311,6 @@ function CalendarTimeView({
   view,
   weekStartsOn,
 }: {
-  readonly activateEvent: (eventId: string) => void;
   readonly displayedDate: Date;
   readonly events: readonly TemporalEvent[];
   readonly interactionPolicy: CalendarProps['interactionPolicy'];
@@ -318,6 +319,7 @@ function CalendarTimeView({
   readonly timeZone: TemporalTimeZone | undefined;
   readonly view: Exclude<CalendarView, 'month'>;
   readonly weekStartsOn: number;
+  readonly activateEvent: (eventId: string) => void;
 }) {
   const { height: windowHeight, width: windowWidth } = useWindowDimensions();
   const [measuredWidth, setMeasuredWidth] = React.useState(0);
@@ -348,9 +350,9 @@ function CalendarTimeView({
   );
   return (
     <NativeView
-      onLayout={(event) => setMeasuredWidth(event.nativeEvent.layout.width)}
       style={{ height, width: '100%' }}
       testID={withTestId(testID, view)}
+      onLayout={(event) => setMeasuredWidth(event.nativeEvent.layout.width)}
     >
       {width > 0 ? (
         <TimeGrid
@@ -363,10 +365,6 @@ function CalendarTimeView({
             { height: TIME_AXIS_WIDTH, id: 'time-axis' },
             ...dates.map((date) => ({ height: dayWidth, id: formatLocalDate(date) })),
           ]}
-          onIntervalPress={(interval) => {
-            const event = eventByIntervalId.get(interval.id);
-            if (event) activateEvent(event.id);
-          }}
           orientation="vertical"
           overscanPixels={0}
           renderInterval={(interval) => (
@@ -387,6 +385,10 @@ function CalendarTimeView({
           testID={withTestId(testID, `${view}-grid`)}
           viewportControls="hidden"
           width={width}
+          onIntervalPress={(interval) => {
+            const event = eventByIntervalId.get(interval.id);
+            if (event) activateEvent(event.id);
+          }}
         />
       ) : null}
     </NativeView>
@@ -403,11 +405,11 @@ function CalendarTimeGridGeometry({
   readonly dates: readonly Date[];
   readonly dayWidth: number;
   readonly layer: {
+    readonly height: number;
     readonly origin: { readonly x: number; readonly y: number };
     readonly pixelsPerUnitX: number;
     readonly pixelsPerUnitY: number;
     readonly width: number;
-    readonly height: number;
   };
   readonly locale: string | undefined;
 }) {

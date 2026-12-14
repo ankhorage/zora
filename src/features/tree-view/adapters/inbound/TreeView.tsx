@@ -4,6 +4,7 @@ import type { TreeViewProps } from '../../../../types/tree-view';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { toggleExpandedIds } from '../../utils/toggleExpandedIds';
+
 import { TreeItem } from './TreeItem';
 
 /*** Render the themed TreeView while supporting controlled selection and expansion state. */
@@ -40,16 +41,16 @@ function TreeViewInner<TId extends string = string>({
     <View gap="none" testID={testID}>
       {nodes.map((node) => (
         <TreeItem
-          key={node.id}
           depth={0}
           expandedIds={expandedIds}
           expansionIndicator={expansionIndicator}
+          interactionPolicy={interactionPolicy}
+          key={node.id}
           node={node}
-          onSelect={onSelect}
-          onToggleExpand={handleToggleExpand}
           renderItem={renderItem}
           selectedIds={selectedIds}
-          interactionPolicy={interactionPolicy}
+          onSelect={onSelect}
+          onToggleExpand={handleToggleExpand}
         />
       ))}
     </View>

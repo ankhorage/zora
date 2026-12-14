@@ -7,6 +7,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import type { GridInteractionIntent } from '../../../../types/grid-interactions';
+
 import type { GridInteractions as GridInteractionsComponent } from './GridInteractions';
 import { GridInteractionsKeyboardProxy } from './GridInteractionsKeyboardProxy.web';
 
@@ -36,10 +37,9 @@ test('keeps a mounted RNW keyboard boundary current across parent rerenders', as
     <GridInteractions
       interactionPolicy={interactionPolicy}
       items={[{ height: 2, id: 'a', width: 3, x: 1, y: 1 }]}
-      onIntent={onIntent}
+      resizeHandle={resizeHandle}
       selectedIds={['a']}
       testID="grid-interactions"
-      resizeHandle={resizeHandle}
       viewport={{
         height: 100,
         offsetX: 0,
@@ -48,6 +48,7 @@ test('keeps a mounted RNW keyboard boundary current across parent rerenders', as
         pixelsPerUnitY: 4,
         width: 100,
       }}
+      onIntent={onIntent}
     >
       <span>nested target</span>
     </GridInteractions>
@@ -124,7 +125,6 @@ test('bridges a held Space key into web responder pan and clears it for the foll
       root,
       <GridInteractions
         items={[]}
-        onIntent={(intent) => intents.push(intent)}
         testID="grid-interactions"
         viewport={{
           height: 100,
@@ -134,6 +134,7 @@ test('bridges a held Space key into web responder pan and clears it for the foll
           pixelsPerUnitY: 4,
           width: 100,
         }}
+        onIntent={(intent) => intents.push(intent)}
       >
         <span>nested target</span>
       </GridInteractions>,
@@ -228,7 +229,6 @@ test('keeps an active RNW drag when an ancestor scroll container scrolls', async
       root,
       <GridInteractions
         items={[{ height: 2, id: 'a', width: 3, x: 1, y: 1 }]}
-        onIntent={(intent) => intents.push(intent)}
         selectedIds={['a']}
         testID="grid-interactions"
         viewport={{
@@ -239,6 +239,7 @@ test('keeps an active RNW drag when an ancestor scroll container scrolls', async
           pixelsPerUnitY: 4,
           width: 100,
         }}
+        onIntent={(intent) => intents.push(intent)}
       >
         <span>nested target</span>
       </GridInteractions>,
@@ -268,7 +269,7 @@ test('keeps an active RNW drag when an ancestor scroll container scrolls', async
 function dispatchTouch(
   browser: Window,
   surface: HTMLElement,
-  type: 'touchstart' | 'touchmove',
+  type: 'touchmove' | 'touchstart',
   pageY: number,
 ) {
   const touch = { clientX: 5, clientY: pageY, identifier: 0, pageX: 5, pageY, target: surface };

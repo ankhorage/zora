@@ -2,7 +2,7 @@ import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
 
-export type ChessBoardOrientation = 'white' | 'black';
+export type ChessBoardOrientation = 'black' | 'white';
 export type ChessPieceCode = string;
 
 /** A caller-owned cell location in a rectangular chess presentation board. */
@@ -23,15 +23,15 @@ export interface ChessMoveAttempt {
 }
 
 export interface ChessPieceState {
+  readonly cell: ChessBoardCell;
   readonly color: 'black' | 'white';
   readonly piece: ChessPieceCode;
-  readonly cell: ChessBoardCell;
 }
 
 export interface ChessPieceRenderContext {
+  readonly cell: ChessBoardCell;
   readonly color: string;
   readonly piece: ChessPieceCode;
-  readonly cell: ChessBoardCell;
   /** Available cell edge length in pixels. */
   readonly size: number;
 }
@@ -39,75 +39,75 @@ export interface ChessPieceRenderContext {
 export type ChessPieceRenderer = (context: ChessPieceRenderContext) => React.ReactNode;
 
 export interface ChessBoardColorScheme {
-  readonly lightSquare: string;
-  readonly darkSquare: string;
-  readonly lightSquareText: string;
-  readonly darkSquareText: string;
-  readonly selectedSquare: string;
-  readonly legalTarget: string;
-  readonly lastMoveFrom: string;
-  readonly lastMoveTo: string;
   readonly border: string;
   readonly coordinateText: string;
-  readonly lightPiece: string;
   readonly darkPiece: string;
+  readonly darkSquare: string;
+  readonly darkSquareText: string;
+  readonly lastMoveFrom: string;
+  readonly lastMoveTo: string;
+  readonly legalTarget: string;
+  readonly lightPiece: string;
+  readonly lightSquare: string;
+  readonly lightSquareText: string;
+  readonly selectedSquare: string;
 }
 
 export type ChessBoardColorOverrides = Partial<ChessBoardColorScheme>;
 
 export interface OpeningBookColorScheme {
   readonly border: string;
-  readonly surface: string;
-  readonly surfaceHover: string;
-  readonly selectedSurface: string;
-  readonly titleText: string;
+  readonly metricSurface: string;
   readonly primaryText: string;
   readonly secondaryText: string;
-  readonly metricSurface: string;
+  readonly selectedSurface: string;
+  readonly surface: string;
+  readonly surfaceHover: string;
+  readonly titleText: string;
 }
 export type OpeningBookColorOverrides = Partial<OpeningBookColorScheme>;
 
 export interface ChessBoardProps extends ZoraBaseProps {
+  readonly colorScheme?: ChessBoardColorOverrides;
   /** Number of displayed columns, from 2 through 24. */
   readonly columns?: number;
-  /** Number of displayed rows, from 2 through 24. */
-  readonly rows?: number;
-  readonly pieces?: readonly ChessPieceState[];
-  readonly orientation?: ChessBoardOrientation;
-  readonly selectedCell?: ChessBoardCell | null;
-  readonly legalTargets?: readonly ChessBoardCell[];
-  readonly lastMove?: ChessMoveAttempt | null;
   readonly disabled?: boolean;
-  readonly showCoordinates?: boolean;
+  readonly lastMove?: ChessMoveAttempt | null;
+  readonly legalTargets?: readonly ChessBoardCell[];
+  readonly orientation?: ChessBoardOrientation;
+  readonly pieces?: readonly ChessPieceState[];
+  readonly renderPiece?: ChessPieceRenderer;
   /** Enables explicit editor resize controls when a dimensions callback is supplied. */
   readonly resizable?: boolean;
-  readonly colorScheme?: ChessBoardColorOverrides;
+  /** Number of displayed rows, from 2 through 24. */
+  readonly rows?: number;
+  readonly selectedCell?: ChessBoardCell | null;
+  readonly showCoordinates?: boolean;
   readonly onCellPress?: (cell: ChessBoardCell) => void;
-  readonly onMoveAttempt?: (move: ChessMoveAttempt) => void;
   /** Receives a caller-owned resize proposal; ZORA never mutates board dimensions. */
   readonly onDimensionsChange?: (dimensions: ChessBoardDimensions) => void;
-  readonly renderPiece?: ChessPieceRenderer;
+  readonly onMoveAttempt?: (move: ChessMoveAttempt) => void;
 }
 
 export interface OpeningBookMove {
   readonly san: string;
-  readonly uci?: string;
-  readonly fen?: string;
-  readonly name?: string;
-  readonly eco?: string;
-  readonly games?: number;
-  readonly whiteWinRate?: number;
-  readonly drawRate?: number;
   readonly blackWinRate?: number;
+  readonly drawRate?: number;
+  readonly eco?: string;
+  readonly fen?: string;
+  readonly games?: number;
+  readonly name?: string;
+  readonly uci?: string;
+  readonly whiteWinRate?: number;
 }
 
 export interface OpeningBookProps extends ZoraBaseProps {
-  readonly moves?: readonly OpeningBookMove[];
-  readonly title?: string;
-  readonly loading?: boolean;
-  readonly errorText?: string;
-  readonly emptyText?: string;
-  readonly selectedMove?: string | null;
   readonly colorScheme?: OpeningBookColorOverrides;
+  readonly emptyText?: string;
+  readonly errorText?: string;
+  readonly loading?: boolean;
+  readonly moves?: readonly OpeningBookMove[];
+  readonly selectedMove?: null | string;
+  readonly title?: string;
   readonly onMovePress?: (move: OpeningBookMove) => void;
 }

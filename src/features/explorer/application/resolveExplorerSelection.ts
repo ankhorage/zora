@@ -10,8 +10,8 @@ export function resolveExplorerSelection(
   orderedIds: readonly string[],
   currentIds: readonly string[],
   targetId: string,
-  anchorId: string | null,
-  intent: 'replace' | 'toggle' | 'range',
+  anchorId: null | string,
+  intent: 'range' | 'replace' | 'toggle',
   mode: ExplorerSelectionMode,
 ): readonly string[] {
   const targetIndex = orderedIds.indexOf(targetId);

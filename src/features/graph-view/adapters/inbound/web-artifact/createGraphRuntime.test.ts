@@ -9,6 +9,7 @@ import type {
   GraphViewElementEvent,
   GraphViewRenderedNode,
 } from '../../../../../types/graph-view';
+
 import { createGraphRuntime } from './createGraphRuntime';
 
 test('explicit fit compacts once and controlled spacing acknowledgement does not rerun the algorithm', async () => {
@@ -29,7 +30,7 @@ test('explicit fit compacts once and controlled spacing acknowledgement does not
     layout: 'grid' as const,
     spacingFactor: 8,
     layoutOptions: {
-      boundingBox: { x1: 0, y1: 0, w: 1000, h: 800 },
+      boundingBox: { h: 800, w: 1000, x1: 0, y1: 0 },
       sort: () => {
         calls.sort += 1;
         return 0;
@@ -95,7 +96,7 @@ test('fits changed topology but preserves viewport and avoids relayout for highl
     controller.setZoom(0.7);
     controller.setPan({ x: 40, y: 30 });
     const sortCount = calls.sort;
-    runtime.update({ ...input, nodes: [{ id: 'a', classes: 'highlight' }, { id: 'b' }] });
+    runtime.update({ ...input, nodes: [{ classes: 'highlight', id: 'a' }, { id: 'b' }] });
     expect(calls.sort).toBe(sortCount);
     expect(controller.getViewport()).toEqual({ zoom: 0.7, pan: { x: 40, y: 30 } });
 
@@ -455,9 +456,9 @@ test('preserves selection and positions through hover presentation updates witho
     runtime.update({
       ...input,
       nodes: [
-        { id: 'a', classes: 'neighbor' },
-        { id: 'b', classes: 'hovered' },
-        { id: 'c', classes: 'muted' },
+        { classes: 'neighbor', id: 'a' },
+        { classes: 'hovered', id: 'b' },
+        { classes: 'muted', id: 'c' },
       ],
       edges: [{ ...input.edges[0], classes: 'neighbor' }],
     });
@@ -519,7 +520,7 @@ test('does not relayout when controlled selection adds a paint-only outline', as
     runtime.update({
       ...input,
       nodes: [
-        { id: 'src', classes: 'highlight', label: 'src' },
+        { classes: 'highlight', id: 'src', label: 'src' },
         { id: 'dependency', label: 'dependency' },
       ],
     });
@@ -578,7 +579,7 @@ test('settles the pending initial layout when presentation changes before readin
   };
   try {
     runtime.update(input);
-    runtime.update({ ...input, nodes: [{ id: 'a', classes: 'hovered' }, { id: 'b' }] });
+    runtime.update({ ...input, nodes: [{ classes: 'hovered', id: 'a' }, { id: 'b' }] });
     await ready.promise;
     expect(calls.ready).toBe(1);
     expect(calls.completed).toBe(1);

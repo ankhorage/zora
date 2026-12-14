@@ -1,14 +1,14 @@
 {
-  "extends": "expo/tsconfig.base",
   "compilerOptions": {
     "baseUrl": ".",
-    "ignoreDeprecations": "6.0",
     "forceConsistentCasingInFileNames": true,
+    "ignoreDeprecations": "6.0",
+    "module": "esnext",
     "paths": {
       "@ankhorage/zora": ["../../dist/index.d.ts"]
     },
     "skipLibCheck": true,
-    "strict": true,
-    "module": "esnext"
-  }
+    "strict": true
+  },
+  "extends": "expo/tsconfig.base"
 }

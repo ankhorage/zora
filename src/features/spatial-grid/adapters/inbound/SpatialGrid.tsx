@@ -44,8 +44,6 @@ export function SpatialGrid({
         height={height}
         interactionPolicy={interactionPolicy}
         items={orderedItems}
-        onViewportChange={onViewportChange}
-        onVisibleItemIdsChange={onVisibleItemIdsChange}
         overscanPixels={overscanPixels}
         renderItem={(gridItem) => {
           const item = itemLookup.get(gridItem.id);
@@ -66,6 +64,8 @@ export function SpatialGrid({
         revealPaddingPixels={revealPaddingPixels}
         width={width}
         zoom={zoom}
+        onViewportChange={onViewportChange}
+        onVisibleItemIdsChange={onVisibleItemIdsChange}
       />
     </NativeView>
   );

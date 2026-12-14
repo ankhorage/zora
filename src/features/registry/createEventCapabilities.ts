@@ -6,6 +6,7 @@ import type {
   ZoraComponentEventMeta,
   ZoraComponentEventPayloadFieldMeta,
 } from '../../types/authoring';
+
 import { ZORA_COMPONENT_META } from './componentMeta';
 
 /*** Projects direct-manifest ZORA event metadata into unique portable event capabilities. */

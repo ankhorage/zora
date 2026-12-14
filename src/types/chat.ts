@@ -6,65 +6,65 @@ import type { ZoraBaseProps } from './base';
 import type { ZoraColor } from './theme';
 
 export interface ChatListAvatar {
-  source?: ImageSourcePropType;
-  name?: string;
+  color?: ZoraColor;
   initials?: string;
   label?: string;
-  size?: AvatarSize;
+  name?: string;
   shape?: AvatarShape;
-  color?: ZoraColor;
+  size?: AvatarSize;
+  source?: ImageSourcePropType;
 }
 
 export interface ChatListItemProps extends ZoraBaseProps {
   title: React.ReactNode;
-  preview?: React.ReactNode;
-  meta?: React.ReactNode;
-  timestamp?: React.ReactNode;
+  accessibilityLabel?: string;
   avatar?: ChatListAvatar;
+  compact?: boolean;
+  disabled?: boolean;
   leading?: React.ReactNode;
+  meta?: React.ReactNode;
+  preview?: React.ReactNode;
+  selected?: boolean;
+  timestamp?: React.ReactNode;
   trailing?: React.ReactNode;
   unread?: boolean;
   unreadCount?: React.ReactNode;
-  selected?: boolean;
-  disabled?: boolean;
-  compact?: boolean;
-  accessibilityLabel?: string;
   onPress?: () => void;
 }
 
 export type MessageBubbleDirection = 'incoming' | 'outgoing' | 'system';
-export type MessageBubbleStatus = 'sending' | 'sent' | 'delivered' | 'read' | 'failed';
-type MessageBubbleStatusContent = MessageBubbleStatus | Exclude<React.ReactNode, string>;
+export type MessageBubbleStatus = 'delivered' | 'failed' | 'read' | 'sending' | 'sent';
+type MessageBubbleStatusContent = Exclude<React.ReactNode, string> | MessageBubbleStatus;
 
 export interface MessageBubbleAvatar {
-  source?: ImageSourcePropType;
-  name?: string;
+  color?: ZoraColor;
   initials?: string;
   label?: string;
-  size?: AvatarSize;
+  name?: string;
   shape?: AvatarShape;
-  color?: ZoraColor;
+  size?: AvatarSize;
+  source?: ImageSourcePropType;
 }
 
 export interface MessageBubbleAuthor {
-  name?: React.ReactNode;
   avatar?: MessageBubbleAvatar;
+  name?: React.ReactNode;
 }
 
 export interface MessageBubbleProps extends ZoraBaseProps {
-  direction?: MessageBubbleDirection;
-  text?: React.ReactNode;
-  children?: React.ReactNode;
-  author?: MessageBubbleAuthor;
-  timestamp?: React.ReactNode;
-  meta?: React.ReactNode;
-  status?: MessageBubbleStatusContent;
-  leading?: React.ReactNode;
-  trailing?: React.ReactNode;
-  footer?: React.ReactNode;
-  selected?: boolean;
-  disabled?: boolean;
-  compact?: boolean;
   accessibilityLabel?: string;
+  author?: MessageBubbleAuthor;
+  children?: React.ReactNode;
+  compact?: boolean;
+  direction?: MessageBubbleDirection;
+  disabled?: boolean;
+  footer?: React.ReactNode;
+  leading?: React.ReactNode;
+  meta?: React.ReactNode;
+  selected?: boolean;
+  status?: MessageBubbleStatusContent;
+  text?: React.ReactNode;
+  timestamp?: React.ReactNode;
+  trailing?: React.ReactNode;
   onPress?: () => void;
 }

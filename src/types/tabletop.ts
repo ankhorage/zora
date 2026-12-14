@@ -14,27 +14,27 @@ export interface PlayingCardValue {
 export interface TabletopSeatState {
   readonly id: string;
   readonly label: React.ReactNode;
-  readonly sublabel?: React.ReactNode;
-  readonly cards?: readonly PlayingCardValue[];
-  readonly faceDownCards?: number;
-  readonly selected?: boolean;
-  readonly muted?: boolean;
-  readonly disabled?: boolean;
-  readonly tokenLabel?: React.ReactNode;
   readonly accessibilityLabel?: string;
+  readonly cards?: readonly PlayingCardValue[];
+  readonly disabled?: boolean;
+  readonly faceDownCards?: number;
+  readonly muted?: boolean;
+  readonly selected?: boolean;
+  readonly sublabel?: React.ReactNode;
+  readonly tokenLabel?: React.ReactNode;
 }
 export type TabletopGameSeatPresentation = Omit<TabletopSeatState, 'id'>;
 export interface TabletopGameSeatDefinition {
-  readonly id: string;
   readonly defaultState: TabletopGameSeatPresentation;
+  readonly id: string;
 }
 export interface TabletopGameParticipantState {
   readonly seatId: string;
   readonly state: Partial<TabletopGameSeatPresentation>;
 }
 export interface CreateTabletopGameSeatsInput {
-  readonly seats: readonly TabletopGameSeatDefinition[];
   readonly participants: readonly TabletopGameParticipantState[];
+  readonly seats: readonly TabletopGameSeatDefinition[];
   readonly missingParticipantState?: Partial<TabletopGameSeatPresentation>;
 }
 export interface TabletopColorScheme {
@@ -60,72 +60,72 @@ export interface TabletopColorScheme {
 }
 export type TabletopColorOverrides = Partial<TabletopColorScheme>;
 export interface CardBackProps extends ZoraBaseProps {
-  readonly size?: TabletopCardSize;
-  readonly muted?: boolean;
   readonly accessibilityLabel?: string;
   readonly colorScheme?: TabletopColorOverrides;
+  readonly muted?: boolean;
+  readonly size?: TabletopCardSize;
 }
 export interface CardHandProps extends ZoraBaseProps {
-  readonly cards?: readonly PlayingCardValue[];
-  readonly faceDownCards?: number;
-  readonly size?: TabletopCardSize;
-  readonly muted?: boolean;
-  readonly colorScheme?: TabletopColorOverrides;
   readonly accessibilityLabel?: string;
+  readonly cards?: readonly PlayingCardValue[];
+  readonly colorScheme?: TabletopColorOverrides;
+  readonly faceDownCards?: number;
+  readonly muted?: boolean;
+  readonly size?: TabletopCardSize;
 }
 export interface PlayingCardProps extends ZoraBaseProps {
   readonly card: PlayingCardValue;
-  readonly size?: TabletopCardSize;
-  readonly selected?: boolean;
-  readonly muted?: boolean;
   readonly accessibilityLabel?: string;
   readonly colorScheme?: TabletopColorOverrides;
+  readonly muted?: boolean;
+  readonly selected?: boolean;
+  readonly size?: TabletopCardSize;
 }
 export interface TabletopTableProps extends ZoraBaseProps {
   readonly seats: readonly TabletopSeatState[];
+  readonly accessibilityLabel?: string;
+  readonly cardSize?: TabletopCardSize;
   readonly centerCards?: readonly PlayingCardValue[];
   readonly centerLabel?: React.ReactNode;
   readonly centerSublabel?: React.ReactNode;
-  readonly shape?: TabletopShape;
-  readonly seatCount?: TabletopSeatCount;
-  readonly cardSize?: TabletopCardSize;
-  readonly disabled?: boolean;
   readonly colorScheme?: TabletopColorOverrides;
-  readonly accessibilityLabel?: string;
+  readonly disabled?: boolean;
+  readonly seatCount?: TabletopSeatCount;
+  readonly shape?: TabletopShape;
 }
 export interface PokerTrainingPlayer {
   readonly position: string;
-  readonly stack?: number;
   readonly bet?: number;
   readonly cards?: readonly PlayingCardValue[];
   readonly folded?: boolean;
   readonly isHero?: boolean;
+  readonly stack?: number;
 }
 export type PokerTrainingTableSize = '6max' | '9max';
 export interface PokerTrainingTaskTableData {
-  readonly tableSize?: PokerTrainingTableSize;
-  readonly blinds?: { readonly small: number; readonly big: number };
-  readonly heroPosition?: string;
-  readonly heroCards?: readonly PlayingCardValue[];
+  readonly blinds?: { readonly big: number; readonly small: number };
   readonly communityCards?: readonly PlayingCardValue[];
-  readonly pot?: number;
+  readonly heroCards?: readonly PlayingCardValue[];
+  readonly heroPosition?: string;
   readonly players?: readonly PokerTrainingPlayer[];
+  readonly pot?: number;
+  readonly tableSize?: PokerTrainingTableSize;
 }
 export interface PokerTrainingTableProps extends Omit<
   TabletopTableProps,
-  'seatCount' | 'seats' | 'centerCards' | 'centerLabel' | 'centerSublabel'
+  'centerCards' | 'centerLabel' | 'centerSublabel' | 'seatCount' | 'seats'
 > {
-  readonly task?: PokerTrainingTaskTableData;
   readonly defaultStackBigBlinds?: number;
+  readonly task?: PokerTrainingTaskTableData;
 }
 export interface CreatePokerTrainingTableStateOptions {
   readonly defaultStackBigBlinds?: number;
 }
 export interface PokerTrainingTableState {
+  readonly accessibilityLabel: string;
+  readonly centerCards: readonly PlayingCardValue[];
   readonly seatCount: TabletopSeatCount;
   readonly seats: readonly TabletopSeatState[];
-  readonly centerCards: readonly PlayingCardValue[];
   readonly centerLabel?: string;
   readonly centerSublabel?: string;
-  readonly accessibilityLabel: string;
 }

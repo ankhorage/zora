@@ -1,4 +1,4 @@
-export type ZoraThemeTokenFamily = 'colors' | 'spacing' | 'radii' | 'typography' | 'shadows';
+export type ZoraThemeTokenFamily = 'colors' | 'radii' | 'shadows' | 'spacing' | 'typography';
 
 export type ZoraThemeRecipeKind = 'component' | 'pattern';
 
@@ -8,14 +8,14 @@ interface ZoraThemeRecipeFieldBase {
 }
 
 export interface ZoraThemeRecipeTokenFieldMeta extends ZoraThemeRecipeFieldBase {
-  readonly type: 'token';
   readonly tokenFamily: ZoraThemeTokenFamily;
+  readonly type: 'token';
   readonly default?: string;
 }
 
 export interface ZoraThemeRecipeChoiceFieldMeta extends ZoraThemeRecipeFieldBase {
-  readonly type: 'choice';
   readonly options: readonly string[];
+  readonly type: 'choice';
   readonly default?: string;
 }
 
@@ -25,13 +25,13 @@ export interface ZoraThemeRecipeBooleanFieldMeta extends ZoraThemeRecipeFieldBas
 }
 
 export type ZoraThemeRecipeFieldMeta =
-  ZoraThemeRecipeTokenFieldMeta | ZoraThemeRecipeChoiceFieldMeta | ZoraThemeRecipeBooleanFieldMeta;
+  ZoraThemeRecipeBooleanFieldMeta | ZoraThemeRecipeChoiceFieldMeta | ZoraThemeRecipeTokenFieldMeta;
 
 export interface ZoraThemeRecipeMeta {
-  readonly name: string;
-  readonly kind: ZoraThemeRecipeKind;
-  readonly description?: string;
   readonly fields: Readonly<Record<string, ZoraThemeRecipeFieldMeta>>;
+  readonly kind: ZoraThemeRecipeKind;
+  readonly name: string;
+  readonly description?: string;
 }
 
 export type ZoraThemeRecipeMetaRegistry = Readonly<Record<string, ZoraThemeRecipeMeta>>;
