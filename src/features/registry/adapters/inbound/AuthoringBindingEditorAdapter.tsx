@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Field, View } from '@ankhorage/surface/authoring-controls';
+import { Field } from '@ankhorage/surface/field';
+import { View } from '@ankhorage/surface/view';
 
 import type { AuthoringBindingEditorAdapterProps } from '../../../../types/authoring-adapters';
 

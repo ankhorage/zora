@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Divider as SurfaceDivider } from '@ankhorage/surface';
+import { Divider as SurfaceDivider } from '@ankhorage/surface/divider';
 
 import type { DividerProps } from '../../../../types/layout';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

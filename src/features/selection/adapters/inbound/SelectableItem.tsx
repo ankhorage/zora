@@ -1,7 +1,7 @@
 import React from 'react';
 import { type GestureResponderEvent, Platform } from 'react-native';
 
-import { Pressable } from '@ankhorage/surface/authoring-controls';
+import { Pressable } from '@ankhorage/surface/pressable';
 import type { SelectionIntent } from '@ankhorage/utility/selection';
 
 import type {

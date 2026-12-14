@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Popover } from '@ankhorage/surface';
+import { Popover } from '@ankhorage/surface/popover';
 
 import type { SelectProps } from '../../../../../types/select';
 import { View } from '../../../../layout/public';

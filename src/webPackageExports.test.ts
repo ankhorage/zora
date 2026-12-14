@@ -6,8 +6,6 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as ts from 'typescript';
 
-import { rewriteSurfaceWebSpecifiers } from '../scripts/web-artifacts/createWebBuildPlugins';
-
 const forbiddenWebDependencies = [
   'expo-document-picker',
   'expo-image-picker',
@@ -61,8 +59,8 @@ test('publishes every generated web-only artifact through the web package facade
   expect(facade).not.toContain('@ankhorage/surface');
 });
 
-/** Verifies that every emitted web artifact consumes only published browser runtime contracts. */
-test('routes generated web artifacts through the published Surface web contract', async () => {
+/** Verifies that web artifacts preserve individual Surface entrypoints and provider identity. */
+test('preserves canonical Surface entrypoints without aggregate rewrites', async () => {
   const files = [
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.js').scan())),
     ...(await Array.fromAsync(new Bun.Glob('web-dist/**/*.d.ts').scan())),
@@ -71,35 +69,27 @@ test('routes generated web artifacts through the published Surface web contract'
     files.map(async (file) => ({ file, source: await Bun.file(file).text() })),
   );
 
-  for (const { file, source } of artifacts) {
-    expect(source, file).not.toMatch(
-      /(['"])@ankhorage\/surface(?=[/'"])(?!\/(?:authoring-controls|web)\1)/u,
-    );
+  for (const { file, source } of artifacts.filter(({ file }) => file.endsWith('.js'))) {
+    expect(source, file).not.toMatch(/(['"])@ankhorage\/surface\1/u);
     expect(source, file).not.toContain('node_modules/@ankhorage/surface');
     expect(source, file).not.toContain('node_modules/react-native-web');
   }
   expect(artifacts.some(({ source }) => /from\s+['"]react-native-web['"]/u.test(source))).toBe(
     true,
   );
-});
-
-test('rewrites complete Surface specifiers without changing existing web or unrelated imports', () => {
-  const declarations = [
-    "export { Button } from '@ankhorage/surface';",
-    'export type { Theme } from "@ankhorage/surface/theme";',
-    "export { SelectionDecoration } from '@ankhorage/surface/authoring-controls';",
-    "export { View } from '@ankhorage/surface/web';",
-    "export { Other } from '@ankhorage/surface/theme/other';",
-    "export { Another } from '@ankhorage/surface-other';",
-  ];
-
-  expect(rewriteSurfaceWebSpecifiers(declarations.join('\n'))).toBe(
-    [
-      "export { Button } from '@ankhorage/surface/web';",
-      'export type { Theme } from "@ankhorage/surface/web";',
-      ...declarations.slice(2),
-    ].join('\n'),
-  );
+  expect(
+    artifacts.some(({ source }) => /from\s+['"]@ankhorage\/surface\/web['"]/u.test(source)),
+  ).toBe(false);
+  expect(
+    artifacts.some(({ source }) =>
+      /from\s+['"]@ankhorage\/surface\/(?:button|pressable|view)['"]/u.test(source),
+    ),
+  ).toBe(true);
+  expect(
+    artifacts.some(({ source }) =>
+      source.includes('useResponsiveRuntime must be used within a ResponsiveProvider'),
+    ),
+  ).toBe(false);
 });
 
 /** Verifies that each generated package subpath exposes exactly its discovered component contract. */
@@ -321,7 +311,7 @@ test('publishes SSR-safe ordinary UI through canonical web subpaths', async () =
         "export { Button } from '@ankhorage/zora/web/button';",
         "export { Card } from '@ankhorage/zora/web/card';",
         "export { DataTable } from '@ankhorage/zora/web/data-table';",
-        "export { Dialog } from '@ankhorage/zora/web/dialog';",
+        "export { Modal } from '@ankhorage/zora/web/modal';",
         "export { MetricCard } from '@ankhorage/zora/web/metric-card';",
         "export { Popover } from '@ankhorage/zora/web/popover';",
         "export { PopoverMenu } from '@ankhorage/zora/web/popover-menu';",

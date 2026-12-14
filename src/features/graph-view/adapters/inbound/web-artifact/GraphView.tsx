@@ -92,7 +92,7 @@ function useGraphViewRuntime(
   hostRef: React.RefObject<HTMLDivElement | null>,
   pointerDownReader: ReturnType<typeof createGraphPointerDownReader>,
 ) {
-  const containerRef = React.useRef<GraphContainer | null>(null);
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
   const runtimeRef = React.useRef<GraphRuntime | null>(null);
   const callbacksRef = useGraphCallbacksRef(props, hostRef);
   const [renderedNodes, setRenderedNodes] = React.useState<readonly GraphViewRenderedNode[]>([]);

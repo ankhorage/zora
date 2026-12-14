@@ -3,7 +3,7 @@ import {
   Button,
   Card,
   ContentRail,
-  Dialog,
+  Modal,
   IconButton,
   ListItem,
   MissingElement,
@@ -68,13 +68,13 @@ export function PatternGapsSection() {
       />
 
       <SectionHeader
-        title="Dialogs and cards"
-        description="Compose confirmation actions directly with Dialog and Card."
+        title="Modals and cards"
+        description="Compose confirmation actions directly with Modal, View, Text, Button, and Card."
       />
 
       <Card
-        title="ConfirmDialog"
-        description="Use confirm dialogs for destructive or important decisions."
+        title="Confirm modal"
+        description="Use application-owned modal content for destructive or important decisions."
         actions={
           <Button size="s" color="danger" variant="soft" onPress={() => setConfirmOpen(true)}>
             Open confirm
@@ -82,7 +82,7 @@ export function PatternGapsSection() {
         }
       >
         <Text emphasis="muted" variant="bodySmall">
-          Opens a mock confirmation dialog without performing a real action.
+          Opens a mock confirmation modal without performing a real action.
         </Text>
       </Card>
 
@@ -143,12 +143,15 @@ export function PatternGapsSection() {
         />
       </Card>
 
-      <Dialog
-        visible={confirmOpen}
-        title="Delete showcase item?"
-        description="This is a mock confirmation dialog composed from the canonical Dialog API."
-        onDismiss={() => setConfirmOpen(false)}
-        footer={
+      <Modal onRequestClose={() => setConfirmOpen(false)} visible={confirmOpen}>
+        <View gap="m" p="l">
+          <Text weight="semiBold">Delete showcase item?</Text>
+          <Text emphasis="muted" variant="bodySmall">
+            This is a mock confirmation modal composed from the canonical Modal API.
+          </Text>
+          <Text emphasis="muted" variant="bodySmall">
+            Consumers compose confirmation actions explicitly instead of using a preset wrapper.
+          </Text>
           <View direction={{ base: 'column', md: 'row' }} gap="s" justify="flex-end">
             <Button variant="soft" color="neutral" onPress={() => setConfirmOpen(false)}>
               Cancel
@@ -157,12 +160,8 @@ export function PatternGapsSection() {
               Delete
             </Button>
           </View>
-        }
-      >
-        <Text emphasis="muted" variant="bodySmall">
-          Consumers compose confirmation actions explicitly instead of using a preset wrapper.
-        </Text>
-      </Dialog>
+        </View>
+      </Modal>
     </ScreenSection>
   );
 }

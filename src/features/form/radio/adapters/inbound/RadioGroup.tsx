@@ -2,7 +2,7 @@ import React from 'react';
 import type { Pressable } from 'react-native';
 import { StyleSheet } from 'react-native';
 
-import { Radio } from '@ankhorage/surface';
+import { Radio } from '@ankhorage/surface/radio';
 
 import type { RadioGroupProps } from '../../../../../types/radio';
 import type { ReactNativeComponentInstance } from '../../../../../types/react-native';

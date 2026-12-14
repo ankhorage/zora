@@ -73,7 +73,6 @@ const scopedComponentFiles = [
   join(srcDir, 'features', 'card', 'adapters', 'inbound', 'MetricCard.tsx'),
   join(srcDir, 'features', 'date-picker', 'adapters', 'inbound', 'DatePicker.native.tsx'),
   join(srcDir, 'features', 'date-picker', 'adapters', 'inbound', 'DatePicker.web.tsx'),
-  join(srcDir, 'features', 'dialog', 'adapters', 'inbound', 'Dialog.tsx'),
   join(srcDir, 'features', 'form', 'checkbox', 'adapters', 'inbound', 'Checkbox.tsx'),
   join(srcDir, 'features', 'form', 'checkbox', 'adapters', 'inbound', 'CheckboxGroup.tsx'),
   join(srcDir, 'features', 'form', 'adapters', 'inbound', 'Form.tsx'),
@@ -139,7 +138,6 @@ const scopedPropTypeFiles = [
   join(srcDir, 'types', 'metric-card.ts'),
   join(srcDir, 'types', 'checkbox.ts'),
   join(srcDir, 'types', 'date-picker.ts'),
-  join(srcDir, 'types', 'dialog.ts'),
   join(srcDir, 'types', 'form.ts'),
   join(srcDir, 'types', 'heading.ts'),
   join(srcDir, 'types', 'icon.ts'),
@@ -179,7 +177,9 @@ describe('theme scope structure', () => {
   });
 
   it('delegates nested Surface runtime ownership to the public ThemeScope boundary', () => {
-    expect(themeScopeSource).toMatch(/import \{ ThemeScope \} from '@ankhorage\/surface'/u);
+    expect(themeScopeSource).toMatch(
+      /import \{ ThemeScope \} from '@ankhorage\/surface\/theme-scope'/u,
+    );
     expect(themeScopeSource).toMatch(/<ThemeScope(?=[^>]*mode=)/u);
     expect(themeScopeSource).toMatch(/inverted=\{inverted\}/u);
     expect(themeScopeSource).not.toMatch(/ThemeContext/u);

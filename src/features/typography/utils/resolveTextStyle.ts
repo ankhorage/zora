@@ -1,11 +1,7 @@
 import type { TextStyle } from 'react-native';
 
-import {
-  type Breakpoint,
-  resolveResponsive,
-  type Responsive,
-  type SurfaceTheme,
-} from '@ankhorage/surface';
+import type { Breakpoint, Responsive, SurfaceTheme } from '@ankhorage/surface';
+import { resolveResponsive } from '@ankhorage/surface/resolve-responsive';
 
 import type {
   TextAlign,

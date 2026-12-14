@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Button as SurfaceButton } from '@ankhorage/surface';
+import { Button as SurfaceButton } from '@ankhorage/surface/button';
 
 import type { ButtonProps } from '../../../../types/button';
 import { View } from '../../../layout/public';

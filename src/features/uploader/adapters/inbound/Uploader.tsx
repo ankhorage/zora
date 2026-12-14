@@ -4,12 +4,12 @@ import { formatBytes } from '@ankhorage/utility/number';
 
 import type { UploadAsset, UploaderProps, UploadType } from '../../../../types/upload';
 import { Button } from '../../../button/public';
-import { Dialog } from '../../../dialog/public';
 import { Explorer } from '../../../explorer/public';
 import { Field } from '../../../form/public';
 import { Icon } from '../../../icon/public';
 import { Image } from '../../../image/public';
 import { View } from '../../../layout/public';
+import { Modal } from '../../../modal/public';
 import { Progress } from '../../../progress/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Text } from '../../../typography/public';
@@ -294,13 +294,7 @@ function UploaderInner({
       </Field>
 
       {explorerItems !== undefined ? (
-        <Dialog
-          closeOnBackdrop
-          interactionPolicy={interactionPolicy}
-          title="Select from collection"
-          visible={explorerOpen}
-          onDismiss={() => setExplorerOpen(false)}
-        >
+        <Modal visible={explorerOpen} onRequestClose={() => setExplorerOpen(false)}>
           <Explorer
             height={360}
             interactionPolicy={interactionPolicy}
@@ -315,17 +309,11 @@ function UploaderInner({
               }
             }}
           />
-        </Dialog>
+        </Modal>
       ) : null}
 
       {canPreviewImage ? (
-        <Dialog
-          closeOnBackdrop
-          interactionPolicy={interactionPolicy}
-          title="Image preview"
-          visible={previewOpen}
-          onDismiss={() => setPreviewOpen(false)}
-        >
+        <Modal visible={previewOpen} onRequestClose={() => setPreviewOpen(false)}>
           <View gap="m">
             <Image aspectRatio={aspectRatio} fit="contain" source={value} />
             <View direction="row" justify="flex-end">
@@ -339,7 +327,7 @@ function UploaderInner({
               </Button>
             </View>
           </View>
-        </Dialog>
+        </Modal>
       ) : null}
     </>
   );

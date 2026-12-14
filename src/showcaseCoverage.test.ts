@@ -30,7 +30,7 @@ const REQUIRED_SHOWCASE_COVERAGE = {
     'CheckboxGroup',
     'Chip',
     'ChipGroup',
-    'Dialog',
+    'Modal',
     'Form',
     'FormActions',
     'FormError',

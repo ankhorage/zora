@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { useBreakpoint } from '@ankhorage/surface';
+import { useBreakpoint } from '@ankhorage/surface/use-breakpoint';
 
 import type { MasterDetailProps } from '../../../../types/master-detail';
 import { ScrollView, View } from '../../../layout/public';
