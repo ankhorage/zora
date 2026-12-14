@@ -266,8 +266,7 @@ async function assertMeasurementsAsync(
   ] as const) {
     const measurement = await browser.measureAsync(testId);
     const region = await browser.measureRegionAsync(regionId);
-    assert.equal(measurement.width, 20, `${viewport} ${phase} ${testId} width changed.`);
-    assert.equal(measurement.height, 20, `${viewport} ${phase} ${testId} height changed.`);
+    assertProgressbarMeasurement(measurement, viewport, phase, testId, 20);
     assert.equal(region.display, 'flex', `${viewport} ${phase} ${regionId} is not flex.`);
     assert.equal(region.height, viewportHeight, `${viewport} ${phase} ${regionId} height changed.`);
     assert.equal(
@@ -280,13 +279,6 @@ async function assertMeasurementsAsync(
       region.top + region.height / 2,
       `${viewport} ${phase} ${testId} is not vertically centered.`,
     );
-    assert.equal(
-      measurement.role,
-      'progressbar',
-      `${viewport} ${phase} ${testId} lacks semantics.`,
-    );
-    assert.notEqual(measurement.color, '', `${viewport} ${phase} ${testId} lacks theme color.`);
-    if (phase === 'hydrated') assert.equal(measurement.hydrated, 'true');
   }
   assert.deepEqual(
     (await browser.progressbarAccessibleNamesAsync()).sort(),
@@ -308,16 +300,23 @@ async function assertIndicatorVariantsAsync(
     ['dark-large', 36],
   ] as const) {
     const measurement = await browser.measureAsync(testId);
-    assert.equal(measurement.width, dimension, `${viewport} ${phase} ${testId} width changed.`);
-    assert.equal(measurement.height, dimension, `${viewport} ${phase} ${testId} height changed.`);
-    assert.equal(
-      measurement.role,
-      'progressbar',
-      `${viewport} ${phase} ${testId} lacks semantics.`,
-    );
-    assert.notEqual(measurement.color, '', `${viewport} ${phase} ${testId} lacks theme color.`);
-    if (phase === 'hydrated') assert.equal(measurement.hydrated, 'true');
+    assertProgressbarMeasurement(measurement, viewport, phase, testId, dimension);
   }
+}
+
+/*** Preserve one progressbar's public dimensions, semantics, color, and hydration state. */
+function assertProgressbarMeasurement(
+  measurement: SpinnerMeasurement,
+  viewport: string,
+  phase: string,
+  testId: string,
+  dimension: number,
+) {
+  assert.equal(measurement.width, dimension, `${viewport} ${phase} ${testId} width changed.`);
+  assert.equal(measurement.height, dimension, `${viewport} ${phase} ${testId} height changed.`);
+  assert.equal(measurement.role, 'progressbar', `${viewport} ${phase} ${testId} lacks semantics.`);
+  assert.notEqual(measurement.color, '', `${viewport} ${phase} ${testId} lacks theme color.`);
+  if (phase === 'hydrated') assert.equal(measurement.hydrated, 'true');
 }
 
 /*** Drive Chromium through CDP so server-only and hydrated frames use the same real browser engine. */

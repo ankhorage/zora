@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { MatrixGridSparseIndex } from '../../application/createMatrixGridSparseIndex';
+import { useRovingFocusState } from '../../../../utils/useRovingFocusState';
 import { getMatrixGridNextFocusId } from '../../application/getMatrixGridNextFocusId';
 
 /*** Keep one roving focus target and restore it after GridView virtualizes a sparse cell. */
@@ -11,10 +12,13 @@ export function useMatrixGridKeyboardFocus(
   isNavigable: (id: string) => boolean,
   onNavigate: (targetId: string, originId: string, shiftKey: boolean) => void,
 ) {
-  const [focusedId, setFocusedId] = React.useState<null | string>(null);
-  const focusedRef = React.useRef<null | string>(null);
-  const pendingFocusRef = React.useRef<null | string>(null);
-  const cellRefs = React.useRef(new Map<string, FocusableCell>());
+  const {
+    focusedId,
+    focusedRef,
+    nodeRefs: cellRefs,
+    pendingFocusRef,
+    setFocusedId,
+  } = useRovingFocusState<FocusableCell>();
   const visibleIdSet = React.useMemo(() => new Set(visibleIds), [visibleIds]);
   const tabStopId =
     focusedId !== null && visibleIdSet.has(focusedId) && isNavigable(focusedId)

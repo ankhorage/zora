@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { ExplorerItem } from '../../../../types/explorer';
+import { useRovingFocusState } from '../../../../utils/useRovingFocusState';
 import { getExplorerNextFocusId } from '../../application/getExplorerNextFocusId';
 
 /*** Tracks the one keyboard tab stop and restores focus only after a virtualized tile mounts. */
@@ -11,10 +12,13 @@ export function useExplorerKeyboardFocus(
   visibleIds: readonly string[],
   onNavigate: (targetId: string, originId: string, shiftKey: boolean) => void,
 ) {
-  const [focusedId, setFocusedId] = React.useState<null | string>(null);
-  const focusedRef = React.useRef<null | string>(null);
-  const pendingFocusRef = React.useRef<null | string>(null);
-  const tileRefs = React.useRef(new Map<string, FocusableTile>());
+  const {
+    focusedId,
+    focusedRef,
+    nodeRefs: tileRefs,
+    pendingFocusRef,
+    setFocusedId,
+  } = useRovingFocusState<FocusableTile>();
   const ids = React.useMemo(() => items.map(({ id }) => id), [items]);
   const idSet = React.useMemo(() => new Set(ids), [ids]);
   const disabledIds = React.useMemo(
