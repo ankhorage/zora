@@ -1,6 +1,11 @@
 import { expect, test } from 'bun:test';
 
-import type { TemporalEvent, TemporalRange } from './temporal';
+import type {
+  TemporalCalDavResource,
+  TemporalEvent,
+  TemporalImipEnvelope,
+  TemporalRange,
+} from './temporal';
 
 const timedRange = {
   allDay: false,
@@ -85,4 +90,53 @@ test('keeps Europe/Zurich DST, all-day and recurrence edge fixtures serializable
   } as const satisfies TemporalEvent;
 
   expect(JSON.parse(JSON.stringify([allDayEvent, event]))).toEqual([allDayEvent, event]);
+});
+
+test('retains calendaring standards data while keeping iTIP and iMIP delivery provider-neutral', () => {
+  const invitation = {
+    attendees: [
+      {
+        delegatedTo: ['delegate@example.test'],
+        email: 'attendee@example.test',
+        response: 'needs-action',
+        role: 'required',
+        rsvpRequested: true,
+      },
+    ],
+    id: 'invitation',
+    interoperability: [
+      { format: 'icalendar', value: 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n' },
+      {
+        format: 'jcal',
+        value: ['vcalendar', [], [['vevent', [['uid', {}, 'text', 'invite-1']], []]]],
+      },
+    ],
+    invitation: {
+      method: 'request',
+      sequence: 3,
+      state: 'pending',
+      uid: 'invite-1@example.test',
+    },
+    organizer: { email: 'organizer@example.test', role: 'organizer' },
+    range: timedRange,
+    title: 'Invitation',
+  } as const satisfies TemporalEvent;
+  const imip: TemporalImipEnvelope = {
+    calendarData: 'BEGIN:VCALENDAR\r\nMETHOD:REQUEST\r\nEND:VCALENDAR\r\n',
+    method: 'request',
+    recipients: ['attendee@example.test'],
+    sender: 'organizer@example.test',
+  };
+  const calDav: TemporalCalDavResource = {
+    calendarData: imip.calendarData,
+    eTag: '"revision-3"',
+    href: '/calendars/work/invite-1.ics',
+    scheduleTag: '"schedule-3"',
+  };
+
+  expect(JSON.parse(JSON.stringify({ calDav, imip, invitation }))).toEqual({
+    calDav,
+    imip,
+    invitation,
+  });
 });
