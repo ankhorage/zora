@@ -4,6 +4,11 @@ import { join, resolve } from 'node:path';
 import { existsSync } from 'node:fs';
 
 import { assert } from './utils/assert';
+import {
+  allocateChromeDebugPortAsync,
+  ChromeDevToolsProtocol,
+  createChromeDevToolsProtocolAsync,
+} from './utils/chromeDevToolsProtocol';
 
 type Sample = Readonly<{
   heapBytes?: number;
@@ -179,44 +184,21 @@ function percentile(values: readonly number[], percentile: number): number {
 }
 
 /** Drive Chromium through CDP so timing covers actual browser rendering and input dispatch. */
-class BenchmarkBrowser {
-  private nextId = 1;
-  private readonly pending = new Map<
-    number,
-    { reject(reason: unknown): void; resolve(value: unknown): void }
-  >();
-  private constructor(
-    private readonly process: ReturnType<typeof Bun.spawn>,
-    private readonly socket: WebSocket,
-  ) {
-    socket.onmessage = (event) => this.onMessage(event.data);
+class BenchmarkBrowser extends ChromeDevToolsProtocol {
+  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
+    super(process, socket);
   }
   static async createAsync() {
-    const port = await freePortAsync();
-    const process = Bun.spawn([
-      chromiumCommand,
-      '--headless=new',
-      '--remote-debugging-address=127.0.0.1',
-      `--remote-debugging-port=${port}`,
-      `--user-data-dir=${join(temporaryRoot, 'chrome')}`,
-      'about:blank',
-    ]);
-    await waitForAsync(`http://127.0.0.1:${port}/json/version`);
-    const target = (await (
-      await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })
-    ).json()) as { webSocketDebuggerUrl: string };
-    const socket = new WebSocket(target.webSocketDebuggerUrl);
-    await new Promise<void>((resolve, reject) => {
-      socket.onopen = () => resolve();
-      socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
-    });
-    const browser = new BenchmarkBrowser(process, socket);
-    await Promise.all(
-      ['Page.enable', 'Performance.enable', 'Runtime.enable'].map((method) =>
-        browser.sendAsync(method),
-      ),
+    const debugPort = await allocateChromeDebugPortAsync();
+    return createChromeDevToolsProtocolAsync(
+      {
+        chromeCommand: chromiumCommand,
+        debugPort,
+        enabledMethods: ['Page.enable', 'Performance.enable', 'Runtime.enable'],
+        userDataDirectory: join(temporaryRoot, 'chrome'),
+      },
+      (process, socket) => new BenchmarkBrowser(process, socket),
     );
-    return browser;
   }
   async sampleAsync(url: string): Promise<Sample> {
     const renderStart = performance.now();
@@ -331,18 +313,6 @@ class BenchmarkBrowser {
   private async readPointerEventsAsync(): Promise<readonly string[]> {
     return this.evaluateAsync<readonly string[]>('window.flowBenchmarkEvents ?? []');
   }
-  close() {
-    this.socket.close();
-    this.process.kill();
-  }
-  private async evaluateAsync<T>(expression: string): Promise<T> {
-    const result = (await this.sendAsync('Runtime.evaluate', {
-      awaitPromise: true,
-      expression,
-      returnByValue: true,
-    })) as { result: { value: T } };
-    return result.result.value;
-  }
   private async readStateAsync(): Promise<BenchmarkState> {
     return this.evaluateAsync<BenchmarkState>('window.flowBenchmark?.read()');
   }
@@ -400,39 +370,6 @@ class BenchmarkBrowser {
       y,
     });
   }
-  private sendAsync(method: string, params: Record<string, unknown> = {}): Promise<unknown> {
-    const id = this.nextId++;
-    this.socket.send(JSON.stringify({ id, method, params }));
-    return new Promise((resolve, reject) => this.pending.set(id, { reject, resolve }));
-  }
-  private onMessage(data: unknown) {
-    const message = JSON.parse(String(data)) as { id?: number; error?: unknown; result?: unknown };
-    if (message.id === undefined) return;
-    const pending = this.pending.get(message.id);
-    if (!pending) return;
-    this.pending.delete(message.id);
-    if (message.error) pending.reject(message.error);
-    else pending.resolve(message.result);
-  }
-}
-
-/** Allocate an ephemeral loopback debugging port. */
-async function freePortAsync() {
-  const server = Bun.serve({ port: 0, fetch: () => new Response('') });
-  const port = server.port;
-  server.stop();
-  return port;
-}
-/** Wait for an HTTP endpoint to become ready. */
-async function waitForAsync(url: string) {
-  const deadline = Date.now() + 60_000;
-  while (Date.now() < deadline) {
-    try {
-      if ((await fetch(url)).ok) return;
-    } catch {}
-    await Bun.sleep(100);
-  }
-  throw new Error(`Timed out waiting for ${url}.`);
 }
 
 await benchmarkFlowCanvasAsync();

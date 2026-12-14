@@ -17,6 +17,7 @@ import {
   ChromeDevToolsProtocol,
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
+import { runCommand } from './utils/runCommand';
 
 type SpinnerMeasurement = Readonly<{
   readonly animation: string;
@@ -45,23 +46,6 @@ const chromiumCommand =
   (process.platform === 'darwin'
     ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
     : 'google-chrome');
-
-/*** Run a consumer command and expose its complete failure output. */
-function run(
-  command: readonly string[],
-  cwd: string,
-  environment: Readonly<Record<string, string>> = {},
-) {
-  const result = Bun.spawnSync({
-    cmd: [...command],
-    cwd,
-    env: { ...process.env, CI: '1', NEXT_TELEMETRY_DISABLED: '1', ...environment },
-    stderr: 'pipe',
-    stdout: 'pipe',
-  });
-  const output = `${result.stdout.toString()}\n${result.stderr.toString()}`;
-  assert.equal(result.exitCode, 0, `${command.join(' ')} failed:\n${output}`);
-}
 
 /*** Allocate a loopback port without coupling the consumer to a fixed host port. */
 function allocatePort(): number {
@@ -523,12 +507,12 @@ function assertPublishedReactGraph(consumerRoot: string): void {
 try {
   const packageRoot = join(temporaryRoot, 'package');
   const consumerRoot = join(temporaryRoot, 'consumer');
-  run(['bun', 'run', 'build'], repositoryRoot);
+  runCommand(['bun', 'run', 'build'], repositoryRoot, { NEXT_TELEMETRY_DISABLED: '1' });
   mkdirSync(packageRoot);
-  run(
+  runCommand(
     ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageRoot],
     repositoryRoot,
-    { npm_config_cache: join(temporaryRoot, 'npm-cache') },
+    { NEXT_TELEMETRY_DISABLED: '1', npm_config_cache: join(temporaryRoot, 'npm-cache') },
   );
   const tarballs = readdirSync(packageRoot).filter((name) => name.endsWith('.tgz'));
   assert.equal(tarballs.length, 1, 'Expected exactly one packed ZORA tarball.');
@@ -538,13 +522,14 @@ try {
     join(packageRoot, tarballs[0] ?? ''),
     readSurfaceRange(repositoryRoot),
   );
-  run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
+  runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
+    NEXT_TELEMETRY_DISABLED: '1',
     TMPDIR: temporaryRoot,
   });
   assertPublishedSurfaceGraph(consumerRoot);
   assertPublishedReactGraph(consumerRoot);
-  run(['bun', 'run', 'build'], consumerRoot);
+  runCommand(['bun', 'run', 'build'], consumerRoot, { NEXT_TELEMETRY_DISABLED: '1' });
   const port = allocatePort();
   const server = Bun.spawn(['bun', 'run', 'start', '--', '--port', String(port)], {
     cwd: consumerRoot,
