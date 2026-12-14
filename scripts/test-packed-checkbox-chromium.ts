@@ -10,6 +10,7 @@ import {
   ChromeDevToolsProtocol,
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
+import { runCommand } from './utils/runCommand';
 
 type JsonRecord = Record<string, unknown>;
 
@@ -27,17 +28,17 @@ async function testPackedCheckboxChromiumAsync() {
   const consumerRoot = join(temporaryRoot, 'consumer');
   mkdirSync(packageRoot);
   mkdirSync(consumerRoot);
-  run(['bun', 'run', 'build'], repositoryRoot);
+  runCommand(['bun', 'run', 'build'], repositoryRoot);
   const tarballPath = packZora(packageRoot);
   writeConsumerPackage(consumerRoot, tarballPath);
-  run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
+  runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
     TMPDIR: temporaryRoot,
   });
   writeAcceptanceSources(consumerRoot);
   const markup = {
-    dark: runAndRead(['bun', 'server.mjs', 'dark'], consumerRoot),
-    light: runAndRead(['bun', 'server.mjs', 'light'], consumerRoot),
+    dark: runCommand(['bun', 'server.mjs', 'dark'], consumerRoot),
+    light: runCommand(['bun', 'server.mjs', 'light'], consumerRoot),
   };
   const bundle = await Bun.build({
     entrypoints: [join(consumerRoot, 'client.tsx')],
@@ -123,40 +124,9 @@ async function testPackedCheckboxChromiumAsync() {
   }
 }
 
-/*** Run one isolated process and retain output when it fails. */
-function run(
-  command: readonly string[],
-  cwd: string,
-  environment: Readonly<Record<string, string>> = {},
-) {
-  const result = Bun.spawnSync({
-    cmd: [...command],
-    cwd,
-    env: { ...process.env, CI: '1', ...environment },
-    stderr: 'pipe',
-    stdout: 'pipe',
-  });
-  const output = `${result.stdout.toString()}\n${result.stderr.toString()}`;
-  assert.equal(result.exitCode, 0, `${command.join(' ')} failed:\n${output}`);
-}
-
-/*** Run one isolated process and return its standard output. */
-function runAndRead(command: readonly string[], cwd: string): string {
-  const result = Bun.spawnSync({
-    cmd: [...command],
-    cwd,
-    env: { ...process.env, CI: '1' },
-    stderr: 'pipe',
-    stdout: 'pipe',
-  });
-  const output = `${result.stdout.toString()}\n${result.stderr.toString()}`;
-  assert.equal(result.exitCode, 0, `${command.join(' ')} failed:\n${output}`);
-  return result.stdout.toString();
-}
-
 /*** Package only the built ZORA candidate for an independent consumer installation. */
 function packZora(packageRoot: string): string {
-  run(
+  runCommand(
     ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageRoot],
     repositoryRoot,
     { npm_config_cache: join(temporaryRoot, 'npm-cache') },

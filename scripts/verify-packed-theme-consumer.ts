@@ -3,6 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { runCommand } from './utils/runCommand';
+
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-theme-consumer-'));
 const skipBuild = process.argv.includes('--skip-build');
@@ -56,23 +58,6 @@ function readPeerDependencies(): Readonly<Record<string, string>> {
   if (Object.values(dependencies).some((version) => typeof version !== 'string'))
     throw new Error('Expected ZORA peer dependency ranges to be strings.');
   return dependencies as Readonly<Record<string, string>>;
-}
-
-/*** Run one consumer-boundary command and retain its output on failure. */
-function run(
-  command: readonly string[],
-  cwd: string,
-  environment: Readonly<Record<string, string>> = {},
-): void {
-  const result = Bun.spawnSync({
-    cmd: [...command],
-    cwd,
-    env: { ...process.env, CI: '1', ...environment },
-    stderr: 'pipe',
-    stdout: 'pipe',
-  });
-  const output = `${result.stdout.toString()}\n${result.stderr.toString()}`;
-  assert.equal(result.exitCode, 0, `${command.join(' ')} failed:\n${output}`);
 }
 
 /*** Create a strict Expo and Node ESM consumer for ZORA's public color boundaries. */
@@ -157,9 +142,9 @@ function writeConsumer(consumerRoot: string, tarballPath: string): void {
 try {
   const packageDirectory = join(temporaryRoot, 'package');
   const consumerRoot = join(temporaryRoot, 'consumer');
-  if (!skipBuild) run(['bun', 'run', 'build'], repositoryRoot);
+  if (!skipBuild) runCommand(['bun', 'run', 'build'], repositoryRoot);
   mkdirSync(packageDirectory);
-  run(
+  runCommand(
     ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageDirectory],
     repositoryRoot,
     { npm_config_cache: join(temporaryRoot, 'npm-cache') },
@@ -170,15 +155,15 @@ try {
   if (tarball === undefined) throw new Error('Expected a packed ZORA tarball.');
   mkdirSync(consumerRoot);
   writeConsumer(consumerRoot, join(packageDirectory, tarball));
-  run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
+  runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
     TMPDIR: temporaryRoot,
   });
-  run(['node', 'acceptance.mjs'], consumerRoot);
-  run(['bun', 'acceptance.mjs'], consumerRoot);
-  run(['bunx', 'tsc', '--noEmit'], consumerRoot);
-  run(['bunx', 'tsc', '--project', 'tsconfig.node-next.json'], consumerRoot);
-  run(['bunx', 'expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'], consumerRoot);
+  runCommand(['node', 'acceptance.mjs'], consumerRoot);
+  runCommand(['bun', 'acceptance.mjs'], consumerRoot);
+  runCommand(['bunx', 'tsc', '--noEmit'], consumerRoot);
+  runCommand(['bunx', 'tsc', '--project', 'tsconfig.node-next.json'], consumerRoot);
+  runCommand(['bunx', 'expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'], consumerRoot);
   console.log(
     'Packed ZORA color-boundary consumer Expo TypeScript, Node ESM, Bun, and Metro iOS resolution passed.',
   );

@@ -11,27 +11,12 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { runCommand } from './utils/runCommand';
+
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-web-consumer-'));
 const skipBuild = process.argv.includes('--skip-build');
 const authoring = process.argv.includes('--authoring');
-
-/*** Run one consumer-boundary command and retain its output on failure. */
-function run(
-  command: readonly string[],
-  cwd: string,
-  environment: Readonly<Record<string, string>> = {},
-): void {
-  const result = Bun.spawnSync({
-    cmd: [...command],
-    cwd,
-    env: { ...process.env, CI: '1', ...environment },
-    stderr: 'pipe',
-    stdout: 'pipe',
-  });
-  const output = `${result.stdout.toString()}\n${result.stderr.toString()}`;
-  assert.equal(result.exitCode, 0, `${command.join(' ')} failed:\n${output}`);
-}
 
 /*** Create an isolated package manifest with only the consumer's declared dependencies. */
 function writeConsumerPackage(consumerRoot: string, tarballPath: string): void {
@@ -590,9 +575,9 @@ void props;
 try {
   const packageDirectory = join(temporaryRoot, 'package');
   const consumerRoot = join(temporaryRoot, 'consumer');
-  if (!skipBuild) run(['bun', 'run', 'build'], repositoryRoot);
+  if (!skipBuild) runCommand(['bun', 'run', 'build'], repositoryRoot);
   mkdirSync(packageDirectory);
-  run(
+  runCommand(
     ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageDirectory],
     repositoryRoot,
     { npm_config_cache: join(temporaryRoot, 'npm-cache') },
@@ -608,17 +593,17 @@ try {
     writeWebConsumerAcceptance(consumerRoot);
     writeWebTypeConsumerAcceptance(consumerRoot);
   }
-  run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
+  runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
     TMPDIR: temporaryRoot,
   });
-  run(['bun', 'acceptance.mjs'], consumerRoot);
+  runCommand(['bun', 'acceptance.mjs'], consumerRoot);
   if (!authoring) {
     verifyPackedWebDeclarationClosure(consumerRoot);
-    run(['bunx', 'tsc', '--noEmit'], consumerRoot);
+    runCommand(['bunx', 'tsc', '--noEmit'], consumerRoot);
   }
   if (authoring) {
-    run(['bunx', 'vite', 'build'], consumerRoot);
+    runCommand(['bunx', 'vite', 'build'], consumerRoot);
     console.log('Packed ZORA authoring consumer Vite/RNW render and controlled selection passed.');
   } else {
     console.log('Packed ZORA web consumer SSR, hydration, and Select interaction passed.');
