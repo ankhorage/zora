@@ -60,6 +60,7 @@ import { KeyboardAvoidingView } from '../keyboard-avoiding-view/public';
 import { AppShell, Divider, Grid, Screen, ScrollView, View } from '../layout/public';
 import { Link } from '../link/public';
 import { FlatList, List, ListItem, ListSection, SectionList } from '../list/public';
+import { Map } from '../map/public';
 import { MasterDetail } from '../master-detail/public';
 import { MatrixGrid } from '../matrix-grid/public';
 import { MissingElement } from '../missing-element/public';
@@ -162,6 +163,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   CTA,
   PaletteIcon,
   Image,
+  Map,
   KeyboardAvoidingView,
   Link,
   TextInput,

@@ -83,4 +83,8 @@ test('declares a jointly satisfiable Expo SDK 58 native peer contract with Surfa
     expect(Bun.semver.satisfies(version, zoraRange as string)).toBe(true);
     expect(Bun.semver.satisfies(version, surfaceRange as string)).toBe(true);
   }
+
+  const mapsRange = zoraPeers.get('expo-maps');
+  expect(typeof mapsRange).toBe('string');
+  expect(Bun.semver.satisfies('58.0.11', mapsRange as string)).toBe(true);
 });

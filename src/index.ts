@@ -80,6 +80,15 @@ export * from './features/layout/public';
 export * from './features/link/public';
 export * from './features/list/public';
 export type {
+  MapCamera,
+  MapCameraChangeEvent,
+  MapCoordinate,
+  MapMarker,
+  MapMarkerPressEvent,
+  MapProps,
+} from './features/map/public';
+export { Map } from './features/map/public';
+export type {
   MasterDetailActivePane,
   MasterDetailDesktopMode,
   MasterDetailMasterWidth,

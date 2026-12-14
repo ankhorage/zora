@@ -9,6 +9,7 @@ import { getDeclarationModuleSpecifier } from '../utils/getDeclarationModuleSpec
 import type { WebArtifactManifestEntry, WebArtifactTarget } from './types';
 
 const WEB_RUNTIME_EXTERNALS = new Set([
+  '@ankhorage/maps',
   '@ankhorage/runtime',
   'react-native-enriched-html',
   'react-native-web',
