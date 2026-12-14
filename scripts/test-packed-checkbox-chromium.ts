@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -11,6 +11,7 @@ import {
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
 import { runCommand } from './utils/runCommand';
+import { packSingleTarball } from './utils/packSingleTarball';
 import { resolveChromeCommand } from './utils/resolveChromeCommand';
 
 type JsonRecord = Record<string, unknown>;
@@ -26,7 +27,11 @@ async function testPackedCheckboxChromiumAsync() {
   mkdirSync(packageRoot);
   mkdirSync(consumerRoot);
   runCommand(['bun', 'run', 'build'], repositoryRoot);
-  const tarballPath = packZora(packageRoot);
+  const tarballPath = packSingleTarball(
+    packageRoot,
+    repositoryRoot,
+    join(temporaryRoot, 'npm-cache'),
+  );
   writeConsumerPackage(consumerRoot, tarballPath);
   runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
@@ -119,18 +124,6 @@ async function testPackedCheckboxChromiumAsync() {
   } finally {
     server.stop();
   }
-}
-
-/*** Package only the built ZORA candidate for an independent consumer installation. */
-function packZora(packageRoot: string): string {
-  runCommand(
-    ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageRoot],
-    repositoryRoot,
-    { npm_config_cache: join(temporaryRoot, 'npm-cache') },
-  );
-  const tarballs = readdirSync(packageRoot).filter((name) => name.endsWith('.tgz'));
-  assert.equal(tarballs.length, 1, 'Expected exactly one packed ZORA tarball.');
-  return join(packageRoot, tarballs[0] as string);
 }
 
 /*** Declare the independent public-package consumer graph. */

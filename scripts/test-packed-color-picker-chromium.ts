@@ -1,18 +1,11 @@
 import { strict as assert } from 'node:assert';
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
 import { resolveChromeCommand } from './utils/resolveChromeCommand';
+import { packSingleTarball } from './utils/packSingleTarball';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-color-picker-chromium-'));
@@ -37,7 +30,11 @@ async function testPackedColorPickerChromiumAsync() {
     TMPDIR: temporaryRoot,
   });
   run(['bun', 'run', 'build'], packageSourceRoot);
-  const tarball = pack(packageRoot, packageSourceRoot);
+  const tarball = packSingleTarball(
+    packageRoot,
+    packageSourceRoot,
+    join(temporaryRoot, 'npm-cache'),
+  );
   writeConsumer(consumerRoot, tarball, candidateDependencies);
   run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
@@ -238,17 +235,6 @@ function assertSharedOwnerIdentities(root: string): void {
       `Expected one installed ${dependency} package root.`,
     );
   }
-}
-
-function pack(packageRoot: string, packageSourceRoot: string): string {
-  run(
-    ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageRoot],
-    packageSourceRoot,
-    { npm_config_cache: join(temporaryRoot, 'npm-cache') },
-  );
-  const tarballs = readdirSync(packageRoot).filter((name) => name.endsWith('.tgz'));
-  assert.equal(tarballs.length, 1);
-  return join(packageRoot, tarballs[0] as string);
 }
 
 function writeConsumer(
