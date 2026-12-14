@@ -1,4 +1,4 @@
-import { formatLocalDate } from '@ankhorage/utility/date';
+import { addLocalDays, formatLocalDate, startOfLocalMonth } from '@ankhorage/utility/date';
 
 import type { CalendarWeekStart } from '../../../types/calendar';
 
@@ -17,16 +17,11 @@ export function createCalendarMonth(
   const leadingDays = (firstDay.getDay() - weekStartsOn + 7) % 7;
 
   return Array.from({ length: 42 }, (_, index) => {
-    const date = new Date(firstDay.getFullYear(), firstDay.getMonth(), index - leadingDays + 1);
+    const date = addLocalDays(firstDay, index - leadingDays);
     return {
       date,
       id: formatLocalDate(date),
       inDisplayedMonth: date.getMonth() === firstDay.getMonth(),
     };
   });
-}
-
-/*** Normalizes a value to the first local day of its month. */
-function startOfLocalMonth(value: Date): Date {
-  return new Date(value.getFullYear(), value.getMonth(), 1);
 }

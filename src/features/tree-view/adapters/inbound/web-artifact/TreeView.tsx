@@ -1,8 +1,6 @@
 import React from 'react';
 
-import type { SelectionIntent } from '@ankhorage/utility/selection';
-
-import { toggleExpandedIds } from '../../../utils/toggleExpandedIds';
+import { applySelectionIntent, type SelectionIntent } from '@ankhorage/utility/selection';
 
 import { TreeItemRow } from './TreeItemRow';
 
@@ -65,7 +63,7 @@ export function TreeView<TId extends string = string>({
   const expandedIds = isControlled ? controlledExpandedIds : internalExpandedIds;
   const handleToggleExpand = React.useCallback(
     (id: TId) => {
-      const nextExpandedIds = toggleExpandedIds(expandedIds, id);
+      const nextExpandedIds = applySelectionIntent(expandedIds, id, 'toggle');
       if (!isControlled) setInternalExpandedIds(nextExpandedIds);
       onExpandedChange?.(nextExpandedIds);
     },

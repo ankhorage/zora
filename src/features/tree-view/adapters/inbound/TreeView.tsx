@@ -1,9 +1,10 @@
 import React from 'react';
 
+import { applySelectionIntent } from '@ankhorage/utility/selection';
+
 import type { TreeViewProps } from '../../../../types/tree-view';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
-import { toggleExpandedIds } from '../../utils/toggleExpandedIds';
 
 import { TreeItem } from './TreeItem';
 
@@ -31,7 +32,7 @@ function TreeViewInner<TId extends string = string>({
 
   const handleToggleExpand = (id: TId) => {
     if (interactionPolicy === 'passive') return;
-    const nextExpandedIds = toggleExpandedIds(expandedIds, id);
+    const nextExpandedIds = applySelectionIntent(expandedIds, id, 'toggle');
 
     if (!isControlled) setInternalExpandedIds(nextExpandedIds);
     onExpandedChange?.(nextExpandedIds);

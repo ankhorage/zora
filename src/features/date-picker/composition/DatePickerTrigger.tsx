@@ -1,6 +1,7 @@
+import { parseLocalDate } from '@ankhorage/utility/date';
+
 import type { DatePickerProps } from '../../../types/date-picker';
 import { Button } from '../../button/public';
-import { parseLocalDate } from '../utils/localDate';
 
 /*** Renders the shared DatePicker trigger button for native and web hosts. */
 export function DatePickerTrigger({

@@ -3,14 +3,14 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { runBunCommand } from '@ankhorage/utility/bun/process';
+import { packSingleTarball } from '@ankhorage/utility/node/package';
 import { isRecord } from '@ankhorage/utility/object';
 
 import {
   allocateChromeDebugPortAsync,
   ChromeDevToolsProtocol,
 } from './utils/chromeDevToolsProtocol';
-import { runCommand } from './utils/runCommand';
-import { packSingleTarball } from './utils/packSingleTarball';
 import { resolveChromeCommand } from './utils/resolveChromeCommand';
 
 type JsonRecord = Record<string, unknown>;
@@ -25,21 +25,23 @@ async function testPackedCheckboxChromiumAsync() {
   const consumerRoot = join(temporaryRoot, 'consumer');
   mkdirSync(packageRoot);
   mkdirSync(consumerRoot);
-  runCommand(['bun', 'run', 'build'], repositoryRoot);
-  const tarballPath = packSingleTarball(
-    packageRoot,
-    repositoryRoot,
-    join(temporaryRoot, 'npm-cache'),
-  );
+  runBunCommand({ args: ['run', 'build'], command: 'bun', cwd: repositoryRoot });
+  const tarballPath = packSingleTarball({
+    cacheDirectory: join(temporaryRoot, 'npm-cache'),
+    destinationDirectory: packageRoot,
+    sourceDirectory: repositoryRoot,
+  });
   writeConsumerPackage(consumerRoot, tarballPath);
-  runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
-    BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
-    TMPDIR: temporaryRoot,
+  runBunCommand({
+    args: ['install', '--ignore-scripts'],
+    command: 'bun',
+    cwd: consumerRoot,
+    env: { BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'), TMPDIR: temporaryRoot },
   });
   writeAcceptanceSources(consumerRoot);
   const markup = {
-    dark: runCommand(['bun', 'server.mjs', 'dark'], consumerRoot),
-    light: runCommand(['bun', 'server.mjs', 'light'], consumerRoot),
+    dark: runBunCommand({ args: ['server.mjs', 'dark'], command: 'bun', cwd: consumerRoot }),
+    light: runBunCommand({ args: ['server.mjs', 'light'], command: 'bun', cwd: consumerRoot }),
   };
   const bundle = await Bun.build({
     entrypoints: [join(consumerRoot, 'client.tsx')],

@@ -3,8 +3,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { runBunCommand } from '@ankhorage/utility/bun/process';
+
 import { preparePackedConsumer } from './utils/preparePackedConsumer';
-import { runCommand } from './utils/runCommand';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-theme-consumer-'));
@@ -143,18 +144,25 @@ function writeConsumer(consumerRoot: string, tarballPath: string): void {
 try {
   const { consumerRoot, tarball } = preparePackedConsumer(temporaryRoot, repositoryRoot, skipBuild);
   writeConsumer(consumerRoot, tarball);
-  runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
-    BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
-    TMPDIR: temporaryRoot,
+  runBunCommand({
+    args: ['install', '--ignore-scripts'],
+    command: 'bun',
+    cwd: consumerRoot,
+    env: { BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'), TMPDIR: temporaryRoot },
   });
-  runCommand(['node', 'acceptance.mjs'], consumerRoot);
-  runCommand(['bun', 'acceptance.mjs'], consumerRoot);
-  runCommand(['bunx', 'tsc', '--noEmit'], consumerRoot);
-  runCommand(['bunx', 'tsc', '--project', 'tsconfig.node-next.json'], consumerRoot);
-  runCommand(
-    ['bunx', 'expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'],
-    consumerRoot,
-  );
+  runBunCommand({ args: ['acceptance.mjs'], command: 'node', cwd: consumerRoot });
+  runBunCommand({ args: ['acceptance.mjs'], command: 'bun', cwd: consumerRoot });
+  runBunCommand({ args: ['tsc', '--noEmit'], command: 'bunx', cwd: consumerRoot });
+  runBunCommand({
+    args: ['tsc', '--project', 'tsconfig.node-next.json'],
+    command: 'bunx',
+    cwd: consumerRoot,
+  });
+  runBunCommand({
+    args: ['expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'],
+    command: 'bunx',
+    cwd: consumerRoot,
+  });
   console.log(
     'Packed ZORA color-boundary consumer Expo TypeScript, Node ESM, Bun, and Metro iOS resolution passed.',
   );
