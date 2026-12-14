@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { createGanttTimeline } from './createGanttTimeline';
+import { createGanttTimeline, formatGanttTimelineLabel } from './createGanttTimeline';
 
 test('maps end and duration ranges to the shared day-scale time world', () => {
   const timeline = createGanttTimeline({
@@ -46,4 +46,34 @@ test('keeps a sub-scale task duration exact while presentation supplies its own 
   });
 
   expect(timeline.intervals[0]?.extent).toBeCloseTo(2 / 24);
+});
+
+test('gives every supported scale a readable pixel interval and an explicit UTC ruler label', () => {
+  const rows = [
+    {
+      task: {
+        id: 'task',
+        range: { end: '2026-12-02T00:00:00.000Z', start: '2026-12-01T00:00:00.000Z' },
+        title: 'Task',
+      },
+    },
+  ];
+
+  const labels = {
+    day: 'Dec 1',
+    hour: '2026-12-01 00:00',
+    month: 'Dec 2026',
+    quarter: 'Q4 2026',
+    week: 'Week of Dec 1',
+    year: '2026',
+  } as const;
+
+  for (const [scale, label] of Object.entries(labels) as [keyof typeof labels, string][]) {
+    const timeline = createGanttTimeline({ rows, scale });
+
+    expect(timeline.pixelsPerUnit).toBeGreaterThanOrEqual(80);
+    expect(
+      formatGanttTimelineLabel(timeline.originMilliseconds, timeline.unitMilliseconds, scale, 0),
+    ).toBe(label);
+  }
 });

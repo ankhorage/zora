@@ -70,6 +70,7 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
             { height: 40, id: 'bass' },
             { height: 30, id: 'strings' },
           ]}
+          laneLabelWidth={40}
           overscanPixels={0}
           renderInterval={(interval, selected) => (
             <span data-selected={selected}>{interval.id}</span>
@@ -92,6 +93,11 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
     expect(
       host.querySelector('[data-testid="time-grid-lane-label-drums"]')?.getAttribute('style'),
     ).toContain('height: 40px');
+    expect(
+      host
+        .querySelector('[data-testid="time-grid-lane-label-drums"]')
+        ?.parentElement?.getAttribute('style'),
+    ).toContain('width: 40px');
     expect(host.querySelector('[data-testid="time-grid-lane-label-bass"]')).toBeNull();
 
     const interval = host.querySelector<HTMLElement>('[data-testid="time-grid-interval-drums"]');
@@ -133,6 +139,7 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
             { height: 40, id: 'bass' },
             { height: 30, id: 'strings' },
           ]}
+          laneLabelWidth={40}
           overscanPixels={0}
           renderInterval={(interval, selected) => (
             <span data-selected={selected}>{interval.id}</span>

@@ -12,6 +12,7 @@ export interface GanttTimeline {
   readonly intervals: readonly TimeGridInterval[];
   readonly nonWorkingOffsets: readonly number[];
   readonly originMilliseconds: number;
+  readonly pixelsPerUnit: number;
   readonly unitMilliseconds: number;
 }
 
@@ -73,8 +74,34 @@ export function createGanttTimeline({
       unitMilliseconds,
     ),
     originMilliseconds: resolvedOrigin,
+    pixelsPerUnit: resolveScalePixels(scale),
     unitMilliseconds,
   };
+}
+
+/** Formats one UTC ruler mark from the same origin and units that position task intervals. */
+export function formatGanttTimelineLabel(
+  originMilliseconds: number,
+  unitMilliseconds: number,
+  scale: GanttScale,
+  offset: number,
+): string {
+  const date = new Date(originMilliseconds + offset * unitMilliseconds);
+  switch (scale) {
+    case 'hour':
+      return `${date.toISOString().slice(0, 10)} ${date.toISOString().slice(11, 13)}:00`;
+    case 'week':
+      return `Week of ${formatMonthDay(date)}`;
+    case 'month':
+      return date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC', year: 'numeric' });
+    case 'quarter':
+      return `Q${Math.floor(date.getUTCMonth() / 3) + 1} ${date.getUTCFullYear()}`;
+    case 'year':
+      return String(date.getUTCFullYear());
+    case 'day':
+    default:
+      return formatMonthDay(date);
+  }
 }
 
 /** Keeps Gantt scale selection explicit while retaining one numeric GridView world. */
@@ -94,6 +121,30 @@ function resolveScaleMilliseconds(scale: GanttScale): number {
     default:
       return DAY_MILLISECONDS;
   }
+}
+
+/** Assigns each supported scale enough screen space for its corresponding ruler labels. */
+function resolveScalePixels(scale: GanttScale): number {
+  switch (scale) {
+    case 'hour':
+      return 112;
+    case 'week':
+      return 104;
+    case 'month':
+      return 108;
+    case 'quarter':
+      return 112;
+    case 'year':
+      return 96;
+    case 'day':
+    default:
+      return 88;
+  }
+}
+
+/** Formats compact month-and-day labels without inheriting the host locale or timezone. */
+function formatMonthDay(date: Date): string {
+  return date.toLocaleString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 }
 
 /** Resolves an exclusive end from either caller-supported range shape. */

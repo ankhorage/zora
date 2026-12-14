@@ -8,16 +8,23 @@ import type { GridInteractionIntent } from '../../../../types/grid-interactions'
 import type { GridWorldLayerContext } from '../../../../types/grid-view';
 import { Button } from '../../../button/public';
 import { GridInteractions } from '../../../grid-interactions/public';
+import { GridRuler } from '../../../grid-rulers/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
+import { createGanttDependencyConnectors } from '../../application/createGanttDependencyConnectors';
 import { createGanttInteractionItems } from '../../application/createGanttInteractionItems';
 import { createGanttRows } from '../../application/createGanttRows';
-import { createGanttTimeline } from '../../application/createGanttTimeline';
+import {
+  createGanttTimeline,
+  formatGanttTimelineLabel,
+} from '../../application/createGanttTimeline';
 
 const ROW_HEIGHT = 48;
+const TASK_LIST_WIDTH = 240;
+const TIME_AXIS_HEIGHT = 28;
 const MINIMUM_HEIGHT = 192;
 const MINIMUM_WIDTH = 320;
 
@@ -55,6 +62,7 @@ function GanttInner({
     [currentDate, nonWorkingDays, rows, scale],
   );
   const width = Math.max(MINIMUM_WIDTH, windowWidth || MINIMUM_WIDTH);
+  const timelineWidth = Math.max(1, width - TASK_LIST_WIDTH);
   const height = Math.max(
     MINIMUM_HEIGHT,
     Math.min(windowHeight || MINIMUM_HEIGHT, rows.length * ROW_HEIGHT),
@@ -72,11 +80,28 @@ function GanttInner({
     height,
     offsetX: 0,
     offsetY: 0,
-    pixelsPerUnitX: 1,
+    pixelsPerUnitX: timeline.pixelsPerUnit,
     pixelsPerUnitY: 1,
-    width,
+    width: timelineWidth,
   }));
   const handleViewportChange = React.useCallback((next: GridViewport) => setViewport(next), []);
+  const timelineViewport = React.useMemo(
+    () => ({
+      ...viewport,
+      height,
+      pixelsPerUnitX: timeline.pixelsPerUnit,
+      width: timelineWidth,
+    }),
+    [height, timeline.pixelsPerUnit, timelineWidth, viewport],
+  );
+  const interactionViewport = React.useMemo(
+    () => ({
+      ...timelineViewport,
+      offsetX: timelineViewport.offsetX - TASK_LIST_WIDTH / timelineViewport.pixelsPerUnitX,
+      width,
+    }),
+    [timelineViewport, width],
+  );
   const setExpanded = React.useCallback(
     (next: readonly string[]) => {
       if (controlledExpandedTaskIds === undefined) setUncontrolledExpandedTaskIds(next);
@@ -132,60 +157,91 @@ function GanttInner({
       resizeHandle={resizeHandle}
       selectedIds={selectedTaskIds}
       testID={testID === undefined ? undefined : `${testID}-interactions`}
-      viewport={viewport}
+      viewport={interactionViewport}
       onIntent={handleIntent}
     >
-      <TimeGrid
-        interactiveLaneLabels
-        contentWidth={timeline.contentWidth}
-        height={height}
-        intervals={timeline.intervals}
-        lanes={lanes}
-        renderInterval={(interval) => {
-          const task = taskById.get(interval.id);
-          return task === undefined ? null : <GanttTaskBar task={task} />;
-        }}
-        renderLaneLabel={(lane) => {
-          const row = rows.find(({ task }) => task.id === lane.id);
-          if (row === undefined) return null;
-          const hasChildren = tasks.some((task) => task.parentId === row.task.id);
-          return (
-            <View
-              align="center"
-              direction="row"
-              gap="xxs"
-              style={{ height: ROW_HEIGHT, paddingLeft: row.depth * 16 }}
-            >
-              {hasChildren ? (
-                <Button
-                  interactionPolicy={interactionPolicy}
-                  size="s"
-                  variant="ghost"
-                  onPress={() => toggleGroup(row.task.id)}
-                >
-                  {expandedTaskIds.includes(row.task.id) ? '−' : '+'}
-                </Button>
-              ) : null}
-              <Text
-                numberOfLines={1}
-                variant="caption"
-                weight={hasChildren ? 'semiBold' : 'regular'}
+      <View style={{ width }}>
+        <View direction="row" style={{ height: TIME_AXIS_HEIGHT, width }}>
+          <View align="center" style={{ height: TIME_AXIS_HEIGHT, width: TASK_LIST_WIDTH }}>
+            <Text variant="caption" weight="semiBold">
+              Tasks
+            </Text>
+          </View>
+          <NativeView
+            style={{ height: TIME_AXIS_HEIGHT, position: 'relative', width: timelineWidth }}
+          >
+            <GridRuler
+              accessibilityLabel="Gantt time axis"
+              axis="x"
+              formatLabel={(tick) =>
+                formatGanttTimelineLabel(
+                  timeline.originMilliseconds,
+                  timeline.unitMilliseconds,
+                  scale,
+                  tick.position,
+                )
+              }
+              testID={testID === undefined ? undefined : `${testID}-time-axis`}
+              thickness={TIME_AXIS_HEIGHT}
+              tickSource={{ kind: 'ticks', specification: { mode: 'fixed', step: 1 } }}
+              viewport={timelineViewport}
+            />
+          </NativeView>
+        </View>
+        <TimeGrid
+          interactiveLaneLabels
+          contentWidth={timeline.contentWidth}
+          height={height}
+          intervals={timeline.intervals}
+          laneLabelWidth={TASK_LIST_WIDTH}
+          lanes={lanes}
+          renderInterval={(interval) => {
+            const task = taskById.get(interval.id);
+            return task === undefined ? null : <GanttTaskBar task={task} />;
+          }}
+          renderLaneLabel={(lane) => {
+            const row = rows.find(({ task }) => task.id === lane.id);
+            if (row === undefined) return null;
+            const hasChildren = tasks.some((task) => task.parentId === row.task.id);
+            return (
+              <View
+                align="center"
+                direction="row"
+                gap="xxs"
+                style={{ height: ROW_HEIGHT, paddingLeft: row.depth * 16, width: TASK_LIST_WIDTH }}
               >
-                {row.task.title}
-              </Text>
-            </View>
-          );
-        }}
-        renderWorldLayer={renderWorldLayer}
-        selectedIntervalIds={selectedTaskIds}
-        testID={testID}
-        viewportControls="hidden"
-        width={width}
-        onIntervalPress={(interval) =>
-          onSelectedTaskIdsChange?.({ selectedTaskIds: [interval.id] })
-        }
-        onViewportChange={handleViewportChange}
-      />
+                {hasChildren ? (
+                  <Button
+                    interactionPolicy={interactionPolicy}
+                    size="s"
+                    variant="ghost"
+                    onPress={() => toggleGroup(row.task.id)}
+                  >
+                    {expandedTaskIds.includes(row.task.id) ? '−' : '+'}
+                  </Button>
+                ) : null}
+                <Text
+                  numberOfLines={1}
+                  variant="caption"
+                  weight={hasChildren ? 'semiBold' : 'regular'}
+                >
+                  {row.task.title}
+                </Text>
+              </View>
+            );
+          }}
+          renderWorldLayer={renderWorldLayer}
+          selectedIntervalIds={selectedTaskIds}
+          testID={testID}
+          viewportControls="hidden"
+          width={width}
+          zoom={timeline.pixelsPerUnit}
+          onIntervalPress={(interval) =>
+            onSelectedTaskIdsChange?.({ selectedTaskIds: [interval.id] })
+          }
+          onViewportChange={handleViewportChange}
+        />
+      </View>
     </GridInteractions>
   );
 }
@@ -248,7 +304,12 @@ function GanttWorldLayer({
   readonly taskById: ReadonlyMap<string, GanttTask>;
 }) {
   const { theme } = useZoraTheme();
-  const intervalByTaskId = new Map(intervals.map((interval) => [interval.id, interval]));
+  const connectors = createGanttDependencyConnectors({
+    intervals,
+    layer,
+    placements: interactionItems,
+    taskById,
+  });
   return (
     <>
       {nonWorkingOffsets.map((offset) => (
@@ -278,50 +339,64 @@ function GanttWorldLayer({
           }}
         />
       )}
-      {intervals.flatMap((interval) =>
-        createDependencyLines(interval, intervalByTaskId, interactionItems, taskById, layer, theme),
-      )}
+      {connectors.map((connector) => (
+        <React.Fragment key={connector.id}>
+          {connector.segments.map((segment, index) => (
+            <NativeView
+              key={`${connector.id}-${index}`}
+              pointerEvents="none"
+              style={createConnectorSegmentStyle(segment, theme.semantics.neutral.divider)}
+            />
+          ))}
+          <NativeView
+            pointerEvents="none"
+            style={createConnectorArrowStyle(connector, theme.semantics.neutral.divider)}
+          />
+        </React.Fragment>
+      ))}
     </>
   );
 }
 
-/*** Creates visual dependency connectors only when both visible task endpoints are present. */
-function createDependencyLines(
-  interval: { readonly extent: number; readonly id: string; readonly start: number },
-  intervalByTaskId: ReadonlyMap<
-    string,
-    { readonly extent: number; readonly id: string; readonly start: number }
-  >,
-  interactionItems: readonly { readonly height: number; readonly id: string; readonly y: number }[],
-  taskById: ReadonlyMap<string, GanttTask>,
-  layer: GridWorldLayerContext,
-  theme: ReturnType<typeof useZoraTheme>['theme'],
-): readonly React.ReactNode[] {
-  const task = taskById.get(interval.id);
-  const targetPlacement = interactionItems.find((item) => item.id === interval.id);
-  if (task === undefined || targetPlacement === undefined) return [];
-  return (task.dependencyIds ?? []).flatMap((dependencyId) => {
-    const dependency = intervalByTaskId.get(dependencyId);
-    const sourcePlacement = interactionItems.find((item) => item.id === dependencyId);
-    if (dependency === undefined || sourcePlacement === undefined) return [];
-    const sourceX = layer.origin.x + (dependency.start + dependency.extent) * layer.pixelsPerUnitX;
-    const targetX = layer.origin.x + interval.start * layer.pixelsPerUnitX;
-    const top = layer.origin.y + Math.min(sourcePlacement.y, targetPlacement.y) + ROW_HEIGHT / 2;
-    return [
-      <NativeView
-        key={`${dependencyId}-${interval.id}`}
-        pointerEvents="none"
-        style={{
-          backgroundColor: theme.semantics.neutral.divider,
-          height: Math.max(1, Math.abs(targetPlacement.y - sourcePlacement.y)),
-          left: sourceX,
-          position: 'absolute',
-          top,
-          width: Math.max(1, targetX - sourceX),
-        }}
-      />,
-    ];
-  });
+/*** Positions one axis-aligned connector segment without turning endpoint coordinates into a box. */
+function createConnectorSegmentStyle(
+  segment: {
+    readonly fromX: number;
+    readonly fromY: number;
+    readonly toX: number;
+    readonly toY: number;
+  },
+  color: string,
+) {
+  const horizontal = segment.fromY === segment.toY;
+  return {
+    backgroundColor: color,
+    height: horizontal ? 2 : Math.max(2, Math.abs(segment.toY - segment.fromY)),
+    left: Math.min(segment.fromX, segment.toX),
+    position: 'absolute' as const,
+    top: Math.min(segment.fromY, segment.toY),
+    width: horizontal ? Math.max(2, Math.abs(segment.toX - segment.fromX)) : 2,
+  };
+}
+
+/*** Marks the target endpoint so forward and backward dependencies retain their direction. */
+function createConnectorArrowStyle(
+  connector: ReturnType<typeof createGanttDependencyConnectors>[number],
+  color: string,
+) {
+  const targetSegment = connector.segments.at(-1);
+  if (targetSegment === undefined) return {};
+  const targetX = targetSegment.toX;
+  const targetY = targetSegment.toY;
+  return {
+    backgroundColor: color,
+    height: 8,
+    left: connector.arrowDirection === 'left' ? targetX : targetX - 6,
+    position: 'absolute' as const,
+    top: targetY - 3,
+    transform: [{ rotate: '45deg' }],
+    width: 8,
+  };
 }
 
 /*** Converts a controlled GridInteractions world rectangle back into one canonical serialized range. */

@@ -24,6 +24,7 @@ export function TimeGrid({
   interactiveLaneLabels = false,
   interactionPolicy,
   intervals,
+  laneLabelWidth = 0,
   lanes,
   onFocusedIntervalIdChange,
   onIntervalPress,
@@ -42,6 +43,9 @@ export function TimeGrid({
   zoom,
 }: TimeGridProps) {
   const scale = Math.max(0.01, zoom ?? 1);
+  const resolvedLaneLabelWidth =
+    orientation === 'horizontal' && renderLaneLabel ? Math.max(0, laneLabelWidth) : 0;
+  const gridWidth = Math.max(1, width - resolvedLaneLabelWidth);
   const [scrollOffsets, setScrollOffsets] = React.useState(() => ({
     offsetX: 0,
     offsetY: 0,
@@ -52,9 +56,9 @@ export function TimeGrid({
       height,
       pixelsPerUnitX: scale,
       pixelsPerUnitY: scale,
-      width,
+      width: gridWidth,
     }),
-    [height, scale, scrollOffsets, width],
+    [gridWidth, height, scale, scrollOffsets],
   );
   const intervalById = React.useMemo(
     () => new Map(intervals.map((interval) => [interval.id, interval])),
@@ -131,7 +135,7 @@ export function TimeGrid({
         <View
           accessibilityElementsHidden={!interactiveLaneLabels}
           pointerEvents={interactiveLaneLabels ? 'auto' : 'none'}
-          style={{ height, overflow: 'hidden' }}
+          style={{ height, overflow: 'hidden', width: resolvedLaneLabelWidth }}
         >
           {visibleLabels.map((placement) => {
             const lane = lanes[placement.laneIndex];
@@ -195,7 +199,7 @@ export function TimeGrid({
         revealPaddingPixels={revealPaddingPixels}
         testID={testID === undefined ? undefined : `${testID}-viewport`}
         viewportControls={viewportControls}
-        width={width}
+        width={gridWidth}
         zoom={zoom}
         onViewportChange={handleViewportChange}
         onVisibleItemIdsChange={onVisibleIntervalIdsChange}
