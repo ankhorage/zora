@@ -233,6 +233,16 @@ test('keeps GraphView facade-owned public types on its canonical web subpath', a
   );
 });
 
+/** Verifies that the browser-only GraphView never becomes a universal React Native export. */
+test('keeps GraphView behind the canonical web-only package boundary', async () => {
+  const packageJson = (await Bun.file('package.json').json()) as {
+    readonly exports: Record<string, unknown>;
+  };
+
+  expect(packageJson.exports['./graph-view']).toBeUndefined();
+  expect(await import('@ankhorage/zora/web/graph-view')).toHaveProperty('GraphView');
+});
+
 /** Verifies that GraphView retains the TypeScript namespace which declares its public static events. */
 test('keeps GraphView static events in its generated web declaration', async () => {
   const declaration = await Bun.file(

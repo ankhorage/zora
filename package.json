@@ -345,13 +345,6 @@
       "import": "./dist/features/gradient/public.js",
       "default": "./dist/features/gradient/public.js"
     },
-    "./graph-view": {
-      "react-native": "./src/features/graph-view/public.ts",
-      "browser": "./src/features/graph-view/public.ts",
-      "types": "./dist/features/graph-view/public.d.ts",
-      "import": "./dist/features/graph-view/public.js",
-      "default": "./dist/features/graph-view/public.js"
-    },
     "./grid-interactions": {
       "react-native": "./src/features/grid-interactions/public.ts",
       "browser": "./src/features/grid-interactions/public.ts",
