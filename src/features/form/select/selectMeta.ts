@@ -1,6 +1,7 @@
 import type { ZoraComponentMeta } from '../../../types/authoring';
 
 import { createSelectBindingMeta } from './createSelectBindingMeta';
+import { createOptionItemSchema } from '../utils/createOptionItemSchema';
 
 const selectBindingMeta = createSelectBindingMeta({
   valueChangeDescription: 'Runs when the selected option value changes.',
@@ -49,15 +50,7 @@ export const selectMeta = {
       type: 'array',
       category: 'Content',
       label: 'Options',
-      itemSchema: [
-        {
-          key: 'value',
-          schema: { category: 'Content', label: 'Value', type: 'string' },
-        },
-        {
-          key: 'label',
-          schema: { category: 'Content', label: 'Label', type: 'string' },
-        },
+      itemSchema: createOptionItemSchema([
         {
           key: 'leadingMedia',
           schema: {
@@ -67,16 +60,7 @@ export const selectMeta = {
             mediaKinds: ['image'],
           },
         },
-        {
-          key: 'disabled',
-          schema: {
-            category: 'State',
-            default: false,
-            label: 'Disabled',
-            type: 'boolean',
-          },
-        },
-      ],
+      ]),
       authoring: { authority: 'instance' },
     },
     searchable: {

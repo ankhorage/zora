@@ -1,5 +1,6 @@
 import type { ZoraComponentMeta } from '../../../types/authoring';
 import { ZORA_COLORS } from '../../theme/colorModel';
+import { createOptionItemSchema } from '../utils/createOptionItemSchema';
 
 const themeAuthoring = {
   allowInstanceOverride: true,
@@ -96,23 +97,7 @@ export const radioGroupMeta = {
       type: 'array',
       category: 'Content',
       label: 'Options',
-      itemSchema: [
-        {
-          key: 'value',
-          schema: {
-            category: 'Content',
-            label: 'Value',
-            type: 'string',
-          },
-        },
-        {
-          key: 'label',
-          schema: {
-            category: 'Content',
-            label: 'Label',
-            type: 'string',
-          },
-        },
+      itemSchema: createOptionItemSchema([
         {
           key: 'description',
           schema: {
@@ -125,16 +110,7 @@ export const radioGroupMeta = {
           key: 'iconSource',
           schema: { type: 'media', category: 'Content', label: 'Icon', mediaKinds: ['image'] },
         },
-        {
-          key: 'disabled',
-          schema: {
-            category: 'State',
-            default: false,
-            label: 'Disabled',
-            type: 'boolean',
-          },
-        },
-      ],
+      ]),
       authoring: { authority: 'instance' },
     },
     orientation: {
