@@ -57,6 +57,7 @@ import { gameInputZoneMeta } from '../game/meta/gameInputZoneMeta';
 import { gameMeasurementProbeMeta } from '../game/meta/gameMeasurementProbeMeta';
 import { gameMeta } from '../game/meta/gameMeta';
 import { gameOverlayMeta } from '../game/meta/gameOverlayMeta';
+import { ganttMeta } from '../gantt/ganttMeta';
 import { gradientMeta } from '../gradient/gradientMeta';
 import { gridInteractionsMeta } from '../grid-interactions/meta';
 import { gridLineOverlayMeta, gridRulerMeta } from '../grid-rulers/meta';
@@ -165,6 +166,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Field: fieldMeta,
   Gradient: gradientMeta,
   Game: gameMeta,
+  Gantt: ganttMeta,
   GameField: gameFieldMeta,
   GameEntity: gameEntityMeta,
   GameInputZone: gameInputZoneMeta,

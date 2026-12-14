@@ -338,6 +338,13 @@
       "import": "./dist/features/game/public.js",
       "default": "./dist/features/game/public.js"
     },
+    "./gantt": {
+      "react-native": "./src/features/gantt/public.ts",
+      "browser": "./src/features/gantt/public.ts",
+      "types": "./dist/features/gantt/public.d.ts",
+      "import": "./dist/features/gantt/public.js",
+      "default": "./dist/features/gantt/public.js"
+    },
     "./gradient": {
       "react-native": "./src/features/gradient/public.ts",
       "browser": "./src/features/gradient/public.ts",

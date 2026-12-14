@@ -49,6 +49,7 @@ import {
   GameMeasurementProbe,
   GameOverlay,
 } from '../game/public';
+import { Gantt } from '../gantt/public';
 import { Gradient } from '../gradient/public';
 import { GridInteractions } from '../grid-interactions/public';
 import { GridLineOverlay, GridRuler } from '../grid-rulers/public';
@@ -157,6 +158,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   GameInputZone,
   GameMeasurementProbe,
   GameOverlay,
+  Gantt,
   Heading,
   Icon,
   IconButton,

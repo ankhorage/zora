@@ -61,6 +61,7 @@ export * from './features/form/select/public';
 export * from './features/form/switch/public';
 export * from './features/form/text-input/public';
 export * from './features/game/public';
+export * from './features/gantt/public';
 export type {
   GradientRenderer,
   GradientRendererProps,
