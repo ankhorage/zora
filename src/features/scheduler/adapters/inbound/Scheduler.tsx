@@ -6,24 +6,23 @@ import type {
   GridInteractionItem,
 } from '../../../../types/grid-interactions';
 import type { SchedulerEventChangeEvent, SchedulerProps } from '../../../../types/scheduler';
-import type {
-  TemporalDate,
-  TemporalTimedRange,
-  TemporalTimeZone,
-} from '../../../../types/temporal';
+import type { TemporalDate, TemporalTimedRange } from '../../../../types/temporal';
 import { Button } from '../../../button/public';
 import { GridInteractions } from '../../../grid-interactions/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
 import { createSchedulerPresentation } from '../../application/createSchedulerPresentation';
+import { localDateMinuteToInstant } from '../../application/localDateMinuteToInstant';
 
 const MINUTES_PER_DAY = 24 * 60;
 const TIME_AXIS_WIDTH = 56;
 const TIME_GRID_HEADER_HEIGHT = 36;
 const MINIMUM_HEIGHT = 360;
 const MINIMUM_LANE_WIDTH = 96;
+const TIME_AXIS_LANE_ID = 'scheduler-time-axis';
 
 /*** Renders a controlled time and resource Scheduler through the existing TimeGrid and GridInteractions owners. */
 export const Scheduler = withZoraThemeScope(SchedulerInner);
@@ -99,6 +98,10 @@ function SchedulerInner({
     () => presentation.lanes.map((lane) => ({ height: lane.width * laneWidth, id: lane.id })),
     [laneWidth, presentation.lanes],
   );
+  const timeGridLanes = React.useMemo(
+    () => [{ height: TIME_AXIS_WIDTH, id: TIME_AXIS_LANE_ID }, ...lanes],
+    [lanes],
+  );
   const laneOffsets = React.useMemo(
     () =>
       new Map(
@@ -138,10 +141,15 @@ function SchedulerInner({
         return;
       const changes = intent.rects.flatMap((rect) => {
         const interval = presentation.intervals.find((candidate) => candidate.id === rect.id);
-        if (!interval) return [];
+        if (!interval || interval.event.editable === false) return [];
         const { event } = interval;
-        const date = presentation.lanes.find((lane) => lane.id === interval.laneId)?.date;
-        if (!date) return [];
+        const destination = destinationAt(
+          rect.x + rect.width / 2,
+          presentation.lanes,
+          laneOffsets,
+          lanes,
+        );
+        if (!destination) return [];
         const startMinute = Math.max(
           visibleStartMinute,
           Math.round(rect.y - TIME_GRID_HEADER_HEIGHT + visibleStartMinute),
@@ -150,36 +158,33 @@ function SchedulerInner({
           startMinute + slotMinutes,
           Math.round(startMinute + rect.height),
         );
-        const resourceId = resourceIdAt(
-          rect.x + rect.width / 2,
-          presentation.lanes,
-          laneOffsets,
-          lanes,
-        );
         const change: SchedulerEventChangeEvent = {
           eventId: event.id,
           range: {
             allDay: false,
-            end: localDateMinuteToInstant(date, endMinute, timeZone),
-            start: localDateMinuteToInstant(date, startMinute, timeZone),
+            end: localDateMinuteToInstant(destination.date, endMinute, timeZone),
+            start: localDateMinuteToInstant(destination.date, startMinute, timeZone),
             timeZone,
           },
-          resourceId,
+          resourceId: destination.resourceId,
         };
         const conflictEventIds = presentation.intervals
-          .filter(
-            (candidate) =>
+          .filter((candidate) => {
+            const candidateLane = presentation.lanes.find((lane) => lane.id === candidate.laneId);
+            return (
               candidate.event.id !== event.id &&
-              candidate.resourceId === resourceId &&
+              candidateLane?.date === destination.date &&
+              candidate.resourceId === destination.resourceId &&
               candidate.start < endMinute &&
-              startMinute < candidate.start + candidate.extent,
-          )
+              startMinute < candidate.start + candidate.extent
+            );
+          })
           .map((candidate) => candidate.event.id);
         if (conflictEventIds.length > 0)
           onConflict?.({
             conflictEventIds,
             eventId: event.id,
-            resourceIds: resourceId ? [resourceId] : [],
+            resourceIds: destination.resourceId ? [destination.resourceId] : [],
           });
         return [change];
       });
@@ -204,7 +209,13 @@ function SchedulerInner({
   const selected = presentation.intervals.find((interval) => interval.event.id === selectedEventId);
   const accessibleChange = React.useCallback(
     (kind: 'move' | 'resize', direction: -1 | 1) => {
-      if (!selected || readOnly || effectivePolicy === 'passive') return;
+      if (
+        !selected ||
+        selected.event.editable === false ||
+        readOnly ||
+        effectivePolicy === 'passive'
+      )
+        return;
       const date = presentation.lanes.find((lane) => lane.id === selected.laneId)?.date;
       if (!date) return;
       const start = selected.start + (kind === 'move' ? direction * slotMinutes : 0);
@@ -288,7 +299,7 @@ function SchedulerInner({
           ))}
         </View>
       ) : null}
-      {selected ? (
+      {selected && selected.event.editable !== false ? (
         <View accessibilityLabel={`Edit ${selected.event.title}`} direction="row" gap="xs">
           <Button
             interactionPolicy={effectivePolicy}
@@ -353,7 +364,7 @@ function SchedulerInner({
               laneId: interval.laneId,
               start: TIME_GRID_HEADER_HEIGHT + interval.start - visibleStartMinute,
             }))}
-            lanes={lanes}
+            lanes={timeGridLanes}
             orientation="vertical"
             overscanPixels={0}
             renderInterval={(interval) => {
@@ -443,6 +454,7 @@ function SchedulerGeometry({
   readonly workingEndMinute: number;
   readonly workingStartMinute: number;
 }) {
+  const { theme } = useZoraTheme();
   return (
     <NativeView pointerEvents="none" style={{ height: layer.height, width: layer.width }}>
       {lanes.map((lane) => {
@@ -510,7 +522,9 @@ function SchedulerGeometry({
               key={`${overlay.date}:${laneId}:${index}`}
               style={{
                 backgroundColor:
-                  overlay.availability === 'free' ? 'transparent' : 'rgba(128,128,128,0.2)',
+                  overlay.availability === 'free'
+                    ? 'transparent'
+                    : theme.semantics.neutral.surfaceHover,
                 height: (overlay.end - overlay.start) * layer.pixelsPerUnitY,
                 left: layer.origin.x + x * layer.pixelsPerUnitX,
                 position: 'absolute',
@@ -526,7 +540,7 @@ function SchedulerGeometry({
       )}
       <NativeView
         style={{
-          backgroundColor: 'rgba(0, 0, 0, 0.06)',
+          backgroundColor: theme.semantics.neutral.surface,
           height: Math.max(0, workingStartMinute - visibleStartMinute) * layer.pixelsPerUnitY,
           left: layer.origin.x + TIME_AXIS_WIDTH * layer.pixelsPerUnitX,
           position: 'absolute',
@@ -536,7 +550,7 @@ function SchedulerGeometry({
       />
       <NativeView
         style={{
-          backgroundColor: 'rgba(0, 0, 0, 0.06)',
+          backgroundColor: theme.semantics.neutral.surface,
           height: Math.max(0, visibleEndMinute - workingEndMinute) * layer.pixelsPerUnitY,
           left: layer.origin.x + TIME_AXIS_WIDTH * layer.pixelsPerUnitX,
           position: 'absolute',
@@ -551,19 +565,19 @@ function SchedulerGeometry({
   );
 }
 
-/*** Locates the resource lane selected by GridInteractions' world-space proposal. */
-function resourceIdAt(
+/*** Locates the date and resource lane selected by GridInteractions' world-space proposal. */
+function destinationAt(
   x: number,
   presentationLanes: ReturnType<typeof createSchedulerPresentation>['lanes'],
   offsets: ReadonlyMap<string, number>,
   lanes: readonly { readonly height: number; readonly id: string }[],
-): string | undefined {
+): undefined | { readonly date: TemporalDate; readonly resourceId?: string } {
   const lane = presentationLanes.find((candidate) => {
     const offset = offsets.get(candidate.id);
     const width = lanes.find((item) => item.id === candidate.id)?.height;
     return offset !== undefined && width !== undefined && offset <= x && x < offset + width;
   });
-  return lane?.resourceId;
+  return lane === undefined ? undefined : { date: lane.date, resourceId: lane.resourceId };
 }
 
 /*** Creates grid-view snap candidates at the configured Scheduler slot granularity. */
@@ -572,43 +586,6 @@ function createSlotSnaps(start: number, end: number, slotMinutes: number) {
     coordinate: TIME_GRID_HEADER_HEIGHT + index * slotMinutes,
     kind: 'grid' as const,
   }));
-}
-
-/*** Converts one local Scheduler minute to a UTC instant through iterative Intl timezone resolution. */
-function localDateMinuteToInstant(
-  date: TemporalDate,
-  minute: number,
-  timeZone: TemporalTimeZone,
-): `${string}Z` {
-  const [year, month, day] = date.split('-').map(Number);
-  const target = Date.UTC(
-    year ?? 0,
-    (month ?? 1) - 1,
-    day ?? 1,
-    Math.floor(minute / 60),
-    minute % 60,
-  );
-  const refine = (guess: number) => {
-    const values = Object.fromEntries(
-      new Intl.DateTimeFormat('en-CA', {
-        hour: '2-digit',
-        hourCycle: 'h23',
-        minute: '2-digit',
-        timeZone,
-      })
-        .formatToParts(new Date(guess))
-        .map((part) => [part.type, part.value]),
-    );
-    const actual = Date.UTC(
-      Number(values.year ?? year),
-      Number(values.month ?? month) - 1,
-      Number(values.day ?? day),
-      Number(values.hour),
-      Number(values.minute),
-    );
-    return guess - (actual - target);
-  };
-  return new Date(refine(refine(target))).toISOString() as `${string}Z`;
 }
 
 /*** Produces a compact accessible time label without creating locale-specific scheduling state. */

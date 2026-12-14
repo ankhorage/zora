@@ -401,16 +401,21 @@ function zonedParts(
   timeZone: TemporalTimeZone,
 ): { readonly date: TemporalDate; readonly minute: number } {
   const parts = new Intl.DateTimeFormat('en-CA', {
+    calendar: 'iso8601',
+    day: '2-digit',
     hour: '2-digit',
     hourCycle: 'h23',
     minute: '2-digit',
+    month: '2-digit',
+    numberingSystem: 'latn',
     timeZone,
+    year: 'numeric',
   }).formatToParts(new Date(instant));
   const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  const date = new Intl.DateTimeFormat('en-CA', { timeZone }).format(
-    new Date(instant),
-  ) as TemporalDate;
-  return { date, minute: Number(values.hour) * 60 + Number(values.minute) };
+  return {
+    date: `${values.year}-${values.month}-${values.day}` as TemporalDate,
+    minute: Number(values.hour) * 60 + Number(values.minute),
+  };
 }
 
 /** Adds a whole number of calendar days while retaining date-only semantics. */

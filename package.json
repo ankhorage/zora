@@ -2540,6 +2540,134 @@
         }
       },
       {
+        "id": "scheduler.conflict",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Conflict",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "eventId": {
+                "type": "string",
+                "title": "Event ID"
+              },
+              "conflictEventIds": {
+                "type": "object",
+                "title": "Conflict event IDs"
+              },
+              "resourceIds": {
+                "type": "object",
+                "title": "Resource IDs"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "scheduler.create",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Create event",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "range": {
+                "type": "object",
+                "title": "Range"
+              },
+              "resourceId": {
+                "type": "string",
+                "title": "Resource ID"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "scheduler.eventMove",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Move event",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "eventId": {
+                "type": "string",
+                "title": "Event ID"
+              },
+              "range": {
+                "type": "object",
+                "title": "Range"
+              },
+              "resourceId": {
+                "type": "string",
+                "title": "Resource ID"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "scheduler.eventResize",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Resize event",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "eventId": {
+                "type": "string",
+                "title": "Event ID"
+              },
+              "range": {
+                "type": "object",
+                "title": "Range"
+              },
+              "resourceId": {
+                "type": "string",
+                "title": "Resource ID"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "scrollView.refresh",
         "owner": "@ankhorage/zora",
         "access": [

@@ -326,6 +326,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'GameMeasurementProbe',
       'OpeningBook',
       'ScanOverlay',
+      'Scheduler',
       'ProductCard',
       'Progress',
       'ProgressRing',

@@ -60,10 +60,42 @@ test('clips N-day events to visible hours and keeps all-day events outside timed
   expect(presentation.allDayEvents.map((event) => event.id)).toEqual(['holiday']);
 });
 
-function timed(id: string, start: `${string}Z`, end: `${string}Z`) {
+test('maps UTC events into the displayed local date and wall-clock extent across DST', () => {
+  const presentation = createSchedulerPresentation({
+    displayedDate: '2026-03-29',
+    events: [
+      timed('dst', '2026-03-29T00:30:00Z', '2026-03-29T02:30:00Z', 'Europe/Zurich'),
+      timed('boundary', '2026-03-29T22:30:00Z', '2026-03-29T23:30:00Z', 'Europe/Zurich'),
+    ],
+    timeZone: 'Europe/Zurich',
+    view: 'days',
+    days: 2,
+  });
+
+  expect(
+    presentation.intervals.map(({ extent, event, start }) => ({ extent, id: event.id, start })),
+  ).toEqual([
+    { extent: 180, id: 'dst', start: 90 },
+    { extent: 60, id: 'boundary', start: 30 },
+  ]);
+});
+
+test('marks event-specific readonly state on the GridInteractions item contract', () => {
+  const presentation = createSchedulerPresentation({
+    displayedDate: '2026-12-14',
+    events: [
+      { ...timed('locked', '2026-12-14T09:00:00Z', '2026-12-14T10:00:00Z'), editable: false },
+    ],
+    timeZone: 'UTC',
+  });
+
+  expect(presentation.interactionItems).toEqual([expect.objectContaining({ readOnly: true })]);
+});
+
+function timed(id: string, start: `${string}Z`, end: `${string}Z`, timeZone = 'UTC') {
   return {
     id,
-    range: { allDay: false as const, end, start, timeZone: 'UTC' },
+    range: { allDay: false as const, end, start, timeZone },
     resourceIds: ['room-a'],
     title: id,
   };
