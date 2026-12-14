@@ -28,6 +28,7 @@ export interface AppShellProps extends ZoraBaseProps {
 export interface ScreenProps extends ZoraBaseProps {
   children?: React.ReactNode;
   footer?: React.ReactNode;
+  safeArea?: SurfaceViewProps['safeArea'];
   scroll?: boolean;
   /** Internal authoring selection decoration applied to the bounded screen content host. */
   selectionDecoration?: SurfaceViewProps['selectionDecoration'];

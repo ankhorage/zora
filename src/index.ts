@@ -51,7 +51,6 @@ export * from './features/content-rail/public';
 export * from './features/data-table/public';
 export * from './features/date-picker/public';
 export * from './features/description-list/public';
-export * from './features/dialog/public';
 export * from './features/empty-state/public';
 export * from './features/explorer/public';
 export * from './features/form/checkbox/public';
@@ -81,6 +80,15 @@ export * from './features/layout/public';
 export * from './features/link/public';
 export * from './features/list/public';
 export type {
+  MapCamera,
+  MapCameraChangeEvent,
+  MapCoordinate,
+  MapMarker,
+  MapMarkerPressEvent,
+  MapProps,
+} from './features/map/public';
+export { Map } from './features/map/public';
+export type {
   MasterDetailActivePane,
   MasterDetailDesktopMode,
   MasterDetailMasterWidth,
@@ -89,6 +97,7 @@ export type {
 export { MasterDetail } from './features/master-detail/public';
 export * from './features/matrix-grid/public';
 export * from './features/missing-element/public';
+export * from './features/modal/public';
 export * from './features/navigator/public';
 export * from './features/pagination/public';
 export * from './features/palette-item/public';

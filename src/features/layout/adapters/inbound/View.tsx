@@ -15,7 +15,14 @@ function ViewInner({
   mode: _mode,
   interactionPolicy: _interactionPolicy,
   backgroundLayers,
+  safeArea = [],
   ...props
 }: ViewProps) {
-  return <SurfaceView {...props} backgroundLayers={resolveBackgroundLayers(backgroundLayers)} />;
+  return (
+    <SurfaceView
+      {...props}
+      backgroundLayers={resolveBackgroundLayers(backgroundLayers)}
+      safeArea={safeArea}
+    />
+  );
 }

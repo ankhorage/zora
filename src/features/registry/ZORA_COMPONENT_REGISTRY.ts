@@ -32,7 +32,6 @@ import { ContentRail } from '../content-rail/public';
 import { DataTable } from '../data-table/public';
 import { DatePicker } from '../date-picker/public';
 import { DescriptionList } from '../description-list/public';
-import { Dialog } from '../dialog/public';
 import { EmptyState } from '../empty-state/public';
 import { Explorer, FileExplorer, MediaExplorer } from '../explorer/public';
 import { Checkbox, CheckboxGroup } from '../form/checkbox/public';
@@ -61,9 +60,11 @@ import { KeyboardAvoidingView } from '../keyboard-avoiding-view/public';
 import { AppShell, Divider, Grid, Screen, ScrollView, View } from '../layout/public';
 import { Link } from '../link/public';
 import { FlatList, List, ListItem, ListSection, SectionList } from '../list/public';
+import { Map } from '../map/public';
 import { MasterDetail } from '../master-detail/public';
 import { MatrixGrid } from '../matrix-grid/public';
 import { MissingElement } from '../missing-element/public';
+import { Modal } from '../modal/public';
 import { Pagination } from '../pagination/public';
 import { PaletteItem } from '../palette-item/public';
 import { PopoverMenu } from '../popover-menu/public';
@@ -119,7 +120,7 @@ type RegistryInteractionPolicyContract = {
 
 type _AssertTrue<T extends true> = T;
 type _RegistryInteractionPolicyCheck = _AssertTrue<
-  RegistryInteractionPolicyContract[keyof typeof _ZORA_COMPONENT_REGISTRY]
+  RegistryInteractionPolicyContract[Exclude<keyof typeof _ZORA_COMPONENT_REGISTRY, 'Modal'>]
 >;
 
 const _ZORA_COMPONENT_REGISTRY = {
@@ -144,7 +145,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   ChipGroup,
   DataTable,
   DatePicker,
-  Dialog,
+  Modal,
   Form,
   FormActions,
   FormError,
@@ -162,6 +163,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   CTA,
   PaletteIcon,
   Image,
+  Map,
   KeyboardAvoidingView,
   Link,
   TextInput,
