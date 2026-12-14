@@ -11,7 +11,11 @@ type TemporalPickerMetaInput = Readonly<{
   readonly name: string;
   readonly pickerLabel: string;
   readonly placeholder: string;
-  readonly step?: Readonly<{ readonly default: number; readonly label: string; readonly prop: string }>;
+  readonly step?: Readonly<{
+    readonly default: number;
+    readonly label: string;
+    readonly prop: string;
+  }>;
 }>;
 
 /*** Create the shared authoring contract for a local date or time picker. */

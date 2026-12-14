@@ -163,7 +163,10 @@ try {
   runCommand(['bun', 'acceptance.mjs'], consumerRoot);
   runCommand(['bunx', 'tsc', '--noEmit'], consumerRoot);
   runCommand(['bunx', 'tsc', '--project', 'tsconfig.node-next.json'], consumerRoot);
-  runCommand(['bunx', 'expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'], consumerRoot);
+  runCommand(
+    ['bunx', 'expo', 'export', '--platform', 'ios', '--output-dir', 'dist-ios'],
+    consumerRoot,
+  );
   console.log(
     'Packed ZORA color-boundary consumer Expo TypeScript, Node ESM, Bun, and Metro iOS resolution passed.',
   );
