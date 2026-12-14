@@ -1,5 +1,7 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+export const SAFE_AREA_EDGES = ['top', 'right', 'bottom', 'left'] as const;
+
 export const LAYOUT_PROPS = {
   p: { category: 'Spacing', type: 'spacing' },
   px: { category: 'Spacing', type: 'spacing' },
