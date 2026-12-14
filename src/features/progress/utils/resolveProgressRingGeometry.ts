@@ -1,3 +1,5 @@
+import { clamp } from '@ankhorage/utility/number';
+
 export function resolveProgressRingGeometry({
   fraction,
   size,
@@ -17,7 +19,7 @@ export function resolveProgressRingGeometry({
     MINIMUM_SEGMENT_COUNT,
     Math.min(MAXIMUM_SEGMENT_COUNT, Math.round(Math.PI * centerlineRadius)),
   );
-  const normalizedFraction = Math.min(Math.max(Number.isFinite(fraction) ? fraction : 0, 0), 1);
+  const normalizedFraction = clamp(Number.isFinite(fraction) ? fraction : 0, 0, 1);
 
   return {
     diameter,

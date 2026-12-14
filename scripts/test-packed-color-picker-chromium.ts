@@ -4,8 +4,9 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
+import { packSingleTarball } from '@ankhorage/utility/node/package';
+
 import { resolveChromeCommand } from './utils/resolveChromeCommand';
-import { packSingleTarball } from './utils/packSingleTarball';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-color-picker-chromium-'));
@@ -30,11 +31,11 @@ async function testPackedColorPickerChromiumAsync() {
     TMPDIR: temporaryRoot,
   });
   run(['bun', 'run', 'build'], packageSourceRoot);
-  const tarball = packSingleTarball(
-    packageRoot,
-    packageSourceRoot,
-    join(temporaryRoot, 'npm-cache'),
-  );
+  const tarball = packSingleTarball({
+    cacheDirectory: join(temporaryRoot, 'npm-cache'),
+    destinationDirectory: packageRoot,
+    sourceDirectory: packageSourceRoot,
+  });
   writeConsumer(consumerRoot, tarball, candidateDependencies);
   run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),

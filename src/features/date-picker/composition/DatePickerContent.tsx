@@ -1,11 +1,12 @@
 import React from 'react';
 
+import { parseLocalDate } from '@ankhorage/utility/date';
+
 import type { DatePickerProps } from '../../../types/date-picker';
 import { Button } from '../../button/public';
 import { Calendar } from '../../calendar/public';
 import { View } from '../../layout/public';
 import { PickerHeader } from '../../picker/composition/PickerHeader';
-import { parseLocalDate } from '../utils/localDate';
 
 /*** Hosts the shared compact Calendar inside the existing DatePicker overlay surfaces. */
 export function DatePickerContent({

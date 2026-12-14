@@ -1,16 +1,12 @@
 import { strict as assert } from 'node:assert';
-import {
-  existsSync,
-  mkdtempSync,
-  mkdirSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { runBunCommand } from '@ankhorage/utility/bun/process';
+import { waitForHttp } from '@ankhorage/utility/http';
+import { reserveTcpPort } from '@ankhorage/utility/node/net';
+import { packSingleTarball } from '@ankhorage/utility/node/package';
 import { isRecord } from '@ankhorage/utility/object';
 
 import {
@@ -18,7 +14,6 @@ import {
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
 import { resolveChromeCommand } from './utils/resolveChromeCommand';
-import { runCommand } from './utils/runCommand';
 
 type SpinnerMeasurement = Readonly<{
   readonly animation: string;
@@ -43,14 +38,6 @@ type LoadingRegionMeasurement = Readonly<{
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-next-consumer-'));
 const chromiumCommand = resolveChromeCommand();
-
-/*** Allocate a loopback port without coupling the consumer to a fixed host port. */
-function allocatePort(): number {
-  const server = Bun.serve({ fetch: () => new Response(''), port: 0 });
-  const { port } = server;
-  server.stop();
-  return port;
-}
 
 /*** Create the smallest standalone Next consumer using only the packed public ZORA API. */
 function writeConsumer(consumerRoot: string, tarballPath: string, surfaceRange: string) {
@@ -144,23 +131,6 @@ export default function Page() {
   );
 }
 
-/*** Wait for a live HTTP response rather than assuming Next start is ready after a delay. */
-async function waitForHttpAsync(url: string): Promise<void> {
-  const deadline = Date.now() + 30_000;
-  let lastError: unknown;
-  while (Date.now() < deadline) {
-    try {
-      const response = await fetch(url);
-      if (response.ok) return;
-      lastError = new Error(`HTTP ${response.status}`);
-    } catch (error) {
-      lastError = error;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  }
-  throw new Error(`Next production consumer did not become HTTP-ready: ${String(lastError)}`);
-}
-
 /*** Assert the server response carries all deterministic spinner invariants before browser JavaScript. */
 function assertServerHtml(html: string) {
   for (const [testId, dimension] of [
@@ -200,7 +170,7 @@ function assertServerHtml(html: string) {
 
 /*** Test all mode, size, and viewport combinations before and after React hydration. */
 async function assertBrowserMatrixAsync(url: string) {
-  const browser = await ChromeSession.createAsync(allocatePort());
+  const browser = await ChromeSession.createAsync(await reserveTcpPort('Chromium DevTools'));
   try {
     for (const viewport of [
       { height: 900, label: 'desktop', mobile: false, width: 1440 },
@@ -503,30 +473,39 @@ function assertPublishedReactGraph(consumerRoot: string): void {
 try {
   const packageRoot = join(temporaryRoot, 'package');
   const consumerRoot = join(temporaryRoot, 'consumer');
-  runCommand(['bun', 'run', 'build'], repositoryRoot, { NEXT_TELEMETRY_DISABLED: '1' });
+  runBunCommand({
+    args: ['run', 'build'],
+    command: 'bun',
+    cwd: repositoryRoot,
+    env: { NEXT_TELEMETRY_DISABLED: '1' },
+  });
   mkdirSync(packageRoot);
-  runCommand(
-    ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageRoot],
-    repositoryRoot,
-    { NEXT_TELEMETRY_DISABLED: '1', npm_config_cache: join(temporaryRoot, 'npm-cache') },
-  );
-  const tarballs = readdirSync(packageRoot).filter((name) => name.endsWith('.tgz'));
-  assert.equal(tarballs.length, 1, 'Expected exactly one packed ZORA tarball.');
+  const tarball = packSingleTarball({
+    cacheDirectory: join(temporaryRoot, 'npm-cache'),
+    destinationDirectory: packageRoot,
+    sourceDirectory: repositoryRoot,
+  });
   mkdirSync(consumerRoot);
-  writeConsumer(
-    consumerRoot,
-    join(packageRoot, tarballs[0] ?? ''),
-    readSurfaceRange(repositoryRoot),
-  );
-  runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
-    BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
-    NEXT_TELEMETRY_DISABLED: '1',
-    TMPDIR: temporaryRoot,
+  writeConsumer(consumerRoot, tarball, readSurfaceRange(repositoryRoot));
+  runBunCommand({
+    args: ['install', '--ignore-scripts'],
+    command: 'bun',
+    cwd: consumerRoot,
+    env: {
+      BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
+      NEXT_TELEMETRY_DISABLED: '1',
+      TMPDIR: temporaryRoot,
+    },
   });
   assertPublishedSurfaceGraph(consumerRoot);
   assertPublishedReactGraph(consumerRoot);
-  runCommand(['bun', 'run', 'build'], consumerRoot, { NEXT_TELEMETRY_DISABLED: '1' });
-  const port = allocatePort();
+  runBunCommand({
+    args: ['run', 'build'],
+    command: 'bun',
+    cwd: consumerRoot,
+    env: { NEXT_TELEMETRY_DISABLED: '1' },
+  });
+  const port = await reserveTcpPort('Next consumer');
   const server = Bun.spawn(['bun', 'run', 'start', '--', '--port', String(port)], {
     cwd: consumerRoot,
     env: { ...process.env, CI: '1', NEXT_TELEMETRY_DISABLED: '1' },
@@ -535,7 +514,13 @@ try {
   });
   try {
     const url = `http://127.0.0.1:${port}`;
-    await waitForHttpAsync(url);
+    await waitForHttp(url, {
+      intervalMs: 100,
+      isReady: (response) => response.ok,
+      timeoutMs: 30_000,
+    }).catch(() => {
+      throw new Error('Next production consumer did not become HTTP-ready.');
+    });
     assertServerHtml(await (await fetch(url)).text());
     await assertBrowserMatrixAsync(url);
   } finally {

@@ -2,4 +2,4 @@
 '@ankhorage/zora': patch
 ---
 
-Update dependencies: `@ankhorage/utility`.
+Update `@ankhorage/utility` and migrate ZORA to its canonical consumer APIs.

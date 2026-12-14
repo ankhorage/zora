@@ -1,3 +1,5 @@
+import { filterByTextFields } from '@ankhorage/utility/search';
+
 import type { SelectOption } from '../../../../types/select';
 
 /*** Preserves option identity while limiting a searchable Select to labels matching its query. */
@@ -6,8 +8,6 @@ export function getVisibleSelectOptions<TValue extends string>(
   searchable: boolean | undefined,
   searchValue: string,
 ): readonly SelectOption<TValue>[] {
-  const query = searchValue.trim().toLocaleLowerCase();
-  if (!searchable || query.length === 0) return options;
-
-  return options.filter((option) => option.label.toLocaleLowerCase().includes(query));
+  if (!searchable) return options;
+  return filterByTextFields(options, searchValue, (option) => [option.label]);
 }

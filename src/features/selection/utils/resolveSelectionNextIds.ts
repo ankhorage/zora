@@ -1,3 +1,5 @@
+import { arraysEqual, dedupeBy } from '@ankhorage/utility/array';
+
 import type { SelectionMode } from '../../../types/selection';
 
 /*** Normalize selected ids to stable unique membership within the configured selection mode. */
@@ -5,27 +7,13 @@ export function normalizeIds(
   ids: readonly string[] | undefined,
   mode: SelectionMode,
 ): readonly string[] {
-  const uniqueIds: string[] = [];
-  const seen = new Set<string>();
-
-  for (const id of ids ?? []) {
-    if (seen.has(id)) continue;
-    seen.add(id);
-    uniqueIds.push(id);
-    if (mode === 'single') break;
-  }
-
-  return uniqueIds;
+  const uniqueIds = dedupeBy(ids ?? [], (id) => id);
+  return mode === 'single' ? uniqueIds.slice(0, 1) : uniqueIds;
 }
 
 /*** Compare ordered selection ids without allocating replacement arrays. */
 export function areIdsEqual(a: readonly string[], b: readonly string[]): boolean {
-  if (a.length !== b.length) return false;
-  for (let index = 0; index < a.length; index += 1) {
-    if (a.at(index) !== b.at(index)) return false;
-  }
-
-  return true;
+  return arraysEqual(a, b);
 }
 
 /*** Produce the canonical empty selection. */
