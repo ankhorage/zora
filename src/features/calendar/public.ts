@@ -31,3 +31,5 @@ export type {
   TemporalTone,
 } from '../../types/temporal';
 export { Calendar } from './adapters/inbound/Calendar';
+export { expandTemporalRecurrence } from './application/expandTemporalRecurrence';
+export type { TemporalExpandedOccurrence } from './application/expandTemporalRecurrence';
