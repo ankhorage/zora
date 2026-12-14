@@ -3,8 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { preparePackedConsumer } from './utils/preparePackedConsumer';
 import { runCommand } from './utils/runCommand';
-import { packSingleTarball } from './utils/packSingleTarball';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-theme-consumer-'));
@@ -141,16 +141,7 @@ function writeConsumer(consumerRoot: string, tarballPath: string): void {
 }
 
 try {
-  const packageDirectory = join(temporaryRoot, 'package');
-  const consumerRoot = join(temporaryRoot, 'consumer');
-  if (!skipBuild) runCommand(['bun', 'run', 'build'], repositoryRoot);
-  mkdirSync(packageDirectory);
-  const tarball = packSingleTarball(
-    packageDirectory,
-    repositoryRoot,
-    join(temporaryRoot, 'npm-cache'),
-  );
-  mkdirSync(consumerRoot);
+  const { consumerRoot, tarball } = preparePackedConsumer(temporaryRoot, repositoryRoot, skipBuild);
   writeConsumer(consumerRoot, tarball);
   runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),

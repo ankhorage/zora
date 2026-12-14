@@ -8,7 +8,6 @@ import { isRecord } from '@ankhorage/utility/object';
 import {
   allocateChromeDebugPortAsync,
   ChromeDevToolsProtocol,
-  createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
 import { runCommand } from './utils/runCommand';
 import { packSingleTarball } from './utils/packSingleTarball';
@@ -64,9 +63,7 @@ async function testPackedCheckboxChromiumAsync() {
   const serverUrl = `http://127.0.0.1:${server.port}`;
   try {
     for (const mode of ['light', 'dark'] as const) {
-      const preHydrationBrowser = await ChromeSession.createAsync(
-        await allocateChromeDebugPortAsync(),
-      );
+      const preHydrationBrowser = await createCheckboxChromeSessionAsync();
       try {
         await preHydrationBrowser.disableScriptExecutionAsync();
         await preHydrationBrowser.navigateAsync(`${serverUrl}?mode=${mode}`);
@@ -76,7 +73,7 @@ async function testPackedCheckboxChromiumAsync() {
       }
     }
 
-    const browser = await ChromeSession.createAsync(await allocateChromeDebugPortAsync());
+    const browser = await createCheckboxChromeSessionAsync();
     try {
       await browser.navigateAsync(serverUrl);
       const initial = await browser.waitForStateAsync((state) => state.hydrated === true);
@@ -229,30 +226,25 @@ interface AxCheckbox {
   readonly role: string | undefined;
 }
 
+/*** Create a Checkbox-specific Chromium session with its required inspection domains. */
+async function createCheckboxChromeSessionAsync(): Promise<ChromeSession> {
+  const debugPort = await allocateChromeDebugPortAsync();
+  return ChromeSession.createSessionAsync({
+    chromeCommand: chromiumCommand,
+    debugPort,
+    enabledMethods: [
+      'Accessibility.enable',
+      'DOM.enable',
+      'Log.enable',
+      'Page.enable',
+      'Runtime.enable',
+    ],
+    userDataDirectory: join(temporaryRoot, `chrome-${debugPort}`),
+  });
+}
+
 /*** Drive Chromium exclusively through the public DevTools Protocol. */
 class ChromeSession extends ChromeDevToolsProtocol {
-  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
-    super(process, socket);
-  }
-
-  static async createAsync(debugPort: number): Promise<ChromeSession> {
-    return createChromeDevToolsProtocolAsync(
-      {
-        chromeCommand: chromiumCommand,
-        debugPort,
-        enabledMethods: [
-          'Accessibility.enable',
-          'DOM.enable',
-          'Log.enable',
-          'Page.enable',
-          'Runtime.enable',
-        ],
-        userDataDirectory: join(temporaryRoot, `chrome-${debugPort}`),
-      },
-      (process, socket) => new ChromeSession(process, socket),
-    );
-  }
-
   async axCheckedAsync(name: string): Promise<string | undefined> {
     return (await this.axCheckboxAsync(name)).checked;
   }

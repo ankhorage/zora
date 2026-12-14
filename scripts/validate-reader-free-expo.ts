@@ -6,6 +6,10 @@ import { basename, join, resolve } from 'node:path';
 import { isRecord } from '@ankhorage/utility/object';
 
 import { assert } from './utils/assert';
+import {
+  ChromeDevToolsProtocol,
+  createChromeDevToolsProtocolAsync,
+} from './utils/chromeDevToolsProtocol';
 
 type JsonObject = Record<string, unknown>;
 type Variant = 'root-baseline' | 'reader-free' | 'reader-control';
@@ -13,13 +17,6 @@ type BundleProbe = {
   readonly body: string;
   readonly response: Response;
   readonly observations: readonly string[];
-};
-type ChromeProtocolMessage = {
-  readonly error?: unknown;
-  readonly id?: number;
-  readonly method?: string;
-  readonly params?: unknown;
-  readonly result?: unknown;
 };
 type NetworkResponse = {
   readonly requestId: string;
@@ -228,103 +225,26 @@ async function readStreamAsync(
   }
 }
 
-function parseChromeProtocolMessage(data: unknown): ChromeProtocolMessage | null {
-  const source =
-    typeof data === 'string'
-      ? data
-      : data instanceof ArrayBuffer
-        ? Buffer.from(data).toString()
-        : '';
-  if (!source) return null;
-  const parsed = JSON.parse(source) as unknown;
-  if (!isRecord(parsed)) return null;
-  return {
-    ...(typeof parsed.id === 'number' ? { id: parsed.id } : {}),
-    ...(typeof parsed.method === 'string' ? { method: parsed.method } : {}),
-    ...('params' in parsed ? { params: parsed.params } : {}),
-    ...('result' in parsed ? { result: parsed.result } : {}),
-    ...('error' in parsed ? { error: parsed.error } : {}),
-  };
-}
-
-async function waitForHttpAsync(url: string, timeoutMs: number): Promise<void> {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    try {
-      if ((await fetch(url)).ok) return;
-    } catch {
-      // Chrome may still be starting its debugging endpoint.
-    }
-    await Bun.sleep(100);
-  }
-  throw new Error(`Timed out waiting for Chrome at ${url}.`);
-}
-
-class ChromeSession {
-  readonly consoleErrors: string[] = [];
-  readonly exceptions: string[] = [];
+class ChromeSession extends ChromeDevToolsProtocol {
   readonly failedRequests: string[] = [];
   readonly responses: NetworkResponse[] = [];
-  private nextId = 1;
-  private readonly pending = new Map<
-    number,
-    { reject: (error: Error) => void; resolve: (value: unknown) => void }
-  >();
 
-  private constructor(
-    private readonly process: ReturnType<typeof Bun.spawn>,
-    private readonly socket: WebSocket,
-  ) {
-    this.socket.onmessage = (event) => this.handleMessage(event.data);
+  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
+    super(process, socket);
   }
 
   static async createAsync(debugPort: number, profileDirectory: string): Promise<ChromeSession> {
     mkdirSync(profileDirectory, { recursive: true });
-    const process = Bun.spawn(
-      [
-        chromiumCommand,
-        '--headless=new',
-        '--no-sandbox',
-        '--disable-gpu',
-        '--no-first-run',
-        '--no-default-browser-check',
-        '--remote-debugging-address=127.0.0.1',
-        `--remote-debugging-port=${debugPort}`,
-        `--user-data-dir=${profileDirectory}`,
-        'about:blank',
-      ],
-      { stderr: 'pipe', stdout: 'pipe' },
+    return createChromeDevToolsProtocolAsync(
+      {
+        additionalArguments: ['--no-sandbox', '--disable-gpu'],
+        chromeCommand: chromiumCommand,
+        debugPort,
+        enabledMethods: ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable'],
+        userDataDirectory: profileDirectory,
+      },
+      (process, socket) => new ChromeSession(process, socket),
     );
-    try {
-      await waitForHttpAsync(
-        `http://127.0.0.1:${debugPort}/json/version`,
-        BROWSER_READY_TIMEOUT_MS,
-      );
-      const response = await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {
-        method: 'PUT',
-      });
-      assert(response.ok, `Chrome page creation returned HTTP ${response.status}.`);
-      const target = (await response.json()) as { readonly webSocketDebuggerUrl?: unknown };
-      assert(
-        typeof target.webSocketDebuggerUrl === 'string',
-        'Chrome page creation returned no debugger URL.',
-      );
-      const socket = new WebSocket(target.webSocketDebuggerUrl);
-      await new Promise<void>((resolve, reject) => {
-        socket.onopen = () => resolve();
-        socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
-      });
-      const session = new ChromeSession(process, socket);
-      await Promise.all(
-        ['Page.enable', 'Runtime.enable', 'Log.enable', 'Network.enable'].map((method) =>
-          session.sendAsync(method),
-        ),
-      );
-      return session;
-    } catch (error) {
-      process.kill();
-      throw error;
-    }
   }
 
   async navigateAsync(url: string): Promise<void> {
@@ -367,20 +287,6 @@ class ChromeSession {
     return { body: result.body, response };
   }
 
-  close(): void {
-    this.socket.close();
-    this.process.kill();
-  }
-
-  private async evaluateAsync<T>(expression: string): Promise<T> {
-    const result = await this.sendAsync('Runtime.evaluate', { expression, returnByValue: true });
-    assert(
-      isRecord(result) && isRecord(result.result) && 'value' in result.result,
-      `Chrome evaluation returned no value for ${expression}.`,
-    );
-    return result.result.value as T;
-  }
-
   private async waitForDocumentAsync(): Promise<void> {
     const deadline = Date.now() + BROWSER_READY_TIMEOUT_MS;
     while (Date.now() < deadline) {
@@ -390,20 +296,9 @@ class ChromeSession {
     throw new Error('Timed out waiting for Chrome document readiness.');
   }
 
-  private handleMessage(data: unknown): void {
-    const message = parseChromeProtocolMessage(data);
-    if (!message) return;
-    if (message.id !== undefined) {
-      const pending = this.pending.get(message.id);
-      if (!pending) return;
-      this.pending.delete(message.id);
-      if (message.error) pending.reject(new Error(JSON.stringify(message.error)));
-      else pending.resolve(message.result);
-      return;
-    }
-    const params = isRecord(message.params) ? message.params : {};
+  protected handleNotification(method: string, params: Readonly<Record<string, unknown>>): void {
     if (
-      message.method === 'Network.responseReceived' &&
+      method === 'Network.responseReceived' &&
       isRecord(params.response) &&
       typeof params.requestId === 'string' &&
       typeof params.response.status === 'number' &&
@@ -415,27 +310,10 @@ class ChromeSession {
         url: params.response.url,
       });
     }
-    if (message.method === 'Network.loadingFailed' && typeof params.errorText === 'string')
+    if (method === 'Network.loadingFailed' && typeof params.errorText === 'string')
       this.failedRequests.push(params.errorText);
-    if (message.method === 'Runtime.exceptionThrown')
-      this.exceptions.push(JSON.stringify(params.exceptionDetails));
-    if (
-      message.method === 'Log.entryAdded' &&
-      isRecord(params.entry) &&
-      params.entry.level === 'error'
-    )
-      this.consoleErrors.push(String(params.entry.text ?? 'unknown Log error'));
-    if (message.method === 'Runtime.consoleAPICalled' && params.type === 'error')
+    if (method === 'Runtime.consoleAPICalled' && params.type === 'error')
       this.consoleErrors.push(JSON.stringify(params.args ?? []));
-  }
-
-  private sendAsync(method: string, params?: Readonly<Record<string, unknown>>): Promise<unknown> {
-    const id = this.nextId++;
-    const response = new Promise<unknown>((resolve, reject) =>
-      this.pending.set(id, { reject, resolve }),
-    );
-    this.socket.send(JSON.stringify(params ? { id, method, params } : { id, method }));
-    return response;
   }
 }
 

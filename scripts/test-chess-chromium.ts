@@ -8,7 +8,6 @@ import { buildBrowserFixtureAsync } from './utils/buildBrowserFixture';
 import {
   allocateChromeDebugPortAsync,
   ChromeDevToolsProtocol,
-  createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
 import { resolveChromeCommand } from './utils/resolveChromeCommand';
 
@@ -52,7 +51,11 @@ async function testChessChromiumAsync() {
     },
     port: 0,
   });
-  const browser = await ChromeSession.createAsync(await allocateChromeDebugPortAsync());
+  const browser = await ChromeSession.createSessionAsync({
+    chromeCommand: chromiumCommand,
+    debugPort: await allocateChromeDebugPortAsync(),
+    userDataDirectory: join(temporaryRoot, `chrome-${Date.now()}`),
+  });
   try {
     await browser.navigateAsync(`http://127.0.0.1:${server.port}`);
     const initial = await browser.waitForStateAsync((state) => hasRects(state));
@@ -137,21 +140,6 @@ function hasRects(state: ChessState) {
 
 /*** Drive headless Chromium only through its public DevTools Protocol endpoint. */
 class ChromeSession extends ChromeDevToolsProtocol {
-  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
-    super(process, socket);
-  }
-
-  static async createAsync(debugPort: number): Promise<ChromeSession> {
-    return createChromeDevToolsProtocolAsync(
-      {
-        chromeCommand: chromiumCommand,
-        debugPort,
-        userDataDirectory: join(temporaryRoot, `chrome-${debugPort}`),
-      },
-      (process, socket) => new ChromeSession(process, socket),
-    );
-  }
-
   async navigateAsync(url: string) {
     await this.sendAsync('Page.navigate', { url });
   }

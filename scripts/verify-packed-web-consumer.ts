@@ -3,8 +3,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { preparePackedConsumer } from './utils/preparePackedConsumer';
 import { runCommand } from './utils/runCommand';
-import { packSingleTarball } from './utils/packSingleTarball';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-web-consumer-'));
@@ -566,16 +566,7 @@ void props;
 }
 
 try {
-  const packageDirectory = join(temporaryRoot, 'package');
-  const consumerRoot = join(temporaryRoot, 'consumer');
-  if (!skipBuild) runCommand(['bun', 'run', 'build'], repositoryRoot);
-  mkdirSync(packageDirectory);
-  const tarball = packSingleTarball(
-    packageDirectory,
-    repositoryRoot,
-    join(temporaryRoot, 'npm-cache'),
-  );
-  mkdirSync(consumerRoot);
+  const { consumerRoot, tarball } = preparePackedConsumer(temporaryRoot, repositoryRoot, skipBuild);
   writeConsumerPackage(consumerRoot, tarball);
   if (authoring) writeAuthoringConsumerAcceptance(consumerRoot);
   else {

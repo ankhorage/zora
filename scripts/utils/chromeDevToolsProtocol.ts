@@ -29,11 +29,22 @@ export class ChromeDevToolsProtocol {
     { reject(error: Error): void; resolve(value: unknown): void }
   >();
 
-  protected constructor(
+  constructor(
     private readonly process: ReturnType<typeof Bun.spawn>,
     private readonly socket: WebSocket,
   ) {
     socket.onmessage = (event) => this.handleMessage(event.data);
+  }
+
+  /*** Create a specialized protocol session while preserving its concrete methods. */
+  static async createSessionAsync<T extends ChromeDevToolsProtocol>(
+    this: new (process: ReturnType<typeof Bun.spawn>, socket: WebSocket) => T,
+    options: ChromeDevToolsProtocolOptions,
+  ): Promise<T> {
+    return createChromeDevToolsProtocolAsync(
+      options,
+      (process, socket) => new this(process, socket),
+    );
   }
 
   /*** Enable the common DevTools domains after a session connects. */
@@ -118,7 +129,11 @@ export class ChromeDevToolsProtocol {
       params.entry.level === 'error'
     )
       this.consoleErrors.push(String(params.entry.text ?? 'unknown Log error'));
+    if (typeof parsed.method === 'string') this.handleNotification(parsed.method, params);
   }
+
+  /*** Capture session-specific protocol notifications after common diagnostics are recorded. */
+  protected handleNotification(_method: string, _params: JsonRecord): void {}
 
   /*** Send one normalized DevTools mouse event. */
   private async dispatchMouseAsync(

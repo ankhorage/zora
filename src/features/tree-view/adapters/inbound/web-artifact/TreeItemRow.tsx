@@ -1,8 +1,7 @@
 import React from 'react';
 
-import type { SelectionIntent } from '@ankhorage/utility/selection';
-
 import { resolveSelectionEventIntent } from '../../../../selection/application/resolveSelectionEventIntent';
+import type { TreeItemRowProps as SharedTreeItemRowProps } from '../treeItemRowProps';
 
 import { TreeExpansionIndicator } from './TreeExpansionIndicator';
 import type { TreeItemNode, TreeItemRenderProps } from './TreeView';
@@ -56,16 +55,11 @@ export function TreeItemRow<TId extends string>(props: TreeItemRowProps<TId>) {
   );
 }
 
-interface TreeItemRowProps<TId extends string> {
-  readonly depth: number;
-  readonly expandedIds: readonly TId[];
-  readonly expansionIndicator: 'chevron' | 'folder';
-  readonly node: TreeItemNode<TId>;
-  readonly selectedIds: readonly TId[];
-  readonly onToggleExpand: (id: TId) => void;
-  readonly onSelect?: (id: TId, intent: SelectionIntent) => void;
-  readonly renderItem?: (props: TreeItemRenderProps<TId>) => React.ReactNode;
-}
+type TreeItemRowProps<TId extends string> = SharedTreeItemRowProps<
+  TId,
+  TreeItemNode<TId>,
+  TreeItemRenderProps<TId>
+>;
 
 /*** Render the default browser tree-row label, icon, and metadata. */
 function TreeItemDefaultContent<TId extends string>({
