@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { LinkProps } from '../../../../types/link';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { LinkLabel } from './LinkLabel';
 
 /*** Renders a semantic browser anchor for internal navigation, external URLs, and downloads. */

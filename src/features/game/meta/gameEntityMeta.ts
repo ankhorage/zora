@@ -9,7 +9,7 @@ export const gameEntityMeta = {
   allowedChildren: ['Badge', 'Icon', 'Image', 'Text', 'View'],
   blueprint: {
     label: 'Game entity',
-    defaultProps: { x: 0, y: 0, opacity: 1, scale: 1, rotation: 0, zIndex: 0 },
+    defaultProps: { opacity: 1, rotation: 0, scale: 1, x: 0, y: 0, zIndex: 0 },
   },
   bindings: {
     props: {

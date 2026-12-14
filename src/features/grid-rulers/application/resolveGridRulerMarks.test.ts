@@ -1,15 +1,16 @@
-import { type GridViewport, snapWorldCoordinate } from '@ankhorage/grid-view';
 import { describe, expect, test } from 'bun:test';
+
+import { type GridViewport, snapWorldCoordinate } from '@ankhorage/grid-view';
 
 import { resolveGridRulerMarks } from './resolveGridRulerMarks';
 
 const viewport: GridViewport = {
-  width: 300,
   height: 160,
   offsetX: 40,
   offsetY: 20,
   pixelsPerUnitX: 2,
   pixelsPerUnitY: 4,
+  width: 300,
 };
 
 describe('resolveGridRulerMarks', () => {

@@ -1,3 +1,5 @@
+import { describe, expect, mock, test } from 'bun:test';
+
 import type {
   Breakpoint,
   FontWeight,
@@ -5,7 +7,6 @@ import type {
   RoleSemantics,
   SurfaceTheme,
 } from '@ankhorage/surface';
-import { describe, expect, mock, test } from 'bun:test';
 
 const breakpointOrder: readonly Breakpoint[] = ['base', 'sm', 'md', 'lg', 'xl'];
 
@@ -85,37 +86,37 @@ function createRole(base: string): RoleSemantics {
 function createTestTheme(): SurfaceTheme {
   return {
     colors: {
+      accent: '#7c3aed',
+      background: '#ffffff',
+      border: '#d1d5db',
+      error: '#dc2626',
+      highlight: '#f59e0b',
       primary: '#0f766e',
       secondary: '#2563eb',
-      accent: '#7c3aed',
-      highlight: '#f59e0b',
-      background: '#ffffff',
+      success: '#16a34a',
       surface: '#ffffff',
       text: '#111827',
       textSecondary: '#4b5563',
-      border: '#d1d5db',
-      error: '#dc2626',
-      success: '#16a34a',
       warning: '#d97706',
     },
     config: {
       id: 'zora-test',
       name: 'ZORA Test',
       light: {
-        primaryColor: '#0f766e',
         harmony: 'analogous',
+        primaryColor: '#0f766e',
       },
       dark: {
-        primaryColor: '#2dd4bf',
         harmony: 'analogous',
+        primaryColor: '#2dd4bf',
       },
     },
     radii: {
+      full: 9999,
+      l: 16,
+      m: 8,
       none: 0,
       s: 4,
-      m: 8,
-      l: 16,
-      full: 9999,
     },
     swatches: {
       primary: {
@@ -149,12 +150,12 @@ function createTestTheme(): SurfaceTheme {
       neutral: {
         bg: '#ffffff',
         bgSubtle: '#f9fafb',
-        surface: '#ffffff',
-        surfaceHover: '#f3f4f6',
-        surfaceActive: '#e5e7eb',
         border: '#d1d5db',
         borderStrong: '#9ca3af',
         divider: '#e5e7eb',
+        surface: '#ffffff',
+        surfaceActive: '#e5e7eb',
+        surfaceHover: '#f3f4f6',
         text: '#111827',
         textMuted: '#4b5563',
         textSubtle: '#6b7280',
@@ -168,19 +169,19 @@ function createTestTheme(): SurfaceTheme {
       warning: createRole('#d97706'),
       surface: {
         default: '#ffffff',
-        subtle: '#f9fafb',
         raised: '#ffffff',
+        subtle: '#f9fafb',
       },
       content: {
         default: '#111827',
+        inverse: '#ffffff',
         muted: '#4b5563',
         subtle: '#6b7280',
-        inverse: '#ffffff',
       },
       border: {
         default: '#d1d5db',
-        strong: '#9ca3af',
         focus: '#0f766e',
+        strong: '#9ca3af',
       },
       action: {
         primary: createRole('#0f766e'),
@@ -189,17 +190,17 @@ function createTestTheme(): SurfaceTheme {
       },
     },
     shadows: {
-      soft: 2,
-      medium: 4,
       hard: 8,
+      medium: 4,
+      soft: 2,
     },
     spacing: {
-      none: 0,
-      xs: 4,
-      s: 8,
-      m: 16,
       l: 24,
+      m: 16,
+      none: 0,
+      s: 8,
       xl: 32,
+      xs: 4,
       xxl: 48,
     },
     typography: {
@@ -212,12 +213,6 @@ function createTestTheme(): SurfaceTheme {
         6: { size: 14, lineHeight: 20, weight: 'semiBold' },
       },
       sizes: {
-        xs: 12,
-        s: 14,
-        m: 16,
-        l: 18,
-        xl: 20,
-        xxl: 24,
         '3xl': 30,
         h1: 32,
         h2: 24,
@@ -225,17 +220,23 @@ function createTestTheme(): SurfaceTheme {
         h4: 18,
         h5: 16,
         h6: 14,
+        l: 18,
+        m: 16,
+        s: 14,
+        xl: 20,
+        xs: 12,
+        xxl: 24,
       },
       weights: {
-        thin: '100',
-        extraLight: '200',
-        light: '300',
-        regular: '400',
-        medium: '500',
-        semiBold: '600',
+        black: '900',
         bold: '700',
         extraBold: '800',
-        black: '900',
+        extraLight: '200',
+        light: '300',
+        medium: '500',
+        regular: '400',
+        semiBold: '600',
+        thin: '100',
       },
       fonts: {
         normal: { ...emptyFonts },

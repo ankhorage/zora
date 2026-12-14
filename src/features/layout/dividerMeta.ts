@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { LAYOUT_PROPS } from './constants';
 
 export const dividerMeta = {
@@ -11,7 +12,7 @@ export const dividerMeta = {
       Object.entries(LAYOUT_PROPS).filter(([key]) => key !== 'width' && key !== 'height'),
     ),
     orientation: { type: 'enum', category: 'Layout', enum: ['horizontal', 'vertical'] },
-    color: { type: 'color', category: 'Style' },
-    thickness: { type: 'number', category: 'Layout' },
+    color: { category: 'Style', type: 'color' },
+    thickness: { category: 'Layout', type: 'number' },
   },
 } as const satisfies ZoraComponentMeta;

@@ -6,16 +6,16 @@ import type { ZoraColor } from './theme';
 
 export interface EmptyStateAction {
   label: ZoraButtonLabel;
-  onPress: () => void;
   color?: ZoraColor;
   variant?: ZoraButtonVariant;
+  onPress: () => void;
 }
 
 export interface EmptyStateProps extends ZoraBaseProps {
   title: React.ReactNode;
   description?: React.ReactNode;
   eyebrow?: React.ReactNode;
+  footer?: React.ReactNode;
   primaryAction?: EmptyStateAction;
   secondaryAction?: EmptyStateAction;
-  footer?: React.ReactNode;
 }

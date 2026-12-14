@@ -1,3 +1,6 @@
+import React from 'react';
+import { View as NativeView } from 'react-native';
+
 import {
   COLOR_HARMONY_CATALOG,
   type ColorHarmony,
@@ -5,8 +8,6 @@ import {
   type HexColor,
 } from '@ankhorage/color-theory';
 import { Pressable } from '@ankhorage/surface';
-import React from 'react';
-import { View as NativeView } from 'react-native';
 
 import type { ColorPickerProps, ColorPickerTab, ColorToneDefinition } from '../../types/color';
 import { IconButton } from '../button/public';
@@ -18,6 +19,7 @@ import { Divider, View } from '../layout/public';
 import { withZoraThemeScope } from '../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
 import { Heading, Text } from '../typography/public';
+
 import { ColorHexField } from './ColorHexField';
 import { ColorWheel } from './ColorWheel';
 import { resolveColorPickerGeometry } from './resolveColorPickerGeometry';
@@ -87,10 +89,10 @@ function ColorPickerInner({
   const settings = (children: React.ReactNode) => (
     <PickerRow
       geometry={geometry}
-      tone={tone}
-      tones={tones}
       harmony={harmony}
       interactionPolicy={interactionPolicy}
+      tone={tone}
+      tones={tones}
       onHarmonyChange={(next) => emit({ harmony: next })}
       onToneChange={(next) => emit({ tone: next })}
     >
@@ -105,12 +107,6 @@ function ColorPickerInner({
   }, [geometry.insufficientSpace, onInsufficientSpaceChange]);
   return (
     <NativeView
-      onLayout={(event) =>
-        setHostBounds({
-          height: event.nativeEvent.layout.height,
-          width: event.nativeEvent.layout.width,
-        })
-      }
       style={{
         alignSelf: 'stretch',
         flexShrink: 1,
@@ -119,6 +115,12 @@ function ColorPickerInner({
         maxWidth: '100%',
         width: '100%',
       }}
+      onLayout={(event) =>
+        setHostBounds({
+          height: event.nativeEvent.layout.height,
+          width: event.nativeEvent.layout.width,
+        })
+      }
     >
       {!geometry.insufficientSpace ? (
         <View
@@ -180,12 +182,12 @@ function ColorPickerInner({
                       <ColorGrid
                         disabled={interactionPolicy === 'passive'}
                         harmony={harmony}
-                        onSelect={(color) => emit({ primaryColor: color })}
                         palette={resolvePalette(selectedTone, primaryColor, harmony)}
                         primaryIndicatorColor={theme.semantics.action.primary.base}
-                        selectionBorderColor={theme.semantics.content.default}
                         selected={primaryColor}
+                        selectionBorderColor={theme.semantics.content.default}
                         size={geometry.stage}
+                        onSelect={(color) => emit({ primaryColor: color })}
                       />,
                     )
                   : settings(
@@ -193,12 +195,12 @@ function ColorPickerInner({
                         {...wheel}
                         harmony={harmony ?? null}
                         interactionPolicy={interactionPolicy}
-                        onChange={(next) =>
-                          emit({ primaryColor: next.color, harmony: next.harmony ?? undefined })
-                        }
                         size={geometry.stage}
                         toneTarget={selectedTone?.accentTarget}
                         value={primaryColor}
+                        onChange={(next) =>
+                          emit({ primaryColor: next.color, harmony: next.harmony ?? undefined })
+                        }
                       />,
                     )}
                 <View height={geometry.infoLineHeight} justify="center">
@@ -214,8 +216,8 @@ function ColorPickerInner({
                 <View height={geometry.footerHeight} justify="center">
                   <ColorHexField
                     disabled={interactionPolicy === 'passive'}
-                    onChange={(color) => emit({ primaryColor: color })}
                     value={primaryColor}
+                    onChange={(color) => emit({ primaryColor: color })}
                   />
                 </View>
               </View>
@@ -242,8 +244,8 @@ function ColorPickerTabSelector({
 }: {
   readonly activeTab: ColorPickerTab;
   readonly geometry: ReturnType<typeof resolveColorPickerGeometry>;
-  readonly interactionPolicy?: ColorPickerProps['interactionPolicy'];
   readonly tabs: readonly ColorPickerTab[];
+  readonly interactionPolicy?: ColorPickerProps['interactionPolicy'];
   readonly onChange: (tab: ColorPickerTab) => void;
 }) {
   const { theme } = useZoraTheme();
@@ -264,8 +266,8 @@ function ColorPickerTabSelector({
             accessibilityState={{ selected }}
             disabled={interactionPolicy === 'passive'}
             key={tab}
-            onPress={() => onChange(tab)}
             style={{ flex: 1 }}
+            onPress={() => onChange(tab)}
           >
             <View
               align="center"
@@ -309,12 +311,12 @@ function PickerRow({
 }: {
   readonly children: React.ReactNode;
   readonly geometry: ReturnType<typeof resolveColorPickerGeometry>;
-  readonly tone?: string;
   readonly tones: readonly ColorToneDefinition[];
   readonly harmony?: ColorHarmony;
   readonly interactionPolicy?: ColorPickerProps['interactionPolicy'];
-  readonly onToneChange: (tone?: string) => void;
+  readonly tone?: string;
   readonly onHarmonyChange: (harmony?: ColorHarmony) => void;
+  readonly onToneChange: (tone?: string) => void;
 }) {
   return (
     <View align="flex-start" direction="row" gap={geometry.gap}>
@@ -329,10 +331,10 @@ function PickerRow({
           <Select
             compact
             interactionPolicy={interactionPolicy}
-            onValueChange={onToneChange}
             options={resolveToneOptions(tones)}
             placeholder="Any tone"
             value={tone}
+            onValueChange={onToneChange}
           />
         </SettingCard>
         <SettingCard
@@ -345,13 +347,13 @@ function PickerRow({
           <Select
             compact
             interactionPolicy={interactionPolicy}
-            onValueChange={onHarmonyChange}
             options={COLOR_HARMONY_CATALOG.map((entry) => ({
               label: entry.label,
               value: entry.id,
             }))}
             placeholder="None"
             value={harmony}
+            onValueChange={onHarmonyChange}
           />
         </SettingCard>
       </View>
@@ -372,8 +374,8 @@ function SettingCard({
   readonly children: React.ReactNode;
   readonly geometry: ReturnType<typeof resolveColorPickerGeometry>;
   readonly icon: 'color-palette' | 'diamond';
-  readonly interactionPolicy?: ColorPickerProps['interactionPolicy'];
   readonly label: string;
+  readonly interactionPolicy?: ColorPickerProps['interactionPolicy'];
   readonly onClear?: () => void;
 }) {
   return (
@@ -390,8 +392,8 @@ function SettingCard({
             disabled={interactionPolicy === 'passive'}
             iconName="close"
             label={`Clear ${label}`}
-            onPress={onClear}
             size="s"
+            onPress={onClear}
           />
         ) : null}
       </View>
@@ -413,12 +415,12 @@ function ColorGrid({
 }: {
   readonly palette: readonly HexColor[];
   readonly primaryIndicatorColor: string;
-  readonly selectionBorderColor: string;
   readonly selected: HexColor;
+  readonly selectionBorderColor: string;
   readonly size: number;
-  readonly onSelect: (color: HexColor) => void;
   readonly disabled?: boolean;
   readonly harmony?: ColorHarmony;
+  readonly onSelect: (color: HexColor) => void;
 }) {
   const gap = Math.max(3, Math.round(size / 68));
   const cell = (size - 7 * gap) / 8;
@@ -442,9 +444,9 @@ function ColorGrid({
           disabled={disabled}
           height={cell}
           key={color}
-          onPress={() => onSelect(color)}
           radius="s"
           width={cell}
+          onPress={() => onSelect(color)}
         />
       ))}
     </View>

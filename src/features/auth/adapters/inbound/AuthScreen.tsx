@@ -7,6 +7,7 @@ import { Divider, ScrollView, View } from '../../../layout/public';
 import { Surface } from '../../../surface/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Text } from '../../../typography/public';
+
 import { OAuthProviderList } from './OAuthProviderList';
 import { SignInForm } from './SignInForm';
 import { SignUpForm } from './SignUpForm';
@@ -91,9 +92,9 @@ function AuthScreenInner({
                 <OAuthProviderList
                   disabled={disabled || loading}
                   interactionPolicy={interactionPolicy}
-                  onProviderPress={onOAuthProviderPress}
                   providers={oauthProviders}
                   testID={testID ? `${testID}-oauth` : undefined}
+                  onProviderPress={onOAuthProviderPress}
                 />
                 <View align="center" direction="row" gap="s" interactionPolicy={interactionPolicy}>
                   <View flex={1} interactionPolicy={interactionPolicy}>
@@ -117,11 +118,11 @@ function AuthScreenInner({
               identifiers={identifiers}
               interactionPolicy={interactionPolicy}
               loading={loading}
+              signUpFields={signUpFields}
+              testID={testID ? `${testID}-form` : undefined}
               onModeChange={onModeChange}
               onSignInSubmit={onSignInSubmit}
               onSignUpSubmit={onSignUpSubmit}
-              signUpFields={signUpFields}
-              testID={testID ? `${testID}-form` : undefined}
             />
 
             {info ? (
@@ -176,11 +177,11 @@ function AuthScreenForm({
         identifiers={identifiers}
         interactionPolicy={interactionPolicy}
         loading={loading}
-        onSignUp={onModeChange ? () => onModeChange('signUp') : undefined}
-        onSubmit={onSignInSubmit}
         signUpLabel="Need an account? Sign up"
         submitLabel="Sign in"
         testID={testID}
+        onSignUp={onModeChange ? () => onModeChange('signUp') : undefined}
+        onSubmit={onSignInSubmit}
       />
     );
   }
@@ -192,11 +193,11 @@ function AuthScreenForm({
       fields={signUpFields}
       interactionPolicy={interactionPolicy}
       loading={loading}
-      onSignIn={onModeChange ? () => onModeChange('signIn') : undefined}
-      onSubmit={onSignUpSubmit}
       signInLabel="Already have an account? Sign in"
       submitLabel="Create account"
       testID={testID}
+      onSignIn={onModeChange ? () => onModeChange('signIn') : undefined}
+      onSubmit={onSignUpSubmit}
     />
   );
 }

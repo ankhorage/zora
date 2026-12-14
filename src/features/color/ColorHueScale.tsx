@@ -6,6 +6,7 @@ import { View } from '../layout/public';
 import { withZoraThemeScope } from '../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
 import { Text } from '../typography/public';
+
 import { ColorHexField } from './ColorHexField';
 import { ColorSpectrumSlider } from './ColorSpectrumSlider';
 import { resolveColorAtHue } from './utils/resolveColorAtHue';
@@ -44,7 +45,6 @@ function ColorHueScaleInner({
       >
         {swatches.map(([step, color]) => (
           <Pressable
-            key={step}
             accessibilityLabel={
               Number(step) === 500
                 ? `Current editable base color 500: ${color}`
@@ -55,9 +55,10 @@ function ColorHueScaleInner({
             borderWidth={Number(step) === 500 ? 3 : 1}
             disabled={interactionPolicy === 'passive'}
             height={48}
-            onPress={() => onChange(color)}
+            key={step}
             radius="s"
             width="18%"
+            onPress={() => onChange(color)}
           >
             <Text align="center" variant="caption">
               {step}
@@ -68,8 +69,8 @@ function ColorHueScaleInner({
       <ColorHexField
         disabled={interactionPolicy === 'passive'}
         key={value}
-        onChange={onChange}
         value={value}
+        onChange={onChange}
       />
     </View>
   );

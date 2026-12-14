@@ -1,3 +1,6 @@
+import React from 'react';
+import { Pressable as NativePressable, Platform, StyleSheet, View } from 'react-native';
+
 import {
   getMatrixCellPlacement,
   getVisibleMatrixCells,
@@ -5,8 +8,6 @@ import {
   type GridViewport,
 } from '@ankhorage/grid-view';
 import { isRecord } from '@ankhorage/utility/object';
-import React from 'react';
-import { Platform, Pressable as NativePressable, StyleSheet, View } from 'react-native';
 
 import type { MatrixGridProps } from '../../../../types/matrix-grid';
 import { GridView } from '../../../grid-view/public';
@@ -16,6 +17,7 @@ import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { createMatrixGridSparseIndex } from '../../application/createMatrixGridSparseIndex';
 import { resolveMatrixGridContentSize } from '../../application/resolveMatrixGridContentSize';
 import { resolveMatrixGridSelection } from '../../application/resolveMatrixGridSelection';
+
 import { MatrixGridKeyboardProxy } from './MatrixGridKeyboardProxy';
 import { useMatrixGridKeyboardFocus } from './useMatrixGridKeyboardFocus';
 
@@ -57,7 +59,7 @@ function MatrixGridInner({
     [cells, layout, overscanPixels, viewport],
   );
   const [visibleIds, setVisibleIds] = React.useState<readonly string[]>([]);
-  const anchorId = React.useRef<string | null>(null);
+  const anchorId = React.useRef<null | string>(null);
   const protectedCellIdSet = React.useMemo(() => new Set(protectedCellIds), [protectedCellIds]);
   const isNavigable = React.useCallback(
     (id: string) => !protectedCellIdSet.has(id),
@@ -139,12 +141,11 @@ function MatrixGridInner({
       <GridView
         contentHeight={contentSize.height}
         contentWidth={contentSize.width}
+        focusedItemId={keyboard.focusedId ?? undefined}
         height={height}
         interactionPolicy={interactionPolicy}
         items={gridItems}
-        focusedItemId={keyboard.focusedId ?? undefined}
         overscanPixels={0}
-        onVisibleItemIdsChange={setVisibleIds}
         renderItem={(item) => {
           const cell = cellById.get(item.id);
           if (!cell) return null;
@@ -166,6 +167,7 @@ function MatrixGridInner({
         viewport={viewport}
         width={width}
         onViewportChange={handleViewportChange}
+        onVisibleItemIdsChange={setVisibleIds}
       />
     </View>
   );
@@ -191,20 +193,21 @@ function renderMatrixCell(
     <MatrixGridKeyboardProxy
       onKeyDown={(event) => {
         if (keyboard.onKeyDown(cell.id, event.key, event.shiftKey)) return true;
-        if (!['Enter', ' '].includes(event.key)) return false;
+        if (![' ', 'Enter'].includes(event.key)) return false;
         if (passive || protectedCell || readOnly) return false;
         activateCell(cell, event);
         return true;
       }}
     >
       <NativePressable
-        key={cell.id}
         accessibilityActions={[{ name: 'activate' }]}
         accessibilityLabel={`Cell ${cell.id}`}
         accessibilityRole="button"
         accessibilityState={{ disabled: passive || protectedCell, selected }}
         disabled={passive || protectedCell}
         focusable={!protectedCell && (Platform.OS !== 'web' || canInteract)}
+        key={cell.id}
+        ref={(node) => keyboard.registerCell(cell.id, node)}
         style={[
           styles.cell,
           {
@@ -217,7 +220,6 @@ function renderMatrixCell(
         onAccessibilityAction={() => activateCell(cell, {})}
         onFocus={() => keyboard.onFocus(cell.id)}
         onPress={(event) => activateCell(cell, event)}
-        ref={(node) => keyboard.registerCell(cell.id, node)}
       >
         {renderCell(cell)}
       </NativePressable>

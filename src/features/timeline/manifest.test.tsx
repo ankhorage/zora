@@ -1,15 +1,17 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { isSerializableValue, type MediaAssetRegistry, type UiNode } from '@ankhorage/contracts';
 import ioniconsGlyphs from '@react-native-vector-icons/ionicons/glyphmaps/Ionicons.json';
 import { expect, mock, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
+import { isSerializableValue, type MediaAssetRegistry, type UiNode } from '@ankhorage/contracts';
+
 import type { TimelineManifestProps } from '../../types/timeline';
 import type { ZoraProvider as ZoraProviderComponent } from '../theme/runtime';
+
 import type { Timeline as TimelineComponent } from './adapters/inbound/Timeline';
 
 const webDistRoot = join(import.meta.dir, '../../../web-dist');

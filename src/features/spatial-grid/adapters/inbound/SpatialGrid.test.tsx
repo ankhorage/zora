@@ -40,11 +40,11 @@ test('renders a bounded, accessible 10k free-placement catalog in deterministic 
         contentWidth={11000}
         height={100}
         items={items}
+        renderItem={(item) => <span>{item.id}</span>}
         selectedItemId="front"
         testID="board"
         width={100}
         zoom={2}
-        renderItem={(item) => <span>{item.id}</span>}
       />,
     );
     const mounted = [...browserWindow.document.querySelectorAll('[data-testid^="board-item-"]')];
@@ -87,11 +87,11 @@ test('activates the topmost overlapping item by pointer and keyboard', async () 
           { height: 50, id: 'back', width: 50, x: 10, y: 20, zIndex: -1 },
           { height: 50, id: 'front', width: 50, x: 10, y: 20, zIndex: 1 },
         ]}
+        renderItem={(item) => <span>{item.id}</span>}
         testID="interactive-board"
         width={100}
         onActivation={(id) => activation.push(id)}
         onSelectionChange={(id) => selection.push(id)}
-        renderItem={(item) => <span>{item.id}</span>}
       />,
     );
     const front = requireItem(host, 'interactive-board-item-front');
@@ -120,7 +120,7 @@ test('separates disabled, read-only, and passive interaction behavior', async ()
     const render = (
       props: Pick<
         React.ComponentProps<typeof SpatialGrid>,
-        'disabled' | 'readOnly' | 'interactionPolicy'
+        'disabled' | 'interactionPolicy' | 'readOnly'
       >,
     ) => (
       <SpatialGrid
@@ -128,12 +128,12 @@ test('separates disabled, read-only, and passive interaction behavior', async ()
         contentWidth={100}
         height={100}
         items={[{ height: 50, id: 'node', width: 50, x: 10, y: 20 }]}
+        renderItem={(item) => <span>{item.id}</span>}
         testID="interactive-board"
         width={100}
         onActivation={(id) => activation.push(id)}
         onFocusChange={(id) => focus.push(id)}
         onSelectionChange={(id) => selection.push(id)}
-        renderItem={(item) => <span>{item.id}</span>}
         {...props}
       />
     );
@@ -165,9 +165,9 @@ test('reveals a focused offscreen item through the composed GridView viewport', 
         focusedItemId={focusedItemId}
         height={100}
         items={[{ height: 20, id: 'distant', width: 20, x: 400, y: 500 }]}
+        renderItem={(item) => <span>{item.id}</span>}
         revealPaddingPixels={10}
         width={100}
-        renderItem={(item) => <span>{item.id}</span>}
       />
     );
     await renderSpatialGrid(root, render());

@@ -1,7 +1,8 @@
-import type { UiNode } from '@ankhorage/contracts';
 import { expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+
+import type { UiNode } from '@ankhorage/contracts';
 
 const runtimeEnvironment: { breakpoint: 'base' | 'md' } = { breakpoint: 'md' };
 

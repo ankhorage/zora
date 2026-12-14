@@ -8,21 +8,21 @@ export type VideoContentFit = 'contain' | 'cover' | 'fill';
 /** Portable Video props accepted by an AppManifest component node. */
 export interface VideoManifestProps {
   readonly source: MediaAssetReference;
-  readonly poster?: MediaAssetReference;
   readonly aspectRatio?: number;
   readonly contentFit?: VideoContentFit;
+  readonly poster?: MediaAssetReference;
   readonly volume?: number;
 }
 
 /** Resolved runtime source supplied after the manifest media reference has been resolved. */
-export type VideoResolvedSource = string | number;
+export type VideoResolvedSource = number | string;
 
 /** Public Video render props. Expo player and view objects intentionally remain adapter-private. */
 export interface VideoProps extends ZoraBaseProps {
-  source?: VideoResolvedSource | null;
-  poster?: ImageProps['source'];
+  accessibilityLabel?: string;
   aspectRatio?: number;
   contentFit?: VideoContentFit;
+  poster?: ImageProps['source'];
+  source?: null | VideoResolvedSource;
   volume?: number;
-  accessibilityLabel?: string;
 }

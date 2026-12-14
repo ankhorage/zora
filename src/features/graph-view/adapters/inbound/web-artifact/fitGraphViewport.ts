@@ -1,6 +1,7 @@
 import type { Core } from 'cytoscape';
 
 import type { GraphViewFitOptions } from '../../../../../types/graph-view';
+
 import { getGraphFitPadding } from './getGraphFitPadding';
 
 /*** Fit the requested visible nodes and never include edge geometry in viewport bounds. */

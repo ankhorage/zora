@@ -6,6 +6,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
 import type { GraphViewProps } from '../../../../types/graph-view';
+
 import type { GraphNode as GraphNodeComponent } from './GraphNode';
 
 const webDistRoot = join(import.meta.dir, '../../../../../web-dist');

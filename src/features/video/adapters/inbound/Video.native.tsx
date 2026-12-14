@@ -87,24 +87,24 @@ function VideoInner({
       bg={theme.semantics.surface.raised}
       borderColor={theme.semantics.neutral.divider}
       borderWidth={1}
+      overflow="hidden"
       radius="m"
       testID={testID}
-      overflow="hidden"
     >
       <View bg={theme.semantics.neutral.surface} style={{ aspectRatio: safeAspectRatio }}>
         <VideoView
           contentFit={contentFit}
           fullscreenOptions={{ enable: true }}
           nativeControls={false}
-          onFirstFrameRender={() => setRenderedSource(source ?? null)}
           player={player}
           ref={videoRef}
           style={{ height: '100%', width: '100%' }}
+          onFirstFrameRender={() => setRenderedSource(source ?? null)}
         />
         {poster && renderedSource !== source ? (
           <View
-            style={{ bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 }}
             pointerEvents="none"
+            style={{ bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 }}
           >
             <Image
               alt=""
@@ -150,24 +150,24 @@ function VideoInner({
               icon={{ name: 'play-skip-back' }}
               interactionPolicy={interactionPolicy}
               label="Seek back 10 seconds"
-              onPress={() => player.seekBy(-10)}
               size="s"
+              onPress={() => player.seekBy(-10)}
             />
             <IconButton
               disabled={!canInteract}
               icon={{ name: isPlaying ? 'pause' : 'play' }}
               interactionPolicy={interactionPolicy}
               label={isPlaying ? 'Pause video' : 'Play video'}
-              onPress={togglePlayback}
               size="m"
+              onPress={togglePlayback}
             />
             <IconButton
               disabled={!canInteract}
               icon={{ name: 'play-skip-forward' }}
               interactionPolicy={interactionPolicy}
               label="Seek forward 10 seconds"
-              onPress={() => player.seekBy(10)}
               size="s"
+              onPress={() => player.seekBy(10)}
             />
           </View>
           <View align="center" direction="row" gap="xs" wrap="nowrap">
@@ -176,24 +176,24 @@ function VideoInner({
               icon={{ name: 'volume-low' }}
               interactionPolicy={interactionPolicy}
               label="Lower volume"
-              onPress={() => changeVolume(-0.1)}
               size="s"
+              onPress={() => changeVolume(-0.1)}
             />
             <IconButton
               disabled={!canInteract || currentVolume >= 1}
               icon={{ name: 'volume-high' }}
               interactionPolicy={interactionPolicy}
               label="Raise volume"
-              onPress={() => changeVolume(0.1)}
               size="s"
+              onPress={() => changeVolume(0.1)}
             />
             <IconButton
               disabled={!canInteract}
               icon={{ name: 'expand' }}
               interactionPolicy={interactionPolicy}
               label={`Enter fullscreen ${accessibilityLabel}`}
-              onPress={enterFullscreen}
               size="s"
+              onPress={enterFullscreen}
             />
           </View>
         </View>
@@ -280,11 +280,11 @@ function useVideoPlayerEvents(player: ReturnType<typeof useVideoPlayer>): VideoP
 }
 
 interface VideoPlaybackEvents {
-  readonly player: ReturnType<typeof useVideoPlayer> | null;
-  readonly playingChange: PlayingChangeEventPayload | null;
-  readonly sourceLoad: SourceLoadEventPayload | null;
-  readonly timeUpdate: TimeUpdateEventPayload | null;
-  readonly volumeChange: VolumeChangeEventPayload | null;
+  readonly player: null | ReturnType<typeof useVideoPlayer>;
+  readonly playingChange: null | PlayingChangeEventPayload;
+  readonly sourceLoad: null | SourceLoadEventPayload;
+  readonly timeUpdate: null | TimeUpdateEventPayload;
+  readonly volumeChange: null | VolumeChangeEventPayload;
 }
 
 const EMPTY_VIDEO_PLAYBACK_EVENTS: VideoPlaybackEvents = {

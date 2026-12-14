@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { SelectionMode } from '../../../types/selection';
+
 import { areIdsEqual, clearIds, normalizeIds, selectId } from './resolveSelectionNextIds';
 
 describe('resolveSelectionNextIds', () => {

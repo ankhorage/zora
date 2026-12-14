@@ -27,8 +27,8 @@ function GridRulerInner({
 
   return (
     <View
-      accessibilityLabel={label}
       accessible
+      accessibilityLabel={label}
       pointerEvents="none"
       style={[
         styles.ruler,

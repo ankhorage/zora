@@ -3,35 +3,35 @@ import type { ReactNode } from 'react';
 import type { ZoraBaseProps } from './base';
 
 export type ContentRailDirection = 'auto' | 'ltr' | 'rtl';
-export type ContentRailItemSize = 'compact' | 'regular' | 'wide' | 'responsive' | 'content';
-export type ContentRailMotion = 'system' | 'animated' | 'reduced';
-export type ContentRailSpacing = 'none' | 'xs' | 's' | 'm' | 'l' | 'xl';
+export type ContentRailItemSize = 'compact' | 'content' | 'regular' | 'responsive' | 'wide';
+export type ContentRailMotion = 'animated' | 'reduced' | 'system';
+export type ContentRailSpacing = 'l' | 'm' | 'none' | 's' | 'xl' | 'xs';
 
 export interface ContentRailControlPressEvent {
-  direction: 'previous' | 'next';
+  direction: 'next' | 'previous';
   targetIndex: number;
 }
 
 export interface ContentRailVisibleRangeChangeEvent {
   firstVisibleIndex: number;
-  lastVisibleIndex: number;
   itemCount: number;
+  lastVisibleIndex: number;
 }
 
 export interface ContentRailProps extends ZoraBaseProps {
+  accessibilityLabel?: string;
+  bounces?: boolean;
   children?: ReactNode;
-  itemSize?: ContentRailItemSize;
+  direction?: ContentRailDirection;
   gap?: ContentRailSpacing;
+  itemSize?: ContentRailItemSize;
+  motion?: ContentRailMotion;
+  nextLabel?: string;
   padding?: ContentRailSpacing;
   peek?: number;
-  showControls?: boolean;
-  bounces?: boolean;
-  showsScrollIndicator?: boolean;
-  direction?: ContentRailDirection;
-  motion?: ContentRailMotion;
-  accessibilityLabel?: string;
   previousLabel?: string;
-  nextLabel?: string;
-  onControlPress?: (event: ContentRailControlPressEvent) => void | Promise<void>;
-  onVisibleRangeChange?: (event: ContentRailVisibleRangeChangeEvent) => void | Promise<void>;
+  showControls?: boolean;
+  showsScrollIndicator?: boolean;
+  onControlPress?: (event: ContentRailControlPressEvent) => Promise<void> | void;
+  onVisibleRangeChange?: (event: ContentRailVisibleRangeChangeEvent) => Promise<void> | void;
 }

@@ -6,9 +6,9 @@ import type {
 /*** Resolve arrow-key focus among existing sparse cells without inventing placeholder geometry. */
 export function getMatrixGridNextFocusId(
   index: MatrixGridSparseIndex,
-  currentId: string | null,
+  currentId: null | string,
   key: string,
-): string | null {
+): null | string {
   const current = currentId === null ? undefined : index.positionById.get(currentId);
   if (!current) return index.firstId;
 

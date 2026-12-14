@@ -70,8 +70,6 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
             { height: 40, id: 'bass' },
             { height: 30, id: 'strings' },
           ]}
-          onFocusedIntervalIdChange={(id) => focusedIds.push(id)}
-          onViewportChange={(viewport) => viewportOffsets.push(viewport.offsetY)}
           overscanPixels={0}
           renderInterval={(interval, selected) => (
             <span data-selected={selected}>{interval.id}</span>
@@ -81,6 +79,8 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
           testID="time-grid"
           width={100}
           zoom={2}
+          onFocusedIntervalIdChange={(id) => focusedIds.push(id)}
+          onViewportChange={(viewport) => viewportOffsets.push(viewport.offsetY)}
         />,
       );
     });
@@ -133,8 +133,6 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
             { height: 40, id: 'bass' },
             { height: 30, id: 'strings' },
           ]}
-          onFocusedIntervalIdChange={(id) => focusedIds.push(id)}
-          onViewportChange={(viewport) => viewportOffsets.push(viewport.offsetY)}
           overscanPixels={0}
           renderInterval={(interval, selected) => (
             <span data-selected={selected}>{interval.id}</span>
@@ -144,6 +142,8 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
           testID="time-grid"
           width={100}
           zoom={2}
+          onFocusedIntervalIdChange={(id) => focusedIds.push(id)}
+          onViewportChange={(viewport) => viewportOffsets.push(viewport.offsetY)}
         />,
       );
     });

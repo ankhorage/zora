@@ -1,5 +1,6 @@
-import { useBreakpoint } from '@ankhorage/surface';
 import React from 'react';
+
+import { useBreakpoint } from '@ankhorage/surface';
 
 import type { MasterDetailProps } from '../../../../types/master-detail';
 import { ScrollView, View } from '../../../layout/public';
@@ -72,8 +73,8 @@ function MasterPane({
   selectionDecoration,
   testID,
 }: Pick<MasterDetailProps, 'selectionDecoration' | 'testID'> & {
-  master?: React.ReactNode;
   scroll: boolean;
+  master?: React.ReactNode;
 }) {
   return (
     <PaneRegion
@@ -93,8 +94,8 @@ function DetailPane({
   selectionDecoration,
   testID,
 }: Pick<MasterDetailProps, 'selectionDecoration' | 'testID'> & {
-  detail?: React.ReactNode;
   scroll: boolean;
+  detail?: React.ReactNode;
 }) {
   return (
     <PaneRegion

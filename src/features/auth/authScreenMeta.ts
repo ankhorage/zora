@@ -1,5 +1,11 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+import {
+  AUTH_FIELD_ITEM_SCHEMA,
+  AUTH_FORM_STATE_PROPS,
+  AUTH_PROVIDER_ITEM_SCHEMA,
+} from './constants/formMeta';
+
 export const authScreenMeta = {
   name: 'AuthScreen',
   category: 'pattern',
@@ -20,26 +26,26 @@ export const authScreenMeta = {
     modeChange: {
       label: 'Mode change',
       eventType: 'authScreen.modeChange',
-      payloadFields: [{ path: 'mode', type: 'string', label: 'Mode' }],
+      payloadFields: [{ label: 'Mode', path: 'mode', type: 'string' }],
     },
     oauthProviderPress: {
       label: 'OAuth provider press',
       eventType: 'authScreen.oauthProviderPress',
-      payloadFields: [{ path: 'providerId', type: 'string', label: 'Provider ID' }],
+      payloadFields: [{ label: 'Provider ID', path: 'providerId', type: 'string' }],
     },
     signInSubmit: {
       label: 'Sign-in submit',
       eventType: 'authScreen.signInSubmit',
       payloadFields: [
-        { path: 'identifier', type: 'string', label: 'Identifier' },
-        { path: 'identifierKind', type: 'string', label: 'Identifier kind' },
-        { path: 'secret', type: 'string', label: 'Secret' },
+        { label: 'Identifier', path: 'identifier', type: 'string' },
+        { label: 'Identifier kind', path: 'identifierKind', type: 'string' },
+        { label: 'Secret', path: 'secret', type: 'string' },
       ],
     },
     signUpSubmit: {
       label: 'Sign-up submit',
       eventType: 'authScreen.signUpSubmit',
-      payloadFields: [{ path: 'values', type: 'record', label: 'Values' }],
+      payloadFields: [{ label: 'Values', path: 'values', type: 'record' }],
     },
   },
   props: {
@@ -50,65 +56,34 @@ export const authScreenMeta = {
       enum: ['signIn', 'signUp'],
       default: 'signIn',
     },
-    title: { type: 'string', category: 'Content', label: 'Title' },
-    description: { type: 'string', category: 'Content', label: 'Description' },
-    info: { type: 'string', category: 'State', label: 'Info' },
-    error: { type: 'string', category: 'State', label: 'Error' },
-    loading: { type: 'boolean', category: 'State', label: 'Loading', default: false },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
+    title: { category: 'Content', label: 'Title', type: 'string' },
+    description: { category: 'Content', label: 'Description', type: 'string' },
+    info: { category: 'State', label: 'Info', type: 'string' },
+    ...AUTH_FORM_STATE_PROPS,
     identifiers: {
       type: 'array',
       category: 'Authentication',
       label: 'Identifiers',
       default: ['email'],
     },
-    identifierLabel: { type: 'string', category: 'Content', label: 'Identifier label' },
+    identifierLabel: { category: 'Content', label: 'Identifier label', type: 'string' },
     signUpFields: {
       type: 'array',
       category: 'Authentication',
       label: 'Sign-up fields',
-      itemSchema: [
-        { key: 'name', schema: { type: 'string', category: 'Identity', label: 'Name' } },
-        { key: 'label', schema: { type: 'string', category: 'Content', label: 'Label' } },
-        {
-          key: 'type',
-          schema: {
-            type: 'enum',
-            category: 'Authentication',
-            label: 'Type',
-            enum: ['email', 'number', 'otp', 'password', 'tel', 'text', 'url'],
-          },
-        },
-        {
-          key: 'placeholder',
-          schema: { type: 'string', category: 'Content', label: 'Placeholder' },
-        },
-        {
-          key: 'required',
-          schema: { type: 'boolean', category: 'Validation', label: 'Required' },
-        },
-        {
-          key: 'disabled',
-          schema: { type: 'boolean', category: 'State', label: 'Disabled' },
-        },
-      ],
+      itemSchema: AUTH_FIELD_ITEM_SCHEMA,
     },
     oauthProviders: {
       type: 'array',
       category: 'Authentication',
       label: 'OAuth providers',
-      itemSchema: [
-        { key: 'id', schema: { type: 'string', category: 'Identity', label: 'Provider ID' } },
-        { key: 'label', schema: { type: 'string', category: 'Content', label: 'Label' } },
-        { key: 'disabled', schema: { type: 'boolean', category: 'State', label: 'Disabled' } },
-        { key: 'loading', schema: { type: 'boolean', category: 'State', label: 'Loading' } },
-      ],
+      itemSchema: AUTH_PROVIDER_ITEM_SCHEMA,
     },
     oauthSeparatorLabel: {
-      type: 'string',
       category: 'Content',
-      label: 'OAuth separator label',
       default: 'or continue with password',
+      label: 'OAuth separator label',
+      type: 'string',
     },
   },
 } as const satisfies ZoraComponentMeta;

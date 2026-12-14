@@ -69,10 +69,10 @@ function SelectInner<TValue extends string = string>({
     ({ item }: ListRenderItemInfo<SelectOption<TValue>>) => (
       <SelectOptionRow
         interactionPolicy={interactionPolicy}
-        onSelect={handleSelect}
         option={item}
         selected={value === item.value}
         testID={testID}
+        onSelect={handleSelect}
       />
     ),
     [handleSelect, interactionPolicy, testID, value],
@@ -88,17 +88,17 @@ function SelectInner<TValue extends string = string>({
       maxDynamicContentSize: SELECT_SHEET_MAX_HEIGHT,
       content: (
         <SelectSheetContent
-          key={sheetId}
-          onClaim={claimSheet}
-          listData={listData}
           isCurrentRequest={isCurrentSheetRequest}
-          onRelease={releaseSheet}
-          onReleaseOwnership={releaseSheetOwnership}
+          key={sheetId}
+          listData={listData}
           props={props}
           renderOption={renderOption}
           requestId={requestId}
           search={search}
           searchValue={searchValue}
+          onClaim={claimSheet}
+          onRelease={releaseSheet}
+          onReleaseOwnership={releaseSheetOwnership}
         />
       ),
       onDismiss: releaseSheet,
@@ -137,8 +137,8 @@ function SelectInner<TValue extends string = string>({
       <SelectTrigger
         displayLabel={selectedOption?.label}
         leadingMedia={selectedOption?.leadingMedia}
-        onPress={openSelect}
         props={props}
+        onPress={openSelect}
       />
     </SelectField>
   );
@@ -178,7 +178,7 @@ function SelectSheetContent<TValue extends string>({
       data={listData}
       keyExtractor={(item: SelectOption<TValue>) => item.value}
       ListHeaderComponent={
-        <SelectSearchInput onSearchChange={search} props={props} searchValue={searchValue} />
+        <SelectSearchInput props={props} searchValue={searchValue} onSearchChange={search} />
       }
       renderItem={renderOption}
     />
@@ -186,16 +186,16 @@ function SelectSheetContent<TValue extends string>({
 }
 
 interface SelectSheetContentProps<TValue extends string> {
-  readonly isCurrentRequest: (requestId: number) => boolean;
   readonly listData: readonly SelectOption<TValue>[];
+  readonly props: SelectProps<TValue>;
+  readonly requestId: number;
+  readonly searchValue: string;
+  readonly isCurrentRequest: (requestId: number) => boolean;
   readonly onClaim: (requestId: number) => void;
   readonly onRelease: () => void;
   readonly onReleaseOwnership: (requestId: number) => void;
-  readonly props: SelectProps<TValue>;
   readonly renderOption: (info: ListRenderItemInfo<SelectOption<TValue>>) => React.ReactElement;
-  readonly requestId: number;
   readonly search: (value: string) => void;
-  readonly searchValue: string;
 }
 
 const styles = StyleSheet.create({

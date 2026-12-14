@@ -8,11 +8,11 @@ import { TextInput } from '../../../form/text-input/public';
 interface AuthFormFieldProps<TName extends string> {
   field: FormFieldConfig<TName>;
   value: FormFieldValue;
-  onChange: (name: TName, value: FormFieldValue) => void;
-  error?: React.ReactNode;
   disabled?: boolean;
-  loading?: boolean;
+  error?: React.ReactNode;
   interactionPolicy?: ZoraBaseProps['interactionPolicy'];
+  loading?: boolean;
+  onChange: (name: TName, value: FormFieldValue) => void;
 }
 
 /*** Adapts an auth field configuration to the public compositional form primitives. */
@@ -50,12 +50,12 @@ export function AuthFormField<TName extends string>({
         invalid={Boolean(error)}
         keyboardType={resolveKeyboardType(field)}
         maxLength={field.maxLength}
-        onChangeText={(nextValue) => onChange(field.name, nextValue)}
         placeholder={field.placeholder}
         readOnly={field.readOnly}
         secureTextEntry={field.secureTextEntry ?? field.type === 'password'}
         textContentType={resolveTextContentType(field)}
         value={value}
+        onChangeText={(nextValue) => onChange(field.name, nextValue)}
       />
     </Field>
   );

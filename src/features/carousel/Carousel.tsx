@@ -3,6 +3,7 @@ import { Animated, Easing, Image, Pressable, StyleSheet, Text, View } from 'reac
 
 import type { CarouselProps, CarouselSlide, CarouselTransition } from '../../types/carousel';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
+
 import { useCarouselPlayback } from './useCarouselPlayback';
 
 /***
@@ -151,15 +152,14 @@ export function Carousel({
 
   return (
     <View
-      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
-      testID={testID}
       style={[{ position: 'relative', overflow: 'hidden', width: '100%', height: '100%' }, style]}
+      testID={testID}
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       {slides.flatMap((slide, slideIndex) =>
         mountedKeys.has(slide.key)
           ? [
               <CarouselLayer
-                key={slide.key}
                 active={activeIndex === slideIndex}
                 animate={slides.length > 1}
                 animateOnMount={animateOnMount || activeIndex !== initialIndex}
@@ -168,8 +168,7 @@ export function Carousel({
                 exitDurationMs={exitDurationMs}
                 imageStyle={imageStyle}
                 initialScale={initialScale}
-                onImageLoad={() => markSlideLoaded(slide.key)}
-                onTransitionComplete={completeTransition}
+                key={slide.key}
                 reducedMotion={shouldReduceMotion}
                 renderImage={renderImage}
                 resizeMode={resizeMode}
@@ -177,6 +176,8 @@ export function Carousel({
                 slideIndex={slideIndex}
                 transition={transition}
                 width={width}
+                onImageLoad={() => markSlideLoaded(slide.key)}
+                onTransitionComplete={completeTransition}
               />,
             ]
           : [],
@@ -196,8 +197,8 @@ export function Carousel({
         testID={testID}
       />
       <CarouselIndicators
-        activeIndex={activeIndex}
         activeColor={markerColor}
+        activeIndex={activeIndex}
         controlledWithoutHandler={controlledWithoutHandler}
         idleColor={idleMarkerColor}
         indicatorsStyle={indicatorsStyle}
@@ -221,23 +222,23 @@ export function Carousel({
 }
 
 interface CarouselLayerProps {
-  readonly enterDurationMs?: CarouselProps['enterDurationMs'];
-  readonly exitDurationMs?: CarouselProps['exitDurationMs'];
+  readonly active: boolean;
+  readonly animate: boolean;
+  readonly animateOnMount: boolean;
+  readonly direction: -1 | 1;
   readonly imageStyle: CarouselProps['imageStyle'];
-  readonly initialScale?: CarouselProps['initialScale'];
-  readonly onImageLoad: () => void;
-  readonly onTransitionComplete: (slideKey: string, immediate: boolean) => void;
+  readonly reducedMotion: boolean;
   readonly renderImage: CarouselProps['renderImage'];
   readonly resizeMode: CarouselProps['resizeMode'];
   readonly slide: CarouselSlide;
   readonly slideIndex: number;
-  readonly active: boolean;
-  readonly animate: boolean;
-  readonly animateOnMount: boolean;
-  readonly direction: 1 | -1;
-  readonly width: number;
   readonly transition: CarouselTransition;
-  readonly reducedMotion: boolean;
+  readonly width: number;
+  readonly enterDurationMs?: CarouselProps['enterDurationMs'];
+  readonly exitDurationMs?: CarouselProps['exitDurationMs'];
+  readonly initialScale?: CarouselProps['initialScale'];
+  readonly onImageLoad: () => void;
+  readonly onTransitionComplete: (slideKey: string, immediate: boolean) => void;
 }
 
 /*** Keep departing slides mounted for an animated overlap without unmounting content. */
@@ -425,20 +426,20 @@ function normalizeSlideIndex(index: number, length: number): number {
 
 interface CarouselNavigationProps {
   readonly activeIndex: number;
-  readonly navigate: (index: number, direction: 1 | -1) => void;
   readonly controlledWithoutHandler: boolean;
   readonly testID: CarouselProps['testID'];
+  readonly navigate: (index: number, direction: -1 | 1) => void;
 }
 
 interface CarouselControlsProps extends CarouselNavigationProps {
-  readonly show: boolean;
-  readonly canPrevious: boolean;
   readonly canNext: boolean;
-  readonly previousLabel: string;
-  readonly nextLabel: string;
-  readonly controlColor: string;
+  readonly canPrevious: boolean;
   readonly controlBackgroundColor: string;
+  readonly controlColor: string;
   readonly controlsStyle: CarouselProps['controlsStyle'];
+  readonly nextLabel: string;
+  readonly previousLabel: string;
+  readonly show: boolean;
 }
 
 /*** Render optional previous/next buttons without coupling the slide content to navigation. */
@@ -465,9 +466,9 @@ function CarouselControls({
         accessibilityLabel={previousLabel}
         accessibilityRole="button"
         disabled={!canPrevious || controlledWithoutHandler}
-        onPress={() => navigate(activeIndex - 1, -1)}
         style={buttonStyle}
         testID={testID ? `${testID}-previous` : undefined}
+        onPress={() => navigate(activeIndex - 1, -1)}
       >
         <Text style={labelStyle}>{'‹'}</Text>
       </Pressable>
@@ -475,9 +476,9 @@ function CarouselControls({
         accessibilityLabel={nextLabel}
         accessibilityRole="button"
         disabled={!canNext || controlledWithoutHandler}
-        onPress={() => navigate(activeIndex + 1, 1)}
         style={buttonStyle}
         testID={testID ? `${testID}-next` : undefined}
+        onPress={() => navigate(activeIndex + 1, 1)}
       >
         <Text style={labelStyle}>{'›'}</Text>
       </Pressable>
@@ -486,11 +487,11 @@ function CarouselControls({
 }
 
 interface CarouselIndicatorsProps extends CarouselNavigationProps {
-  readonly show: boolean;
-  readonly slides: CarouselProps['slides'];
   readonly activeColor: string;
   readonly idleColor: string;
   readonly indicatorsStyle: CarouselProps['indicatorsStyle'];
+  readonly show: boolean;
+  readonly slides: CarouselProps['slides'];
 }
 
 /*** Render accessible selection dots for the currently controlled slide. */
@@ -510,12 +511,11 @@ function CarouselIndicators({
     <View pointerEvents="box-none" style={[styles.indicators, indicatorsStyle]}>
       {slides.map((slide, slideIndex) => (
         <Pressable
-          key={slide.key}
           accessibilityLabel={`Go to slide ${slideIndex + 1} of ${slides.length}`}
           accessibilityRole="button"
           accessibilityState={{ selected: slideIndex === activeIndex }}
           disabled={controlledWithoutHandler}
-          onPress={() => navigate(slideIndex, slideIndex < activeIndex ? -1 : 1)}
+          key={slide.key}
           style={[
             styles.indicator,
             {
@@ -524,6 +524,7 @@ function CarouselIndicators({
             },
           ]}
           testID={testID ? `${testID}-indicator-${slideIndex}` : undefined}
+          onPress={() => navigate(slideIndex, slideIndex < activeIndex ? -1 : 1)}
         />
       ))}
     </View>
@@ -531,14 +532,14 @@ function CarouselIndicators({
 }
 
 interface CarouselProgressProps {
-  readonly show: boolean;
   readonly height: number;
-  readonly trackColor: string;
   readonly indicatorColor: string;
-  readonly trackStyle: CarouselProps['progressTrackStyle'];
   readonly indicatorStyle: CarouselProps['progressIndicatorStyle'];
   readonly progress: Animated.Value;
+  readonly show: boolean;
   readonly testID: CarouselProps['testID'];
+  readonly trackColor: string;
+  readonly trackStyle: CarouselProps['progressTrackStyle'];
 }
 
 /*** Render an optional linear autoplay timer without adding any required UI to slides. */
@@ -577,32 +578,32 @@ function CarouselProgress({
 
 const styles = StyleSheet.create({
   controls: {
-    position: 'absolute',
-    top: 0,
+    alignItems: 'center',
     bottom: 0,
-    left: 14,
-    right: 14,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    left: 14,
+    position: 'absolute',
+    right: 14,
+    top: 0,
   },
   control: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    justifyContent: 'center',
     alignItems: 'center',
+    borderRadius: 22,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
   },
   indicators: {
-    position: 'absolute',
+    alignItems: 'center',
     bottom: 24,
-    left: 0,
-    right: 0,
     flexDirection: 'row',
     gap: 10,
     justifyContent: 'center',
-    alignItems: 'center',
+    left: 0,
+    position: 'absolute',
+    right: 0,
   },
-  indicator: { height: 8, borderRadius: 8 },
-  progress: { position: 'absolute', bottom: 0, left: 0, right: 0, overflow: 'hidden' },
+  indicator: { borderRadius: 8, height: 8 },
+  progress: { bottom: 0, left: 0, overflow: 'hidden', position: 'absolute', right: 0 },
 });

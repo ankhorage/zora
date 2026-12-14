@@ -1,4 +1,4 @@
-function takeFirstCharacter(value: string): string | null {
+function takeFirstCharacter(value: string): null | string {
   const trimmed = value.trim();
   if (!trimmed) return null;
 
@@ -6,7 +6,7 @@ function takeFirstCharacter(value: string): string | null {
   return chars[0] ? chars[0].toUpperCase() : null;
 }
 
-function takeFirstTwoCharacters(value: string): string | null {
+function takeFirstTwoCharacters(value: string): null | string {
   const trimmed = value.trim();
   if (!trimmed) return null;
 
@@ -17,7 +17,7 @@ function takeFirstTwoCharacters(value: string): string | null {
   return `${first}${second ?? ''}`.toUpperCase();
 }
 
-export function resolveAvatarInitials(name: string | undefined): string | null {
+export function resolveAvatarInitials(name: string | undefined): null | string {
   if (!name) return null;
 
   const parts = name

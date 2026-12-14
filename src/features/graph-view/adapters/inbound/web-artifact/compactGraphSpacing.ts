@@ -4,6 +4,7 @@ import type {
   GraphSpacingCandidate,
   GraphSpacingFitOptions,
 } from '../../../../../types/graph-view-spacing';
+
 import { createGraphSpacingEvaluator } from './createGraphSpacingEvaluator';
 
 const MAX_EXPANSION_ATTEMPTS = 8;
@@ -156,7 +157,7 @@ function findMinimumAcceptedFactor(
 ): number | undefined {
   if (!accepts(maximum)) return undefined;
   if (accepts(minimum)) return minimum;
-  return Array.from({ length: SEARCH_ITERATIONS }).reduce<{ low: number; high: number }>(
+  return Array.from({ length: SEARCH_ITERATIONS }).reduce<{ high: number; low: number }>(
     (range) => {
       const factor = (range.low + range.high) / 2;
       return accepts(factor) ? { low: range.low, high: factor } : { low: factor, high: range.high };
@@ -173,7 +174,7 @@ function findMaximumAcceptedFactor(
 ): number | undefined {
   if (!accepts(minimum)) return undefined;
   if (accepts(maximum)) return maximum;
-  return Array.from({ length: SEARCH_ITERATIONS }).reduce<{ low: number; high: number }>(
+  return Array.from({ length: SEARCH_ITERATIONS }).reduce<{ high: number; low: number }>(
     (range) => {
       const factor = (range.low + range.high) / 2;
       return accepts(factor) ? { low: factor, high: range.high } : { low: range.low, high: factor };

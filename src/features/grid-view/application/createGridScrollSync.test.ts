@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, jest, test } from 'bun:test';
 
 import type { GridScrollAxis } from '../../../types/grid-view';
+
 import { createGridScrollSync } from './createGridScrollSync';
 
 type ScrollRequest = readonly [axis: GridScrollAxis, offset: number, animated: boolean];

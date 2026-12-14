@@ -1,3 +1,12 @@
+import React from 'react';
+import {
+  Pressable as NativePressable,
+  ScrollView as NativeScrollView,
+  Text as NativeText,
+  View as NativeView,
+  Platform,
+} from 'react-native';
+
 import {
   constrainViewport,
   getVisibleGridItems,
@@ -9,14 +18,6 @@ import {
   worldToViewport,
   zoomViewportAt,
 } from '@ankhorage/grid-view';
-import React from 'react';
-import {
-  Platform,
-  Pressable as NativePressable,
-  ScrollView as NativeScrollView,
-  Text as NativeText,
-  View as NativeView,
-} from 'react-native';
 
 import type { GridScrollAxis, GridScrollSync, GridViewProps } from '../../../../types/grid-view';
 import type { ReactNativeComponentInstance } from '../../../../types/react-native';
@@ -337,10 +338,12 @@ export function GridView({
   return (
     <ScrollGestureLockContext.Provider value={scrollLock}>
       <NativeView
-        ref={gridRef}
         accessibilityLabel="Interactive grid viewport"
+        ref={gridRef}
+        style={{ height, overflow: 'hidden', width }}
+        testID={testID}
         onLayout={refreshViewportOrigin}
-        onTouchEnd={() => {
+        onTouchCancel={() => {
           const wasPinching = pinchGestureRef.current !== undefined;
           pinchMeasurementRef.current += 1;
           pinchSessionRef.current += 1;
@@ -348,7 +351,7 @@ export function GridView({
           setIsPinching(false);
           if (wasPinching) syncScrollPosition();
         }}
-        onTouchCancel={() => {
+        onTouchEnd={() => {
           const wasPinching = pinchGestureRef.current !== undefined;
           pinchMeasurementRef.current += 1;
           pinchSessionRef.current += 1;
@@ -374,19 +377,17 @@ export function GridView({
             setIsPinching(pinch !== undefined);
           });
         }}
-        style={{ height, overflow: 'hidden', width }}
-        testID={testID}
       >
         <NativeScrollView
-          ref={horizontalScrollRef}
           disableScrollViewPanResponder
-          nestedScrollEnabled
-          testID={testID ? `${testID}-horizontal-scroll` : undefined}
           horizontal
+          nestedScrollEnabled
+          showsHorizontalScrollIndicator
+          ref={horizontalScrollRef}
           scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
           scrollEventThrottle={16}
-          showsHorizontalScrollIndicator
           style={{ height, width }}
+          testID={testID ? `${testID}-horizontal-scroll` : undefined}
           onMomentumScrollEnd={(event) =>
             handleNativeScrollEnded('x', event.nativeEvent.contentOffset.x)
           }
@@ -396,14 +397,14 @@ export function GridView({
           }
         >
           <NativeScrollView
-            ref={verticalScrollRef}
             disableScrollViewPanResponder
             nestedScrollEnabled
-            testID={testID ? `${testID}-vertical-scroll` : undefined}
+            showsVerticalScrollIndicator
+            ref={verticalScrollRef}
             scrollEnabled={viewportInteractive && activeItemGestures === 0 && !isPinching}
             scrollEventThrottle={16}
-            showsVerticalScrollIndicator
             style={{ height, width: scrollMapping.horizontal.contentSize }}
+            testID={testID ? `${testID}-vertical-scroll` : undefined}
             onMomentumScrollEnd={(event) =>
               handleNativeScrollEnded('y', event.nativeEvent.contentOffset.y)
             }
@@ -421,6 +422,8 @@ export function GridView({
               {Platform.OS === 'web' && viewportInteractive ? (
                 <NativeView
                   accessible={false}
+                  style={fillStyle}
+                  testID={testID ? `${testID}-background` : undefined}
                   onResponderGrant={(event) => {
                     dragPanRef.current = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
                   }}
@@ -438,8 +441,6 @@ export function GridView({
                     dragPanRef.current = undefined;
                   }}
                   onStartShouldSetResponderCapture={() => true}
-                  style={fillStyle}
-                  testID={testID ? `${testID}-background` : undefined}
                 />
               ) : null}
               {renderWorldLayer ? (

@@ -25,7 +25,7 @@ export const breadcrumbsMeta = {
         description: 'Runs when a non-current breadcrumb item is pressed.',
         payload: {
           eventType: 'breadcrumbs.itemPress',
-          fields: [{ path: 'id', type: 'string', label: 'Item id' }],
+          fields: [{ label: 'Item id', path: 'id', type: 'string' }],
         },
       },
     },
@@ -35,7 +35,7 @@ export const breadcrumbsMeta = {
       label: 'Item press',
       eventType: 'breadcrumbs.itemPress',
       description: 'Emitted when a non-current breadcrumb item is pressed.',
-      payloadFields: [{ path: 'id', type: 'string', label: 'Item id' }],
+      payloadFields: [{ label: 'Item id', path: 'id', type: 'string' }],
     },
   },
   props: {
@@ -46,19 +46,19 @@ export const breadcrumbsMeta = {
       itemSchema: [
         {
           key: 'id',
-          schema: { type: 'string', category: 'Content', label: 'Id' },
+          schema: { category: 'Content', label: 'Id', type: 'string' },
         },
         {
           key: 'label',
-          schema: { type: 'string', category: 'Content', label: 'Label' },
+          schema: { category: 'Content', label: 'Label', type: 'string' },
         },
         {
           key: 'disabled',
           schema: {
-            type: 'boolean',
             category: 'State',
-            label: 'Disabled',
             default: false,
+            label: 'Disabled',
+            type: 'boolean',
           },
         },
       ],

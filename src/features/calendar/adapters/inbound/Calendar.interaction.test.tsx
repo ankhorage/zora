@@ -1,18 +1,20 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { expect, test } from 'bun:test';
+import { Window } from 'happy-dom';
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+
 import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 import {
   composeRuntimeCapabilityExecutor,
   createRuntimeMemoryStateAdapter,
   RuntimeRenderer,
 } from '@ankhorage/runtime';
-import { expect, test } from 'bun:test';
-import { Window } from 'happy-dom';
-import React, { act } from 'react';
-import { createRoot } from 'react-dom/client';
 
 import type { ZoraProvider as ZoraProviderComponent } from '../../../theme/runtime';
+
 import type { Calendar as CalendarComponent } from './Calendar';
 
 const webDistRoot = join(import.meta.dir, '../../../../../web-dist');
@@ -78,16 +80,16 @@ test('selects adjacent days through the locked GridView in regular and compact c
             <Calendar
               defaultDisplayedMonth={new Date(2024, 1, 1)}
               density="regular"
+              testID="regular-calendar"
               onDisplayedMonthChange={(month) => displayedMonths.push(formatDate(month))}
               onSelectedDateChange={(date) => selections.push(formatDate(date))}
-              testID="regular-calendar"
             />
             <Calendar
               defaultDisplayedMonth={new Date(2024, 1, 1)}
               density="compact"
+              testID="compact-calendar"
               onDisplayedMonthChange={(month) => displayedMonths.push(formatDate(month))}
               onSelectedDateChange={(date) => selections.push(formatDate(date))}
-              testID="compact-calendar"
             />
           </ZoraProvider>,
         ),
@@ -151,10 +153,10 @@ test('renders responsive day columns, a time axis, and activatable event cards i
                 },
               ]}
               locale="en-US"
-              onEventActivate={({ eventId }) => activations.push(eventId)}
               testID="direct-week-calendar"
               timeZone="Europe/Zurich"
               weekStartsOn={1}
+              onEventActivate={({ eventId }) => activations.push(eventId)}
             />
           </ZoraProvider>,
         ),
@@ -220,8 +222,8 @@ test('renders a Calendar manifest and reactively updates its controlled date and
             title: 'Zurich',
             range: {
               allDay: false,
-              start: '2026-12-04T00:00:00Z',
               end: '2026-12-04T01:00:00Z',
+              start: '2026-12-04T00:00:00Z',
               timeZone: 'Europe/Zurich',
             },
           },
@@ -236,9 +238,9 @@ test('renders a Calendar manifest and reactively updates its controlled date and
       root.render(
         <ZoraProvider mode="light">
           <RuntimeRenderer
+            isRoot
             dataBindings={bindings}
             executeCapability={executeCapability}
-            isRoot
             node={node}
             registry={{ Calendar }}
             resolveEventCapability={({ eventName }) =>

@@ -63,11 +63,11 @@ function GraphNodeInner(props: GraphNodeProps) {
         <View accessible={false} collapsable={false} {...drag.handlers}>
           {hasDefaultHeader ? (
             <Pressable
-              aria-selected={props.selected === true}
               accessibilityHint={props.onMove ? 'Select this node. Drag to move it.' : undefined}
               accessibilityLabel={props.title}
               accessibilityRole="button"
               accessibilityState={{ disabled: unavailable, selected: props.selected === true }}
+              aria-selected={props.selected === true}
               disabled={props.onPress === undefined || unavailable}
               style={{ alignItems: 'flex-start', flexDirection: 'row', gap: 8 }}
               testID={props.testID}

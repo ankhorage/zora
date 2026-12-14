@@ -5,6 +5,7 @@ import {
   TABLETOP_ALLOWED_CHILDREN,
 } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { LAYOUT_PROPS } from './constants';
 
 export const gridMeta = {
@@ -19,10 +20,10 @@ export const gridMeta = {
   ],
   props: {
     ...LAYOUT_PROPS,
-    cols: { type: 'number', category: 'Layout', default: 1 },
-    gap: { type: 'spacing', category: 'Spacing' },
-    rowGap: { type: 'spacing', category: 'Spacing' },
-    colGap: { type: 'spacing', category: 'Spacing' },
-    minItemWidth: { type: 'number', category: 'Layout' },
+    cols: { category: 'Layout', default: 1, type: 'number' },
+    gap: { category: 'Spacing', type: 'spacing' },
+    rowGap: { category: 'Spacing', type: 'spacing' },
+    colGap: { category: 'Spacing', type: 'spacing' },
+    minItemWidth: { category: 'Layout', type: 'number' },
   },
 } as const satisfies ZoraComponentMeta;

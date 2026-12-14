@@ -23,16 +23,16 @@ export const keyboardAvoidingViewMeta = {
       default: 'padding',
     },
     enabled: {
-      type: 'boolean',
       category: 'Behavior',
-      label: 'Enabled',
       default: true,
+      label: 'Enabled',
+      type: 'boolean',
     },
     keyboardVerticalOffset: {
-      type: 'number',
       category: 'Layout',
-      label: 'Keyboard vertical offset',
       default: 0,
+      label: 'Keyboard vertical offset',
+      type: 'number',
     },
   },
 } as const satisfies ZoraComponentMeta;

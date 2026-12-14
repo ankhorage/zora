@@ -15,13 +15,13 @@ export const timelineMeta = {
       category: 'Content',
       label: 'Events',
       itemSchema: [
-        { key: 'id', schema: { type: 'string', category: 'Identity', label: 'Event ID' } },
-        { key: 'title', schema: { type: 'string', category: 'Content', label: 'Title' } },
+        { key: 'id', schema: { category: 'Identity', label: 'Event ID', type: 'string' } },
+        { key: 'title', schema: { category: 'Content', label: 'Title', type: 'string' } },
         {
           key: 'description',
-          schema: { type: 'string', category: 'Content', label: 'Description' },
+          schema: { category: 'Content', label: 'Description', type: 'string' },
         },
-        { key: 'meta', schema: { type: 'string', category: 'Content', label: 'Date and time' } },
+        { key: 'meta', schema: { category: 'Content', label: 'Date and time', type: 'string' } },
         {
           key: 'status',
           schema: {
@@ -33,7 +33,7 @@ export const timelineMeta = {
         },
         {
           key: 'icon',
-          schema: { type: 'object', category: 'Content', label: 'Icon marker' },
+          schema: { category: 'Content', label: 'Icon marker', type: 'object' },
         },
         {
           key: 'marker',
@@ -46,7 +46,7 @@ export const timelineMeta = {
         },
         {
           key: 'markerAlt',
-          schema: { type: 'string', category: 'Accessibility', label: 'Marker alternative text' },
+          schema: { category: 'Accessibility', label: 'Marker alternative text', type: 'string' },
         },
       ],
       authoring: { authority: 'instance' },

@@ -227,7 +227,7 @@ function createGraph(elements: CytoscapeOptions['elements'], width: number, heig
     styleEnabled: true,
     layout: { name: 'preset' },
     elements,
-    style: [{ selector: 'node', style: { width: 100, height: 40, padding: '0px' } }],
+    style: [{ selector: 'node', style: { height: 40, padding: '0px', width: 100 } }],
   });
   cy.width = () => width;
   cy.height = () => height;

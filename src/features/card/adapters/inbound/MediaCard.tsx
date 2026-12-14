@@ -80,9 +80,9 @@ function MediaCardInner({
     <Card
       compact={compact}
       interactionPolicy={interactionPolicy}
-      onPress={isInteractive ? onPress : undefined}
       testID={testID}
       tone={tone}
+      onPress={isInteractive ? onPress : undefined}
     >
       <View gap={gap}>
         {renderImage()}

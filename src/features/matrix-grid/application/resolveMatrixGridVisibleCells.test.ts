@@ -1,5 +1,6 @@
-import { getMatrixCellPlacement, getVisibleMatrixCells } from '@ankhorage/grid-view';
 import { describe, expect, test } from 'bun:test';
+
+import { getMatrixCellPlacement, getVisibleMatrixCells } from '@ankhorage/grid-view';
 
 describe('MatrixGrid sparse geometry', () => {
   test('culls a 10k sparse cell catalogue in a million-cell logical matrix', () => {

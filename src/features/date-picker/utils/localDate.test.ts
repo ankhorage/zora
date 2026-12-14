@@ -1,5 +1,6 @@
-import { formatLocalDate } from '@ankhorage/utility/date';
 import { describe, expect, test } from 'bun:test';
+
+import { formatLocalDate } from '@ankhorage/utility/date';
 
 import { parseLocalDate } from './localDate';
 

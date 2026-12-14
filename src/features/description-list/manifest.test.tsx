@@ -1,14 +1,16 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { isSerializableValue, type UiNode } from '@ankhorage/contracts';
 import { expect, mock, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
+import { isSerializableValue, type UiNode } from '@ankhorage/contracts';
+
 import type { DescriptionListManifestProps } from '../../types/description-list';
 import type { ZoraProvider as ZoraProviderComponent } from '../theme/runtime';
+
 import type { DescriptionList as DescriptionListComponent } from './adapters/inbound/DescriptionList';
 
 const webDistRoot = join(import.meta.dir, '../../../web-dist');

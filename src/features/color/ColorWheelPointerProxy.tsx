@@ -6,7 +6,7 @@ export interface ColorWheelPointerProxyProps {
   readonly children: React.ReactNode;
   readonly disabled: boolean;
   readonly height: number;
-  readonly onChange: (x: number, y: number) => void;
-  readonly renderedSize?: number;
   readonly width: number;
+  readonly renderedSize?: number;
+  readonly onChange: (x: number, y: number) => void;
 }

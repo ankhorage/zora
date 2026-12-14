@@ -1,5 +1,6 @@
-import { Accordion as SurfaceAccordion } from '@ankhorage/surface';
 import React from 'react';
+
+import { Accordion as SurfaceAccordion } from '@ankhorage/surface';
 
 import type {
   AccordionMultipleProps,
@@ -43,12 +44,12 @@ function MultipleAccordion({
         {...surfaceProps}
         defaultValue={defaultValue}
         interactionPolicy={interactionPolicy}
+        type="multiple"
+        value={value}
         onValueChange={(nextValues) => {
           setPresentationValues(nextValues);
           onValueChange?.(nextValues);
         }}
-        type="multiple"
-        value={value}
       >
         {children}
       </SurfaceAccordion>
@@ -80,12 +81,12 @@ function SingleAccordion({
         {...surfaceProps}
         defaultValue={defaultValue}
         interactionPolicy={interactionPolicy}
+        type="single"
+        value={value}
         onValueChange={(nextValue) => {
           setPresentationValue(nextValue);
           onValueChange?.(nextValue);
         }}
-        type="single"
-        value={value}
       >
         {children}
       </SurfaceAccordion>

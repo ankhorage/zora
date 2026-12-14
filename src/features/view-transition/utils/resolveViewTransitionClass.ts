@@ -2,9 +2,9 @@ import type { ViewTransitionClass } from '../../../types/view-transition';
 
 /*** Disable a transition class when reduced motion is requested, keeping the authored shape. */
 export function resolveViewTransitionClass(
-  value: ViewTransitionClass | undefined,
+  value: undefined | ViewTransitionClass,
   reduceMotion: boolean,
-): ViewTransitionClass | undefined {
+): undefined | ViewTransitionClass {
   if (!reduceMotion) return value;
   if (value === undefined || typeof value === 'string') return 'none';
   return {

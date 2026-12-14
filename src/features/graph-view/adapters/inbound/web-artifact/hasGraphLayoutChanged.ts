@@ -1,4 +1,5 @@
 import type { GraphRuntimeUpdate } from '../../../../../types/graphViewRuntime';
+
 import { getGraphTopologyKey } from './getGraphTopologyKey';
 
 /***

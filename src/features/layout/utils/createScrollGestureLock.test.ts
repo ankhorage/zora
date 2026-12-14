@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { ScrollGestureLock } from '../../../types/layout';
+
 import { createScrollGestureLock } from './createScrollGestureLock';
 
 const inertParent: ScrollGestureLock = { acquire: () => () => undefined };

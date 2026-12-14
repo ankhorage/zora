@@ -15,16 +15,16 @@ export const mediaCardMeta = {
   },
   props: {
     title: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     description: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     eyebrow: {
-      type: 'string',
       category: 'Content',
+      type: 'string',
     },
     imageSource: {
       type: 'media',
@@ -32,12 +32,12 @@ export const mediaCardMeta = {
       mediaKinds: ['image'],
     },
     imageLabel: {
-      type: 'string',
       category: 'Accessibility',
+      type: 'string',
     },
     imageAspectRatio: {
-      type: 'number',
       category: 'Layout',
+      type: 'number',
     },
     tone: {
       type: 'enum',
@@ -45,8 +45,8 @@ export const mediaCardMeta = {
       enum: ['default', 'subtle', 'outline'],
     },
     compact: {
-      type: 'boolean',
       category: 'Layout',
+      type: 'boolean',
     },
   },
 } as const satisfies ZoraComponentMeta;

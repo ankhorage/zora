@@ -1,9 +1,10 @@
-import type { ListItemProps as SurfaceListItemProps } from '@ankhorage/surface';
 import type React from 'react';
+
+import type { ListItemProps as SurfaceListItemProps } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 
-export type ListItemVariant = 'divider' | 'card';
+export type ListItemVariant = 'card' | 'divider';
 
 interface ListItemBaseProps
   extends
@@ -16,8 +17,8 @@ interface ListItemBaseProps
 }
 
 interface ListItemPressableProps {
-  onPress: () => void;
   action?: never;
+  onPress: () => void;
 }
 
 interface ListItemActionProps {
@@ -31,36 +32,36 @@ interface ListItemStaticProps {
 }
 
 export type ListItemProps = ListItemBaseProps &
-  (ListItemPressableProps | ListItemActionProps | ListItemStaticProps);
+  (ListItemActionProps | ListItemPressableProps | ListItemStaticProps);
 
 export interface ListItemsProps extends ZoraBaseProps {
   items: readonly ListItemProps[];
-  itemVariant?: ListItemVariant;
   compact?: boolean;
+  itemVariant?: ListItemVariant;
 }
 
 export interface ListChildrenProps extends ZoraBaseProps {
   children: React.ReactNode;
 }
 
-export type ListProps = ListItemsProps | ListChildrenProps;
+export type ListProps = ListChildrenProps | ListItemsProps;
 
 interface ListSectionItemsProps extends ZoraBaseProps {
-  title?: React.ReactNode;
+  items: readonly ListItemProps[];
+  actions?: React.ReactNode;
+  compact?: boolean;
   description?: React.ReactNode;
   eyebrow?: React.ReactNode;
-  actions?: React.ReactNode;
-  items: readonly ListItemProps[];
   itemVariant?: ListItemVariant;
-  compact?: boolean;
+  title?: React.ReactNode;
 }
 
 interface ListSectionChildrenProps extends ZoraBaseProps {
-  title?: React.ReactNode;
+  children: React.ReactNode;
+  actions?: React.ReactNode;
   description?: React.ReactNode;
   eyebrow?: React.ReactNode;
-  actions?: React.ReactNode;
-  children: React.ReactNode;
+  title?: React.ReactNode;
 }
 
-export type ListSectionProps = ListSectionItemsProps | ListSectionChildrenProps;
+export type ListSectionProps = ListSectionChildrenProps | ListSectionItemsProps;

@@ -6,6 +6,7 @@ import type {
   GraphViewMeasurement,
 } from '../../../../../types/graph-view';
 import type { GraphRuntimeUpdate } from '../../../../../types/graphViewRuntime';
+
 import { fitGraphViewport } from './fitGraphViewport';
 import { getGraphFitPadding } from './getGraphFitPadding';
 
@@ -165,7 +166,7 @@ function settlePreservedViewport(
 /*** Accept only finite non-empty node bounds that are wholly visible in a usable viewport. */
 function getNodeBoundsStatus(
   cy: Core,
-  viewport: { readonly width: number; readonly height: number },
+  viewport: { readonly height: number; readonly width: number },
 ): GraphNodeBoundsStatus {
   if (cy.nodes().empty()) return 'empty';
   if (!isUsableViewport(viewport)) return 'unusable';
@@ -177,7 +178,7 @@ function getNodeBoundsStatus(
 }
 
 /*** Reject zero, negative, and non-finite renderer dimensions before viewport arithmetic. */
-function isUsableViewport(viewport: { readonly width: number; readonly height: number }): boolean {
+function isUsableViewport(viewport: { readonly height: number; readonly width: number }): boolean {
   return (
     Number.isFinite(viewport.width) &&
     Number.isFinite(viewport.height) &&
@@ -217,10 +218,10 @@ function measureRenderedNodes(cy: Core, nodeIds: readonly string[]): GraphViewMe
 function applyZoomLimits(
   cy: Core,
   state: {
-    readonly min: number;
     readonly max: number;
-    readonly scale: number;
+    readonly min: number;
     readonly readableZoom: number;
+    readonly scale: number;
   },
 ) {
   const min = state.min * state.scale;

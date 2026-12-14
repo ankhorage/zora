@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { buttonMeta } from './buttonMeta';
 
 // PaletteIcon reuses Button's theme recipe at render time; its own props stay instance-authored.
@@ -11,10 +12,10 @@ export const paletteIconMeta = {
   category: 'component',
   directManifestNode: true,
   allowedChildren: [],
-  blueprint: { label: 'Palette icon', defaultProps: { iconName: 'apps', children: 'Palette' } },
+  blueprint: { label: 'Palette icon', defaultProps: { children: 'Palette', iconName: 'apps' } },
   events: buttonMeta.events,
   props: {
-    iconName: { type: 'string', category: 'Content', label: 'Icon name', default: 'apps' },
+    iconName: { category: 'Content', default: 'apps', label: 'Icon name', type: 'string' },
     children: {
       type: 'string',
       category: 'Content',

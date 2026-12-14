@@ -1,5 +1,6 @@
-import { Grid as SurfaceGrid } from '@ankhorage/surface';
 import React from 'react';
+
+import { Grid as SurfaceGrid } from '@ankhorage/surface';
 
 import type { GridProps } from '../../../../types/layout';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

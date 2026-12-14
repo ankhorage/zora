@@ -26,14 +26,14 @@ function TimePickerInner({ themeId: _themeId, mode: _mode, ...props }: TimePicke
           label={props.label}
           maxTime={props.maxTime}
           minTime={props.minTime}
+          stepMinutes={props.stepMinutes}
+          testID={props.testID}
+          value={props.value}
           onDismiss={dismiss}
           onSelect={(time) => {
             props.onValueChange?.(time);
             dismiss();
           }}
-          stepMinutes={props.stepMinutes}
-          testID={props.testID}
-          value={props.value}
         />
       ),
     });

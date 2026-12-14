@@ -11,19 +11,19 @@ import type { ThemeConfig } from '@ankhorage/contracts';
 import type { SurfaceTheme } from '@ankhorage/surface/theme';
 
 export type ZoraThemeId = string;
-export type ZoraThemeMode = 'light' | 'dark';
+export type ZoraThemeMode = 'dark' | 'light';
 export interface ZoraTheme {
+  harmony: ColorHarmony;
   id: ZoraThemeId;
   name: string;
   primaryColor: string;
-  harmony: ColorHarmony;
 }
 export type ZoraThemeSwatchRole = keyof GeneratedThemeSwatches;
 export interface ZoraThemeSelectionTarget {
+  readonly contexts: readonly ColorContrastContext[];
   readonly id: string;
   readonly swatch: ZoraThemeSwatchRole;
   readonly target: ColorSelectionTarget;
-  readonly contexts: readonly ColorContrastContext[];
   readonly tiePolicy: ColorSwatchTiePolicy;
 }
 export interface ZoraThemeCompilationOptions {
@@ -44,23 +44,23 @@ export interface ZoraThemeCompilationDiagnostic {
 }
 export type ZoraThemeValueOrigin = 'defaulted' | 'derived' | 'direct';
 export interface ZoraThemeProvenanceEntry {
-  readonly path: string;
   readonly origin: ZoraThemeValueOrigin;
   readonly owner: string;
+  readonly path: string;
   readonly inputs?: readonly string[];
 }
 export interface ZoraComputedThemeMode {
-  readonly mode: ZoraThemeMode;
-  readonly generated: GeneratedThemeModeColors;
-  readonly surfaceTheme: SurfaceTheme;
-  readonly selections: readonly ZoraThemeSelectionResult[];
   readonly diagnostics: readonly ZoraThemeCompilationDiagnostic[];
+  readonly generated: GeneratedThemeModeColors;
+  readonly mode: ZoraThemeMode;
   readonly provenance: readonly ZoraThemeProvenanceEntry[];
+  readonly selections: readonly ZoraThemeSelectionResult[];
+  readonly surfaceTheme: SurfaceTheme;
 }
 export interface ZoraComputedTheme {
-  readonly themeConfig: ThemeConfig;
-  readonly light: ZoraComputedThemeMode;
   readonly dark: ZoraComputedThemeMode;
   readonly diagnostics: readonly ZoraThemeCompilationDiagnostic[];
+  readonly light: ZoraComputedThemeMode;
   readonly provenance: readonly ZoraThemeProvenanceEntry[];
+  readonly themeConfig: ThemeConfig;
 }

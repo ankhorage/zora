@@ -1,6 +1,8 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 import { ZORA_COLORS } from '../theme/colorModel';
 
+import { AUTH_LOADING_DISABLED_PROPS, AUTH_PROVIDER_ITEM_SCHEMA } from './constants/formMeta';
+
 export const oauthProviderListMeta = {
   name: 'OAuthProviderList',
   category: 'pattern',
@@ -20,7 +22,7 @@ export const oauthProviderListMeta = {
     providerPress: {
       label: 'Provider press',
       eventType: 'oauthProviderList.providerPress',
-      payloadFields: [{ path: 'providerId', type: 'string', label: 'Provider ID' }],
+      payloadFields: [{ label: 'Provider ID', path: 'providerId', type: 'string' }],
     },
   },
   props: {
@@ -28,16 +30,10 @@ export const oauthProviderListMeta = {
       type: 'array',
       category: 'Authentication',
       label: 'Providers',
-      itemSchema: [
-        { key: 'id', schema: { type: 'string', category: 'Identity', label: 'Provider ID' } },
-        { key: 'label', schema: { type: 'string', category: 'Content', label: 'Label' } },
-        { key: 'disabled', schema: { type: 'boolean', category: 'State', label: 'Disabled' } },
-        { key: 'loading', schema: { type: 'boolean', category: 'State', label: 'Loading' } },
-      ],
+      itemSchema: AUTH_PROVIDER_ITEM_SCHEMA,
     },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
-    loading: { type: 'boolean', category: 'State', label: 'Loading', default: false },
-    fullWidth: { type: 'boolean', category: 'Layout', label: 'Full width' },
+    ...AUTH_LOADING_DISABLED_PROPS,
+    fullWidth: { category: 'Layout', label: 'Full width', type: 'boolean' },
     layout: {
       type: 'enum',
       category: 'Layout',

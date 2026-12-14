@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { CTAProps } from '../../../../types/button';
+
 import { Button } from './Button';
 /***
  * Primary-emphasis call-to-action `Button`.

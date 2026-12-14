@@ -1,13 +1,14 @@
-import type { InteractionPolicy } from '@ankhorage/surface';
-import { Show } from '@ankhorage/surface';
 import React from 'react';
 import {
   type LayoutChangeEvent,
   Linking,
-  Pressable,
   View as NativeView,
+  Pressable,
   type ViewStyle,
 } from 'react-native';
+
+import type { InteractionPolicy } from '@ankhorage/surface';
+import { Show } from '@ankhorage/surface';
 
 import type {
   DataTableCellContext,
@@ -34,6 +35,7 @@ import { resolveDataTableLayout } from '../../application/resolveDataTableLayout
 import { resolveDataTableRowHeight } from '../../application/resolveDataTableRowHeight';
 import { DATA_TABLE_ACTIONS_WIDTH, DATA_TABLE_SELECTION_WIDTH } from '../../constants/layout';
 import { resolveDataTableRowKey } from '../../utils/resolveDataTableRowKey';
+
 import { DataTableGrid } from './DataTableGrid';
 /***
  * Displays structured tabular data with responsive columns and optional controlled row selection.
@@ -293,10 +295,10 @@ function renderRowActions<TRow extends object>({
   interactionPolicy,
 }: {
   row: TRow;
-  rowIndex: number;
   rowActions: DataTableProps<TRow>['rowActions'];
-  testID?: string;
+  rowIndex: number;
   interactionPolicy?: InteractionPolicy;
+  testID?: string;
 }): React.ReactNode {
   const actions = rowActions?.(row, rowIndex) ?? [];
 
@@ -314,9 +316,9 @@ function renderRowActions<TRow extends object>({
           icon={{ name: 'ellipsis-horizontal' }}
           interactionPolicy={interactionPolicy}
           label="Row actions"
-          onPress={toggle}
           size="s"
           variant="ghost"
+          onPress={toggle}
         />
       )}
     />
@@ -333,14 +335,14 @@ function DataTableHeader<TRow extends object>({
   hasRowActions,
   layout,
 }: Pick<DataTableProps<TRow>, 'columns' | 'density' | 'onSortChange' | 'sort'> & {
-  interactionPolicy?: InteractionPolicy;
+  hasRowActions: boolean;
   layout: DataTableLayout;
+  interactionPolicy?: InteractionPolicy;
   selection?: {
     allVisibleSelected: boolean;
     disabled: boolean;
     onAllVisibleSelectedChange: (selected: boolean) => void;
   };
-  hasRowActions: boolean;
 }) {
   const padding = resolveRowPadding(density ?? 'comfortable');
   const passive = interactionPolicy === 'passive';
@@ -353,7 +355,7 @@ function DataTableHeader<TRow extends object>({
       radius="m"
       style={{ width: layout.contentWidth }}
     >
-      <View direction="row" align="center">
+      <View align="center" direction="row">
         {selection ? (
           <View px={padding.px} py={padding.py} style={resolveSelectionColumnStyle()}>
             <Checkbox
@@ -382,6 +384,8 @@ function DataTableHeader<TRow extends object>({
                 <Button
                   color="primary"
                   interactionPolicy={interactionPolicy}
+                  size="s"
+                  variant="ghost"
                   onPress={() => {
                     if (passive) return;
 
@@ -390,8 +394,6 @@ function DataTableHeader<TRow extends object>({
                       direction: resolveNextSortDirection(currentDirection),
                     });
                   }}
-                  size="s"
-                  variant="ghost"
                 >
                   {column.header}
                   {directionLabel}
@@ -436,13 +438,13 @@ function useDataTableSelectionState<TRow extends object>({
   interactionPolicy,
 }: Pick<
   DataTableProps<TRow>,
-  | 'rows'
-  | 'rowId'
-  | 'rowKey'
-  | 'selectedRowIds'
+  | 'interactionPolicy'
   | 'onSelectedRowIdsChange'
   | 'onSelectionChange'
-  | 'interactionPolicy'
+  | 'rowId'
+  | 'rowKey'
+  | 'rows'
+  | 'selectedRowIds'
 >) {
   const rowIds = React.useMemo(
     () => rows.map((row, rowIndex) => resolveDataTableRowKey(row, rowIndex, rowKey, rowId)),
@@ -550,7 +552,7 @@ function DataTableDesktop<TRow extends object>({
         style={{ width: layout.contentWidth }}
         testID={testID ? `${testID}-row-${rowIndex}` : undefined}
       >
-        <View direction="row" align="center">
+        <View align="center" direction="row">
           {selectionEnabled ? (
             <View px={padding.px} style={resolveSelectionColumnStyle()}>
               <Checkbox
@@ -574,13 +576,13 @@ function DataTableDesktop<TRow extends object>({
               accessibilityLabel={`Activate row ${currentRowId}`}
               accessibilityRole="button"
               disabled={interactionPolicy === 'passive'}
-              onPress={() => onRowActivate({ rowId: currentRowId })}
               style={{ alignItems: 'center', flexDirection: 'row' }}
+              onPress={() => onRowActivate({ rowId: currentRowId })}
             >
               {cells}
             </Pressable>
           ) : (
-            <View direction="row" align="center">
+            <View align="center" direction="row">
               {cells}
             </View>
           )}
@@ -600,6 +602,7 @@ function DataTableDesktop<TRow extends object>({
   return (
     <DataTableGrid
       contentWidth={layout.contentWidth}
+      estimatedRowHeight={rowHeight}
       header={
         <DataTableHeader
           columns={columns}
@@ -607,13 +610,12 @@ function DataTableDesktop<TRow extends object>({
           hasRowActions={hasRowActions}
           interactionPolicy={interactionPolicy}
           layout={layout}
-          onSortChange={onSortChange}
           selection={selection}
           sort={sort}
+          onSortChange={onSortChange}
         />
       }
       renderRow={renderRow}
-      estimatedRowHeight={rowHeight}
       rowIds={rowIds}
       testID={testID}
       viewportWidth={layout.viewportWidth}
@@ -671,14 +673,14 @@ function DataTableMobile<TRow extends object>({
     const actions = renderRowActions({ row, rowActions, rowIndex, testID, interactionPolicy });
     const card = (
       <Card
-        actions={onRowActivate ? undefined : actions}
-        accessibilityLabel={onRowActivate ? `Activate row ${currentRowId}` : undefined}
         compact
+        accessibilityLabel={onRowActivate ? `Activate row ${currentRowId}` : undefined}
+        actions={onRowActivate ? undefined : actions}
         interactionPolicy={interactionPolicy}
-        onPress={onRowActivate ? () => onRowActivate({ rowId: currentRowId }) : undefined}
         testID={testID ? `${testID}-card-${rowIndex}` : undefined}
         title={title}
         tone={active ? 'subtle' : undefined}
+        onPress={onRowActivate ? () => onRowActivate({ rowId: currentRowId }) : undefined}
       >
         <View gap="s">
           {detailColumns.map((column) => (
@@ -732,8 +734,8 @@ function DataTableMobile<TRow extends object>({
   return (
     <DataTableGrid
       contentWidth={viewportWidth}
-      renderRow={renderRow}
       estimatedRowHeight={rowHeight}
+      renderRow={renderRow}
       rowIds={rowIds}
       testID={testID}
       viewportWidth={viewportWidth}
@@ -761,11 +763,11 @@ function DataTableInner<TRow extends object>({
   }, []);
 
   if (loading) {
-    return <SkeletonList rows={loadingRows} variant="card" testID={testID} />;
+    return <SkeletonList rows={loadingRows} testID={testID} variant="card" />;
   }
 
   if (rows.length === 0) {
-    return <EmptyState title={emptyTitle} description={emptyDescription} />;
+    return <EmptyState description={emptyDescription} title={emptyTitle} />;
   }
 
   const tableProps: DataTablePresentationProps<TRow> = {
@@ -782,8 +784,8 @@ function DataTableInner<TRow extends object>({
   };
 
   return (
-    <NativeView onLayout={handleLayout} style={{ flexShrink: 1, minHeight: 0 }} testID={testID}>
-      <Show when={{ base: false, md: true }} fallback={<DataTableMobile {...tableProps} />}>
+    <NativeView style={{ flexShrink: 1, minHeight: 0 }} testID={testID} onLayout={handleLayout}>
+      <Show fallback={<DataTableMobile {...tableProps} />} when={{ base: false, md: true }}>
         <DataTableDesktop {...tableProps} />
       </Show>
     </NativeView>

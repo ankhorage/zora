@@ -29,23 +29,23 @@ function CollectionEditorInner<TItem>({
   return (
     <Card
       compact
-      description={description}
-      interactionPolicy={interactionPolicy}
-      testID={testID}
-      title={title}
       actions={
         onAdd ? (
           <Button
-            variant="soft"
-            size="s"
             disabled={disabled}
             interactionPolicy={interactionPolicy}
+            size="s"
+            variant="soft"
             onPress={onAdd}
           >
             {addLabel}
           </Button>
         ) : null
       }
+      description={description}
+      interactionPolicy={interactionPolicy}
+      testID={testID}
+      title={title}
     >
       <View gap="s">
         {isEmpty ? (
@@ -56,8 +56,8 @@ function CollectionEditorInner<TItem>({
           </View>
         ) : (
           items.map((item, index) => (
-            <View key={index} bg="subtle" p="s" radius="m" borderColor="border" borderWidth={1}>
-              <View direction="row" gap="m" align="center">
+            <View bg="subtle" borderColor="border" borderWidth={1} key={index} p="s" radius="m">
+              <View align="center" direction="row" gap="m">
                 <View flex={1}>
                   {renderItem({
                     item,
@@ -73,35 +73,35 @@ function CollectionEditorInner<TItem>({
                   {onMove ? (
                     <>
                       <IconButton
-                        icon={{ name: 'arrow-up-outline' }}
-                        label="Move Up"
                         disabled={disabled ?? index === 0}
+                        icon={{ name: 'arrow-up-outline' }}
                         interactionPolicy={interactionPolicy}
-                        onPress={() => onMove(index, index - 1)}
+                        label="Move Up"
                         size="s"
                         variant="ghost"
+                        onPress={() => onMove(index, index - 1)}
                       />
                       <IconButton
-                        icon={{ name: 'arrow-down-outline' }}
-                        label="Move Down"
                         disabled={disabled ?? index === items.length - 1}
+                        icon={{ name: 'arrow-down-outline' }}
                         interactionPolicy={interactionPolicy}
-                        onPress={() => onMove(index, index + 1)}
+                        label="Move Down"
                         size="s"
                         variant="ghost"
+                        onPress={() => onMove(index, index + 1)}
                       />
                     </>
                   ) : null}
                   {onRemove ? (
                     <IconButton
-                      icon={{ name: 'trash-outline' }}
-                      label="Remove"
                       color="danger"
                       disabled={disabled}
+                      icon={{ name: 'trash-outline' }}
                       interactionPolicy={interactionPolicy}
-                      onPress={() => onRemove(index)}
+                      label="Remove"
                       size="s"
                       variant="ghost"
+                      onPress={() => onRemove(index)}
                     />
                   ) : null}
                 </View>

@@ -33,20 +33,20 @@ function EmptyStateInner({
           <View direction={{ base: 'column', md: 'row' }} gap="s">
             {primaryAction ? (
               <Button
+                color={primaryAction.color}
                 interactionPolicy={interactionPolicy}
                 variant={primaryAction.variant}
                 onPress={primaryAction.onPress}
-                color={primaryAction.color}
               >
                 {primaryAction.label}
               </Button>
             ) : null}
             {secondaryAction ? (
               <Button
+                color={secondaryAction.color ?? 'neutral'}
                 interactionPolicy={interactionPolicy}
                 variant={secondaryAction.variant ?? 'soft'}
                 onPress={secondaryAction.onPress}
-                color={secondaryAction.color ?? 'neutral'}
               >
                 {secondaryAction.label}
               </Button>

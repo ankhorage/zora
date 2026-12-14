@@ -1,5 +1,6 @@
 import { INVERTED_POLARITY_PROP } from '../../constants/authoring';
 import type { ZoraComponentMeta, ZoraComponentMetaRegistry } from '../../types/authoring';
+
 import { createManifestBindings } from './createManifestBindings';
 
 /*** Completes feature bindings while preserving each component's explicit value contracts. */

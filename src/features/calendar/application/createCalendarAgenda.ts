@@ -2,6 +2,7 @@ import { formatDateInTimeZone, formatLocalDate } from '@ankhorage/utility/date';
 
 import type { CalendarAgendaDay } from '../../../types/calendarAgenda';
 import type { TemporalDate, TemporalEvent, TemporalTimeZone } from '../../../types/temporal';
+
 import { resolveCalendarDurationMilliseconds } from './resolveCalendarDurationMilliseconds';
 
 const MINUTES_PER_DAY = 24 * 60;

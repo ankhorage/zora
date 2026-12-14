@@ -21,11 +21,8 @@ export function ContentRailFlow({
   return (
     <ScrollView
       horizontal
-      bounces={bounces}
-      scrollEnabled={interactionPolicy !== 'passive'}
-      showsHorizontalScrollIndicator={showsScrollIndicator}
       accessibilityLabel={accessibilityLabel}
-      testID={testID}
+      bounces={bounces}
       contentContainerStyle={{
         flexDirection: 'row',
         alignItems: 'center',
@@ -33,6 +30,9 @@ export function ContentRailFlow({
         gap: gap === 'none' ? 0 : spacing.get(gap),
         paddingHorizontal: padding === 'none' ? 0 : spacing.get(padding),
       }}
+      scrollEnabled={interactionPolicy !== 'passive'}
+      showsHorizontalScrollIndicator={showsScrollIndicator}
+      testID={testID}
     >
       {children}
     </ScrollView>

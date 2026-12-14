@@ -1,5 +1,5 @@
 import React from 'react';
-import { Platform, Pressable as NativePressable, View as NativeView } from 'react-native';
+import { Pressable as NativePressable, View as NativeView, Platform } from 'react-native';
 
 import type { ExplorerItem, ExplorerProps } from '../../../../types/explorer';
 import { TileGrid } from '../../../grid-view/public';
@@ -14,6 +14,7 @@ import {
   shouldDispatchExplorerPageRequest,
 } from '../../application/shouldDispatchExplorerPageRequest';
 import { shouldRequestExplorerPage } from '../../application/shouldRequestExplorerPage';
+
 import { ExplorerKeyboardProxy } from './ExplorerKeyboardProxy';
 import { useExplorerKeyboardFocus } from './useExplorerKeyboardFocus';
 
@@ -51,7 +52,7 @@ function ExplorerInner({
   const { theme } = useZoraTheme();
   const [internalSelectedIds, setInternalSelectedIds] =
     React.useState<readonly string[]>(defaultSelectedIds);
-  const anchorId = React.useRef<string | null>(null);
+  const anchorId = React.useRef<null | string>(null);
   const [columns, setColumns] = React.useState(1);
   const [visibleIds, setVisibleIds] = React.useState<readonly string[]>([]);
   const lastPageRequestRef = React.useRef<ExplorerPageRequestSignature | null>(null);
@@ -101,7 +102,7 @@ function ExplorerInner({
     visibleIds,
   ]);
 
-  const select = (item: ExplorerItem, intent: 'replace' | 'toggle' | 'range') => {
+  const select = (item: ExplorerItem, intent: 'range' | 'replace' | 'toggle') => {
     if (passive || item.disabled) return;
     const next = resolveExplorerSelection(
       ids,
@@ -144,15 +145,7 @@ function ExplorerInner({
           accessibilityState={{ selected: isSelected, disabled: !canInteract }}
           disabled={!canInteract}
           focusable={canInteract && (Platform.OS !== 'web' || item.id === keyboard.tabStopId)}
-          onFocus={() => keyboard.onFocus(item.id)}
-          onLongPress={() => select(item, 'toggle')}
-          onPress={(event) => {
-            const intent = resolveExplorerPressIntent(event.nativeEvent);
-            select(item, intent);
-            if (selectionMode === 'single' && intent === 'replace') {
-              onActivate?.({ id: item.id });
-            }
-          }}
+          ref={(node) => keyboard.registerTile(item.id, node)}
           style={{
             flex: 1,
             overflow: 'hidden',
@@ -163,10 +156,18 @@ function ExplorerInner({
             padding: 8,
             gap: 4,
           }}
-          ref={(node) => keyboard.registerTile(item.id, node)}
           testID={`explorer-item-${item.id}`}
+          onFocus={() => keyboard.onFocus(item.id)}
+          onLongPress={() => select(item, 'toggle')}
+          onPress={(event) => {
+            const intent = resolveExplorerPressIntent(event.nativeEvent);
+            select(item, intent);
+            if (selectionMode === 'single' && intent === 'replace') {
+              onActivate?.({ id: item.id });
+            }
+          }}
         >
-          <NativeView style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <NativeView style={{ alignItems: 'center', flex: 1, justifyContent: 'center' }}>
             {item.thumbnailUri ? (
               <Image
                 accessibilityLabel={item.name}
@@ -214,14 +215,14 @@ function ExplorerInner({
         focusedItemId={keyboard.focusedId ?? undefined}
         height={height}
         interactionPolicy={interactionPolicy}
-        onColumnsChange={setColumns}
-        onVisibleItemIdsChange={setVisibleIds}
         items={items}
         renderItem={renderTile}
         testID={testID}
         tileSize={tileSize}
         width={width}
         zoom={zoom}
+        onColumnsChange={setColumns}
+        onVisibleItemIdsChange={setVisibleIds}
       />
       {loadingMore ? <Text>Loading more…</Text> : null}
     </NativeView>
@@ -232,7 +233,7 @@ function ExplorerInner({
  * Normalize platform press modifiers into selection intents
  * without passing event objects into the public contracts.
  */
-function resolveExplorerPressIntent(event: unknown): 'replace' | 'toggle' | 'range' {
+function resolveExplorerPressIntent(event: unknown): 'range' | 'replace' | 'toggle' {
   if (typeof event !== 'object' || event === null) return 'replace';
   if ('shiftKey' in event && event.shiftKey === true) return 'range';
   if ('ctrlKey' in event && event.ctrlKey === true) return 'toggle';

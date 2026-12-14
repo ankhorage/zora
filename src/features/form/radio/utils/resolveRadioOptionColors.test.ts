@@ -1,5 +1,6 @@
-import { createTheme } from '@ankhorage/surface/theme';
 import { expect, test } from 'bun:test';
+
+import { createTheme } from '@ankhorage/surface/theme';
 
 import { resolveRadioOptionColors } from './resolveRadioOptionColors';
 

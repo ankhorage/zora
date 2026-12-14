@@ -18,11 +18,11 @@ export function createGameMeasurementEvent(input: CreateGameMeasurementEventInpu
 
 interface CreateGameMeasurementEventInput {
   readonly eventType: string;
-  readonly entityId?: string;
-  readonly sourceId: string;
-  readonly targetId: string;
   readonly source: GameMeasurementBounds;
+  readonly sourceId: string;
   readonly target: GameMeasurementBounds;
+  readonly targetId: string;
+  readonly entityId?: string;
 }
 
 /*** Convert measured geometry into a serializable Game record. */

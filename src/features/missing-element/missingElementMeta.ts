@@ -10,17 +10,17 @@ export const missingElementMeta = {
   directManifestNode: true,
   allowedChildren: [],
   manifestPolicy: {
-    kind: 'unresolved-element',
     availability: 'draft-only',
+    kind: 'unresolved-element',
     releaseGate: 'blocked',
   },
   blueprint: {
     label: 'Missing element',
     defaultProps: {
-      requestedCapability: 'Unresolved interface capability',
-      reason: 'No matching ZORA element is available.',
-      minimumWidth: 240,
       minimumHeight: 160,
+      minimumWidth: 240,
+      reason: 'No matching ZORA element is available.',
+      requestedCapability: 'Unresolved interface capability',
     },
   },
   props: {

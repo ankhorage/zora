@@ -1,11 +1,12 @@
+import type React from 'react';
+
 import type {
-  AccordionItemProps as SurfaceAccordionItemProps,
   AccordionMode,
+  ButtonIconSpec,
+  AccordionItemProps as SurfaceAccordionItemProps,
   AccordionMultipleProps as SurfaceAccordionMultipleProps,
   AccordionSingleProps as SurfaceAccordionSingleProps,
-  ButtonIconSpec,
 } from '@ankhorage/surface';
-import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
 
@@ -21,15 +22,15 @@ export type AccordionMultipleProps = ZoraBaseProps &
     children?: React.ReactNode;
   };
 
-export type AccordionProps = AccordionSingleProps | AccordionMultipleProps;
+export type AccordionProps = AccordionMultipleProps | AccordionSingleProps;
 
 export type AccordionItemProps = ZoraBaseProps &
   Omit<SurfaceAccordionItemProps, 'children'> & {
     title: React.ReactNode;
-    description?: React.ReactNode;
-    icon?: ButtonIconSpec;
     actions?: React.ReactNode;
     children?: React.ReactNode;
+    description?: React.ReactNode;
+    icon?: ButtonIconSpec;
   };
 
 export interface AccordionPresentationContextValue {

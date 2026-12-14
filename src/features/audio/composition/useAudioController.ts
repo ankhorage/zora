@@ -1,6 +1,7 @@
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 
 import type { AudioProps } from '../../../types/audio';
+
 import type { AudioController } from './AudioController';
 
 /** Applies the requested volume through Expo Audio's mutable player boundary. */

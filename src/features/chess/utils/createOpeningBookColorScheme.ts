@@ -1,4 +1,5 @@
 import type { OpeningBookColorOverrides, OpeningBookColorScheme } from '../../../types/chess';
+
 import type { ChessColorThemeShape } from './createChessBoardColorScheme';
 
 /***

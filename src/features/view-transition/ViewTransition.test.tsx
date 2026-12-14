@@ -86,7 +86,7 @@ test('web forwards name and every transition class to the React ViewTransition',
     name: 'hero',
     default: 'auto',
     enter: 'slide-in',
-    exit: { default: 'fade', back: 'slide-out' },
+    exit: { back: 'slide-out', default: 'fade' },
     update: 'none',
     share: 'morph',
   };
@@ -151,7 +151,7 @@ test('native renders children without any transition behavior', async () => {
   const ViewTransition = await loadNative();
 
   const html = renderToStaticMarkup(
-    <ViewTransition name="hero" enter="slide-in">
+    <ViewTransition enter="slide-in" name="hero">
       <p>content</p>
     </ViewTransition>,
   );

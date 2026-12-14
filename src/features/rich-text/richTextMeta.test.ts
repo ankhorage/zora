@@ -42,11 +42,11 @@ describe('RichText authoring metadata', () => {
     });
     expect(richTextMeta.events.changeHtml).toMatchObject({
       eventType: 'richText.changeHtml',
-      payloadFields: [{ path: 'html', type: 'string', label: 'HTML' }],
+      payloadFields: [{ label: 'HTML', path: 'html', type: 'string' }],
     });
     expect(richTextMeta.events.linkPress).toMatchObject({
       eventType: 'richText.linkPress',
-      payloadFields: [{ path: 'url', type: 'string', label: 'URL' }],
+      payloadFields: [{ label: 'URL', path: 'url', type: 'string' }],
     });
   });
 });

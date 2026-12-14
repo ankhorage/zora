@@ -20,8 +20,8 @@ describe('ContentRail public contract', () => {
     const control: ContentRailControlPressEvent = { direction: 'next', targetIndex: 2 };
     const range: ContentRailVisibleRangeChangeEvent = {
       firstVisibleIndex: 1,
-      lastVisibleIndex: 3,
       itemCount: 6,
+      lastVisibleIndex: 3,
     };
 
     expect(() => JSON.stringify(props)).not.toThrow();

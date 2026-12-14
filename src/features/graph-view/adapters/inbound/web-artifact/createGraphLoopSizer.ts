@@ -6,7 +6,7 @@ import type { Core } from 'cytoscape';
  * Preserve valid dependencies and configured larger loops; do not hide edges or silence warnings.
  */
 export function createGraphLoopSizer(cy: Core) {
-  const configured = new Map<string, { step: number; distance: number }>();
+  const configured = new Map<string, { distance: number; step: number }>();
 
   /*** Releases only this owner's overrides before a new stylesheet is applied. */
   function reset() {

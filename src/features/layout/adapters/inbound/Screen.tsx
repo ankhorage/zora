@@ -3,6 +3,7 @@ import React from 'react';
 import type { ScreenProps } from '../../../../types/layout';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { resolvePageMaxWidth } from '../../utils/resolvePageMaxWidth';
+
 import { ScrollView } from './ScrollView';
 import { View } from './View';
 
@@ -25,7 +26,7 @@ function ScreenInner({
       maxWidth={resolvePageMaxWidth(width)}
       minHeight={scroll ? undefined : 0}
       minWidth={scroll ? undefined : 0}
-      px={{ base: 16, md: 24, lg: 32 }}
+      px={{ base: 16, lg: 32, md: 24 }}
       py="xl"
       selectionDecoration={selectionDecoration}
       testID={testID}

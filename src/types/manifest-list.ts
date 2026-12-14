@@ -3,28 +3,28 @@ import type React from 'react';
 import type { ZoraBaseProps } from './base';
 
 export interface ManifestListProps extends ZoraBaseProps {
+  bounces?: boolean;
   children?: React.ReactNode;
+  emptyText?: string;
+  footerText?: string;
+  headerText?: string;
   horizontal?: boolean;
-  refreshing?: boolean;
   initialNumToRender?: number;
   maxToRenderPerBatch?: number;
-  windowSize?: number;
   onEndReachedThreshold?: number;
-  showsScrollIndicator?: boolean;
-  bounces?: boolean;
+  refreshing?: boolean;
   showSeparators?: boolean;
-  headerText?: string;
-  footerText?: string;
-  emptyText?: string;
-  onRefresh?: () => void;
+  showsScrollIndicator?: boolean;
+  windowSize?: number;
   onEndReached?: (event: { distanceFromEnd: number }) => void;
+  onRefresh?: () => void;
   onVisibleItemsChange?: (event: { keys: readonly string[] }) => void;
 }
 
 export interface ManifestListSection {
+  itemCount: number;
   key: string;
   title?: string;
-  itemCount: number;
 }
 
 export interface ManifestSectionListProps extends ManifestListProps {

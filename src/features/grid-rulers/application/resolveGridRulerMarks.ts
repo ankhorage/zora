@@ -7,6 +7,7 @@ import {
 } from '@ankhorage/grid-view';
 
 import type { GridRulerMark, GridRulerTickSource } from '../../../types/grid-rulers';
+
 import { projectGridRulerPosition } from './projectGridRulerPosition';
 
 /*** Resolves bounded engine ticks into viewport-pixel ruler marks without changing interaction state. */

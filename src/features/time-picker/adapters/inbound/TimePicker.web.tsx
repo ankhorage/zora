@@ -1,5 +1,6 @@
-import { Popover } from '@ankhorage/surface';
 import React from 'react';
+
+import { Popover } from '@ankhorage/surface';
 
 import type { TimePickerProps } from '../../../../types/time-picker';
 import { Surface } from '../../../surface/public';
@@ -20,10 +21,10 @@ function TimePickerInner({ themeId: _themeId, mode: _mode, ...props }: TimePicke
       <Popover
         anchor={({ toggle }) => <TimePickerTrigger {...props} onPress={toggle} />}
         interactionPolicy={props.interactionPolicy}
-        onOpenChange={setOpen}
         open={open}
         placement="bottom-start"
         testID={props.testID ? `${props.testID}-popover` : undefined}
+        onOpenChange={setOpen}
       >
         <Surface variant="raised">
           <TimePickerContent
@@ -33,14 +34,14 @@ function TimePickerInner({ themeId: _themeId, mode: _mode, ...props }: TimePicke
             label={props.label}
             maxTime={props.maxTime}
             minTime={props.minTime}
+            stepMinutes={props.stepMinutes}
+            testID={props.testID}
+            value={props.value}
             onDismiss={() => setOpen(false)}
             onSelect={(time) => {
               props.onValueChange?.(time);
               setOpen(false);
             }}
-            stepMinutes={props.stepMinutes}
-            testID={props.testID}
-            value={props.value}
           />
         </Surface>
       </Popover>

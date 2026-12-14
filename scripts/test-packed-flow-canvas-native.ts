@@ -63,39 +63,33 @@ async function testPackedFlowCanvasNativeAsync() {
 
 /** Execute a process and fail at its owning acceptance boundary. */
 function run(command: readonly string[], cwd: string) {
-  console.log(`> (${cwd}) ${command.join(' ')}`);
-  const result = Bun.spawnSync({
-    cmd: command,
-    cwd,
-    env: {
-      ...process.env,
-      BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
-      CI: '1',
-      EXPO_NO_TELEMETRY: '1',
-      TMPDIR: temporaryRoot,
-    },
-    stderr: 'pipe',
-    stdout: 'pipe',
+  executeCommand(command, cwd, {
+    BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
+    CI: '1',
+    EXPO_NO_TELEMETRY: '1',
+    TMPDIR: temporaryRoot,
   });
-  const output = `${new TextDecoder().decode(result.stdout)}${new TextDecoder().decode(result.stderr)}`;
-  if (retainCommandOutput) {
-    mkdirSync(diagnosticRoot, { recursive: true });
-    writeFileSync(
-      join(
-        diagnosticRoot,
-        `${String(++commandNumber).padStart(2, '0')}-${command[1] ?? command[0]}.log`,
-      ),
-      `${output}\nexitCode=${String(result.exitCode)}\n`,
-    );
-  }
-  process.stdout.write(output);
-  assert(result.exitCode === 0, `Command failed: ${command.join(' ')}`);
 }
 
 /** Run a diagnostic command, retaining its output before applying its owning invariant. */
 function commandOutput(command: readonly string[], cwd: string) {
+  return executeCommand(command, cwd);
+}
+
+/** Run one command, preserving diagnostic output before enforcing its exit status. */
+function executeCommand(
+  command: readonly string[],
+  cwd: string,
+  environment: Readonly<Record<string, string>> = {},
+) {
   console.log(`> (${cwd}) ${command.join(' ')}`);
-  const result = Bun.spawnSync({ cmd: command, cwd, stderr: 'pipe', stdout: 'pipe' });
+  const result = Bun.spawnSync({
+    cmd: command,
+    cwd,
+    env: { ...process.env, ...environment },
+    stderr: 'pipe',
+    stdout: 'pipe',
+  });
   const output = `${new TextDecoder().decode(result.stdout)}${new TextDecoder().decode(result.stderr)}`;
   if (retainCommandOutput) {
     mkdirSync(diagnosticRoot, { recursive: true });

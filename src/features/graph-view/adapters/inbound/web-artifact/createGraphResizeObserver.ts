@@ -5,12 +5,12 @@ import { scheduleGraphFrame } from './scheduleGraphFrame';
 interface CreateGraphResizeObserverInput {
   readonly container: unknown;
   readonly cy: Core;
-  readonly beginViewportResize: () => void;
-  readonly settleViewport: (fit: boolean) => void;
   readonly layoutRunningRef: { current: boolean };
   readonly pendingInitialFitRef: { current: boolean };
   readonly readyRef: { current: boolean };
+  readonly beginViewportResize: () => void;
   readonly onViewportSettled: (completedPendingInitialFit: boolean) => void;
+  readonly settleViewport: (fit: boolean) => void;
 }
 
 export interface GraphResizeObserver {
@@ -108,7 +108,7 @@ function hasSizeChanged(
 }
 
 /*** Read ResizeObserver without imposing DOM library types on the package target. */
-function readResizeObserverConstructor(): ResizeObserverConstructorLike | null {
+function readResizeObserverConstructor(): null | ResizeObserverConstructorLike {
   const value = (
     globalThis as unknown as {
       ResizeObserver?: ResizeObserverConstructorLike;

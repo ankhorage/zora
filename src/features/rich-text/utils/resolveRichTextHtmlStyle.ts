@@ -1,5 +1,6 @@
-import type { SurfaceTheme } from '@ankhorage/surface';
 import type { EnrichedTextHtmlStyle, HtmlStyle } from 'react-native-enriched-html';
+
+import type { SurfaceTheme } from '@ankhorage/surface';
 
 /** Resolves the upstream HTML renderer tokens from the active ZORA theme. */
 export function resolveRichTextHtmlStyle(theme: SurfaceTheme): HtmlStyle & EnrichedTextHtmlStyle {
