@@ -37,7 +37,13 @@ describe('expandTemporalRecurrence', () => {
         },
         recurrenceId: '2026-01-03',
       },
-      { event, recurrenceId: '2026-01-08' },
+      {
+        event: {
+          ...event,
+          range: { allDay: true, end: '2026-01-09', start: '2026-01-08' },
+        },
+        recurrenceId: '2026-01-08',
+      },
     ]);
   });
 
@@ -79,5 +85,81 @@ describe('expandTemporalRecurrence', () => {
         start: '2026-03-01T00:00:00Z',
       }).map(({ recurrenceId }) => recurrenceId),
     ).toEqual(['2026-03-22T01:30:00.000Z', '2026-03-29T01:00:00.000Z']);
+  });
+
+  test('materializes exact timed RDATE instants, elapsed ends, instant exclusions and timed UNTIL', () => {
+    const event: TemporalTimedEvent = {
+      id: 'timed-series',
+      range: {
+        allDay: false,
+        end: '2026-01-01T10:00:00Z',
+        start: '2026-01-01T09:00:00Z',
+        timeZone: 'UTC',
+      },
+      recurrence: {
+        dates: ['2026-01-03T10:15:00.000Z'],
+        excludedDates: ['2026-01-02T09:00:00Z'],
+        rules: [{ frequency: 'daily', until: '2026-01-02T09:00:00.000Z' }],
+      },
+      title: 'Timed series',
+    };
+
+    expect(
+      expandTemporalRecurrence(event, {
+        end: '2026-01-04T00:00:00Z',
+        limit: 4,
+        start: '2026-01-01T00:00:00Z',
+      }),
+    ).toEqual([
+      {
+        event: {
+          ...event,
+          range: {
+            allDay: false,
+            end: '2026-01-01T10:00:00.000Z',
+            start: '2026-01-01T09:00:00.000Z',
+            timeZone: 'UTC',
+          },
+        },
+        recurrenceId: '2026-01-01T09:00:00.000Z',
+      },
+      {
+        event: {
+          ...event,
+          range: {
+            allDay: false,
+            end: '2026-01-03T11:15:00.000Z',
+            start: '2026-01-03T10:15:00.000Z',
+            timeZone: 'UTC',
+          },
+        },
+        recurrenceId: '2026-01-03T10:15:00.000Z',
+      },
+    ]);
+  });
+
+  test('normalizes timed detached recurrence identities and respects frequency-specific rule filters', () => {
+    const event: TemporalTimedEvent = {
+      id: 'filtered-series',
+      range: {
+        allDay: false,
+        duration: 'PT30M',
+        start: '2026-01-01T09:00:00Z',
+        timeZone: 'UTC',
+      },
+      recurrence: {
+        rules: [{ frequency: 'weekly', interval: 2, weekdays: ['monday', 'thursday'] }],
+      },
+      recurrenceExceptions: [{ recurrenceId: '2026-01-01T09:00:00Z', status: 'cancelled' }],
+      title: 'Filtered series',
+    };
+
+    expect(
+      expandTemporalRecurrence(event, {
+        end: '2026-01-31T00:00:00Z',
+        limit: 3,
+        start: '2026-01-01T00:00:00Z',
+      }).map(({ recurrenceId }) => recurrenceId),
+    ).toEqual(['2026-01-05T09:00:00.000Z', '2026-01-15T09:00:00.000Z', '2026-01-19T09:00:00.000Z']);
   });
 });

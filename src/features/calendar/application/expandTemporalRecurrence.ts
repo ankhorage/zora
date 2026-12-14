@@ -2,11 +2,13 @@ import { formatDateInTimeZone, formatLocalDate, parseLocalDate } from '@ankhorag
 
 import type {
   TemporalAllDayEvent,
+  TemporalAllDayRange,
   TemporalDate,
   TemporalEvent,
   TemporalInstant,
   TemporalRecurrenceRule,
   TemporalTimedEvent,
+  TemporalTimedRange,
 } from '../../../types/temporal';
 
 export interface TemporalExpandedOccurrence {
@@ -38,35 +40,40 @@ const WEEKDAYS = [
   'friday',
   'saturday',
 ] as const;
+const TIME_ZONE_OFFSET_SAMPLE_HOURS = [-36, -24, -12, 0, 12, 24, 36] as const;
+const MAX_RULE_DATE_STEPS = 10_000;
 
 /*** Expands one temporal series within an explicit bounded range without involving a renderer or provider. */
 export function expandTemporalRecurrence(
   event: TemporalEvent,
   expansion: TemporalRecurrenceExpansion,
 ): readonly TemporalExpandedOccurrence[] {
-  if (!event.recurrence) return [];
-  const occurrences = isAllDayEvent(event)
-    ? expandAllDay(event, expansion)
-    : expandTimed(event, expansion);
-  return occurrences.slice(0, expansion.limit);
+  if (!event.recurrence || expansion.limit <= 0) return [];
+  return isAllDayEvent(event) ? expandAllDay(event, expansion) : expandTimed(event, expansion);
 }
 
-/*** Expands date-only recurrence candidates and applies the series exception policy. */
+/*** Expands date-only candidates before applying their shared exception policy. */
 function expandAllDay(
   event: TemporalAllDayEvent,
   expansion: TemporalRecurrenceExpansion,
 ): readonly TemporalExpandedOccurrence[] {
   const { recurrence } = event;
   if (!recurrence) return [];
-  const dates = new Set<TemporalDate>(recurrence.dates ?? []);
-  for (const rule of recurrence.rules) {
-    for (const date of expandDates(event.range.start, rule, expansion.end as TemporalDate))
-      dates.add(date);
-  }
-  return materializeAllDay(event, [...dates].sort(), expansion);
+  const candidates = [
+    ...(recurrence.dates ?? []).map((recurrenceId) => createAllDayCandidate(event, recurrenceId)),
+    ...recurrence.rules.flatMap((rule) =>
+      expandDates(
+        event.range.start,
+        rule,
+        expansion.end as TemporalDate,
+        expansionCandidateLimit(expansion.limit),
+      ).map((recurrenceId) => createAllDayCandidate(event, recurrenceId)),
+    ),
+  ];
+  return materializeOccurrences(event, candidates, expansion, (value) => value);
 }
 
-/*** Expands timed recurrence candidates using each occurrence's local wall-clock time in its series timezone. */
+/*** Expands timed candidates from local rule dates and exact timed RDATE instants. */
 function expandTimed(
   event: TemporalTimedEvent,
   expansion: TemporalRecurrenceExpansion,
@@ -74,102 +81,156 @@ function expandTimed(
   const { recurrence } = event;
   if (!recurrence) return [];
   const startParts = readLocalDateTime(event.range.start, event.range.timeZone);
-  const dates = new Set<TemporalDate>(
-    recurrence.dates?.map((value) => zonedDate(value, event.range.timeZone)) ?? [],
-  );
-  for (const rule of recurrence.rules) {
-    for (const date of expandDates(
+  const ruleCandidates = recurrence.rules.flatMap((rule) =>
+    expandDates(
       toDate(startParts),
       rule,
       zonedDate(expansion.end as TemporalInstant, event.range.timeZone),
-    ))
-      dates.add(date);
-  }
-  return materializeTimed(event, [...dates].sort(), startParts, expansion);
+      expansionCandidateLimit(expansion.limit),
+    ).flatMap((date) => {
+      const recurrenceId = resolveLocalDateTime(
+        { ...startParts, ...readDate(date) },
+        event.range.timeZone,
+      );
+      return rule.until !== undefined && recurrenceId > normalizeInstant(rule.until)
+        ? []
+        : [createTimedCandidate(event, recurrenceId)];
+    }),
+  );
+  const rdateCandidates = (recurrence.dates ?? []).map((value) =>
+    createTimedCandidate(event, normalizeInstant(value)),
+  );
+  return materializeOccurrences(
+    event,
+    [...rdateCandidates, ...ruleCandidates],
+    expansion,
+    normalizeInstant,
+  );
 }
 
-/*** Materializes all-day candidates after RDATE, EXDATE and detached-occurrence resolution. */
-function materializeAllDay(
+/*** Creates a fully materialized all-day occurrence from its recurrence identity. */
+function createAllDayCandidate(
   event: TemporalAllDayEvent,
-  dates: readonly TemporalDate[],
-  expansion: TemporalRecurrenceExpansion,
-): readonly TemporalExpandedOccurrence[] {
-  const exceptions = new Map(
-    event.recurrenceExceptions?.map((exception) => [exception.recurrenceId, exception]),
-  );
-  const excluded = new Set(event.recurrence?.excludedDates);
-  return dates.flatMap((recurrenceId) => {
-    if (
-      recurrenceId < expansion.start ||
-      recurrenceId >= expansion.end ||
-      excluded.has(recurrenceId)
-    )
-      return [];
-    const exception = exceptions.get(recurrenceId);
-    if (exception?.status === 'cancelled') return [];
-    return [
-      {
-        event: exception?.range
-          ? { ...event, range: exception.range, title: exception.title ?? event.title }
-          : event,
-        recurrenceId,
-      },
-    ];
-  });
+  recurrenceId: TemporalDate,
+): TemporalExpandedOccurrence {
+  return {
+    event: { ...event, range: materializeAllDayRange(event.range, recurrenceId) },
+    recurrenceId,
+  };
 }
 
-/*** Materializes timed candidates with compatible timezone disambiguation and detached-occurrence resolution. */
-function materializeTimed(
+/*** Creates a fully materialized timed occurrence from its exact recurrence identity. */
+function createTimedCandidate(
   event: TemporalTimedEvent,
-  dates: readonly TemporalDate[],
-  startParts: LocalDateTime,
-  expansion: TemporalRecurrenceExpansion,
-): readonly TemporalExpandedOccurrence[] {
-  const exceptions = new Map(
-    event.recurrenceExceptions?.map((exception) => [exception.recurrenceId, exception]),
-  );
-  const excluded = new Set(event.recurrence?.excludedDates);
-  return dates.flatMap((date) => {
-    const instant = resolveLocalDateTime(
-      { ...startParts, ...readDate(date) },
-      event.range.timeZone,
-    );
-    const recurrenceId = instant.toISOString() as TemporalInstant;
-    if (
-      recurrenceId < expansion.start ||
-      recurrenceId >= expansion.end ||
-      excluded.has(recurrenceId)
-    )
-      return [];
-    const exception = exceptions.get(recurrenceId);
-    if (exception?.status === 'cancelled') return [];
-    return [
-      {
-        event: exception?.range
-          ? { ...event, range: exception.range, title: exception.title ?? event.title }
-          : event,
-        recurrenceId,
-      },
-    ];
-  });
+  recurrenceId: TemporalInstant,
+): TemporalExpandedOccurrence {
+  return {
+    event: { ...event, range: materializeTimedRange(event.range, recurrenceId) },
+    recurrenceId,
+  };
 }
 
-/*** Produces a rule's local calendar dates, stopping at its date boundary or count. */
+/*** Applies exclusions, detached occurrences, range bounds and the requested output bound to materialized candidates. */
+function materializeOccurrences(
+  event: TemporalEvent,
+  candidates: readonly TemporalExpandedOccurrence[],
+  expansion: TemporalRecurrenceExpansion,
+  normalizeRecurrenceId: (value: TemporalDate | TemporalInstant) => string,
+): readonly TemporalExpandedOccurrence[] {
+  const exceptions = new Map(
+    event.recurrenceExceptions?.map((exception) => [
+      normalizeRecurrenceId(exception.recurrenceId),
+      exception,
+    ]),
+  );
+  const excluded = new Set(
+    event.recurrence?.excludedDates?.map((value) => normalizeRecurrenceId(value)),
+  );
+  const start = normalizeRecurrenceId(expansion.start);
+  const end = normalizeRecurrenceId(expansion.end);
+  const occurrences = new Map<string, TemporalExpandedOccurrence>();
+  for (const candidate of candidates) {
+    const recurrenceId = normalizeRecurrenceId(candidate.recurrenceId);
+    if (recurrenceId < start || recurrenceId >= end || excluded.has(recurrenceId)) continue;
+    const exception = exceptions.get(recurrenceId);
+    if (exception?.status === 'cancelled') continue;
+    occurrences.set(recurrenceId, {
+      event: materializeException(event, candidate.event, exception),
+      recurrenceId: candidate.recurrenceId,
+    });
+  }
+  return [...occurrences.values()]
+    .sort((left, right) =>
+      normalizeRecurrenceId(left.recurrenceId).localeCompare(
+        normalizeRecurrenceId(right.recurrenceId),
+      ),
+    )
+    .slice(0, expansion.limit);
+}
+
+/*** Applies a matching detached range only when its all-day shape matches its occurrence. */
+function materializeException(
+  series: TemporalEvent,
+  candidate: TemporalEvent,
+  exception: undefined | { readonly range?: TemporalEvent['range']; readonly title?: string },
+): TemporalEvent {
+  if (!exception?.range) return candidate;
+  if (isAllDayEvent(candidate) && exception.range.allDay)
+    return { ...candidate, range: exception.range, title: exception.title ?? series.title };
+  if (!isAllDayEvent(candidate) && !exception.range.allDay)
+    return { ...candidate, range: exception.range, title: exception.title ?? series.title };
+  return candidate;
+}
+
+/*** Materializes an all-day occurrence while retaining the original exclusive range length or duration. */
+function materializeAllDayRange(
+  range: TemporalAllDayRange,
+  start: TemporalDate,
+): TemporalAllDayRange {
+  if ('duration' in range) return { ...range, start };
+  return { ...range, end: addDays(start, daysBetween(range.start, range.end)), start };
+}
+
+/*** Materializes a timed occurrence while retaining the original elapsed range length or duration. */
+function materializeTimedRange(
+  range: TemporalTimedRange,
+  start: TemporalInstant,
+): TemporalTimedRange {
+  if ('duration' in range) return { ...range, start };
+  return {
+    ...range,
+    end: new Date(
+      new Date(start).getTime() + new Date(range.end).getTime() - new Date(range.start).getTime(),
+    ).toISOString() as TemporalInstant,
+    start,
+  };
+}
+
+/*** Produces a bounded rule's local calendar dates, stopping at its date boundary or count. */
 function expandDates(
   start: TemporalDate,
   rule: TemporalRecurrenceRule<TemporalDate | TemporalInstant>,
   end: TemporalDate,
+  limit: number,
 ): readonly TemporalDate[] {
   const interval = rule.interval ?? 1;
-  const until = rule.until?.slice(0, 10) as TemporalDate | undefined;
+  const until =
+    typeof rule.until === 'string' && rule.until.length === 10
+      ? (rule.until as TemporalDate)
+      : undefined;
   const candidates: TemporalDate[] = [];
-  for (let offset = 0; ; offset += 1) {
+  for (let offset = 0; candidates.length < limit && offset < MAX_RULE_DATE_STEPS; offset += 1) {
     const date = addDays(start, offset);
     if (date > end || (until !== undefined && date > until)) break;
     if (matchesRule(start, date, rule, interval)) candidates.push(date);
     if (rule.count !== undefined && candidates.length >= rule.count) break;
   }
   return candidates;
+}
+
+/*** Limits generated rule candidates while leaving enough room for excluded or detached instances. */
+function expansionCandidateLimit(limit: number): number {
+  return Math.max(100, limit * 4);
 }
 
 /*** Checks whether a local date belongs to one normalized recurrence rule. */
@@ -181,18 +242,14 @@ function matchesRule(
 ): boolean {
   const startDate = readDate(start);
   const candidate = readDate(date);
-  const days = Math.floor(
-    (Date.UTC(candidate.year, candidate.month - 1, candidate.day) -
-      Date.UTC(startDate.year, startDate.month - 1, startDate.day)) /
-      86_400_000,
-  );
+  const days = daysBetween(start, date);
   if (days < 0) return false;
   if (rule.frequency === 'daily') return days % interval === 0;
-  if (rule.frequency === 'weekly') {
-    const week = Math.floor(days / 7);
-    const weekdays = rule.weekdays ?? [weekdayForDate(startDate)];
-    return week % interval === 0 && weekdays.includes(weekdayForDate(candidate));
-  }
+  if (rule.frequency === 'weekly')
+    return (
+      Math.floor(days / 7) % interval === 0 &&
+      (rule.weekdays ?? [weekdayForDate(startDate)]).includes(weekdayForDate(candidate))
+    );
   const months = (candidate.year - startDate.year) * 12 + candidate.month - startDate.month;
   if (rule.frequency === 'monthly')
     return (
@@ -243,27 +300,63 @@ function readLocalDateTime(instant: TemporalInstant, timeZone: string): LocalDat
   };
 }
 
-/*** Resolves a local wall-clock value compatibly: earlier ambiguous instant, or the first instant after a gap. */
-function resolveLocalDateTime(parts: LocalDateTime, timeZone: string): Date {
-  const localMs = Date.UTC(
-    parts.year,
-    parts.month - 1,
-    parts.day,
-    parts.hour,
-    parts.minute,
-    parts.second,
+/*** Resolves a wall-clock value with bounded timezone samples, choosing the earlier ambiguity or first time after a gap. */
+function resolveLocalDateTime(parts: LocalDateTime, timeZone: string): TemporalInstant {
+  const localMs = localDateTimeMilliseconds(parts);
+  const candidates = TIME_ZONE_OFFSET_SAMPLE_HOURS.map(
+    (hours) => localMs - timeZoneOffset(localMs + hours * 3_600_000, timeZone),
+  ).map((instant) => ({
+    instant,
+    local: readLocalDateTime(new Date(instant).toISOString() as TemporalInstant, timeZone),
+  }));
+  const exact = candidates.filter(({ local }) => equalLocal(local, parts));
+  if (exact.length > 0)
+    return new Date(
+      Math.min(...exact.map(({ instant }) => instant)),
+    ).toISOString() as TemporalInstant;
+  return resolveGapLocalDateTime(localMs, candidates, timeZone);
+}
+
+/*** Finds the first valid instant after a local timezone gap within the sampled offset bounds. */
+function resolveGapLocalDateTime(
+  localMs: number,
+  candidates: readonly { readonly instant: number; readonly local: LocalDateTime }[],
+  timeZone: string,
+): TemporalInstant {
+  const [lower] = candidates
+    .filter(({ local }) => localDateTimeMilliseconds(local) < localMs)
+    .sort((left, right) => right.instant - left.instant);
+  const [upper] = candidates
+    .filter(({ local }) => localDateTimeMilliseconds(local) > localMs)
+    .sort((left, right) => left.instant - right.instant);
+  if (!lower || !upper) return new Date(localMs).toISOString() as TemporalInstant;
+  let left = Math.min(lower.instant, upper.instant);
+  let right = Math.max(lower.instant, upper.instant);
+  while (right - left > 1_000) {
+    const middle = Math.floor((left + right) / 2_000) * 1_000;
+    if (
+      localDateTimeMilliseconds(
+        readLocalDateTime(new Date(middle).toISOString() as TemporalInstant, timeZone),
+      ) < localMs
+    )
+      left = middle;
+    else right = middle;
+  }
+  return new Date(right).toISOString() as TemporalInstant;
+}
+
+/*** Reads the timezone offset at one instant without relying on the host timezone. */
+function timeZoneOffset(instant: number, timeZone: string): number {
+  return (
+    localDateTimeMilliseconds(
+      readLocalDateTime(new Date(instant).toISOString() as TemporalInstant, timeZone),
+    ) - instant
   );
-  const candidates = Array.from(
-    { length: 113 },
-    (_, index) => localMs - (index - 56) * 15 * 60_000,
-  ).filter((value) =>
-    equalLocal(
-      readLocalDateTime(new Date(value).toISOString() as TemporalInstant, timeZone),
-      parts,
-    ),
-  );
-  if (candidates.length > 0) return new Date(Math.min(...candidates));
-  return resolveLocalDateTime(readUtcDateTime(localMs + 60_000), timeZone);
+}
+
+/*** Converts local calendar fields into a comparable timezone-free millisecond value. */
+function localDateTimeMilliseconds(parts: LocalDateTime): number {
+  return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
 }
 
 /*** Compares two local date-time values. */
@@ -289,19 +382,6 @@ function isAllDayEvent(event: TemporalEvent): event is TemporalAllDayEvent {
   return event.range.allDay;
 }
 
-/*** Reads a UTC calendar value as numeric local-date-time-shaped fields for gap-forward resolution. */
-function readUtcDateTime(value: number): LocalDateTime {
-  const date = new Date(value);
-  return {
-    day: date.getUTCDate(),
-    hour: date.getUTCHours(),
-    minute: date.getUTCMinutes(),
-    month: date.getUTCMonth() + 1,
-    second: date.getUTCSeconds(),
-    year: date.getUTCFullYear(),
-  };
-}
-
 /*** Creates a date-only identifier from local calendar fields. */
 function toDate(parts: Pick<LocalDateTime, 'day' | 'month' | 'year'>): TemporalDate {
   return formatLocalDate(
@@ -317,7 +397,23 @@ function addDays(value: TemporalDate, count: number): TemporalDate {
   return formatLocalDate(new Date(year, month - 1, day + count)) as TemporalDate;
 }
 
+/*** Measures the whole-day distance between two calendar dates. */
+function daysBetween(start: TemporalDate, end: TemporalDate): number {
+  const left = readDate(start);
+  const right = readDate(end);
+  return Math.round(
+    (Date.UTC(right.year, right.month - 1, right.day) -
+      Date.UTC(left.year, left.month - 1, left.day)) /
+      86_400_000,
+  );
+}
+
 /*** Reads an instant's calendar date in an IANA timezone. */
 function zonedDate(value: TemporalInstant, timeZone: string): TemporalDate {
   return formatDateInTimeZone(new Date(value), timeZone) as TemporalDate;
+}
+
+/*** Canonicalizes a timed recurrence identity so equivalent instants compare identically. */
+function normalizeInstant(value: TemporalDate | TemporalInstant): TemporalInstant {
+  return new Date(value).toISOString() as TemporalInstant;
 }
