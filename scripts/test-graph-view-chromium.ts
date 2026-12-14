@@ -10,16 +10,13 @@ import {
   ChromeDevToolsProtocol,
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
 
 type JsonRecord = Record<string, unknown>;
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-graph-view-chromium-'));
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+const chromiumCommand = resolveChromeCommand();
 
 /*** Execute real-browser stable-topology acceptance at representative repository counts. */
 async function testGraphViewChromiumAsync() {

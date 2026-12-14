@@ -8,6 +8,7 @@ import {
   ChromeDevToolsProtocol,
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
 
 type Rect = Readonly<{ height: number; width: number; x: number; y: number }>;
 type OffscreenEdgeGeometry = Readonly<{
@@ -37,11 +38,7 @@ type FlowState = Readonly<{
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-flow-canvas-chromium-'));
 const artifactsDirectory = process.env.FLOW_ARTIFACT_DIR ?? join(temporaryRoot, 'artifacts');
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+const chromiumCommand = resolveChromeCommand();
 const reactNativeWebEntry = Bun.resolveSync('react-native-web', repositoryRoot);
 const reactNativeSvgWebEntry = Bun.resolveSync(
   'react-native-svg/lib/module/index.js',
@@ -283,19 +280,12 @@ class ChromeSession extends ChromeDevToolsProtocol {
     throw new Error(`Missing usable target ${selector}: ${JSON.stringify(last)}`);
   }
   async clickAsync(rect: Rect) {
-    await this.mouseAsync(rect.x + rect.width / 2, rect.y + rect.height / 2, 'mousePressed');
-    await this.mouseAsync(rect.x + rect.width / 2, rect.y + rect.height / 2, 'mouseReleased');
+    await this.clickAtAsync(rect.x + rect.width / 2, rect.y + rect.height / 2);
   }
   async dragAsync(rect: Rect, deltaX: number, deltaY: number) {
     const x = rect.x + rect.width / 2;
     const y = rect.y + rect.height / 2;
     await this.dragFromAsync(x, y, deltaX, deltaY);
-  }
-  async dragFromAsync(x: number, y: number, deltaX: number, deltaY: number) {
-    await this.mouseAsync(x, y, 'mousePressed');
-    await this.mouseAsync(x + deltaX / 2, y + deltaY / 2, 'mouseMoved');
-    await this.mouseAsync(x + deltaX, y + deltaY, 'mouseMoved');
-    await this.mouseAsync(x + deltaX, y + deltaY, 'mouseReleased');
   }
   async focusAsync(selector: string) {
     const focused = await this.evaluateAsync<boolean>(
@@ -473,20 +463,6 @@ class ChromeSession extends ChromeDevToolsProtocol {
       await this.evaluateAsync('new Promise((resolve) => requestAnimationFrame(resolve))');
     }
     throw new Error(`Timed out waiting for FlowCanvas state: ${JSON.stringify(last)}`);
-  }
-  private async mouseAsync(
-    x: number,
-    y: number,
-    type: 'mousePressed' | 'mouseMoved' | 'mouseReleased',
-  ) {
-    await this.sendAsync('Input.dispatchMouseEvent', {
-      button: type === 'mouseMoved' ? 'none' : 'left',
-      buttons: type === 'mouseReleased' ? 0 : 1,
-      clickCount: type === 'mouseMoved' ? 0 : 1,
-      type,
-      x,
-      y,
-    });
   }
 }
 try {

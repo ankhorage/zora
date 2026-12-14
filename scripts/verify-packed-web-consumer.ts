@@ -1,17 +1,10 @@
 import { strict as assert } from 'node:assert';
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { runCommand } from './utils/runCommand';
+import { packSingleTarball } from './utils/packSingleTarball';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-web-consumer-'));
@@ -577,17 +570,13 @@ try {
   const consumerRoot = join(temporaryRoot, 'consumer');
   if (!skipBuild) runCommand(['bun', 'run', 'build'], repositoryRoot);
   mkdirSync(packageDirectory);
-  runCommand(
-    ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageDirectory],
+  const tarball = packSingleTarball(
+    packageDirectory,
     repositoryRoot,
-    { npm_config_cache: join(temporaryRoot, 'npm-cache') },
+    join(temporaryRoot, 'npm-cache'),
   );
-  const tarballs = readdirSync(packageDirectory).filter((name) => name.endsWith('.tgz'));
-  assert.equal(tarballs.length, 1, 'Expected exactly one packed ZORA tarball.');
-  const [tarball] = tarballs;
-  assert.notEqual(tarball, undefined, 'Expected a packed ZORA tarball.');
   mkdirSync(consumerRoot);
-  writeConsumerPackage(consumerRoot, join(packageDirectory, tarball));
+  writeConsumerPackage(consumerRoot, tarball);
   if (authoring) writeAuthoringConsumerAcceptance(consumerRoot);
   else {
     writeWebConsumerAcceptance(consumerRoot);

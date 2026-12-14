@@ -58,6 +58,20 @@ export class ChromeDevToolsProtocol {
     await this.sendAsync('Page.navigate', { url });
   }
 
+  /*** Dispatch one primary-button click at a viewport coordinate. */
+  async clickAtAsync(x: number, y: number): Promise<void> {
+    await this.dispatchMouseAsync(x, y, 'mousePressed');
+    await this.dispatchMouseAsync(x, y, 'mouseReleased');
+  }
+
+  /*** Drag from one viewport coordinate through a deterministic midpoint. */
+  async dragFromAsync(x: number, y: number, deltaX: number, deltaY: number): Promise<void> {
+    await this.dispatchMouseAsync(x, y, 'mousePressed');
+    await this.dispatchMouseAsync(x + deltaX / 2, y + deltaY / 2, 'mouseMoved');
+    await this.dispatchMouseAsync(x + deltaX, y + deltaY, 'mouseMoved');
+    await this.dispatchMouseAsync(x + deltaX, y + deltaY, 'mouseReleased');
+  }
+
   /*** Evaluate an expression and require a serializable protocol result. */
   async evaluateAsync<T>(expression: string): Promise<T> {
     const result = await this.sendAsync('Runtime.evaluate', {
@@ -104,6 +118,22 @@ export class ChromeDevToolsProtocol {
       params.entry.level === 'error'
     )
       this.consoleErrors.push(String(params.entry.text ?? 'unknown Log error'));
+  }
+
+  /*** Send one normalized DevTools mouse event. */
+  private async dispatchMouseAsync(
+    x: number,
+    y: number,
+    type: 'mousePressed' | 'mouseMoved' | 'mouseReleased',
+  ): Promise<void> {
+    await this.sendAsync('Input.dispatchMouseEvent', {
+      button: type === 'mouseMoved' ? 'none' : 'left',
+      buttons: type === 'mouseReleased' ? 0 : 1,
+      clickCount: type === 'mouseMoved' ? 0 : 1,
+      type,
+      x,
+      y,
+    });
   }
 }
 

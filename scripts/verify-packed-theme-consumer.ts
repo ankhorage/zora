@@ -1,9 +1,10 @@
 import { strict as assert } from 'node:assert';
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { runCommand } from './utils/runCommand';
+import { packSingleTarball } from './utils/packSingleTarball';
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-theme-consumer-'));
@@ -144,17 +145,13 @@ try {
   const consumerRoot = join(temporaryRoot, 'consumer');
   if (!skipBuild) runCommand(['bun', 'run', 'build'], repositoryRoot);
   mkdirSync(packageDirectory);
-  runCommand(
-    ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageDirectory],
+  const tarball = packSingleTarball(
+    packageDirectory,
     repositoryRoot,
-    { npm_config_cache: join(temporaryRoot, 'npm-cache') },
+    join(temporaryRoot, 'npm-cache'),
   );
-  const tarballs = readdirSync(packageDirectory).filter((name) => name.endsWith('.tgz'));
-  assert.equal(tarballs.length, 1, 'Expected exactly one packed ZORA tarball.');
-  const tarball = tarballs[0];
-  if (tarball === undefined) throw new Error('Expected a packed ZORA tarball.');
   mkdirSync(consumerRoot);
-  writeConsumer(consumerRoot, join(packageDirectory, tarball));
+  writeConsumer(consumerRoot, tarball);
   runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
     TMPDIR: temporaryRoot,

@@ -11,16 +11,13 @@ import {
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
 import { runCommand } from './utils/runCommand';
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
 
 type JsonRecord = Record<string, unknown>;
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-checkbox-chromium-'));
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+const chromiumCommand = resolveChromeCommand();
 
 /*** Verify the packed public Checkbox entrypoint in Chromium with native browser input. */
 async function testPackedCheckboxChromiumAsync() {

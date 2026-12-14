@@ -17,6 +17,7 @@ import {
   ChromeDevToolsProtocol,
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
 import { runCommand } from './utils/runCommand';
 
 type SpinnerMeasurement = Readonly<{
@@ -41,11 +42,7 @@ type LoadingRegionMeasurement = Readonly<{
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-next-consumer-'));
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+const chromiumCommand = resolveChromeCommand();
 
 /*** Allocate a loopback port without coupling the consumer to a fixed host port. */
 function allocatePort(): number {

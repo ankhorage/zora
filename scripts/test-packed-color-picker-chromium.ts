@@ -12,14 +12,12 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
+
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-color-picker-chromium-'));
 const packageSourceRoot = join(temporaryRoot, 'package-source');
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+const chromiumCommand = resolveChromeCommand();
 const screenshotDirectory = process.env.COLOR_PICKER_SCREENSHOT_DIRECTORY;
 const HOST_HEIGHT = 640;
 const HOST_WIDTH = 560;

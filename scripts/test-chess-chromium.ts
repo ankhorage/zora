@@ -8,6 +8,7 @@ import {
   ChromeDevToolsProtocol,
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
 
 type ChessRect = Readonly<{ height: number; width: number; x: number; y: number }>;
 type ChessState = Readonly<{
@@ -20,11 +21,7 @@ type Cell = Readonly<{ column: number; row: number }>;
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-chess-chromium-'));
 const reactNativeWebEntry = Bun.resolveSync('react-native-web', repositoryRoot);
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+const chromiumCommand = resolveChromeCommand();
 
 /*** Exercise ChessBoard's real React Native Web hit targets through Chromium native input. */
 async function testChessChromiumAsync() {
