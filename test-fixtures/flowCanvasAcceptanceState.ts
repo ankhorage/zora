@@ -5,7 +5,7 @@ type FlowCanvasConnection = Readonly<{
 type FlowCanvasNode = Readonly<{ readonly id: string }>;
 
 /*** Remove selected nodes and every connection attached to them from caller-owned fixture state. */
-export function removeFlowCanvasNodes<
+function removeFlowCanvasNodes<
   TNode extends FlowCanvasNode,
   TConnection extends FlowCanvasConnection,
 >(
