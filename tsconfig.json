@@ -10,6 +10,7 @@
     "lib": ["ES2022"],
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "noEmit": false,
     "noUncheckedIndexedAccess": true,
     "outDir": "dist",
     "resolveJsonModule": true,
@@ -23,5 +24,6 @@
     "verbatimModuleSyntax": true
   },
   "exclude": ["dist", "node_modules", "src/**/*.test.ts", "src/**/*.test.tsx"],
+  "extends": "./tsconfig.native.json",
   "include": ["src/**/*.ts", "src/**/*.tsx"]
 }

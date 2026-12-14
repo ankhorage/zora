@@ -3739,7 +3739,7 @@
     "test:packed-next-web-consumer": "bun scripts/verify-packed-next-web-consumer.ts",
     "test:packed-theme-consumer": "bun scripts/verify-packed-theme-consumer.ts",
     "test:packed-web-consumer": "bun scripts/verify-packed-web-consumer.ts",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
+    "typecheck": "bun x tsc -p tsconfig.native.json && bun x tsc -p tsconfig.web.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
