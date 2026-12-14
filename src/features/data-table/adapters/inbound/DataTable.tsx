@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 
 import type { InteractionPolicy } from '@ankhorage/surface';
-import { Show } from '@ankhorage/surface';
+import { Show } from '@ankhorage/surface/show';
 
 import type {
   DataTableCellContext,

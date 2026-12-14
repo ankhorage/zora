@@ -1,6 +1,7 @@
 import React from 'react';
 
-import { Icon as SurfaceIcon, TextInput as SurfaceTextInput } from '@ankhorage/surface';
+import { Icon as SurfaceIcon } from '@ankhorage/surface/icon';
+import { TextInput as SurfaceTextInput } from '@ankhorage/surface/text-input';
 
 import type { TextInputProps } from '../../../../../types/text-input';
 import { IconButton } from '../../../../button/public';

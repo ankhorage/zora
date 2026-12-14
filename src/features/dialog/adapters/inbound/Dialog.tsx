@@ -1,7 +1,7 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { Pressable, View as ReactNativeView, StyleSheet } from 'react-native';
 
-import { Modal as SurfaceModal } from '@ankhorage/surface';
+import { Modal as SurfaceModal } from '@ankhorage/surface/modal';
 
 import type { DialogProps } from '../../../../types/dialog';
 import {
@@ -26,11 +26,15 @@ function DialogInner({
   footer,
   width = 'default',
   onDismiss,
-  interactionPolicy,
+  closeOnBackdrop = true,
+  interactionPolicy = 'enabled',
   ...props
 }: DialogProps) {
   const hasHeader = title !== undefined || description !== undefined;
   const stableOnDismiss = useStableCallback(onDismiss);
+  const passive = interactionPolicy === 'passive';
+  const onBackdropPress = passive || !closeOnBackdrop ? undefined : stableOnDismiss;
+  const onRequestClose = passive ? undefined : stableOnDismiss;
   const gradientRenderer = useOptionalGradientRenderer();
   const content = (
     <View maxWidth={resolveDialogWidth(width)} style={styles.content}>
@@ -52,12 +56,21 @@ function DialogInner({
   );
 
   return (
-    <SurfaceModal {...props} interactionPolicy={interactionPolicy} onDismiss={stableOnDismiss}>
-      {gradientRenderer ? (
-        <GradientRendererProvider renderer={gradientRenderer}>{content}</GradientRendererProvider>
-      ) : (
-        content
-      )}
+    <SurfaceModal {...props} transparent onRequestClose={onRequestClose}>
+      <ReactNativeView style={styles.overlay}>
+        <Pressable style={styles.backdrop} onPress={onBackdropPress} />
+        <ReactNativeView pointerEvents="box-none" style={styles.overlay}>
+          <View align="center" justify="center" p="l" style={styles.center}>
+            {gradientRenderer ? (
+              <GradientRendererProvider renderer={gradientRenderer}>
+                {content}
+              </GradientRendererProvider>
+            ) : (
+              content
+            )}
+          </View>
+        </ReactNativeView>
+      </ReactNativeView>
     </SurfaceModal>
   );
 }
@@ -79,5 +92,21 @@ const styles = StyleSheet.create({
   content: {
     alignSelf: 'center',
     width: '100%',
+  },
+  backdrop: {
+    bottom: 0,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  center: { flex: 1 },
+  overlay: {
+    bottom: 0,
+    flex: 1,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
   },
 });

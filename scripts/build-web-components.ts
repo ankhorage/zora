@@ -2,10 +2,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { buildWebArtifact } from './web-artifacts/buildWebArtifact';
-import {
-  createWebBuildPlugins,
-  rewriteSurfaceWebSpecifiers,
-} from './web-artifacts/createWebBuildPlugins';
+import { createWebBuildPlugins } from './web-artifacts/createWebBuildPlugins';
 import { discoverWebArtifactTargets } from './web-artifacts/discoverWebArtifactTargets';
 
 const repositoryRoot = join(import.meta.dir, '..');
@@ -60,9 +57,5 @@ async function buildAuthoringArtifact(): Promise<void> {
     join(repositoryRoot, 'dist', 'authoring.browser.d.ts'),
     'utf8',
   );
-  await writeFile(
-    join(outputDirectory, 'index.d.ts'),
-    rewriteSurfaceWebSpecifiers(declaration),
-    'utf8',
-  );
+  await writeFile(join(outputDirectory, 'index.d.ts'), declaration, 'utf8');
 }

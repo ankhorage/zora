@@ -1,4 +1,4 @@
-import { ToastProvider as SurfaceToastProvider } from '@ankhorage/surface';
+import { ToastProvider as SurfaceToastProvider } from '@ankhorage/surface/toast-provider';
 
 import type { ZoraRuntimeCapabilitiesProps } from '../../../types/provider';
 

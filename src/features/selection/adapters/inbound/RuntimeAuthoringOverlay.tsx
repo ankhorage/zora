@@ -5,7 +5,7 @@ import type {
   RuntimeAuthoringOverlayNodeArgs,
 } from '@ankhorage/runtime';
 import type { ViewProps as SurfaceViewProps } from '@ankhorage/surface';
-import { SelectionDecoration } from '@ankhorage/surface/authoring-controls';
+import { SelectionDecoration } from '@ankhorage/surface/selection-decoration';
 
 import type {
   CreateRuntimeAuthoringOverlayAdapterOptions,

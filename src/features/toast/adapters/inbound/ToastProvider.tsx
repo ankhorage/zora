@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ToastProvider as SurfaceToastProvider } from '@ankhorage/surface';
+import { ToastProvider as SurfaceToastProvider } from '@ankhorage/surface/toast-provider';
 
 import type { ToastProviderProps } from '../../../../types/toast';
 

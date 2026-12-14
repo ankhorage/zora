@@ -179,7 +179,9 @@ describe('theme scope structure', () => {
   });
 
   it('delegates nested Surface runtime ownership to the public ThemeScope boundary', () => {
-    expect(themeScopeSource).toMatch(/import \{ ThemeScope \} from '@ankhorage\/surface'/u);
+    expect(themeScopeSource).toMatch(
+      /import \{ ThemeScope \} from '@ankhorage\/surface\/theme-scope'/u,
+    );
     expect(themeScopeSource).toMatch(/<ThemeScope(?=[^>]*mode=)/u);
     expect(themeScopeSource).toMatch(/inverted=\{inverted\}/u);
     expect(themeScopeSource).not.toMatch(/ThemeContext/u);

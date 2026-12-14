@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Badge as SurfaceBadge } from '@ankhorage/surface';
+import { Badge as SurfaceBadge } from '@ankhorage/surface/badge';
 
 import type { BadgeProps } from '../../../../types/badge';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

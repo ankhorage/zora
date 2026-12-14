@@ -15,7 +15,7 @@ Object.assign(globalThis, {
 
 const surfaceRenderers: unknown[] = [];
 
-await mock.module('@ankhorage/surface', () => ({
+await mock.module('@ankhorage/surface/gradient-renderer-provider', () => ({
   GradientRendererProvider: ({
     children,
     renderer,

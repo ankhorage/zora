@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Checkbox } from '@ankhorage/surface';
+import { Checkbox } from '@ankhorage/surface/checkbox';
 
 import type { CheckboxGroupOption, CheckboxGroupProps } from '../../../../../types/checkbox';
 import { View } from '../../../../layout/public';

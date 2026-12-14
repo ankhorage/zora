@@ -2,7 +2,7 @@ import React from 'react';
 
 import { type HexColor, isHexColor } from '@ankhorage/color-theory';
 import { useClipboardWriter, writeClipboardTextAsync } from '@ankhorage/runtime';
-import { TextInput } from '@ankhorage/surface';
+import { TextInput } from '@ankhorage/surface/text-input';
 
 import { IconButton } from '../button/public';
 import { View } from '../layout/public';

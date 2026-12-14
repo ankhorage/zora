@@ -1,4 +1,4 @@
-import { TabPanel as SurfaceTabPanel } from '@ankhorage/surface';
+import { TabPanel as SurfaceTabPanel } from '@ankhorage/surface/tab-panel';
 
 import type { TabPanelProps } from '../../../../types/tabs';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

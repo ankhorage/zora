@@ -73,18 +73,564 @@
       "default": "./dist/features/registry/index.js"
     },
     "./registry": {
-      "react-native": "./src/features/registry/readerFreeRegistry.ts",
-      "browser": "./src/features/registry/readerFreeRegistry.ts",
-      "types": "./dist/features/registry/readerFreeRegistry.d.ts",
-      "import": "./dist/features/registry/readerFreeRegistry.js",
-      "default": "./dist/features/registry/readerFreeRegistry.js"
+      "react-native": "./src/features/registry/createZoraComponentRegistry.ts",
+      "browser": "./src/features/registry/createZoraComponentRegistry.ts",
+      "types": "./dist/features/registry/createZoraComponentRegistry.d.ts",
+      "import": "./dist/features/registry/createZoraComponentRegistry.js",
+      "default": "./dist/features/registry/createZoraComponentRegistry.js"
     },
-    "./reader-free": {
-      "react-native": "./src/readerFree.ts",
-      "browser": "./src/readerFree.ts",
-      "types": "./dist/readerFree.d.ts",
-      "import": "./dist/readerFree.js",
-      "default": "./dist/readerFree.js"
+    "./button": {
+      "react-native": "./src/features/button/public.ts",
+      "browser": "./src/features/button/public.ts",
+      "types": "./dist/features/button/public.d.ts",
+      "import": "./dist/features/button/public.js",
+      "default": "./dist/features/button/public.js"
+    },
+    "./reader": {
+      "react-native": "./src/features/reader/public.ts",
+      "browser": "./src/features/reader/public.ts",
+      "types": "./dist/features/reader/public.d.ts",
+      "import": "./dist/features/reader/public.js",
+      "default": "./dist/features/reader/public.js"
+    },
+    "./text": {
+      "react-native": "./src/features/typography/public.ts",
+      "browser": "./src/features/typography/public.ts",
+      "types": "./dist/features/typography/public.d.ts",
+      "import": "./dist/features/typography/public.js",
+      "default": "./dist/features/typography/public.js"
+    },
+    "./view": {
+      "react-native": "./src/features/layout/public.ts",
+      "browser": "./src/features/layout/public.ts",
+      "types": "./dist/features/layout/public.d.ts",
+      "import": "./dist/features/layout/public.js",
+      "default": "./dist/features/layout/public.js"
+    },
+    "./accordion": {
+      "react-native": "./src/features/accordion/public.ts",
+      "browser": "./src/features/accordion/public.ts",
+      "types": "./dist/features/accordion/public.d.ts",
+      "import": "./dist/features/accordion/public.js",
+      "default": "./dist/features/accordion/public.js"
+    },
+    "./activity-indicator": {
+      "react-native": "./src/features/activity-indicator/public.ts",
+      "browser": "./src/features/activity-indicator/public.ts",
+      "types": "./dist/features/activity-indicator/public.d.ts",
+      "import": "./dist/features/activity-indicator/public.js",
+      "default": "./dist/features/activity-indicator/public.js"
+    },
+    "./app-bar": {
+      "react-native": "./src/features/app-bar/public.ts",
+      "browser": "./src/features/app-bar/public.ts",
+      "types": "./dist/features/app-bar/public.d.ts",
+      "import": "./dist/features/app-bar/public.js",
+      "default": "./dist/features/app-bar/public.js"
+    },
+    "./app-header": {
+      "react-native": "./src/features/app-header/public.ts",
+      "browser": "./src/features/app-header/public.ts",
+      "types": "./dist/features/app-header/public.d.ts",
+      "import": "./dist/features/app-header/public.js",
+      "default": "./dist/features/app-header/public.js"
+    },
+    "./audio": {
+      "react-native": "./src/features/audio/public.ts",
+      "browser": "./src/features/audio/public.ts",
+      "types": "./dist/features/audio/public.d.ts",
+      "import": "./dist/features/audio/public.js",
+      "default": "./dist/features/audio/public.js"
+    },
+    "./auth": {
+      "react-native": "./src/features/auth/public.ts",
+      "browser": "./src/features/auth/public.ts",
+      "types": "./dist/features/auth/public.d.ts",
+      "import": "./dist/features/auth/public.js",
+      "default": "./dist/features/auth/public.js"
+    },
+    "./avatar": {
+      "react-native": "./src/features/avatar/public.ts",
+      "browser": "./src/features/avatar/public.ts",
+      "types": "./dist/features/avatar/public.d.ts",
+      "import": "./dist/features/avatar/public.js",
+      "default": "./dist/features/avatar/public.js"
+    },
+    "./badge": {
+      "react-native": "./src/features/badge/public.ts",
+      "browser": "./src/features/badge/public.ts",
+      "types": "./dist/features/badge/public.d.ts",
+      "import": "./dist/features/badge/public.js",
+      "default": "./dist/features/badge/public.js"
+    },
+    "./breadcrumbs": {
+      "react-native": "./src/features/breadcrumbs/public.ts",
+      "browser": "./src/features/breadcrumbs/public.ts",
+      "types": "./dist/features/breadcrumbs/public.d.ts",
+      "import": "./dist/features/breadcrumbs/public.js",
+      "default": "./dist/features/breadcrumbs/public.js"
+    },
+    "./calendar": {
+      "react-native": "./src/features/calendar/public.ts",
+      "browser": "./src/features/calendar/public.ts",
+      "types": "./dist/features/calendar/public.d.ts",
+      "import": "./dist/features/calendar/public.js",
+      "default": "./dist/features/calendar/public.js"
+    },
+    "./card": {
+      "react-native": "./src/features/card/public.ts",
+      "browser": "./src/features/card/public.ts",
+      "types": "./dist/features/card/public.d.ts",
+      "import": "./dist/features/card/public.js",
+      "default": "./dist/features/card/public.js"
+    },
+    "./carousel": {
+      "react-native": "./src/features/carousel/public.ts",
+      "browser": "./src/features/carousel/public.ts",
+      "types": "./dist/features/carousel/public.d.ts",
+      "import": "./dist/features/carousel/public.js",
+      "default": "./dist/features/carousel/public.js"
+    },
+    "./chat": {
+      "react-native": "./src/features/chat/public.ts",
+      "browser": "./src/features/chat/public.ts",
+      "types": "./dist/features/chat/public.d.ts",
+      "import": "./dist/features/chat/public.js",
+      "default": "./dist/features/chat/public.js"
+    },
+    "./chess": {
+      "react-native": "./src/features/chess/public.ts",
+      "browser": "./src/features/chess/public.ts",
+      "types": "./dist/features/chess/public.d.ts",
+      "import": "./dist/features/chess/public.js",
+      "default": "./dist/features/chess/public.js"
+    },
+    "./chip": {
+      "react-native": "./src/features/chip/public.ts",
+      "browser": "./src/features/chip/public.ts",
+      "types": "./dist/features/chip/public.d.ts",
+      "import": "./dist/features/chip/public.js",
+      "default": "./dist/features/chip/public.js"
+    },
+    "./collection-editor": {
+      "react-native": "./src/features/collection-editor/public.ts",
+      "browser": "./src/features/collection-editor/public.ts",
+      "types": "./dist/features/collection-editor/public.d.ts",
+      "import": "./dist/features/collection-editor/public.js",
+      "default": "./dist/features/collection-editor/public.js"
+    },
+    "./color": {
+      "react-native": "./src/features/color/public.ts",
+      "browser": "./src/features/color/public.ts",
+      "types": "./dist/features/color/public.d.ts",
+      "import": "./dist/features/color/public.js",
+      "default": "./dist/features/color/public.js"
+    },
+    "./content-rail": {
+      "react-native": "./src/features/content-rail/public.ts",
+      "browser": "./src/features/content-rail/public.ts",
+      "types": "./dist/features/content-rail/public.d.ts",
+      "import": "./dist/features/content-rail/public.js",
+      "default": "./dist/features/content-rail/public.js"
+    },
+    "./data-table": {
+      "react-native": "./src/features/data-table/public.ts",
+      "browser": "./src/features/data-table/public.ts",
+      "types": "./dist/features/data-table/public.d.ts",
+      "import": "./dist/features/data-table/public.js",
+      "default": "./dist/features/data-table/public.js"
+    },
+    "./date-picker": {
+      "react-native": "./src/features/date-picker/public.ts",
+      "browser": "./src/features/date-picker/public.ts",
+      "types": "./dist/features/date-picker/public.d.ts",
+      "import": "./dist/features/date-picker/public.js",
+      "default": "./dist/features/date-picker/public.js"
+    },
+    "./description-list": {
+      "react-native": "./src/features/description-list/public.ts",
+      "browser": "./src/features/description-list/public.ts",
+      "types": "./dist/features/description-list/public.d.ts",
+      "import": "./dist/features/description-list/public.js",
+      "default": "./dist/features/description-list/public.js"
+    },
+    "./dialog": {
+      "react-native": "./src/features/dialog/public.ts",
+      "browser": "./src/features/dialog/public.ts",
+      "types": "./dist/features/dialog/public.d.ts",
+      "import": "./dist/features/dialog/public.js",
+      "default": "./dist/features/dialog/public.js"
+    },
+    "./empty-state": {
+      "react-native": "./src/features/empty-state/public.ts",
+      "browser": "./src/features/empty-state/public.ts",
+      "types": "./dist/features/empty-state/public.d.ts",
+      "import": "./dist/features/empty-state/public.js",
+      "default": "./dist/features/empty-state/public.js"
+    },
+    "./explorer": {
+      "react-native": "./src/features/explorer/public.ts",
+      "browser": "./src/features/explorer/public.ts",
+      "types": "./dist/features/explorer/public.d.ts",
+      "import": "./dist/features/explorer/public.js",
+      "default": "./dist/features/explorer/public.js"
+    },
+    "./form": {
+      "react-native": "./src/features/form/public.ts",
+      "browser": "./src/features/form/public.ts",
+      "types": "./dist/features/form/public.d.ts",
+      "import": "./dist/features/form/public.js",
+      "default": "./dist/features/form/public.js"
+    },
+    "./checkbox": {
+      "react-native": "./src/features/form/checkbox/public.ts",
+      "browser": "./src/features/form/checkbox/public.ts",
+      "types": "./dist/features/form/checkbox/public.d.ts",
+      "import": "./dist/features/form/checkbox/public.js",
+      "default": "./dist/features/form/checkbox/public.js"
+    },
+    "./field": {
+      "react-native": "./src/features/form/field/public.ts",
+      "browser": "./src/features/form/field/public.ts",
+      "types": "./dist/features/form/field/public.d.ts",
+      "import": "./dist/features/form/field/public.js",
+      "default": "./dist/features/form/field/public.js"
+    },
+    "./radio": {
+      "react-native": "./src/features/form/radio/public.ts",
+      "browser": "./src/features/form/radio/public.ts",
+      "types": "./dist/features/form/radio/public.d.ts",
+      "import": "./dist/features/form/radio/public.js",
+      "default": "./dist/features/form/radio/public.js"
+    },
+    "./search-input": {
+      "react-native": "./src/features/form/search-input/public.ts",
+      "browser": "./src/features/form/search-input/public.ts",
+      "types": "./dist/features/form/search-input/public.d.ts",
+      "import": "./dist/features/form/search-input/public.js",
+      "default": "./dist/features/form/search-input/public.js"
+    },
+    "./select": {
+      "react-native": "./src/features/form/select/public.ts",
+      "browser": "./src/features/form/select/public.ts",
+      "types": "./dist/features/form/select/public.d.ts",
+      "import": "./dist/features/form/select/public.js",
+      "default": "./dist/features/form/select/public.js"
+    },
+    "./switch": {
+      "react-native": "./src/features/form/switch/public.ts",
+      "browser": "./src/features/form/switch/public.ts",
+      "types": "./dist/features/form/switch/public.d.ts",
+      "import": "./dist/features/form/switch/public.js",
+      "default": "./dist/features/form/switch/public.js"
+    },
+    "./text-input": {
+      "react-native": "./src/features/form/text-input/public.ts",
+      "browser": "./src/features/form/text-input/public.ts",
+      "types": "./dist/features/form/text-input/public.d.ts",
+      "import": "./dist/features/form/text-input/public.js",
+      "default": "./dist/features/form/text-input/public.js"
+    },
+    "./game": {
+      "react-native": "./src/features/game/public.ts",
+      "browser": "./src/features/game/public.ts",
+      "types": "./dist/features/game/public.d.ts",
+      "import": "./dist/features/game/public.js",
+      "default": "./dist/features/game/public.js"
+    },
+    "./gradient": {
+      "react-native": "./src/features/gradient/public.ts",
+      "browser": "./src/features/gradient/public.ts",
+      "types": "./dist/features/gradient/public.d.ts",
+      "import": "./dist/features/gradient/public.js",
+      "default": "./dist/features/gradient/public.js"
+    },
+    "./graph-view": {
+      "react-native": "./src/features/graph-view/public.ts",
+      "browser": "./src/features/graph-view/public.ts",
+      "types": "./dist/features/graph-view/public.d.ts",
+      "import": "./dist/features/graph-view/public.js",
+      "default": "./dist/features/graph-view/public.js"
+    },
+    "./grid-interactions": {
+      "react-native": "./src/features/grid-interactions/public.ts",
+      "browser": "./src/features/grid-interactions/public.ts",
+      "types": "./dist/features/grid-interactions/public.d.ts",
+      "import": "./dist/features/grid-interactions/public.js",
+      "default": "./dist/features/grid-interactions/public.js"
+    },
+    "./grid-rulers": {
+      "react-native": "./src/features/grid-rulers/public.ts",
+      "browser": "./src/features/grid-rulers/public.ts",
+      "types": "./dist/features/grid-rulers/public.d.ts",
+      "import": "./dist/features/grid-rulers/public.js",
+      "default": "./dist/features/grid-rulers/public.js"
+    },
+    "./grid-view": {
+      "react-native": "./src/features/grid-view/public.ts",
+      "browser": "./src/features/grid-view/public.ts",
+      "types": "./dist/features/grid-view/public.d.ts",
+      "import": "./dist/features/grid-view/public.js",
+      "default": "./dist/features/grid-view/public.js"
+    },
+    "./hero": {
+      "react-native": "./src/features/hero/public.ts",
+      "browser": "./src/features/hero/public.ts",
+      "types": "./dist/features/hero/public.d.ts",
+      "import": "./dist/features/hero/public.js",
+      "default": "./dist/features/hero/public.js"
+    },
+    "./icon": {
+      "react-native": "./src/features/icon/public.ts",
+      "browser": "./src/features/icon/public.ts",
+      "types": "./dist/features/icon/public.d.ts",
+      "import": "./dist/features/icon/public.js",
+      "default": "./dist/features/icon/public.js"
+    },
+    "./image": {
+      "react-native": "./src/features/image/public.ts",
+      "browser": "./src/features/image/public.ts",
+      "types": "./dist/features/image/public.d.ts",
+      "import": "./dist/features/image/public.js",
+      "default": "./dist/features/image/public.js"
+    },
+    "./keyboard-avoiding-view": {
+      "react-native": "./src/features/keyboard-avoiding-view/public.ts",
+      "browser": "./src/features/keyboard-avoiding-view/public.ts",
+      "types": "./dist/features/keyboard-avoiding-view/public.d.ts",
+      "import": "./dist/features/keyboard-avoiding-view/public.js",
+      "default": "./dist/features/keyboard-avoiding-view/public.js"
+    },
+    "./layout": {
+      "react-native": "./src/features/layout/public.ts",
+      "browser": "./src/features/layout/public.ts",
+      "types": "./dist/features/layout/public.d.ts",
+      "import": "./dist/features/layout/public.js",
+      "default": "./dist/features/layout/public.js"
+    },
+    "./link": {
+      "react-native": "./src/features/link/public.ts",
+      "browser": "./src/features/link/public.ts",
+      "types": "./dist/features/link/public.d.ts",
+      "import": "./dist/features/link/public.js",
+      "default": "./dist/features/link/public.js"
+    },
+    "./list": {
+      "react-native": "./src/features/list/public.ts",
+      "browser": "./src/features/list/public.ts",
+      "types": "./dist/features/list/public.d.ts",
+      "import": "./dist/features/list/public.js",
+      "default": "./dist/features/list/public.js"
+    },
+    "./master-detail": {
+      "react-native": "./src/features/master-detail/public.ts",
+      "browser": "./src/features/master-detail/public.ts",
+      "types": "./dist/features/master-detail/public.d.ts",
+      "import": "./dist/features/master-detail/public.js",
+      "default": "./dist/features/master-detail/public.js"
+    },
+    "./matrix-grid": {
+      "react-native": "./src/features/matrix-grid/public.ts",
+      "browser": "./src/features/matrix-grid/public.ts",
+      "types": "./dist/features/matrix-grid/public.d.ts",
+      "import": "./dist/features/matrix-grid/public.js",
+      "default": "./dist/features/matrix-grid/public.js"
+    },
+    "./missing-element": {
+      "react-native": "./src/features/missing-element/public.ts",
+      "browser": "./src/features/missing-element/public.ts",
+      "types": "./dist/features/missing-element/public.d.ts",
+      "import": "./dist/features/missing-element/public.js",
+      "default": "./dist/features/missing-element/public.js"
+    },
+    "./pagination": {
+      "react-native": "./src/features/pagination/public.ts",
+      "browser": "./src/features/pagination/public.ts",
+      "types": "./dist/features/pagination/public.d.ts",
+      "import": "./dist/features/pagination/public.js",
+      "default": "./dist/features/pagination/public.js"
+    },
+    "./palette-item": {
+      "react-native": "./src/features/palette-item/public.ts",
+      "browser": "./src/features/palette-item/public.ts",
+      "types": "./dist/features/palette-item/public.d.ts",
+      "import": "./dist/features/palette-item/public.js",
+      "default": "./dist/features/palette-item/public.js"
+    },
+    "./popover": {
+      "react-native": "./src/features/popover/public.ts",
+      "browser": "./src/features/popover/public.ts",
+      "types": "./dist/features/popover/public.d.ts",
+      "import": "./dist/features/popover/public.js",
+      "default": "./dist/features/popover/public.js"
+    },
+    "./popover-menu": {
+      "react-native": "./src/features/popover-menu/public.ts",
+      "browser": "./src/features/popover-menu/public.ts",
+      "types": "./dist/features/popover-menu/public.d.ts",
+      "import": "./dist/features/popover-menu/public.js",
+      "default": "./dist/features/popover-menu/public.js"
+    },
+    "./pressable": {
+      "react-native": "./src/features/pressable/public.ts",
+      "browser": "./src/features/pressable/public.ts",
+      "types": "./dist/features/pressable/public.d.ts",
+      "import": "./dist/features/pressable/public.js",
+      "default": "./dist/features/pressable/public.js"
+    },
+    "./progress": {
+      "react-native": "./src/features/progress/public.ts",
+      "browser": "./src/features/progress/public.ts",
+      "types": "./dist/features/progress/public.d.ts",
+      "import": "./dist/features/progress/public.js",
+      "default": "./dist/features/progress/public.js"
+    },
+    "./rating": {
+      "react-native": "./src/features/rating/public.ts",
+      "browser": "./src/features/rating/public.ts",
+      "types": "./dist/features/rating/public.d.ts",
+      "import": "./dist/features/rating/public.js",
+      "default": "./dist/features/rating/public.js"
+    },
+    "./rich-text": {
+      "react-native": "./src/features/rich-text/public.ts",
+      "browser": "./src/features/rich-text/public.ts",
+      "types": "./dist/features/rich-text/public.d.ts",
+      "import": "./dist/features/rich-text/public.js",
+      "default": "./dist/features/rich-text/public.js"
+    },
+    "./scanner": {
+      "react-native": "./src/features/scanner/public.ts",
+      "browser": "./src/features/scanner/public.ts",
+      "types": "./dist/features/scanner/public.d.ts",
+      "import": "./dist/features/scanner/public.js",
+      "default": "./dist/features/scanner/public.js"
+    },
+    "./section": {
+      "react-native": "./src/features/section/public.ts",
+      "browser": "./src/features/section/public.ts",
+      "types": "./dist/features/section/public.d.ts",
+      "import": "./dist/features/section/public.js",
+      "default": "./dist/features/section/public.js"
+    },
+    "./segmented-control": {
+      "react-native": "./src/features/segmented-control/public.ts",
+      "browser": "./src/features/segmented-control/public.ts",
+      "types": "./dist/features/segmented-control/public.d.ts",
+      "import": "./dist/features/segmented-control/public.js",
+      "default": "./dist/features/segmented-control/public.js"
+    },
+    "./selection": {
+      "react-native": "./src/features/selection/public.ts",
+      "browser": "./src/features/selection/public.ts",
+      "types": "./dist/features/selection/public.d.ts",
+      "import": "./dist/features/selection/public.js",
+      "default": "./dist/features/selection/public.js"
+    },
+    "./skeleton": {
+      "react-native": "./src/features/skeleton/public.ts",
+      "browser": "./src/features/skeleton/public.ts",
+      "types": "./dist/features/skeleton/public.d.ts",
+      "import": "./dist/features/skeleton/public.js",
+      "default": "./dist/features/skeleton/public.js"
+    },
+    "./spatial-grid": {
+      "react-native": "./src/features/spatial-grid/public.ts",
+      "browser": "./src/features/spatial-grid/public.ts",
+      "types": "./dist/features/spatial-grid/public.d.ts",
+      "import": "./dist/features/spatial-grid/public.js",
+      "default": "./dist/features/spatial-grid/public.js"
+    },
+    "./surface": {
+      "react-native": "./src/features/surface/public.ts",
+      "browser": "./src/features/surface/public.ts",
+      "types": "./dist/features/surface/public.d.ts",
+      "import": "./dist/features/surface/public.js",
+      "default": "./dist/features/surface/public.js"
+    },
+    "./tabletop": {
+      "react-native": "./src/features/tabletop/public.ts",
+      "browser": "./src/features/tabletop/public.ts",
+      "types": "./dist/features/tabletop/public.d.ts",
+      "import": "./dist/features/tabletop/public.js",
+      "default": "./dist/features/tabletop/public.js"
+    },
+    "./tabs": {
+      "react-native": "./src/features/tabs/public.ts",
+      "browser": "./src/features/tabs/public.ts",
+      "types": "./dist/features/tabs/public.d.ts",
+      "import": "./dist/features/tabs/public.js",
+      "default": "./dist/features/tabs/public.js"
+    },
+    "./theme-mode-toggle": {
+      "react-native": "./src/features/theme/mode-toggle/public.ts",
+      "browser": "./src/features/theme/mode-toggle/public.ts",
+      "types": "./dist/features/theme/mode-toggle/public.d.ts",
+      "import": "./dist/features/theme/mode-toggle/public.js",
+      "default": "./dist/features/theme/mode-toggle/public.js"
+    },
+    "./time-grid": {
+      "react-native": "./src/features/time-grid/public.ts",
+      "browser": "./src/features/time-grid/public.ts",
+      "types": "./dist/features/time-grid/public.d.ts",
+      "import": "./dist/features/time-grid/public.js",
+      "default": "./dist/features/time-grid/public.js"
+    },
+    "./time-picker": {
+      "react-native": "./src/features/time-picker/public.ts",
+      "browser": "./src/features/time-picker/public.ts",
+      "types": "./dist/features/time-picker/public.d.ts",
+      "import": "./dist/features/time-picker/public.js",
+      "default": "./dist/features/time-picker/public.js"
+    },
+    "./timeline": {
+      "react-native": "./src/features/timeline/public.ts",
+      "browser": "./src/features/timeline/public.ts",
+      "types": "./dist/features/timeline/public.d.ts",
+      "import": "./dist/features/timeline/public.js",
+      "default": "./dist/features/timeline/public.js"
+    },
+    "./toast": {
+      "react-native": "./src/features/toast/public.ts",
+      "browser": "./src/features/toast/public.ts",
+      "types": "./dist/features/toast/public.d.ts",
+      "import": "./dist/features/toast/public.js",
+      "default": "./dist/features/toast/public.js"
+    },
+    "./toolbar": {
+      "react-native": "./src/features/toolbar/public.ts",
+      "browser": "./src/features/toolbar/public.ts",
+      "types": "./dist/features/toolbar/public.d.ts",
+      "import": "./dist/features/toolbar/public.js",
+      "default": "./dist/features/toolbar/public.js"
+    },
+    "./tree-view": {
+      "react-native": "./src/features/tree-view/public.ts",
+      "browser": "./src/features/tree-view/public.ts",
+      "types": "./dist/features/tree-view/public.d.ts",
+      "import": "./dist/features/tree-view/public.js",
+      "default": "./dist/features/tree-view/public.js"
+    },
+    "./typography": {
+      "react-native": "./src/features/typography/public.ts",
+      "browser": "./src/features/typography/public.ts",
+      "types": "./dist/features/typography/public.d.ts",
+      "import": "./dist/features/typography/public.js",
+      "default": "./dist/features/typography/public.js"
+    },
+    "./video": {
+      "react-native": "./src/features/video/public.ts",
+      "browser": "./src/features/video/public.ts",
+      "types": "./dist/features/video/public.d.ts",
+      "import": "./dist/features/video/public.js",
+      "default": "./dist/features/video/public.js"
+    },
+    "./view-transition": {
+      "react-native": "./src/features/view-transition/public.ts",
+      "browser": "./src/features/view-transition/public.ts",
+      "types": "./dist/features/view-transition/public.d.ts",
+      "import": "./dist/features/view-transition/public.js",
+      "default": "./dist/features/view-transition/public.js"
     },
     "./capabilities": {
       "types": "./dist/capabilities/index.d.ts",
@@ -3176,7 +3722,6 @@
     "docs": "paradox",
     "examples:validate": "bun scripts/validate-example-projects.ts",
     "expo:candidate": "bun scripts/validate-expo-candidate.ts",
-    "expo:reader-free": "bun scripts/validate-reader-free-expo.ts",
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
     "knip:check": "ankhorage-knip",
@@ -3205,8 +3750,8 @@
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^5.10.7",
-    "@ankhorage/surface": "^10.2.0",
+    "@ankhorage/runtime": "^6.0.0",
+    "@ankhorage/surface": "^12.1.0",
     "@ankhorage/utility": "^1.12.0",
     "expo-asset": "~57.0.21 || ~58.0.21",
     "expo-audio": "~57.0.5 || ~58.0.12",

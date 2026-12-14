@@ -1,7 +1,7 @@
 import React from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
-import { useTheme } from '@ankhorage/surface';
+import { useTheme } from '@ankhorage/surface/use-theme';
 
 import type { RadioGroupProps } from '../../../../../types/radio';
 import type { ReactNativeComponentInstance } from '../../../../../types/react-native';

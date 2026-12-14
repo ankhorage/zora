@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { IconButton as SurfaceIconButton } from '@ankhorage/surface';
+import { IconButton as SurfaceIconButton } from '@ankhorage/surface/icon-button';
 
 import type { IconButtonProps } from '../../../../types/icon-button';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

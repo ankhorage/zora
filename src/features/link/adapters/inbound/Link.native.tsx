@@ -1,7 +1,7 @@
 import React from 'react';
 import { Linking } from 'react-native';
 
-import { Pressable } from '@ankhorage/surface';
+import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { LinkProps } from '../../../../types/link';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

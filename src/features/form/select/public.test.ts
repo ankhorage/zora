@@ -86,7 +86,7 @@ test('Select uses web Popover and native BottomSheetFlatList presentation', asyn
   ]);
 
   expect(neutral).toContain("export { Select } from './Select.web';");
-  expect(web).toContain("import { Popover } from '@ankhorage/surface';");
+  expect(web).toContain("import { Popover } from '@ankhorage/surface/popover';");
   expect(native).toContain('<BottomSheetFlatList');
   expect(native).toContain("contentMode: 'direct'");
   expect(web).toContain('leadingMedia={selectedOption?.leadingMedia}');

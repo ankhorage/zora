@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ScrollView as SurfaceScrollView } from '@ankhorage/surface';
+import { ScrollView as SurfaceScrollView } from '@ankhorage/surface/scroll-view';
 
 import type { ScrollViewProps } from '../../../../types/layout';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

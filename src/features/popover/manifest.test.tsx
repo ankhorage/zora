@@ -51,6 +51,28 @@ await mock.module('@ankhorage/surface', () => ({
   }),
 }));
 
+await mock.module('@ankhorage/surface/button', () => ({
+  Button: ({ children, disabled }: React.PropsWithChildren<{ readonly disabled?: boolean }>) => (
+    <button disabled={disabled}>{children}</button>
+  ),
+}));
+
+await mock.module('@ankhorage/surface/popover', () => ({
+  Popover: (props: CapturedPopoverProps) => {
+    capturedPopoverProps = props;
+    return (
+      <section>
+        {props.anchor({
+          close: () => props.onOpenChange?.(false),
+          open: props.open ?? false,
+          toggle: () => undefined,
+        })}
+        {props.children}
+      </section>
+    );
+  },
+}));
+
 await mock.module('react-native', () => ({
   Platform: { OS: 'web' },
   StyleSheet: { create: <T,>(styles: T) => styles },
