@@ -33,6 +33,10 @@ import { CalendarAgenda } from './CalendarAgenda';
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 6;
+const YEAR_GRID_COLUMNS = 3;
+const YEAR_GRID_ROWS = 4;
+const YEAR_MONTH_CELL_HEIGHT = 48;
+const YEAR_MONTH_CELL_WIDTH = 112;
 const MINUTES_PER_DAY = 24 * 60;
 const TIME_AXIS_WIDTH = 56;
 const TIME_GRID_HEADER_HEIGHT = 36;
@@ -40,7 +44,7 @@ const MINIMUM_DAY_WIDTH = 96;
 const MINIMUM_TIME_GRID_HEIGHT = 360;
 const MAXIMUM_TIME_GRID_HEIGHT = 720;
 
-/*** Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list. */
+/*** Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list. */
 export const Calendar = withZoraThemeScope(CalendarInner);
 
 /*** Connects serializable manifest state and the DatePicker-compatible code API to Calendar views. */
@@ -92,9 +96,11 @@ function CalendarInner(props: CalendarProps) {
   const navigate = React.useCallback(
     (offset: number) =>
       setDisplayedDate(
-        view === 'month' || view === 'agenda'
-          ? addLocalMonths(displayedDate, offset)
-          : addLocalDays(displayedDate, offset * (view === 'week' ? 7 : 1)),
+        view === 'year'
+          ? addLocalYears(displayedDate, offset)
+          : view === 'month' || view === 'agenda'
+            ? addLocalMonths(displayedDate, offset)
+            : addLocalDays(displayedDate, offset * (view === 'week' ? 7 : 1)),
       ),
     [displayedDate, setDisplayedDate, view],
   );
@@ -128,7 +134,7 @@ function CalendarInner(props: CalendarProps) {
         </Button>
       </View>
       <View direction="row" justify="space-between">
-        {(['agenda', 'day', 'week', 'month'] as const).map((candidate) => (
+        {(['agenda', 'day', 'week', 'month', 'year'] as const).map((candidate) => (
           <Button
             interactionPolicy={props.interactionPolicy}
             key={candidate}
@@ -150,7 +156,19 @@ function CalendarInner(props: CalendarProps) {
           Today
         </Button>
       </View>
-      {view === 'month' ? (
+      {view === 'year' ? (
+        <CalendarYear
+          displayedDate={displayedDate}
+          interactionPolicy={props.interactionPolicy}
+          locale={locale}
+          selectedDate={props.selectedDate}
+          testID={props.testID}
+          onSelectMonth={(month) => {
+            setDisplayedDate(month);
+            setView('month');
+          }}
+        />
+      ) : view === 'month' ? (
         <CalendarMonth
           {...props}
           activateEvent={(id) => onEventActivate?.({ eventId: id })}
@@ -162,6 +180,7 @@ function CalendarInner(props: CalendarProps) {
           onSelectDate={(date) => {
             setDisplayedDate(date);
             props.onSelectedDateChange?.(date);
+            setView('day');
           }}
         />
       ) : view === 'agenda' ? (
@@ -186,6 +205,78 @@ function CalendarInner(props: CalendarProps) {
         />
       )}
     </View>
+  );
+}
+
+/*** Renders the twelve selectable local months of the displayed year through GridView. */
+function CalendarYear({
+  displayedDate,
+  interactionPolicy,
+  locale,
+  selectedDate,
+  testID,
+  onSelectMonth,
+}: {
+  readonly displayedDate: Date;
+  readonly interactionPolicy: CalendarProps['interactionPolicy'];
+  readonly locale: string | undefined;
+  readonly selectedDate: Date | null | undefined;
+  readonly testID: string | undefined;
+  readonly onSelectMonth: (month: Date) => void;
+}) {
+  const months = React.useMemo(() => createCalendarYear(displayedDate), [displayedDate]);
+  const items = React.useMemo<readonly GridRectItem[]>(
+    () =>
+      months.map((month, index) => ({
+        height: YEAR_MONTH_CELL_HEIGHT,
+        id: formatLocalDate(month),
+        width: YEAR_MONTH_CELL_WIDTH,
+        x: (index % YEAR_GRID_COLUMNS) * YEAR_MONTH_CELL_WIDTH,
+        y: Math.floor(index / YEAR_GRID_COLUMNS) * YEAR_MONTH_CELL_HEIGHT,
+      })),
+    [months],
+  );
+  const monthsById = React.useMemo(
+    () => new Map(months.map((month) => [formatLocalDate(month), month])),
+    [months],
+  );
+  const monthFormatter = React.useMemo(
+    () => new Intl.DateTimeFormat(locale, { month: 'long' }),
+    [locale],
+  );
+  return (
+    <GridView
+      contentHeight={YEAR_GRID_ROWS * YEAR_MONTH_CELL_HEIGHT}
+      contentWidth={YEAR_GRID_COLUMNS * YEAR_MONTH_CELL_WIDTH}
+      height={YEAR_GRID_ROWS * YEAR_MONTH_CELL_HEIGHT}
+      interactionPolicy={interactionPolicy}
+      items={items}
+      overscanPixels={0}
+      renderItem={(item) => {
+        const month = monthsById.get(item.id);
+        if (!month) return null;
+        const selected =
+          selectedDate !== null &&
+          selectedDate !== undefined &&
+          isSameLocalMonth(selectedDate, month);
+        return (
+          <Button
+            accessibilityState={{ selected }}
+            color={selected ? 'primary' : 'neutral'}
+            interactionPolicy={interactionPolicy}
+            size="s"
+            testID={withTestId(testID, `month-${formatLocalDate(month)}`)}
+            variant={selected ? 'solid' : 'ghost'}
+            onPress={() => onSelectMonth(month)}
+          >
+            {monthFormatter.format(month)}
+          </Button>
+        );
+      }}
+      testID={withTestId(testID, 'year-grid')}
+      viewportInteraction="locked"
+      width={YEAR_GRID_COLUMNS * YEAR_MONTH_CELL_WIDTH}
+    />
   );
 }
 
@@ -505,6 +596,11 @@ function createWeek(date: Date, weekStartsOn: number): readonly Date[] {
   return Array.from({ length: GRID_COLUMNS }, (_, index) => addLocalDays(first, index));
 }
 
+/*** Creates the twelve local calendar months that make up the displayed year. */
+function createCalendarYear(date: Date): readonly Date[] {
+  return Array.from({ length: 12 }, (_, month) => new Date(date.getFullYear(), month, 1));
+}
+
 /*** Indexes events by each displayed local date they intersect in the Calendar timezone. */
 function createEventsByDate(
   events: readonly TemporalEvent[],
@@ -629,13 +725,25 @@ function parseCalendarDate(value: string | undefined): Date | undefined {
 function isSameLocalDay(left: Date, right: Date): boolean {
   return formatLocalDate(left) === formatLocalDate(right);
 }
+/*** Compares local calendar months without introducing a timezone conversion. */
+function isSameLocalMonth(left: Date, right: Date): boolean {
+  return left.getFullYear() === right.getFullYear() && left.getMonth() === right.getMonth();
+}
+/*** Moves a local date by whole years while preserving its valid month day. */
+function addLocalYears(date: Date, count: number): Date {
+  const year = date.getFullYear() + count;
+  const month = date.getMonth();
+  return new Date(year, month, Math.min(date.getDate(), new Date(year, month + 1, 0).getDate()));
+}
 /*** Formats the controlled view title. */
 function formatViewLabel(value: Date, locale: string | undefined, view: CalendarView): string {
   return new Intl.DateTimeFormat(
     locale,
-    view === 'month' || view === 'agenda'
-      ? { month: 'long', year: 'numeric' }
-      : { day: 'numeric', month: 'short', year: 'numeric' },
+    view === 'year'
+      ? { year: 'numeric' }
+      : view === 'month' || view === 'agenda'
+        ? { month: 'long', year: 'numeric' }
+        : { day: 'numeric', month: 'short', year: 'numeric' },
   ).format(value);
 }
 /*** Formats a compact lane label for day and week views. */

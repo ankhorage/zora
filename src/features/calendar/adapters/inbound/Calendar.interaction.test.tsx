@@ -181,6 +181,55 @@ test('renders responsive day columns, a time axis, and activatable event cards i
   });
 });
 
+test('navigates years and drills from a year month into its selected day', async () => {
+  const { Calendar, ZoraProvider } = await loadCalendar();
+
+  await withBrowserAsync(async (host) => {
+    const dates: string[] = [];
+    const views: string[] = [];
+    const root = createRoot(host);
+    try {
+      await interactAsync(() =>
+        root.render(
+          <ZoraProvider mode="light">
+            <Calendar
+              defaultDisplayedDate="2024-02-29"
+              defaultView="year"
+              locale="en-US"
+              testID="year-calendar"
+              onDateChange={({ date }) => dates.push(date)}
+              onViewChange={({ view }) => views.push(view)}
+            />
+          </ZoraProvider>,
+        ),
+      );
+
+      const next = host.querySelector<HTMLButtonElement>('[data-testid="year-calendar-next"]');
+      if (!next) throw new Error('Missing year Calendar next navigation');
+      await interactAsync(() => next.click());
+      expect(host.textContent).toContain('2025');
+
+      const march = host.querySelector<HTMLButtonElement>(
+        '[data-testid="year-calendar-month-2025-03-01"]',
+      );
+      if (!march) throw new Error('Missing March year Calendar month control');
+      await interactAsync(() => march.click());
+
+      const day = host.querySelector<HTMLButtonElement>(
+        '[data-testid="year-calendar-day-2025-03-15"]',
+      );
+      if (!day) throw new Error('Missing Calendar day control after year-to-month drill-down');
+      await interactAsync(() => day.click());
+
+      expect(dates).toEqual(['2025-02-28', '2025-03-01', '2025-03-15']);
+      expect(views).toEqual(['month', 'day']);
+      expect(host.querySelector('[data-testid="year-calendar-day-grid-viewport"]')).not.toBeNull();
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
 test('renders a Calendar manifest and reactively updates its controlled date and events', async () => {
   const { Calendar, ZoraProvider } = await loadCalendar();
   const node = {
