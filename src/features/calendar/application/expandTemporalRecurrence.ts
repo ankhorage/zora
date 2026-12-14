@@ -25,6 +25,7 @@ interface TemporalRecurrenceExpansion {
 interface LocalDateTime {
   readonly day: number;
   readonly hour: number;
+  readonly millisecond: number;
   readonly minute: number;
   readonly month: number;
   readonly second: number;
@@ -65,8 +66,8 @@ function expandAllDay(
       expandDates(
         event.range.start,
         rule,
+        expansion.start as TemporalDate,
         expansion.end as TemporalDate,
-        expansionCandidateLimit(expansion.limit),
       ).map((recurrenceId) => createAllDayCandidate(event, recurrenceId)),
     ),
   ];
@@ -85,8 +86,8 @@ function expandTimed(
     expandDates(
       toDate(startParts),
       rule,
+      zonedDate(expansion.start as TemporalInstant, event.range.timeZone),
       zonedDate(expansion.end as TemporalInstant, event.range.timeZone),
-      expansionCandidateLimit(expansion.limit),
     ).flatMap((date) => {
       const recurrenceId = resolveLocalDateTime(
         { ...startParts, ...readDate(date) },
@@ -174,7 +175,8 @@ function materializeException(
   candidate: TemporalEvent,
   exception: undefined | { readonly range?: TemporalEvent['range']; readonly title?: string },
 ): TemporalEvent {
-  if (!exception?.range) return candidate;
+  if (!exception?.range)
+    return exception?.title === undefined ? candidate : { ...candidate, title: exception.title };
   if (isAllDayEvent(candidate) && exception.range.allDay)
     return { ...candidate, range: exception.range, title: exception.title ?? series.title };
   if (!isAllDayEvent(candidate) && !exception.range.allDay)
@@ -206,12 +208,12 @@ function materializeTimedRange(
   };
 }
 
-/*** Produces a bounded rule's local calendar dates, stopping at its date boundary or count. */
+/*** Produces requested-window rule dates while counting earlier occurrences and bounding date steps. */
 function expandDates(
   start: TemporalDate,
   rule: TemporalRecurrenceRule<TemporalDate | TemporalInstant>,
+  rangeStart: TemporalDate,
   end: TemporalDate,
-  limit: number,
 ): readonly TemporalDate[] {
   const interval = rule.interval ?? 1;
   const until =
@@ -219,18 +221,16 @@ function expandDates(
       ? (rule.until as TemporalDate)
       : undefined;
   const candidates: TemporalDate[] = [];
-  for (let offset = 0; candidates.length < limit && offset < MAX_RULE_DATE_STEPS; offset += 1) {
+  let occurrenceCount = 0;
+  for (let offset = 0; offset < MAX_RULE_DATE_STEPS; offset += 1) {
     const date = addDays(start, offset);
     if (date > end || (until !== undefined && date > until)) break;
-    if (matchesRule(start, date, rule, interval)) candidates.push(date);
-    if (rule.count !== undefined && candidates.length >= rule.count) break;
+    if (!matchesRule(start, date, rule, interval)) continue;
+    occurrenceCount += 1;
+    if (date >= rangeStart) candidates.push(date);
+    if (rule.count !== undefined && occurrenceCount >= rule.count) break;
   }
   return candidates;
-}
-
-/*** Limits generated rule candidates while leaving enough room for excluded or detached instances. */
-function expansionCandidateLimit(limit: number): number {
-  return Math.max(100, limit * 4);
 }
 
 /*** Checks whether a local date belongs to one normalized recurrence rule. */
@@ -294,6 +294,7 @@ function readLocalDateTime(instant: TemporalInstant, timeZone: string): LocalDat
     day: values.day ?? 0,
     hour: values.hour ?? 0,
     minute: values.minute ?? 0,
+    millisecond: new Date(instant).getUTCMilliseconds(),
     month: values.month ?? 0,
     second: values.second ?? 0,
     year: values.year ?? 0,
@@ -356,7 +357,15 @@ function timeZoneOffset(instant: number, timeZone: string): number {
 
 /*** Converts local calendar fields into a comparable timezone-free millisecond value. */
 function localDateTimeMilliseconds(parts: LocalDateTime): number {
-  return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+  return Date.UTC(
+    parts.year,
+    parts.month - 1,
+    parts.day,
+    parts.hour,
+    parts.minute,
+    parts.second,
+    parts.millisecond,
+  );
 }
 
 /*** Compares two local date-time values. */
@@ -367,6 +376,7 @@ function equalLocal(left: LocalDateTime, right: LocalDateTime): boolean {
     left.day === right.day &&
     left.hour === right.hour &&
     left.minute === right.minute &&
+    left.millisecond === right.millisecond &&
     left.second === right.second
   );
 }

@@ -162,4 +162,81 @@ describe('expandTemporalRecurrence', () => {
       }).map(({ recurrenceId }) => recurrenceId),
     ).toEqual(['2026-01-05T09:00:00.000Z', '2026-01-15T09:00:00.000Z', '2026-01-19T09:00:00.000Z']);
   });
+
+  test('expands requested windows distant from DTSTART without exhausting its output allowance early', () => {
+    const event: TemporalAllDayEvent = {
+      id: 'distant-series',
+      range: { allDay: true, end: '2026-01-02', start: '2026-01-01' },
+      recurrence: {
+        excludedDates: ['2026-06-01'],
+        rules: [{ count: 200, frequency: 'daily' }],
+      },
+      title: 'Distant series',
+    };
+
+    expect(
+      expandTemporalRecurrence(event, {
+        end: '2026-06-04',
+        limit: 1,
+        start: '2026-06-01',
+      }).map(({ recurrenceId }) => recurrenceId),
+    ).toEqual(['2026-06-02']);
+  });
+
+  test('retains timed fractional seconds in materialized ranges and recurrence identities', () => {
+    const event: TemporalTimedEvent = {
+      id: 'fractional-series',
+      range: {
+        allDay: false,
+        end: '2026-01-01T10:00:00.456Z',
+        start: '2026-01-01T09:00:00.123Z',
+        timeZone: 'UTC',
+      },
+      recurrence: { rules: [{ count: 2, frequency: 'daily' }] },
+      recurrenceExceptions: [{ recurrenceId: '2026-01-01T09:00:00.123Z', status: 'cancelled' }],
+      title: 'Fractional series',
+    };
+
+    expect(
+      expandTemporalRecurrence(event, {
+        end: '2026-01-03T00:00:00Z',
+        limit: 2,
+        start: '2026-01-01T00:00:00Z',
+      }),
+    ).toEqual([
+      {
+        event: {
+          ...event,
+          range: {
+            allDay: false,
+            end: '2026-01-02T10:00:00.456Z',
+            start: '2026-01-02T09:00:00.123Z',
+            timeZone: 'UTC',
+          },
+        },
+        recurrenceId: '2026-01-02T09:00:00.123Z',
+      },
+    ]);
+  });
+
+  test('applies title-only detached replacements without a replacement range', () => {
+    const event: TemporalAllDayEvent = {
+      id: 'retitled-series',
+      range: { allDay: true, end: '2026-01-02', start: '2026-01-01' },
+      recurrence: { rules: [{ count: 1, frequency: 'daily' }] },
+      recurrenceExceptions: [
+        { recurrenceId: '2026-01-01', status: 'replacement', title: 'Retitled occurrence' },
+      ],
+      title: 'Series',
+    };
+
+    expect(
+      expandTemporalRecurrence(event, { end: '2026-01-02', limit: 1, start: '2026-01-01' }),
+    ).toEqual([
+      {
+        event: { ...event, title: 'Retitled occurrence' },
+        recurrenceId: '2026-01-01',
+      },
+    ]);
+  });
 });
