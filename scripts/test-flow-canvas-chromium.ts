@@ -10,6 +10,7 @@ import {
   createChromeDevToolsProtocolAsync,
 } from './utils/chromeDevToolsProtocol';
 import { resolveChromeCommand } from './utils/resolveChromeCommand';
+import type { FlowCanvasAcceptanceState as FlowState } from '../test-fixtures/flowCanvasAcceptanceState';
 
 type Rect = Readonly<{ height: number; width: number; x: number; y: number }>;
 type OffscreenEdgeGeometry = Readonly<{
@@ -26,15 +27,6 @@ type OffscreenEdgeGeometry = Readonly<{
   }>;
   readonly svgBounds: Rect | null;
   readonly viewportBounds: Rect | null;
-}>;
-type FlowState = Readonly<{
-  connections: number;
-  events: readonly string[];
-  nodeMoveChanges: number;
-  nodes: readonly { id: string; x: number; y: number }[];
-  selected: readonly string[];
-  viewportChanges: number;
-  viewport: { pan: { x: number; y: number }; zoom: number };
 }>;
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-flow-canvas-chromium-'));

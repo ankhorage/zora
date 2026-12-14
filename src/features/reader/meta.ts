@@ -3,6 +3,17 @@ import type { ZoraComponentMeta } from '../../types/authoring';
 
 const EMPTY_EVENT_FIELDS = [] as const;
 
+export const READER_LOCATION_CHANGE_FIELDS = [
+  { label: 'Format', path: 'format', type: 'string' },
+  { label: 'Opaque locator', path: 'locator', type: 'string' },
+  { label: 'Page', path: 'page', type: 'number' },
+  { label: 'Page count', path: 'pageCount', type: 'number' },
+  { label: 'Progression', path: 'progression', type: 'number' },
+  { label: 'Chapter ID', path: 'chapterId', type: 'string' },
+  { label: 'Chapter title', path: 'chapterTitle', type: 'string' },
+  { label: 'Navigation trigger', path: 'trigger', type: 'string' },
+] as const;
+
 export const readerMeta = {
   name: 'Reader',
   category: 'pattern',
@@ -40,16 +51,7 @@ export const readerMeta = {
       label: 'Location change',
       eventType: 'reader.locationChange',
       description: 'Emitted by the adapter after the destination has been displayed.',
-      payloadFields: [
-        { label: 'Format', path: 'format', type: 'string' },
-        { label: 'Opaque locator', path: 'locator', type: 'string' },
-        { label: 'Page', path: 'page', type: 'number' },
-        { label: 'Page count', path: 'pageCount', type: 'number' },
-        { label: 'Progression', path: 'progression', type: 'number' },
-        { label: 'Chapter ID', path: 'chapterId', type: 'string' },
-        { label: 'Chapter title', path: 'chapterTitle', type: 'string' },
-        { label: 'Navigation trigger', path: 'trigger', type: 'string' },
-      ],
+      payloadFields: READER_LOCATION_CHANGE_FIELDS,
     },
     openContents: {
       label: 'Open contents',

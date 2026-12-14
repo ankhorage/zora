@@ -5,6 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlowCanvas } from '@ankhorage/zora/flow';
 import { ZoraProvider } from '@ankhorage/zora/theme';
 
+import { deleteFlowCanvasNodes } from '../flowCanvasAcceptanceState';
+
 const initialNodes = [
   {
     id: 'source',
@@ -85,14 +87,7 @@ export default function App() {
           }}
           onInsert={(id) => record(`insert:${id}`)}
           onNodesDelete={(nodeIds) => {
-            setConnections((current) =>
-              current.filter(
-                (connection) =>
-                  !nodeIds.includes(connection.source.nodeId) &&
-                  !nodeIds.includes(connection.target.nodeId),
-              ),
-            );
-            setNodes((current) => current.filter((node) => !nodeIds.includes(node.id)));
+            deleteFlowCanvasNodes(nodeIds, nodes, connections, setNodes, setConnections);
             setSelectedNodeIds([]);
             record('delete');
           }}

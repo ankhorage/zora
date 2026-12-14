@@ -7,7 +7,7 @@ import {
 } from '../../constants/dataTable';
 import { createSelectBindingMeta } from '../form/select/createSelectBindingMeta';
 import { imageMeta } from '../image/imageMeta';
-import { readerMeta } from '../reader/meta';
+import { READER_LOCATION_CHANGE_FIELDS, readerMeta } from '../reader/meta';
 
 export const ZORA_BINDABLE_COMPONENT_META = {
   Text: {
@@ -405,16 +405,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           description: 'Runs after the adapter displays a destination.',
           payload: {
             eventType: 'reader.locationChange',
-            fields: [
-              { label: 'Format', path: 'format', type: 'string' },
-              { label: 'Opaque locator', path: 'locator', type: 'string' },
-              { label: 'Page', path: 'page', type: 'number' },
-              { label: 'Page count', path: 'pageCount', type: 'number' },
-              { label: 'Progression', path: 'progression', type: 'number' },
-              { label: 'Chapter ID', path: 'chapterId', type: 'string' },
-              { label: 'Chapter title', path: 'chapterTitle', type: 'string' },
-              { label: 'Navigation trigger', path: 'trigger', type: 'string' },
-            ],
+            fields: READER_LOCATION_CHANGE_FIELDS,
           },
         },
         openContents: {
