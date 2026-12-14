@@ -8,7 +8,7 @@ export const activityIndicatorMeta = {
   blueprint: { label: 'Activity indicator', defaultProps: { size: 'small' } },
   props: {
     size: { type: 'enum', category: 'Style', label: 'Size', enum: ['small', 'large'] },
-    color: { type: 'color', category: 'Style', label: 'Color' },
-    animating: { type: 'boolean', category: 'State', label: 'Animating', default: true },
+    color: { category: 'Style', label: 'Color', type: 'color' },
+    animating: { category: 'State', default: true, label: 'Animating', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;

@@ -1,10 +1,11 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import type { GridRectItem, GridViewport } from '@ankhorage/grid-view';
 import { expect, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+
+import type { GridRectItem, GridViewport } from '@ankhorage/grid-view';
 
 import type { GridView as GridViewComponent } from './GridView';
 

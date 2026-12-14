@@ -1,16 +1,18 @@
+import React from 'react';
+import { Pressable, View } from 'react-native';
+
 import {
   getLaneIntervalPlacement,
   getVisibleGridItems,
   type GridLaneIntervalPlacement,
   type GridViewport,
 } from '@ankhorage/grid-view';
-import React from 'react';
-import { Pressable, View } from 'react-native';
 
 import type { TimeGridProps } from '../../../../types/time-grid';
 import { GridView } from '../../../grid-view/public';
 import { resolveTimeGridNextFocusId } from '../../application/resolveTimeGridNextFocusId';
 import { resolveTimeGridVisibleIntervals } from '../../application/resolveTimeGridVisibleIntervals';
+
 import { TimeGridKeyboardProxy } from './TimeGridKeyboardProxy';
 
 /*** Presents virtualized variable-height interval lanes through ZORA's shared GridView renderer. */
@@ -156,8 +158,6 @@ export function TimeGrid({
         height={height}
         interactionPolicy={interactionPolicy}
         items={gridItems}
-        onViewportChange={handleViewportChange}
-        onVisibleItemIdsChange={onVisibleIntervalIdsChange}
         overscanPixels={overscanPixels}
         renderItem={(placement) => {
           const interval = intervalById.get(placement.id);
@@ -178,24 +178,26 @@ export function TimeGrid({
                 accessibilityLabel={`Interval ${interval.id}`}
                 accessibilityRole="button"
                 disabled={interactionPolicy === 'passive'}
+                style={{ flex: 1 }}
+                testID={testID === undefined ? undefined : `${testID}-interval-${interval.id}`}
                 onPress={() => {
                   onFocusedIntervalIdChange?.(interval.id);
                   onIntervalPress?.(interval);
                 }}
-                style={{ flex: 1 }}
-                testID={testID === undefined ? undefined : `${testID}-interval-${interval.id}`}
               >
                 {renderInterval(interval, selected)}
               </Pressable>
             </TimeGridKeyboardProxy>
           );
         }}
-        revealPaddingPixels={revealPaddingPixels}
         renderWorldLayer={renderWorldLayer}
+        revealPaddingPixels={revealPaddingPixels}
         testID={testID === undefined ? undefined : `${testID}-viewport`}
         viewportControls={viewportControls}
         width={width}
         zoom={zoom}
+        onViewportChange={handleViewportChange}
+        onVisibleItemIdsChange={onVisibleIntervalIdsChange}
       />
     </View>
   );

@@ -7,5 +7,5 @@ export type { ImageFit, SurfaceImageSource } from '@ankhorage/surface';
 
 export interface ImageProps
   extends ZoraBaseProps, Omit<SurfaceImageProps, 'mode' | 'source' | 'themeId'> {
-  source?: SurfaceImageSource | UploadAsset | null;
+  source?: null | SurfaceImageSource | UploadAsset;
 }

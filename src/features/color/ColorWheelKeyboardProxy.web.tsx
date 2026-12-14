@@ -13,20 +13,20 @@ export function ColorWheelKeyboardProxy({
 }: ColorWheelKeyboardProxyProps) {
   return (
     <div
+      aria-disabled={disabled}
       aria-label={`Color wheel, hue ${Math.round(hue)}, chroma ${chroma.toFixed(2)}`}
       aria-valuemax={360}
       aria-valuemin={0}
       aria-valuenow={Math.round(hue)}
       aria-valuetext={`Hue ${Math.round(hue)}, chroma ${chroma.toFixed(2)}`}
-      aria-disabled={disabled}
+      role="slider"
+      tabIndex={disabled ? -1 : 0}
       onKeyDown={(event) => {
         const nextValue = resolveKeyboardWheelValue(event.key, hue, chroma, maxChroma);
         if (!nextValue || disabled) return;
         event.preventDefault();
         onChange(nextValue.hue, nextValue.chroma);
       }}
-      role="slider"
-      tabIndex={disabled ? -1 : 0}
     >
       {children}
     </div>

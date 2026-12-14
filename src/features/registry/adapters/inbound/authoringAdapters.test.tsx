@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test';
-
 import { isValidElement, type ReactElement } from 'react';
 
 import type { ZoraComponentMeta } from '../../../../types/authoring';

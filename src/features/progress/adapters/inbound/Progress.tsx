@@ -40,8 +40,8 @@ function ProgressInner({
       borderColor={theme.semantics.neutral.divider}
       borderWidth={1}
       radius="full"
-      testID={testID}
       style={{ height, overflow: 'hidden' }}
+      testID={testID}
     >
       <View bg={role.base} style={{ height: '100%', width: `${fraction * 100}%` }} />
     </View>

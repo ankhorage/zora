@@ -1,7 +1,7 @@
 import type { ZoraBaseProps } from './base';
 import type { TemporalDate, TemporalEvent, TemporalTimeZone } from './temporal';
 
-export type CalendarDensity = 'regular' | 'compact';
+export type CalendarDensity = 'compact' | 'regular';
 export type CalendarView = 'agenda' | 'day' | 'month' | 'week';
 export type CalendarWeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -22,29 +22,29 @@ export interface CalendarEventActivateEvent {
 
 /** Serializable props accepted by a direct Calendar manifest node. */
 export interface CalendarManifestProps {
-  readonly view?: CalendarView;
-  readonly displayedDate?: TemporalDate;
   readonly defaultDisplayedDate?: TemporalDate;
-  readonly events?: readonly TemporalEvent[];
-  readonly timeZone?: TemporalTimeZone;
-  readonly locale?: string;
-  readonly weekStartsOn?: CalendarWeekStart;
   readonly density?: CalendarDensity;
+  readonly displayedDate?: TemporalDate;
+  readonly events?: readonly TemporalEvent[];
+  readonly locale?: string;
+  readonly timeZone?: TemporalTimeZone;
+  readonly view?: CalendarView;
+  readonly weekStartsOn?: CalendarWeekStart;
 }
 
 /** Code API retaining DatePicker's local-Date compatibility alongside manifest data. */
 export interface CalendarProps extends ZoraBaseProps, CalendarManifestProps {
-  readonly displayedMonth?: Date;
   readonly defaultDisplayedMonth?: Date;
-  readonly onDisplayedMonthChange?: (month: Date) => void;
-  readonly selectedDate?: Date | null;
-  readonly onSelectedDateChange?: (date: Date) => void;
-  readonly onDateChange?: (event: CalendarDateChangeEvent) => void;
   readonly defaultView?: CalendarView;
-  readonly onViewChange?: (event: CalendarViewChangeEvent) => void;
-  readonly onEventActivate?: (event: CalendarEventActivateEvent) => void;
-  readonly minDate?: Date;
-  readonly maxDate?: Date;
   readonly disabledDates?: readonly Date[];
+  readonly displayedMonth?: Date;
+  readonly maxDate?: Date;
+  readonly minDate?: Date;
+  readonly selectedDate?: Date | null;
   readonly isDateDisabled?: (date: Date) => boolean;
+  readonly onDateChange?: (event: CalendarDateChangeEvent) => void;
+  readonly onDisplayedMonthChange?: (month: Date) => void;
+  readonly onEventActivate?: (event: CalendarEventActivateEvent) => void;
+  readonly onSelectedDateChange?: (date: Date) => void;
+  readonly onViewChange?: (event: CalendarViewChangeEvent) => void;
 }

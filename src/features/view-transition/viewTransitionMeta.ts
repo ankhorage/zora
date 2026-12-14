@@ -2,8 +2,8 @@ import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentEventMeta, ZoraComponentMeta } from '../../types/authoring';
 
 const TRANSITION_EVENT_PAYLOAD = [
-  { path: 'name', type: 'string', label: 'Transition name' },
-  { path: 'types', type: 'unknown', label: 'Transition types' },
+  { label: 'Transition name', path: 'name', type: 'string' },
+  { label: 'Transition types', path: 'types', type: 'unknown' },
 ] as const;
 
 /*** Describe one serializable View Transition event for manifest bindings. */
@@ -34,7 +34,7 @@ export const viewTransitionMeta = {
     share: transitionEvent('Share', 'viewTransition.share'),
   },
   props: {
-    name: { type: 'string', category: 'Identity', label: 'Transition name' },
+    name: { category: 'Identity', label: 'Transition name', type: 'string' },
     default: transitionClassProp('Default transition'),
     enter: transitionClassProp('Enter transition'),
     exit: transitionClassProp('Exit transition'),

@@ -34,8 +34,8 @@ function GridLineOverlayInner({
     >
       {xMarks.map((mark, index) => (
         <View
-          key={`x-${mark.position}-${index}`}
           importantForAccessibility="no-hide-descendants"
+          key={`x-${mark.position}-${index}`}
           style={[
             styles.vertical,
             {
@@ -49,8 +49,8 @@ function GridLineOverlayInner({
       ))}
       {yMarks.map((mark, index) => (
         <View
-          key={`y-${mark.position}-${index}`}
           importantForAccessibility="no-hide-descendants"
+          key={`y-${mark.position}-${index}`}
           style={[
             styles.horizontal,
             {
@@ -64,10 +64,10 @@ function GridLineOverlayInner({
       ))}
       {visibleGuides.map(({ guide, position }) => (
         <View
-          key={guide.id}
+          accessible
           accessibilityLabel={createGuideAccessibilityLabel(accessibilityLabel, guide)}
           accessibilityRole="text"
-          accessible
+          key={guide.id}
           style={[
             guide.axis === 'x' ? styles.vertical : styles.horizontal,
             guide.axis === 'x'

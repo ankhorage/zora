@@ -6,7 +6,7 @@ export async function pickUploadAssetAsync(
   input: UploadPickerInput,
   imageOrVideoPicker: UploadPickerPort,
   documentOrFilePicker: UploadPickerPort,
-): Promise<UploadAsset | null> {
+): Promise<null | UploadAsset> {
   const picker =
     input.type === 'image' || input.type === 'video' ? imageOrVideoPicker : documentOrFilePicker;
 

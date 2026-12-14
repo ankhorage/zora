@@ -8,10 +8,10 @@ export function resolveChipColors({
   selected,
   state,
 }: {
-  theme: SurfaceTheme;
   color: ZoraColor;
   selected: boolean;
   state: ChipInteractionState;
+  theme: SurfaceTheme;
 }): ChipColors {
   if (state.disabled) {
     return {

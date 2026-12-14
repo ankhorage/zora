@@ -1,3 +1,5 @@
+import React from 'react';
+
 import {
   advanceGameTime,
   applyGameEvent,
@@ -5,10 +7,10 @@ import {
   type GameInput,
   type GameOutput,
 } from '@ankhorage/game';
-import React from 'react';
 
 import type { GameProps } from '../../../types/gamePresentation';
 import type { GameRuntimeState, GameRuntimeValue } from '../../../types/gameRuntime';
+
 import { useGameScheduledEffects } from './useGameScheduledEffects';
 
 const EMPTY_GAME_INPUT: GameInput = {};

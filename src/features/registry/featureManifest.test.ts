@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { expect, test } from 'bun:test';
 
 import { FEATURE_MANIFEST_ELEMENTS } from '../../constants/authoring';
+
 import { ZORA_COMPONENT_META } from './componentMeta';
 
 test('every selected feature element is directly authorable through its canonical public facade', async () => {

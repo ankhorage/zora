@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+
 import { buttonMeta } from './buttonMeta';
 
 // CTA reuses Button's theme recipe at render time; its own props stay instance-authored.

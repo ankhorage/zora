@@ -81,8 +81,8 @@ import { missingElementMeta } from '../missing-element/missingElementMeta';
 import { modalMeta } from '../modal/modalMeta';
 import { paginationMeta } from '../pagination/paginationMeta';
 import { paletteItemMeta } from '../palette-item/paletteItemMeta';
-import { popoverMeta } from '../popover/popoverMeta';
 import { popoverMenuMeta } from '../popover-menu/popoverMenuMeta';
+import { popoverMeta } from '../popover/popoverMeta';
 import { pressableMeta } from '../pressable/pressableMeta';
 import { progressMeta, progressRingMeta } from '../progress/progressMeta';
 import { ratingMeta } from '../rating/ratingMeta';
@@ -125,6 +125,7 @@ import { textMeta } from '../typography/textMeta';
 import { uploaderMeta } from '../uploader/uploaderMeta';
 import { videoMeta } from '../video/videoMeta';
 import { viewTransitionMeta } from '../view-transition/viewTransitionMeta';
+
 import { finalizeFeatureMetadata } from './finalizeFeatureMetadata';
 
 export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMetadata({

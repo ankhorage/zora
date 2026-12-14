@@ -10,10 +10,10 @@ type RadioGroupSize = NonNullable<RadioGroupProps<string>['size']>;
  * Resolves RadioGroup presentation props from instance overrides and the active theme recipe.
  */
 export function resolveRadioGroupThemeRecipe(input: {
-  readonly gap?: RadioGroupGap;
-  readonly color?: ZoraColor;
-  readonly size?: RadioGroupSize;
   readonly themeFields: Readonly<Record<string, ThemeRecipeOverrideValue>>;
+  readonly color?: ZoraColor;
+  readonly gap?: RadioGroupGap;
+  readonly size?: RadioGroupSize;
 }) {
   return {
     gap: input.gap ?? readGap(input.themeFields.gap) ?? 's',
@@ -29,7 +29,7 @@ function readGap(value: ThemeRecipeOverrideValue | undefined): RadioGroupGap | u
 }
 
 /*** Reads a valid ZORA color from a theme recipe value. */
-function readColor(value: ThemeRecipeOverrideValue | undefined): ZoraColor | undefined {
+function readColor(value: ThemeRecipeOverrideValue | undefined): undefined | ZoraColor {
   if (value === 'primary' || value === 'secondary' || value === 'tertiary') return value;
   if (value === 'quaternary' || value === 'neutral' || value === 'danger') return value;
   if (value === 'success' || value === 'warning' || value === 'error' || value === 'info') {

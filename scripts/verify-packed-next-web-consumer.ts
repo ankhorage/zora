@@ -11,6 +11,15 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { isRecord } from '@ankhorage/utility/object';
+
+import {
+  ChromeDevToolsProtocol,
+  createChromeDevToolsProtocolAsync,
+} from './utils/chromeDevToolsProtocol';
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
+import { runCommand } from './utils/runCommand';
+
 type SpinnerMeasurement = Readonly<{
   readonly animation: string;
   readonly color: string;
@@ -33,28 +42,7 @@ type LoadingRegionMeasurement = Readonly<{
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-packed-next-consumer-'));
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
-
-/*** Run a consumer command and expose its complete failure output. */
-function run(
-  command: readonly string[],
-  cwd: string,
-  environment: Readonly<Record<string, string>> = {},
-) {
-  const result = Bun.spawnSync({
-    cmd: [...command],
-    cwd,
-    env: { ...process.env, CI: '1', NEXT_TELEMETRY_DISABLED: '1', ...environment },
-    stderr: 'pipe',
-    stdout: 'pipe',
-  });
-  const output = `${result.stdout.toString()}\n${result.stderr.toString()}`;
-  assert.equal(result.exitCode, 0, `${command.join(' ')} failed:\n${output}`);
-}
+const chromiumCommand = resolveChromeCommand();
 
 /*** Allocate a loopback port without coupling the consumer to a fixed host port. */
 function allocatePort(): number {
@@ -278,8 +266,7 @@ async function assertMeasurementsAsync(
   ] as const) {
     const measurement = await browser.measureAsync(testId);
     const region = await browser.measureRegionAsync(regionId);
-    assert.equal(measurement.width, 20, `${viewport} ${phase} ${testId} width changed.`);
-    assert.equal(measurement.height, 20, `${viewport} ${phase} ${testId} height changed.`);
+    assertProgressbarMeasurement(measurement, viewport, phase, testId, 20);
     assert.equal(region.display, 'flex', `${viewport} ${phase} ${regionId} is not flex.`);
     assert.equal(region.height, viewportHeight, `${viewport} ${phase} ${regionId} height changed.`);
     assert.equal(
@@ -292,13 +279,6 @@ async function assertMeasurementsAsync(
       region.top + region.height / 2,
       `${viewport} ${phase} ${testId} is not vertically centered.`,
     );
-    assert.equal(
-      measurement.role,
-      'progressbar',
-      `${viewport} ${phase} ${testId} lacks semantics.`,
-    );
-    assert.notEqual(measurement.color, '', `${viewport} ${phase} ${testId} lacks theme color.`);
-    if (phase === 'hydrated') assert.equal(measurement.hydrated, 'true');
   }
   assert.deepEqual(
     (await browser.progressbarAccessibleNamesAsync()).sort(),
@@ -320,70 +300,40 @@ async function assertIndicatorVariantsAsync(
     ['dark-large', 36],
   ] as const) {
     const measurement = await browser.measureAsync(testId);
-    assert.equal(measurement.width, dimension, `${viewport} ${phase} ${testId} width changed.`);
-    assert.equal(measurement.height, dimension, `${viewport} ${phase} ${testId} height changed.`);
-    assert.equal(
-      measurement.role,
-      'progressbar',
-      `${viewport} ${phase} ${testId} lacks semantics.`,
-    );
-    assert.notEqual(measurement.color, '', `${viewport} ${phase} ${testId} lacks theme color.`);
-    if (phase === 'hydrated') assert.equal(measurement.hydrated, 'true');
+    assertProgressbarMeasurement(measurement, viewport, phase, testId, dimension);
   }
 }
 
-/*** Drive Chromium through CDP so server-only and hydrated frames use the same real browser engine. */
-class ChromeSession {
-  readonly consoleErrors: string[] = [];
-  readonly exceptions: string[] = [];
-  private nextId = 1;
-  private readonly pending = new Map<
-    number,
-    { reject(error: Error): void; resolve(value: unknown): void }
-  >();
+/*** Preserve one progressbar's public dimensions, semantics, color, and hydration state. */
+function assertProgressbarMeasurement(
+  measurement: SpinnerMeasurement,
+  viewport: string,
+  phase: string,
+  testId: string,
+  dimension: number,
+) {
+  assert.equal(measurement.width, dimension, `${viewport} ${phase} ${testId} width changed.`);
+  assert.equal(measurement.height, dimension, `${viewport} ${phase} ${testId} height changed.`);
+  assert.equal(measurement.role, 'progressbar', `${viewport} ${phase} ${testId} lacks semantics.`);
+  assert.notEqual(measurement.color, '', `${viewport} ${phase} ${testId} lacks theme color.`);
+  if (phase === 'hydrated') assert.equal(measurement.hydrated, 'true');
+}
 
-  private constructor(
-    private readonly process: ReturnType<typeof Bun.spawn>,
-    private readonly socket: WebSocket,
-  ) {
-    socket.onmessage = (event) => this.handleMessage(event.data);
+/*** Drive Chromium through CDP so server-only and hydrated frames use the same real browser engine. */
+class ChromeSession extends ChromeDevToolsProtocol {
+  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
+    super(process, socket);
   }
 
   static async createAsync(port: number): Promise<ChromeSession> {
-    const process = Bun.spawn(
-      [
-        chromiumCommand,
-        '--headless=new',
-        '--no-first-run',
-        '--no-default-browser-check',
-        '--remote-debugging-address=127.0.0.1',
-        `--remote-debugging-port=${port}`,
-        `--user-data-dir=${join(temporaryRoot, `chrome-${port}`)}`,
-        'about:blank',
-      ],
-      { stderr: 'pipe', stdout: 'pipe' },
+    return createChromeDevToolsProtocolAsync(
+      {
+        chromeCommand: chromiumCommand,
+        debugPort: port,
+        userDataDirectory: join(temporaryRoot, `chrome-${port}`),
+      },
+      (process, socket) => new ChromeSession(process, socket),
     );
-    try {
-      await waitForHttpAsync(`http://127.0.0.1:${port}/json/version`);
-      const response = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, {
-        method: 'PUT',
-      });
-      const target = (await response.json()) as { readonly webSocketDebuggerUrl?: string };
-      assert.ok(target.webSocketDebuggerUrl, 'Chrome did not create a DevTools target.');
-      const socket = new WebSocket(target.webSocketDebuggerUrl);
-      await new Promise<void>((resolve, reject) => {
-        socket.onopen = () => resolve();
-        socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
-      });
-      const session = new ChromeSession(process, socket);
-      await Promise.all(
-        ['Page.enable', 'Runtime.enable', 'Log.enable'].map((method) => session.sendAsync(method)),
-      );
-      return session;
-    } catch (error) {
-      process.kill();
-      throw error;
-    }
   }
 
   async clearReducedMotionAsync() {
@@ -401,10 +351,6 @@ class ChromeSession {
     await this.evaluateAsync(
       `(() => { const node = document.querySelector('[data-testid="${testId}"]'); if (!(node instanceof HTMLElement)) throw new Error('missing ${testId}'); node.click(); return true; })()`,
     );
-  }
-  close() {
-    this.socket.close();
-    this.process.kill();
   }
   async emulateReducedMotionAsync() {
     await this.sendAsync('Emulation.setEmulatedMedia', {
@@ -448,9 +394,6 @@ class ChromeSession {
       `({ count: document.querySelectorAll('style#react-native-stylesheet').length, preserved: document.documentElement.getAttribute('data-rnw-stylesheet-shared') === 'true', updated: document.documentElement.getAttribute('data-rnw-stylesheet-updated') === 'true' })`,
     );
   }
-  async navigateAsync(url: string) {
-    await this.sendAsync('Page.navigate', { url });
-  }
   async setScriptsEnabledAsync(enabled: boolean) {
     await this.sendAsync('Emulation.setScriptExecutionDisabled', { value: !enabled });
   }
@@ -472,45 +415,6 @@ class ChromeSession {
   async waitForHydrationAsync() {
     await this.waitForAsync(`document.documentElement.getAttribute('data-hydrated') === 'true'`);
   }
-  private async evaluateAsync<T>(expression: string): Promise<T> {
-    const response = await this.sendAsync('Runtime.evaluate', {
-      awaitPromise: true,
-      expression,
-      returnByValue: true,
-    });
-    assert.ok(
-      isRecord(response) && isRecord(response.result) && 'value' in response.result,
-      `Chrome returned no value for ${expression}`,
-    );
-    return response.result.value as T;
-  }
-  private handleMessage(data: unknown) {
-    const message = JSON.parse(String(data)) as {
-      readonly id?: number;
-      readonly method?: string;
-      readonly params?: {
-        readonly exceptionDetails?: { readonly text?: string };
-        readonly entry?: { readonly level?: string; readonly text?: string };
-      };
-      readonly result?: unknown;
-    };
-    if (message.method === 'Runtime.exceptionThrown')
-      this.exceptions.push(message.params?.exceptionDetails?.text ?? 'Unknown exception');
-    if (message.method === 'Log.entryAdded' && message.params?.entry?.level === 'error')
-      this.consoleErrors.push(message.params.entry.text ?? 'Unknown console error');
-    if (message.id === undefined) return;
-    const pending = this.pending.get(message.id);
-    if (!pending) return;
-    this.pending.delete(message.id);
-    pending.resolve(message.result);
-  }
-  private sendAsync(method: string, params: Record<string, unknown> = {}): Promise<unknown> {
-    const id = this.nextId++;
-    return new Promise((resolve, reject) => {
-      this.pending.set(id, { reject, resolve });
-      this.socket.send(JSON.stringify({ id, method, params }));
-    });
-  }
   private async waitForAsync(expression: string) {
     const deadline = Date.now() + 30_000;
     while (Date.now() < deadline) {
@@ -519,11 +423,6 @@ class ChromeSession {
     }
     throw new Error(`Timed out waiting for ${expression}`);
   }
-}
-
-/*** Narrow untyped CDP response values before accessing their nested result payload. */
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
 }
 
 /*** Read the canonical Surface range that the packed consumer must satisfy directly. */
@@ -604,12 +503,12 @@ function assertPublishedReactGraph(consumerRoot: string): void {
 try {
   const packageRoot = join(temporaryRoot, 'package');
   const consumerRoot = join(temporaryRoot, 'consumer');
-  run(['bun', 'run', 'build'], repositoryRoot);
+  runCommand(['bun', 'run', 'build'], repositoryRoot, { NEXT_TELEMETRY_DISABLED: '1' });
   mkdirSync(packageRoot);
-  run(
+  runCommand(
     ['npm', 'pack', '--ignore-scripts', '--silent', '--pack-destination', packageRoot],
     repositoryRoot,
-    { npm_config_cache: join(temporaryRoot, 'npm-cache') },
+    { NEXT_TELEMETRY_DISABLED: '1', npm_config_cache: join(temporaryRoot, 'npm-cache') },
   );
   const tarballs = readdirSync(packageRoot).filter((name) => name.endsWith('.tgz'));
   assert.equal(tarballs.length, 1, 'Expected exactly one packed ZORA tarball.');
@@ -619,13 +518,14 @@ try {
     join(packageRoot, tarballs[0] ?? ''),
     readSurfaceRange(repositoryRoot),
   );
-  run(['bun', 'install', '--ignore-scripts'], consumerRoot, {
+  runCommand(['bun', 'install', '--ignore-scripts'], consumerRoot, {
     BUN_INSTALL_CACHE_DIR: join(temporaryRoot, 'bun-cache'),
+    NEXT_TELEMETRY_DISABLED: '1',
     TMPDIR: temporaryRoot,
   });
   assertPublishedSurfaceGraph(consumerRoot);
   assertPublishedReactGraph(consumerRoot);
-  run(['bun', 'run', 'build'], consumerRoot);
+  runCommand(['bun', 'run', 'build'], consumerRoot, { NEXT_TELEMETRY_DISABLED: '1' });
   const port = allocatePort();
   const server = Bun.spawn(['bun', 'run', 'start', '--', '--port', String(port)], {
     cwd: consumerRoot,

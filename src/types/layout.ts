@@ -1,14 +1,15 @@
+import type React from 'react';
+
 import type {
   DividerProps as SurfaceDividerProps,
   GridProps as SurfaceGridProps,
   ScrollViewProps as SurfaceScrollViewProps,
   ViewProps as SurfaceViewProps,
 } from '@ankhorage/surface';
-import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
 
-export type ZoraContentWidth = 'narrow' | 'default' | 'wide';
+export type ZoraContentWidth = 'default' | 'narrow' | 'wide';
 
 export interface ViewProps extends ZoraBaseProps, Omit<SurfaceViewProps, 'mode' | 'themeId'> {}
 export interface ScrollViewProps
@@ -19,8 +20,8 @@ export interface GridProps extends ZoraBaseProps, Omit<SurfaceGridProps, 'mode' 
 
 export interface AppShellProps extends ZoraBaseProps {
   children?: React.ReactNode;
-  header?: React.ReactNode;
   footer?: React.ReactNode;
+  header?: React.ReactNode;
   overlay?: React.ReactNode;
 }
 

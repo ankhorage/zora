@@ -81,7 +81,7 @@ function createGraph() {
 }
 
 function registerDeferredLayout(name: string) {
-  const state: { finish?: () => void; cy?: cytoscape.Core } = {};
+  const state: { cy?: cytoscape.Core; finish?: () => void } = {};
   function DeferredLayout(this: { options: LayoutOptions }, options: LayoutOptions) {
     this.options = options;
   }

@@ -4,11 +4,11 @@
  */
 export function getExplorerNextFocusId(
   ids: readonly string[],
-  currentId: string | null,
+  currentId: null | string,
   key: string,
   columns: number,
   disabledIds: ReadonlySet<string> = new Set(),
-): string | null {
+): null | string {
   const delta = resolveFocusDelta(key, columns);
   if (delta === null || ids.length === 0) return null;
 
@@ -40,7 +40,7 @@ export function getExplorerNextFocusId(
 }
 
 /*** Translate navigation keys into collection-relative movements. */
-function resolveFocusDelta(key: string, columns: number): number | null {
+function resolveFocusDelta(key: string, columns: number): null | number {
   const rowSize = Math.max(1, Math.floor(columns));
   switch (key) {
     case 'ArrowLeft':

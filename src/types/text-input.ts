@@ -11,12 +11,12 @@ export interface TextInputTrailingAction {
 
 type TextInputTrailingProps =
   | {
-      trailingIcon?: Surface.ButtonIconSpec;
       trailingAction?: never;
+      trailingIcon?: Surface.ButtonIconSpec;
     }
   | {
-      trailingIcon?: never;
       trailingAction?: TextInputTrailingAction;
+      trailingIcon?: never;
     };
 
 interface TextInputBaseProps
@@ -24,10 +24,10 @@ interface TextInputBaseProps
     ZoraBaseProps,
     Omit<
       Surface.TextInputProps,
-      'leadingAccessory' | 'size' | 'trailingAccessory' | 'mode' | 'themeId'
+      'leadingAccessory' | 'mode' | 'size' | 'themeId' | 'trailingAccessory'
     > {
-  size?: ZoraControlSize;
   leadingIcon?: Surface.ButtonIconSpec;
+  size?: ZoraControlSize;
 }
 
 export type TextInputProps = TextInputBaseProps & TextInputTrailingProps;

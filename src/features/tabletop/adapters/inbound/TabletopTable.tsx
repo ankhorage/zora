@@ -7,6 +7,7 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { createTabletopColorScheme } from '../../utils/createTabletopColorScheme';
 import { getTabletopSeatPosition } from '../../utils/getTabletopSeatPosition';
+
 import { CardHand } from './CardHand';
 
 /*** Renders a responsive table surface and caller-owned seats. */

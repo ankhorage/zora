@@ -1,8 +1,17 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { assert } from './utils/assert';
+import { buildBrowserFixtureAsync } from './utils/buildBrowserFixture';
+import { createReactNativeWebBunPlugin } from './utils/createReactNativeWebBunPlugin';
+import {
+  allocateChromeDebugPortAsync,
+  ChromeDevToolsProtocol,
+  createChromeDevToolsProtocolAsync,
+} from './utils/chromeDevToolsProtocol';
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
+import type { FlowCanvasAcceptanceState as FlowState } from '../test-fixtures/flowCanvasAcceptanceState';
 
 type Rect = Readonly<{ height: number; width: number; x: number; y: number }>;
 type OffscreenEdgeGeometry = Readonly<{
@@ -20,25 +29,10 @@ type OffscreenEdgeGeometry = Readonly<{
   readonly svgBounds: Rect | null;
   readonly viewportBounds: Rect | null;
 }>;
-type FlowState = Readonly<{
-  connections: number;
-  events: readonly string[];
-  nodeMoveChanges: number;
-  nodes: readonly { id: string; x: number; y: number }[];
-  selected: readonly string[];
-  viewportChanges: number;
-  viewport: { pan: { x: number; y: number }; zoom: number };
-}>;
-type JsonRecord = Record<string, unknown>;
-
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-flow-canvas-chromium-'));
 const artifactsDirectory = process.env.FLOW_ARTIFACT_DIR ?? join(temporaryRoot, 'artifacts');
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+const chromiumCommand = resolveChromeCommand();
 const reactNativeWebEntry = Bun.resolveSync('react-native-web', repositoryRoot);
 const reactNativeSvgWebEntry = Bun.resolveSync(
   'react-native-svg/lib/module/index.js',
@@ -49,31 +43,12 @@ const manualPreview = process.env.FLOW_CHROMIUM_PREVIEW === '1';
 /*** Exercise controlled FlowCanvas interactions through real Chromium pointer and keyboard input. */
 async function testFlowCanvasChromiumAsync() {
   const bundlePath = join(temporaryRoot, 'flow-canvas-acceptance.js');
-  const build = await Bun.build({
-    entrypoints: [join(repositoryRoot, 'test-fixtures/flowCanvasChromiumAcceptance.tsx')],
-    format: 'esm',
-    naming: 'flow-canvas-acceptance.js',
-    outdir: temporaryRoot,
-    plugins: [
-      {
-        name: 'react-native-web',
-        setup(build) {
-          build.onResolve({ filter: /^react-native$/ }, () => ({ path: reactNativeWebEntry }));
-          build.onResolve({ filter: /^react-native-svg$/ }, () => ({
-            path: reactNativeSvgWebEntry,
-          }));
-          build.onResolve({ filter: /^\.\// }, (args) => {
-            const webPath = resolve(args.resolveDir, `${args.path}.web.js`);
-            return args.resolveDir.includes('react-native-svg/lib/module') && existsSync(webPath)
-              ? { path: webPath }
-              : undefined;
-          });
-        },
-      },
-    ],
-    target: 'browser',
-  });
-  assert(build.success, build.logs.map(({ message }) => message).join('\n'));
+  await buildBrowserFixtureAsync(
+    join(repositoryRoot, 'test-fixtures/flowCanvasChromiumAcceptance.tsx'),
+    temporaryRoot,
+    'flow-canvas-acceptance.js',
+    [createReactNativeWebBunPlugin(reactNativeWebEntry, reactNativeSvgWebEntry)],
+  );
   const server = Bun.serve({
     fetch(request) {
       return new URL(request.url).pathname === '/flow-canvas-acceptance.js'
@@ -96,7 +71,7 @@ async function testFlowCanvasChromiumAsync() {
   let phase = 'starting';
   let passed = false;
   try {
-    browser = await ChromeSession.createAsync(await dynamicPortAsync());
+    browser = await ChromeSession.createAsync(await allocateChromeDebugPortAsync());
     await browser.navigateAsync(`http://127.0.0.1:${server.port}`);
     await browser.installDiagnosticsAsync();
     const initial = await browser.waitForStateAsync((state) => state.nodes.length === 4);
@@ -239,78 +214,20 @@ function waitForPreviewExitAsync() {
   });
 }
 
-/*** Allocate a loopback DevTools port without a fixed-port test assumption. */
-async function dynamicPortAsync() {
-  const server = Bun.serve({ fetch: () => new Response(''), port: 0 });
-  const port = server.port;
-  server.stop();
-  assert(port !== undefined, 'Bun did not allocate a TCP port.');
-  return port;
-}
-
 /*** Drive Chromium through the DevTools Protocol so assertions use native browser input. */
-class ChromeSession {
-  readonly consoleErrors: string[] = [];
-  readonly exceptions: string[] = [];
-  private nextId = 1;
-  private readonly pending = new Map<
-    number,
-    { reject(error: Error): void; resolve(value: unknown): void }
-  >();
-  private constructor(
-    private readonly process: ReturnType<typeof Bun.spawn>,
-    private readonly socket: WebSocket,
-  ) {
-    socket.onmessage = (event) => this.handleMessage(event.data);
+class ChromeSession extends ChromeDevToolsProtocol {
+  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
+    super(process, socket);
   }
   static async createAsync(debugPort: number) {
-    const process = Bun.spawn(
-      [
-        chromiumCommand,
-        '--headless=new',
-        '--no-first-run',
-        '--no-default-browser-check',
-        '--remote-debugging-address=127.0.0.1',
-        `--remote-debugging-port=${debugPort}`,
-        `--user-data-dir=${join(temporaryRoot, `chrome-${debugPort}`)}`,
-        'about:blank',
-      ],
-      { stderr: 'pipe', stdout: 'pipe' },
+    return createChromeDevToolsProtocolAsync(
+      {
+        chromeCommand: chromiumCommand,
+        debugPort,
+        userDataDirectory: join(temporaryRoot, `chrome-${debugPort}`),
+      },
+      (process, socket) => new ChromeSession(process, socket),
     );
-    try {
-      await waitForAsync(`http://127.0.0.1:${debugPort}/json/version`);
-      const response = await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {
-        method: 'PUT',
-      });
-      const target = (await response.json()) as { webSocketDebuggerUrl?: unknown };
-      assert(
-        response.ok && typeof target.webSocketDebuggerUrl === 'string',
-        'Chrome page creation failed.',
-      );
-      const socket = new WebSocket(target.webSocketDebuggerUrl);
-      await new Promise<void>((resolve, reject) => {
-        socket.onopen = () => resolve();
-        socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
-      });
-      const session = new ChromeSession(process, socket);
-      await Promise.all(
-        ['Page.enable', 'Runtime.enable', 'Log.enable'].map((method) => session.sendAsync(method)),
-      );
-      return session;
-    } catch (error) {
-      process.kill();
-      await process.exited;
-      const [stderr, stdout] = await Promise.all([
-        new Response(process.stderr).text(),
-        new Response(process.stdout).text(),
-      ]);
-      throw new Error(
-        `Chrome DevTools session creation failed: ${String(error)}\nstdout: ${stdout}\nstderr: ${stderr}`,
-      );
-    }
-  }
-  async navigateAsync(url: string) {
-    await this.sendAsync('Page.navigate', { url });
   }
   async setViewportAsync(width: number, height: number) {
     await this.sendAsync('Emulation.setDeviceMetricsOverride', {
@@ -338,19 +255,12 @@ class ChromeSession {
     throw new Error(`Missing usable target ${selector}: ${JSON.stringify(last)}`);
   }
   async clickAsync(rect: Rect) {
-    await this.mouseAsync(rect.x + rect.width / 2, rect.y + rect.height / 2, 'mousePressed');
-    await this.mouseAsync(rect.x + rect.width / 2, rect.y + rect.height / 2, 'mouseReleased');
+    await this.clickAtAsync(rect.x + rect.width / 2, rect.y + rect.height / 2);
   }
   async dragAsync(rect: Rect, deltaX: number, deltaY: number) {
     const x = rect.x + rect.width / 2;
     const y = rect.y + rect.height / 2;
     await this.dragFromAsync(x, y, deltaX, deltaY);
-  }
-  async dragFromAsync(x: number, y: number, deltaX: number, deltaY: number) {
-    await this.mouseAsync(x, y, 'mousePressed');
-    await this.mouseAsync(x + deltaX / 2, y + deltaY / 2, 'mouseMoved');
-    await this.mouseAsync(x + deltaX, y + deltaY, 'mouseMoved');
-    await this.mouseAsync(x + deltaX, y + deltaY, 'mouseReleased');
   }
   async focusAsync(selector: string) {
     const focused = await this.evaluateAsync<boolean>(
@@ -529,88 +439,6 @@ class ChromeSession {
     }
     throw new Error(`Timed out waiting for FlowCanvas state: ${JSON.stringify(last)}`);
   }
-  close() {
-    this.socket.close();
-    this.process.kill();
-  }
-  private async mouseAsync(
-    x: number,
-    y: number,
-    type: 'mousePressed' | 'mouseMoved' | 'mouseReleased',
-  ) {
-    await this.sendAsync('Input.dispatchMouseEvent', {
-      button: type === 'mouseMoved' ? 'none' : 'left',
-      buttons: type === 'mouseReleased' ? 0 : 1,
-      clickCount: type === 'mouseMoved' ? 0 : 1,
-      type,
-      x,
-      y,
-    });
-  }
-  private async evaluateAsync<T>(expression: string): Promise<T> {
-    const result = await this.sendAsync('Runtime.evaluate', {
-      awaitPromise: true,
-      expression,
-      returnByValue: true,
-    });
-    assert(
-      isRecord(result) && isRecord(result.result) && 'value' in result.result,
-      `Chrome returned no value for ${expression}.`,
-    );
-    return result.result.value as T;
-  }
-  private handleMessage(data: unknown) {
-    const source =
-      typeof data === 'string'
-        ? data
-        : data instanceof ArrayBuffer
-          ? Buffer.from(data).toString()
-          : '';
-    if (!source) return;
-    const message = JSON.parse(source) as JsonRecord;
-    if (typeof message.id === 'number') {
-      const pending = this.pending.get(message.id);
-      if (!pending) return;
-      this.pending.delete(message.id);
-      if ('error' in message) pending.reject(new Error(JSON.stringify(message.error)));
-      else pending.resolve(message.result);
-      return;
-    }
-    const params = isRecord(message.params) ? message.params : {};
-    if (message.method === 'Runtime.exceptionThrown')
-      this.exceptions.push(JSON.stringify(params.exceptionDetails));
-    if (
-      message.method === 'Log.entryAdded' &&
-      isRecord(params.entry) &&
-      params.entry.level === 'error'
-    )
-      this.consoleErrors.push(String(params.entry.text ?? 'unknown Log error'));
-  }
-  private sendAsync(method: string, params?: JsonRecord): Promise<unknown> {
-    const id = this.nextId++;
-    const response = new Promise<unknown>((resolve, reject) =>
-      this.pending.set(id, { reject, resolve }),
-    );
-    this.socket.send(JSON.stringify(params ? { id, method, params } : { id, method }));
-    return response;
-  }
-}
-
-/*** Wait for Chrome's loopback debugging endpoint. */
-async function waitForAsync(url: string): Promise<void> {
-  const deadline = Date.now() + 30_000;
-  while (Date.now() < deadline) {
-    try {
-      if ((await fetch(url)).ok) return;
-    } catch {
-      /* Chrome is starting. */
-    }
-    await Bun.sleep(25);
-  }
-  throw new Error(`Timed out waiting for Chrome at ${url}.`);
-}
-function isRecord(value: unknown): value is JsonRecord {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 try {
   await testFlowCanvasChromiumAsync();

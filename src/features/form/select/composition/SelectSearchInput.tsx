@@ -15,19 +15,19 @@ export function SelectSearchInput<TValue extends string>({
       <SearchInput
         disabled={props.disabled}
         interactionPolicy={props.interactionPolicy}
-        onValueChange={onSearchChange}
         placeholder={props.searchPlaceholder ?? 'Search options'}
         readOnly={props.readOnly}
         size="m"
         testID={props.testID ? `${props.testID}-search` : undefined}
         value={searchValue}
+        onValueChange={onSearchChange}
       />
     </View>
   );
 }
 
 interface SelectSearchInputProps<TValue extends string> {
-  readonly onSearchChange: (value: string) => void;
   readonly props: SelectProps<TValue>;
   readonly searchValue: string;
+  readonly onSearchChange: (value: string) => void;
 }

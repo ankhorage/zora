@@ -1,5 +1,7 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+import { AUTH_FORM_STATE_PROPS } from './constants/formMeta';
+
 export const signInFormMeta = {
   name: 'SignInForm',
   category: 'pattern',
@@ -24,9 +26,9 @@ export const signInFormMeta = {
       label: 'Submit',
       eventType: 'signInForm.submit',
       payloadFields: [
-        { path: 'identifier', type: 'string', label: 'Identifier' },
-        { path: 'identifierKind', type: 'string', label: 'Identifier kind' },
-        { path: 'secret', type: 'string', label: 'Secret' },
+        { label: 'Identifier', path: 'identifier', type: 'string' },
+        { label: 'Identifier kind', path: 'identifierKind', type: 'string' },
+        { label: 'Secret', path: 'secret', type: 'string' },
       ],
     },
     forgotPassword: {
@@ -47,17 +49,15 @@ export const signInFormMeta = {
       label: 'Identifiers',
       default: ['email'],
     },
-    identifierLabel: { type: 'string', category: 'Content', label: 'Identifier label' },
-    secretLabel: { type: 'string', category: 'Content', label: 'Secret label' },
+    identifierLabel: { category: 'Content', label: 'Identifier label', type: 'string' },
+    secretLabel: { category: 'Content', label: 'Secret label', type: 'string' },
     forgotPasswordLabel: {
-      type: 'string',
       category: 'Content',
       label: 'Forgot-password label',
+      type: 'string',
     },
-    signUpLabel: { type: 'string', category: 'Content', label: 'Sign-up label' },
-    submitLabel: { type: 'string', category: 'Content', label: 'Submit label' },
-    error: { type: 'string', category: 'State', label: 'Error' },
-    loading: { type: 'boolean', category: 'State', label: 'Loading', default: false },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
+    signUpLabel: { category: 'Content', label: 'Sign-up label', type: 'string' },
+    submitLabel: { category: 'Content', label: 'Submit label', type: 'string' },
+    ...AUTH_FORM_STATE_PROPS,
   },
 } as const satisfies ZoraComponentMeta;

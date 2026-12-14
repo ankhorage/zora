@@ -7,54 +7,54 @@ import type {
   ViewStyle,
 } from 'react-native';
 
-export type CarouselTransition = 'fade' | 'slide' | 'none';
+export type CarouselTransition = 'fade' | 'none' | 'slide';
 
 /** One presentation frame: an image, arbitrary React content, or both. */
 export interface CarouselSlide {
   key: string;
-  source?: string | ImageSourcePropType;
   alt?: string;
   content?: ReactNode;
+  source?: ImageSourcePropType | string;
 }
 
 /** Configurable cross-platform carousel; the consumer owns slide content. */
 export interface CarouselProps {
   slides: readonly CarouselSlide[];
-  /** Controlled index. If omitted, Carousel manages its own position. */
-  index?: number;
-  defaultIndex?: number;
-  onIndexChange?: (index: number) => void;
+  activeIndicatorColor?: string;
+  animateOnMount?: boolean;
   autoPlay?: boolean;
-  paused?: boolean;
-  loop?: boolean;
-  intervalMs?: number;
-  transition?: CarouselTransition;
+  controlBackgroundColor?: string;
+  controlColor?: string;
+  controlsStyle?: StyleProp<ViewStyle>;
+  defaultIndex?: number;
   enterDurationMs?: number;
   exitDurationMs?: number;
+  imageStyle?: StyleProp<ImageStyle>;
+  inactiveIndicatorColor?: string;
+  /** Controlled index. If omitted, Carousel manages its own position. */
+  index?: number;
+  indicatorsStyle?: StyleProp<ViewStyle>;
   initialScale?: number;
-  animateOnMount?: boolean;
+  intervalMs?: number;
+  loop?: boolean;
+  nextLabel?: string;
+  paused?: boolean;
+  previousLabel?: string;
+  progressHeight?: number;
+  progressIndicatorColor?: string;
+  progressIndicatorStyle?: StyleProp<ViewStyle>;
+  progressTrackColor?: string;
+  progressTrackStyle?: StyleProp<ViewStyle>;
   /** Overrides the host OS preference when explicitly supplied. */
   reducedMotion?: boolean;
-  showProgress?: boolean;
-  progressHeight?: number;
-  progressTrackColor?: string;
-  progressIndicatorColor?: string;
-  progressTrackStyle?: StyleProp<ViewStyle>;
-  progressIndicatorStyle?: StyleProp<ViewStyle>;
+  resizeMode?: ImageResizeMode;
   showArrows?: boolean;
   showIndicators?: boolean;
-  previousLabel?: string;
-  nextLabel?: string;
-  controlColor?: string;
-  controlBackgroundColor?: string;
-  controlsStyle?: StyleProp<ViewStyle>;
-  activeIndicatorColor?: string;
-  inactiveIndicatorColor?: string;
-  indicatorsStyle?: StyleProp<ViewStyle>;
-  resizeMode?: ImageResizeMode;
-  imageStyle?: StyleProp<ImageStyle>;
+  showProgress?: boolean;
   style?: StyleProp<ViewStyle>;
+  testID?: string;
+  transition?: CarouselTransition;
+  onIndexChange?: (index: number) => void;
   /** Enables Next/Image or another consumer-specific image optimization. */
   renderImage?: (slide: CarouselSlide, index: number) => ReactNode;
-  testID?: string;
 }

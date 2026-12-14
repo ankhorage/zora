@@ -9,7 +9,7 @@ export function resolveRadioOptionColors(
     color = 'primary',
     invalid,
     disabled,
-  }: Pick<RadioGroupProps<string>, 'color' | 'invalid' | 'disabled'>,
+  }: Pick<RadioGroupProps<string>, 'color' | 'disabled' | 'invalid'>,
 ) {
   const roles = new Map<string, RoleSemantics>([
     ['primary', theme.semantics.action.primary],

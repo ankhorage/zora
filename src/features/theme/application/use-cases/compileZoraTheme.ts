@@ -1,8 +1,3 @@
-import { generateThemeModeColors, selectColorSwatchStep } from '@ankhorage/color-theory';
-import type { ThemeConfig } from '@ankhorage/contracts';
-import { createTheme } from '@ankhorage/surface/theme';
-import { isDeepEqual } from '@ankhorage/utility/object';
-
 import type {
   ZoraComputedTheme,
   ZoraComputedThemeMode,
@@ -13,6 +8,11 @@ import type {
   ZoraThemeSelectionResult,
   ZoraThemeSelectionTarget,
 } from '#zora/types/themeNode';
+
+import { generateThemeModeColors, selectColorSwatchStep } from '@ankhorage/color-theory';
+import type { ThemeConfig } from '@ankhorage/contracts';
+import { createTheme } from '@ankhorage/surface/theme';
+import { isDeepEqual } from '@ankhorage/utility/object';
 
 const CONTRACTS_OWNER = '@ankhorage/contracts';
 const COLOR_THEORY_OWNER = '@ankhorage/color-theory';

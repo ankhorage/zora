@@ -1,5 +1,6 @@
-import { applySelectionIntent, type SelectionIntent } from '@ankhorage/utility/selection';
 import React from 'react';
+
+import { applySelectionIntent, type SelectionIntent } from '@ankhorage/utility/selection';
 
 import type {
   SelectionMode,
@@ -13,7 +14,7 @@ const MISSING_CONTEXT_MESSAGE =
 
 type SelectionContextValue = UseSelectionResult;
 
-const SelectionContext = React.createContext<SelectionContextValue | null>(null);
+const SelectionContext = React.createContext<null | SelectionContextValue>(null);
 
 /*** Resolve the effective selection mode. */
 function resolveMode(mode: SelectionMode | undefined): SelectionMode {

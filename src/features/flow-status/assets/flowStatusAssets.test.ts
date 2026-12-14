@@ -3,16 +3,16 @@ import { expect, test } from 'bun:test';
 const ASSET_DIRECTORY = new URL('./', import.meta.url);
 
 interface FlowStatusAsset {
+  readonly colorRole: string;
   readonly id: string;
   readonly source: string;
-  readonly colorRole: string;
 }
 
 interface FlowStatusAssetManifest {
-  readonly scope: string;
   readonly assets: readonly FlowStatusAsset[];
-  readonly proposals: { readonly included: boolean };
   readonly notes: readonly string[];
+  readonly proposals: { readonly included: boolean };
+  readonly scope: string;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

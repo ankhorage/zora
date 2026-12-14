@@ -12,6 +12,7 @@ import {
   resolveIdentifierRules,
   resolveIdentifierType,
 } from '../../utils/authForm';
+
 import { AuthForm } from './AuthForm';
 
 type SignInFieldName = 'identifier' | 'secret';
@@ -75,28 +76,28 @@ function SignInFormInner({
           <View direction="row" gap="s" wrap="wrap">
             {onForgotPassword ? (
               <Button
+                color="neutral"
                 disabled={disabled || loading}
+                interactionPolicy={interactionPolicy}
+                size="s"
                 variant="ghost"
                 onPress={() => {
                   void onForgotPassword();
                 }}
-                size="s"
-                color="neutral"
-                interactionPolicy={interactionPolicy}
               >
                 {forgotPasswordLabel}
               </Button>
             ) : null}
             {onSignUp ? (
               <Button
+                color="neutral"
                 disabled={disabled || loading}
+                interactionPolicy={interactionPolicy}
+                size="s"
                 variant="ghost"
                 onPress={() => {
                   void onSignUp();
                 }}
-                size="s"
-                color="neutral"
-                interactionPolicy={interactionPolicy}
               >
                 {signUpLabel}
               </Button>
@@ -109,11 +110,11 @@ function SignInFormInner({
       fields={fields}
       interactionPolicy={interactionPolicy}
       loading={loading}
-      onChange={setValues}
-      onSubmit={handleSubmit}
       submitLabel={submitLabel}
       testID={testID}
       values={values}
+      onChange={setValues}
+      onSubmit={handleSubmit}
     />
   );
 }

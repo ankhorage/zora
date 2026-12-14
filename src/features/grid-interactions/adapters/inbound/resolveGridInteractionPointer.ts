@@ -30,10 +30,10 @@ export function resolveGridInteractionPointer(
 
 interface GridInteractionNativePointerEvent {
   readonly nativeEvent: {
-    readonly altKey?: boolean;
-    readonly ctrlKey?: boolean;
     readonly locationX: number;
     readonly locationY: number;
+    readonly altKey?: boolean;
+    readonly ctrlKey?: boolean;
     readonly metaKey?: boolean;
     readonly pageX?: number;
     readonly pageY?: number;

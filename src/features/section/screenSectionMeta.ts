@@ -9,22 +9,22 @@ export const screenSectionMeta = {
   blueprint: {
     label: 'Screen section',
     defaultProps: {
-      title: 'Section',
       description: 'Section description.',
+      title: 'Section',
     },
   },
   props: {
     title: {
-      type: 'string',
       category: 'Content',
-      label: 'Title',
       default: 'Section',
+      label: 'Title',
+      type: 'string',
     },
     description: {
-      type: 'string',
       category: 'Content',
-      label: 'Description',
       default: 'Section description.',
+      label: 'Description',
+      type: 'string',
     },
   },
 } as const satisfies ZoraComponentMeta;

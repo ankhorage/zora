@@ -6,7 +6,7 @@ import type { UploadPickerInput } from '../../application/ports/outbound/UploadP
 /*** Picks one document through Expo DocumentPicker and maps it to the ZORA upload contract. */
 export async function pickDocumentOrFileAsync(
   input: UploadPickerInput,
-): Promise<UploadAsset | null> {
+): Promise<null | UploadAsset> {
   const result = await DocumentPicker.getDocumentAsync({
     copyToCacheDirectory: true,
     multiple: false,

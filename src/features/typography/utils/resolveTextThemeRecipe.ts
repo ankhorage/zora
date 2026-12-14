@@ -1,6 +1,7 @@
 import type { ThemeRecipeOverrideValue } from '@ankhorage/contracts';
 
 import type { TextVariant } from '../../../types/text';
+
 import { resolveTypographyThemeRecipeFields } from './resolveTypographyThemeRecipeFields';
 
 export function resolveTextThemeRecipe(fields: Readonly<Record<string, ThemeRecipeOverrideValue>>) {

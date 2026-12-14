@@ -7,15 +7,15 @@ import type {
 } from '../../../types/theme-recipe';
 
 interface ZoraThemeRecipeRuntimeTheme {
-  readonly config: ThemeConfig;
   readonly colors: object;
-  readonly spacing: object;
+  readonly config: ThemeConfig;
   readonly radii: object;
   readonly shadows: object;
+  readonly spacing: object;
   readonly typography: {
+    readonly headings: object;
     readonly sizes: object;
     readonly weights: object;
-    readonly headings: object;
   };
 }
 

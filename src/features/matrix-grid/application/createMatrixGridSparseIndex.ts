@@ -93,7 +93,7 @@ export type MatrixGridSparseIndex = Readonly<{
   entries: readonly MatrixGridSparseIndexEntry[];
   entriesByColumn: ReadonlyMap<number, readonly MatrixGridSparseIndexEntry[]>;
   entriesByRow: ReadonlyMap<number, readonly MatrixGridSparseIndexEntry[]>;
-  firstId: string | null;
+  firstId: null | string;
   positionById: ReadonlyMap<string, MatrixGridSparseIndexEntry>;
 }>;
 

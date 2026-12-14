@@ -2,6 +2,7 @@ import React from 'react';
 import { Animated } from 'react-native';
 
 import type { GameEntityEasing } from '../../../types/gamePresentation';
+
 import { resolveGameEntityEasing } from './resolveGameEntityEasing';
 
 /*** Animate one bound numeric GameEntity presentation value toward its latest session-driven target. */

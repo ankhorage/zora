@@ -29,13 +29,13 @@ function RatingInner({
   const iconSize = resolveIconSize(size);
 
   return (
-    <View direction="row" align="center" gap="xxs" testID={testID} wrap="nowrap">
+    <View align="center" direction="row" gap="xxs" testID={testID} wrap="nowrap">
       {segments.map((segment, index) => {
         const name =
           segment === 'full' ? 'star' : segment === 'half' ? 'star-half' : 'star-outline';
         const segmentColor = segment === 'empty' ? theme.semantics.content.muted : role.base;
         return (
-          <Icon key={`${index}-${segment}`} color={segmentColor} name={name} size={iconSize} />
+          <Icon color={segmentColor} key={`${index}-${segment}`} name={name} size={iconSize} />
         );
       })}
     </View>

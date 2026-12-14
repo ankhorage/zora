@@ -17,8 +17,8 @@ export function CalendarAgenda({
   readonly days: readonly CalendarAgendaDay[];
   readonly density: CalendarProps['density'];
   readonly interactionPolicy: CalendarProps['interactionPolicy'];
-  readonly onEventActivate: (eventId: string) => void;
   readonly testID: string | undefined;
+  readonly onEventActivate: (eventId: string) => void;
 }) {
   const rootTestId = testID === undefined ? undefined : `${testID}-agenda`;
   return (
@@ -29,18 +29,18 @@ export function CalendarAgenda({
         </Text>
       ) : (
         days.map((day) => (
-          <View key={day.id} gap="xxs">
+          <View gap="xxs" key={day.id}>
             <Text accessibilityRole="header" variant="label" weight="semiBold">
               {day.label}
             </Text>
             {day.items.map((item) => (
               <Button
-                key={item.id}
                 interactionPolicy={interactionPolicy}
-                onPress={() => onEventActivate(item.id)}
+                key={item.id}
                 size="s"
                 testID={testID === undefined ? undefined : `${testID}-event-${day.id}-${item.id}`}
                 variant="outline"
+                onPress={() => onEventActivate(item.id)}
               >
                 {item.timeLabel === undefined ? item.title : `${item.timeLabel} ${item.title}`}
               </Button>

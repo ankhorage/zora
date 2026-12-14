@@ -7,8 +7,8 @@ type EndReachedEvent = Readonly<{ distanceFromEnd: number }>;
 type NativeListProps = Readonly<{
   readonly children?: React.ReactNode;
   readonly maxToRenderPerBatch?: number;
-  readonly onEndReached?: (event: EndReachedEvent) => void;
   readonly onEndReachedThreshold?: number;
+  readonly onEndReached?: (event: EndReachedEvent) => void;
   readonly [key: string]: unknown;
 }>;
 
@@ -51,9 +51,9 @@ test.each([
     props: flatListProps,
     render: (properties: {
       readonly interactionPolicy?: 'passive';
-      readonly onEndReached?: (event: EndReachedEvent) => void;
       readonly maxToRenderPerBatch?: number;
       readonly onEndReachedThreshold?: number;
+      readonly onEndReached?: (event: EndReachedEvent) => void;
     }) => <FlatList {...properties} />,
   },
   {
@@ -61,9 +61,9 @@ test.each([
     props: sectionListProps,
     render: (properties: {
       readonly interactionPolicy?: 'passive';
-      readonly onEndReached?: (event: EndReachedEvent) => void;
       readonly maxToRenderPerBatch?: number;
       readonly onEndReachedThreshold?: number;
+      readonly onEndReached?: (event: EndReachedEvent) => void;
     }) => <SectionList sections={[]} {...properties} />,
   },
 ])(

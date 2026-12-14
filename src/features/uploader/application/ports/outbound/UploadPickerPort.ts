@@ -6,5 +6,5 @@ export interface UploadPickerInput {
 }
 
 export interface UploadPickerPort {
-  pickAsync: (input: UploadPickerInput) => Promise<UploadAsset | null>;
+  pickAsync: (input: UploadPickerInput) => Promise<null | UploadAsset>;
 }

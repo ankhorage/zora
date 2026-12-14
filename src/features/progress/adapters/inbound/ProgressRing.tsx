@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View as ReactNativeView } from 'react-native';
+import { View as ReactNativeView, StyleSheet } from 'react-native';
 
 import { type ProgressRingProps, resolveProgressRole } from '../../../../types/progress';
 import { View } from '../../../layout/public';
@@ -37,6 +37,7 @@ function ProgressRingInner({
 
   return (
     <ReactNativeView
+      accessible
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="progressbar"
       accessibilityValue={{
@@ -45,7 +46,6 @@ function ProgressRingInner({
         now: accessibilityValue,
         text: valueText,
       }}
-      accessible
       style={{ height: geometry.diameter, width: geometry.diameter }}
       testID={testID}
     >

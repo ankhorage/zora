@@ -2,29 +2,32 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { isRecord } from '@ankhorage/utility/object';
+
 import { assert } from './utils/assert';
+import { assertChromeDiagnostics } from './utils/assertChromeDiagnostics';
+import { buildBrowserFixtureAsync } from './utils/buildBrowserFixture';
+import {
+  allocateChromeDebugPortAsync,
+  ChromeDevToolsProtocol,
+  createChromeDevToolsProtocolAsync,
+} from './utils/chromeDevToolsProtocol';
+import { resolveChromeCommand } from './utils/resolveChromeCommand';
 
 type JsonRecord = Record<string, unknown>;
 
 const repositoryRoot = resolve(import.meta.dir, '..');
 const temporaryRoot = mkdtempSync(join(tmpdir(), 'zora-graph-view-chromium-'));
-const chromiumCommand =
-  process.env.CHROME_BIN ??
-  (process.platform === 'darwin'
-    ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    : 'google-chrome');
+const chromiumCommand = resolveChromeCommand();
 
 /*** Execute real-browser stable-topology acceptance at representative repository counts. */
 async function testGraphViewChromiumAsync() {
   const bundlePath = join(temporaryRoot, 'graph-view-acceptance.js');
-  const build = await Bun.build({
-    entrypoints: [join(repositoryRoot, 'test-fixtures/graphViewChromiumAcceptance.tsx')],
-    format: 'esm',
-    naming: 'graph-view-acceptance.js',
-    outdir: temporaryRoot,
-    target: 'browser',
-  });
-  assert(build.success, build.logs.map(({ message }) => message).join('\n'));
+  await buildBrowserFixtureAsync(
+    join(repositoryRoot, 'test-fixtures/graphViewChromiumAcceptance.tsx'),
+    temporaryRoot,
+    'graph-view-acceptance.js',
+  );
   const server = Bun.serve({
     fetch(request) {
       const path = new URL(request.url).pathname;
@@ -36,7 +39,7 @@ async function testGraphViewChromiumAsync() {
     },
     port: 0,
   });
-  const browser = await ChromeSession.createAsync(await dynamicPortAsync());
+  const browser = await ChromeSession.createAsync(await allocateChromeDebugPortAsync());
   try {
     await browser.navigateAsync(`http://127.0.0.1:${server.port}`);
     const initialInteraction = await browser.waitForStableInteractionStateAsync();
@@ -255,14 +258,7 @@ async function testGraphViewChromiumAsync() {
         `Longer label did not restart ELK at ${repositoryCount}.`,
       );
     }
-    assert(
-      browser.exceptions.length === 0,
-      `Chromium exceptions: ${browser.exceptions.join('\n')}`,
-    );
-    assert(
-      browser.consoleErrors.length === 0,
-      `Chromium console errors: ${browser.consoleErrors.join('\n')}`,
-    );
+    assertChromeDiagnostics(browser);
     console.log(
       `Chromium GraphView acceptance passed: src double-press once; layout sorts ${beforeInteractionSorts}; measurement and viewport unchanged; narrow ELK fit and 0→1→5 plus 5/20/87 topology suites passed.`,
     );
@@ -285,20 +281,6 @@ function isSourcePress(event: { readonly id: string; readonly type: string }) {
 /*** Distinguish the required public dependency press from unrelated graph events. */
 function isDependencyPress(event: { readonly id: string; readonly type: string }) {
   return event.id === 'dependency' && event.type === 'press';
-}
-
-/*** Allocate a loopback port without making a fixed-port test assumption. */
-async function dynamicPortAsync(): Promise<number> {
-  const server = Bun.serve({ fetch: () => new Response(''), port: 0 });
-  const port = server.port;
-  server.stop();
-  assert(port !== undefined, 'Bun did not allocate a TCP port.');
-  return port;
-}
-
-/*** Narrow the browser fixture's serializable public GraphView state. */
-function isRecord(value: unknown): value is JsonRecord {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /*** Require the stable public rendered-node measurement used for native input coordinates. */
@@ -414,67 +396,21 @@ function isStableInteractionState(
 }
 
 /*** Drive an isolated Chrome page through its public DevTools Protocol endpoint. */
-class ChromeSession {
-  readonly consoleErrors: string[] = [];
-  readonly exceptions: string[] = [];
-  private nextId = 1;
-  private readonly pending = new Map<
-    number,
-    { reject(error: Error): void; resolve(value: unknown): void }
-  >();
-
-  private constructor(
-    private readonly process: ReturnType<typeof Bun.spawn>,
-    private readonly socket: WebSocket,
-  ) {
-    socket.onmessage = (event) => this.handleMessage(event.data);
+class ChromeSession extends ChromeDevToolsProtocol {
+  private constructor(process: ReturnType<typeof Bun.spawn>, socket: WebSocket) {
+    super(process, socket);
   }
 
   static async createAsync(debugPort: number): Promise<ChromeSession> {
-    const profile = join(temporaryRoot, `chrome-${debugPort}`);
-    const process = Bun.spawn(
-      [
-        chromiumCommand,
-        '--headless=new',
-        '--no-first-run',
-        '--no-default-browser-check',
-        '--remote-debugging-address=127.0.0.1',
-        `--remote-debugging-port=${debugPort}`,
-        `--user-data-dir=${profile}`,
-        '--window-size=1280,960',
-        'about:blank',
-      ],
-      { stderr: 'pipe', stdout: 'pipe' },
+    return createChromeDevToolsProtocolAsync(
+      {
+        additionalArguments: ['--window-size=1280,960'],
+        chromeCommand: chromiumCommand,
+        debugPort,
+        userDataDirectory: join(temporaryRoot, `chrome-${debugPort}`),
+      },
+      (process, socket) => new ChromeSession(process, socket),
     );
-    try {
-      await waitForAsync(`http://127.0.0.1:${debugPort}/json/version`);
-      const response = await fetch(`http://127.0.0.1:${debugPort}/json/new?about:blank`, {
-        method: 'PUT',
-      });
-      assert(response.ok, `Chrome page creation returned HTTP ${response.status}.`);
-      const target = (await response.json()) as { readonly webSocketDebuggerUrl?: unknown };
-      assert(
-        typeof target.webSocketDebuggerUrl === 'string',
-        'Chrome page creation returned no debugger URL.',
-      );
-      const socket = new WebSocket(target.webSocketDebuggerUrl);
-      await new Promise<void>((resolve, reject) => {
-        socket.onopen = () => resolve();
-        socket.onerror = () => reject(new Error('Chrome DevTools socket failed to open.'));
-      });
-      const session = new ChromeSession(process, socket);
-      await Promise.all(
-        ['Page.enable', 'Runtime.enable', 'Log.enable'].map((method) => session.sendAsync(method)),
-      );
-      return session;
-    } catch (error) {
-      process.kill();
-      throw error;
-    }
-  }
-
-  async navigateAsync(url: string): Promise<void> {
-    await this.sendAsync('Page.navigate', { url });
   }
 
   async clickAsync(
@@ -630,11 +566,6 @@ class ChromeSession {
     await this.evaluateAsync(`window.graphAcceptance?.growLabel(${repositoryCount}) ?? false`);
   }
 
-  close(): void {
-    this.socket.close();
-    this.process.kill();
-  }
-
   private async nextAnimationFrameAsync(): Promise<void> {
     await this.evaluateAsync(
       'new Promise((resolve) => requestAnimationFrame(() => resolve(true)))',
@@ -648,70 +579,6 @@ class ChromeSession {
     assert(state !== null, 'GraphView native-input acceptance fixture is unavailable.');
     return state;
   }
-
-  private async evaluateAsync<T>(expression: string): Promise<T> {
-    const result = await this.sendAsync('Runtime.evaluate', {
-      awaitPromise: true,
-      expression,
-      returnByValue: true,
-    });
-    assert(
-      isRecord(result) && isRecord(result.result) && 'value' in result.result,
-      `Chrome returned no value for ${expression}.`,
-    );
-    return result.result.value as T;
-  }
-
-  private handleMessage(data: unknown): void {
-    const source =
-      typeof data === 'string'
-        ? data
-        : data instanceof ArrayBuffer
-          ? Buffer.from(data).toString()
-          : '';
-    if (!source) return;
-    const message = JSON.parse(source) as JsonRecord;
-    if (typeof message.id === 'number') {
-      const pending = this.pending.get(message.id);
-      if (!pending) return;
-      this.pending.delete(message.id);
-      if ('error' in message) pending.reject(new Error(JSON.stringify(message.error)));
-      else pending.resolve(message.result);
-      return;
-    }
-    const params = isRecord(message.params) ? message.params : {};
-    if (message.method === 'Runtime.exceptionThrown')
-      this.exceptions.push(JSON.stringify(params.exceptionDetails));
-    if (
-      message.method === 'Log.entryAdded' &&
-      isRecord(params.entry) &&
-      params.entry.level === 'error'
-    )
-      this.consoleErrors.push(String(params.entry.text ?? 'unknown Log error'));
-  }
-
-  private sendAsync(method: string, params?: JsonRecord): Promise<unknown> {
-    const id = this.nextId++;
-    const response = new Promise<unknown>((resolve, reject) =>
-      this.pending.set(id, { reject, resolve }),
-    );
-    this.socket.send(JSON.stringify(params ? { id, method, params } : { id, method }));
-    return response;
-  }
-}
-
-/*** Wait only for a concrete Chrome readiness condition, with a bounded diagnostic timeout. */
-async function waitForAsync(url: string): Promise<void> {
-  const deadline = Date.now() + 30_000;
-  while (Date.now() < deadline) {
-    try {
-      if ((await fetch(url)).ok) return;
-    } catch {
-      // Chrome is still starting its loopback debugging endpoint.
-    }
-    await Bun.sleep(25);
-  }
-  throw new Error(`Timed out waiting for Chrome at ${url}.`);
 }
 
 try {

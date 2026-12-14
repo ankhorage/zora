@@ -3,7 +3,7 @@ import type React from 'react';
 import type { ZoraBaseProps } from './base';
 import type { ButtonProps, ZoraButtonLabel } from './button';
 
-export type CameraPermissionStatus = 'unknown' | 'requesting' | 'granted' | 'denied';
+export type CameraPermissionStatus = 'denied' | 'granted' | 'requesting' | 'unknown';
 
 export interface BarcodeScanResult {
   value: string;
@@ -11,36 +11,36 @@ export interface BarcodeScanResult {
 }
 
 export interface ScanOverlayProps extends ZoraBaseProps {
-  title?: React.ReactNode;
-  description?: React.ReactNode;
   cornerLabel?: React.ReactNode;
+  description?: React.ReactNode;
+  title?: React.ReactNode;
 }
 
 export interface CameraPermissionViewProps extends ZoraBaseProps {
   status: Exclude<CameraPermissionStatus, 'granted'>;
-  title?: React.ReactNode;
-  description?: React.ReactNode;
-  requestLabel?: ZoraButtonLabel;
   deniedLabel?: ZoraButtonLabel;
-  manualEntryLabel?: ZoraButtonLabel;
-  onRequestPermission?: () => void | Promise<void>;
-  onManualEntry?: () => void | Promise<void>;
-  requestButtonProps?: Omit<ButtonProps, 'children' | 'onPress'>;
+  description?: React.ReactNode;
   manualEntryButtonProps?: Omit<ButtonProps, 'children' | 'onPress'>;
+  manualEntryLabel?: ZoraButtonLabel;
+  requestButtonProps?: Omit<ButtonProps, 'children' | 'onPress'>;
+  requestLabel?: ZoraButtonLabel;
+  title?: React.ReactNode;
+  onManualEntry?: () => Promise<void> | void;
+  onRequestPermission?: () => Promise<void> | void;
 }
 
 export interface BarcodeScannerViewProps extends ZoraBaseProps {
   permissionStatus: CameraPermissionStatus;
   camera?: React.ReactNode;
   children?: React.ReactNode;
-  title?: React.ReactNode;
-  description?: React.ReactNode;
-  overlayTitle?: React.ReactNode;
-  overlayDescription?: React.ReactNode;
   cornerLabel?: React.ReactNode;
-  requestPermissionLabel?: ZoraButtonLabel;
   deniedPermissionLabel?: ZoraButtonLabel;
+  description?: React.ReactNode;
   manualEntryLabel?: ZoraButtonLabel;
-  onRequestPermission?: () => void | Promise<void>;
-  onManualEntry?: () => void | Promise<void>;
+  overlayDescription?: React.ReactNode;
+  overlayTitle?: React.ReactNode;
+  requestPermissionLabel?: ZoraButtonLabel;
+  title?: React.ReactNode;
+  onManualEntry?: () => Promise<void> | void;
+  onRequestPermission?: () => Promise<void> | void;
 }

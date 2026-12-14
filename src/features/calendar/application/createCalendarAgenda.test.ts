@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { TemporalEvent } from '../../../types/temporal';
+
 import { createCalendarAgenda } from './createCalendarAgenda';
 
 const MAY = new Date(2026, 4, 15);
@@ -78,7 +79,7 @@ describe('createCalendarAgenda', () => {
     const event = {
       id: 'd',
       title: 'd',
-      range: { allDay: true, start: '2026-05-04', duration: 'P3D' },
+      range: { allDay: true, duration: 'P3D', start: '2026-05-04' },
     } as TemporalEvent;
 
     expect(agenda([event]).map((day) => day.id)).toEqual([
@@ -135,7 +136,7 @@ describe('createCalendarAgenda', () => {
     const event = {
       id: 'dur',
       title: 'dur',
-      range: { allDay: false, start: '2026-05-10T23:00:00Z', duration: 'PT2H', timeZone: 'UTC' },
+      range: { allDay: false, duration: 'PT2H', start: '2026-05-10T23:00:00Z', timeZone: 'UTC' },
     } as TemporalEvent;
 
     expect(agenda([event]).map((day) => day.id)).toEqual(['2026-05-10', '2026-05-11']);
@@ -147,8 +148,8 @@ describe('createCalendarAgenda', () => {
       title: 'seconds',
       range: {
         allDay: false,
-        start: '2026-05-10T23:59:30Z',
         duration: 'PT30S',
+        start: '2026-05-10T23:59:30Z',
         timeZone: 'UTC',
       },
     } as TemporalEvent;

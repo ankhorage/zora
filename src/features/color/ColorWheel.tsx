@@ -1,9 +1,11 @@
-import { generateHarmonyRoleColors, type HexColor } from '@ankhorage/color-theory';
 import React from 'react';
 import { Circle, Defs, Line, Path, Polygon, RadialGradient, Stop, Svg } from 'react-native-svg';
 
+import { generateHarmonyRoleColors, type HexColor } from '@ankhorage/color-theory';
+
 import type { ColorWheelProps } from '../../types/color';
 import { withZoraThemeScope } from '../theme/adapters/inbound/withZoraThemeScope';
+
 import { ColorWheelKeyboardProxy } from './ColorWheelKeyboardProxy';
 import { ColorWheelPointerProxy } from './ColorWheelPointerProxy';
 import { resolveColorHue } from './utils/resolveColorHue';
@@ -70,9 +72,9 @@ function ColorWheelInner({
       <ColorWheelPointerProxy
         disabled={interactionPolicy === 'passive'}
         height={VIEWBOX}
-        onChange={changeAt}
         renderedSize={size}
         width={VIEWBOX}
+        onChange={changeAt}
       >
         <Svg
           accessibilityLabel="Color wheel"
@@ -117,9 +119,9 @@ function ColorWheelInner({
                 cy={point.y}
                 fill={point.color}
                 key={`${point.x}-${point.y}`}
+                r={26}
                 stroke="white"
                 strokeWidth={6}
-                r={26}
               />
             ))}
           <Circle

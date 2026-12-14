@@ -1,5 +1,6 @@
-import { formatBytes } from '@ankhorage/utility/number';
 import React from 'react';
+
+import { formatBytes } from '@ankhorage/utility/number';
 
 import type { UploadAsset, UploaderProps, UploadType } from '../../../../types/upload';
 import { Button } from '../../../button/public';
@@ -55,7 +56,7 @@ function UploaderInner({
   const [internalRemoving, setRemoving] = React.useState(false);
   const uploading = internalUploading || uploadState === 'uploading';
   const removing = internalRemoving || uploadState === 'removing';
-  const [progress, setProgress] = React.useState<number | null>(null);
+  const [progress, setProgress] = React.useState<null | number>(null);
   const [previewOpen, setPreviewOpen] = React.useState(false);
   const [explorerOpen, setExplorerOpen] = React.useState(false);
   const mountedRef = React.useRef<boolean | null>(null);
@@ -63,7 +64,7 @@ function UploaderInner({
   const actionsDisabled = disabled || readOnly;
   const effectiveError = errorText ?? internalError;
   const notifyValue = React.useCallback(
-    (next: UploadAsset | null) => {
+    (next: null | UploadAsset) => {
       onChange?.(next);
       onValueChange?.(next);
     },
@@ -81,7 +82,7 @@ function UploaderInner({
   const isMounted = React.useCallback(() => mountedRef.current === true, []);
 
   const setProgressSafe = React.useCallback(
-    (next: number | null) => {
+    (next: null | number) => {
       if (!isMounted()) {
         return;
       }
@@ -92,7 +93,7 @@ function UploaderInner({
   );
 
   const acceptPicked = React.useCallback(
-    async (picked: UploadAsset | null) => {
+    async (picked: null | UploadAsset) => {
       if (!picked || !isMounted() || passive || actionsDisabled || uploading || removing) return;
       setInternalError(undefined);
       const validationError = validateUploadAsset({
@@ -224,7 +225,7 @@ function UploaderInner({
         testID={testID}
       >
         <View gap="m">
-          <UploadPresentation asset={value} aspectRatio={aspectRatio} type={type} />
+          <UploadPresentation aspectRatio={aspectRatio} asset={value} type={type} />
 
           {resolvedAccept || maxSizeBytes ? (
             <View gap="xs">
@@ -295,9 +296,9 @@ function UploaderInner({
       {explorerItems !== undefined ? (
         <Modal onRequestClose={() => setExplorerOpen(false)} visible={explorerOpen}>
           <Explorer
-            items={explorerItems}
             height={360}
             interactionPolicy={interactionPolicy}
+            items={explorerItems}
             onActivate={({ id }) => {
               const chosen = explorerItems.find((item) => item.id === id)?.uploadAsset;
               setExplorerOpen(false);
@@ -338,8 +339,8 @@ function UploadPresentation({
   aspectRatio,
   type,
 }: {
-  asset: UploadAsset | null;
   aspectRatio: number;
+  asset: null | UploadAsset;
   type: UploadType;
 }) {
   if (type === 'image') {
@@ -383,7 +384,7 @@ function resolveUploadAccept(type: UploadType, accept: string | undefined): stri
 }
 
 /*** Resolves an upload asset URL when it can be rendered directly. */
-function resolveRenderableAssetUrl(asset: UploadAsset | null): string | null {
+function resolveRenderableAssetUrl(asset: null | UploadAsset): null | string {
   if (!asset) {
     return null;
   }
@@ -414,7 +415,7 @@ function resolveUploadIcon(
 }
 
 /*** Clamps progress callbacks into the normalized 0..1 range. */
-function clampProgress(value: number | null): number | null {
+function clampProgress(value: null | number): null | number {
   if (value === null || !Number.isFinite(value)) {
     return null;
   }

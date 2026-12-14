@@ -24,7 +24,7 @@ export const gameOverlayMeta = {
   ],
   blueprint: {
     label: 'Game overlay',
-    defaultProps: { placement: 'fill', blocking: false, padding: 0 },
+    defaultProps: { blocking: false, padding: 0, placement: 'fill' },
   },
   props: {
     placement: {

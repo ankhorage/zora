@@ -1,6 +1,6 @@
 import type { ListItemVariant } from '../../../types/list';
 
-export type ListSeparatorKind = 'none' | 'divider' | 'spacer';
+export type ListSeparatorKind = 'divider' | 'none' | 'spacer';
 
 /*** Resolves the separator preceding an item for the active list presentation. */
 export function resolveListSeparator(variant: ListItemVariant, index: number): ListSeparatorKind {

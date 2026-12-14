@@ -1,6 +1,7 @@
+import type React from 'react';
+
 import type { ThemeConfig } from '@ankhorage/contracts';
 import type { ToastProviderProps as SurfaceToastProviderProps } from '@ankhorage/surface';
-import type React from 'react';
 
 import type { ZoraTheme, ZoraThemeMode } from './theme';
 
@@ -8,16 +9,16 @@ export type ZoraToastCapability = boolean | Omit<SurfaceToastProviderProps, 'chi
 
 export interface ZoraProviderProps {
   children: React.ReactNode;
-  theme?: ZoraTheme;
-  themeConfig?: ThemeConfig;
+  bottomSheet?: boolean;
   initialMode?: ZoraThemeMode;
   mode?: ZoraThemeMode;
+  theme?: ZoraTheme;
+  themeConfig?: ThemeConfig;
   toast?: ZoraToastCapability;
-  bottomSheet?: boolean;
 }
 
 export interface ZoraRuntimeCapabilitiesProps {
   children: React.ReactNode;
-  toast?: ZoraToastCapability;
   bottomSheet?: boolean;
+  toast?: ZoraToastCapability;
 }

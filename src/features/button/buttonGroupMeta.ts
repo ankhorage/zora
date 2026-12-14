@@ -9,8 +9,8 @@ export const buttonGroupMeta = {
     label: 'Button group',
     defaultProps: {
       align: 'end',
-      orientation: 'horizontal',
       gap: 's',
+      orientation: 'horizontal',
     },
   },
   props: {
@@ -36,10 +36,10 @@ export const buttonGroupMeta = {
       default: 's',
     },
     reverse: {
-      type: 'boolean',
       category: 'Layout',
-      label: 'Reverse order',
       default: false,
+      label: 'Reverse order',
+      type: 'boolean',
     },
   },
 } as const satisfies ZoraComponentMeta;

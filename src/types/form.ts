@@ -1,15 +1,16 @@
-import type { FieldProps as SurfaceFieldProps } from '@ankhorage/surface';
 import type React from 'react';
+
+import type { FieldProps as SurfaceFieldProps } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraButtonLabel } from './button';
 import type { TextInputProps } from './text-input';
 
 export type ValidationRule =
-  | { kind: 'required'; message?: string }
   | { kind: 'email'; message?: string }
   | { kind: 'minLength'; value: number; message?: string }
-  | { kind: 'pattern'; value: string; message?: string };
+  | { kind: 'pattern'; value: string; message?: string }
+  | { kind: 'required'; message?: string };
 export type FormFieldValue = string;
 export type FormValues<TName extends string = string> = Record<TName, FormFieldValue>;
 export type FormErrors<TName extends string = string> = Partial<Record<TName, React.ReactNode>>;
@@ -17,32 +18,32 @@ export type FormValidationErrors<TName extends string = string> = Partial<Record
 export type FormFieldInputType = 'email' | 'number' | 'otp' | 'password' | 'tel' | 'text' | 'url';
 
 export interface FormFieldConfig<TName extends string = string> {
-  name: TName;
   label: React.ReactNode;
-  description?: React.ReactNode;
-  helperText?: React.ReactNode;
-  type?: FormFieldInputType;
-  placeholder?: string;
-  rules?: readonly ValidationRule[];
+  name: TName;
   autoCapitalize?: TextInputProps['autoCapitalize'];
   autoComplete?: TextInputProps['autoComplete'];
+  description?: React.ReactNode;
+  disabled?: boolean;
+  helperText?: React.ReactNode;
   keyboardType?: TextInputProps['keyboardType'];
   maxLength?: TextInputProps['maxLength'];
+  placeholder?: string;
   readOnly?: boolean;
   required?: boolean;
+  rules?: readonly ValidationRule[];
   secureTextEntry?: boolean;
-  textContentType?: TextInputProps['textContentType'];
-  disabled?: boolean;
   testID?: string;
+  textContentType?: TextInputProps['textContentType'];
+  type?: FormFieldInputType;
 }
 
 export interface FormProps extends ZoraBaseProps {
-  children?: React.ReactNode;
-  onSubmit?: () => void | Promise<void>;
-  loading?: boolean;
-  disabled?: boolean;
-  submitLabel?: ZoraButtonLabel;
   actions?: React.ReactNode;
+  children?: React.ReactNode;
+  disabled?: boolean;
+  loading?: boolean;
+  submitLabel?: ZoraButtonLabel;
+  onSubmit?: () => Promise<void> | void;
 }
 
 export interface FieldProps
@@ -58,11 +59,11 @@ export interface FieldProps
 }
 
 export interface FormActionsProps extends ZoraBaseProps {
-  submitLabel?: ZoraButtonLabel;
-  loading?: boolean;
-  disabled?: boolean;
-  onSubmit?: () => void;
   children?: React.ReactNode;
+  disabled?: boolean;
+  loading?: boolean;
+  submitLabel?: ZoraButtonLabel;
+  onSubmit?: () => void;
 }
 export interface FormErrorProps extends ZoraBaseProps {
   error?: React.ReactNode;
@@ -73,19 +74,19 @@ export interface FormValidationResult<TName extends string = string> {
 }
 export interface UseFormControllerOptions<TName extends string = string> {
   fields: readonly FormFieldConfig<TName>[];
-  initialValues?: Partial<FormValues<TName>>;
-  values?: FormValues<TName>;
   errors?: FormErrors<TName>;
-  onChange?: (values: FormValues<TName>) => void;
-  onSubmit?: (values: FormValues<TName>) => void | Promise<void>;
+  initialValues?: Partial<FormValues<TName>>;
   validateOnChange?: boolean;
+  values?: FormValues<TName>;
+  onChange?: (values: FormValues<TName>) => void;
+  onSubmit?: (values: FormValues<TName>) => Promise<void> | void;
 }
 export interface UseFormControllerResult<TName extends string = string> {
-  values: FormValues<TName>;
   errors: FormErrors<TName>;
-  setValues: (values: FormValues<TName>) => void;
-  setFieldValue: (name: TName, value: FormFieldValue) => void;
-  validate: () => FormValidationResult<TName>;
+  values: FormValues<TName>;
   handleSubmit: () => Promise<void>;
   reset: () => void;
+  setFieldValue: (name: TName, value: FormFieldValue) => void;
+  setValues: (values: FormValues<TName>) => void;
+  validate: () => FormValidationResult<TName>;
 }

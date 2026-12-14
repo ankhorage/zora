@@ -10,6 +10,7 @@ import {
   IMMEDIATE_SCROLL_WINDOW_MS,
   SCROLL_POSITION_TOLERANCE,
 } from '../constants/scroll';
+
 import { resolveScrollEventSource } from './resolveScrollEventSource';
 
 const AXES: readonly GridScrollAxis[] = ['x', 'y'];

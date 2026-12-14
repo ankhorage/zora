@@ -1,6 +1,7 @@
-import type { ButtonIconSpec } from '@ankhorage/surface';
 import type React from 'react';
 import type { ImageSourcePropType } from 'react-native';
+
+import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { AvatarShape, AvatarSize } from './avatar';
 import type { ZoraBaseProps } from './base';
@@ -8,65 +9,65 @@ import type { ZoraCardTone } from './card';
 import type { ZoraColor } from './theme';
 
 export interface PostAuthorAvatar {
-  source?: ImageSourcePropType;
-  name?: string;
+  color?: ZoraColor;
   initials?: string;
   label?: string;
-  size?: AvatarSize;
+  name?: string;
   shape?: AvatarShape;
-  color?: ZoraColor;
+  size?: AvatarSize;
+  source?: ImageSourcePropType;
 }
 
 export interface PostAuthor {
   name: React.ReactNode;
-  subtitle?: React.ReactNode;
   avatar?: PostAuthorAvatar;
+  subtitle?: React.ReactNode;
 }
 
 interface PostCardSourceMedia {
-  source: ImageSourcePropType;
   label: string;
+  source: ImageSourcePropType;
   aspectRatio?: number;
   children?: never;
 }
 
 interface PostCardCustomMedia {
   children: React.ReactNode;
-  label?: string;
   aspectRatio?: number;
+  label?: string;
   source?: never;
 }
 
-export type PostCardMedia = PostCardSourceMedia | PostCardCustomMedia;
+export type PostCardMedia = PostCardCustomMedia | PostCardSourceMedia;
 
 export interface PostAction {
   id: string;
   label: string;
-  icon?: ButtonIconSpec;
   count?: React.ReactNode;
-  selected?: boolean;
   disabled?: boolean;
+  icon?: ButtonIconSpec;
+  selected?: boolean;
   onPress?: () => void;
 }
 
 export interface PostCommentPreview {
   id: string;
-  author?: PostAuthor;
   text: React.ReactNode;
-  meta?: React.ReactNode;
   action?: React.ReactNode;
+  author?: PostAuthor;
+  meta?: React.ReactNode;
 }
 
 export interface PostCardProps extends ZoraBaseProps {
   author: PostAuthor;
-  text?: React.ReactNode;
-  children?: React.ReactNode;
-  media?: PostCardMedia | readonly PostCardMedia[];
   actions?: readonly PostAction[];
+  children?: React.ReactNode;
   comments?: readonly PostCommentPreview[];
-  headerAction?: React.ReactNode;
-  footer?: React.ReactNode;
-  tone?: ZoraCardTone;
   compact?: boolean;
+  footer?: React.ReactNode;
+  headerAction?: React.ReactNode;
+  media?: PostCardMedia | readonly PostCardMedia[];
+  text?: React.ReactNode;
+  tone?: ZoraCardTone;
   onPress?: () => void;
 }

@@ -1,5 +1,6 @@
-import type { SelectionIntent } from '@ankhorage/utility/selection';
 import React from 'react';
+
+import type { SelectionIntent } from '@ankhorage/utility/selection';
 
 import type {
   GraphViewElementEventType,
@@ -13,13 +14,13 @@ import { resolveSelectionEventIntent } from '../../../../selection/application/r
 interface GraphNodeOverlayProps {
   readonly nodes: readonly GraphViewNode[];
   readonly renderedNodes: readonly GraphViewRenderedNode[];
-  readonly renderNode: (context: GraphViewNodeRenderContext) => React.ReactNode;
   readonly onNodeEvent: (
     id: string,
     type: GraphViewElementEventType,
     selectionIntent?: SelectionIntent,
   ) => void;
   readonly onNodeSize: (id: string, size: GraphViewSize) => void;
+  readonly renderNode: (context: GraphViewNodeRenderContext) => React.ReactNode;
 }
 
 /*** Render optional React node content above Cytoscape at its authoritative rendered positions. */
@@ -59,10 +60,10 @@ export function GraphNodeOverlay(props: GraphNodeOverlayProps) {
 
 interface MeasuredGraphNodeProps {
   readonly node: GraphViewNode;
-  readonly renderedNode: GraphViewRenderedNode;
-  readonly renderNode: GraphNodeOverlayProps['renderNode'];
   readonly onNodeEvent: GraphNodeOverlayProps['onNodeEvent'];
   readonly onNodeSize: GraphNodeOverlayProps['onNodeSize'];
+  readonly renderedNode: GraphViewRenderedNode;
+  readonly renderNode: GraphNodeOverlayProps['renderNode'];
 }
 
 /*** Measure one rich node at model scale and translate its DOM interactions into graph events. */
@@ -95,12 +96,12 @@ function MeasuredGraphNode(props: MeasuredGraphNodeProps) {
         transform: `translate(-50%, -50%) scale(${renderedNode.zoom})`,
         transformOrigin: 'center',
       }}
-      onPointerUp={(event) =>
-        props.onNodeEvent(node.id, 'press', resolveSelectionEventIntent(event, 'pointer'))
-      }
       onDoubleClick={() => props.onNodeEvent(node.id, 'double-press')}
       onMouseEnter={() => props.onNodeEvent(node.id, 'pointer-enter')}
       onMouseLeave={() => props.onNodeEvent(node.id, 'pointer-leave')}
+      onPointerUp={(event) =>
+        props.onNodeEvent(node.id, 'press', resolveSelectionEventIntent(event, 'pointer'))
+      }
     >
       {props.renderNode({
         hovered: renderedNode.hovered,
@@ -131,7 +132,7 @@ function reportElementSize(
 }
 
 /*** Read ResizeObserver without requiring the DOM lib in the package TypeScript target. */
-function readResizeObserverConstructor(): ResizeObserverConstructorLike | null {
+function readResizeObserverConstructor(): null | ResizeObserverConstructorLike {
   const observer = (
     globalThis as unknown as {
       ResizeObserver?: ResizeObserverConstructorLike;

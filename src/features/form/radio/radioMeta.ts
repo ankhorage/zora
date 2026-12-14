@@ -1,10 +1,11 @@
 import type { ZoraComponentMeta } from '../../../types/authoring';
 import { ZORA_COLORS } from '../../theme/colorModel';
+import { createOptionItemSchema } from '../utils/createOptionItemSchema';
 
 const themeAuthoring = {
+  allowInstanceOverride: true,
   authority: 'theme',
   scope: 'component',
-  allowInstanceOverride: true,
 } as const;
 
 export const radioMeta = {
@@ -12,11 +13,11 @@ export const radioMeta = {
   category: 'component',
   directManifestNode: true,
   allowedChildren: [],
-  blueprint: { label: 'Radio', defaultProps: { label: 'Option', checked: false } },
+  blueprint: { label: 'Radio', defaultProps: { checked: false, label: 'Option' } },
   props: {
-    label: { type: 'string', category: 'Content', label: 'Label' },
-    checked: { type: 'boolean', category: 'State', label: 'Checked', default: false },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
+    label: { category: 'Content', label: 'Label', type: 'string' },
+    checked: { category: 'State', default: false, label: 'Checked', type: 'boolean' },
+    disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
   },
 } as const satisfies ZoraComponentMeta;
 
@@ -32,9 +33,9 @@ export const radioGroupMeta = {
     defaultProps: {
       defaultValue: 'option-b',
       options: [
-        { value: 'option-a', label: 'First option', description: 'Supporting detail' },
-        { value: 'option-b', label: 'Second option', description: 'Supporting detail' },
-        { value: 'option-c', label: 'Third option', description: 'Supporting detail' },
+        { description: 'Supporting detail', label: 'First option', value: 'option-a' },
+        { description: 'Supporting detail', label: 'Second option', value: 'option-b' },
+        { description: 'Supporting detail', label: 'Third option', value: 'option-c' },
       ],
       orientation: 'vertical',
       presentation: 'card',
@@ -66,7 +67,7 @@ export const radioGroupMeta = {
         description: 'Runs when the selected radio value changes.',
         payload: {
           eventType: 'radioGroup.valueChange',
-          fields: [{ path: 'value', type: 'string', label: 'Value' }],
+          fields: [{ label: 'Value', path: 'value', type: 'string' }],
         },
       },
     },
@@ -76,7 +77,7 @@ export const radioGroupMeta = {
       label: 'Value change',
       eventType: 'radioGroup.valueChange',
       description: 'Emitted when the selected radio value changes.',
-      payloadFields: [{ path: 'value', type: 'string', label: 'Value' }],
+      payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
     },
   },
   props: {
@@ -96,45 +97,20 @@ export const radioGroupMeta = {
       type: 'array',
       category: 'Content',
       label: 'Options',
-      itemSchema: [
-        {
-          key: 'value',
-          schema: {
-            type: 'string',
-            category: 'Content',
-            label: 'Value',
-          },
-        },
-        {
-          key: 'label',
-          schema: {
-            type: 'string',
-            category: 'Content',
-            label: 'Label',
-          },
-        },
+      itemSchema: createOptionItemSchema([
         {
           key: 'description',
           schema: {
-            type: 'string',
             category: 'Content',
             label: 'Description',
+            type: 'string',
           },
         },
         {
           key: 'iconSource',
           schema: { type: 'media', category: 'Content', label: 'Icon', mediaKinds: ['image'] },
         },
-        {
-          key: 'disabled',
-          schema: {
-            type: 'boolean',
-            category: 'State',
-            label: 'Disabled',
-            default: false,
-          },
-        },
-      ],
+      ]),
       authoring: { authority: 'instance' },
     },
     orientation: {

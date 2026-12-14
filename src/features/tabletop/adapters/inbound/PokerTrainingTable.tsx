@@ -3,6 +3,7 @@ import React from 'react';
 import type { PokerTrainingTableProps } from '../../../../types/tabletop';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { createPokerTrainingTableState } from '../../utils/createPokerTrainingTableState';
+
 import { TabletopTable } from './TabletopTable';
 
 /*** Maps a serializable training task to presentation without running poker or training policy. */

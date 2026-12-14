@@ -4,7 +4,7 @@ import type { UploadAsset } from '../../../../types/upload';
 import type { UploadPickerInput } from '../../application/ports/outbound/UploadPickerPort';
 
 /*** Picks one image or video through Expo ImagePicker and maps it to the ZORA upload contract. */
-export async function pickImageOrVideoAsync(input: UploadPickerInput): Promise<UploadAsset | null> {
+export async function pickImageOrVideoAsync(input: UploadPickerInput): Promise<null | UploadAsset> {
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: input.type === 'video' ? ['videos'] : ['images'],
   });

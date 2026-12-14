@@ -10,8 +10,8 @@ export function resolveButtonRecipe({
   size = 'l',
 }: {
   color?: ZoraColor;
-  variant?: ZoraButtonVariant;
   size?: ZoraControlSize;
-}): Pick<SurfaceButtonProps, 'size' | 'color' | 'variant'> {
+  variant?: ZoraButtonVariant;
+}): Pick<SurfaceButtonProps, 'color' | 'size' | 'variant'> {
   return { size, color, variant };
 }

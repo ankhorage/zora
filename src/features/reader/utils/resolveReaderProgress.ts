@@ -3,9 +3,9 @@ export function resolveReaderProgress({
   page,
   pageCount,
 }: {
-  progress?: number;
   page?: number;
   pageCount?: number;
+  progress?: number;
 }): number {
   if (progress !== undefined && Number.isFinite(progress)) {
     return Math.min(1, Math.max(0, progress));

@@ -21,7 +21,7 @@ test('keeps Coderadar-sized self-loop control points outside wide nodes without 
     style: [
       {
         selector: 'node',
-        style: { width: 'data(width)', height: 49, shape: 'bottom-round-rectangle' },
+        style: { height: 49, shape: 'bottom-round-rectangle', width: 'data(width)' },
       },
       { selector: 'edge', style: { 'curve-style': 'bezier' } },
     ],
@@ -73,9 +73,9 @@ test('preserves larger configured loops and leaves ordinary edges unchanged', ()
       {
         selector: 'edge',
         style: {
-          'curve-style': 'unbundled-bezier',
-          'control-point-step-size': 200,
           'control-point-distances': 220,
+          'control-point-step-size': 200,
+          'curve-style': 'unbundled-bezier',
         },
       },
     ],

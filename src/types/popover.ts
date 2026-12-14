@@ -17,5 +17,5 @@ interface PopoverBaseProps extends Omit<SurfacePopoverProps, 'anchor'>, ZoraBase
 export type PopoverProps = PopoverBaseProps &
   (
     | { anchor: SurfacePopoverProps['anchor']; triggerLabel?: string }
-    | { anchor?: undefined; triggerLabel: string }
+    | { triggerLabel: string; anchor?: undefined }
   );

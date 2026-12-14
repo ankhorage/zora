@@ -23,6 +23,10 @@ export function ColorWheelPointerProxy({
 
   return (
     <div
+      style={{ touchAction: 'none' }}
+      onPointerCancel={() => {
+        dragging.current = false;
+      }}
       onPointerDown={(event) => {
         if (disabled) return;
         dragging.current = true;
@@ -38,10 +42,6 @@ export function ColorWheelPointerProxy({
         if (!disabled && dragging.current) changeAt(event);
         dragging.current = false;
       }}
-      onPointerCancel={() => {
-        dragging.current = false;
-      }}
-      style={{ touchAction: 'none' }}
     >
       {children}
     </div>

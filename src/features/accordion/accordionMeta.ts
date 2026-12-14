@@ -8,7 +8,7 @@ export const accordionMeta = {
   allowedChildren: ['AccordionItem'],
   blueprint: {
     label: 'Accordion',
-    defaultProps: { type: 'single', collapsible: true },
+    defaultProps: { collapsible: true, type: 'single' },
   },
   props: {
     type: {
@@ -19,16 +19,16 @@ export const accordionMeta = {
       default: 'single',
     },
     collapsible: {
-      type: 'boolean',
       category: 'Behavior',
-      label: 'Collapsible',
       default: true,
+      label: 'Collapsible',
+      type: 'boolean',
     },
     disabled: {
-      type: 'boolean',
       category: 'State',
-      label: 'Disabled',
       default: false,
+      label: 'Disabled',
+      type: 'boolean',
     },
   },
 } as const satisfies ZoraComponentMeta;

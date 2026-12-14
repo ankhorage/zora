@@ -71,10 +71,6 @@ function OpeningBookInner({
                 accessibilityRole="button"
                 disabled={onMovePress === undefined || interactionPolicy === 'passive'}
                 key={moveKey(move)}
-                onPress={() => {
-                  if (interactionPolicy === 'passive') return;
-                  onMovePress?.(move);
-                }}
                 style={[
                   styles.move,
                   {
@@ -83,6 +79,10 @@ function OpeningBookInner({
                   },
                 ]}
                 testID={testID ? `${testID}-move-${move.san}` : undefined}
+                onPress={() => {
+                  if (interactionPolicy === 'passive') return;
+                  onMovePress?.(move);
+                }}
               >
                 <View style={styles.moveMain}>
                   <Text style={[styles.san, { color: colors.primaryText }]}>{move.san}</Text>

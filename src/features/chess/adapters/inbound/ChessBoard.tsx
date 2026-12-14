@@ -84,7 +84,6 @@ function ChessBoardInner({
   return (
     <View
       accessibilityLabel="Chess board"
-      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
       style={[
         styles.board,
         {
@@ -94,6 +93,7 @@ function ChessBoardInner({
         },
       ]}
       testID={testID}
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       {width > 0 ? (
         <GridView
@@ -152,12 +152,12 @@ function renderChessBoardCell({
   readonly disabled: boolean;
   readonly lastMove: ChessMoveAttempt | null;
   readonly legalTargetSet: ReadonlySet<string>;
-  readonly onPress: (cell: ChessBoardCell) => void;
   readonly piece: ChessPieceState | undefined;
   readonly renderPiece: ChessBoardProps['renderPiece'];
   readonly selectedCell: ChessBoardCell | null;
   readonly showCoordinates: boolean;
   readonly testID: string | undefined;
+  readonly onPress: (cell: ChessBoardCell) => void;
 }) {
   const light = (cell.column + cell.row) % 2 === 1;
   const key = getCellKey(cell);
@@ -192,9 +192,9 @@ function renderChessBoardCell({
       accessibilityState={{ disabled }}
       disabled={disabled}
       key={key}
-      onPress={() => onPress(cell)}
       style={[styles.square, { backgroundColor, height: cellSize, width: cellSize }]}
       testID={testID === undefined ? undefined : `${testID}-cell-${coordinate}`}
+      onPress={() => onPress(cell)}
     >
       {showCoordinates ? (
         <Text
@@ -283,10 +283,10 @@ function renderResizeAction(
       accessibilityLabel={label}
       accessibilityRole="button"
       disabled={!enabled}
-      onPress={() => onDimensionsChange(dimensions)}
       testID={
         testID === undefined ? undefined : `${testID}-${label.toLowerCase().replace(' ', '-')}`
       }
+      onPress={() => onDimensionsChange(dimensions)}
     >
       <Text>{label}</Text>
     </Pressable>
@@ -295,8 +295,8 @@ function renderResizeAction(
 
 /*** Compares optional cell coordinates without attaching chess-rule meaning to them. */
 function cellsEqual(
-  left: ChessBoardCell | undefined | null,
-  right: ChessBoardCell | undefined | null,
+  left: ChessBoardCell | null | undefined,
+  right: ChessBoardCell | null | undefined,
 ): boolean {
   if (!left || !right) return false;
   return left.column === right.column && left.row === right.row;

@@ -3,6 +3,7 @@ import React from 'react';
 import type { FormProps } from '../../../../types/form';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import { FormActions } from './FormActions';
 
 function FormInner({
@@ -24,10 +25,10 @@ function FormInner({
         disabled={disabled}
         interactionPolicy={interactionPolicy}
         loading={loading}
+        submitLabel={submitLabel}
         onSubmit={() => {
           if (interactionPolicy !== 'passive') void onSubmit?.();
         }}
-        submitLabel={submitLabel}
       >
         {actions}
       </FormActions>

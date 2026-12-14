@@ -4,7 +4,7 @@ export function resolveZoraScopedThemeId({
   desiredThemeId,
   inheritedThemeId,
 }: {
-  desiredThemeId: ZoraThemeId | undefined;
+  desiredThemeId: undefined | ZoraThemeId;
   inheritedThemeId: ZoraThemeId;
 }): ZoraThemeId {
   if (desiredThemeId === undefined || desiredThemeId === inheritedThemeId) {

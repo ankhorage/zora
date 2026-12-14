@@ -3,10 +3,10 @@ const REFERENCE_WIDTH = 560;
 
 /*** Resolves one coherent ColorPicker geometry from the host's actual available bounds. */
 export function resolveColorPickerGeometry(input: {
+  readonly showTabs: boolean;
   readonly height?: number;
   readonly hostHeight?: number;
   readonly hostWidth?: number;
-  readonly showTabs: boolean;
   readonly width?: number;
 }) {
   const availableWidth = Math.min(

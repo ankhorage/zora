@@ -4,15 +4,15 @@ import { clampGamePercentage } from '../../utils/clampGamePercentage';
 
 interface GamePointerEventInput {
   readonly eventType: string;
-  readonly entityId?: string;
   readonly localX: number;
   readonly localY: number;
-  readonly measuredWidth: number;
   readonly measuredHeight: number;
+  readonly measuredWidth: number;
+  readonly zoneHeight: number;
+  readonly zoneWidth: number;
   readonly zoneX: number;
   readonly zoneY: number;
-  readonly zoneWidth: number;
-  readonly zoneHeight: number;
+  readonly entityId?: string;
 }
 
 /*** Normalize one measured pointer/touch position into a field-relative generic Game event. */

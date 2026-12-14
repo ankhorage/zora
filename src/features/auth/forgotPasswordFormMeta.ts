@@ -1,5 +1,7 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+import { AUTH_FORM_STATE_PROPS } from './constants/formMeta';
+
 export const forgotPasswordFormMeta = {
   name: 'ForgotPasswordForm',
   category: 'pattern',
@@ -22,8 +24,8 @@ export const forgotPasswordFormMeta = {
       label: 'Submit',
       eventType: 'forgotPasswordForm.submit',
       payloadFields: [
-        { path: 'identifier', type: 'string', label: 'Identifier' },
-        { path: 'identifierKind', type: 'string', label: 'Identifier kind' },
+        { label: 'Identifier', path: 'identifier', type: 'string' },
+        { label: 'Identifier kind', path: 'identifierKind', type: 'string' },
       ],
     },
     signIn: {
@@ -39,11 +41,9 @@ export const forgotPasswordFormMeta = {
       label: 'Identifiers',
       default: ['email'],
     },
-    identifierLabel: { type: 'string', category: 'Content', label: 'Identifier label' },
-    signInLabel: { type: 'string', category: 'Content', label: 'Sign-in label' },
-    submitLabel: { type: 'string', category: 'Content', label: 'Submit label' },
-    error: { type: 'string', category: 'State', label: 'Error' },
-    loading: { type: 'boolean', category: 'State', label: 'Loading', default: false },
-    disabled: { type: 'boolean', category: 'State', label: 'Disabled', default: false },
+    identifierLabel: { category: 'Content', label: 'Identifier label', type: 'string' },
+    signInLabel: { category: 'Content', label: 'Sign-in label', type: 'string' },
+    submitLabel: { category: 'Content', label: 'Submit label', type: 'string' },
+    ...AUTH_FORM_STATE_PROPS,
   },
 } as const satisfies ZoraComponentMeta;
