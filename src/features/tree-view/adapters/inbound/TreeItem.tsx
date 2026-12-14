@@ -11,6 +11,7 @@ import { View } from '../../../layout/public';
 import { ListItem } from '../../../list/public';
 import { resolveSelectionEventIntent } from '../../../selection/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+
 import type { TreeItemRowProps } from './treeItemRowProps';
 
 interface TreeItemProps<TId extends string = string>
