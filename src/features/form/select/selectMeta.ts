@@ -1,7 +1,7 @@
 import type { ZoraComponentMeta } from '../../../types/authoring';
+import { createOptionItemSchema } from '../utils/createOptionItemSchema';
 
 import { createSelectBindingMeta } from './createSelectBindingMeta';
-import { createOptionItemSchema } from '../utils/createOptionItemSchema';
 
 const selectBindingMeta = createSelectBindingMeta({
   valueChangeDescription: 'Runs when the selected option value changes.',

@@ -1,7 +1,7 @@
 import React from 'react';
 
-import type { MatrixGridSparseIndex } from '../../application/createMatrixGridSparseIndex';
 import { useRovingFocusState } from '../../../../utils/useRovingFocusState';
+import type { MatrixGridSparseIndex } from '../../application/createMatrixGridSparseIndex';
 import { getMatrixGridNextFocusId } from '../../application/getMatrixGridNextFocusId';
 
 /*** Keep one roving focus target and restore it after GridView virtualizes a sparse cell. */
@@ -33,25 +33,31 @@ export function useMatrixGridKeyboardFocus(
     if (pendingFocusRef.current !== null && !isNavigable(pendingFocusRef.current)) {
       pendingFocusRef.current = null;
     }
-  }, [isNavigable]);
+  }, [focusedRef, isNavigable, pendingFocusRef, setFocusedId]);
 
-  const onFocus = React.useCallback((id: string) => {
-    pendingFocusRef.current = null;
-    focusedRef.current = id;
-    setFocusedId(id);
-  }, []);
-
-  const registerCell = React.useCallback((id: string, node: FocusableCell | null) => {
-    if (node === null) {
-      cellRefs.current.delete(id);
-      return;
-    }
-    cellRefs.current.set(id, node);
-    if (pendingFocusRef.current === id) {
+  const onFocus = React.useCallback(
+    (id: string) => {
       pendingFocusRef.current = null;
-      node.focus();
-    }
-  }, []);
+      focusedRef.current = id;
+      setFocusedId(id);
+    },
+    [focusedRef, pendingFocusRef, setFocusedId],
+  );
+
+  const registerCell = React.useCallback(
+    (id: string, node: FocusableCell | null) => {
+      if (node === null) {
+        cellRefs.current.delete(id);
+        return;
+      }
+      cellRefs.current.set(id, node);
+      if (pendingFocusRef.current === id) {
+        pendingFocusRef.current = null;
+        node.focus();
+      }
+    },
+    [cellRefs, pendingFocusRef],
+  );
 
   const onKeyDown = React.useCallback(
     (id: string, key: string, shiftKey: boolean): boolean => {
@@ -74,7 +80,7 @@ export function useMatrixGridKeyboardFocus(
       }
       return true;
     },
-    [disabled, index, isNavigable, onNavigate],
+    [cellRefs, disabled, focusedRef, index, isNavigable, onNavigate, pendingFocusRef, setFocusedId],
   );
 
   return { focusedId, onFocus, onKeyDown, registerCell, tabStopId };

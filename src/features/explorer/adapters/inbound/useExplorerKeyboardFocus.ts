@@ -31,23 +31,29 @@ export function useExplorerKeyboardFocus(
       ? focusedId
       : (visibleEligibleIds[0] ?? ids.find((id) => !disabledIds.has(id)));
 
-  const onFocus = React.useCallback((id: string) => {
-    pendingFocusRef.current = null;
-    focusedRef.current = id;
-    setFocusedId(id);
-  }, []);
-
-  const registerTile = React.useCallback((id: string, node: FocusableTile | null) => {
-    if (node === null) {
-      tileRefs.current.delete(id);
-      return;
-    }
-    tileRefs.current.set(id, node);
-    if (pendingFocusRef.current === id) {
+  const onFocus = React.useCallback(
+    (id: string) => {
       pendingFocusRef.current = null;
-      node.focus();
-    }
-  }, []);
+      focusedRef.current = id;
+      setFocusedId(id);
+    },
+    [focusedRef, pendingFocusRef, setFocusedId],
+  );
+
+  const registerTile = React.useCallback(
+    (id: string, node: FocusableTile | null) => {
+      if (node === null) {
+        tileRefs.current.delete(id);
+        return;
+      }
+      tileRefs.current.set(id, node);
+      if (pendingFocusRef.current === id) {
+        pendingFocusRef.current = null;
+        node.focus();
+      }
+    },
+    [pendingFocusRef, tileRefs],
+  );
 
   const onKeyDown = React.useCallback(
     (id: string, key: string, shiftKey: boolean): boolean => {
@@ -70,7 +76,17 @@ export function useExplorerKeyboardFocus(
       }
       return true;
     },
-    [columns, disabled, disabledIds, ids, onNavigate],
+    [
+      columns,
+      disabled,
+      disabledIds,
+      focusedRef,
+      ids,
+      onNavigate,
+      pendingFocusRef,
+      setFocusedId,
+      tileRefs,
+    ],
   );
 
   return { focusedId, tabStopId, onFocus, onKeyDown, registerTile };
