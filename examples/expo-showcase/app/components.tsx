@@ -9,7 +9,7 @@ import {
   CheckboxGroup,
   Chip,
   ChipGroup,
-  Dialog,
+  Modal,
   Heading,
   IconButton,
   MediaCard,
@@ -54,7 +54,7 @@ export function ComponentsPage() {
   );
   const [chipFilter, setChipFilter] = React.useState<'all' | 'popular' | 'recent'>('all');
   const [channels, setChannels] = React.useState<('email' | 'push' | 'sms')[]>(['email']);
-  const [dialogOpen, setDialogOpen] = React.useState(false);
+  const [modalOpen, setModalOpen] = React.useState(false);
 
   return (
     <>
@@ -579,23 +579,25 @@ export function ComponentsPage() {
         <LayoutsShowcaseSection />
 
         <ScreenSection title="Overlays">
-          <SectionHeader title="Dialog" description="Use dialogs for focused decisions." />
+          <SectionHeader
+            title="Modal"
+            description="Compose modal content from ordinary ZORA elements."
+          />
           <ButtonGroup align="start">
-            <Button onPress={() => setDialogOpen(true)}>Open dialog</Button>
+            <Button onPress={() => setModalOpen(true)}>Open modal</Button>
           </ButtonGroup>
         </ScreenSection>
       </Screen>
 
-      <Dialog
-        visible={dialogOpen}
-        onDismiss={() => setDialogOpen(false)}
-        title="Dialog"
-        description="Product-level dialog composition backed by the Surface modal primitive."
-      >
-        <Card tone="subtle" title="Inner content">
-          <TextInput placeholder="Type something..." />
-        </Card>
-      </Dialog>
+      <Modal onRequestClose={() => setModalOpen(false)} visible={modalOpen}>
+        <View gap="m" p="l">
+          <Text weight="semiBold">Modal content</Text>
+          <Card tone="subtle" title="Inner content">
+            <TextInput placeholder="Type something..." />
+          </Card>
+          <Button onPress={() => setModalOpen(false)}>Close</Button>
+        </View>
+      </Modal>
     </>
   );
 }

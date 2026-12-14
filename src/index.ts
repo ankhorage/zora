@@ -51,7 +51,6 @@ export * from './features/content-rail/public';
 export * from './features/data-table/public';
 export * from './features/date-picker/public';
 export * from './features/description-list/public';
-export * from './features/dialog/public';
 export * from './features/empty-state/public';
 export * from './features/explorer/public';
 export * from './features/form/checkbox/public';
@@ -89,6 +88,7 @@ export type {
 export { MasterDetail } from './features/master-detail/public';
 export * from './features/matrix-grid/public';
 export * from './features/missing-element/public';
+export * from './features/modal/public';
 export * from './features/pagination/public';
 export * from './features/palette-item/public';
 export * from './features/popover-menu/public';

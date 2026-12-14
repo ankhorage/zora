@@ -254,12 +254,12 @@
       "import": "./dist/features/description-list/public.js",
       "default": "./dist/features/description-list/public.js"
     },
-    "./dialog": {
-      "react-native": "./src/features/dialog/public.ts",
-      "browser": "./src/features/dialog/public.ts",
-      "types": "./dist/features/dialog/public.d.ts",
-      "import": "./dist/features/dialog/public.js",
-      "default": "./dist/features/dialog/public.js"
+    "./modal": {
+      "react-native": "./src/features/modal/public.ts",
+      "browser": "./src/features/modal/public.ts",
+      "types": "./dist/features/modal/public.d.ts",
+      "import": "./dist/features/modal/public.js",
+      "default": "./dist/features/modal/public.js"
     },
     "./empty-state": {
       "react-native": "./src/features/empty-state/public.ts",
@@ -1338,26 +1338,6 @@
         }
       },
       {
-        "id": "dialog.dismiss",
-        "owner": "@ankhorage/zora",
-        "access": [
-          "emit"
-        ],
-        "binding": {
-          "kind": "event",
-          "bindableAs": [
-            "source"
-          ]
-        },
-        "label": "Dismiss",
-        "output": {
-          "schema": {
-            "type": "object",
-            "properties": {}
-          }
-        }
-      },
-      {
         "id": "explorer.activate",
         "owner": "@ankhorage/zora",
         "access": [
@@ -1699,6 +1679,91 @@
           ]
         },
         "label": "Press",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      {
+        "id": "modal.dismiss",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Dismiss",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      {
+        "id": "modal.orientationChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Orientation change",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "orientation": {
+                "type": "string",
+                "title": "Orientation"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "modal.requestClose",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Request close",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      {
+        "id": "modal.show",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Show",
         "output": {
           "schema": {
             "type": "object",
