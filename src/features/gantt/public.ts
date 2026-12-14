@@ -3,6 +3,7 @@ export type {
   GanttManifestProps,
   GanttProps,
   GanttScale,
+  GanttSelectedTaskIdsChangeEvent,
   GanttTask,
   GanttTaskMoveEvent,
   GanttTaskRange,

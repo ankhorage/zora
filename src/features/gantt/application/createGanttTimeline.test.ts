@@ -30,3 +30,20 @@ test('maps end and duration ranges to the shared day-scale time world', () => {
   expect(timeline.currentDateOffset).toBe(1);
   expect(timeline.nonWorkingOffsets).toContain(5);
 });
+
+test('keeps a sub-scale task duration exact while presentation supplies its own minimum bar size', () => {
+  const timeline = createGanttTimeline({
+    rows: [
+      {
+        task: {
+          id: 'short',
+          range: { end: '2026-12-01T02:00:00.000Z', start: '2026-12-01T00:00:00.000Z' },
+          title: 'Short task',
+        },
+      },
+    ],
+    scale: 'day',
+  });
+
+  expect(timeline.intervals[0]?.extent).toBeCloseTo(2 / 24);
+});

@@ -1,3 +1,5 @@
+import type { GridResizeHandle } from '@ankhorage/grid-view';
+
 import type { ZoraBaseProps } from './base';
 import type { TemporalDuration, TemporalInstant } from './temporal';
 
@@ -38,6 +40,11 @@ export interface GanttExpandedTaskIdsChangeEvent {
   readonly expandedTaskIds: readonly string[];
 }
 
+/** Serializable controlled task-selection proposal. */
+export interface GanttSelectedTaskIdsChangeEvent {
+  readonly selectedTaskIds: readonly string[];
+}
+
 /** Serializable direct-manifest Gantt configuration. */
 export interface GanttManifestProps {
   readonly tasks: readonly GanttTask[];
@@ -45,13 +52,17 @@ export interface GanttManifestProps {
   readonly expandedTaskIds?: readonly string[];
   readonly nonWorkingDays?: readonly GanttWeekday[];
   readonly scale?: GanttScale;
+  readonly selectedTaskIds?: readonly string[];
 }
 
 /** Code API for a controlled, editable hierarchical Gantt presentation. */
 export interface GanttProps extends ZoraBaseProps, GanttManifestProps {
   readonly defaultExpandedTaskIds?: readonly string[];
   readonly editable?: boolean;
+  /** Uses the shared GridInteractions resize edge when a task is selected. */
+  readonly resizeHandle?: GridResizeHandle;
   readonly onExpandedTaskIdsChange?: (event: GanttExpandedTaskIdsChangeEvent) => void;
+  readonly onSelectedTaskIdsChange?: (event: GanttSelectedTaskIdsChangeEvent) => void;
   readonly onTaskMove?: (event: GanttTaskMoveEvent) => void;
   readonly onTaskResize?: (event: GanttTaskResizeEvent) => void;
 }

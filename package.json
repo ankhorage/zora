@@ -338,6 +338,13 @@
       "import": "./dist/features/game/public.js",
       "default": "./dist/features/game/public.js"
     },
+    "./gantt": {
+      "react-native": "./src/features/gantt/public.ts",
+      "browser": "./src/features/gantt/public.ts",
+      "types": "./dist/features/gantt/public.d.ts",
+      "import": "./dist/features/gantt/public.js",
+      "default": "./dist/features/gantt/public.js"
+    },
     "./gradient": {
       "react-native": "./src/features/gradient/public.ts",
       "browser": "./src/features/gradient/public.ts",
@@ -1594,6 +1601,114 @@
               "payload": {
                 "type": "object",
                 "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "gantt.expandedTaskIdsChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Change expanded groups",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "expandedTaskIds": {
+                "type": "object",
+                "title": "Expanded task IDs"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "gantt.selectedTaskIdsChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Change selected tasks",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "selectedTaskIds": {
+                "type": "object",
+                "title": "Selected task IDs"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "gantt.taskMove",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Move task",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "Task ID"
+              },
+              "range": {
+                "type": "object",
+                "title": "Range"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "gantt.taskResize",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Resize task",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "Task ID"
+              },
+              "range": {
+                "type": "object",
+                "title": "Range"
               }
             }
           }

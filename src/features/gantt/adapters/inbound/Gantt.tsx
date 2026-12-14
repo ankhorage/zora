@@ -4,10 +4,7 @@ import { View as NativeView, useWindowDimensions } from 'react-native';
 import type { GridViewport } from '@ankhorage/grid-view';
 
 import type { GanttProps, GanttTask, GanttTaskRange } from '../../../../types/gantt';
-import type {
-  GridInteractionIntent,
-  GridInteractionItem,
-} from '../../../../types/grid-interactions';
+import type { GridInteractionIntent } from '../../../../types/grid-interactions';
 import type { GridWorldLayerContext } from '../../../../types/grid-view';
 import { Button } from '../../../button/public';
 import { GridInteractions } from '../../../grid-interactions/public';
@@ -16,6 +13,7 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
+import { createGanttInteractionItems } from '../../application/createGanttInteractionItems';
 import { createGanttRows } from '../../application/createGanttRows';
 import { createGanttTimeline } from '../../application/createGanttTimeline';
 
@@ -35,9 +33,12 @@ function GanttInner({
   interactionPolicy,
   nonWorkingDays,
   onExpandedTaskIdsChange,
+  onSelectedTaskIdsChange,
   onTaskMove,
   onTaskResize,
+  resizeHandle,
   scale = 'day',
+  selectedTaskIds = [],
   tasks,
   testID,
 }: GanttProps) {
@@ -63,21 +64,9 @@ function GanttInner({
     [rows],
   );
   const taskById = React.useMemo(() => new Map(tasks.map((task) => [task.id, task])), [tasks]);
-  const rowIndexByTaskId = React.useMemo(
-    () => new Map(rows.map(({ task }, index) => [task.id, index])),
-    [rows],
-  );
-  const interactionItems = React.useMemo<readonly GridInteractionItem[]>(
-    () =>
-      timeline.intervals.map((interval) => ({
-        height: ROW_HEIGHT,
-        id: interval.id,
-        readOnly: editable !== true || taskById.get(interval.id)?.editable === false,
-        width: interval.extent,
-        x: interval.start,
-        y: rowIndexByTaskId.get(interval.id) ?? 0,
-      })),
-    [editable, rowIndexByTaskId, taskById, timeline.intervals],
+  const interactionItems = React.useMemo(
+    () => createGanttInteractionItems({ editable, intervals: timeline.intervals, lanes, taskById }),
+    [editable, lanes, taskById, timeline.intervals],
   );
   const [viewport, setViewport] = React.useState<GridViewport>(() => ({
     height,
@@ -106,6 +95,10 @@ function GanttInner({
   );
   const handleIntent = React.useCallback(
     (intent: GridInteractionIntent) => {
+      if (intent.type === 'marquee') {
+        onSelectedTaskIdsChange?.({ selectedTaskIds: intent.itemIds });
+        return;
+      }
       if (intent.rects === undefined || (intent.type !== 'move' && intent.type !== 'resize'))
         return;
       intent.rects.forEach((rect) => {
@@ -116,32 +109,34 @@ function GanttInner({
         else onTaskResize?.({ range, taskId: task.id });
       });
     },
-    [onTaskMove, onTaskResize, taskById, timeline],
+    [onSelectedTaskIdsChange, onTaskMove, onTaskResize, taskById, timeline],
   );
   const renderWorldLayer = React.useCallback(
     (layer: GridWorldLayerContext) => (
       <GanttWorldLayer
         currentDateOffset={timeline.currentDateOffset}
+        interactionItems={interactionItems}
         intervals={timeline.intervals}
         layer={layer}
         nonWorkingOffsets={timeline.nonWorkingOffsets}
-        rowIndexByTaskId={rowIndexByTaskId}
         taskById={taskById}
       />
     ),
-    [rowIndexByTaskId, taskById, timeline],
+    [interactionItems, taskById, timeline],
   );
 
   return (
     <GridInteractions
       interactionPolicy={editable ? interactionPolicy : 'passive'}
       items={interactionItems}
-      selectedIds={[]}
+      resizeHandle={resizeHandle}
+      selectedIds={selectedTaskIds}
       testID={testID === undefined ? undefined : `${testID}-interactions`}
       viewport={viewport}
       onIntent={handleIntent}
     >
       <TimeGrid
+        interactiveLaneLabels
         contentWidth={timeline.contentWidth}
         height={height}
         intervals={timeline.intervals}
@@ -182,9 +177,13 @@ function GanttInner({
           );
         }}
         renderWorldLayer={renderWorldLayer}
+        selectedIntervalIds={selectedTaskIds}
         testID={testID}
         viewportControls="hidden"
         width={width}
+        onIntervalPress={(interval) =>
+          onSelectedTaskIdsChange?.({ selectedTaskIds: [interval.id] })
+        }
         onViewportChange={handleViewportChange}
       />
     </GridInteractions>
@@ -211,7 +210,7 @@ function GanttTaskBar({ task }: { readonly task: GanttTask }) {
       borderColor={theme.semantics.action.primary.base}
       borderWidth={1}
       radius="s"
-      style={{ flex: 1, overflow: 'hidden' }}
+      style={{ flex: 1, minWidth: 8, overflow: 'hidden' }}
     >
       <View
         bg={theme.semantics.action.primary.base}
@@ -230,10 +229,15 @@ function GanttWorldLayer({
   intervals,
   layer,
   nonWorkingOffsets,
-  rowIndexByTaskId,
+  interactionItems,
   taskById,
 }: {
   readonly currentDateOffset: number | undefined;
+  readonly interactionItems: readonly {
+    readonly height: number;
+    readonly id: string;
+    readonly y: number;
+  }[];
   readonly intervals: readonly {
     readonly extent: number;
     readonly id: string;
@@ -241,9 +245,9 @@ function GanttWorldLayer({
   }[];
   readonly layer: GridWorldLayerContext;
   readonly nonWorkingOffsets: readonly number[];
-  readonly rowIndexByTaskId: ReadonlyMap<string, number>;
   readonly taskById: ReadonlyMap<string, GanttTask>;
 }) {
+  const { theme } = useZoraTheme();
   const intervalByTaskId = new Map(intervals.map((interval) => [interval.id, interval]));
   return (
     <>
@@ -252,7 +256,7 @@ function GanttWorldLayer({
           key={`non-working-${offset}`}
           pointerEvents="none"
           style={{
-            backgroundColor: 'rgba(0, 0, 0, 0.05)',
+            backgroundColor: theme.semantics.neutral.surface,
             height: layer.height,
             left: layer.origin.x + offset * layer.pixelsPerUnitX,
             position: 'absolute',
@@ -265,7 +269,7 @@ function GanttWorldLayer({
         <NativeView
           pointerEvents="none"
           style={{
-            backgroundColor: '#d92d20',
+            backgroundColor: theme.semantics.action.danger.base,
             height: layer.height,
             left: layer.origin.x + currentDateOffset * layer.pixelsPerUnitX,
             position: 'absolute',
@@ -275,7 +279,7 @@ function GanttWorldLayer({
         />
       )}
       {intervals.flatMap((interval) =>
-        createDependencyLines(interval, intervalByTaskId, rowIndexByTaskId, taskById, layer),
+        createDependencyLines(interval, intervalByTaskId, interactionItems, taskById, layer, theme),
       )}
     </>
   );
@@ -288,27 +292,28 @@ function createDependencyLines(
     string,
     { readonly extent: number; readonly id: string; readonly start: number }
   >,
-  rowIndexByTaskId: ReadonlyMap<string, number>,
+  interactionItems: readonly { readonly height: number; readonly id: string; readonly y: number }[],
   taskById: ReadonlyMap<string, GanttTask>,
   layer: GridWorldLayerContext,
+  theme: ReturnType<typeof useZoraTheme>['theme'],
 ): readonly React.ReactNode[] {
   const task = taskById.get(interval.id);
-  const targetRow = rowIndexByTaskId.get(interval.id);
-  if (task === undefined || targetRow === undefined) return [];
+  const targetPlacement = interactionItems.find((item) => item.id === interval.id);
+  if (task === undefined || targetPlacement === undefined) return [];
   return (task.dependencyIds ?? []).flatMap((dependencyId) => {
     const dependency = intervalByTaskId.get(dependencyId);
-    const sourceRow = rowIndexByTaskId.get(dependencyId);
-    if (dependency === undefined || sourceRow === undefined) return [];
+    const sourcePlacement = interactionItems.find((item) => item.id === dependencyId);
+    if (dependency === undefined || sourcePlacement === undefined) return [];
     const sourceX = layer.origin.x + (dependency.start + dependency.extent) * layer.pixelsPerUnitX;
     const targetX = layer.origin.x + interval.start * layer.pixelsPerUnitX;
-    const top = layer.origin.y + Math.min(sourceRow, targetRow) * ROW_HEIGHT + ROW_HEIGHT / 2;
+    const top = layer.origin.y + Math.min(sourcePlacement.y, targetPlacement.y) + ROW_HEIGHT / 2;
     return [
       <NativeView
         key={`${dependencyId}-${interval.id}`}
         pointerEvents="none"
         style={{
-          backgroundColor: '#667085',
-          height: Math.max(1, Math.abs(targetRow - sourceRow) * ROW_HEIGHT),
+          backgroundColor: theme.semantics.neutral.divider,
+          height: Math.max(1, Math.abs(targetPlacement.y - sourcePlacement.y)),
           left: sourceX,
           position: 'absolute',
           top,

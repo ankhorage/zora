@@ -47,7 +47,7 @@ export function createGanttTimeline({
   );
   const resolvedOrigin = Number.isFinite(originMilliseconds) ? originMilliseconds : Date.now();
   const intervals = taskRanges.map(({ end, start, task }) => ({
-    extent: Math.max(task.milestone === true ? 0 : 1, (end - start) / unitMilliseconds),
+    extent: task.milestone === true ? 0 : (end - start) / unitMilliseconds,
     id: task.id,
     laneId: task.id,
     start: (start - resolvedOrigin) / unitMilliseconds,

@@ -21,6 +21,7 @@ export function TimeGrid({
   contentWidth,
   focusedIntervalId,
   height,
+  interactiveLaneLabels = false,
   interactionPolicy,
   intervals,
   lanes,
@@ -128,8 +129,8 @@ export function TimeGrid({
     <View style={{ flexDirection: 'row', height, width }} testID={testID}>
       {orientation === 'horizontal' && renderLaneLabel ? (
         <View
-          accessibilityElementsHidden
-          pointerEvents="none"
+          accessibilityElementsHidden={!interactiveLaneLabels}
+          pointerEvents={interactiveLaneLabels ? 'auto' : 'none'}
           style={{ height, overflow: 'hidden' }}
         >
           {visibleLabels.map((placement) => {
