@@ -65,6 +65,7 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
             { extent: 10, id: 'drums', laneId: 'drums', start: 0 },
             { extent: 10, id: 'strings', laneId: 'strings', start: 0 },
           ]}
+          laneLabelWidth={40}
           lanes={[
             { height: 20, id: 'drums' },
             { height: 40, id: 'bass' },
@@ -92,6 +93,11 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
     expect(
       host.querySelector('[data-testid="time-grid-lane-label-drums"]')?.getAttribute('style'),
     ).toContain('height: 40px');
+    expect(
+      host
+        .querySelector('[data-testid="time-grid-lane-label-drums"]')
+        ?.parentElement?.getAttribute('style'),
+    ).toContain('width: 40px');
     expect(host.querySelector('[data-testid="time-grid-lane-label-bass"]')).toBeNull();
 
     const interval = host.querySelector<HTMLElement>('[data-testid="time-grid-interval-drums"]');
@@ -128,6 +134,7 @@ test('keeps mounted interval and virtualized variable-height lane labels synchro
             { extent: 10, id: 'drums', laneId: 'drums', start: 0 },
             { extent: 10, id: 'strings', laneId: 'strings', start: 0 },
           ]}
+          laneLabelWidth={40}
           lanes={[
             { height: 20, id: 'drums' },
             { height: 40, id: 'bass' },

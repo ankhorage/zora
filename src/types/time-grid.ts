@@ -24,6 +24,10 @@ export interface TimeGridProps extends ZoraBaseProps {
   /** Required for vertical time progression, where intervals extend down the grid. */
   readonly contentHeight?: number;
   readonly focusedIntervalId?: string;
+  /** Allows a composition-owned lane label control without enabling interaction for static labels. */
+  readonly interactiveLaneLabels?: boolean;
+  /** Reserves a fixed rail width for synchronized lane labels beside the grid viewport. */
+  readonly laneLabelWidth?: number;
   /** Selects whether lane intervals progress across or down the shared GridView world. */
   readonly orientation?: 'horizontal' | 'vertical';
   readonly overscanPixels?: number;

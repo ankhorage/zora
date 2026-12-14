@@ -286,6 +286,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'DataTable',
       'DatePicker',
       'Calendar',
+      'Gantt',
       'Pagination',
       'Rating',
       'SearchInput',
