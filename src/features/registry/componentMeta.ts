@@ -83,6 +83,7 @@ import { missingElementMeta } from '../missing-element/missingElementMeta';
 import { modalMeta } from '../modal/modalMeta';
 import { paginationMeta } from '../pagination/paginationMeta';
 import { paletteItemMeta } from '../palette-item/paletteItemMeta';
+import { plannerMeta } from '../planner/plannerMeta';
 import { popoverMenuMeta } from '../popover-menu/popoverMenuMeta';
 import { popoverMeta } from '../popover/popoverMeta';
 import { pressableMeta } from '../pressable/pressableMeta';
@@ -167,6 +168,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Gradient: gradientMeta,
   Game: gameMeta,
   Gantt: ganttMeta,
+  Planner: plannerMeta,
   GameField: gameFieldMeta,
   GameEntity: gameEntityMeta,
   GameInputZone: gameInputZoneMeta,

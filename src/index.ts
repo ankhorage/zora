@@ -102,6 +102,7 @@ export * from './features/modal/public';
 export * from './features/navigator/public';
 export * from './features/pagination/public';
 export * from './features/palette-item/public';
+export * from './features/planner/public';
 export * from './features/popover-menu/public';
 export type {
   PopoverAnchorRenderProps,
