@@ -408,6 +408,13 @@
       "import": "./dist/features/layout/public.js",
       "default": "./dist/features/layout/public.js"
     },
+    "./navigator": {
+      "react-native": "./src/features/navigator/public.ts",
+      "browser": "./src/features/navigator/public.ts",
+      "types": "./dist/features/navigator/public.d.ts",
+      "import": "./dist/features/navigator/public.js",
+      "default": "./dist/features/navigator/public.js"
+    },
     "./link": {
       "react-native": "./src/features/link/public.ts",
       "browser": "./src/features/link/public.ts",
@@ -3848,6 +3855,7 @@
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/maps": "^0.3.0",
+    "@ankhorage/navigator": "3.10.0",
     "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^6.0.0",
     "@ankhorage/surface": "^12.1.0",

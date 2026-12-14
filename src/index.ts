@@ -98,6 +98,7 @@ export { MasterDetail } from './features/master-detail/public';
 export * from './features/matrix-grid/public';
 export * from './features/missing-element/public';
 export * from './features/modal/public';
+export * from './features/navigator/public';
 export * from './features/pagination/public';
 export * from './features/palette-item/public';
 export * from './features/popover-menu/public';
