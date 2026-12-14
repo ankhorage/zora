@@ -356,25 +356,14 @@ class ChromeSession extends ChromeDevToolsProtocol {
     const deadline = Date.now() + 30_000;
     while (Date.now() < deadline) {
       try {
-        const document = await this.sendAsync('DOM.getDocument', { depth: 0 });
-        assert(isRecord(document) && isRecord(document.root), 'Chrome returned no DOM document.');
-        const rootNodeId = document.root.nodeId;
-        assert(typeof rootNodeId === 'number', 'Chrome returned no DOM root node id.');
-        const result = await this.sendAsync('DOM.querySelector', {
-          nodeId: rootNodeId,
-          selector: `[data-testid="${testId}"]`,
-        });
-        assert(
-          isRecord(result) && typeof result.nodeId === 'number',
-          'Chrome returned no DOM node id.',
-        );
-        if (result.nodeId === 0) {
+        const nodeId = await this.nodeIdForTestIdAsync(testId);
+        if (nodeId === 0) {
           await Bun.sleep(25);
           continue;
         }
         const [attributes, boxModel] = await Promise.all([
-          this.sendAsync('DOM.getAttributes', { nodeId: result.nodeId }),
-          this.sendAsync('DOM.getBoxModel', { nodeId: result.nodeId }),
+          this.sendAsync('DOM.getAttributes', { nodeId }),
+          this.sendAsync('DOM.getBoxModel', { nodeId }),
         ]);
         assert(isRecord(attributes), 'Chrome returned no attributes.');
         const attributeValues = attributes.attributes;
@@ -404,6 +393,14 @@ class ChromeSession extends ChromeDevToolsProtocol {
   }
 
   private async outerHtmlForTestIdAsync(testId: string): Promise<string> {
+    const nodeId = await this.nodeIdForTestIdAsync(testId);
+    assert(nodeId !== 0, `Chrome returned no DOM node id for ${testId}.`);
+    const outerHtml = await this.sendAsync('DOM.getOuterHTML', { nodeId });
+    assert(isRecord(outerHtml) && typeof outerHtml.outerHTML === 'string');
+    return outerHtml.outerHTML;
+  }
+
+  private async nodeIdForTestIdAsync(testId: string): Promise<number> {
     const document = await this.sendAsync('DOM.getDocument', { depth: 0 });
     assert(isRecord(document) && isRecord(document.root), 'Chrome returned no DOM document.');
     const rootNodeId = document.root.nodeId;
@@ -412,10 +409,11 @@ class ChromeSession extends ChromeDevToolsProtocol {
       nodeId: rootNodeId,
       selector: `[data-testid="${testId}"]`,
     });
-    assert(isRecord(result) && typeof result.nodeId === 'number' && result.nodeId !== 0);
-    const outerHtml = await this.sendAsync('DOM.getOuterHTML', { nodeId: result.nodeId });
-    assert(isRecord(outerHtml) && typeof outerHtml.outerHTML === 'string');
-    return outerHtml.outerHTML;
+    assert(
+      isRecord(result) && typeof result.nodeId === 'number',
+      'Chrome returned no DOM node id.',
+    );
+    return result.nodeId;
   }
 
   async waitForStateAsync(predicate: (state: CheckboxState) => boolean): Promise<CheckboxState> {
@@ -440,22 +438,22 @@ function readAxName(node: JsonRecord): string | undefined {
 
 /*** Read a string accessibility property from one Chrome accessibility-tree node. */
 function readAxStringProperty(node: JsonRecord, name: string): string | undefined {
-  const property = Array.isArray(node.properties)
-    ? node.properties.find((candidate) => isRecord(candidate) && candidate.name === name)
-    : undefined;
-  return isRecord(property) && isRecord(property.value) && typeof property.value.value === 'string'
-    ? property.value.value
-    : undefined;
+  const value = readAxProperty(node, name);
+  return typeof value === 'string' ? value : undefined;
 }
 
 /*** Read a boolean accessibility property from one Chrome accessibility-tree node. */
 function readAxBooleanProperty(node: JsonRecord, name: string): boolean | undefined {
+  const value = readAxProperty(node, name);
+  return typeof value === 'boolean' ? value : undefined;
+}
+
+/*** Read one raw accessibility property value from a Chrome accessibility-tree node. */
+function readAxProperty(node: JsonRecord, name: string): unknown {
   const property = Array.isArray(node.properties)
     ? node.properties.find((candidate) => isRecord(candidate) && candidate.name === name)
     : undefined;
-  return isRecord(property) && isRecord(property.value) && typeof property.value.value === 'boolean'
-    ? property.value.value
-    : undefined;
+  return isRecord(property) && isRecord(property.value) ? property.value.value : undefined;
 }
 
 try {
