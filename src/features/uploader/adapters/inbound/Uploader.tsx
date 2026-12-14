@@ -294,7 +294,7 @@ function UploaderInner({
       </Field>
 
       {explorerItems !== undefined ? (
-        <Modal onRequestClose={() => setExplorerOpen(false)} visible={explorerOpen}>
+        <Modal visible={explorerOpen} onRequestClose={() => setExplorerOpen(false)}>
           <Explorer
             height={360}
             interactionPolicy={interactionPolicy}
@@ -313,7 +313,7 @@ function UploaderInner({
       ) : null}
 
       {canPreviewImage ? (
-        <Modal onRequestClose={() => setPreviewOpen(false)} visible={previewOpen}>
+        <Modal visible={previewOpen} onRequestClose={() => setPreviewOpen(false)}>
           <View gap="m">
             <Image aspectRatio={aspectRatio} fit="contain" source={value} />
             <View direction="row" justify="flex-end">
