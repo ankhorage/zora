@@ -87,6 +87,7 @@ graph LR
   module_src_features_calendar_adapters_inbound_CalendarAgenda_tsx["src/features/calendar/adapters/inbound/CalendarAgenda.tsx"]
   module_src_features_calendar_application_createCalendarAgenda_ts["src/features/calendar/application/createCalendarAgenda.ts"]
   module_src_features_calendar_application_createCalendarMonth_ts["src/features/calendar/application/createCalendarMonth.ts"]
+  module_src_features_calendar_application_expandTemporalRecurrence_ts["src/features/calendar/application/expandTemporalRecurrence.ts"]
   module_src_features_calendar_application_isCalendarDateDisabled_ts["src/features/calendar/application/isCalendarDateDisabled.ts"]
   module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts["src/features/calendar/application/resolveCalendarDurationMilliseconds.ts"]
   module_src_features_calendar_calendarMeta_ts["src/features/calendar/calendarMeta.ts"]
@@ -1284,6 +1285,10 @@ graph LR
   module_src_types_empty_state_ts --> export_EmptyStateProps
   export_EmptyStateProps -.-> export_EmptyStateAction
   export_EmptyStateProps -.-> export_ZoraThemeMode
+  export_expandTemporalRecurrence["expandTemporalRecurrence"]
+  module_src_features_calendar_application_expandTemporalRecurrence_ts --> export_expandTemporalRecurrence
+  export_expandTemporalRecurrence -.-> export_TemporalEvent
+  export_expandTemporalRecurrence -.-> export_TemporalExpandedOccurrence
   export_Explorer["Explorer"]
   module_src_features_explorer_adapters_inbound_Explorer_tsx --> export_Explorer
   export_ExplorerActivateEvent["ExplorerActivateEvent"]
@@ -2160,6 +2165,9 @@ graph LR
   module_src_types_temporal_ts --> export_TemporalEvent
   export_TemporalEventStatus["TemporalEventStatus"]
   module_src_types_temporal_ts --> export_TemporalEventStatus
+  export_TemporalExpandedOccurrence["TemporalExpandedOccurrence"]
+  module_src_features_calendar_application_expandTemporalRecurrence_ts --> export_TemporalExpandedOccurrence
+  export_TemporalExpandedOccurrence -.-> export_TemporalEvent
   export_TemporalInstant["TemporalInstant"]
   module_src_types_temporal_ts --> export_TemporalInstant
   export_TemporalInteroperabilityData["TemporalInteroperabilityData"]

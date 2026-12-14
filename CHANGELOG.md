@@ -1,5 +1,12 @@
 # Changelog
 
+## 32.0.1
+
+### Patch Changes
+
+- 8135de0: Add bounded Calendar temporal recurrence expansion with timezone-aware detached occurrence handling.
+- 8135de0: Correct temporal recurrence occurrence materialization.
+
 ## 32.0.0
 
 ### Major Changes

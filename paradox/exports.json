@@ -11588,6 +11588,51 @@
     "structuredRows": []
   },
   {
+    "name": "expandTemporalRecurrence",
+    "title": null,
+    "description": "Expands one temporal series within an explicit bounded range without involving a renderer or provider.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+    "sourceLocation": {
+      "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+      "line": 48,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalEvent",
+      "TemporalExpandedOccurrence"
+    ],
+    "signatures": [
+      {
+        "label": "(event: TemporalEvent, expansion: TemporalRecurrenceExpansion) => readonly TemporalExpandedOccurrence[]",
+        "parameters": [
+          {
+            "name": "event",
+            "type": "TemporalEvent",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "expansion",
+            "type": "TemporalRecurrenceExpansion",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "readonly TemporalExpandedOccurrence[]",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "Explorer",
     "title": null,
     "description": "Single canonical Explorer implementation for media and file catalogue presentation.",
@@ -33651,6 +33696,45 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "TemporalExpandedOccurrence",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+    "sourceLocation": {
+      "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalEvent"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "event",
+        "kind": "property",
+        "type": "TemporalEvent",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "recurrenceId",
+        "kind": "property",
+        "type": "`${number}-${number}-${number}` | `${string}Z`",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {

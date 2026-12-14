@@ -2954,6 +2954,21 @@ Source: `src/types/empty-state.ts:14:1`
 | themeId | property | `string \| undefined` | no |  |
 | title | property | `React.ReactNode` | yes |  |
 
+## expandTemporalRecurrence
+
+Kind: `function`
+Module: `src/features/calendar/application/expandTemporalRecurrence.ts`
+Source: `src/features/calendar/application/expandTemporalRecurrence.ts:48:1`
+
+Expands one temporal series within an explicit bounded range without involving a renderer or provider.
+
+### Signatures
+
+- `(event: TemporalEvent, expansion: TemporalRecurrenceExpansion) => readonly TemporalExpandedOccurrence[]`
+  - event: `TemporalEvent`
+  - expansion: `TemporalRecurrenceExpansion`
+  - returns: `readonly TemporalExpandedOccurrence[]`
+
 ## Explorer
 
 Kind: `value`
@@ -8064,6 +8079,19 @@ Source: `src/types/temporal.ts:184:1`
 Kind: `unknown`
 Module: `src/types/temporal.ts`
 Source: `src/types/temporal.ts:72:1`
+
+## TemporalExpandedOccurrence
+
+Kind: `type`
+Module: `src/features/calendar/application/expandTemporalRecurrence.ts`
+Source: `src/features/calendar/application/expandTemporalRecurrence.ts:14:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| event | property | `TemporalEvent` | yes |  |
+| recurrenceId | property | ``${number}-${number}-${number}` \| `${string}Z`` | yes |  |
 
 ## TemporalInstant
 

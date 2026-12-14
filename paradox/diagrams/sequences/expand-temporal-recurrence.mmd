@@ -1,0 +1,27 @@
+sequenceDiagram
+  participant participant_expandAllDay as expandAllDay
+  participant participant_expandTemporalRecurrence as expandTemporalRecurrence
+  participant participant_expandTimed as expandTimed
+  participant participant_isAllDayEvent as isAllDayEvent
+  participant participant_materializeException as materializeException
+  participant participant_materializeOccurrences as materializeOccurrences
+  participant participant_normalizeRecurrenceId as normalizeRecurrenceId
+  participant participant_readLocalDateTime as readLocalDateTime
+  participant_expandTemporalRecurrence->>participant_isAllDayEvent: isAllDayEvent()
+  participant_isAllDayEvent-->>participant_expandTemporalRecurrence: return
+  participant_expandTemporalRecurrence->>participant_expandAllDay: expandAllDay()
+  participant_expandAllDay->>participant_materializeOccurrences: materializeOccurrences()
+  participant_materializeOccurrences->>participant_normalizeRecurrenceId: normalizeRecurrenceId()
+  participant_normalizeRecurrenceId-->>participant_materializeOccurrences: return
+  participant_materializeOccurrences->>participant_materializeException: materializeException()
+  participant_materializeException->>participant_isAllDayEvent: isAllDayEvent()
+  participant_isAllDayEvent-->>participant_materializeException: return
+  participant_materializeException-->>participant_materializeOccurrences: return
+  participant_materializeOccurrences-->>participant_expandAllDay: return
+  participant_expandAllDay-->>participant_expandTemporalRecurrence: return
+  participant_expandTemporalRecurrence->>participant_expandTimed: expandTimed()
+  participant_expandTimed->>participant_readLocalDateTime: readLocalDateTime()
+  participant_readLocalDateTime-->>participant_expandTimed: return
+  participant_expandTimed->>participant_materializeOccurrences: materializeOccurrences()
+  participant_materializeOccurrences-->>participant_expandTimed: return
+  participant_expandTimed-->>participant_expandTemporalRecurrence: return

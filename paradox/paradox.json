@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v32.0.0",
+      "value": "v32.0.1",
       "color": "cb3837"
     },
     {
@@ -1343,6 +1343,17 @@
       ]
     },
     {
+      "path": "src/features/calendar/application/expandTemporalRecurrence.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "expandTemporalRecurrence",
+        "TemporalExpandedOccurrence"
+      ]
+    },
+    {
       "path": "src/features/calendar/application/isCalendarDateDisabled.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1384,6 +1395,7 @@
         "CalendarView",
         "CalendarViewChangeEvent",
         "CalendarWeekStart",
+        "expandTemporalRecurrence",
         "TemporalAllDayEvent",
         "TemporalAllDayRange",
         "TemporalAvailability",
@@ -1392,6 +1404,7 @@
         "TemporalDuration",
         "TemporalEvent",
         "TemporalEventStatus",
+        "TemporalExpandedOccurrence",
         "TemporalInstant",
         "TemporalInteroperabilityData",
         "TemporalParticipant",
@@ -8364,6 +8377,7 @@
         "EmptyState",
         "EmptyStateAction",
         "EmptyStateProps",
+        "expandTemporalRecurrence",
         "Explorer",
         "ExplorerActivateEvent",
         "ExplorerItem",
@@ -8683,6 +8697,7 @@
         "TemporalDuration",
         "TemporalEvent",
         "TemporalEventStatus",
+        "TemporalExpandedOccurrence",
         "TemporalInstant",
         "TemporalInteroperabilityData",
         "TemporalParticipant",
@@ -21973,6 +21988,51 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "expandTemporalRecurrence",
+      "title": null,
+      "description": "Expands one temporal series within an explicit bounded range without involving a renderer or provider.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 48,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TemporalEvent",
+        "TemporalExpandedOccurrence"
+      ],
+      "signatures": [
+        {
+          "label": "(event: TemporalEvent, expansion: TemporalRecurrenceExpansion) => readonly TemporalExpandedOccurrence[]",
+          "parameters": [
+            {
+              "name": "event",
+              "type": "TemporalEvent",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "expansion",
+              "type": "TemporalRecurrenceExpansion",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "readonly TemporalExpandedOccurrence[]",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -44039,6 +44099,45 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "TemporalExpandedOccurrence",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TemporalEvent"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "event",
+          "kind": "property",
+          "type": "TemporalEvent",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "recurrenceId",
+          "kind": "property",
+          "type": "`${number}-${number}-${number}` | `${string}Z`",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -79485,6 +79584,281 @@
       }
     },
     {
+      "name": "expandTemporalRecurrence",
+      "description": "Expands one temporal series within an explicit bounded range without involving a renderer or provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "expandAllDay",
+      "description": "Expands date-only candidates before applying their shared exception policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "expandTimed",
+      "description": "Expands timed candidates from local rule dates and exact timed RDATE instants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAllDayCandidate",
+      "description": "Creates a fully materialized all-day occurrence from its recurrence identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTimedCandidate",
+      "description": "Creates a fully materialized timed occurrence from its exact recurrence identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 124,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeOccurrences",
+      "description": "Applies exclusions, detached occurrences, range bounds and the requested output bound to materialized candidates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 135,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeException",
+      "description": "Applies a matching detached range only when its all-day shape matches its occurrence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 173,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeAllDayRange",
+      "description": "Materializes an all-day occurrence while retaining the original exclusive range length or duration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 188,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeTimedRange",
+      "description": "Materializes a timed occurrence while retaining the original elapsed range length or duration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 197,
+        "column": 1
+      }
+    },
+    {
+      "name": "expandDates",
+      "description": "Produces requested-window rule dates while counting earlier occurrences and bounding date steps.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 212,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesRule",
+      "description": "Checks whether a local date belongs to one normalized recurrence rule.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 237,
+        "column": 1
+      }
+    },
+    {
+      "name": "weekdayForDate",
+      "description": "Resolves one calendar date's weekday without leaking Date's numeric representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 269,
+        "column": 1
+      }
+    },
+    {
+      "name": "readLocalDateTime",
+      "description": "Reads a zoned instant's local date and time fields without using the machine timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 276,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLocalDateTime",
+      "description": "Resolves a wall-clock value with bounded timezone samples, choosing the earlier ambiguity or first time after a gap.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 305,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGapLocalDateTime",
+      "description": "Finds the first valid instant after a local timezone gap within the sampled offset bounds.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 322,
+        "column": 1
+      }
+    },
+    {
+      "name": "timeZoneOffset",
+      "description": "Reads the timezone offset at one instant without relying on the host timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 350,
+        "column": 1
+      }
+    },
+    {
+      "name": "localDateTimeMilliseconds",
+      "description": "Converts local calendar fields into a comparable timezone-free millisecond value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 359,
+        "column": 1
+      }
+    },
+    {
+      "name": "equalLocal",
+      "description": "Compares two local date-time values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 372,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDate",
+      "description": "Reads a date-only identifier into numeric calendar fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 385,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAllDayEvent",
+      "description": "Narrows a temporal event to the timezone-free all-day branch.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 391,
+        "column": 1
+      }
+    },
+    {
+      "name": "toDate",
+      "description": "Creates a date-only identifier from local calendar fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 396,
+        "column": 1
+      }
+    },
+    {
+      "name": "addDays",
+      "description": "Adds a whole number of days to a date-only identifier.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 405,
+        "column": 1
+      }
+    },
+    {
+      "name": "daysBetween",
+      "description": "Measures the whole-day distance between two calendar dates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 411,
+        "column": 1
+      }
+    },
+    {
+      "name": "zonedDate",
+      "description": "Reads an instant's calendar date in an IANA timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 422,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeInstant",
+      "description": "Canonicalizes a timed recurrence identity so equivalent instants compare identically.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "line": 427,
+        "column": 1
+      }
+    },
+    {
       "name": "isCalendarDateDisabled",
       "description": "Resolves whether local-date range and disabled-date policy prevent selecting a calendar day.",
       "see": [],
@@ -89381,6 +89755,14 @@
     },
     {
       "kind": "export",
+      "name": "expandTemporalRecurrence",
+      "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+      "symbolName": "expandTemporalRecurrence",
+      "description": "Expands one temporal series within an explicit bounded range without involving a renderer or provider.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "FileExplorer",
       "sourcePath": "src/features/explorer/adapters/inbound/FileExplorer.tsx",
       "symbolName": "FileExplorer",
@@ -91448,6 +91830,11 @@
       {
         "fromPath": "src/features/calendar/public.ts",
         "toPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "sourcePath": "src/features/calendar/public.ts"
+      },
+      {
+        "fromPath": "src/features/calendar/public.ts",
+        "toPath": "src/features/calendar/application/expandTemporalRecurrence.ts",
         "sourcePath": "src/features/calendar/public.ts"
       },
       {
@@ -94749,6 +95136,11 @@
         "fromPath": "src/features/calendar/application/createCalendarMonth.ts",
         "toPath": "src/types/calendar.ts",
         "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
+      },
+      {
+        "fromPath": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
       },
       {
         "fromPath": "src/features/calendar/application/isCalendarDateDisabled.ts",
@@ -101688,6 +102080,264 @@
         "toSymbol": "formatLocalDate",
         "callExpression": "formatLocalDate",
         "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
+      },
+      {
+        "fromSymbol": "expandTemporalRecurrence",
+        "toSymbol": "isAllDayEvent",
+        "callExpression": "isAllDayEvent",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "expandTemporalRecurrence",
+        "toSymbol": "expandAllDay",
+        "callExpression": "expandAllDay",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "expandTemporalRecurrence",
+        "toSymbol": "expandTimed",
+        "callExpression": "expandTimed",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "createAllDayCandidate",
+        "callExpression": "createAllDayCandidate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "expandDates",
+        "callExpression": "expandDates",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "expandAllDay",
+        "toSymbol": "materializeOccurrences",
+        "callExpression": "materializeOccurrences",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "expandTimed",
+        "toSymbol": "readLocalDateTime",
+        "callExpression": "readLocalDateTime",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "toDate",
+        "callExpression": "toDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "zonedDate",
+        "callExpression": "zonedDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "resolveLocalDateTime",
+        "callExpression": "resolveLocalDateTime",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "readDate",
+        "callExpression": "readDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "normalizeInstant",
+        "callExpression": "normalizeInstant",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "createTimedCandidate",
+        "callExpression": "createTimedCandidate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "expandTimed",
+        "toSymbol": "materializeOccurrences",
+        "callExpression": "materializeOccurrences",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "createAllDayCandidate",
+        "toSymbol": "materializeAllDayRange",
+        "callExpression": "materializeAllDayRange",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "createTimedCandidate",
+        "toSymbol": "materializeTimedRange",
+        "callExpression": "materializeTimedRange",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "normalizeRecurrenceId",
+        "callExpression": "normalizeRecurrenceId",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "materializeOccurrences",
+        "toSymbol": "normalizeRecurrenceId",
+        "callExpression": "normalizeRecurrenceId",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "materializeOccurrences",
+        "toSymbol": "materializeException",
+        "callExpression": "materializeException",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "materializeException",
+        "toSymbol": "isAllDayEvent",
+        "callExpression": "isAllDayEvent",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "materializeAllDayRange",
+        "toSymbol": "addDays",
+        "callExpression": "addDays",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "materializeAllDayRange",
+        "toSymbol": "daysBetween",
+        "callExpression": "daysBetween",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "expandDates",
+        "toSymbol": "addDays",
+        "callExpression": "addDays",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "expandDates",
+        "toSymbol": "matchesRule",
+        "callExpression": "matchesRule",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "matchesRule",
+        "toSymbol": "readDate",
+        "callExpression": "readDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "matchesRule",
+        "toSymbol": "daysBetween",
+        "callExpression": "daysBetween",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "matchesRule",
+        "toSymbol": "weekdayForDate",
+        "callExpression": "weekdayForDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalDateTime",
+        "toSymbol": "localDateTimeMilliseconds",
+        "callExpression": "localDateTimeMilliseconds",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "timeZoneOffset",
+        "callExpression": "timeZoneOffset",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "readLocalDateTime",
+        "callExpression": "readLocalDateTime",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "equalLocal",
+        "callExpression": "equalLocal",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalDateTime",
+        "toSymbol": "resolveGapLocalDateTime",
+        "callExpression": "resolveGapLocalDateTime",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/expandTemporalRecurrence.ts",
+        "toSymbol": "localDateTimeMilliseconds",
+        "callExpression": "localDateTimeMilliseconds",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "resolveGapLocalDateTime",
+        "toSymbol": "localDateTimeMilliseconds",
+        "callExpression": "localDateTimeMilliseconds",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "resolveGapLocalDateTime",
+        "toSymbol": "readLocalDateTime",
+        "callExpression": "readLocalDateTime",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "timeZoneOffset",
+        "toSymbol": "localDateTimeMilliseconds",
+        "callExpression": "localDateTimeMilliseconds",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "timeZoneOffset",
+        "toSymbol": "readLocalDateTime",
+        "callExpression": "readLocalDateTime",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "toDate",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "toDate",
+        "toSymbol": "parseLocalDate",
+        "callExpression": "parseLocalDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "addDays",
+        "toSymbol": "readDate",
+        "callExpression": "readDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "addDays",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "daysBetween",
+        "toSymbol": "readDate",
+        "callExpression": "readDate",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "zonedDate",
+        "toSymbol": "formatDateInTimeZone",
+        "callExpression": "formatDateInTimeZone",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
       },
       {
         "fromSymbol": "isCalendarDateDisabled",
@@ -112978,6 +113628,31 @@
         "fromSymbol": "TemporalTimedEvent",
         "toType": "Z",
         "sourcePath": "src/types/temporal.ts"
+      },
+      {
+        "fromSymbol": "expandTemporalRecurrence",
+        "toType": "TemporalEvent",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "expandTemporalRecurrence",
+        "toType": "TemporalExpandedOccurrence",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "expandTemporalRecurrence",
+        "toType": "TemporalRecurrenceExpansion",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "TemporalExpandedOccurrence",
+        "toType": "TemporalEvent",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
+      },
+      {
+        "fromSymbol": "TemporalExpandedOccurrence",
+        "toType": "Z",
+        "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
       },
       {
         "fromSymbol": "CardProps",
