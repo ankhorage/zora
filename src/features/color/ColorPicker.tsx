@@ -7,7 +7,7 @@ import {
   generateHarmonyRoleColors,
   type HexColor,
 } from '@ankhorage/color-theory';
-import { Pressable } from '@ankhorage/surface';
+import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { ColorPickerProps, ColorPickerTab, ColorToneDefinition } from '../../types/color';
 import { IconButton } from '../button/public';

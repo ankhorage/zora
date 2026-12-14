@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { View as SurfaceView } from '@ankhorage/surface';
+import { View as SurfaceView } from '@ankhorage/surface/view';
 
 import type { ViewProps } from '../../../../types/layout';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

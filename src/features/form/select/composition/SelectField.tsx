@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import { Field } from '@ankhorage/surface';
+import { Field } from '@ankhorage/surface/field';
 
 import type { SelectProps } from '../../../../types/select';
 

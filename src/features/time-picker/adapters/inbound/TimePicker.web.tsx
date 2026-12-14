@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Popover } from '@ankhorage/surface';
+import { Popover } from '@ankhorage/surface/popover';
 
 import type { TimePickerProps } from '../../../../types/time-picker';
 import { Surface } from '../../../surface/public';

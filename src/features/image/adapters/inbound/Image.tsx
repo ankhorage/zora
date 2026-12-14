@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Image as SurfaceImage, type SurfaceImageSource } from '@ankhorage/surface';
+import { Image as SurfaceImage, type SurfaceImageSource } from '@ankhorage/surface/image';
 
 import type { ImageProps } from '../../../../types/image';
 import type { UploadAsset } from '../../../../types/upload';

@@ -22,7 +22,34 @@ const sheetController = {
   },
 };
 
-await mock.module('react-native', () => ReactNativeWeb);
+await mock.module('react-native', () => ({
+  ...ReactNativeWeb,
+  Image: ({
+    source,
+    style,
+  }: {
+    source?: { uri?: string } | string;
+    style?: { tintColor?: string };
+  }) =>
+    React.createElement('img', {
+      'data-source-uri': typeof source === 'string' ? source : source?.uri,
+      'data-tint-color': style?.tintColor,
+    }),
+}));
+await mock.module('react-native-web', () => ({
+  ...ReactNativeWeb,
+  Image: ({
+    source,
+    style,
+  }: {
+    source?: { uri?: string } | string;
+    style?: { tintColor?: string };
+  }) =>
+    React.createElement('img', {
+      'data-source-uri': typeof source === 'string' ? source : source?.uri,
+      'data-tint-color': style?.tintColor,
+    }),
+}));
 await mock.module('react-native-safe-area-context', () => ({
   SafeAreaInsetsContext: React.createContext({ bottom: 0, left: 0, right: 0, top: 0 }),
 }));
@@ -324,15 +351,15 @@ describe('Surface icon integration', () => {
     expect(markup).toContain('font-family:FontAwesome6Brands-Regular');
   });
 
-  test('forwards SVG sources through the existing ZORA Icon', () => {
+  test('forwards SVG source and tint through the current Surface web adapter', () => {
     const markup = renderToStaticMarkup(
       <ZoraProvider>
         <Icon color="#123456" size={18} source="https://example.com/icons/home.svg" />
       </ZoraProvider>,
     );
 
-    expect(markup).toContain('data-uri="https://example.com/icons/home.svg"');
-    expect(markup).toContain('data-color="#123456"');
+    expect(markup).toContain('data-source-uri="https://example.com/icons/home.svg"');
+    expect(markup).toContain('data-tint-color="#123456"');
   });
 });
 

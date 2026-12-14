@@ -1,4 +1,4 @@
-import { TabList as SurfaceTabList } from '@ankhorage/surface';
+import { TabList as SurfaceTabList } from '@ankhorage/surface/tab-list';
 
 import type { TabListProps } from '../../../../types/tabs';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';

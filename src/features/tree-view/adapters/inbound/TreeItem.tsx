@@ -1,7 +1,8 @@
 import React from 'react';
 import { Platform } from 'react-native';
 
-import { Pressable } from '@ankhorage/surface';
+import { Pressable } from '@ankhorage/surface/pressable';
+import type { SelectionIntent } from '@ankhorage/utility/selection';
 
 import type { ZoraBaseProps } from '../../../../types/base';
 import type { TreeItemNode, TreeItemRenderProps } from '../../../../types/tree-view';
@@ -12,10 +13,16 @@ import { ListItem } from '../../../list/public';
 import { resolveSelectionEventIntent } from '../../../selection/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 
-import type { TreeItemRowProps } from './treeItemRowProps';
-
-interface TreeItemProps<TId extends string = string>
-  extends ZoraBaseProps, TreeItemRowProps<TId, TreeItemNode<TId>, TreeItemRenderProps<TId>> {}
+interface TreeItemProps<TId extends string = string> extends ZoraBaseProps {
+  depth: number;
+  expandedIds: readonly TId[];
+  expansionIndicator: 'chevron' | 'folder';
+  node: TreeItemNode<TId>;
+  selectedIds: readonly TId[];
+  onToggleExpand: (id: TId) => void;
+  onSelect?: (id: TId, intent: SelectionIntent) => void;
+  renderItem?: (props: TreeItemRenderProps<TId>) => React.ReactNode;
+}
 
 /*** Render one recursive themed tree row and keep row selection separate from expansion controls. */
 function TreeItemInner<TId extends string = string>({

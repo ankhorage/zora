@@ -1,7 +1,8 @@
 import React from 'react';
 import { Platform, Text as ReactNativeText, type TextStyle } from 'react-native';
 
-import { resolveResponsive, useResponsiveRuntime } from '@ankhorage/surface';
+import { resolveResponsive } from '@ankhorage/surface/resolve-responsive';
+import { useResponsiveRuntime } from '@ankhorage/surface/use-responsive-runtime';
 
 import type { TextProps } from '../../../../types/text';
 import { View } from '../../../layout/adapters/inbound/View';

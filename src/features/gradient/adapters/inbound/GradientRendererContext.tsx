@@ -1,6 +1,6 @@
 import React, { createContext, use } from 'react';
 
-import { GradientRendererProvider as SurfaceGradientRendererProvider } from '@ankhorage/surface';
+import { GradientRendererProvider as SurfaceGradientRendererProvider } from '@ankhorage/surface/gradient-renderer-provider';
 
 import type { GradientRenderer, GradientRendererProviderProps } from '../../../../types/gradient';
 

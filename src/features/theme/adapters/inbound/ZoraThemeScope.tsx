@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 
-import { ThemeScope } from '@ankhorage/surface';
+import { ThemeScope } from '@ankhorage/surface/theme-scope';
 
 import type { ZoraThemeId, ZoraThemeMode } from '../../../../types/theme';
 import {

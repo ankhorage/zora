@@ -41,11 +41,13 @@ type SurfaceScrollViewProps = React.ComponentProps<typeof reactNativeWeb.ScrollV
 const surfaceScrollViewProps: SurfaceScrollViewProps[] = [];
 
 await mock.module('@ankhorage/surface', () => ({
+  ThemeScope: ({ children }: { readonly children: React.ReactNode }) => children,
+}));
+await mock.module('@ankhorage/surface/scroll-view', () => ({
   ScrollView: (props: SurfaceScrollViewProps) => {
     surfaceScrollViewProps.push(props);
     return React.createElement(reactNativeWeb.ScrollView, props);
   },
-  ThemeScope: ({ children }: { readonly children: React.ReactNode }) => children,
 }));
 const { ScrollView } = await import('./ScrollView');
 const { useScrollGestureLock } = await import('./useScrollGestureLock');

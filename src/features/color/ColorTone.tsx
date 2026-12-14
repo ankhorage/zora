@@ -2,7 +2,8 @@ import React from 'react';
 import { Circle, Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
 import { type HexColor } from '@ankhorage/color-theory';
-import { Button, Pressable } from '@ankhorage/surface';
+import { Button } from '@ankhorage/surface/button';
+import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { ColorToneProps } from '../../types/color';
 import { View } from '../layout/public';

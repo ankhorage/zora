@@ -10,10 +10,6 @@ interface CapturedButtonProps {
 const captured: CapturedButtonProps[] = [];
 
 await mock.module('@ankhorage/surface', () => ({
-  Button: (props: CapturedButtonProps) => {
-    captured.push(props);
-    return <button>{props.children}</button>;
-  },
   Divider: () => <hr />,
   IconButton: () => <button />,
   Grid: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
@@ -28,6 +24,13 @@ await mock.module('@ankhorage/surface', () => ({
     spacing: {},
     typography: { headings: {}, sizes: {}, weights: {} },
   }),
+}));
+
+await mock.module('@ankhorage/surface/button', () => ({
+  Button: (props: CapturedButtonProps) => {
+    captured.push(props);
+    return <button>{props.children}</button>;
+  },
 }));
 
 await mock.module('react-native', () => ({

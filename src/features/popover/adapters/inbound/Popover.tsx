@@ -1,4 +1,5 @@
-import { Button as SurfaceButton, Popover as SurfacePopover } from '@ankhorage/surface';
+import { Button as SurfaceButton } from '@ankhorage/surface/button';
+import { Popover as SurfacePopover } from '@ankhorage/surface/popover';
 
 import type { PopoverProps } from '../../../../types/popover';
 import {

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Toast as SurfaceToast } from '@ankhorage/surface';
+import { Toast as SurfaceToast } from '@ankhorage/surface/toast';
 
 import type { ToastProps } from '../../../../types/toast';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
