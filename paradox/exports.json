@@ -14329,6 +14329,540 @@
     "structuredRows": []
   },
   {
+    "name": "Gantt",
+    "title": null,
+    "description": "Composes controlled hierarchical tasks over the shared TimeGrid and GridView foundations.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/gantt/adapters/inbound/Gantt.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/gantt/adapters/inbound/Gantt.tsx",
+      "line": 32,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttExpandedTaskIdsChangeEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 39,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "expandedTaskIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttManifestProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 49,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "GanttScale",
+      "GanttTask",
+      "GanttWeekday"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "currentDate",
+        "kind": "property",
+        "type": "`${string}Z` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "expandedTaskIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "nonWorkingDays",
+        "kind": "property",
+        "type": "readonly GanttWeekday[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "scale",
+        "kind": "property",
+        "type": "GanttScale | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectedTaskIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "tasks",
+        "kind": "property",
+        "type": "readonly GanttTask[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 59,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "GanttExpandedTaskIdsChangeEvent",
+      "GanttScale",
+      "GanttSelectedTaskIdsChangeEvent",
+      "GanttTask",
+      "GanttTaskMoveEvent",
+      "GanttTaskResizeEvent",
+      "GanttWeekday",
+      "ZoraThemeMode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "currentDate",
+        "kind": "property",
+        "type": "`${string}Z` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "defaultExpandedTaskIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "editable",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "expandedTaskIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "nonWorkingDays",
+        "kind": "property",
+        "type": "readonly GanttWeekday[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onExpandedTaskIdsChange",
+        "kind": "property",
+        "type": "((event: GanttExpandedTaskIdsChangeEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onSelectedTaskIdsChange",
+        "kind": "property",
+        "type": "((event: GanttSelectedTaskIdsChangeEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onTaskMove",
+        "kind": "property",
+        "type": "((event: GanttTaskMoveEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onTaskResize",
+        "kind": "property",
+        "type": "((event: GanttTaskResizeEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "resizeHandle",
+        "kind": "property",
+        "type": "GridResizeHandle | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "scale",
+        "kind": "property",
+        "type": "GanttScale | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectedTaskIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "tasks",
+        "kind": "property",
+        "type": "readonly GanttTask[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttScale",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttSelectedTaskIdsChangeEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 44,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "selectedTaskIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttTask",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "GanttTaskRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dependencyIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "editable",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "milestone",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parentId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "progress",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "GanttTaskRange",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttTaskMoveEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "GanttTaskRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "GanttTaskRange",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "taskId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttTaskRange",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttTaskResizeEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 33,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "GanttTaskRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "GanttTaskRange",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "taskId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GanttWeekday",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/gantt.ts",
+    "sourceLocation": {
+      "filePath": "src/types/gantt.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "getExplorerNextFocusId",
     "title": null,
     "description": "Resolve focus along actual tile positions while skipping unavailable items\nwithout collapsing the visual row geometry.",
@@ -35264,10 +35798,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
+        "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactionPolicy,\n  intervals,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}",
+            "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}",
             "type": "TimeGridProps",
             "required": true,
             "description": null
@@ -35385,6 +35919,13 @@
         "description": null
       },
       {
+        "name": "interactiveLaneLabels",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "intervals",
         "kind": "property",
         "type": "readonly GridLaneInterval[]",
@@ -35395,6 +35936,13 @@
         "name": "inverted",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "laneLabelWidth",
+        "kind": "property",
+        "type": "number | undefined",
         "required": false,
         "description": null
       },
@@ -38834,7 +39382,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 132,
+      "line": 133,
       "column": 14
     },
     "exportPaths": [
@@ -38856,7 +39404,7 @@
     "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-      "line": 264,
+      "line": 266,
       "column": 14
     },
     "exportPaths": [

@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.1.0
+
+### Minor Changes
+
+- fcfe9d5: Add the controlled hierarchical Gantt component with serializable task, scale, dependency, progress, and interaction contracts.
+
 ## 32.0.1
 
 ### Patch Changes

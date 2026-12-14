@@ -2427,6 +2427,35 @@ Export paths: `src/index.ts`
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 
+## Gantt
+
+Source: `src/features/gantt/adapters/inbound/Gantt.tsx:32:14`
+
+Composes controlled hierarchical tasks over the shared TimeGrid and GridView foundations.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| currentDate | ``${string}Z` \| undefined` | no | — |  |
+| defaultExpandedTaskIds | `readonly string[] \| undefined` | no | — |  |
+| editable | `boolean \| undefined` | no | — |  |
+| expandedTaskIds | `readonly string[] \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| nonWorkingDays | `readonly GanttWeekday[] \| undefined` | no | — |  |
+| onExpandedTaskIdsChange | `((event: GanttExpandedTaskIdsChangeEvent) => void) \| undefined` | no | — |  |
+| onSelectedTaskIdsChange | `((event: GanttSelectedTaskIdsChangeEvent) => void) \| undefined` | no | — |  |
+| onTaskMove | `((event: GanttTaskMoveEvent) => void) \| undefined` | no | — |  |
+| onTaskResize | `((event: GanttTaskResizeEvent) => void) \| undefined` | no | — |  |
+| resizeHandle | `GridResizeHandle \| undefined` | no | — |  |
+| scale | `GanttScale \| undefined` | no | — |  |
+| selectedTaskIds | `readonly string[] \| undefined` | no | — |  |
+| tasks | `readonly GanttTask[]` | yes | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+
 ## Gradient
 
 Source: `src/features/gradient/adapters/inbound/Gradient.tsx:59:14`
@@ -5372,8 +5401,10 @@ Export paths: `src/index.ts`
 | focusedIntervalId | `string \| undefined` | no | — |  |
 | height | `number` | yes | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| interactiveLaneLabels | `boolean \| undefined` | no | `false` |  |
 | intervals | `readonly TimeGridInterval[]` | yes | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
+| laneLabelWidth | `number \| undefined` | no | `0` |  |
 | lanes | `readonly TimeGridLane[]` | yes | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | onFocusedIntervalIdChange | `(id: string) => void \| undefined` | no | — |  |

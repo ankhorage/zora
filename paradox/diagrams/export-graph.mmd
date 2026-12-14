@@ -284,6 +284,13 @@ graph LR
   module_src_features_game_utils_useGameEntityMeasurement_ts["src/features/game/utils/useGameEntityMeasurement.ts"]
   module_src_features_game_utils_useGameEntityMotionProgress_ts["src/features/game/utils/useGameEntityMotionProgress.ts"]
   module_src_features_game_utils_useGameReducedMotion_ts["src/features/game/utils/useGameReducedMotion.ts"]
+  module_src_features_gantt_adapters_inbound_Gantt_tsx["src/features/gantt/adapters/inbound/Gantt.tsx"]
+  module_src_features_gantt_application_createGanttDependencyConnectors_ts["src/features/gantt/application/createGanttDependencyConnectors.ts"]
+  module_src_features_gantt_application_createGanttInteractionItems_ts["src/features/gantt/application/createGanttInteractionItems.ts"]
+  module_src_features_gantt_application_createGanttRows_ts["src/features/gantt/application/createGanttRows.ts"]
+  module_src_features_gantt_application_createGanttTimeline_ts["src/features/gantt/application/createGanttTimeline.ts"]
+  module_src_features_gantt_ganttMeta_ts["src/features/gantt/ganttMeta.ts"]
+  module_src_features_gantt_public_ts["src/features/gantt/public.ts"]
   module_src_features_gradient_adapters_inbound_Gradient_tsx["src/features/gradient/adapters/inbound/Gradient.tsx"]
   module_src_features_gradient_adapters_inbound_GradientRendererContext_tsx["src/features/gradient/adapters/inbound/GradientRendererContext.tsx"]
   module_src_features_gradient_gradientMeta_ts["src/features/gradient/gradientMeta.ts"]
@@ -678,6 +685,7 @@ graph LR
   module_src_types_form_ts["src/types/form.ts"]
   module_src_types_gamePresentation_ts["src/types/gamePresentation.ts"]
   module_src_types_gameRuntime_ts["src/types/gameRuntime.ts"]
+  module_src_types_gantt_ts["src/types/gantt.ts"]
   module_src_types_gradient_ts["src/types/gradient.ts"]
   module_src_types_graph_node_ts["src/types/graph-node.ts"]
   module_src_types_graph_view_spacing_ts["src/types/graph-view-spacing.ts"]
@@ -1409,6 +1417,42 @@ graph LR
   export_GameProps["GameProps"]
   module_src_types_gamePresentation_ts --> export_GameProps
   export_GameProps -.-> export_ZoraThemeMode
+  export_Gantt["Gantt"]
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> export_Gantt
+  export_GanttExpandedTaskIdsChangeEvent["GanttExpandedTaskIdsChangeEvent"]
+  module_src_types_gantt_ts --> export_GanttExpandedTaskIdsChangeEvent
+  export_GanttManifestProps["GanttManifestProps"]
+  module_src_types_gantt_ts --> export_GanttManifestProps
+  export_GanttManifestProps -.-> export_GanttScale
+  export_GanttManifestProps -.-> export_GanttTask
+  export_GanttManifestProps -.-> export_GanttWeekday
+  export_GanttProps["GanttProps"]
+  module_src_types_gantt_ts --> export_GanttProps
+  export_GanttProps -.-> export_GanttExpandedTaskIdsChangeEvent
+  export_GanttProps -.-> export_GanttScale
+  export_GanttProps -.-> export_GanttSelectedTaskIdsChangeEvent
+  export_GanttProps -.-> export_GanttTask
+  export_GanttProps -.-> export_GanttTaskMoveEvent
+  export_GanttProps -.-> export_GanttTaskResizeEvent
+  export_GanttProps -.-> export_GanttWeekday
+  export_GanttProps -.-> export_ZoraThemeMode
+  export_GanttScale["GanttScale"]
+  module_src_types_gantt_ts --> export_GanttScale
+  export_GanttSelectedTaskIdsChangeEvent["GanttSelectedTaskIdsChangeEvent"]
+  module_src_types_gantt_ts --> export_GanttSelectedTaskIdsChangeEvent
+  export_GanttTask["GanttTask"]
+  module_src_types_gantt_ts --> export_GanttTask
+  export_GanttTask -.-> export_GanttTaskRange
+  export_GanttTaskMoveEvent["GanttTaskMoveEvent"]
+  module_src_types_gantt_ts --> export_GanttTaskMoveEvent
+  export_GanttTaskMoveEvent -.-> export_GanttTaskRange
+  export_GanttTaskRange["GanttTaskRange"]
+  module_src_types_gantt_ts --> export_GanttTaskRange
+  export_GanttTaskResizeEvent["GanttTaskResizeEvent"]
+  module_src_types_gantt_ts --> export_GanttTaskResizeEvent
+  export_GanttTaskResizeEvent -.-> export_GanttTaskRange
+  export_GanttWeekday["GanttWeekday"]
+  module_src_types_gantt_ts --> export_GanttWeekday
   export_getExplorerNextFocusId["getExplorerNextFocusId"]
   module_src_features_explorer_application_getExplorerNextFocusId_ts --> export_getExplorerNextFocusId
   export_Gradient["Gradient"]

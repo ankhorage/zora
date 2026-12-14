@@ -284,6 +284,13 @@ graph LR
   module_src_features_game_utils_useGameEntityMeasurement_ts["src/features/game/utils/useGameEntityMeasurement.ts"]
   module_src_features_game_utils_useGameEntityMotionProgress_ts["src/features/game/utils/useGameEntityMotionProgress.ts"]
   module_src_features_game_utils_useGameReducedMotion_ts["src/features/game/utils/useGameReducedMotion.ts"]
+  module_src_features_gantt_adapters_inbound_Gantt_tsx["src/features/gantt/adapters/inbound/Gantt.tsx"]
+  module_src_features_gantt_application_createGanttDependencyConnectors_ts["src/features/gantt/application/createGanttDependencyConnectors.ts"]
+  module_src_features_gantt_application_createGanttInteractionItems_ts["src/features/gantt/application/createGanttInteractionItems.ts"]
+  module_src_features_gantt_application_createGanttRows_ts["src/features/gantt/application/createGanttRows.ts"]
+  module_src_features_gantt_application_createGanttTimeline_ts["src/features/gantt/application/createGanttTimeline.ts"]
+  module_src_features_gantt_ganttMeta_ts["src/features/gantt/ganttMeta.ts"]
+  module_src_features_gantt_public_ts["src/features/gantt/public.ts"]
   module_src_features_gradient_adapters_inbound_Gradient_tsx["src/features/gradient/adapters/inbound/Gradient.tsx"]
   module_src_features_gradient_adapters_inbound_GradientRendererContext_tsx["src/features/gradient/adapters/inbound/GradientRendererContext.tsx"]
   module_src_features_gradient_gradientMeta_ts["src/features/gradient/gradientMeta.ts"]
@@ -678,6 +685,7 @@ graph LR
   module_src_types_form_ts["src/types/form.ts"]
   module_src_types_gamePresentation_ts["src/types/gamePresentation.ts"]
   module_src_types_gameRuntime_ts["src/types/gameRuntime.ts"]
+  module_src_types_gantt_ts["src/types/gantt.ts"]
   module_src_types_gradient_ts["src/types/gradient.ts"]
   module_src_types_graph_node_ts["src/types/graph-node.ts"]
   module_src_types_graph_view_spacing_ts["src/types/graph-view-spacing.ts"]
@@ -1441,6 +1449,29 @@ graph LR
   module_src_features_game_utils_useGameEntityMotionProgress_ts --> module_src_features_game_utils_resolveGameEntityMotionPlan_ts
   module_src_features_game_utils_useGameEntityMotionProgress_ts --> module_src_types_gamePresentation_ts
   module_src_features_game_utils_useGameReducedMotion_ts --> module_src_features_accessibility_utils_useSystemReducedMotion_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_button_public_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_gantt_application_createGanttDependencyConnectors_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_gantt_application_createGanttInteractionItems_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_gantt_application_createGanttRows_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_gantt_application_createGanttTimeline_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_grid_interactions_public_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_grid_rulers_public_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_layout_public_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_time_grid_public_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_features_typography_public_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_types_gantt_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_types_grid_interactions_ts
+  module_src_features_gantt_adapters_inbound_Gantt_tsx --> module_src_types_grid_view_ts
+  module_src_features_gantt_application_createGanttDependencyConnectors_ts --> module_src_types_gantt_ts
+  module_src_features_gantt_application_createGanttInteractionItems_ts --> module_src_types_gantt_ts
+  module_src_features_gantt_application_createGanttInteractionItems_ts --> module_src_types_grid_interactions_ts
+  module_src_features_gantt_application_createGanttInteractionItems_ts --> module_src_types_time_grid_ts
+  module_src_features_gantt_application_createGanttRows_ts --> module_src_types_gantt_ts
+  module_src_features_gantt_application_createGanttTimeline_ts --> module_src_types_gantt_ts
+  module_src_features_gantt_application_createGanttTimeline_ts --> module_src_types_time_grid_ts
+  module_src_features_gantt_ganttMeta_ts --> module_src_types_authoring_ts
   module_src_features_gradient_adapters_inbound_Gradient_tsx --> module_src_features_gradient_adapters_inbound_GradientRendererContext_tsx
   module_src_features_gradient_adapters_inbound_Gradient_tsx --> module_src_features_layout_public_ts
   module_src_features_gradient_adapters_inbound_Gradient_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -1868,6 +1899,7 @@ graph LR
   module_src_features_registry_componentMeta_ts --> module_src_features_game_meta_gameMeasurementProbeMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_game_meta_gameMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_game_meta_gameOverlayMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_gantt_ganttMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_gradient_gradientMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_grid_interactions_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_grid_rulers_meta_ts
@@ -1974,6 +2006,7 @@ graph LR
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_form_switch_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_form_text_input_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_game_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_gantt_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_gradient_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_grid_interactions_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_grid_rulers_public_ts
@@ -2420,6 +2453,8 @@ graph LR
   module_src_types_form_ts --> module_src_types_button_ts
   module_src_types_form_ts --> module_src_types_text_input_ts
   module_src_types_gamePresentation_ts --> module_src_types_base_ts
+  module_src_types_gantt_ts --> module_src_types_base_ts
+  module_src_types_gantt_ts --> module_src_types_temporal_ts
   module_src_types_gradient_ts --> module_src_types_base_ts
   module_src_types_gradient_ts --> module_src_types_layout_ts
   module_src_types_graph_node_ts --> module_src_types_base_ts

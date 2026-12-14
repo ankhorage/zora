@@ -3610,6 +3610,147 @@ Source: `src/types/gamePresentation.ts:98:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
+## Gantt
+
+Kind: `value`
+Module: `src/features/gantt/adapters/inbound/Gantt.tsx`
+Source: `src/features/gantt/adapters/inbound/Gantt.tsx:32:14`
+
+Composes controlled hierarchical tasks over the shared TimeGrid and GridView foundations.
+
+## GanttExpandedTaskIdsChangeEvent
+
+Kind: `type`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:39:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| expandedTaskIds | property | `readonly string[]` | yes |  |
+
+## GanttManifestProps
+
+Kind: `type`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:49:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| currentDate | property | ``${string}Z` \| undefined` | no |  |
+| expandedTaskIds | property | `readonly string[] \| undefined` | no |  |
+| nonWorkingDays | property | `readonly GanttWeekday[] \| undefined` | no |  |
+| scale | property | `GanttScale \| undefined` | no |  |
+| selectedTaskIds | property | `readonly string[] \| undefined` | no |  |
+| tasks | property | `readonly GanttTask[]` | yes |  |
+
+## GanttProps
+
+Kind: `type`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:59:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| currentDate | property | ``${string}Z` \| undefined` | no |  |
+| defaultExpandedTaskIds | property | `readonly string[] \| undefined` | no |  |
+| editable | property | `boolean \| undefined` | no |  |
+| expandedTaskIds | property | `readonly string[] \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| nonWorkingDays | property | `readonly GanttWeekday[] \| undefined` | no |  |
+| onExpandedTaskIdsChange | property | `((event: GanttExpandedTaskIdsChangeEvent) => void) \| undefined` | no |  |
+| onSelectedTaskIdsChange | property | `((event: GanttSelectedTaskIdsChangeEvent) => void) \| undefined` | no |  |
+| onTaskMove | property | `((event: GanttTaskMoveEvent) => void) \| undefined` | no |  |
+| onTaskResize | property | `((event: GanttTaskResizeEvent) => void) \| undefined` | no |  |
+| resizeHandle | property | `GridResizeHandle \| undefined` | no |  |
+| scale | property | `GanttScale \| undefined` | no |  |
+| selectedTaskIds | property | `readonly string[] \| undefined` | no |  |
+| tasks | property | `readonly GanttTask[]` | yes |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
+## GanttScale
+
+Kind: `unknown`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:6:1`
+
+## GanttSelectedTaskIdsChangeEvent
+
+Kind: `type`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:44:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| selectedTaskIds | property | `readonly string[]` | yes |  |
+
+## GanttTask
+
+Kind: `type`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:15:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dependencyIds | property | `readonly string[] \| undefined` | no |  |
+| editable | property | `boolean \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| milestone | property | `boolean \| undefined` | no |  |
+| parentId | property | `string \| undefined` | no |  |
+| progress | property | `number \| undefined` | no |  |
+| range | property | `GanttTaskRange` | yes |  |
+| title | property | `string` | yes |  |
+
+## GanttTaskMoveEvent
+
+Kind: `type`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:27:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| range | property | `GanttTaskRange` | yes |  |
+| taskId | property | `string` | yes |  |
+
+## GanttTaskRange
+
+Kind: `unknown`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:10:1`
+
+## GanttTaskResizeEvent
+
+Kind: `type`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:33:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| range | property | `GanttTaskRange` | yes |  |
+| taskId | property | `string` | yes |  |
+
+## GanttWeekday
+
+Kind: `unknown`
+Module: `src/types/gantt.ts`
+Source: `src/types/gantt.ts:7:1`
+
 ## getExplorerNextFocusId
 
 Kind: `function`
@@ -8548,8 +8689,10 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   contentWidth,
   focusedIntervalId,
   height,
+  interactiveLaneLabels = false,
   interactionPolicy,
   intervals,
+  laneLabelWidth = 0,
   lanes,
   onFocusedIntervalIdChange,
   onIntervalPress,
@@ -8572,8 +8715,10 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   contentWidth,
   focusedIntervalId,
   height,
+  interactiveLaneLabels = false,
   interactionPolicy,
   intervals,
+  laneLabelWidth = 0,
   lanes,
   onFocusedIntervalIdChange,
   onIntervalPress,
@@ -8620,8 +8765,10 @@ Source: `src/types/time-grid.ts:18:1`
 | focusedIntervalId | property | `string \| undefined` | no |  |
 | height | property | `number` | yes |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| interactiveLaneLabels | property | `boolean \| undefined` | no |  |
 | intervals | property | `readonly GridLaneInterval[]` | yes |  |
 | inverted | property | `boolean \| undefined` | no |  |
+| laneLabelWidth | property | `number \| undefined` | no |  |
 | lanes | property | `readonly GridLane[]` | yes |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onFocusedIntervalIdChange | property | `((id: string) => void) \| undefined` | no |  |
@@ -9527,13 +9674,13 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:132:14`
+Source: `src/features/registry/componentMeta.ts:133:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:264:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:266:14`
 
 The complete ZORA runtime component registry for deliberate whole-library consumption.
 
