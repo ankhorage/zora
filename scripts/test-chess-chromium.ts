@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { assert } from './utils/assert';
+import { assertChromeDiagnostics } from './utils/assertChromeDiagnostics';
+import { buildBrowserFixtureAsync } from './utils/buildBrowserFixture';
 import {
   allocateChromeDebugPortAsync,
   ChromeDevToolsProtocol,
@@ -26,12 +28,11 @@ const chromiumCommand = resolveChromeCommand();
 /*** Exercise ChessBoard's real React Native Web hit targets through Chromium native input. */
 async function testChessChromiumAsync() {
   const bundlePath = join(temporaryRoot, 'chess-acceptance.js');
-  const build = await Bun.build({
-    entrypoints: [join(repositoryRoot, 'test-fixtures/chessChromiumAcceptance.tsx')],
-    format: 'esm',
-    naming: 'chess-acceptance.js',
-    outdir: temporaryRoot,
-    plugins: [
+  await buildBrowserFixtureAsync(
+    join(repositoryRoot, 'test-fixtures/chessChromiumAcceptance.tsx'),
+    temporaryRoot,
+    'chess-acceptance.js',
+    [
       {
         name: 'react-native-web',
         setup(build) {
@@ -39,9 +40,7 @@ async function testChessChromiumAsync() {
         },
       },
     ],
-    target: 'browser',
-  });
-  assert(build.success, build.logs.map(({ message }) => message).join('\n'));
+  );
   const server = Bun.serve({
     fetch(request) {
       return new URL(request.url).pathname === '/chess-acceptance.js'
@@ -88,14 +87,7 @@ async function testChessChromiumAsync() {
       responsive.events.at(-1) === 'press:3:1',
       `Resized target did not emit the expected intent: ${JSON.stringify(responsive.events)}`,
     );
-    assert(
-      browser.exceptions.length === 0,
-      `Chromium exceptions: ${browser.exceptions.join('\n')}`,
-    );
-    assert(
-      browser.consoleErrors.length === 0,
-      `Chromium console errors: ${browser.consoleErrors.join('\n')}`,
-    );
+    assertChromeDiagnostics(browser);
     console.log(
       'Chromium ChessBoard acceptance passed: rectangular white/black targets, mouse/touch intents, and responsive targets.',
     );

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { assert } from './utils/assert';
+import { buildBrowserFixtureAsync } from './utils/buildBrowserFixture';
 import { createReactNativeWebBunPlugin } from './utils/createReactNativeWebBunPlugin';
 import {
   allocateChromeDebugPortAsync,
@@ -42,15 +43,12 @@ const manualPreview = process.env.FLOW_CHROMIUM_PREVIEW === '1';
 /*** Exercise controlled FlowCanvas interactions through real Chromium pointer and keyboard input. */
 async function testFlowCanvasChromiumAsync() {
   const bundlePath = join(temporaryRoot, 'flow-canvas-acceptance.js');
-  const build = await Bun.build({
-    entrypoints: [join(repositoryRoot, 'test-fixtures/flowCanvasChromiumAcceptance.tsx')],
-    format: 'esm',
-    naming: 'flow-canvas-acceptance.js',
-    outdir: temporaryRoot,
-    plugins: [createReactNativeWebBunPlugin(reactNativeWebEntry, reactNativeSvgWebEntry)],
-    target: 'browser',
-  });
-  assert(build.success, build.logs.map(({ message }) => message).join('\n'));
+  await buildBrowserFixtureAsync(
+    join(repositoryRoot, 'test-fixtures/flowCanvasChromiumAcceptance.tsx'),
+    temporaryRoot,
+    'flow-canvas-acceptance.js',
+    [createReactNativeWebBunPlugin(reactNativeWebEntry, reactNativeSvgWebEntry)],
+  );
   const server = Bun.serve({
     fetch(request) {
       return new URL(request.url).pathname === '/flow-canvas-acceptance.js'

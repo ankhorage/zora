@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 import { assert } from './utils/assert';
+import { buildBrowserFixtureAsync } from './utils/buildBrowserFixture';
 import { createReactNativeWebBunPlugin } from './utils/createReactNativeWebBunPlugin';
 import {
   allocateChromeDebugPortAsync,
@@ -59,15 +60,12 @@ const reactNativeSvgWebEntry = Bun.resolveSync(
 
 /** Measure mount, pan, zoom, node movement, and connection layout work on public FlowCanvas graphs. */
 async function benchmarkFlowCanvasAsync() {
-  const build = await Bun.build({
-    entrypoints: [join(repositoryRoot, 'test-fixtures', 'flowCanvasBenchmark.tsx')],
-    format: 'esm',
-    naming: 'benchmark.js',
-    outdir: temporaryRoot,
-    plugins: [createReactNativeWebBunPlugin(reactNativeWebEntry, reactNativeSvgWebEntry)],
-    target: 'browser',
-  });
-  assert(build.success, build.logs.map(({ message }) => message).join('\n'));
+  await buildBrowserFixtureAsync(
+    join(repositoryRoot, 'test-fixtures', 'flowCanvasBenchmark.tsx'),
+    temporaryRoot,
+    'benchmark.js',
+    [createReactNativeWebBunPlugin(reactNativeWebEntry, reactNativeSvgWebEntry)],
+  );
   const server = Bun.serve({
     port: 0,
     fetch: (request) =>

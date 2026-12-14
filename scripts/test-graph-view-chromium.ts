@@ -5,6 +5,8 @@ import { join, resolve } from 'node:path';
 import { isRecord } from '@ankhorage/utility/object';
 
 import { assert } from './utils/assert';
+import { assertChromeDiagnostics } from './utils/assertChromeDiagnostics';
+import { buildBrowserFixtureAsync } from './utils/buildBrowserFixture';
 import {
   allocateChromeDebugPortAsync,
   ChromeDevToolsProtocol,
@@ -21,14 +23,11 @@ const chromiumCommand = resolveChromeCommand();
 /*** Execute real-browser stable-topology acceptance at representative repository counts. */
 async function testGraphViewChromiumAsync() {
   const bundlePath = join(temporaryRoot, 'graph-view-acceptance.js');
-  const build = await Bun.build({
-    entrypoints: [join(repositoryRoot, 'test-fixtures/graphViewChromiumAcceptance.tsx')],
-    format: 'esm',
-    naming: 'graph-view-acceptance.js',
-    outdir: temporaryRoot,
-    target: 'browser',
-  });
-  assert(build.success, build.logs.map(({ message }) => message).join('\n'));
+  await buildBrowserFixtureAsync(
+    join(repositoryRoot, 'test-fixtures/graphViewChromiumAcceptance.tsx'),
+    temporaryRoot,
+    'graph-view-acceptance.js',
+  );
   const server = Bun.serve({
     fetch(request) {
       const path = new URL(request.url).pathname;
@@ -259,14 +258,7 @@ async function testGraphViewChromiumAsync() {
         `Longer label did not restart ELK at ${repositoryCount}.`,
       );
     }
-    assert(
-      browser.exceptions.length === 0,
-      `Chromium exceptions: ${browser.exceptions.join('\n')}`,
-    );
-    assert(
-      browser.consoleErrors.length === 0,
-      `Chromium console errors: ${browser.consoleErrors.join('\n')}`,
-    );
+    assertChromeDiagnostics(browser);
     console.log(
       `Chromium GraphView acceptance passed: src double-press once; layout sorts ${beforeInteractionSorts}; measurement and viewport unchanged; narrow ELK fit and 0→1→5 plus 5/20/87 topology suites passed.`,
     );
