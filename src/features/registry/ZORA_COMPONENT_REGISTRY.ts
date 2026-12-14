@@ -76,6 +76,7 @@ import { Rating } from '../rating/public';
 import { Reader } from '../reader/public';
 import { RichText } from '../rich-text/public';
 import { BarcodeScannerView, CameraPermissionView, ScanOverlay } from '../scanner/public';
+import { Scheduler } from '../scheduler/public';
 import { ScreenSection, SectionHeader } from '../section/public';
 import { SegmentedControl } from '../segmented-control/public';
 import { SelectableItem } from '../selection/public';
@@ -141,6 +142,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   ButtonGroup,
   Card,
   Calendar,
+  Scheduler,
   Checkbox,
   CheckboxGroup,
   Chip,

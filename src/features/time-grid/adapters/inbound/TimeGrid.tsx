@@ -39,6 +39,8 @@ export function TimeGrid({
   selectedIntervalIds = [],
   testID,
   viewportControls,
+  viewport: controlledViewport,
+  viewportInteraction,
   width,
   zoom,
 }: TimeGridProps) {
@@ -50,7 +52,7 @@ export function TimeGrid({
     offsetX: 0,
     offsetY: 0,
   }));
-  const viewport = React.useMemo<GridViewport>(
+  const uncontrolledViewport = React.useMemo<GridViewport>(
     () => ({
       ...scrollOffsets,
       height,
@@ -60,6 +62,7 @@ export function TimeGrid({
     }),
     [gridWidth, height, scale, scrollOffsets],
   );
+  const viewport = controlledViewport ?? uncontrolledViewport;
   const intervalById = React.useMemo(
     () => new Map(intervals.map((interval) => [interval.id, interval])),
     [intervals],
@@ -112,14 +115,15 @@ export function TimeGrid({
 
   const handleViewportChange = React.useCallback(
     (nextViewport: GridViewport) => {
-      setScrollOffsets((current) =>
-        current.offsetX === nextViewport.offsetX && current.offsetY === nextViewport.offsetY
-          ? current
-          : { offsetX: nextViewport.offsetX, offsetY: nextViewport.offsetY },
-      );
+      if (controlledViewport === undefined)
+        setScrollOffsets((current) =>
+          current.offsetX === nextViewport.offsetX && current.offsetY === nextViewport.offsetY
+            ? current
+            : { offsetX: nextViewport.offsetX, offsetY: nextViewport.offsetY },
+        );
       onViewportChange?.(nextViewport);
     },
-    [onViewportChange],
+    [controlledViewport, onViewportChange],
   );
 
   const resolveNextFocusId = React.useCallback(
@@ -198,7 +202,9 @@ export function TimeGrid({
         renderWorldLayer={renderWorldLayer}
         revealPaddingPixels={revealPaddingPixels}
         testID={testID === undefined ? undefined : `${testID}-viewport`}
+        viewport={controlledViewport}
         viewportControls={viewportControls}
+        viewportInteraction={viewportInteraction}
         width={gridWidth}
         zoom={zoom}
         onViewportChange={handleViewportChange}

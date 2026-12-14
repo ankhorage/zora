@@ -92,6 +92,7 @@ import { ratingMeta } from '../rating/ratingMeta';
 import { readerMeta } from '../reader/meta';
 import { richTextMeta } from '../rich-text/richTextMeta';
 import { barcodeScannerViewMeta, cameraPermissionViewMeta, scanOverlayMeta } from '../scanner/meta';
+import { schedulerMeta } from '../scheduler/schedulerMeta';
 import { screenSectionMeta } from '../section/screenSectionMeta';
 import { sectionHeaderMeta } from '../section/sectionHeaderMeta';
 import { segmentedControlMeta } from '../segmented-control/segmentedControlMeta';
@@ -154,6 +155,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   ButtonGroup: buttonGroupMeta,
   Card: cardMeta,
   Calendar: calendarMeta,
+  Scheduler: schedulerMeta,
   Checkbox: checkboxMeta,
   CheckboxGroup: checkboxGroupMeta,
   Chip: chipMeta,

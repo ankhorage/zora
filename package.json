@@ -177,6 +177,13 @@
       "import": "./dist/features/calendar/public.js",
       "default": "./dist/features/calendar/public.js"
     },
+    "./scheduler": {
+      "react-native": "./src/features/scheduler/public.ts",
+      "browser": "./src/features/scheduler/public.ts",
+      "types": "./dist/features/scheduler/public.d.ts",
+      "import": "./dist/features/scheduler/public.js",
+      "default": "./dist/features/scheduler/public.js"
+    },
     "./card": {
       "react-native": "./src/features/card/public.ts",
       "browser": "./src/features/card/public.ts",

@@ -33,8 +33,12 @@ export interface TimeGridProps extends ZoraBaseProps {
   readonly overscanPixels?: number;
   readonly revealPaddingPixels?: number;
   readonly selectedIntervalIds?: readonly string[];
+  /** Canonical controlled viewport passed through to GridView without creating a parallel viewport model. */
+  readonly viewport?: GridViewport;
   /** Controls the shared viewport affordances for compositions that provide their own navigation. */
   readonly viewportControls?: 'hidden' | 'visible';
+  /** Preserves GridView's viewport ownership when an outer composition owns item interactions. */
+  readonly viewportInteraction?: 'enabled' | 'locked';
   readonly zoom?: number;
   readonly renderInterval: (interval: TimeGridInterval, selected: boolean) => React.ReactNode;
   readonly onFocusedIntervalIdChange?: (id: string) => void;
