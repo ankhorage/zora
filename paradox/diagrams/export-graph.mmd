@@ -2190,6 +2190,7 @@ graph LR
   export_TemporalAllDayEvent -.-> export_TemporalDataValue
   export_TemporalAllDayEvent -.-> export_TemporalEventStatus
   export_TemporalAllDayEvent -.-> export_TemporalInteroperabilityData
+  export_TemporalAllDayEvent -.-> export_TemporalInvitation
   export_TemporalAllDayEvent -.-> export_TemporalParticipant
   export_TemporalAllDayEvent -.-> export_TemporalRecurrence
   export_TemporalAllDayEvent -.-> export_TemporalRecurrenceException
@@ -2199,6 +2200,8 @@ graph LR
   module_src_types_temporal_ts --> export_TemporalAllDayRange
   export_TemporalAvailability["TemporalAvailability"]
   module_src_types_temporal_ts --> export_TemporalAvailability
+  export_TemporalCalDavResource["TemporalCalDavResource"]
+  module_src_types_temporal_ts --> export_TemporalCalDavResource
   export_TemporalDataValue["TemporalDataValue"]
   module_src_types_temporal_ts --> export_TemporalDataValue
   export_TemporalDate["TemporalDate"]
@@ -2212,13 +2215,33 @@ graph LR
   export_TemporalExpandedOccurrence["TemporalExpandedOccurrence"]
   module_src_features_calendar_application_expandTemporalRecurrence_ts --> export_TemporalExpandedOccurrence
   export_TemporalExpandedOccurrence -.-> export_TemporalEvent
+  export_TemporalImipEnvelope["TemporalImipEnvelope"]
+  module_src_types_temporal_ts --> export_TemporalImipEnvelope
+  export_TemporalImipEnvelope -.-> export_TemporalInvitationMethod
   export_TemporalInstant["TemporalInstant"]
   module_src_types_temporal_ts --> export_TemporalInstant
   export_TemporalInteroperabilityData["TemporalInteroperabilityData"]
   module_src_types_temporal_ts --> export_TemporalInteroperabilityData
   export_TemporalInteroperabilityData -.-> export_TemporalDataValue
+  export_TemporalInteroperabilityData -.-> export_TemporalInteroperabilityFormat
+  export_TemporalInteroperabilityFormat["TemporalInteroperabilityFormat"]
+  module_src_types_temporal_ts --> export_TemporalInteroperabilityFormat
+  export_TemporalInvitation["TemporalInvitation"]
+  module_src_types_temporal_ts --> export_TemporalInvitation
+  export_TemporalInvitation -.-> export_TemporalInvitationMethod
+  export_TemporalInvitation -.-> export_TemporalInvitationState
+  export_TemporalInvitationMethod["TemporalInvitationMethod"]
+  module_src_types_temporal_ts --> export_TemporalInvitationMethod
+  export_TemporalInvitationResponse["TemporalInvitationResponse"]
+  module_src_types_temporal_ts --> export_TemporalInvitationResponse
+  export_TemporalInvitationResponse -.-> export_TemporalRange
+  export_TemporalInvitationState["TemporalInvitationState"]
+  module_src_types_temporal_ts --> export_TemporalInvitationState
   export_TemporalParticipant["TemporalParticipant"]
   module_src_types_temporal_ts --> export_TemporalParticipant
+  export_TemporalParticipant -.-> export_TemporalParticipantResponse
+  export_TemporalParticipantResponse["TemporalParticipantResponse"]
+  module_src_types_temporal_ts --> export_TemporalParticipantResponse
   export_TemporalRange["TemporalRange"]
   module_src_types_temporal_ts --> export_TemporalRange
   export_TemporalRecurrence["TemporalRecurrence"]
@@ -2236,6 +2259,7 @@ graph LR
   export_TemporalTimedEvent -.-> export_TemporalDataValue
   export_TemporalTimedEvent -.-> export_TemporalEventStatus
   export_TemporalTimedEvent -.-> export_TemporalInteroperabilityData
+  export_TemporalTimedEvent -.-> export_TemporalInvitation
   export_TemporalTimedEvent -.-> export_TemporalParticipant
   export_TemporalTimedEvent -.-> export_TemporalRecurrence
   export_TemporalTimedEvent -.-> export_TemporalRecurrenceException

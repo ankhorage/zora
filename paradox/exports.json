@@ -4259,7 +4259,7 @@
   {
     "name": "Calendar",
     "title": null,
-    "description": "Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.",
+    "description": "Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -4267,7 +4267,7 @@
     "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
     "sourceLocation": {
       "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-      "line": 44,
+      "line": 48,
       "column": 14
     },
     "exportPaths": [
@@ -33922,7 +33922,7 @@
     "modulePath": "src/types/temporal.ts",
     "sourceLocation": {
       "filePath": "src/types/temporal.ts",
-      "line": 174,
+      "line": 233,
       "column": 1
     },
     "exportPaths": [
@@ -33934,6 +33934,7 @@
       "TemporalDataValue",
       "TemporalEventStatus",
       "TemporalInteroperabilityData",
+      "TemporalInvitation",
       "TemporalParticipant",
       "TemporalRecurrence",
       "TemporalRecurrenceException",
@@ -33995,6 +33996,13 @@
         "name": "interoperability",
         "kind": "property",
         "type": "readonly TemporalInteroperabilityData[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "invitation",
+        "kind": "property",
+        "type": "TemporalInvitation | undefined",
         "required": false,
         "description": null
       },
@@ -34123,6 +34131,57 @@
     "structuredRows": []
   },
   {
+    "name": "TemporalCalDavResource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/temporal.ts",
+    "sourceLocation": {
+      "filePath": "src/types/temporal.ts",
+      "line": 195,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "calendarData",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "eTag",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "href",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "scheduleTag",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "TemporalDataValue",
     "title": null,
     "description": null,
@@ -34199,7 +34258,7 @@
     "modulePath": "src/types/temporal.ts",
     "sourceLocation": {
       "filePath": "src/types/temporal.ts",
-      "line": 184,
+      "line": 243,
       "column": 1
     },
     "exportPaths": [
@@ -34272,6 +34331,59 @@
     "structuredRows": []
   },
   {
+    "name": "TemporalImipEnvelope",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/temporal.ts",
+    "sourceLocation": {
+      "filePath": "src/types/temporal.ts",
+      "line": 184,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalInvitationMethod"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "calendarData",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "method",
+        "kind": "property",
+        "type": "TemporalInvitationMethod",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "recipients",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sender",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "TemporalInstant",
     "title": null,
     "description": null,
@@ -34304,21 +34416,22 @@
     "modulePath": "src/types/temporal.ts",
     "sourceLocation": {
       "filePath": "src/types/temporal.ts",
-      "line": 139,
+      "line": 175,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
-      "TemporalDataValue"
+      "TemporalDataValue",
+      "TemporalInteroperabilityFormat"
     ],
     "signatures": [],
     "members": [
       {
         "name": "format",
         "kind": "property",
-        "type": "\"icalendar\" | \"jcal\" | \"provider\"",
+        "type": "TemporalInteroperabilityFormat",
         "required": true,
         "description": null
       },
@@ -34333,6 +34446,172 @@
     "structuredRows": []
   },
   {
+    "name": "TemporalInteroperabilityFormat",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/temporal.ts",
+    "sourceLocation": {
+      "filePath": "src/types/temporal.ts",
+      "line": 172,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "TemporalInvitation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/temporal.ts",
+    "sourceLocation": {
+      "filePath": "src/types/temporal.ts",
+      "line": 105,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalInvitationMethod",
+      "TemporalInvitationState"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "method",
+        "kind": "property",
+        "type": "TemporalInvitationMethod",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sequence",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "state",
+        "kind": "property",
+        "type": "TemporalInvitationState",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "uid",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "TemporalInvitationMethod",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/temporal.ts",
+    "sourceLocation": {
+      "filePath": "src/types/temporal.ts",
+      "line": 94,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "TemporalInvitationResponse",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/temporal.ts",
+    "sourceLocation": {
+      "filePath": "src/types/temporal.ts",
+      "line": 113,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "comment",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "proposedRange",
+        "kind": "property",
+        "type": "TemporalRange | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "response",
+        "kind": "property",
+        "type": "\"tentative\" | \"declined\" | \"accepted\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "TemporalInvitationState",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/temporal.ts",
+    "sourceLocation": {
+      "filePath": "src/types/temporal.ts",
+      "line": 98,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "TemporalParticipant",
     "title": null,
     "description": null,
@@ -34343,15 +34622,31 @@
     "modulePath": "src/types/temporal.ts",
     "sourceLocation": {
       "filePath": "src/types/temporal.ts",
-      "line": 78,
+      "line": 82,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "TemporalParticipantResponse"
+    ],
     "signatures": [],
     "members": [
+      {
+        "name": "delegatedFrom",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "delegatedTo",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "email",
         "kind": "property",
@@ -34376,7 +34671,7 @@
       {
         "name": "response",
         "kind": "property",
-        "type": "\"tentative\" | \"accepted\" | \"declined\" | \"delegated\" | \"needs-action\" | undefined",
+        "type": "TemporalParticipantResponse | undefined",
         "required": false,
         "description": null
       },
@@ -34386,8 +34681,37 @@
         "type": "\"optional\" | \"organizer\" | \"required\" | \"resource\" | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "rsvpRequested",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "TemporalParticipantResponse",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/temporal.ts",
+    "sourceLocation": {
+      "filePath": "src/types/temporal.ts",
+      "line": 78,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -34423,7 +34747,7 @@
     "modulePath": "src/types/temporal.ts",
     "sourceLocation": {
       "filePath": "src/types/temporal.ts",
-      "line": 117,
+      "line": 150,
       "column": 1
     },
     "exportPaths": [
@@ -34469,7 +34793,7 @@
     "modulePath": "src/types/temporal.ts",
     "sourceLocation": {
       "filePath": "src/types/temporal.ts",
-      "line": 128,
+      "line": 161,
       "column": 1
     },
     "exportPaths": [
@@ -34520,7 +34844,7 @@
     "modulePath": "src/types/temporal.ts",
     "sourceLocation": {
       "filePath": "src/types/temporal.ts",
-      "line": 101,
+      "line": 134,
       "column": 1
     },
     "exportPaths": [
@@ -34592,7 +34916,7 @@
     "modulePath": "src/types/temporal.ts",
     "sourceLocation": {
       "filePath": "src/types/temporal.ts",
-      "line": 90,
+      "line": 123,
       "column": 1
     },
     "exportPaths": [
@@ -34643,7 +34967,7 @@
     "modulePath": "src/types/temporal.ts",
     "sourceLocation": {
       "filePath": "src/types/temporal.ts",
-      "line": 164,
+      "line": 223,
       "column": 1
     },
     "exportPaths": [
@@ -34654,6 +34978,7 @@
       "TemporalDataValue",
       "TemporalEventStatus",
       "TemporalInteroperabilityData",
+      "TemporalInvitation",
       "TemporalParticipant",
       "TemporalRecurrence",
       "TemporalRecurrenceException",
@@ -34716,6 +35041,13 @@
         "name": "interoperability",
         "kind": "property",
         "type": "readonly TemporalInteroperabilityData[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "invitation",
+        "kind": "property",
+        "type": "TemporalInvitation | undefined",
         "required": false,
         "description": null
       },

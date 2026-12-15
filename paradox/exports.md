@@ -1073,9 +1073,9 @@ Surface's accessible-name contract: empty children require an explicit `accessib
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:44:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:48:14`
 
-Renders controlled month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
+Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
 ## CalendarDateChangeEvent
 
@@ -8153,7 +8153,7 @@ Source: `src/types/tabs.ts:10:1`
 
 Kind: `type`
 Module: `src/types/temporal.ts`
-Source: `src/types/temporal.ts:174:1`
+Source: `src/types/temporal.ts:233:1`
 
 ### Members
 
@@ -8167,6 +8167,7 @@ Source: `src/types/temporal.ts:174:1`
 | editable | property | `boolean \| undefined` | no |  |
 | id | property | `string` | yes |  |
 | interoperability | property | `readonly TemporalInteroperabilityData[] \| undefined` | no |  |
+| invitation | property | `TemporalInvitation \| undefined` | no |  |
 | location | property | `string \| undefined` | no |  |
 | metadata | property | `Readonly<Record<string, TemporalDataValue>> \| undefined` | no |  |
 | organizer | property | `TemporalParticipant \| undefined` | no |  |
@@ -8191,6 +8192,21 @@ Kind: `unknown`
 Module: `src/types/temporal.ts`
 Source: `src/types/temporal.ts:69:1`
 
+## TemporalCalDavResource
+
+Kind: `type`
+Module: `src/types/temporal.ts`
+Source: `src/types/temporal.ts:195:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| calendarData | property | `string` | yes |  |
+| eTag | property | `string \| undefined` | no |  |
+| href | property | `string` | yes |  |
+| scheduleTag | property | `string \| undefined` | no |  |
+
 ## TemporalDataValue
 
 Kind: `unknown`
@@ -8213,7 +8229,7 @@ Source: `src/types/temporal.ts:11:1`
 
 Kind: `unknown`
 Module: `src/types/temporal.ts`
-Source: `src/types/temporal.ts:184:1`
+Source: `src/types/temporal.ts:243:1`
 
 ## TemporalEventStatus
 
@@ -8234,6 +8250,21 @@ Source: `src/features/calendar/application/expandTemporalRecurrence.ts:14:1`
 | event | property | `TemporalEvent` | yes |  |
 | recurrenceId | property | ``${number}-${number}-${number}` \| `${string}Z`` | yes |  |
 
+## TemporalImipEnvelope
+
+Kind: `type`
+Module: `src/types/temporal.ts`
+Source: `src/types/temporal.ts:184:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| calendarData | property | `string` | yes |  |
+| method | property | `TemporalInvitationMethod` | yes |  |
+| recipients | property | `readonly string[]` | yes |  |
+| sender | property | `string \| undefined` | no |  |
+
 ## TemporalInstant
 
 Kind: `unknown`
@@ -8244,30 +8275,86 @@ Source: `src/types/temporal.ts:5:1`
 
 Kind: `type`
 Module: `src/types/temporal.ts`
-Source: `src/types/temporal.ts:139:1`
+Source: `src/types/temporal.ts:175:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| format | property | `"icalendar" \| "jcal" \| "provider"` | yes |  |
+| format | property | `TemporalInteroperabilityFormat` | yes |  |
 | value | property | `TemporalDataValue` | yes |  |
+
+## TemporalInteroperabilityFormat
+
+Kind: `unknown`
+Module: `src/types/temporal.ts`
+Source: `src/types/temporal.ts:172:1`
+
+## TemporalInvitation
+
+Kind: `type`
+Module: `src/types/temporal.ts`
+Source: `src/types/temporal.ts:105:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| method | property | `TemporalInvitationMethod` | yes |  |
+| sequence | property | `number` | yes |  |
+| state | property | `TemporalInvitationState` | yes |  |
+| uid | property | `string` | yes |  |
+
+## TemporalInvitationMethod
+
+Kind: `unknown`
+Module: `src/types/temporal.ts`
+Source: `src/types/temporal.ts:94:1`
+
+## TemporalInvitationResponse
+
+Kind: `type`
+Module: `src/types/temporal.ts`
+Source: `src/types/temporal.ts:113:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| comment | property | `string \| undefined` | no |  |
+| proposedRange | property | `TemporalRange \| undefined` | no |  |
+| response | property | `"tentative" \| "declined" \| "accepted"` | yes |  |
+
+## TemporalInvitationState
+
+Kind: `unknown`
+Module: `src/types/temporal.ts`
+Source: `src/types/temporal.ts:98:1`
 
 ## TemporalParticipant
 
 Kind: `type`
 Module: `src/types/temporal.ts`
-Source: `src/types/temporal.ts:78:1`
+Source: `src/types/temporal.ts:82:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| delegatedFrom | property | `readonly string[] \| undefined` | no |  |
+| delegatedTo | property | `readonly string[] \| undefined` | no |  |
 | email | property | `string \| undefined` | no |  |
 | id | property | `string \| undefined` | no |  |
 | name | property | `string \| undefined` | no |  |
-| response | property | `"tentative" \| "accepted" \| "declined" \| "delegated" \| "needs-action" \| undefined` | no |  |
+| response | property | `TemporalParticipantResponse \| undefined` | no |  |
 | role | property | `"optional" \| "organizer" \| "required" \| "resource" \| undefined` | no |  |
+| rsvpRequested | property | `boolean \| undefined` | no |  |
+
+## TemporalParticipantResponse
+
+Kind: `unknown`
+Module: `src/types/temporal.ts`
+Source: `src/types/temporal.ts:78:1`
 
 ## TemporalRange
 
@@ -8279,7 +8366,7 @@ Source: `src/types/temporal.ts:66:1`
 
 Kind: `type`
 Module: `src/types/temporal.ts`
-Source: `src/types/temporal.ts:117:1`
+Source: `src/types/temporal.ts:150:1`
 
 ### Members
 
@@ -8293,7 +8380,7 @@ Source: `src/types/temporal.ts:117:1`
 
 Kind: `type`
 Module: `src/types/temporal.ts`
-Source: `src/types/temporal.ts:128:1`
+Source: `src/types/temporal.ts:161:1`
 
 ### Members
 
@@ -8308,7 +8395,7 @@ Source: `src/types/temporal.ts:128:1`
 
 Kind: `type`
 Module: `src/types/temporal.ts`
-Source: `src/types/temporal.ts:101:1`
+Source: `src/types/temporal.ts:134:1`
 
 ### Members
 
@@ -8326,7 +8413,7 @@ Source: `src/types/temporal.ts:101:1`
 
 Kind: `type`
 Module: `src/types/temporal.ts`
-Source: `src/types/temporal.ts:90:1`
+Source: `src/types/temporal.ts:123:1`
 
 ### Members
 
@@ -8341,7 +8428,7 @@ Source: `src/types/temporal.ts:90:1`
 
 Kind: `type`
 Module: `src/types/temporal.ts`
-Source: `src/types/temporal.ts:164:1`
+Source: `src/types/temporal.ts:223:1`
 
 ### Members
 
@@ -8355,6 +8442,7 @@ Source: `src/types/temporal.ts:164:1`
 | editable | property | `boolean \| undefined` | no |  |
 | id | property | `string` | yes |  |
 | interoperability | property | `readonly TemporalInteroperabilityData[] \| undefined` | no |  |
+| invitation | property | `TemporalInvitation \| undefined` | no |  |
 | location | property | `string \| undefined` | no |  |
 | metadata | property | `Readonly<Record<string, TemporalDataValue>> \| undefined` | no |  |
 | organizer | property | `TemporalParticipant \| undefined` | no |  |
