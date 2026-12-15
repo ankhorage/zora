@@ -345,6 +345,13 @@
       "import": "./dist/features/gantt/public.js",
       "default": "./dist/features/gantt/public.js"
     },
+    "./planner": {
+      "react-native": "./src/features/planner/public.ts",
+      "browser": "./src/features/planner/public.ts",
+      "types": "./dist/features/planner/public.d.ts",
+      "import": "./dist/features/planner/public.js",
+      "default": "./dist/features/planner/public.js"
+    },
     "./gradient": {
       "react-native": "./src/features/gradient/public.ts",
       "browser": "./src/features/gradient/public.ts",
@@ -2034,6 +2041,64 @@
               "page": {
                 "type": "number",
                 "title": "Page"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "planner.scheduleProposal",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Propose scheduling work item",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "workItemId": {
+                "type": "string",
+                "title": "Work item ID"
+              },
+              "schedule": {
+                "type": "object",
+                "title": "Schedule"
+              },
+              "resourceIds": {
+                "type": "object",
+                "title": "Resource IDs"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "planner.selectedWorkItemIdsChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Change selected work items",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "selectedWorkItemIds": {
+                "type": "object",
+                "title": "Selected work item IDs"
               }
             }
           }

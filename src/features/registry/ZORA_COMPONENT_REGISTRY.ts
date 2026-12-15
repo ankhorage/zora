@@ -68,6 +68,7 @@ import { MissingElement } from '../missing-element/public';
 import { Modal } from '../modal/public';
 import { Pagination } from '../pagination/public';
 import { PaletteItem } from '../palette-item/public';
+import { Planner } from '../planner/public';
 import { PopoverMenu } from '../popover-menu/public';
 import { Popover } from '../popover/public';
 import { Progress, ProgressRing } from '../progress/public';
@@ -159,6 +160,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   GameMeasurementProbe,
   GameOverlay,
   Gantt,
+  Planner,
   Heading,
   Icon,
   IconButton,
