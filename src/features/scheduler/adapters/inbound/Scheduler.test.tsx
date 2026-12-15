@@ -124,6 +124,67 @@ test('does not render accessible edit controls for a non-editable event', async 
   }
 });
 
+test('reports destination conflicts for accessible move and resize proposals', async () => {
+  const browser = new Window();
+  const restore = installBrowserGlobals(browser);
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const conflicts: SchedulerConflictEvent[] = [];
+  const moves: SchedulerEventChangeEvent[] = [];
+  const resizes: SchedulerEventChangeEvent[] = [];
+  const [{ Scheduler }, { ZoraProvider }] = await loadScheduler();
+
+  try {
+    await renderScheduler(
+      root,
+      <ZoraProvider mode="light">
+        <Scheduler
+          displayedDate="2026-12-14"
+          events={[
+            timed('source', 'room-a'),
+            {
+              ...timed('conflict', 'room-a'),
+              range: {
+                allDay: false as const,
+                end: '2026-12-14T11:00:00Z' as const,
+                start: '2026-12-14T09:30:00Z' as const,
+                timeZone: 'UTC',
+              },
+            },
+          ]}
+          resources={[{ id: 'room-a', label: 'Room A' }]}
+          selectedEventId="source"
+          slotMinutes={30}
+          timeZone="UTC"
+          view="resourceDay"
+          onConflict={(event) => conflicts.push(event)}
+          onEventMove={(event) => moves.push(event)}
+          onEventResize={(event) => resizes.push(event)}
+        />
+      </ZoraProvider>,
+    );
+    const later = buttonNamed(host, 'Later');
+    const longer = buttonNamed(host, 'Longer');
+    if (!later || !longer) throw new Error('Missing accessible Scheduler edit controls');
+
+    await dispatch(later, new browser.MouseEvent('click', { bubbles: true }));
+    await dispatch(longer, new browser.MouseEvent('click', { bubbles: true }));
+
+    expect(moves).toHaveLength(1);
+    expect(resizes).toHaveLength(1);
+    expect(conflicts).toEqual([
+      { conflictEventIds: ['conflict'], eventId: 'source', resourceIds: ['room-a'] },
+      { conflictEventIds: ['conflict'], eventId: 'source', resourceIds: ['room-a'] },
+    ]);
+  } finally {
+    await act(() => Promise.resolve().then(() => root.unmount()));
+    host.remove();
+    browser.close();
+    restore();
+  }
+});
+
 /*** Creates one editable timed Scheduler event in the selected resource. */
 function timed(id: string, resourceId: string) {
   return {
@@ -137,6 +198,11 @@ function timed(id: string, resourceId: string) {
     resourceIds: [resourceId],
     title: id,
   };
+}
+
+/*** Finds a rendered accessible Scheduler control by its text label. */
+function buttonNamed(host: HTMLElement, label: string): HTMLButtonElement | undefined {
+  return Array.from(host.querySelectorAll('button')).find((button) => button.textContent === label);
 }
 
 /*** Installs the DOM globals required by the independently bundled RNW Scheduler artifact. */

@@ -6,7 +6,7 @@ import type {
   GridInteractionItem,
 } from '../../../../types/grid-interactions';
 import type { SchedulerEventChangeEvent, SchedulerProps } from '../../../../types/scheduler';
-import type { TemporalDate, TemporalTimedRange } from '../../../../types/temporal';
+import type { TemporalDate } from '../../../../types/temporal';
 import { Button } from '../../../button/public';
 import { GridInteractions } from '../../../grid-interactions/public';
 import { View } from '../../../layout/public';
@@ -15,7 +15,7 @@ import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
 import { createSchedulerPresentation } from '../../application/createSchedulerPresentation';
-import { localDateMinuteToInstant } from '../../application/localDateMinuteToInstant';
+import { createTimedRange } from '../../application/createTimedRange';
 
 const MINUTES_PER_DAY = 24 * 60;
 const TIME_AXIS_WIDTH = 56;
@@ -158,28 +158,20 @@ function SchedulerInner({
           startMinute + slotMinutes,
           Math.round(startMinute + rect.height),
         );
+        const range = createTimedRange(destination.date, startMinute, endMinute, timeZone);
+        if (!range) return [];
         const change: SchedulerEventChangeEvent = {
           eventId: event.id,
-          range: {
-            allDay: false,
-            end: localDateMinuteToInstant(destination.date, endMinute, timeZone),
-            start: localDateMinuteToInstant(destination.date, startMinute, timeZone),
-            timeZone,
-          },
+          range,
           resourceId: destination.resourceId,
         };
-        const conflictEventIds = presentation.intervals
-          .filter((candidate) => {
-            const candidateLane = presentation.lanes.find((lane) => lane.id === candidate.laneId);
-            return (
-              candidate.event.id !== event.id &&
-              candidateLane?.date === destination.date &&
-              candidate.resourceId === destination.resourceId &&
-              candidate.start < endMinute &&
-              startMinute < candidate.start + candidate.extent
-            );
-          })
-          .map((candidate) => candidate.event.id);
+        const conflictEventIds = findDestinationConflictIds(
+          presentation,
+          event.id,
+          destination,
+          startMinute,
+          endMinute,
+        );
         if (conflictEventIds.length > 0)
           onConflict?.({
             conflictEventIds,
@@ -199,8 +191,7 @@ function SchedulerInner({
       onConflict,
       onEventMove,
       onEventResize,
-      presentation.intervals,
-      presentation.lanes,
+      presentation,
       slotMinutes,
       timeZone,
       visibleStartMinute,
@@ -216,31 +207,42 @@ function SchedulerInner({
         effectivePolicy === 'passive'
       )
         return;
-      const date = presentation.lanes.find((lane) => lane.id === selected.laneId)?.date;
-      if (!date) return;
+      const destination = presentation.lanes.find((lane) => lane.id === selected.laneId);
+      if (!destination) return;
       const start = selected.start + (kind === 'move' ? direction * slotMinutes : 0);
       const extent = Math.max(
         slotMinutes,
         selected.extent + (kind === 'resize' ? direction * slotMinutes : 0),
       );
-      const change = {
+      const range = createTimedRange(destination.date, start, start + extent, timeZone);
+      if (!range) return;
+      const change: SchedulerEventChangeEvent = {
         eventId: selected.event.id,
-        range: {
-          allDay: false,
-          end: localDateMinuteToInstant(date, start + extent, timeZone),
-          start: localDateMinuteToInstant(date, start, timeZone),
-          timeZone,
-        } satisfies TemporalTimedRange,
-        resourceId: selected.resourceId,
+        range,
+        resourceId: destination.resourceId,
       };
+      const conflictEventIds = findDestinationConflictIds(
+        presentation,
+        selected.event.id,
+        destination,
+        start,
+        start + extent,
+      );
+      if (conflictEventIds.length > 0)
+        onConflict?.({
+          conflictEventIds,
+          eventId: selected.event.id,
+          resourceIds: destination.resourceId ? [destination.resourceId] : [],
+        });
       if (kind === 'move') onEventMove?.(change);
       else onEventResize?.(change);
     },
     [
       effectivePolicy,
+      onConflict,
       onEventMove,
       onEventResize,
-      presentation.lanes,
+      presentation,
       readOnly,
       selected,
       slotMinutes,
@@ -249,13 +251,15 @@ function SchedulerInner({
   );
   const create = React.useCallback(() => {
     if (readOnly || effectivePolicy === 'passive') return;
+    const range = createTimedRange(
+      displayedDate,
+      visibleStartMinute,
+      visibleStartMinute + slotMinutes,
+      timeZone,
+    );
+    if (!range) return;
     onCreate?.({
-      range: {
-        allDay: false,
-        end: localDateMinuteToInstant(displayedDate, visibleStartMinute + slotMinutes, timeZone),
-        start: localDateMinuteToInstant(displayedDate, visibleStartMinute, timeZone),
-        timeZone,
-      },
+      range,
       resourceId: presentation.lanes[0]?.resourceId,
     });
   }, [
@@ -578,6 +582,28 @@ function destinationAt(
     return offset !== undefined && width !== undefined && offset <= x && x < offset + width;
   });
   return lane === undefined ? undefined : { date: lane.date, resourceId: lane.resourceId };
+}
+
+/*** Finds intervals that overlap a proposed timed range in its destination date and resource lane. */
+function findDestinationConflictIds(
+  presentation: ReturnType<typeof createSchedulerPresentation>,
+  eventId: string,
+  destination: { readonly date: TemporalDate; readonly resourceId?: string },
+  startMinute: number,
+  endMinute: number,
+): readonly string[] {
+  return presentation.intervals
+    .filter((candidate) => {
+      const candidateLane = presentation.lanes.find((lane) => lane.id === candidate.laneId);
+      return (
+        candidate.event.id !== eventId &&
+        candidateLane?.date === destination.date &&
+        candidate.resourceId === destination.resourceId &&
+        candidate.start < endMinute &&
+        startMinute < candidate.start + candidate.extent
+      );
+    })
+    .map((candidate) => candidate.event.id);
 }
 
 /*** Creates grid-view snap candidates at the configured Scheduler slot granularity. */
