@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.5.0
+
+### Minor Changes
+
+- 9a6eb81: Add controlled Planner backlog placement proposals for Scheduler destinations.
+
 ## 32.4.0
 
 ### Minor Changes

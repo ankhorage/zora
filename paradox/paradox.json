@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v32.4.0",
+      "value": "v32.5.0",
       "color": "cb3837"
     },
     {
@@ -5699,6 +5699,17 @@
       ]
     },
     {
+      "path": "src/features/planner/application/createPlannerScheduleProposal.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/planner.ts",
+        "src/types/scheduler.ts"
+      ],
+      "exports": [
+        "createPlannerScheduleProposal"
+      ]
+    },
+    {
       "path": "src/features/planner/plannerMeta.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -5713,6 +5724,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "createPlannerScheduleProposal",
         "Planner",
         "PlannerFilter",
         "PlannerGroupBy",
@@ -8592,6 +8604,7 @@
         "createChessBoardColorScheme",
         "createGridInteractionsController",
         "createOpeningBookColorScheme",
+        "createPlannerScheduleProposal",
         "createPokerTrainingTableState",
         "CreatePokerTrainingTableStateOptions",
         "createRuntimeAuthoringOverlayAdapter",
@@ -20135,6 +20148,45 @@
             }
           ],
           "returnType": "OpeningBookColorScheme",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createPlannerScheduleProposal",
+      "title": null,
+      "description": "Maps one Scheduler destination proposal into Planner's caller-persisted scheduling proposal.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/planner/application/createPlannerScheduleProposal.ts",
+      "sourceLocation": {
+        "filePath": "src/features/planner/application/createPlannerScheduleProposal.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PlannerScheduleProposalEvent",
+        "SchedulerCreateEvent"
+      ],
+      "signatures": [
+        {
+          "label": "({\n  destination,\n  workItemId,\n}: { readonly destination: SchedulerCreateEvent; readonly workItemId: string; }) => PlannerScheduleProposalEvent",
+          "parameters": [
+            {
+              "name": "{\n  destination,\n  workItemId,\n}",
+              "type": "{ readonly destination: SchedulerCreateEvent; readonly workItemId: string; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "PlannerScheduleProposalEvent",
           "returnDescription": null
         }
       ],
@@ -89703,6 +89755,17 @@
       }
     },
     {
+      "name": "createPlannerScheduleProposal",
+      "description": "Maps one Scheduler destination proposal into Planner's caller-persisted scheduling proposal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/planner/application/createPlannerScheduleProposal.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
       "name": "PopoverMenuInner",
       "description": "Maps ZORA action presentation into the Surface action-menu boundary.",
       "see": [],
@@ -90292,7 +90355,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
-        "line": 434,
+        "line": 489,
         "column": 1
       }
     },
@@ -90303,7 +90366,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
-        "line": 573,
+        "line": 628,
         "column": 1
       }
     },
@@ -90314,7 +90377,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
-        "line": 588,
+        "line": 643,
         "column": 1
       }
     },
@@ -90325,7 +90388,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
-        "line": 610,
+        "line": 665,
+        "column": 1
+      }
+    },
+    {
+      "name": "snapMinute",
+      "description": "Snaps a raw grid minute to the visible Scheduler slot origin.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 673,
         "column": 1
       }
     },
@@ -90336,7 +90410,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
-        "line": 618,
+        "line": 678,
         "column": 1
       }
     },
@@ -90347,7 +90421,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
-        "line": 623,
+        "line": 683,
         "column": 1
       }
     },
@@ -90358,7 +90432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
-        "line": 632,
+        "line": 692,
         "column": 1
       }
     },
@@ -93107,6 +93181,14 @@
       "sourcePath": "src/features/chess/utils/createOpeningBookColorScheme.ts",
       "symbolName": "createOpeningBookColorScheme",
       "description": "Creates the theme-derived palette used by `OpeningBook`.\n\nUse `createOpeningBookColorScheme` when custom opening-list rows, badges, or\ntrainer panels should match the built-in book surface and selected-move states.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createPlannerScheduleProposal",
+      "sourcePath": "src/features/planner/application/createPlannerScheduleProposal.ts",
+      "symbolName": "createPlannerScheduleProposal",
+      "description": "Maps one Scheduler destination proposal into Planner's caller-persisted scheduling proposal.",
       "isReadme": false
     },
     {
@@ -96651,6 +96733,11 @@
         "sourcePath": "src/features/planner/public.ts"
       },
       {
+        "fromPath": "src/features/planner/public.ts",
+        "toPath": "src/features/planner/application/createPlannerScheduleProposal.ts",
+        "sourcePath": "src/features/planner/public.ts"
+      },
+      {
         "fromPath": "src/features/popover/popoverMeta.ts",
         "toPath": "src/constants/authoring.ts",
         "sourcePath": "src/features/popover/popoverMeta.ts"
@@ -99349,6 +99436,16 @@
         "fromPath": "src/features/planner/application/createPlannerPresentation.ts",
         "toPath": "src/types/planner.ts",
         "sourcePath": "src/features/planner/application/createPlannerPresentation.ts"
+      },
+      {
+        "fromPath": "src/features/planner/application/createPlannerScheduleProposal.ts",
+        "toPath": "src/types/planner.ts",
+        "sourcePath": "src/features/planner/application/createPlannerScheduleProposal.ts"
+      },
+      {
+        "fromPath": "src/features/planner/application/createPlannerScheduleProposal.ts",
+        "toPath": "src/types/scheduler.ts",
+        "sourcePath": "src/features/planner/application/createPlannerScheduleProposal.ts"
       },
       {
         "fromPath": "src/features/reader/composition/useReaderController.ts",
@@ -113052,6 +113149,12 @@
         "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
       },
       {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "snapMinute",
+        "callExpression": "snapMinute",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
         "fromSymbol": "SchedulerInner",
         "toSymbol": "schedulerLabel",
         "callExpression": "schedulerLabel",
@@ -113085,6 +113188,18 @@
         "fromSymbol": "SchedulerInner",
         "toSymbol": "createSlotSnaps",
         "callExpression": "createSlotSnaps",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "createAtMarquee",
+        "callExpression": "createAtMarquee",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "emitChange",
+        "callExpression": "emitChange",
         "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
       },
       {
@@ -121124,6 +121239,16 @@
         "fromSymbol": "PlannerWorkItem",
         "toType": "TemporalRange",
         "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "createPlannerScheduleProposal",
+        "toType": "PlannerScheduleProposalEvent",
+        "sourcePath": "src/features/planner/application/createPlannerScheduleProposal.ts"
+      },
+      {
+        "fromSymbol": "createPlannerScheduleProposal",
+        "toType": "SchedulerCreateEvent",
+        "sourcePath": "src/features/planner/application/createPlannerScheduleProposal.ts"
       },
       {
         "fromSymbol": "PopoverMenuAction",
