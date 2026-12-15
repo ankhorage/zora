@@ -74,13 +74,46 @@ export type TemporalEventStatus = 'cancelled' | 'confirmed' | 'draft' | 'tentati
 /** A semantic theme treatment that later ZORA renderers resolve through their active theme. */
 export type TemporalTone = 'accent' | 'critical' | 'info' | 'neutral' | 'positive' | 'warning';
 
+/** The RFC 5545 participation state displayed for an organizer or attendee. */
+export type TemporalParticipantResponse =
+  'accepted' | 'declined' | 'delegated' | 'needs-action' | 'tentative';
+
 /** A person or organization participating in an event without provider-specific identity objects. */
 export interface TemporalParticipant {
+  readonly delegatedFrom?: readonly string[];
+  readonly delegatedTo?: readonly string[];
   readonly email?: string;
   readonly id?: string;
   readonly name?: string;
-  readonly response?: 'accepted' | 'declined' | 'delegated' | 'needs-action' | 'tentative';
+  readonly response?: TemporalParticipantResponse;
   readonly role?: 'optional' | 'organizer' | 'required' | 'resource';
+  readonly rsvpRequested?: boolean;
+}
+
+/** The RFC 5546 scheduling method carried by an invitation update. */
+export type TemporalInvitationMethod =
+  'add' | 'cancel' | 'counter' | 'decline-counter' | 'publish' | 'refresh' | 'reply' | 'request';
+
+/** A provider-neutral invitation state for presentation; the adapter retains the exact iTIP method. */
+export type TemporalInvitationState =
+  'cancelled' | 'countered' | 'declined' | 'pending' | 'published' | 'updated';
+
+/**
+ * Serializable scheduling state derived by an adapter from iTIP/iCalendar data. `uid` and
+ * `sequence` preserve the identity and revision needed to distinguish an invitation update.
+ */
+export interface TemporalInvitation {
+  readonly method: TemporalInvitationMethod;
+  readonly sequence: number;
+  readonly state: TemporalInvitationState;
+  readonly uid: string;
+}
+
+/** A serializable response a UI can propose; the provider adapter performs the iTIP/iMIP delivery. */
+export interface TemporalInvitationResponse {
+  readonly response: Exclude<TemporalParticipantResponse, 'delegated' | 'needs-action'>;
+  readonly comment?: string;
+  readonly proposedRange?: TemporalRange;
 }
 
 /**
@@ -135,10 +168,35 @@ export interface TemporalRecurrenceException<
   readonly title?: string;
 }
 
+/** The source representation retained without leaking it into the normalized UI event contract. */
+export type TemporalInteroperabilityFormat = 'caldav' | 'icalendar' | 'imip' | 'jcal' | 'provider';
+
 /** Lossless serialized data that an interoperability adapter must round-trip without exposing its runtime. */
 export interface TemporalInteroperabilityData {
-  readonly format: 'icalendar' | 'jcal' | 'provider';
+  readonly format: TemporalInteroperabilityFormat;
   readonly value: TemporalDataValue;
+}
+
+/**
+ * iMIP envelope data for a `text/calendar` payload. The adapter owns MIME construction,
+ * mail delivery, sender identity and credentials; this value only carries serializable input.
+ */
+export interface TemporalImipEnvelope {
+  readonly calendarData: string;
+  readonly method: TemporalInvitationMethod;
+  readonly recipients: readonly string[];
+  readonly sender?: string;
+}
+
+/**
+ * CalDAV resource metadata retained at an adapter boundary. ZORA does not execute WebDAV
+ * requests, authenticate a principal, or interpret provider-specific resource properties.
+ */
+export interface TemporalCalDavResource {
+  readonly calendarData: string;
+  readonly href: string;
+  readonly eTag?: string;
+  readonly scheduleTag?: string;
 }
 
 interface TemporalEventBase {
@@ -151,6 +209,7 @@ interface TemporalEventBase {
   readonly description?: string;
   readonly editable?: boolean;
   readonly interoperability?: readonly TemporalInteroperabilityData[];
+  readonly invitation?: TemporalInvitation;
   readonly location?: string;
   readonly metadata?: Readonly<Record<string, TemporalDataValue>>;
   readonly organizer?: TemporalParticipant;
