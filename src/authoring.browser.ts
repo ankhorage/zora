@@ -12,25 +12,20 @@ export type {
   ThemeEditorAdapterProps,
   ThemeRecipeFieldControlState,
 } from './types/authoring-adapters';
-export type {
-  ButtonProps,
-  CardProps,
-  FieldProps,
-  PressableProps,
-  TextInputProps,
-  TextProps,
-  ThemeProviderProps,
-  ThemeRuntime,
-  ViewProps,
-} from '@ankhorage/surface/authoring-controls';
-export {
-  Button,
-  Card,
-  Field,
-  Pressable,
-  Text,
-  TextInput,
-  ThemeProvider,
-  useTheme,
-  View,
-} from '@ankhorage/surface/authoring-controls';
+export type { ButtonProps } from '@ankhorage/surface/button';
+export { Button } from '@ankhorage/surface/button';
+export type { CardProps } from '@ankhorage/surface/card';
+export { Card } from '@ankhorage/surface/card';
+export type { FieldProps } from '@ankhorage/surface/field';
+export { Field } from '@ankhorage/surface/field';
+export type { PressableProps } from '@ankhorage/surface/pressable';
+export { Pressable } from '@ankhorage/surface/pressable';
+export type { TextProps } from '@ankhorage/surface/text';
+export { Text } from '@ankhorage/surface/text';
+export type { TextInputProps } from '@ankhorage/surface/text-input';
+export { TextInput } from '@ankhorage/surface/text-input';
+export type { ThemeProviderProps, ThemeRuntime } from '@ankhorage/surface/theme-provider';
+export { ThemeProvider } from '@ankhorage/surface/theme-provider';
+export { useTheme } from '@ankhorage/surface/use-theme';
+export type { ViewProps } from '@ankhorage/surface/view';
+export { View } from '@ankhorage/surface/view';

@@ -10,7 +10,6 @@ const safeAreaPackage = require('react-native-safe-area-context/package.json') a
 const safeAreaEntry = join(safeAreaPackageRoot, safeAreaPackage.module ?? 'lib/module/index.js');
 const svgWebEntry = require.resolve('react-native-svg/lib/module/ReactNativeSVG.web.js');
 const svgWebElements = require.resolve('react-native-svg/lib/module/elements.web.js');
-const SURFACE_AUTHORING_CONTROLS_SPECIFIER = '@ankhorage/surface/authoring-controls';
 /*** Create portable resolution plugins for standalone React Native Web artifacts. */
 export function createWebBuildPlugins() {
   return [
@@ -31,12 +30,10 @@ function createSurfaceWebBoundaryPlugin() {
         NonNullable<Parameters<typeof Bun.build>[0]['plugins']>[number]['setup']
       >[0],
     ) {
-      build.onResolve({ filter: /^@ankhorage\/surface(?:\/.+)?$/ }, (args) => {
-        if (args.path === SURFACE_AUTHORING_CONTROLS_SPECIFIER) {
-          return { external: true, path: SURFACE_AUTHORING_CONTROLS_SPECIFIER };
-        }
-        return { external: true, path: args.path };
-      });
+      build.onResolve({ filter: /^@ankhorage\/surface(?:\/.+)?$/ }, (args) => ({
+        external: true,
+        path: args.path,
+      }));
     },
   };
 }
