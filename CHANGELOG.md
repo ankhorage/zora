@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.4.0
+
+### Minor Changes
+
+- 5ef872d: Add the serializable Scheduler time and resource scheduling surface.
+
 ## 32.3.0
 
 ### Minor Changes

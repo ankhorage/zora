@@ -502,6 +502,12 @@ graph LR
   module_src_features_scanner_adapters_inbound_ScanOverlay_tsx["src/features/scanner/adapters/inbound/ScanOverlay.tsx"]
   module_src_features_scanner_meta_ts["src/features/scanner/meta.ts"]
   module_src_features_scanner_public_ts["src/features/scanner/public.ts"]
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx["src/features/scheduler/adapters/inbound/Scheduler.tsx"]
+  module_src_features_scheduler_application_createSchedulerPresentation_ts["src/features/scheduler/application/createSchedulerPresentation.ts"]
+  module_src_features_scheduler_application_createTimedRange_ts["src/features/scheduler/application/createTimedRange.ts"]
+  module_src_features_scheduler_application_localDateMinuteToInstant_ts["src/features/scheduler/application/localDateMinuteToInstant.ts"]
+  module_src_features_scheduler_public_ts["src/features/scheduler/public.ts"]
+  module_src_features_scheduler_schedulerMeta_ts["src/features/scheduler/schedulerMeta.ts"]
   module_src_features_section_adapters_inbound_ScreenSection_tsx["src/features/section/adapters/inbound/ScreenSection.tsx"]
   module_src_features_section_adapters_inbound_SectionHeader_tsx["src/features/section/adapters/inbound/SectionHeader.tsx"]
   module_src_features_section_public_ts["src/features/section/public.ts"]
@@ -734,6 +740,7 @@ graph LR
   module_src_types_registry_ts["src/types/registry.ts"]
   module_src_types_rich_text_ts["src/types/rich-text.ts"]
   module_src_types_scanner_ts["src/types/scanner.ts"]
+  module_src_types_scheduler_ts["src/types/scheduler.ts"]
   module_src_types_search_input_ts["src/types/search-input.ts"]
   module_src_types_section_ts["src/types/section.ts"]
   module_src_types_segmented_control_ts["src/types/segmented-control.ts"]
@@ -1195,6 +1202,10 @@ graph LR
   export_createRuntimeAuthoringOverlayAdapter -.-> export_CreateRuntimeAuthoringOverlayAdapterOptions
   export_CreateRuntimeAuthoringOverlayAdapterOptions["CreateRuntimeAuthoringOverlayAdapterOptions"]
   module_src_types_selection_ts --> export_CreateRuntimeAuthoringOverlayAdapterOptions
+  export_createSchedulerPresentation["createSchedulerPresentation"]
+  module_src_features_scheduler_application_createSchedulerPresentation_ts --> export_createSchedulerPresentation
+  export_createSchedulerPresentation -.-> export_SchedulerManifestProps
+  export_createSchedulerPresentation -.-> export_TemporalDate
   export_createTabletopColorScheme["createTabletopColorScheme"]
   module_src_features_tabletop_utils_createTabletopColorScheme_ts --> export_createTabletopColorScheme
   export_createTabletopColorScheme -.-> export_TabletopColorScheme
@@ -2020,6 +2031,39 @@ graph LR
   export_ScanOverlayProps["ScanOverlayProps"]
   module_src_types_scanner_ts --> export_ScanOverlayProps
   export_ScanOverlayProps -.-> export_ZoraThemeMode
+  export_Scheduler["Scheduler"]
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> export_Scheduler
+  export_SchedulerAvailabilityInterval["SchedulerAvailabilityInterval"]
+  module_src_types_scheduler_ts --> export_SchedulerAvailabilityInterval
+  export_SchedulerAvailabilityInterval -.-> export_TemporalAvailability
+  export_SchedulerAvailabilityInterval -.-> export_TemporalRange
+  export_SchedulerConflictEvent["SchedulerConflictEvent"]
+  module_src_types_scheduler_ts --> export_SchedulerConflictEvent
+  export_SchedulerCreateEvent["SchedulerCreateEvent"]
+  module_src_types_scheduler_ts --> export_SchedulerCreateEvent
+  export_SchedulerCreateEvent -.-> export_TemporalRange
+  export_SchedulerEventChangeEvent["SchedulerEventChangeEvent"]
+  module_src_types_scheduler_ts --> export_SchedulerEventChangeEvent
+  export_SchedulerEventChangeEvent -.-> export_TemporalRange
+  export_SchedulerManifestProps["SchedulerManifestProps"]
+  module_src_types_scheduler_ts --> export_SchedulerManifestProps
+  export_SchedulerManifestProps -.-> export_SchedulerResource
+  export_SchedulerManifestProps -.-> export_SchedulerView
+  export_SchedulerManifestProps -.-> export_TemporalEvent
+  export_SchedulerProps["SchedulerProps"]
+  module_src_types_scheduler_ts --> export_SchedulerProps
+  export_SchedulerProps -.-> export_SchedulerConflictEvent
+  export_SchedulerProps -.-> export_SchedulerCreateEvent
+  export_SchedulerProps -.-> export_SchedulerEventChangeEvent
+  export_SchedulerProps -.-> export_SchedulerResource
+  export_SchedulerProps -.-> export_SchedulerView
+  export_SchedulerProps -.-> export_TemporalEvent
+  export_SchedulerProps -.-> export_ZoraThemeMode
+  export_SchedulerResource["SchedulerResource"]
+  module_src_types_scheduler_ts --> export_SchedulerResource
+  export_SchedulerResource -.-> export_SchedulerAvailabilityInterval
+  export_SchedulerView["SchedulerView"]
+  module_src_types_scheduler_ts --> export_SchedulerView
   export_Screen["Screen"]
   module_src_features_layout_adapters_inbound_Screen_tsx --> export_Screen
   export_ScreenProps["ScreenProps"]

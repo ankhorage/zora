@@ -2153,6 +2153,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_registry_finalizeFeatureMetadata_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_rich_text_richTextMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_scanner_meta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_scheduler_schedulerMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_section_screenSectionMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_section_sectionHeaderMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_segmented_control_segmentedControlMeta_ts
@@ -2270,6 +2271,7 @@ graph TD
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_reader_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_rich_text_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_scanner_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_scheduler_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_section_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_segmented_control_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_selection_public_ts
@@ -2350,6 +2352,37 @@ graph TD
   module_src_features_scanner_meta_ts --> module_src_types_authoring_ts
   module_src_features_scanner_public_ts["src/features/scanner/public.ts"]
   package__ankhorage_zora -.-> module_src_features_scanner_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx["src/features/scheduler/adapters/inbound/Scheduler.tsx"]
+  package__ankhorage_zora -.-> module_src_features_scheduler_adapters_inbound_Scheduler_tsx
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_button_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_grid_interactions_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_layout_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createSchedulerPresentation_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createTimedRange_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_time_grid_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_typography_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_grid_interactions_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_scheduler_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_temporal_ts
+  module_src_features_scheduler_application_createSchedulerPresentation_ts["src/features/scheduler/application/createSchedulerPresentation.ts"]
+  package__ankhorage_zora -.-> module_src_features_scheduler_application_createSchedulerPresentation_ts
+  module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_grid_interactions_ts
+  module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_scheduler_ts
+  module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_temporal_ts
+  module_src_features_scheduler_application_createTimedRange_ts["src/features/scheduler/application/createTimedRange.ts"]
+  package__ankhorage_zora -.-> module_src_features_scheduler_application_createTimedRange_ts
+  module_src_features_scheduler_application_createTimedRange_ts --> module_src_features_scheduler_application_localDateMinuteToInstant_ts
+  module_src_features_scheduler_application_createTimedRange_ts --> module_src_types_temporal_ts
+  module_src_features_scheduler_application_localDateMinuteToInstant_ts["src/features/scheduler/application/localDateMinuteToInstant.ts"]
+  package__ankhorage_zora -.-> module_src_features_scheduler_application_localDateMinuteToInstant_ts
+  module_src_features_scheduler_application_localDateMinuteToInstant_ts --> module_src_types_temporal_ts
+  module_src_features_scheduler_public_ts["src/features/scheduler/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_scheduler_public_ts
+  module_src_features_scheduler_schedulerMeta_ts["src/features/scheduler/schedulerMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_scheduler_schedulerMeta_ts
+  module_src_features_scheduler_schedulerMeta_ts --> module_src_types_authoring_ts
   module_src_features_section_adapters_inbound_ScreenSection_tsx["src/features/section/adapters/inbound/ScreenSection.tsx"]
   package__ankhorage_zora -.-> module_src_features_section_adapters_inbound_ScreenSection_tsx
   module_src_features_section_adapters_inbound_ScreenSection_tsx --> module_src_features_layout_public_ts
@@ -3243,6 +3276,10 @@ graph TD
   package__ankhorage_zora -.-> module_src_types_scanner_ts
   module_src_types_scanner_ts --> module_src_types_base_ts
   module_src_types_scanner_ts --> module_src_types_button_ts
+  module_src_types_scheduler_ts["src/types/scheduler.ts"]
+  package__ankhorage_zora -.-> module_src_types_scheduler_ts
+  module_src_types_scheduler_ts --> module_src_types_base_ts
+  module_src_types_scheduler_ts --> module_src_types_temporal_ts
   module_src_types_search_input_ts["src/types/search-input.ts"]
   package__ankhorage_zora -.-> module_src_types_search_input_ts
   module_src_types_search_input_ts --> module_src_types_base_ts

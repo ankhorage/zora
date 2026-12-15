@@ -4115,6 +4115,42 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | title | `React.ReactNode` | no | — |  |
 
+## Scheduler
+
+Source: `src/features/scheduler/adapters/inbound/Scheduler.tsx:28:14`
+
+Renders a controlled time and resource Scheduler through the existing TimeGrid and GridInteractions owners.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| allDayEvents | `readonly TemporalEvent[] \| undefined` | no | — |  |
+| days | `number \| undefined` | no | — |  |
+| defaultDisplayedDate | ``${number}-${number}-${number}` \| undefined` | no | — |  |
+| displayedDate | ``${number}-${number}-${number}` \| undefined` | no | — |  |
+| events | `readonly TemporalEvent[] \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onConflict | `((event: SchedulerConflictEvent) => void) \| undefined` | no | — |  |
+| onCreate | `((event: SchedulerCreateEvent) => void) \| undefined` | no | — |  |
+| onEventMove | `((event: SchedulerEventChangeEvent) => void) \| undefined` | no | — |  |
+| onEventResize | `((event: SchedulerEventChangeEvent) => void) \| undefined` | no | — |  |
+| onSelectedEventIdChange | `((eventId: string) => void) \| undefined` | no | — |  |
+| readOnly | `boolean \| undefined` | no | — |  |
+| resources | `readonly SchedulerResource[] \| undefined` | no | — |  |
+| selectedEventId | `string \| undefined` | no | — |  |
+| slotMinutes | `30 \| 5 \| 10 \| 15 \| 60 \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+| timeZone | `string \| undefined` | no | — |  |
+| view | `SchedulerView \| undefined` | no | — |  |
+| visibleEndMinute | `number \| undefined` | no | — |  |
+| visibleStartMinute | `number \| undefined` | no | — |  |
+| workingEndMinute | `number \| undefined` | no | — |  |
+| workingStartMinute | `number \| undefined` | no | — |  |
+
 ## Screen
 
 Source: `src/features/layout/adapters/inbound/Screen.tsx:59:14`
@@ -5441,7 +5477,9 @@ Export paths: `src/index.ts`
 | selectedIntervalIds | `readonly string[] \| undefined` | no | `[]` |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
+| viewport | `GridViewport \| undefined` | no | — |  |
 | viewportControls | `'hidden' \| 'visible' \| undefined` | no | — |  |
+| viewportInteraction | `'enabled' \| 'locked' \| undefined` | no | — |  |
 | width | `number` | yes | — |  |
 | zoom | `number \| undefined` | no | — |  |
 

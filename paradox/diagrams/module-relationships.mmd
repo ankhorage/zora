@@ -502,6 +502,12 @@ graph LR
   module_src_features_scanner_adapters_inbound_ScanOverlay_tsx["src/features/scanner/adapters/inbound/ScanOverlay.tsx"]
   module_src_features_scanner_meta_ts["src/features/scanner/meta.ts"]
   module_src_features_scanner_public_ts["src/features/scanner/public.ts"]
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx["src/features/scheduler/adapters/inbound/Scheduler.tsx"]
+  module_src_features_scheduler_application_createSchedulerPresentation_ts["src/features/scheduler/application/createSchedulerPresentation.ts"]
+  module_src_features_scheduler_application_createTimedRange_ts["src/features/scheduler/application/createTimedRange.ts"]
+  module_src_features_scheduler_application_localDateMinuteToInstant_ts["src/features/scheduler/application/localDateMinuteToInstant.ts"]
+  module_src_features_scheduler_public_ts["src/features/scheduler/public.ts"]
+  module_src_features_scheduler_schedulerMeta_ts["src/features/scheduler/schedulerMeta.ts"]
   module_src_features_section_adapters_inbound_ScreenSection_tsx["src/features/section/adapters/inbound/ScreenSection.tsx"]
   module_src_features_section_adapters_inbound_SectionHeader_tsx["src/features/section/adapters/inbound/SectionHeader.tsx"]
   module_src_features_section_public_ts["src/features/section/public.ts"]
@@ -734,6 +740,7 @@ graph LR
   module_src_types_registry_ts["src/types/registry.ts"]
   module_src_types_rich_text_ts["src/types/rich-text.ts"]
   module_src_types_scanner_ts["src/types/scanner.ts"]
+  module_src_types_scheduler_ts["src/types/scheduler.ts"]
   module_src_types_search_input_ts["src/types/search-input.ts"]
   module_src_types_section_ts["src/types/section.ts"]
   module_src_types_segmented_control_ts["src/types/segmented-control.ts"]
@@ -1948,6 +1955,7 @@ graph LR
   module_src_features_registry_componentMeta_ts --> module_src_features_registry_finalizeFeatureMetadata_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_rich_text_richTextMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_scanner_meta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_scheduler_schedulerMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_section_screenSectionMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_section_sectionHeaderMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_segmented_control_segmentedControlMeta_ts
@@ -2047,6 +2055,7 @@ graph LR
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_reader_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_rich_text_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_scanner_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_scheduler_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_section_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_segmented_control_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_selection_public_ts
@@ -2103,6 +2112,25 @@ graph LR
   module_src_features_scanner_adapters_inbound_ScanOverlay_tsx --> module_src_types_scanner_ts
   module_src_features_scanner_meta_ts --> module_src_constants_authoring_ts
   module_src_features_scanner_meta_ts --> module_src_types_authoring_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_button_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_grid_interactions_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_layout_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createSchedulerPresentation_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createTimedRange_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_time_grid_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_typography_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_grid_interactions_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_scheduler_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_temporal_ts
+  module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_grid_interactions_ts
+  module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_scheduler_ts
+  module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_temporal_ts
+  module_src_features_scheduler_application_createTimedRange_ts --> module_src_features_scheduler_application_localDateMinuteToInstant_ts
+  module_src_features_scheduler_application_createTimedRange_ts --> module_src_types_temporal_ts
+  module_src_features_scheduler_application_localDateMinuteToInstant_ts --> module_src_types_temporal_ts
+  module_src_features_scheduler_schedulerMeta_ts --> module_src_types_authoring_ts
   module_src_features_section_adapters_inbound_ScreenSection_tsx --> module_src_features_layout_public_ts
   module_src_features_section_adapters_inbound_ScreenSection_tsx --> module_src_features_section_adapters_inbound_SectionHeader_tsx
   module_src_features_section_adapters_inbound_ScreenSection_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -2533,6 +2561,8 @@ graph LR
   module_src_types_rich_text_ts --> module_src_types_base_ts
   module_src_types_scanner_ts --> module_src_types_base_ts
   module_src_types_scanner_ts --> module_src_types_button_ts
+  module_src_types_scheduler_ts --> module_src_types_base_ts
+  module_src_types_scheduler_ts --> module_src_types_temporal_ts
   module_src_types_search_input_ts --> module_src_types_base_ts
   module_src_types_search_input_ts --> module_src_types_control_ts
   module_src_types_section_ts --> module_src_types_base_ts

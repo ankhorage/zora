@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v32.3.0",
+      "value": "v32.4.0",
       "color": "cb3837"
     },
     {
@@ -167,6 +167,13 @@
       "message": "Exported function validateValue has no documentation description.",
       "sourcePath": "src/features/form/utils/validation.ts",
       "line": 15
+    },
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createSchedulerPresentation has no documentation description.",
+      "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+      "line": 60
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -6158,6 +6165,7 @@
         "src/features/registry/finalizeFeatureMetadata.ts",
         "src/features/rich-text/richTextMeta.ts",
         "src/features/scanner/meta.ts",
+        "src/features/scheduler/schedulerMeta.ts",
         "src/features/section/screenSectionMeta.ts",
         "src/features/section/sectionHeaderMeta.ts",
         "src/features/segmented-control/segmentedControlMeta.ts",
@@ -6365,6 +6373,7 @@
         "src/features/reader/public.ts",
         "src/features/rich-text/public.ts",
         "src/features/scanner/public.ts",
+        "src/features/scheduler/public.ts",
         "src/features/section/public.ts",
         "src/features/segmented-control/public.ts",
         "src/features/selection/public.ts",
@@ -6538,6 +6547,88 @@
         "CameraPermissionViewProps",
         "ScanOverlay",
         "ScanOverlayProps"
+      ]
+    },
+    {
+      "path": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/public.ts",
+        "src/features/grid-interactions/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "src/features/scheduler/application/createTimedRange.ts",
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/features/time-grid/public.ts",
+        "src/features/typography/public.ts",
+        "src/types/grid-interactions.ts",
+        "src/types/scheduler.ts",
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "Scheduler"
+      ]
+    },
+    {
+      "path": "src/features/scheduler/application/createSchedulerPresentation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/grid-interactions.ts",
+        "src/types/scheduler.ts",
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "createSchedulerPresentation",
+        "SchedulerPresentation"
+      ]
+    },
+    {
+      "path": "src/features/scheduler/application/createTimedRange.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/scheduler/application/localDateMinuteToInstant.ts",
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "createTimedRange"
+      ]
+    },
+    {
+      "path": "src/features/scheduler/application/localDateMinuteToInstant.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "localDateMinuteToInstant"
+      ]
+    },
+    {
+      "path": "src/features/scheduler/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createSchedulerPresentation",
+        "Scheduler",
+        "SchedulerAvailabilityInterval",
+        "SchedulerConflictEvent",
+        "SchedulerCreateEvent",
+        "SchedulerEventChangeEvent",
+        "SchedulerManifestProps",
+        "SchedulerProps",
+        "SchedulerResource",
+        "SchedulerView"
+      ]
+    },
+    {
+      "path": "src/features/scheduler/schedulerMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "schedulerMeta"
       ]
     },
     {
@@ -8505,6 +8596,7 @@
         "CreatePokerTrainingTableStateOptions",
         "createRuntimeAuthoringOverlayAdapter",
         "CreateRuntimeAuthoringOverlayAdapterOptions",
+        "createSchedulerPresentation",
         "createTabletopColorScheme",
         "createTabletopGameSeats",
         "CreateTabletopGameSeatsInput",
@@ -8799,6 +8891,15 @@
         "RuntimeAuthoringOverlayProps",
         "ScanOverlay",
         "ScanOverlayProps",
+        "Scheduler",
+        "SchedulerAvailabilityInterval",
+        "SchedulerConflictEvent",
+        "SchedulerCreateEvent",
+        "SchedulerEventChangeEvent",
+        "SchedulerManifestProps",
+        "SchedulerProps",
+        "SchedulerResource",
+        "SchedulerView",
         "Screen",
         "ScreenProps",
         "ScreenSection",
@@ -10222,6 +10323,24 @@
         "CameraPermissionStatus",
         "CameraPermissionViewProps",
         "ScanOverlayProps"
+      ]
+    },
+    {
+      "path": "src/types/scheduler.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/base.ts",
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "SchedulerAvailabilityInterval",
+        "SchedulerConflictEvent",
+        "SchedulerCreateEvent",
+        "SchedulerEventChangeEvent",
+        "SchedulerManifestProps",
+        "SchedulerProps",
+        "SchedulerResource",
+        "SchedulerView"
       ]
     },
     {
@@ -20164,6 +20283,45 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "createSchedulerPresentation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 60,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SchedulerManifestProps",
+        "TemporalDate"
+      ],
+      "signatures": [
+        {
+          "label": "({\n  allDayEvents = [],\n  days = 1,\n  displayedDate,\n  events = [],\n  resources = [],\n  timeZone,\n  view = 'day',\n  visibleEndMinute = MINUTES_PER_DAY,\n  visibleStartMinute = 0,\n}: SchedulerManifestProps & { readonly displayedDate: TemporalDate; }) => SchedulerPresentation",
+          "parameters": [
+            {
+              "name": "{\n  allDayEvents = [],\n  days = 1,\n  displayedDate,\n  events = [],\n  resources = [],\n  timeZone,\n  view = 'day',\n  visibleEndMinute = MINUTES_PER_DAY,\n  visibleStartMinute = 0,\n}",
+              "type": "SchedulerManifestProps & { readonly displayedDate: TemporalDate; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "SchedulerPresentation",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -38037,6 +38195,596 @@
       "structuredRows": []
     },
     {
+      "name": "Scheduler",
+      "title": null,
+      "description": "Renders a controlled time and resource Scheduler through the existing TimeGrid and GridInteractions owners.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 28,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SchedulerAvailabilityInterval",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/scheduler.ts",
+      "sourceLocation": {
+        "filePath": "src/types/scheduler.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TemporalAvailability",
+        "TemporalRange"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "availability",
+          "kind": "property",
+          "type": "TemporalAvailability",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "range",
+          "kind": "property",
+          "type": "TemporalRange",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resourceId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SchedulerConflictEvent",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/scheduler.ts",
+      "sourceLocation": {
+        "filePath": "src/types/scheduler.ts",
+        "line": 41,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "conflictEventIds",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "eventId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resourceIds",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SchedulerCreateEvent",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/scheduler.ts",
+      "sourceLocation": {
+        "filePath": "src/types/scheduler.ts",
+        "line": 35,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TemporalRange"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "range",
+          "kind": "property",
+          "type": "TemporalRange",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resourceId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SchedulerEventChangeEvent",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/scheduler.ts",
+      "sourceLocation": {
+        "filePath": "src/types/scheduler.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TemporalRange"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "eventId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "range",
+          "kind": "property",
+          "type": "TemporalRange",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resourceId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SchedulerManifestProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/scheduler.ts",
+      "sourceLocation": {
+        "filePath": "src/types/scheduler.ts",
+        "line": 48,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SchedulerResource",
+        "SchedulerView",
+        "TemporalEvent"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "allDayEvents",
+          "kind": "property",
+          "type": "readonly TemporalEvent[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "days",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "defaultDisplayedDate",
+          "kind": "property",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "events",
+          "kind": "property",
+          "type": "readonly TemporalEvent[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "readOnly",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "resources",
+          "kind": "property",
+          "type": "readonly SchedulerResource[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "slotMinutes",
+          "kind": "property",
+          "type": "30 | 5 | 10 | 15 | 60 | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "timeZone",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "view",
+          "kind": "property",
+          "type": "SchedulerView | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "visibleEndMinute",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "visibleStartMinute",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "workingEndMinute",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "workingStartMinute",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SchedulerProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/scheduler.ts",
+      "sourceLocation": {
+        "filePath": "src/types/scheduler.ts",
+        "line": 65,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SchedulerConflictEvent",
+        "SchedulerCreateEvent",
+        "SchedulerEventChangeEvent",
+        "SchedulerResource",
+        "SchedulerView",
+        "TemporalEvent",
+        "ZoraThemeMode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "allDayEvents",
+          "kind": "property",
+          "type": "readonly TemporalEvent[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "days",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "defaultDisplayedDate",
+          "kind": "property",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "displayedDate",
+          "kind": "property",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "events",
+          "kind": "property",
+          "type": "readonly TemporalEvent[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "kind": "property",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onConflict",
+          "kind": "property",
+          "type": "((event: SchedulerConflictEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onCreate",
+          "kind": "property",
+          "type": "((event: SchedulerCreateEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onEventMove",
+          "kind": "property",
+          "type": "((event: SchedulerEventChangeEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onEventResize",
+          "kind": "property",
+          "type": "((event: SchedulerEventChangeEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSelectedEventIdChange",
+          "kind": "property",
+          "type": "((eventId: string) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "readOnly",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "resources",
+          "kind": "property",
+          "type": "readonly SchedulerResource[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectedEventId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "slotMinutes",
+          "kind": "property",
+          "type": "30 | 5 | 10 | 15 | 60 | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "timeZone",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "view",
+          "kind": "property",
+          "type": "SchedulerView | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "visibleEndMinute",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "visibleStartMinute",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "workingEndMinute",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "workingStartMinute",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SchedulerResource",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/scheduler.ts",
+      "sourceLocation": {
+        "filePath": "src/types/scheduler.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SchedulerAvailabilityInterval"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "availability",
+          "kind": "property",
+          "type": "readonly SchedulerAvailabilityInterval[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SchedulerView",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/scheduler.ts",
+      "sourceLocation": {
+        "filePath": "src/types/scheduler.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "Screen",
       "title": null,
       "description": "Screen content boundary with independent width policy and scroll ownership.",
@@ -47274,10 +48022,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
+          "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  viewport: controlledViewport,\n  viewportInteraction,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}",
+              "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  viewport: controlledViewport,\n  viewportInteraction,\n  width,\n  zoom,\n}",
               "type": "TimeGridProps",
               "required": true,
               "description": null
@@ -47528,9 +48276,23 @@
           "description": null
         },
         {
+          "name": "viewport",
+          "kind": "property",
+          "type": "GridViewport | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "viewportControls",
           "kind": "property",
           "type": "\"visible\" | \"hidden\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportInteraction",
+          "kind": "property",
+          "type": "\"enabled\" | \"locked\" | undefined",
           "required": false,
           "description": null
         },
@@ -50858,7 +51620,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 134,
+        "line": 135,
         "column": 14
       },
       "exportPaths": [
@@ -50880,7 +51642,7 @@
       "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-        "line": 268,
+        "line": 270,
         "column": 14
       },
       "exportPaths": [
@@ -50990,7 +51752,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 194,
+        "line": 196,
         "column": 14
       },
       "exportPaths": [
@@ -72190,6 +72952,174 @@
       ]
     },
     {
+      "name": "Scheduler",
+      "description": "Renders a controlled time and resource Scheduler through the existing TimeGrid and GridInteractions owners.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 28,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "allDayEvents",
+          "type": "readonly TemporalEvent[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "days",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "defaultDisplayedDate",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "displayedDate",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "events",
+          "type": "readonly TemporalEvent[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onConflict",
+          "type": "((event: SchedulerConflictEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onCreate",
+          "type": "((event: SchedulerCreateEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onEventMove",
+          "type": "((event: SchedulerEventChangeEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onEventResize",
+          "type": "((event: SchedulerEventChangeEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSelectedEventIdChange",
+          "type": "((eventId: string) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "resources",
+          "type": "readonly SchedulerResource[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectedEventId",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "slotMinutes",
+          "type": "30 | 5 | 10 | 15 | 60 | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "timeZone",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "view",
+          "type": "SchedulerView | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "visibleEndMinute",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "visibleStartMinute",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "workingEndMinute",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "workingStartMinute",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
       "name": "Screen",
       "description": "Screen content boundary with independent width policy and scroll ownership.",
       "isReadme": false,
@@ -78608,8 +79538,20 @@
           "description": null
         },
         {
+          "name": "viewport",
+          "type": "GridViewport | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "viewportControls",
           "type": "'hidden' | 'visible' | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportInteraction",
+          "type": "'enabled' | 'locked' | undefined",
           "required": false,
           "description": null
         },
@@ -89333,6 +90275,347 @@
       }
     },
     {
+      "name": "SchedulerInner",
+      "description": "Maps serializable scheduler props to published grid presentation and proposal callbacks.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "SchedulerGeometry",
+      "description": "Draws Scheduler slot, work-hour, resource, and free/busy overlays in TimeGrid world coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 434,
+        "column": 1
+      }
+    },
+    {
+      "name": "destinationAt",
+      "description": "Locates the date and resource lane selected by GridInteractions' world-space proposal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 573,
+        "column": 1
+      }
+    },
+    {
+      "name": "findDestinationConflictIds",
+      "description": "Finds intervals that overlap a proposed timed range in its destination date and resource lane.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 588,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSlotSnaps",
+      "description": "Creates grid-view snap candidates at the configured Scheduler slot granularity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 610,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatMinute",
+      "description": "Produces a compact accessible time label without creating locale-specific scheduling state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 618,
+        "column": 1
+      }
+    },
+    {
+      "name": "schedulerLabel",
+      "description": "Labels each supported Scheduler mode while preserving Calendar as the date-navigation owner.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 623,
+        "column": 1
+      }
+    },
+    {
+      "name": "today",
+      "description": "Reads the current local date as a serializable TemporalDate default.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "line": 632,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSchedulerPresentation",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDates",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "createResourcesForView",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLanes",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 142,
+        "column": 1
+      }
+    },
+    {
+      "name": "createIntervals",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 172,
+        "column": 1
+      }
+    },
+    {
+      "name": "createIntervalsForLane",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 212,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveOverlapColumns",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 240,
+        "column": 1
+      }
+    },
+    {
+      "name": "placeOverlaps",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 250,
+        "column": 1
+      }
+    },
+    {
+      "name": "overlaps",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 289,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAvailability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 297,
+        "column": 1
+      }
+    },
+    {
+      "name": "availabilityMinutes",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 323,
+        "column": 1
+      }
+    },
+    {
+      "name": "createConflicts",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 347,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTemporalTimedEvent",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 366,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTimedEnd",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 371,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTimedRangeEnd",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 376,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAllDayEnd",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 386,
+        "column": 1
+      }
+    },
+    {
+      "name": "zonedParts",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 399,
+        "column": 1
+      }
+    },
+    {
+      "name": "addDays",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "line": 422,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTimedRange",
+      "description": "Creates a valid, forward timed range from Scheduler wall-clock proposal coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createTimedRange.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "isForwardTimedRange",
+      "description": "Confirms that converted instants are both valid and strictly ordered.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/createTimedRange.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "localDateMinuteToInstant",
+      "description": "Converts a Scheduler wall-clock date and minute into the compatible UTC instant for its IANA timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/localDateMinuteToInstant.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLocalTimestamp",
+      "description": "Converts a serializable local Scheduler date and minute into its UTC wall-clock timestamp.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/localDateMinuteToInstant.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveZonedTimestamp",
+      "description": "Reads the wall-clock timestamp represented by an instant in the requested IANA timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/scheduler/application/localDateMinuteToInstant.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
       "name": "ScreenSectionInner",
       "description": null,
       "see": [],
@@ -90615,7 +91898,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 212,
+        "line": 218,
         "column": 1
       }
     },
@@ -90626,7 +91909,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx",
-        "line": 241,
+        "line": 247,
         "column": 1
       }
     },
@@ -91844,6 +93127,14 @@
     },
     {
       "kind": "export",
+      "name": "createSchedulerPresentation",
+      "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+      "symbolName": "createSchedulerPresentation",
+      "description": null,
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createTabletopColorScheme",
       "sourcePath": "src/features/tabletop/utils/createTabletopColorScheme.ts",
       "symbolName": "createTabletopColorScheme",
@@ -92602,6 +93893,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/scanner/public.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/scheduler/public.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -93368,6 +94664,16 @@
         "fromPath": "src/types/scanner.ts",
         "toPath": "src/types/button.ts",
         "sourcePath": "src/types/scanner.ts"
+      },
+      {
+        "fromPath": "src/types/scheduler.ts",
+        "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromPath": "src/types/scheduler.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/types/scheduler.ts"
       },
       {
         "fromPath": "src/types/search-input.ts",
@@ -95961,6 +97267,11 @@
       },
       {
         "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/scheduler/schedulerMeta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/section/screenSectionMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
@@ -96501,6 +97812,11 @@
       },
       {
         "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
+        "toPath": "src/features/scheduler/public.ts",
+        "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/section/public.ts",
         "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
       },
@@ -96638,6 +97954,26 @@
         "fromPath": "src/features/scanner/public.ts",
         "toPath": "src/features/scanner/adapters/inbound/ScanOverlay.tsx",
         "sourcePath": "src/features/scanner/public.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/public.ts",
+        "toPath": "src/types/scheduler.ts",
+        "sourcePath": "src/features/scheduler/public.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/public.ts",
+        "toPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "sourcePath": "src/features/scheduler/public.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/public.ts",
+        "toPath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "sourcePath": "src/features/scheduler/public.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/schedulerMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/scheduler/schedulerMeta.ts"
       },
       {
         "fromPath": "src/features/section/public.ts",
@@ -98018,6 +99354,36 @@
         "fromPath": "src/features/reader/composition/useReaderController.ts",
         "toPath": "src/types/reader.ts",
         "sourcePath": "src/features/reader/composition/useReaderController.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toPath": "src/types/grid-interactions.ts",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toPath": "src/types/scheduler.ts",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/application/createTimedRange.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/features/scheduler/application/createTimedRange.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/application/createTimedRange.ts",
+        "toPath": "src/features/scheduler/application/localDateMinuteToInstant.ts",
+        "sourcePath": "src/features/scheduler/application/createTimedRange.ts"
+      },
+      {
+        "fromPath": "src/features/scheduler/application/localDateMinuteToInstant.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/features/scheduler/application/localDateMinuteToInstant.ts"
       },
       {
         "fromPath": "src/features/selection/utils/resolveSelectionNextIds.ts",
@@ -101733,6 +103099,66 @@
         "fromPath": "src/features/scanner/adapters/inbound/ScanOverlay.tsx",
         "toPath": "src/features/typography/public.ts",
         "sourcePath": "src/features/scanner/adapters/inbound/ScanOverlay.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/types/grid-interactions.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/types/scheduler.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/features/grid-interactions/public.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/features/time-grid/public.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromPath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toPath": "src/features/scheduler/application/createTimedRange.ts",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
       },
       {
         "fromPath": "src/features/section/adapters/inbound/ScreenSection.tsx",
@@ -106074,6 +107500,174 @@
         "toSymbol": "clamp",
         "callExpression": "clamp",
         "sourcePath": "src/features/reader/utils/resolveReaderProgress.ts"
+      },
+      {
+        "fromSymbol": "createSchedulerPresentation",
+        "toSymbol": "createDates",
+        "callExpression": "createDates",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "createSchedulerPresentation",
+        "toSymbol": "createResourcesForView",
+        "callExpression": "createResourcesForView",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "createSchedulerPresentation",
+        "toSymbol": "createLanes",
+        "callExpression": "createLanes",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "createSchedulerPresentation",
+        "toSymbol": "createIntervals",
+        "callExpression": "createIntervals",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "createSchedulerPresentation",
+        "toSymbol": "createConflicts",
+        "callExpression": "createConflicts",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "createSchedulerPresentation",
+        "toSymbol": "createAvailability",
+        "callExpression": "createAvailability",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toSymbol": "addDays",
+        "callExpression": "addDays",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toSymbol": "createIntervalsForLane",
+        "callExpression": "createIntervalsForLane",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toSymbol": "resolveOverlapColumns",
+        "callExpression": "resolveOverlapColumns",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toSymbol": "placeOverlaps",
+        "callExpression": "placeOverlaps",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toSymbol": "zonedParts",
+        "callExpression": "zonedParts",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toSymbol": "resolveTimedEnd",
+        "callExpression": "resolveTimedEnd",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveOverlapColumns",
+        "toSymbol": "placeOverlaps",
+        "callExpression": "placeOverlaps",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toSymbol": "overlaps",
+        "callExpression": "overlaps",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/application/createSchedulerPresentation.ts",
+        "toSymbol": "availabilityMinutes",
+        "callExpression": "availabilityMinutes",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "availabilityMinutes",
+        "toSymbol": "resolveAllDayEnd",
+        "callExpression": "resolveAllDayEnd",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "availabilityMinutes",
+        "toSymbol": "zonedParts",
+        "callExpression": "zonedParts",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "availabilityMinutes",
+        "toSymbol": "resolveTimedRangeEnd",
+        "callExpression": "resolveTimedRangeEnd",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveTimedEnd",
+        "toSymbol": "resolveTimedRangeEnd",
+        "callExpression": "resolveTimedRangeEnd",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveTimedRangeEnd",
+        "toSymbol": "parseIso8601Duration",
+        "callExpression": "parseIso8601Duration",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveTimedRangeEnd",
+        "toSymbol": "toIso8601DurationMilliseconds",
+        "callExpression": "toIso8601DurationMilliseconds",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveAllDayEnd",
+        "toSymbol": "parseIso8601Duration",
+        "callExpression": "parseIso8601Duration",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveAllDayEnd",
+        "toSymbol": "toIso8601DurationMilliseconds",
+        "callExpression": "toIso8601DurationMilliseconds",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "resolveAllDayEnd",
+        "toSymbol": "addDays",
+        "callExpression": "addDays",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "createTimedRange",
+        "toSymbol": "localDateMinuteToInstant",
+        "callExpression": "localDateMinuteToInstant",
+        "sourcePath": "src/features/scheduler/application/createTimedRange.ts"
+      },
+      {
+        "fromSymbol": "createTimedRange",
+        "toSymbol": "isForwardTimedRange",
+        "callExpression": "isForwardTimedRange",
+        "sourcePath": "src/features/scheduler/application/createTimedRange.ts"
+      },
+      {
+        "fromSymbol": "localDateMinuteToInstant",
+        "toSymbol": "resolveLocalTimestamp",
+        "callExpression": "resolveLocalTimestamp",
+        "sourcePath": "src/features/scheduler/application/localDateMinuteToInstant.ts"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/application/localDateMinuteToInstant.ts",
+        "toSymbol": "resolveZonedTimestamp",
+        "callExpression": "resolveZonedTimestamp",
+        "sourcePath": "src/features/scheduler/application/localDateMinuteToInstant.ts"
       },
       {
         "fromSymbol": "resolveSelectionEventIntent",
@@ -111390,6 +112984,120 @@
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
         "sourcePath": "src/features/scanner/adapters/inbound/ScanOverlay.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "SchedulerInner",
+        "toSymbol": "today",
+        "callExpression": "today",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "SchedulerInner",
+        "toSymbol": "useWindowDimensions",
+        "callExpression": "useWindowDimensions",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "createSchedulerPresentation",
+        "callExpression": "createSchedulerPresentation",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "destinationAt",
+        "callExpression": "destinationAt",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "createTimedRange",
+        "callExpression": "createTimedRange",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "findDestinationConflictIds",
+        "callExpression": "findDestinationConflictIds",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "onConflict",
+        "callExpression": "onConflict",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "onEventMove",
+        "callExpression": "onEventMove",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "onEventResize",
+        "callExpression": "onEventResize",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "onCreate",
+        "callExpression": "onCreate",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "SchedulerInner",
+        "toSymbol": "schedulerLabel",
+        "callExpression": "schedulerLabel",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "SchedulerInner",
+        "toSymbol": "formatMinute",
+        "callExpression": "formatMinute",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "onSelectedEventIdChange",
+        "callExpression": "onSelectedEventIdChange",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "accessibleChange",
+        "callExpression": "accessibleChange",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "setMeasuredWidth",
+        "callExpression": "setMeasuredWidth",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "SchedulerInner",
+        "toSymbol": "createSlotSnaps",
+        "callExpression": "createSlotSnaps",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "SchedulerGeometry",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
+      },
+      {
+        "fromSymbol": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+        "toSymbol": "formatMinute",
+        "callExpression": "formatMinute",
+        "sourcePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx"
       },
       {
         "fromSymbol": "src/features/section/adapters/inbound/ScreenSection.tsx",
@@ -119603,6 +121311,101 @@
         "sourcePath": "src/types/scanner.ts"
       },
       {
+        "fromSymbol": "SchedulerAvailabilityInterval",
+        "toType": "TemporalAvailability",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerAvailabilityInterval",
+        "toType": "TemporalRange",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerCreateEvent",
+        "toType": "TemporalRange",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerEventChangeEvent",
+        "toType": "TemporalRange",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerManifestProps",
+        "toType": "SchedulerResource",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerManifestProps",
+        "toType": "SchedulerView",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerManifestProps",
+        "toType": "TemporalEvent",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerProps",
+        "toType": "InteractionPolicy",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerProps",
+        "toType": "SchedulerConflictEvent",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerProps",
+        "toType": "SchedulerCreateEvent",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerProps",
+        "toType": "SchedulerEventChangeEvent",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerProps",
+        "toType": "SchedulerResource",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerProps",
+        "toType": "SchedulerView",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerProps",
+        "toType": "TemporalEvent",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerProps",
+        "toType": "ZoraThemeMode",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "SchedulerResource",
+        "toType": "SchedulerAvailabilityInterval",
+        "sourcePath": "src/types/scheduler.ts"
+      },
+      {
+        "fromSymbol": "createSchedulerPresentation",
+        "toType": "SchedulerManifestProps",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "createSchedulerPresentation",
+        "toType": "SchedulerPresentation",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
+        "fromSymbol": "createSchedulerPresentation",
+        "toType": "TemporalDate",
+        "sourcePath": "src/features/scheduler/application/createSchedulerPresentation.ts"
+      },
+      {
         "fromSymbol": "ScreenSectionProps",
         "toType": "InteractionPolicy",
         "sourcePath": "src/types/section.ts"
@@ -121541,7 +123344,7 @@
       {
         "fromComponent": "TimeGrid",
         "toComponent": "GridView",
-        "jsxElement": "<GridView\n        contentHeight={contentHeight}\n        contentWidth={resolvedContentWidth}\n        focusedItemId={focusedIntervalId}\n        height={height}\n        interactionPolicy={interactionPolicy}\n        items={gridItems}\n        overscanPixels={overscanPixels}\n        renderItem={(placement) => {\n          const interval = intervalById.get(placement.id);\n          if (!interval) return null;\n          const selected = selectedIds.has(interval.id);\n          return (\n            <TimeGridKeyboardProxy\n              onKeyDown={(key) => {\n                const direction = resolveKeyboardDirection(key);\n                const nextId =\n                  direction === undefined ? undefined : resolveNextFocusId(interval.id, direction);\n                if (!nextId) return false;\n                onFocusedIntervalIdChange?.(nextId);\n                return true;\n              }}\n            >\n              <Pressable\n                accessibilityLabel={`Interval ${interval.id}`}\n                accessibilityRole=\"button\"\n                disabled={interactionPolicy === 'passive'}\n                style={{ flex: 1 }}\n                testID={testID === undefined ? undefined : `${testID}-interval-${interval.id}`}\n                onPress={() => {\n                  onFocusedIntervalIdChange?.(interval.id);\n                  onIntervalPress?.(interval);\n                }}\n              >\n                {renderInterval(interval, selected)}\n              </Pressable>\n            </TimeGridKeyboardProxy>\n          );\n        }}\n        renderWorldLayer={renderWorldLayer}\n        revealPaddingPixels={revealPaddingPixels}\n        testID={testID === undefined ? undefined : `${testID}-viewport`}\n        viewportControls={viewportControls}\n        width={gridWidth}\n        zoom={zoom}\n        onViewportChange={handleViewportChange}\n        onVisibleItemIdsChange={onVisibleIntervalIdsChange}\n      />",
+        "jsxElement": "<GridView\n        contentHeight={contentHeight}\n        contentWidth={resolvedContentWidth}\n        focusedItemId={focusedIntervalId}\n        height={height}\n        interactionPolicy={interactionPolicy}\n        items={gridItems}\n        overscanPixels={overscanPixels}\n        renderItem={(placement) => {\n          const interval = intervalById.get(placement.id);\n          if (!interval) return null;\n          const selected = selectedIds.has(interval.id);\n          return (\n            <TimeGridKeyboardProxy\n              onKeyDown={(key) => {\n                const direction = resolveKeyboardDirection(key);\n                const nextId =\n                  direction === undefined ? undefined : resolveNextFocusId(interval.id, direction);\n                if (!nextId) return false;\n                onFocusedIntervalIdChange?.(nextId);\n                return true;\n              }}\n            >\n              <Pressable\n                accessibilityLabel={`Interval ${interval.id}`}\n                accessibilityRole=\"button\"\n                disabled={interactionPolicy === 'passive'}\n                style={{ flex: 1 }}\n                testID={testID === undefined ? undefined : `${testID}-interval-${interval.id}`}\n                onPress={() => {\n                  onFocusedIntervalIdChange?.(interval.id);\n                  onIntervalPress?.(interval);\n                }}\n              >\n                {renderInterval(interval, selected)}\n              </Pressable>\n            </TimeGridKeyboardProxy>\n          );\n        }}\n        renderWorldLayer={renderWorldLayer}\n        revealPaddingPixels={revealPaddingPixels}\n        testID={testID === undefined ? undefined : `${testID}-viewport`}\n        viewport={controlledViewport}\n        viewportControls={viewportControls}\n        viewportInteraction={viewportInteraction}\n        width={gridWidth}\n        zoom={zoom}\n        onViewportChange={handleViewportChange}\n        onVisibleItemIdsChange={onVisibleIntervalIdsChange}\n      />",
         "sourcePath": "src/features/time-grid/adapters/inbound/TimeGrid.tsx"
       },
       {

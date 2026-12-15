@@ -2409,6 +2409,38 @@ Source: `src/types/selection.ts:64:1`
 | --- | --- | --- | --- | --- |
 | mode | property | `RuntimeAuthoringMode` | yes |  |
 
+## createSchedulerPresentation
+
+Kind: `function`
+Module: `src/features/scheduler/application/createSchedulerPresentation.ts`
+Source: `src/features/scheduler/application/createSchedulerPresentation.ts:60:1`
+
+### Signatures
+
+- `({
+  allDayEvents = [],
+  days = 1,
+  displayedDate,
+  events = [],
+  resources = [],
+  timeZone,
+  view = 'day',
+  visibleEndMinute = MINUTES_PER_DAY,
+  visibleStartMinute = 0,
+}: SchedulerManifestProps & { readonly displayedDate: TemporalDate; }) => SchedulerPresentation`
+  - {
+  allDayEvents = [],
+  days = 1,
+  displayedDate,
+  events = [],
+  resources = [],
+  timeZone,
+  view = 'day',
+  visibleEndMinute = MINUTES_PER_DAY,
+  visibleStartMinute = 0,
+}: `SchedulerManifestProps & { readonly displayedDate: TemporalDate; }`
+  - returns: `SchedulerPresentation`
+
 ## createTabletopColorScheme
 
 Kind: `function`
@@ -6793,6 +6825,149 @@ Source: `src/types/scanner.ts:13:1`
 | themeId | property | `string \| undefined` | no |  |
 | title | property | `React.ReactNode` | no |  |
 
+## Scheduler
+
+Kind: `value`
+Module: `src/features/scheduler/adapters/inbound/Scheduler.tsx`
+Source: `src/features/scheduler/adapters/inbound/Scheduler.tsx:28:14`
+
+Renders a controlled time and resource Scheduler through the existing TimeGrid and GridInteractions owners.
+
+## SchedulerAvailabilityInterval
+
+Kind: `type`
+Module: `src/types/scheduler.ts`
+Source: `src/types/scheduler.ts:21:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| availability | property | `TemporalAvailability` | yes |  |
+| range | property | `TemporalRange` | yes |  |
+| resourceId | property | `string \| undefined` | no |  |
+
+## SchedulerConflictEvent
+
+Kind: `type`
+Module: `src/types/scheduler.ts`
+Source: `src/types/scheduler.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| conflictEventIds | property | `readonly string[]` | yes |  |
+| eventId | property | `string` | yes |  |
+| resourceIds | property | `readonly string[]` | yes |  |
+
+## SchedulerCreateEvent
+
+Kind: `type`
+Module: `src/types/scheduler.ts`
+Source: `src/types/scheduler.ts:35:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| range | property | `TemporalRange` | yes |  |
+| resourceId | property | `string \| undefined` | no |  |
+
+## SchedulerEventChangeEvent
+
+Kind: `type`
+Module: `src/types/scheduler.ts`
+Source: `src/types/scheduler.ts:28:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| eventId | property | `string` | yes |  |
+| range | property | `TemporalRange` | yes |  |
+| resourceId | property | `string \| undefined` | no |  |
+
+## SchedulerManifestProps
+
+Kind: `type`
+Module: `src/types/scheduler.ts`
+Source: `src/types/scheduler.ts:48:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| allDayEvents | property | `readonly TemporalEvent[] \| undefined` | no |  |
+| days | property | `number \| undefined` | no |  |
+| defaultDisplayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
+| events | property | `readonly TemporalEvent[] \| undefined` | no |  |
+| readOnly | property | `boolean \| undefined` | no |  |
+| resources | property | `readonly SchedulerResource[] \| undefined` | no |  |
+| slotMinutes | property | `30 \| 5 \| 10 \| 15 \| 60 \| undefined` | no |  |
+| timeZone | property | `string \| undefined` | no |  |
+| view | property | `SchedulerView \| undefined` | no |  |
+| visibleEndMinute | property | `number \| undefined` | no |  |
+| visibleStartMinute | property | `number \| undefined` | no |  |
+| workingEndMinute | property | `number \| undefined` | no |  |
+| workingStartMinute | property | `number \| undefined` | no |  |
+
+## SchedulerProps
+
+Kind: `type`
+Module: `src/types/scheduler.ts`
+Source: `src/types/scheduler.ts:65:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| allDayEvents | property | `readonly TemporalEvent[] \| undefined` | no |  |
+| days | property | `number \| undefined` | no |  |
+| defaultDisplayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
+| displayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
+| events | property | `readonly TemporalEvent[] \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onConflict | property | `((event: SchedulerConflictEvent) => void) \| undefined` | no |  |
+| onCreate | property | `((event: SchedulerCreateEvent) => void) \| undefined` | no |  |
+| onEventMove | property | `((event: SchedulerEventChangeEvent) => void) \| undefined` | no |  |
+| onEventResize | property | `((event: SchedulerEventChangeEvent) => void) \| undefined` | no |  |
+| onSelectedEventIdChange | property | `((eventId: string) => void) \| undefined` | no |  |
+| readOnly | property | `boolean \| undefined` | no |  |
+| resources | property | `readonly SchedulerResource[] \| undefined` | no |  |
+| selectedEventId | property | `string \| undefined` | no |  |
+| slotMinutes | property | `30 \| 5 \| 10 \| 15 \| 60 \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| timeZone | property | `string \| undefined` | no |  |
+| view | property | `SchedulerView \| undefined` | no |  |
+| visibleEndMinute | property | `number \| undefined` | no |  |
+| visibleStartMinute | property | `number \| undefined` | no |  |
+| workingEndMinute | property | `number \| undefined` | no |  |
+| workingStartMinute | property | `number \| undefined` | no |  |
+
+## SchedulerResource
+
+Kind: `type`
+Module: `src/types/scheduler.ts`
+Source: `src/types/scheduler.ts:14:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| availability | property | `readonly SchedulerAvailabilityInterval[] \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| label | property | `string` | yes |  |
+
+## SchedulerView
+
+Kind: `unknown`
+Module: `src/types/scheduler.ts`
+Source: `src/types/scheduler.ts:11:1`
+
 ## Screen
 
 Kind: `value`
@@ -8926,6 +9101,8 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   selectedIntervalIds = [],
   testID,
   viewportControls,
+  viewport: controlledViewport,
+  viewportInteraction,
   width,
   zoom,
 }: TimeGridProps) => React.JSX.Element`
@@ -8952,6 +9129,8 @@ Presents virtualized variable-height interval lanes through ZORA's shared GridVi
   selectedIntervalIds = [],
   testID,
   viewportControls,
+  viewport: controlledViewport,
+  viewportInteraction,
   width,
   zoom,
 }: `TimeGridProps`
@@ -9003,7 +9182,9 @@ Source: `src/types/time-grid.ts:18:1`
 | selectedIntervalIds | property | `readonly string[] \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+| viewport | property | `GridViewport \| undefined` | no |  |
 | viewportControls | property | `"visible" \| "hidden" \| undefined` | no |  |
+| viewportInteraction | property | `"enabled" \| "locked" \| undefined` | no |  |
 | width | property | `number` | yes |  |
 | zoom | property | `number \| undefined` | no |  |
 
@@ -9893,13 +10074,13 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:134:14`
+Source: `src/features/registry/componentMeta.ts:135:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:268:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:270:14`
 
 The complete ZORA runtime component registry for deliberate whole-library consumption.
 
@@ -9931,7 +10112,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:194:14`
+Source: `src/constants/authoring.ts:196:14`
 
 ## ZoraBaseProps
 

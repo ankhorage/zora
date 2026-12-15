@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant participant_createAvailability as createAvailability
+  participant participant_createConflicts as createConflicts
+  participant participant_createDates as createDates
+  participant participant_createIntervals as createIntervals
+  participant participant_createLanes as createLanes
+  participant participant_createResourcesForView as createResourcesForView
+  participant participant_createSchedulerPresentation as createSchedulerPresentation
+  participant_createSchedulerPresentation->>participant_createDates: createDates()
+  participant_createDates-->>participant_createSchedulerPresentation: return
+  participant_createSchedulerPresentation->>participant_createResourcesForView: createResourcesForView()
+  participant_createResourcesForView-->>participant_createSchedulerPresentation: return
+  participant_createSchedulerPresentation->>participant_createLanes: createLanes()
+  participant_createLanes-->>participant_createSchedulerPresentation: return
+  participant_createSchedulerPresentation->>participant_createIntervals: createIntervals()
+  participant_createIntervals-->>participant_createSchedulerPresentation: return
+  participant_createSchedulerPresentation->>participant_createConflicts: createConflicts()
+  participant_createConflicts-->>participant_createSchedulerPresentation: return
+  participant_createSchedulerPresentation->>participant_createAvailability: createAvailability()
+  participant_createAvailability-->>participant_createSchedulerPresentation: return

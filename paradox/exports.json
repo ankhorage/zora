@@ -9524,6 +9524,45 @@
     "structuredRows": []
   },
   {
+    "name": "createSchedulerPresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+    "sourceLocation": {
+      "filePath": "src/features/scheduler/application/createSchedulerPresentation.ts",
+      "line": 60,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SchedulerManifestProps",
+      "TemporalDate"
+    ],
+    "signatures": [
+      {
+        "label": "({\n  allDayEvents = [],\n  days = 1,\n  displayedDate,\n  events = [],\n  resources = [],\n  timeZone,\n  view = 'day',\n  visibleEndMinute = MINUTES_PER_DAY,\n  visibleStartMinute = 0,\n}: SchedulerManifestProps & { readonly displayedDate: TemporalDate; }) => SchedulerPresentation",
+        "parameters": [
+          {
+            "name": "{\n  allDayEvents = [],\n  days = 1,\n  displayedDate,\n  events = [],\n  resources = [],\n  timeZone,\n  view = 'day',\n  visibleEndMinute = MINUTES_PER_DAY,\n  visibleStartMinute = 0,\n}",
+            "type": "SchedulerManifestProps & { readonly displayedDate: TemporalDate; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "SchedulerPresentation",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createTabletopColorScheme",
     "title": null,
     "description": "Creates the theme-derived color palette used by tabletop primitives.\n\nUse `createTabletopColorScheme` when custom components need to align with the\nsame card, table, seat, token, and contrast-aware foreground colors as the\nbuilt-in tabletop components.",
@@ -27394,6 +27433,596 @@
     "structuredRows": []
   },
   {
+    "name": "Scheduler",
+    "title": null,
+    "description": "Renders a controlled time and resource Scheduler through the existing TimeGrid and GridInteractions owners.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
+      "line": 28,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SchedulerAvailabilityInterval",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/scheduler.ts",
+    "sourceLocation": {
+      "filePath": "src/types/scheduler.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalAvailability",
+      "TemporalRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "availability",
+        "kind": "property",
+        "type": "TemporalAvailability",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "TemporalRange",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resourceId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SchedulerConflictEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/scheduler.ts",
+    "sourceLocation": {
+      "filePath": "src/types/scheduler.ts",
+      "line": 41,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "conflictEventIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "eventId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resourceIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SchedulerCreateEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/scheduler.ts",
+    "sourceLocation": {
+      "filePath": "src/types/scheduler.ts",
+      "line": 35,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "TemporalRange",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resourceId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SchedulerEventChangeEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/scheduler.ts",
+    "sourceLocation": {
+      "filePath": "src/types/scheduler.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "eventId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "TemporalRange",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resourceId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SchedulerManifestProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/scheduler.ts",
+    "sourceLocation": {
+      "filePath": "src/types/scheduler.ts",
+      "line": 48,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SchedulerResource",
+      "SchedulerView",
+      "TemporalEvent"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "allDayEvents",
+        "kind": "property",
+        "type": "readonly TemporalEvent[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "days",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "defaultDisplayedDate",
+        "kind": "property",
+        "type": "`${number}-${number}-${number}` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "events",
+        "kind": "property",
+        "type": "readonly TemporalEvent[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "readOnly",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "resources",
+        "kind": "property",
+        "type": "readonly SchedulerResource[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "slotMinutes",
+        "kind": "property",
+        "type": "30 | 5 | 10 | 15 | 60 | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "timeZone",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "view",
+        "kind": "property",
+        "type": "SchedulerView | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "visibleEndMinute",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "visibleStartMinute",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "workingEndMinute",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "workingStartMinute",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SchedulerProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/scheduler.ts",
+    "sourceLocation": {
+      "filePath": "src/types/scheduler.ts",
+      "line": 65,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SchedulerConflictEvent",
+      "SchedulerCreateEvent",
+      "SchedulerEventChangeEvent",
+      "SchedulerResource",
+      "SchedulerView",
+      "TemporalEvent",
+      "ZoraThemeMode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "allDayEvents",
+        "kind": "property",
+        "type": "readonly TemporalEvent[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "days",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "defaultDisplayedDate",
+        "kind": "property",
+        "type": "`${number}-${number}-${number}` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "displayedDate",
+        "kind": "property",
+        "type": "`${number}-${number}-${number}` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "events",
+        "kind": "property",
+        "type": "readonly TemporalEvent[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onConflict",
+        "kind": "property",
+        "type": "((event: SchedulerConflictEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onCreate",
+        "kind": "property",
+        "type": "((event: SchedulerCreateEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onEventMove",
+        "kind": "property",
+        "type": "((event: SchedulerEventChangeEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onEventResize",
+        "kind": "property",
+        "type": "((event: SchedulerEventChangeEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onSelectedEventIdChange",
+        "kind": "property",
+        "type": "((eventId: string) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "readOnly",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "resources",
+        "kind": "property",
+        "type": "readonly SchedulerResource[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectedEventId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "slotMinutes",
+        "kind": "property",
+        "type": "30 | 5 | 10 | 15 | 60 | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "timeZone",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "view",
+        "kind": "property",
+        "type": "SchedulerView | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "visibleEndMinute",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "visibleStartMinute",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "workingEndMinute",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "workingStartMinute",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SchedulerResource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/scheduler.ts",
+    "sourceLocation": {
+      "filePath": "src/types/scheduler.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SchedulerAvailabilityInterval"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "availability",
+        "kind": "property",
+        "type": "readonly SchedulerAvailabilityInterval[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "label",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SchedulerView",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/scheduler.ts",
+    "sourceLocation": {
+      "filePath": "src/types/scheduler.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "Screen",
     "title": null,
     "description": "Screen content boundary with independent width policy and scroll ownership.",
@@ -36631,10 +37260,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
+        "label": "({\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  viewport: controlledViewport,\n  viewportInteraction,\n  width,\n  zoom,\n}: TimeGridProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  width,\n  zoom,\n}",
+            "name": "{\n  contentHeight: requestedContentHeight,\n  contentWidth,\n  focusedIntervalId,\n  height,\n  interactiveLaneLabels = false,\n  interactionPolicy,\n  intervals,\n  laneLabelWidth = 0,\n  lanes,\n  onFocusedIntervalIdChange,\n  onIntervalPress,\n  onViewportChange,\n  onVisibleIntervalIdsChange,\n  orientation = 'horizontal',\n  overscanPixels,\n  renderInterval,\n  renderLaneLabel,\n  renderWorldLayer,\n  revealPaddingPixels,\n  selectedIntervalIds = [],\n  testID,\n  viewportControls,\n  viewport: controlledViewport,\n  viewportInteraction,\n  width,\n  zoom,\n}",
             "type": "TimeGridProps",
             "required": true,
             "description": null
@@ -36885,9 +37514,23 @@
         "description": null
       },
       {
+        "name": "viewport",
+        "kind": "property",
+        "type": "GridViewport | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "viewportControls",
         "kind": "property",
         "type": "\"visible\" | \"hidden\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "viewportInteraction",
+        "kind": "property",
+        "type": "\"enabled\" | \"locked\" | undefined",
         "required": false,
         "description": null
       },
@@ -40215,7 +40858,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 134,
+      "line": 135,
       "column": 14
     },
     "exportPaths": [
@@ -40237,7 +40880,7 @@
     "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-      "line": 268,
+      "line": 270,
       "column": 14
     },
     "exportPaths": [
@@ -40347,7 +40990,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 194,
+      "line": 196,
       "column": 14
     },
     "exportPaths": [
