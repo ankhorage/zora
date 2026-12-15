@@ -285,7 +285,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'SegmentedControl',
       'DataTable',
       'DatePicker',
-      ...['Calendar', 'Gantt', 'Planner'],
+      ...['Calendar', 'Gantt', 'Planner', 'Scheduler'],
       'Pagination',
       'Rating',
       'SearchInput',
