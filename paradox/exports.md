@@ -2345,6 +2345,26 @@ trainer panels should match the built-in book surface and selected-move states.
   - theme: `ChessColorThemeShape`
   - returns: `OpeningBookColorScheme`
 
+## createPlannerScheduleProposal
+
+Kind: `function`
+Module: `src/features/planner/application/createPlannerScheduleProposal.ts`
+Source: `src/features/planner/application/createPlannerScheduleProposal.ts:5:1`
+
+Maps one Scheduler destination proposal into Planner's caller-persisted scheduling proposal.
+
+### Signatures
+
+- `({
+  destination,
+  workItemId,
+}: { readonly destination: SchedulerCreateEvent; readonly workItemId: string; }) => PlannerScheduleProposalEvent`
+  - {
+  destination,
+  workItemId,
+}: `{ readonly destination: SchedulerCreateEvent; readonly workItemId: string; }`
+  - returns: `PlannerScheduleProposalEvent`
+
 ## createPokerTrainingTableState
 
 Kind: `function`

@@ -1,5 +1,17 @@
 # Changelog
 
+## 32.5.1
+
+### Patch Changes
+
+- 7b9e248: Use canonical Surface component entrypoints for the authoring controls facade.
+
+## 32.5.0
+
+### Minor Changes
+
+- 9a6eb81: Add controlled Planner backlog placement proposals for Scheduler destinations.
+
 ## 32.4.0
 
 ### Minor Changes

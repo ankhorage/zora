@@ -449,6 +449,7 @@ graph LR
   module_src_features_picker_composition_PickerHeader_tsx["src/features/picker/composition/PickerHeader.tsx"]
   module_src_features_planner_adapters_inbound_Planner_tsx["src/features/planner/adapters/inbound/Planner.tsx"]
   module_src_features_planner_application_createPlannerPresentation_ts["src/features/planner/application/createPlannerPresentation.ts"]
+  module_src_features_planner_application_createPlannerScheduleProposal_ts["src/features/planner/application/createPlannerScheduleProposal.ts"]
   module_src_features_planner_plannerMeta_ts["src/features/planner/plannerMeta.ts"]
   module_src_features_planner_public_ts["src/features/planner/public.ts"]
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx["src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"]
@@ -1190,6 +1191,10 @@ graph LR
   module_src_features_chess_utils_createOpeningBookColorScheme_ts --> export_createOpeningBookColorScheme
   export_createOpeningBookColorScheme -.-> export_ChessColorThemeShape
   export_createOpeningBookColorScheme -.-> export_OpeningBookColorScheme
+  export_createPlannerScheduleProposal["createPlannerScheduleProposal"]
+  module_src_features_planner_application_createPlannerScheduleProposal_ts --> export_createPlannerScheduleProposal
+  export_createPlannerScheduleProposal -.-> export_PlannerScheduleProposalEvent
+  export_createPlannerScheduleProposal -.-> export_SchedulerCreateEvent
   export_createPokerTrainingTableState["createPokerTrainingTableState"]
   module_src_features_tabletop_utils_createPokerTrainingTableState_ts --> export_createPokerTrainingTableState
   export_createPokerTrainingTableState -.-> export_CreatePokerTrainingTableStateOptions

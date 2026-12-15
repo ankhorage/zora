@@ -9380,6 +9380,45 @@
     "structuredRows": []
   },
   {
+    "name": "createPlannerScheduleProposal",
+    "title": null,
+    "description": "Maps one Scheduler destination proposal into Planner's caller-persisted scheduling proposal.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/planner/application/createPlannerScheduleProposal.ts",
+    "sourceLocation": {
+      "filePath": "src/features/planner/application/createPlannerScheduleProposal.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PlannerScheduleProposalEvent",
+      "SchedulerCreateEvent"
+    ],
+    "signatures": [
+      {
+        "label": "({\n  destination,\n  workItemId,\n}: { readonly destination: SchedulerCreateEvent; readonly workItemId: string; }) => PlannerScheduleProposalEvent",
+        "parameters": [
+          {
+            "name": "{\n  destination,\n  workItemId,\n}",
+            "type": "{ readonly destination: SchedulerCreateEvent; readonly workItemId: string; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "PlannerScheduleProposalEvent",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createPokerTrainingTableState",
     "title": null,
     "description": "Adapts the table-relevant subset of a poker training task to generic tabletop presentation state.\n\nThe canonical poker ring for the task table size is rotated so the hero occupies the first\n(bottom) tabletop seat. Players omitted by the task are reconstructed as folded with the\nconfigured default stack.\n\nAccepts serializable poker training task data plus presentation defaults for omitted fields and\nreturns seats and shared-table content ready for `TabletopTable`.",
