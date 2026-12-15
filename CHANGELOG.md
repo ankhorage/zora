@@ -1,5 +1,12 @@
 # Changelog
 
+## 32.2.0
+
+### Minor Changes
+
+- ac781df: Add provider-neutral calendaring interoperability, invitation, iMIP, and CalDAV boundary contracts.
+- 8f86888: Add a serializable Calendar year view with year navigation and year-to-month-to-day drill-down.
+
 ## 32.1.0
 
 ### Minor Changes

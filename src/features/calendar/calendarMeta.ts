@@ -4,7 +4,7 @@ export const calendarMeta = {
   name: 'Calendar',
   category: 'component',
   description:
-    'Serializable Calendar with GridView month, TimeGrid day/week and agenda list views.',
+    'Serializable Calendar with GridView year/month, TimeGrid day/week, and agenda list views.',
   directManifestNode: true,
   allowedChildren: [],
   blueprint: {
@@ -42,7 +42,7 @@ export const calendarMeta = {
   props: {
     displayedDate: { category: 'State', label: 'Displayed date', type: 'string' },
     defaultDisplayedDate: { category: 'State', label: 'Initial displayed date', type: 'string' },
-    view: { type: 'enum', category: 'State', enum: ['agenda', 'day', 'week', 'month'] },
+    view: { type: 'enum', category: 'State', enum: ['agenda', 'day', 'week', 'month', 'year'] },
     timeZone: { category: 'State', label: 'Timezone', type: 'string' },
     events: { category: 'Data', label: 'Events', type: 'array' },
     locale: { category: 'Content', label: 'Locale', type: 'string' },

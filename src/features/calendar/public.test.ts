@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import { calendarMeta } from './calendarMeta';
+import type { TemporalCalDavResource, TemporalImipEnvelope, TemporalInvitation } from './public';
 
 test('Calendar publishes serializable GridView and TimeGrid manifest presentations', async () => {
   const source = await Bun.file('src/features/calendar/adapters/inbound/Calendar.tsx').text();
@@ -14,4 +15,24 @@ test('Calendar publishes serializable GridView and TimeGrid manifest presentatio
   expect(source).toContain('<TimeGrid');
   expect(source).toContain('getZonedDateTimeParts');
   expect(source).toContain('onEventActivate?.({ eventId: id })');
+});
+
+test('Calendar publishes provider-neutral calendaring interoperability contracts', () => {
+  const invitation: TemporalInvitation = {
+    method: 'request',
+    sequence: 1,
+    state: 'pending',
+    uid: 'invite-1@example.test',
+  };
+  const imip: TemporalImipEnvelope = {
+    calendarData: 'BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n',
+    method: 'request',
+    recipients: ['attendee@example.test'],
+  };
+  const calDav: TemporalCalDavResource = {
+    calendarData: imip.calendarData,
+    href: '/calendar/invite-1.ics',
+  };
+
+  expect(JSON.parse(JSON.stringify({ calDav, invitation }))).toEqual({ calDav, invitation });
 });
