@@ -47,7 +47,10 @@ export function GridInteractions({
     };
   }, [controller, pointerQueue]);
   React.useLayoutEffect(() => {
-    if (externalDrag?.phase !== 'release') return;
+    if (externalDrag?.phase !== 'release') {
+      externalDropRef.current = undefined;
+      return;
+    }
     const externalDropKey = JSON.stringify(externalDrag);
     if (externalDropRef.current === externalDropKey) return;
     externalDropRef.current = externalDropKey;

@@ -119,6 +119,24 @@ describe('createGridInteractionsController', () => {
     ]);
   });
 
+  test('rejects external drops outside the receiving viewport and allows repeated identical drops', () => {
+    const intents: unknown[] = [];
+    const controller = createGridInteractionsController({
+      viewport,
+      items,
+      onIntent: (intent) => intents.push(intent),
+    });
+
+    controller.drop('backlog-work', { x: -1, y: 10 });
+    controller.drop('backlog-work', { x: 10, y: -1 });
+    controller.drop('backlog-work', { x: 101, y: 10 });
+    controller.drop('backlog-work', { x: 10, y: 101 });
+    controller.drop('backlog-work', { x: 8, y: 12 });
+    controller.drop('backlog-work', { x: 8, y: 12 });
+
+    expect(intents).toHaveLength(2);
+  });
+
   test('emits handle-driven resize intents for a pointer gesture', () => {
     const intents: unknown[] = [];
     const controller = createGridInteractionsController({

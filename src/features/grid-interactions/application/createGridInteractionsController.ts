@@ -106,8 +106,9 @@ export function createGridInteractionsController(
     drop: (sourceId, pointer) => {
       if (!canEdit(currentProps)) return;
       const dropPoint = point(pointer);
-      if (dropPoint === undefined) return;
-      emit({ drop: { point: dropPoint, sourceId }, itemIds: [], type: 'drop' });
+      if (dropPoint === undefined || !isInsideViewport(pointer, currentProps.viewport)) return;
+      previousIntent = undefined;
+      currentProps.onIntent({ drop: { point: dropPoint, sourceId }, itemIds: [], type: 'drop' });
     },
     keyDown: (key, pointer = { x: 0, y: 0 }) => {
       if (!canEdit(currentProps)) return false;
@@ -214,6 +215,12 @@ function resolveSnapDelta(
 }
 
 /*** Keep pointer coordinates in the original gesture coordinate space across controlled updates. */
+function isInsideViewport(pointer: GridInteractionPointer, viewport: GridViewport): boolean {
+  return (
+    pointer.x >= 0 && pointer.y >= 0 && pointer.x <= viewport.width && pointer.y <= viewport.height
+  );
+}
+
 function viewportForState(state: InteractionState, fallback: GridViewport): GridViewport {
   return state.kind === 'idle' ? fallback : state.viewport;
 }
