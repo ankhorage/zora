@@ -103,6 +103,12 @@ export function createGridInteractionsController(
     cancel: () => {
       state = { kind: 'idle' };
     },
+    drop: (sourceId, pointer) => {
+      if (!canEdit(currentProps)) return;
+      const dropPoint = point(pointer);
+      if (dropPoint === undefined) return;
+      emit({ drop: { point: dropPoint, sourceId }, itemIds: [], type: 'drop' });
+    },
     keyDown: (key, pointer = { x: 0, y: 0 }) => {
       if (!canEdit(currentProps)) return false;
       const focusedId = currentProps.selectedIds?.at(-1);

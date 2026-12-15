@@ -26,10 +26,29 @@ export interface GridInteractionSnap {
   readonly y?: readonly GridSnapCandidate[];
 }
 
+/** A controlled screen-space drag update from an external caller-owned source. */
+export interface GridInteractionExternalDrag {
+  readonly phase: 'move' | 'release' | 'start';
+  readonly pointer: { readonly x: number; readonly y: number };
+  readonly sourceId: string;
+}
+
+/** Identifies a caller-owned external source that may release over a grid surface. */
+export interface GridInteractionDragSource {
+  readonly id: string;
+}
+
+/** A world-space drop destination resolved by the receiving grid surface. */
+export interface GridInteractionExternalDrop {
+  readonly point: { readonly x: number; readonly y: number };
+  readonly sourceId: string;
+}
+
 /** Events emitted by the adapter; callers remain responsible for mutations. */
 export interface GridInteractionIntent {
   readonly itemIds: readonly string[];
-  readonly type: 'marquee' | 'move' | 'pan' | 'resize' | 'select';
+  readonly type: 'drop' | 'marquee' | 'move' | 'pan' | 'resize' | 'select';
+  readonly drop?: GridInteractionExternalDrop;
   readonly marquee?: GridRect;
   readonly rects?: readonly GridInteractionItem[];
   readonly viewport?: GridViewport;
@@ -40,12 +59,15 @@ export interface GridInteractionsProps extends ZoraBaseProps {
   readonly children: React.ReactNode;
   readonly items: readonly GridInteractionItem[];
   readonly viewport: GridViewport;
+  readonly dragSource?: GridInteractionDragSource;
+  readonly externalDrag?: GridInteractionExternalDrag;
   readonly marqueeMode?: GridMarqueeSelectionMode;
   /** Identifies the resize handle represented by this interaction surface. */
   readonly resizeHandle?: GridResizeHandle;
   readonly selectedIds?: readonly string[];
   readonly snap?: GridInteractionSnap;
   readonly onIntent: (intent: GridInteractionIntent) => void;
+  readonly onExternalDrag?: (drag: GridInteractionExternalDrag) => void;
 }
 
 /** The non-visual controlled contract consumed by the platform-neutral controller. */
@@ -66,6 +88,7 @@ export interface GridInteractionPointer {
 export interface GridInteractionsController {
   readonly begin: (pointer: GridInteractionPointer, handle?: GridResizeHandle) => void;
   readonly cancel: () => void;
+  readonly drop: (sourceId: string, pointer: GridInteractionPointer) => void;
   readonly end: (pointer: GridInteractionPointer) => void;
   readonly keyDown: (key: string, pointer?: GridInteractionPointer) => boolean;
   readonly move: (pointer: GridInteractionPointer) => void;

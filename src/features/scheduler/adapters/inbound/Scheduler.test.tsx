@@ -264,6 +264,53 @@ test('does not propose an empty-grid destination when Scheduler is read only', a
   }
 });
 
+test('maps a released Planner backlog drag through GridInteractions geometry into a controlled drop proposal', async () => {
+  const browser = new Window();
+  const restore = installBrowserGlobals(browser);
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const drops: unknown[] = [];
+  const [{ Scheduler }, { ZoraProvider }] = await loadScheduler();
+
+  try {
+    await renderScheduler(
+      root,
+      <ZoraProvider mode="light">
+        <Scheduler
+          backlogDrag={{ phase: 'release', pointer: { x: 100, y: 120 }, sourceId: 'backlog-a' }}
+          displayedDate="2026-12-14"
+          resources={[{ id: 'room-a', label: 'Room A' }]}
+          slotMinutes={30}
+          timeZone="UTC"
+          view="resourceDay"
+          visibleEndMinute={600}
+          visibleStartMinute={480}
+          onBacklogDrop={(event) => drops.push(event)}
+        />
+      </ZoraProvider>,
+    );
+
+    expect(drops).toEqual([
+      {
+        range: {
+          allDay: false,
+          end: '2026-12-14T10:00:00.000Z',
+          start: '2026-12-14T09:30:00.000Z',
+          timeZone: 'UTC',
+        },
+        resourceId: 'room-a',
+        workItemId: 'backlog-a',
+      },
+    ]);
+  } finally {
+    await act(() => Promise.resolve().then(() => root.unmount()));
+    host.remove();
+    browser.close();
+    restore();
+  }
+});
+
 test('reports destination conflicts for accessible move and resize proposals', async () => {
   const browser = new Window();
   const restore = installBrowserGlobals(browser);

@@ -14,8 +14,10 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
+import { createSchedulerBacklogDrop } from '../../application/createSchedulerBacklogDrop';
 import { createSchedulerPresentation } from '../../application/createSchedulerPresentation';
 import { createTimedRange } from '../../application/createTimedRange';
+import { snapSchedulerMinute } from '../../application/snapSchedulerMinute';
 
 const MINUTES_PER_DAY = 24 * 60;
 const TIME_AXIS_WIDTH = 56;
@@ -30,11 +32,13 @@ export const Scheduler = withZoraThemeScope(SchedulerInner);
 /*** Maps serializable scheduler props to published grid presentation and proposal callbacks. */
 function SchedulerInner({
   allDayEvents,
+  backlogDrag,
   days = 3,
   defaultDisplayedDate,
   displayedDate = defaultDisplayedDate ?? today(),
   events = [],
   interactionPolicy,
+  onBacklogDrop,
   onConflict,
   onCreate,
   onEventMove,
@@ -288,7 +292,7 @@ function SchedulerInner({
         lanes,
       );
       if (!destination) return;
-      const startMinute = snapMinute(
+      const startMinute = snapSchedulerMinute(
         Math.max(
           visibleStartMinute,
           intent.marquee.y - TIME_GRID_HEADER_HEIGHT + visibleStartMinute,
@@ -300,7 +304,7 @@ function SchedulerInner({
         visibleEndMinute,
         Math.max(
           startMinute + slotMinutes,
-          snapMinute(
+          snapSchedulerMinute(
             intent.marquee.y + intent.marquee.height - TIME_GRID_HEADER_HEIGHT + visibleStartMinute,
             visibleStartMinute,
             slotMinutes,
@@ -316,6 +320,47 @@ function SchedulerInner({
       laneOffsets,
       lanes,
       onCreate,
+      presentation.lanes,
+      readOnly,
+      slotMinutes,
+      timeZone,
+      visibleEndMinute,
+      visibleStartMinute,
+    ],
+  );
+  const createAtBacklogDrop = React.useCallback(
+    (intent: GridInteractionIntent) => {
+      if (
+        intent.type !== 'drop' ||
+        intent.drop === undefined ||
+        readOnly ||
+        effectivePolicy === 'passive'
+      )
+        return;
+      const destination = destinationAt(
+        intent.drop.point.x,
+        presentation.lanes,
+        laneOffsets,
+        lanes,
+      );
+      if (!destination) return;
+      const event = createSchedulerBacklogDrop({
+        date: destination.date,
+        dropPointY: intent.drop.point.y - TIME_GRID_HEADER_HEIGHT + visibleStartMinute,
+        resourceId: destination.resourceId,
+        slotMinutes,
+        timeZone,
+        visibleEndMinute,
+        visibleStartMinute,
+        workItemId: intent.drop.sourceId,
+      });
+      if (event !== undefined) onBacklogDrop?.(event);
+    },
+    [
+      effectivePolicy,
+      laneOffsets,
+      lanes,
+      onBacklogDrop,
       presentation.lanes,
       readOnly,
       slotMinutes,
@@ -396,6 +441,7 @@ function SchedulerInner({
         onLayout={(event) => setMeasuredWidth(event.nativeEvent.layout.width)}
       >
         <GridInteractions
+          externalDrag={backlogDrag}
           interactionPolicy={effectivePolicy}
           items={interactionItems}
           selectedIds={selected ? [selected.id] : []}
@@ -408,6 +454,7 @@ function SchedulerInner({
           testID={testID === undefined ? undefined : `${testID}-interactions`}
           viewport={{ ...viewport, height, width }}
           onIntent={(intent) => {
+            createAtBacklogDrop(intent);
             createAtMarquee(intent);
             emitChange(intent);
           }}
@@ -667,11 +714,6 @@ function createSlotSnaps(start: number, end: number, slotMinutes: number) {
     coordinate: TIME_GRID_HEADER_HEIGHT + index * slotMinutes,
     kind: 'grid' as const,
   }));
-}
-
-/*** Snaps a raw grid minute to the visible Scheduler slot origin. */
-function snapMinute(minute: number, visibleStartMinute: number, slotMinutes: number): number {
-  return visibleStartMinute + Math.round((minute - visibleStartMinute) / slotMinutes) * slotMinutes;
 }
 
 /*** Produces a compact accessible time label without creating locale-specific scheduling state. */

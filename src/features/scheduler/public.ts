@@ -1,5 +1,6 @@
 export type {
   SchedulerAvailabilityInterval,
+  SchedulerBacklogDropEvent,
   SchedulerConflictEvent,
   SchedulerCreateEvent,
   SchedulerEventChangeEvent,

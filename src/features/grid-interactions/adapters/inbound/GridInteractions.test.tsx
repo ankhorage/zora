@@ -215,6 +215,54 @@ test('clears the web Space modifier on blur, disable, and unmount', async () => 
   }
 });
 
+test('publishes a controlled external drag lifecycle without changing ordinary grid intents', async () => {
+  const browser = new Window();
+  const restore = installBrowserGlobals(browser);
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const drags: unknown[] = [];
+  const { GridInteractions } = await loadGridInteractions();
+
+  try {
+    await renderGridInteractions(
+      root,
+      <GridInteractions
+        dragSource={{ id: 'backlog-a' }}
+        items={[]}
+        testID="grid-interactions"
+        viewport={{
+          height: 100,
+          offsetX: 0,
+          offsetY: 0,
+          pixelsPerUnitX: 1,
+          pixelsPerUnitY: 1,
+          width: 100,
+        }}
+        onExternalDrag={(drag) => drags.push(drag)}
+        onIntent={() => undefined}
+      >
+        <span>backlog item</span>
+      </GridInteractions>,
+    );
+    const surface = host.querySelector<HTMLElement>('[data-testid="grid-interactions"]');
+    if (!surface) throw new Error('Missing external drag source');
+
+    await drag(browser, surface, { x: 10, y: 20 }, { x: 30, y: 60 });
+
+    expect(drags).toEqual([
+      { phase: 'start', pointer: { x: 10, y: 20 }, sourceId: 'backlog-a' },
+      { phase: 'move', pointer: { x: 30, y: 60 }, sourceId: 'backlog-a' },
+      { phase: 'release', pointer: { x: 30, y: 60 }, sourceId: 'backlog-a' },
+    ]);
+  } finally {
+    await act(() => Promise.resolve().then(() => root.unmount()));
+    host.remove();
+    browser.close();
+    restore();
+  }
+});
+
 test('keeps an active RNW drag when an ancestor scroll container scrolls', async () => {
   const browser = new Window();
   const restore = installBrowserGlobals(browser);

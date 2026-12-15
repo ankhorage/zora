@@ -1,4 +1,5 @@
 import type { ZoraBaseProps } from './base';
+import type { GridInteractionExternalDrag } from './grid-interactions';
 import type {
   TemporalAvailability,
   TemporalDate,
@@ -37,6 +38,11 @@ export interface SchedulerCreateEvent {
   readonly resourceId?: string;
 }
 
+/** Serializable Scheduler destination for a Planner backlog work item. */
+export interface SchedulerBacklogDropEvent extends SchedulerCreateEvent {
+  readonly workItemId: string;
+}
+
 /** Serializable conflict result; callers decide whether a proposal may be persisted. */
 export interface SchedulerConflictEvent {
   readonly conflictEventIds: readonly string[];
@@ -63,8 +69,10 @@ export interface SchedulerManifestProps {
 
 /** Controlled Scheduler composition over ZORA's existing TimeGrid and GridInteractions owners. */
 export interface SchedulerProps extends ZoraBaseProps, SchedulerManifestProps {
+  readonly backlogDrag?: GridInteractionExternalDrag;
   readonly displayedDate?: TemporalDate;
   readonly selectedEventId?: string;
+  readonly onBacklogDrop?: (event: SchedulerBacklogDropEvent) => void;
   readonly onConflict?: (event: SchedulerConflictEvent) => void;
   readonly onCreate?: (event: SchedulerCreateEvent) => void;
   readonly onEventMove?: (event: SchedulerEventChangeEvent) => void;
