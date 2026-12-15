@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v32.2.0",
+      "value": "v32.3.0",
       "color": "cb3837"
     },
     {
@@ -5666,6 +5666,59 @@
       ]
     },
     {
+      "path": "src/features/planner/adapters/inbound/Planner.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/planner/application/createPlannerPresentation.ts",
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/typography/public.ts",
+        "src/types/planner.ts"
+      ],
+      "exports": [
+        "Planner"
+      ]
+    },
+    {
+      "path": "src/features/planner/application/createPlannerPresentation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/planner.ts"
+      ],
+      "exports": [
+        "createPlannerPresentation",
+        "PlannerGroup"
+      ]
+    },
+    {
+      "path": "src/features/planner/plannerMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "plannerMeta"
+      ]
+    },
+    {
+      "path": "src/features/planner/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "Planner",
+        "PlannerFilter",
+        "PlannerGroupBy",
+        "PlannerManifestProps",
+        "PlannerPriority",
+        "PlannerProps",
+        "PlannerScheduleProposalEvent",
+        "PlannerSchedulingTarget",
+        "PlannerSelectedWorkItemIdsChangeEvent",
+        "PlannerWorkItem"
+      ]
+    },
+    {
       "path": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -6095,6 +6148,7 @@
         "src/features/modal/modalMeta.ts",
         "src/features/pagination/paginationMeta.ts",
         "src/features/palette-item/paletteItemMeta.ts",
+        "src/features/planner/plannerMeta.ts",
         "src/features/popover-menu/popoverMenuMeta.ts",
         "src/features/popover/popoverMeta.ts",
         "src/features/pressable/pressableMeta.ts",
@@ -6303,6 +6357,7 @@
         "src/features/modal/public.ts",
         "src/features/pagination/public.ts",
         "src/features/palette-item/public.ts",
+        "src/features/planner/public.ts",
         "src/features/popover-menu/public.ts",
         "src/features/popover/public.ts",
         "src/features/progress/public.ts",
@@ -8668,6 +8723,16 @@
         "PaletteIconProps",
         "PaletteItem",
         "PaletteItemProps",
+        "Planner",
+        "PlannerFilter",
+        "PlannerGroupBy",
+        "PlannerManifestProps",
+        "PlannerPriority",
+        "PlannerProps",
+        "PlannerScheduleProposalEvent",
+        "PlannerSchedulingTarget",
+        "PlannerSelectedWorkItemIdsChangeEvent",
+        "PlannerWorkItem",
         "PlayingCard",
         "PlayingCardProps",
         "PlayingCardSuit",
@@ -9964,6 +10029,25 @@
       ],
       "exports": [
         "PaletteItemProps"
+      ]
+    },
+    {
+      "path": "src/types/planner.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/base.ts",
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "PlannerFilter",
+        "PlannerGroupBy",
+        "PlannerManifestProps",
+        "PlannerPriority",
+        "PlannerProps",
+        "PlannerScheduleProposalEvent",
+        "PlannerSchedulingTarget",
+        "PlannerSelectedWorkItemIdsChangeEvent",
+        "PlannerWorkItem"
       ]
     },
     {
@@ -33424,6 +33508,507 @@
       "structuredRows": []
     },
     {
+      "name": "Planner",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/planner/adapters/inbound/Planner.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "line": 11,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PlannerFilter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/planner.ts",
+      "sourceLocation": {
+        "filePath": "src/types/planner.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PlannerPriority"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "assigneeIds",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "priorities",
+          "kind": "property",
+          "type": "readonly PlannerPriority[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "scheduled",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "statuses",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PlannerGroupBy",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/planner.ts",
+      "sourceLocation": {
+        "filePath": "src/types/planner.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PlannerManifestProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/planner.ts",
+      "sourceLocation": {
+        "filePath": "src/types/planner.ts",
+        "line": 47,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PlannerFilter",
+        "PlannerGroupBy",
+        "PlannerSchedulingTarget",
+        "PlannerWorkItem"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "filter",
+          "kind": "property",
+          "type": "PlannerFilter | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "groupBy",
+          "kind": "property",
+          "type": "PlannerGroupBy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "items",
+          "kind": "property",
+          "type": "readonly PlannerWorkItem[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "schedulingTarget",
+          "kind": "property",
+          "type": "PlannerSchedulingTarget | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectedWorkItemIds",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PlannerPriority",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/planner.ts",
+      "sourceLocation": {
+        "filePath": "src/types/planner.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PlannerProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/planner.ts",
+      "sourceLocation": {
+        "filePath": "src/types/planner.ts",
+        "line": 56,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PlannerFilter",
+        "PlannerGroupBy",
+        "PlannerScheduleProposalEvent",
+        "PlannerSchedulingTarget",
+        "PlannerSelectedWorkItemIdsChangeEvent",
+        "PlannerWorkItem",
+        "ZoraThemeMode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "filter",
+          "kind": "property",
+          "type": "PlannerFilter | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "groupBy",
+          "kind": "property",
+          "type": "PlannerGroupBy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "kind": "property",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "items",
+          "kind": "property",
+          "type": "readonly PlannerWorkItem[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onScheduleProposal",
+          "kind": "property",
+          "type": "((event: PlannerScheduleProposalEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSelectedWorkItemIdsChange",
+          "kind": "property",
+          "type": "((event: PlannerSelectedWorkItemIdsChangeEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "schedulingTarget",
+          "kind": "property",
+          "type": "PlannerSchedulingTarget | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectedWorkItemIds",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PlannerScheduleProposalEvent",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/planner.ts",
+      "sourceLocation": {
+        "filePath": "src/types/planner.ts",
+        "line": 40,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TemporalRange"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "resourceIds",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "schedule",
+          "kind": "property",
+          "type": "TemporalRange",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "workItemId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PlannerSchedulingTarget",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/planner.ts",
+      "sourceLocation": {
+        "filePath": "src/types/planner.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "TemporalRange"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "range",
+          "kind": "property",
+          "type": "TemporalRange",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "resourceIds",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PlannerSelectedWorkItemIdsChangeEvent",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/planner.ts",
+      "sourceLocation": {
+        "filePath": "src/types/planner.ts",
+        "line": 35,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "selectedWorkItemIds",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PlannerWorkItem",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/planner.ts",
+      "sourceLocation": {
+        "filePath": "src/types/planner.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PlannerPriority",
+        "TemporalRange"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "assigneeId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "dueDate",
+          "kind": "property",
+          "type": "`${number}-${number}-${number}` | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "estimate",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "priority",
+          "kind": "property",
+          "type": "PlannerPriority | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "resourceIds",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "schedule",
+          "kind": "property",
+          "type": "TemporalRange | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "PlayingCard",
       "title": null,
       "description": "Renders a face-up playing card with an accessible rank and suit.",
@@ -50273,7 +50858,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 133,
+        "line": 134,
         "column": 14
       },
       "exportPaths": [
@@ -50295,7 +50880,7 @@
       "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-        "line": 266,
+        "line": 268,
         "column": 14
       },
       "exportPaths": [
@@ -69649,6 +70234,96 @@
       ]
     },
     {
+      "name": "Planner",
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/planner/adapters/inbound/Planner.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "line": 11,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "filter",
+          "type": "PlannerFilter | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "groupBy",
+          "type": "PlannerGroupBy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "items",
+          "type": "readonly PlannerWorkItem[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onScheduleProposal",
+          "type": "((event: PlannerScheduleProposalEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSelectedWorkItemIdsChange",
+          "type": "((event: PlannerSelectedWorkItemIdsChangeEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "schedulingTarget",
+          "type": "PlannerSchedulingTarget | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "selectedWorkItemIds",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
       "name": "PlayingCard",
       "description": "Renders a face-up playing card with an accessible rank and suit.",
       "isReadme": false,
@@ -88031,6 +88706,61 @@
       }
     },
     {
+      "name": "PlannerInner",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "PlannerWorkItemRow",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPlannerPresentation",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/planner/application/createPlannerPresentation.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesFilter",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/planner/application/createPlannerPresentation.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGroup",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/planner/application/createPlannerPresentation.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
       "name": "PopoverMenuInner",
       "description": "Maps ZORA action presentation into the Surface action-menu boundary.",
       "see": [],
@@ -91821,6 +92551,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/planner/public.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/popover-menu/public.ts",
         "sourcePath": "src/index.ts"
       },
@@ -92518,6 +93253,16 @@
         "fromPath": "src/types/palette-item.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/palette-item.ts"
+      },
+      {
+        "fromPath": "src/types/planner.ts",
+        "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromPath": "src/types/planner.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/types/planner.ts"
       },
       {
         "fromPath": "src/types/popover-menu.ts",
@@ -94585,6 +95330,21 @@
         "sourcePath": "src/features/palette-item/public.ts"
       },
       {
+        "fromPath": "src/features/planner/plannerMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/planner/plannerMeta.ts"
+      },
+      {
+        "fromPath": "src/features/planner/public.ts",
+        "toPath": "src/types/planner.ts",
+        "sourcePath": "src/features/planner/public.ts"
+      },
+      {
+        "fromPath": "src/features/planner/public.ts",
+        "toPath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "sourcePath": "src/features/planner/public.ts"
+      },
+      {
         "fromPath": "src/features/popover/popoverMeta.ts",
         "toPath": "src/constants/authoring.ts",
         "sourcePath": "src/features/popover/popoverMeta.ts"
@@ -95156,6 +95916,11 @@
       },
       {
         "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/planner/plannerMeta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/popover-menu/popoverMenuMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
@@ -95692,6 +96457,11 @@
       {
         "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/palette-item/public.ts",
+        "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
+        "toPath": "src/features/planner/public.ts",
         "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
       },
       {
@@ -97238,6 +98008,11 @@
         "fromPath": "src/features/picker/composition/PickerHeader.tsx",
         "toPath": "src/features/typography/public.ts",
         "sourcePath": "src/features/picker/composition/PickerHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/planner/application/createPlannerPresentation.ts",
+        "toPath": "src/types/planner.ts",
+        "sourcePath": "src/features/planner/application/createPlannerPresentation.ts"
       },
       {
         "fromPath": "src/features/reader/composition/useReaderController.ts",
@@ -100523,6 +101298,36 @@
         "fromPath": "src/features/palette-item/adapters/inbound/PaletteItem.tsx",
         "toPath": "src/features/typography/public.ts",
         "sourcePath": "src/features/palette-item/adapters/inbound/PaletteItem.tsx"
+      },
+      {
+        "fromPath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toPath": "src/types/planner.ts",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
+      },
+      {
+        "fromPath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
+      },
+      {
+        "fromPath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
+      },
+      {
+        "fromPath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
+      },
+      {
+        "fromPath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
+      },
+      {
+        "fromPath": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toPath": "src/features/planner/application/createPlannerPresentation.ts",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
       },
       {
         "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
@@ -105161,6 +105966,18 @@
         "toSymbol": "createRange",
         "callExpression": "createRange",
         "sourcePath": "src/features/pagination/utils/resolvePaginationState.ts"
+      },
+      {
+        "fromSymbol": "src/features/planner/application/createPlannerPresentation.ts",
+        "toSymbol": "matchesFilter",
+        "callExpression": "matchesFilter",
+        "sourcePath": "src/features/planner/application/createPlannerPresentation.ts"
+      },
+      {
+        "fromSymbol": "src/features/planner/application/createPlannerPresentation.ts",
+        "toSymbol": "resolveGroup",
+        "callExpression": "resolveGroup",
+        "sourcePath": "src/features/planner/application/createPlannerPresentation.ts"
       },
       {
         "fromSymbol": "resolveProgressRingGeometry",
@@ -110123,6 +110940,30 @@
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
         "sourcePath": "src/features/palette-item/adapters/inbound/PaletteItem.tsx"
+      },
+      {
+        "fromSymbol": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
+      },
+      {
+        "fromSymbol": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toSymbol": "createPlannerPresentation",
+        "callExpression": "createPlannerPresentation",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
+      },
+      {
+        "fromSymbol": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toSymbol": "onScheduleProposal",
+        "callExpression": "onScheduleProposal",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
+      },
+      {
+        "fromSymbol": "src/features/planner/adapters/inbound/Planner.tsx",
+        "toSymbol": "onSelectedWorkItemIdsChange",
+        "callExpression": "onSelectedWorkItemIdsChange",
+        "sourcePath": "src/features/planner/adapters/inbound/Planner.tsx"
       },
       {
         "fromSymbol": "src/features/popover/adapters/inbound/Popover.tsx",
@@ -118490,6 +119331,91 @@
         "fromSymbol": "PaletteItemProps",
         "toType": "ZoraThemeMode",
         "sourcePath": "src/types/palette-item.ts"
+      },
+      {
+        "fromSymbol": "PlannerFilter",
+        "toType": "PlannerPriority",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerManifestProps",
+        "toType": "PlannerFilter",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerManifestProps",
+        "toType": "PlannerGroupBy",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerManifestProps",
+        "toType": "PlannerSchedulingTarget",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerManifestProps",
+        "toType": "PlannerWorkItem",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerProps",
+        "toType": "InteractionPolicy",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerProps",
+        "toType": "PlannerFilter",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerProps",
+        "toType": "PlannerGroupBy",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerProps",
+        "toType": "PlannerScheduleProposalEvent",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerProps",
+        "toType": "PlannerSchedulingTarget",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerProps",
+        "toType": "PlannerSelectedWorkItemIdsChangeEvent",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerProps",
+        "toType": "PlannerWorkItem",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerProps",
+        "toType": "ZoraThemeMode",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerScheduleProposalEvent",
+        "toType": "TemporalRange",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerSchedulingTarget",
+        "toType": "TemporalRange",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerWorkItem",
+        "toType": "PlannerPriority",
+        "sourcePath": "src/types/planner.ts"
+      },
+      {
+        "fromSymbol": "PlannerWorkItem",
+        "toType": "TemporalRange",
+        "sourcePath": "src/types/planner.ts"
       },
       {
         "fromSymbol": "PopoverMenuAction",

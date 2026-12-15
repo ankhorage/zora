@@ -3662,6 +3662,27 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | title | `React.ReactNode` | yes | — |  |
 
+## Planner
+
+Source: `src/features/planner/adapters/inbound/Planner.tsx:11:14`
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| filter | `PlannerFilter \| undefined` | no | — |  |
+| groupBy | `PlannerGroupBy \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| items | `readonly PlannerWorkItem[]` | yes | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onScheduleProposal | `((event: PlannerScheduleProposalEvent) => void) \| undefined` | no | — |  |
+| onSelectedWorkItemIdsChange | `((event: PlannerSelectedWorkItemIdsChangeEvent) => void) \| undefined` | no | — |  |
+| schedulingTarget | `PlannerSchedulingTarget \| undefined` | no | — |  |
+| selectedWorkItemIds | `readonly string[] \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+
 ## PlayingCard
 
 Source: `src/features/tabletop/adapters/inbound/PlayingCard.tsx:14:14`

@@ -1919,6 +1919,22 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_picker_composition_PickerHeader_tsx
   module_src_features_picker_composition_PickerHeader_tsx --> module_src_features_layout_public_ts
   module_src_features_picker_composition_PickerHeader_tsx --> module_src_features_typography_public_ts
+  module_src_features_planner_adapters_inbound_Planner_tsx["src/features/planner/adapters/inbound/Planner.tsx"]
+  package__ankhorage_zora -.-> module_src_features_planner_adapters_inbound_Planner_tsx
+  module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_button_public_ts
+  module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_layout_public_ts
+  module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_planner_application_createPlannerPresentation_ts
+  module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_typography_public_ts
+  module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_types_planner_ts
+  module_src_features_planner_application_createPlannerPresentation_ts["src/features/planner/application/createPlannerPresentation.ts"]
+  package__ankhorage_zora -.-> module_src_features_planner_application_createPlannerPresentation_ts
+  module_src_features_planner_application_createPlannerPresentation_ts --> module_src_types_planner_ts
+  module_src_features_planner_plannerMeta_ts["src/features/planner/plannerMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_planner_plannerMeta_ts
+  module_src_features_planner_plannerMeta_ts --> module_src_types_authoring_ts
+  module_src_features_planner_public_ts["src/features/planner/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_planner_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx["src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"]
   package__ankhorage_zora -.-> module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_icon_public_ts
@@ -2127,6 +2143,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_modal_modalMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_pagination_paginationMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_palette_item_paletteItemMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_planner_plannerMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_popover_menu_popoverMenuMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_popover_popoverMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_pressable_pressableMeta_ts
@@ -2245,6 +2262,7 @@ graph TD
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_modal_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_pagination_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_palette_item_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_planner_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_popover_menu_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_popover_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_progress_public_ts
@@ -3172,6 +3190,10 @@ graph TD
   module_src_types_palette_item_ts["src/types/palette-item.ts"]
   package__ankhorage_zora -.-> module_src_types_palette_item_ts
   module_src_types_palette_item_ts --> module_src_types_base_ts
+  module_src_types_planner_ts["src/types/planner.ts"]
+  package__ankhorage_zora -.-> module_src_types_planner_ts
+  module_src_types_planner_ts --> module_src_types_base_ts
+  module_src_types_planner_ts --> module_src_types_temporal_ts
   module_src_types_popover_menu_ts["src/types/popover-menu.ts"]
   package__ankhorage_zora -.-> module_src_types_popover_menu_ts
   module_src_types_popover_menu_ts --> module_src_types_base_ts

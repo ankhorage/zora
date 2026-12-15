@@ -22865,6 +22865,507 @@
     "structuredRows": []
   },
   {
+    "name": "Planner",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/planner/adapters/inbound/Planner.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/planner/adapters/inbound/Planner.tsx",
+      "line": 11,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PlannerFilter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/planner.ts",
+    "sourceLocation": {
+      "filePath": "src/types/planner.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PlannerPriority"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "assigneeIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "priorities",
+        "kind": "property",
+        "type": "readonly PlannerPriority[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "scheduled",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "statuses",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PlannerGroupBy",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/planner.ts",
+    "sourceLocation": {
+      "filePath": "src/types/planner.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PlannerManifestProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/planner.ts",
+    "sourceLocation": {
+      "filePath": "src/types/planner.ts",
+      "line": 47,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PlannerFilter",
+      "PlannerGroupBy",
+      "PlannerSchedulingTarget",
+      "PlannerWorkItem"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "filter",
+        "kind": "property",
+        "type": "PlannerFilter | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "groupBy",
+        "kind": "property",
+        "type": "PlannerGroupBy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "items",
+        "kind": "property",
+        "type": "readonly PlannerWorkItem[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "schedulingTarget",
+        "kind": "property",
+        "type": "PlannerSchedulingTarget | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectedWorkItemIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PlannerPriority",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/planner.ts",
+    "sourceLocation": {
+      "filePath": "src/types/planner.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PlannerProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/planner.ts",
+    "sourceLocation": {
+      "filePath": "src/types/planner.ts",
+      "line": 56,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PlannerFilter",
+      "PlannerGroupBy",
+      "PlannerScheduleProposalEvent",
+      "PlannerSchedulingTarget",
+      "PlannerSelectedWorkItemIdsChangeEvent",
+      "PlannerWorkItem",
+      "ZoraThemeMode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "filter",
+        "kind": "property",
+        "type": "PlannerFilter | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "groupBy",
+        "kind": "property",
+        "type": "PlannerGroupBy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "items",
+        "kind": "property",
+        "type": "readonly PlannerWorkItem[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onScheduleProposal",
+        "kind": "property",
+        "type": "((event: PlannerScheduleProposalEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onSelectedWorkItemIdsChange",
+        "kind": "property",
+        "type": "((event: PlannerSelectedWorkItemIdsChangeEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "schedulingTarget",
+        "kind": "property",
+        "type": "PlannerSchedulingTarget | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "selectedWorkItemIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PlannerScheduleProposalEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/planner.ts",
+    "sourceLocation": {
+      "filePath": "src/types/planner.ts",
+      "line": 40,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "resourceIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "schedule",
+        "kind": "property",
+        "type": "TemporalRange",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "workItemId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PlannerSchedulingTarget",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/planner.ts",
+    "sourceLocation": {
+      "filePath": "src/types/planner.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "TemporalRange",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resourceIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PlannerSelectedWorkItemIdsChangeEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/planner.ts",
+    "sourceLocation": {
+      "filePath": "src/types/planner.ts",
+      "line": 35,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "selectedWorkItemIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PlannerWorkItem",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/planner.ts",
+    "sourceLocation": {
+      "filePath": "src/types/planner.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PlannerPriority",
+      "TemporalRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "assigneeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "dueDate",
+        "kind": "property",
+        "type": "`${number}-${number}-${number}` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "estimate",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "priority",
+        "kind": "property",
+        "type": "PlannerPriority | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "resourceIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "schedule",
+        "kind": "property",
+        "type": "TemporalRange | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "PlayingCard",
     "title": null,
     "description": "Renders a face-up playing card with an accessible rank and suit.",
@@ -39714,7 +40215,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 133,
+      "line": 134,
       "column": 14
     },
     "exportPaths": [
@@ -39736,7 +40237,7 @@
     "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-      "line": 266,
+      "line": 268,
       "column": 14
     },
     "exportPaths": [

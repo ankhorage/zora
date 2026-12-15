@@ -5673,6 +5673,137 @@ Source: `src/types/palette-item.ts:7:1`
 | themeId | property | `string \| undefined` | no |  |
 | title | property | `React.ReactNode` | yes |  |
 
+## Planner
+
+Kind: `value`
+Module: `src/features/planner/adapters/inbound/Planner.tsx`
+Source: `src/features/planner/adapters/inbound/Planner.tsx:11:14`
+
+## PlannerFilter
+
+Kind: `type`
+Module: `src/types/planner.ts`
+Source: `src/types/planner.ts:21:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| assigneeIds | property | `readonly string[] \| undefined` | no |  |
+| priorities | property | `readonly PlannerPriority[] \| undefined` | no |  |
+| scheduled | property | `boolean \| undefined` | no |  |
+| statuses | property | `readonly string[] \| undefined` | no |  |
+
+## PlannerGroupBy
+
+Kind: `unknown`
+Module: `src/types/planner.ts`
+Source: `src/types/planner.ts:4:1`
+
+## PlannerManifestProps
+
+Kind: `type`
+Module: `src/types/planner.ts`
+Source: `src/types/planner.ts:47:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| filter | property | `PlannerFilter \| undefined` | no |  |
+| groupBy | property | `PlannerGroupBy \| undefined` | no |  |
+| items | property | `readonly PlannerWorkItem[]` | yes |  |
+| schedulingTarget | property | `PlannerSchedulingTarget \| undefined` | no |  |
+| selectedWorkItemIds | property | `readonly string[] \| undefined` | no |  |
+
+## PlannerPriority
+
+Kind: `unknown`
+Module: `src/types/planner.ts`
+Source: `src/types/planner.ts:5:1`
+
+## PlannerProps
+
+Kind: `type`
+Module: `src/types/planner.ts`
+Source: `src/types/planner.ts:56:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| filter | property | `PlannerFilter \| undefined` | no |  |
+| groupBy | property | `PlannerGroupBy \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| items | property | `readonly PlannerWorkItem[]` | yes |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onScheduleProposal | property | `((event: PlannerScheduleProposalEvent) => void) \| undefined` | no |  |
+| onSelectedWorkItemIdsChange | property | `((event: PlannerSelectedWorkItemIdsChangeEvent) => void) \| undefined` | no |  |
+| schedulingTarget | property | `PlannerSchedulingTarget \| undefined` | no |  |
+| selectedWorkItemIds | property | `readonly string[] \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
+## PlannerScheduleProposalEvent
+
+Kind: `type`
+Module: `src/types/planner.ts`
+Source: `src/types/planner.ts:40:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| resourceIds | property | `readonly string[] \| undefined` | no |  |
+| schedule | property | `TemporalRange` | yes |  |
+| workItemId | property | `string` | yes |  |
+
+## PlannerSchedulingTarget
+
+Kind: `type`
+Module: `src/types/planner.ts`
+Source: `src/types/planner.ts:29:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| range | property | `TemporalRange` | yes |  |
+| resourceIds | property | `readonly string[] \| undefined` | no |  |
+
+## PlannerSelectedWorkItemIdsChangeEvent
+
+Kind: `type`
+Module: `src/types/planner.ts`
+Source: `src/types/planner.ts:35:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| selectedWorkItemIds | property | `readonly string[]` | yes |  |
+
+## PlannerWorkItem
+
+Kind: `type`
+Module: `src/types/planner.ts`
+Source: `src/types/planner.ts:8:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| assigneeId | property | `string \| undefined` | no |  |
+| dueDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
+| estimate | property | `string \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| priority | property | `PlannerPriority \| undefined` | no |  |
+| resourceIds | property | `readonly string[] \| undefined` | no |  |
+| schedule | property | `TemporalRange \| undefined` | no |  |
+| status | property | `string \| undefined` | no |  |
+| title | property | `string` | yes |  |
+
 ## PlayingCard
 
 Kind: `value`
@@ -9762,13 +9893,13 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:133:14`
+Source: `src/features/registry/componentMeta.ts:134:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:266:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:268:14`
 
 The complete ZORA runtime component registry for deliberate whole-library consumption.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.3.0
+
+### Minor Changes
+
+- d992bbd: Add the standalone Planner work-item and backlog presentation with controlled scheduling proposals.
+
 ## 32.2.0
 
 ### Minor Changes
