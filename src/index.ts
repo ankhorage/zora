@@ -164,6 +164,7 @@ export { createZoraComponentRegistry } from './features/registry/createZoraCompo
 export { ZORA_COMPONENT_REGISTRY } from './features/registry/ZORA_COMPONENT_REGISTRY';
 export * from './features/rich-text/public';
 export * from './features/scanner/public';
+export * from './features/scheduler/public';
 export * from './features/section/public';
 export * from './features/segmented-control/public';
 export * from './features/selection/public';
