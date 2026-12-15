@@ -1,4 +1,7 @@
 export type {
+  GridInteractionDragSource,
+  GridInteractionExternalDrag,
+  GridInteractionExternalDrop,
   GridInteractionIntent,
   GridInteractionItem,
   GridInteractionPointer,

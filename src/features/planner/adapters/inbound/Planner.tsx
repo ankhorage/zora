@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { PlannerProps, PlannerWorkItem } from '../../../../types/planner';
 import { Button } from '../../../button/public';
+import { GridInteractions } from '../../../grid-interactions/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Text } from '../../../typography/public';
@@ -15,6 +16,7 @@ function PlannerInner({
   filter,
   groupBy = 'scheduled',
   items,
+  onBacklogDrag,
   onScheduleProposal,
   onSelectedWorkItemIdsChange,
   schedulingTarget,
@@ -42,6 +44,7 @@ function PlannerInner({
               key={item.id}
               selected={selectedIds.has(item.id)}
               testID={testID === undefined ? undefined : `${testID}-item-${item.id}`}
+              onBacklogDrag={onBacklogDrag}
               onSchedule={() => {
                 if (schedulingTarget !== undefined)
                   onScheduleProposal?.({
@@ -64,6 +67,7 @@ function PlannerWorkItemRow({
   canSchedule,
   interactionPolicy,
   item,
+  onBacklogDrag,
   onSchedule,
   onSelect,
   selected,
@@ -72,6 +76,7 @@ function PlannerWorkItemRow({
   readonly canSchedule: boolean;
   readonly interactionPolicy: PlannerProps['interactionPolicy'];
   readonly item: PlannerWorkItem;
+  readonly onBacklogDrag: PlannerProps['onBacklogDrag'];
   readonly selected: boolean;
   readonly testID: string | undefined;
   readonly onSchedule: () => void;
@@ -82,15 +87,36 @@ function PlannerWorkItemRow({
   );
   return (
     <View align="center" direction="row" gap="s" testID={testID}>
-      <Button
-        accessibilityState={{ selected }}
-        interactionPolicy={interactionPolicy}
-        size="s"
-        variant={selected ? 'solid' : 'ghost'}
-        onPress={onSelect}
-      >
-        {item.title}
-      </Button>
+      {item.schedule === undefined && onBacklogDrag !== undefined ? (
+        <GridInteractions
+          dragSource={{ id: item.id }}
+          interactionPolicy={interactionPolicy}
+          items={[]}
+          viewport={backlogDragViewport}
+          onExternalDrag={onBacklogDrag}
+          onIntent={() => undefined}
+        >
+          <Button
+            accessibilityState={{ selected }}
+            interactionPolicy={interactionPolicy}
+            size="s"
+            variant={selected ? 'solid' : 'ghost'}
+            onPress={onSelect}
+          >
+            {item.title}
+          </Button>
+        </GridInteractions>
+      ) : (
+        <Button
+          accessibilityState={{ selected }}
+          interactionPolicy={interactionPolicy}
+          size="s"
+          variant={selected ? 'solid' : 'ghost'}
+          onPress={onSelect}
+        >
+          {item.title}
+        </Button>
+      )}
       {details.length > 0 ? <Text variant="caption">{details.join(' · ')}</Text> : null}
       {item.schedule === undefined && canSchedule ? (
         <Button interactionPolicy={interactionPolicy} size="s" variant="ghost" onPress={onSchedule}>
@@ -100,3 +126,12 @@ function PlannerWorkItemRow({
     </View>
   );
 }
+
+const backlogDragViewport = {
+  height: 1,
+  offsetX: 0,
+  offsetY: 0,
+  pixelsPerUnitX: 1,
+  pixelsPerUnitY: 1,
+  width: 1,
+} as const;

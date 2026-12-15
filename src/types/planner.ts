@@ -1,4 +1,5 @@
 import type { ZoraBaseProps } from './base';
+import type { GridInteractionExternalDrag } from './grid-interactions';
 import type { TemporalDate, TemporalDuration, TemporalRange } from './temporal';
 
 export type PlannerGroupBy = 'assignee' | 'priority' | 'scheduled' | 'status';
@@ -54,6 +55,7 @@ export interface PlannerManifestProps {
 
 /** Code API for a controlled Planner/backlog presentation. */
 export interface PlannerProps extends ZoraBaseProps, PlannerManifestProps {
+  readonly onBacklogDrag?: (drag: GridInteractionExternalDrag) => void;
   readonly onScheduleProposal?: (event: PlannerScheduleProposalEvent) => void;
   readonly onSelectedWorkItemIdsChange?: (event: PlannerSelectedWorkItemIdsChangeEvent) => void;
 }
