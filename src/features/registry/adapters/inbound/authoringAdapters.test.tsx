@@ -201,7 +201,7 @@ async function loadAdapters(): Promise<LoadedAdapters> {
           builder.onResolve(
             {
               filter:
-                /(?:card|form|layout|registry|selection)\/public$|@ankhorage\/surface\/(?:authoring-controls|card|field|pressable|text|view)/u,
+                /(?:card|form|layout|registry|selection)\/public$|@ankhorage\/surface\/(?:button|card|field|pressable|text|text-input|theme-provider|use-theme|view)/u,
             },
             ({ path }) => ({ path, namespace: 'inert-zora-controls' }),
           );

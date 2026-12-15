@@ -13,14 +13,16 @@ const forbiddenWebDependencies = [
   'react-native-gesture-handler',
 ] as const;
 
-const authoringControls = [
-  'Button',
-  'Card',
-  'Field',
-  'Pressable',
-  'Text',
-  'TextInput',
-  'View',
+const authoringSurfaceEntrypoints = [
+  '@ankhorage/surface/button',
+  '@ankhorage/surface/card',
+  '@ankhorage/surface/field',
+  '@ankhorage/surface/pressable',
+  '@ankhorage/surface/text',
+  '@ankhorage/surface/text-input',
+  '@ankhorage/surface/theme-provider',
+  '@ankhorage/surface/use-theme',
+  '@ankhorage/surface/view',
 ] as const;
 
 interface WebArtifactManifest {
@@ -103,16 +105,10 @@ test('isolates every generated component web runtime and declaration entrypoint'
         Bun.file(join(directory, 'index.js')).text(),
         Bun.file(join(directory, 'index.d.ts')).text(),
       ]);
-      const usesBrowserOnlyAuthoringControl = (
-        await Promise.all(
-          files
-            .filter((file) => file.endsWith('.js'))
-            .map((file) => Bun.file(join('web-dist', file)).text()),
-        )
-      ).some((source) => source.includes('@ankhorage/surface/authoring-controls'));
-      const artifact = usesBrowserOnlyAuthoringControl
-        ? await buildBrowserArtifact(directory, exportName)
-        : ((await import(`@ankhorage/zora/web/${component}`)) as Record<string, unknown>);
+      const artifact = (await import(`@ankhorage/zora/web/${component}`)) as Record<
+        string,
+        unknown
+      >;
 
       expect(Object.keys(artifact).sort(), component).toEqual([exportName]);
       expect(runtimeEntry, component).toBe(
@@ -130,27 +126,6 @@ test('isolates every generated component web runtime and declaration entrypoint'
     }),
   );
 });
-
-/*** Builds a browser-conditioned artifact whose published dependency has no Bun condition. */
-async function buildBrowserArtifact(
-  directory: string,
-  exportName: string,
-): Promise<Record<string, unknown>> {
-  const build = await Bun.build({
-    entrypoints: [join(directory, 'index.js')],
-    external: [
-      '@ankhorage/surface/authoring-controls',
-      'react',
-      'react/*',
-      'react-dom',
-      'react-dom/*',
-    ],
-    format: 'esm',
-    target: 'browser',
-  });
-  expect(build.success).toBe(true);
-  return { [exportName]: true };
-}
 
 /** Verifies that shared feature facades retain exact component-specific declaration contracts. */
 test('keeps shared facade component type exports isolated and portable', async () => {
@@ -412,10 +387,17 @@ test('publishes the independent color controls through canonical web subpaths', 
   expect(ColorHueScale).toBeDefined();
 });
 
-/** Verifies that the authoring boundary delegates its portable controls to released Surface. */
-test('publishes browser-safe authoring controls through the released Surface boundary', async () => {
-  const entrypoint = await Bun.file(join('src', 'authoring.ts')).text();
-  expect(entrypoint).toContain("from '@ankhorage/surface/authoring-controls'");
-  for (const control of authoringControls) expect(entrypoint).toContain(control);
-  expect(entrypoint).not.toContain("from './features/theme/runtime'");
+/** Verifies that authoring controls use Surface's canonical individual public entrypoints. */
+test('publishes authoring controls through individual released Surface entrypoints', async () => {
+  const entrypoints = await Promise.all(
+    ['authoring.ts', 'authoring.browser.ts'].map((file) => Bun.file(join('src', file)).text()),
+  );
+
+  for (const entrypoint of entrypoints) {
+    expect(entrypoint).not.toContain('@ankhorage/surface/authoring-controls');
+    expect(entrypoint).not.toContain("from './features/theme/runtime'");
+    for (const surfaceEntrypoint of authoringSurfaceEntrypoints) {
+      expect(entrypoint).toContain(`from '${surfaceEntrypoint}'`);
+    }
+  }
 });
