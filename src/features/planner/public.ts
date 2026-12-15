@@ -10,3 +10,4 @@ export type {
   PlannerWorkItem,
 } from '../../types/planner';
 export { Planner } from './adapters/inbound/Planner';
+export { createPlannerScheduleProposal } from './application/createPlannerScheduleProposal';

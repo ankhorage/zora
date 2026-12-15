@@ -272,6 +272,56 @@ function SchedulerInner({
     timeZone,
     visibleStartMinute,
   ]);
+  const createAtMarquee = React.useCallback(
+    (intent: GridInteractionIntent) => {
+      if (
+        intent.type !== 'marquee' ||
+        intent.marquee === undefined ||
+        readOnly ||
+        effectivePolicy === 'passive'
+      )
+        return;
+      const destination = destinationAt(
+        intent.marquee.x + intent.marquee.width / 2,
+        presentation.lanes,
+        laneOffsets,
+        lanes,
+      );
+      if (!destination) return;
+      const startMinute = snapMinute(
+        Math.max(
+          visibleStartMinute,
+          intent.marquee.y - TIME_GRID_HEADER_HEIGHT + visibleStartMinute,
+        ),
+        slotMinutes,
+      );
+      const endMinute = Math.min(
+        visibleEndMinute,
+        Math.max(
+          startMinute + slotMinutes,
+          snapMinute(
+            intent.marquee.y + intent.marquee.height - TIME_GRID_HEADER_HEIGHT + visibleStartMinute,
+            slotMinutes,
+          ),
+        ),
+      );
+      const range = createTimedRange(destination.date, startMinute, endMinute, timeZone);
+      if (!range) return;
+      onCreate?.({ range, resourceId: destination.resourceId });
+    },
+    [
+      effectivePolicy,
+      laneOffsets,
+      lanes,
+      onCreate,
+      presentation.lanes,
+      readOnly,
+      slotMinutes,
+      timeZone,
+      visibleEndMinute,
+      visibleStartMinute,
+    ],
+  );
   return (
     <View accessibilityLabel="Scheduler" gap="s" testID={testID}>
       <View direction="row" justify="space-between">
@@ -355,7 +405,10 @@ function SchedulerInner({
           }}
           testID={testID === undefined ? undefined : `${testID}-interactions`}
           viewport={{ ...viewport, height, width }}
-          onIntent={emitChange}
+          onIntent={(intent) => {
+            createAtMarquee(intent);
+            emitChange(intent);
+          }}
         >
           <TimeGrid
             contentHeight={contentHeight}
@@ -612,6 +665,11 @@ function createSlotSnaps(start: number, end: number, slotMinutes: number) {
     coordinate: TIME_GRID_HEADER_HEIGHT + index * slotMinutes,
     kind: 'grid' as const,
   }));
+}
+
+/*** Snaps a raw grid minute to Scheduler's caller-selected slot granularity. */
+function snapMinute(minute: number, slotMinutes: number): number {
+  return Math.round(minute / slotMinutes) * slotMinutes;
 }
 
 /*** Produces a compact accessible time label without creating locale-specific scheduling state. */

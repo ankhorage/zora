@@ -8,6 +8,7 @@ import { createRoot } from 'react-dom/client';
 
 import type {
   SchedulerConflictEvent,
+  SchedulerCreateEvent,
   SchedulerEventChangeEvent,
   SchedulerProps,
 } from '../../../../types/scheduler';
@@ -116,6 +117,95 @@ test('does not render accessible edit controls for a non-editable event', async 
 
     expect(host.textContent).not.toContain('Earlier');
     expect(host.textContent).not.toContain('Longer');
+  } finally {
+    await act(() => Promise.resolve().then(() => root.unmount()));
+    host.remove();
+    browser.close();
+    restore();
+  }
+});
+
+test('proposes a snapped empty-grid date, time, and resource destination', async () => {
+  const browser = new Window();
+  const restore = installBrowserGlobals(browser);
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const creates: SchedulerCreateEvent[] = [];
+  const [{ Scheduler }, { ZoraProvider }] = await loadScheduler();
+
+  try {
+    await renderScheduler(
+      root,
+      <ZoraProvider mode="light">
+        <Scheduler
+          displayedDate="2026-12-14"
+          resources={[
+            { id: 'room-a', label: 'Room A' },
+            { id: 'room-b', label: 'Room B' },
+          ]}
+          slotMinutes={30}
+          testID="scheduler"
+          timeZone="UTC"
+          view="resourceDay"
+          visibleEndMinute={600}
+          visibleStartMinute={480}
+          onCreate={(event) => creates.push(event)}
+        />
+      </ZoraProvider>,
+    );
+    const surface = host.querySelector<HTMLElement>('[data-testid="scheduler-interactions"]');
+    if (!surface) throw new Error('Missing Scheduler interaction surface');
+
+    await drag(browser, surface, { x: 250, y: 120 }, { x: 250, y: 180 });
+
+    expect(creates).toEqual([
+      {
+        range: {
+          allDay: false,
+          end: '2026-12-14T10:00:00.000Z',
+          start: '2026-12-14T09:30:00.000Z',
+          timeZone: 'UTC',
+        },
+        resourceId: 'room-a',
+      },
+    ]);
+  } finally {
+    await act(() => Promise.resolve().then(() => root.unmount()));
+    host.remove();
+    browser.close();
+    restore();
+  }
+});
+
+test('does not propose an empty-grid destination when Scheduler is read only', async () => {
+  const browser = new Window();
+  const restore = installBrowserGlobals(browser);
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  const creates: SchedulerCreateEvent[] = [];
+  const [{ Scheduler }, { ZoraProvider }] = await loadScheduler();
+
+  try {
+    await renderScheduler(
+      root,
+      <ZoraProvider mode="light">
+        <Scheduler
+          readOnly
+          displayedDate="2026-12-14"
+          testID="scheduler"
+          timeZone="UTC"
+          onCreate={(event) => creates.push(event)}
+        />
+      </ZoraProvider>,
+    );
+    const surface = host.querySelector<HTMLElement>('[data-testid="scheduler-interactions"]');
+    if (!surface) throw new Error('Missing Scheduler interaction surface');
+
+    await drag(browser, surface, { x: 100, y: 120 }, { x: 100, y: 180 });
+
+    expect(creates).toEqual([]);
   } finally {
     await act(() => Promise.resolve().then(() => root.unmount()));
     host.remove();

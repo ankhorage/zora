@@ -9,6 +9,9 @@ test('publishes Planner as a direct serializable component distinct from Schedul
   };
 
   expect(source).toContain("export { Planner } from './adapters/inbound/Planner';");
+  expect(source).toContain(
+    "export { createPlannerScheduleProposal } from './application/createPlannerScheduleProposal';",
+  );
   expect(packageJson.exports['./planner']).toEqual({
     browser: './src/features/planner/public.ts',
     default: './dist/features/planner/public.js',
