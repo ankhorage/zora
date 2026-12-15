@@ -504,9 +504,11 @@ graph LR
   module_src_features_scanner_meta_ts["src/features/scanner/meta.ts"]
   module_src_features_scanner_public_ts["src/features/scanner/public.ts"]
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx["src/features/scheduler/adapters/inbound/Scheduler.tsx"]
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts["src/features/scheduler/application/createSchedulerBacklogDrop.ts"]
   module_src_features_scheduler_application_createSchedulerPresentation_ts["src/features/scheduler/application/createSchedulerPresentation.ts"]
   module_src_features_scheduler_application_createTimedRange_ts["src/features/scheduler/application/createTimedRange.ts"]
   module_src_features_scheduler_application_localDateMinuteToInstant_ts["src/features/scheduler/application/localDateMinuteToInstant.ts"]
+  module_src_features_scheduler_application_snapSchedulerMinute_ts["src/features/scheduler/application/snapSchedulerMinute.ts"]
   module_src_features_scheduler_public_ts["src/features/scheduler/public.ts"]
   module_src_features_scheduler_schedulerMeta_ts["src/features/scheduler/schedulerMeta.ts"]
   module_src_features_section_adapters_inbound_ScreenSection_tsx["src/features/section/adapters/inbound/ScreenSection.tsx"]
@@ -1509,8 +1511,15 @@ graph LR
   module_src_features_layout_adapters_inbound_Grid_tsx --> export_Grid
   export_GridGuide["GridGuide"]
   module_src_types_grid_rulers_ts --> export_GridGuide
+  export_GridInteractionDragSource["GridInteractionDragSource"]
+  module_src_types_grid_interactions_ts --> export_GridInteractionDragSource
+  export_GridInteractionExternalDrag["GridInteractionExternalDrag"]
+  module_src_types_grid_interactions_ts --> export_GridInteractionExternalDrag
+  export_GridInteractionExternalDrop["GridInteractionExternalDrop"]
+  module_src_types_grid_interactions_ts --> export_GridInteractionExternalDrop
   export_GridInteractionIntent["GridInteractionIntent"]
   module_src_types_grid_interactions_ts --> export_GridInteractionIntent
+  export_GridInteractionIntent -.-> export_GridInteractionExternalDrop
   export_GridInteractionIntent -.-> export_GridInteractionItem
   export_GridInteractionItem["GridInteractionItem"]
   module_src_types_grid_interactions_ts --> export_GridInteractionItem
@@ -1529,6 +1538,8 @@ graph LR
   module_src_types_grid_interactions_ts --> export_GridInteractionSnap
   export_GridInteractionsProps["GridInteractionsProps"]
   module_src_types_grid_interactions_ts --> export_GridInteractionsProps
+  export_GridInteractionsProps -.-> export_GridInteractionDragSource
+  export_GridInteractionsProps -.-> export_GridInteractionExternalDrag
   export_GridInteractionsProps -.-> export_GridInteractionIntent
   export_GridInteractionsProps -.-> export_GridInteractionItem
   export_GridInteractionsProps -.-> export_GridInteractionSnap
@@ -1830,6 +1841,7 @@ graph LR
   module_src_types_planner_ts --> export_PlannerPriority
   export_PlannerProps["PlannerProps"]
   module_src_types_planner_ts --> export_PlannerProps
+  export_PlannerProps -.-> export_GridInteractionExternalDrag
   export_PlannerProps -.-> export_PlannerFilter
   export_PlannerProps -.-> export_PlannerGroupBy
   export_PlannerProps -.-> export_PlannerScheduleProposalEvent
@@ -2042,6 +2054,9 @@ graph LR
   module_src_types_scheduler_ts --> export_SchedulerAvailabilityInterval
   export_SchedulerAvailabilityInterval -.-> export_TemporalAvailability
   export_SchedulerAvailabilityInterval -.-> export_TemporalRange
+  export_SchedulerBacklogDropEvent["SchedulerBacklogDropEvent"]
+  module_src_types_scheduler_ts --> export_SchedulerBacklogDropEvent
+  export_SchedulerBacklogDropEvent -.-> export_TemporalRange
   export_SchedulerConflictEvent["SchedulerConflictEvent"]
   module_src_types_scheduler_ts --> export_SchedulerConflictEvent
   export_SchedulerCreateEvent["SchedulerCreateEvent"]
@@ -2057,6 +2072,8 @@ graph LR
   export_SchedulerManifestProps -.-> export_TemporalEvent
   export_SchedulerProps["SchedulerProps"]
   module_src_types_scheduler_ts --> export_SchedulerProps
+  export_SchedulerProps -.-> export_GridInteractionExternalDrag
+  export_SchedulerProps -.-> export_SchedulerBacklogDropEvent
   export_SchedulerProps -.-> export_SchedulerConflictEvent
   export_SchedulerProps -.-> export_SchedulerCreateEvent
   export_SchedulerProps -.-> export_SchedulerEventChangeEvent

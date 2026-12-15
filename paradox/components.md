@@ -2579,7 +2579,7 @@ Export paths: `src/index.ts`
 
 ## GridInteractions
 
-Source: `src/features/grid-interactions/adapters/inbound/GridInteractions.tsx:17:1`
+Source: `src/features/grid-interactions/adapters/inbound/GridInteractions.tsx:18:1`
 
 Adapts native responder and keyboard events to the controlled grid interaction boundary.
 
@@ -2588,11 +2588,14 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | children | `React.ReactNode \| undefined` | no | — |  |
+| dragSource | `GridInteractionDragSource \| undefined` | no | — |  |
+| externalDrag | `GridInteractionExternalDrag \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
 | items | `readonly GridInteractionItem[]` | yes | — |  |
 | marqueeMode | `GridMarqueeSelectionMode \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onExternalDrag | `(drag: GridInteractionExternalDrag) => void \| undefined` | no | — |  |
 | onIntent | `(intent: GridInteractionIntent) => void` | yes | — |  |
 | resizeHandle | `GridResizeHandle \| undefined` | no | — |  |
 | selectedIds | `readonly string[] \| undefined` | no | — |  |
@@ -3664,7 +3667,7 @@ Export paths: `src/index.ts`
 
 ## Planner
 
-Source: `src/features/planner/adapters/inbound/Planner.tsx:11:14`
+Source: `src/features/planner/adapters/inbound/Planner.tsx:12:14`
 
 Export paths: `src/index.ts`
 
@@ -3676,6 +3679,7 @@ Export paths: `src/index.ts`
 | inverted | `boolean \| undefined` | no | — |  |
 | items | `readonly PlannerWorkItem[]` | yes | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onBacklogDrag | `((drag: GridInteractionExternalDrag) => void) \| undefined` | no | — |  |
 | onScheduleProposal | `((event: PlannerScheduleProposalEvent) => void) \| undefined` | no | — |  |
 | onSelectedWorkItemIdsChange | `((event: PlannerSelectedWorkItemIdsChangeEvent) => void) \| undefined` | no | — |  |
 | schedulingTarget | `PlannerSchedulingTarget \| undefined` | no | — |  |
@@ -4117,7 +4121,7 @@ Export paths: `src/index.ts`
 
 ## Scheduler
 
-Source: `src/features/scheduler/adapters/inbound/Scheduler.tsx:28:14`
+Source: `src/features/scheduler/adapters/inbound/Scheduler.tsx:30:14`
 
 Renders a controlled time and resource Scheduler through the existing TimeGrid and GridInteractions owners.
 
@@ -4126,6 +4130,7 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | allDayEvents | `readonly TemporalEvent[] \| undefined` | no | — |  |
+| backlogDrag | `GridInteractionExternalDrag \| undefined` | no | — |  |
 | days | `number \| undefined` | no | — |  |
 | defaultDisplayedDate | ``${number}-${number}-${number}` \| undefined` | no | — |  |
 | displayedDate | ``${number}-${number}-${number}` \| undefined` | no | — |  |
@@ -4133,6 +4138,7 @@ Export paths: `src/index.ts`
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onBacklogDrop | `((event: SchedulerBacklogDropEvent) => void) \| undefined` | no | — |  |
 | onConflict | `((event: SchedulerConflictEvent) => void) \| undefined` | no | — |  |
 | onCreate | `((event: SchedulerCreateEvent) => void) \| undefined` | no | — |  |
 | onEventMove | `((event: SchedulerEventChangeEvent) => void) \| undefined` | no | — |  |

@@ -15500,7 +15500,37 @@
     "structuredRows": []
   },
   {
-    "name": "GridInteractionIntent",
+    "name": "GridInteractionDragSource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/grid-interactions.ts",
+    "sourceLocation": {
+      "filePath": "src/types/grid-interactions.ts",
+      "line": 37,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GridInteractionExternalDrag",
     "title": null,
     "description": null,
     "isReadme": false,
@@ -15516,11 +15546,100 @@
     "exportPaths": [
       "src/index.ts"
     ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "phase",
+        "kind": "property",
+        "type": "\"start\" | \"move\" | \"release\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "pointer",
+        "kind": "property",
+        "type": "{ readonly x: number; readonly y: number; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sourceId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GridInteractionExternalDrop",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/grid-interactions.ts",
+    "sourceLocation": {
+      "filePath": "src/types/grid-interactions.ts",
+      "line": 42,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "point",
+        "kind": "property",
+        "type": "{ readonly x: number; readonly y: number; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sourceId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GridInteractionIntent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/grid-interactions.ts",
+    "sourceLocation": {
+      "filePath": "src/types/grid-interactions.ts",
+      "line": 48,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
     "relatedSymbols": [
+      "GridInteractionExternalDrop",
       "GridInteractionItem"
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "drop",
+        "kind": "property",
+        "type": "GridInteractionExternalDrop | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "itemIds",
         "kind": "property",
@@ -15545,7 +15664,7 @@
       {
         "name": "type",
         "kind": "property",
-        "type": "\"select\" | \"marquee\" | \"move\" | \"resize\" | \"pan\"",
+        "type": "\"select\" | \"marquee\" | \"move\" | \"resize\" | \"drop\" | \"pan\"",
         "required": true,
         "description": null
       },
@@ -15663,7 +15782,7 @@
     "modulePath": "src/types/grid-interactions.ts",
     "sourceLocation": {
       "filePath": "src/types/grid-interactions.ts",
-      "line": 55,
+      "line": 77,
       "column": 1
     },
     "exportPaths": [
@@ -15735,7 +15854,7 @@
     "modulePath": "src/features/grid-interactions/adapters/inbound/GridInteractions.tsx",
     "sourceLocation": {
       "filePath": "src/features/grid-interactions/adapters/inbound/GridInteractions.tsx",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -15746,10 +15865,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  children,\n  interactionPolicy,\n  resizeHandle,\n  testID,\n  ...props\n}: GridInteractionsProps) => React.JSX.Element",
+        "label": "({\n  children,\n  dragSource,\n  externalDrag,\n  interactionPolicy,\n  onExternalDrag,\n  resizeHandle,\n  testID,\n  ...props\n}: GridInteractionsProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  children,\n  interactionPolicy,\n  resizeHandle,\n  testID,\n  ...props\n}",
+            "name": "{\n  children,\n  dragSource,\n  externalDrag,\n  interactionPolicy,\n  onExternalDrag,\n  resizeHandle,\n  testID,\n  ...props\n}",
             "type": "GridInteractionsProps",
             "required": true,
             "description": null
@@ -15773,7 +15892,7 @@
     "modulePath": "src/types/grid-interactions.ts",
     "sourceLocation": {
       "filePath": "src/types/grid-interactions.ts",
-      "line": 66,
+      "line": 88,
       "column": 1
     },
     "exportPaths": [
@@ -15796,6 +15915,13 @@
         "name": "cancel",
         "kind": "property",
         "type": "() => void",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "drop",
+        "kind": "property",
+        "type": "(sourceId: string, pointer: GridInteractionPointer) => void",
         "required": true,
         "description": null
       },
@@ -15841,7 +15967,7 @@
     "modulePath": "src/types/grid-interactions.ts",
     "sourceLocation": {
       "filePath": "src/types/grid-interactions.ts",
-      "line": 52,
+      "line": 74,
       "column": 1
     },
     "exportPaths": [
@@ -15921,13 +16047,15 @@
     "modulePath": "src/types/grid-interactions.ts",
     "sourceLocation": {
       "filePath": "src/types/grid-interactions.ts",
-      "line": 39,
+      "line": 58,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "GridInteractionDragSource",
+      "GridInteractionExternalDrag",
       "GridInteractionIntent",
       "GridInteractionItem",
       "GridInteractionSnap",
@@ -15940,6 +16068,20 @@
         "kind": "property",
         "type": "React.ReactNode",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "dragSource",
+        "kind": "property",
+        "type": "GridInteractionDragSource | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "externalDrag",
+        "kind": "property",
+        "type": "GridInteractionExternalDrag | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -15974,6 +16116,13 @@
         "name": "mode",
         "kind": "property",
         "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onExternalDrag",
+        "kind": "property",
+        "type": "((drag: GridInteractionExternalDrag) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -22953,7 +23102,7 @@
     "modulePath": "src/features/planner/adapters/inbound/Planner.tsx",
     "sourceLocation": {
       "filePath": "src/features/planner/adapters/inbound/Planner.tsx",
-      "line": 11,
+      "line": 12,
       "column": 14
     },
     "exportPaths": [
@@ -22975,7 +23124,7 @@
     "modulePath": "src/types/planner.ts",
     "sourceLocation": {
       "filePath": "src/types/planner.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -23028,7 +23177,7 @@
     "modulePath": "src/types/planner.ts",
     "sourceLocation": {
       "filePath": "src/types/planner.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -23050,7 +23199,7 @@
     "modulePath": "src/types/planner.ts",
     "sourceLocation": {
       "filePath": "src/types/planner.ts",
-      "line": 47,
+      "line": 48,
       "column": 1
     },
     "exportPaths": [
@@ -23113,7 +23262,7 @@
     "modulePath": "src/types/planner.ts",
     "sourceLocation": {
       "filePath": "src/types/planner.ts",
-      "line": 5,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -23135,13 +23284,14 @@
     "modulePath": "src/types/planner.ts",
     "sourceLocation": {
       "filePath": "src/types/planner.ts",
-      "line": 56,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "GridInteractionExternalDrag",
       "PlannerFilter",
       "PlannerGroupBy",
       "PlannerScheduleProposalEvent",
@@ -23191,6 +23341,13 @@
         "name": "mode",
         "kind": "property",
         "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onBacklogDrag",
+        "kind": "property",
+        "type": "((drag: GridInteractionExternalDrag) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -23250,7 +23407,7 @@
     "modulePath": "src/types/planner.ts",
     "sourceLocation": {
       "filePath": "src/types/planner.ts",
-      "line": 40,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -23296,7 +23453,7 @@
     "modulePath": "src/types/planner.ts",
     "sourceLocation": {
       "filePath": "src/types/planner.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -23335,7 +23492,7 @@
     "modulePath": "src/types/planner.ts",
     "sourceLocation": {
       "filePath": "src/types/planner.ts",
-      "line": 35,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -23365,7 +23522,7 @@
     "modulePath": "src/types/planner.ts",
     "sourceLocation": {
       "filePath": "src/types/planner.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -27482,7 +27639,7 @@
     "modulePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
     "sourceLocation": {
       "filePath": "src/features/scheduler/adapters/inbound/Scheduler.tsx",
-      "line": 28,
+      "line": 30,
       "column": 14
     },
     "exportPaths": [
@@ -27504,7 +27661,7 @@
     "modulePath": "src/types/scheduler.ts",
     "sourceLocation": {
       "filePath": "src/types/scheduler.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -27541,6 +27698,52 @@
     "structuredRows": []
   },
   {
+    "name": "SchedulerBacklogDropEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/scheduler.ts",
+    "sourceLocation": {
+      "filePath": "src/types/scheduler.ts",
+      "line": 42,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "TemporalRange"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "range",
+        "kind": "property",
+        "type": "TemporalRange",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "resourceId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "workItemId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "SchedulerConflictEvent",
     "title": null,
     "description": null,
@@ -27551,7 +27754,7 @@
     "modulePath": "src/types/scheduler.ts",
     "sourceLocation": {
       "filePath": "src/types/scheduler.ts",
-      "line": 41,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -27595,7 +27798,7 @@
     "modulePath": "src/types/scheduler.ts",
     "sourceLocation": {
       "filePath": "src/types/scheduler.ts",
-      "line": 35,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -27634,7 +27837,7 @@
     "modulePath": "src/types/scheduler.ts",
     "sourceLocation": {
       "filePath": "src/types/scheduler.ts",
-      "line": 28,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -27680,7 +27883,7 @@
     "modulePath": "src/types/scheduler.ts",
     "sourceLocation": {
       "filePath": "src/types/scheduler.ts",
-      "line": 48,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [
@@ -27798,13 +28001,15 @@
     "modulePath": "src/types/scheduler.ts",
     "sourceLocation": {
       "filePath": "src/types/scheduler.ts",
-      "line": 65,
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "GridInteractionExternalDrag",
+      "SchedulerBacklogDropEvent",
       "SchedulerConflictEvent",
       "SchedulerCreateEvent",
       "SchedulerEventChangeEvent",
@@ -27819,6 +28024,13 @@
         "name": "allDayEvents",
         "kind": "property",
         "type": "readonly TemporalEvent[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "backlogDrag",
+        "kind": "property",
+        "type": "GridInteractionExternalDrag | undefined",
         "required": false,
         "description": null
       },
@@ -27868,6 +28080,13 @@
         "name": "mode",
         "kind": "property",
         "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onBacklogDrop",
+        "kind": "property",
+        "type": "((event: SchedulerBacklogDropEvent) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -28004,7 +28223,7 @@
     "modulePath": "src/types/scheduler.ts",
     "sourceLocation": {
       "filePath": "src/types/scheduler.ts",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -28050,7 +28269,7 @@
     "modulePath": "src/types/scheduler.ts",
     "sourceLocation": {
       "filePath": "src/types/scheduler.ts",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [

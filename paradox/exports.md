@@ -3967,7 +3967,19 @@ Source: `src/types/grid-rulers.ts:30:1`
 | label | property | `string \| undefined` | no |  |
 | position | property | `number` | yes |  |
 
-## GridInteractionIntent
+## GridInteractionDragSource
+
+Kind: `type`
+Module: `src/types/grid-interactions.ts`
+Source: `src/types/grid-interactions.ts:37:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `string` | yes |  |
+
+## GridInteractionExternalDrag
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
@@ -3977,10 +3989,38 @@ Source: `src/types/grid-interactions.ts:30:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| phase | property | `"start" \| "move" \| "release"` | yes |  |
+| pointer | property | `{ readonly x: number; readonly y: number; }` | yes |  |
+| sourceId | property | `string` | yes |  |
+
+## GridInteractionExternalDrop
+
+Kind: `type`
+Module: `src/types/grid-interactions.ts`
+Source: `src/types/grid-interactions.ts:42:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| point | property | `{ readonly x: number; readonly y: number; }` | yes |  |
+| sourceId | property | `string` | yes |  |
+
+## GridInteractionIntent
+
+Kind: `type`
+Module: `src/types/grid-interactions.ts`
+Source: `src/types/grid-interactions.ts:48:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| drop | property | `GridInteractionExternalDrop \| undefined` | no |  |
 | itemIds | property | `readonly string[]` | yes |  |
 | marquee | property | `GridRect \| undefined` | no |  |
 | rects | property | `readonly GridInteractionItem[] \| undefined` | no |  |
-| type | property | `"select" \| "marquee" \| "move" \| "resize" \| "pan"` | yes |  |
+| type | property | `"select" \| "marquee" \| "move" \| "resize" \| "drop" \| "pan"` | yes |  |
 | viewport | property | `GridViewport \| undefined` | no |  |
 
 ## GridInteractionItem
@@ -4008,7 +4048,7 @@ Source: `src/types/grid-interactions.ts:15:1`
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:55:1`
+Source: `src/types/grid-interactions.ts:77:1`
 
 ### Members
 
@@ -4026,7 +4066,7 @@ Source: `src/types/grid-interactions.ts:55:1`
 
 Kind: `function`
 Module: `src/features/grid-interactions/adapters/inbound/GridInteractions.tsx`
-Source: `src/features/grid-interactions/adapters/inbound/GridInteractions.tsx:17:1`
+Source: `src/features/grid-interactions/adapters/inbound/GridInteractions.tsx:18:1`
 
 Adapts native responder and keyboard events to the controlled grid interaction boundary.
 
@@ -4034,14 +4074,20 @@ Adapts native responder and keyboard events to the controlled grid interaction b
 
 - `({
   children,
+  dragSource,
+  externalDrag,
   interactionPolicy,
+  onExternalDrag,
   resizeHandle,
   testID,
   ...props
 }: GridInteractionsProps) => React.JSX.Element`
   - {
   children,
+  dragSource,
+  externalDrag,
   interactionPolicy,
+  onExternalDrag,
   resizeHandle,
   testID,
   ...props
@@ -4052,7 +4098,7 @@ Adapts native responder and keyboard events to the controlled grid interaction b
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:66:1`
+Source: `src/types/grid-interactions.ts:88:1`
 
 ### Members
 
@@ -4060,6 +4106,7 @@ Source: `src/types/grid-interactions.ts:66:1`
 | --- | --- | --- | --- | --- |
 | begin | property | `(pointer: GridInteractionPointer, handle?: GridResizeHandle) => void` | yes |  |
 | cancel | property | `() => void` | yes |  |
+| drop | property | `(sourceId: string, pointer: GridInteractionPointer) => void` | yes |  |
 | end | property | `(pointer: GridInteractionPointer) => void` | yes |  |
 | keyDown | property | `(key: string, pointer?: GridInteractionPointer) => boolean` | yes |  |
 | move | property | `(pointer: GridInteractionPointer) => void` | yes |  |
@@ -4069,7 +4116,7 @@ Source: `src/types/grid-interactions.ts:66:1`
 
 Kind: `unknown`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:52:1`
+Source: `src/types/grid-interactions.ts:74:1`
 
 ## GridInteractionSnap
 
@@ -4091,18 +4138,21 @@ Source: `src/types/grid-interactions.ts:21:1`
 
 Kind: `type`
 Module: `src/types/grid-interactions.ts`
-Source: `src/types/grid-interactions.ts:39:1`
+Source: `src/types/grid-interactions.ts:58:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | children | property | `React.ReactNode` | yes |  |
+| dragSource | property | `GridInteractionDragSource \| undefined` | no |  |
+| externalDrag | property | `GridInteractionExternalDrag \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | items | property | `readonly GridInteractionItem[]` | yes |  |
 | marqueeMode | property | `GridMarqueeSelectionMode \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onExternalDrag | property | `((drag: GridInteractionExternalDrag) => void) \| undefined` | no |  |
 | onIntent | property | `(intent: GridInteractionIntent) => void` | yes |  |
 | resizeHandle | property | `GridResizeHandle \| undefined` | no |  |
 | selectedIds | property | `readonly string[] \| undefined` | no |  |
@@ -5729,13 +5779,13 @@ Source: `src/types/palette-item.ts:7:1`
 
 Kind: `value`
 Module: `src/features/planner/adapters/inbound/Planner.tsx`
-Source: `src/features/planner/adapters/inbound/Planner.tsx:11:14`
+Source: `src/features/planner/adapters/inbound/Planner.tsx:12:14`
 
 ## PlannerFilter
 
 Kind: `type`
 Module: `src/types/planner.ts`
-Source: `src/types/planner.ts:21:1`
+Source: `src/types/planner.ts:22:1`
 
 ### Members
 
@@ -5750,13 +5800,13 @@ Source: `src/types/planner.ts:21:1`
 
 Kind: `unknown`
 Module: `src/types/planner.ts`
-Source: `src/types/planner.ts:4:1`
+Source: `src/types/planner.ts:5:1`
 
 ## PlannerManifestProps
 
 Kind: `type`
 Module: `src/types/planner.ts`
-Source: `src/types/planner.ts:47:1`
+Source: `src/types/planner.ts:48:1`
 
 ### Members
 
@@ -5772,13 +5822,13 @@ Source: `src/types/planner.ts:47:1`
 
 Kind: `unknown`
 Module: `src/types/planner.ts`
-Source: `src/types/planner.ts:5:1`
+Source: `src/types/planner.ts:6:1`
 
 ## PlannerProps
 
 Kind: `type`
 Module: `src/types/planner.ts`
-Source: `src/types/planner.ts:56:1`
+Source: `src/types/planner.ts:57:1`
 
 ### Members
 
@@ -5790,6 +5840,7 @@ Source: `src/types/planner.ts:56:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | items | property | `readonly PlannerWorkItem[]` | yes |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onBacklogDrag | property | `((drag: GridInteractionExternalDrag) => void) \| undefined` | no |  |
 | onScheduleProposal | property | `((event: PlannerScheduleProposalEvent) => void) \| undefined` | no |  |
 | onSelectedWorkItemIdsChange | property | `((event: PlannerSelectedWorkItemIdsChangeEvent) => void) \| undefined` | no |  |
 | schedulingTarget | property | `PlannerSchedulingTarget \| undefined` | no |  |
@@ -5801,7 +5852,7 @@ Source: `src/types/planner.ts:56:1`
 
 Kind: `type`
 Module: `src/types/planner.ts`
-Source: `src/types/planner.ts:40:1`
+Source: `src/types/planner.ts:41:1`
 
 ### Members
 
@@ -5815,7 +5866,7 @@ Source: `src/types/planner.ts:40:1`
 
 Kind: `type`
 Module: `src/types/planner.ts`
-Source: `src/types/planner.ts:29:1`
+Source: `src/types/planner.ts:30:1`
 
 ### Members
 
@@ -5828,7 +5879,7 @@ Source: `src/types/planner.ts:29:1`
 
 Kind: `type`
 Module: `src/types/planner.ts`
-Source: `src/types/planner.ts:35:1`
+Source: `src/types/planner.ts:36:1`
 
 ### Members
 
@@ -5840,7 +5891,7 @@ Source: `src/types/planner.ts:35:1`
 
 Kind: `type`
 Module: `src/types/planner.ts`
-Source: `src/types/planner.ts:8:1`
+Source: `src/types/planner.ts:9:1`
 
 ### Members
 
@@ -6849,7 +6900,7 @@ Source: `src/types/scanner.ts:13:1`
 
 Kind: `value`
 Module: `src/features/scheduler/adapters/inbound/Scheduler.tsx`
-Source: `src/features/scheduler/adapters/inbound/Scheduler.tsx:28:14`
+Source: `src/features/scheduler/adapters/inbound/Scheduler.tsx:30:14`
 
 Renders a controlled time and resource Scheduler through the existing TimeGrid and GridInteractions owners.
 
@@ -6857,7 +6908,7 @@ Renders a controlled time and resource Scheduler through the existing TimeGrid a
 
 Kind: `type`
 Module: `src/types/scheduler.ts`
-Source: `src/types/scheduler.ts:21:1`
+Source: `src/types/scheduler.ts:22:1`
 
 ### Members
 
@@ -6867,11 +6918,25 @@ Source: `src/types/scheduler.ts:21:1`
 | range | property | `TemporalRange` | yes |  |
 | resourceId | property | `string \| undefined` | no |  |
 
+## SchedulerBacklogDropEvent
+
+Kind: `type`
+Module: `src/types/scheduler.ts`
+Source: `src/types/scheduler.ts:42:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| range | property | `TemporalRange` | yes |  |
+| resourceId | property | `string \| undefined` | no |  |
+| workItemId | property | `string` | yes |  |
+
 ## SchedulerConflictEvent
 
 Kind: `type`
 Module: `src/types/scheduler.ts`
-Source: `src/types/scheduler.ts:41:1`
+Source: `src/types/scheduler.ts:47:1`
 
 ### Members
 
@@ -6885,7 +6950,7 @@ Source: `src/types/scheduler.ts:41:1`
 
 Kind: `type`
 Module: `src/types/scheduler.ts`
-Source: `src/types/scheduler.ts:35:1`
+Source: `src/types/scheduler.ts:36:1`
 
 ### Members
 
@@ -6898,7 +6963,7 @@ Source: `src/types/scheduler.ts:35:1`
 
 Kind: `type`
 Module: `src/types/scheduler.ts`
-Source: `src/types/scheduler.ts:28:1`
+Source: `src/types/scheduler.ts:29:1`
 
 ### Members
 
@@ -6912,7 +6977,7 @@ Source: `src/types/scheduler.ts:28:1`
 
 Kind: `type`
 Module: `src/types/scheduler.ts`
-Source: `src/types/scheduler.ts:48:1`
+Source: `src/types/scheduler.ts:54:1`
 
 ### Members
 
@@ -6936,13 +7001,14 @@ Source: `src/types/scheduler.ts:48:1`
 
 Kind: `type`
 Module: `src/types/scheduler.ts`
-Source: `src/types/scheduler.ts:65:1`
+Source: `src/types/scheduler.ts:71:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | allDayEvents | property | `readonly TemporalEvent[] \| undefined` | no |  |
+| backlogDrag | property | `GridInteractionExternalDrag \| undefined` | no |  |
 | days | property | `number \| undefined` | no |  |
 | defaultDisplayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | displayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
@@ -6950,6 +7016,7 @@ Source: `src/types/scheduler.ts:65:1`
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onBacklogDrop | property | `((event: SchedulerBacklogDropEvent) => void) \| undefined` | no |  |
 | onConflict | property | `((event: SchedulerConflictEvent) => void) \| undefined` | no |  |
 | onCreate | property | `((event: SchedulerCreateEvent) => void) \| undefined` | no |  |
 | onEventMove | property | `((event: SchedulerEventChangeEvent) => void) \| undefined` | no |  |
@@ -6972,7 +7039,7 @@ Source: `src/types/scheduler.ts:65:1`
 
 Kind: `type`
 Module: `src/types/scheduler.ts`
-Source: `src/types/scheduler.ts:14:1`
+Source: `src/types/scheduler.ts:15:1`
 
 ### Members
 
@@ -6986,7 +7053,7 @@ Source: `src/types/scheduler.ts:14:1`
 
 Kind: `unknown`
 Module: `src/types/scheduler.ts`
-Source: `src/types/scheduler.ts:11:1`
+Source: `src/types/scheduler.ts:12:1`
 
 ## Screen
 

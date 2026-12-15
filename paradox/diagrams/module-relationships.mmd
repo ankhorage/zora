@@ -504,9 +504,11 @@ graph LR
   module_src_features_scanner_meta_ts["src/features/scanner/meta.ts"]
   module_src_features_scanner_public_ts["src/features/scanner/public.ts"]
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx["src/features/scheduler/adapters/inbound/Scheduler.tsx"]
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts["src/features/scheduler/application/createSchedulerBacklogDrop.ts"]
   module_src_features_scheduler_application_createSchedulerPresentation_ts["src/features/scheduler/application/createSchedulerPresentation.ts"]
   module_src_features_scheduler_application_createTimedRange_ts["src/features/scheduler/application/createTimedRange.ts"]
   module_src_features_scheduler_application_localDateMinuteToInstant_ts["src/features/scheduler/application/localDateMinuteToInstant.ts"]
+  module_src_features_scheduler_application_snapSchedulerMinute_ts["src/features/scheduler/application/snapSchedulerMinute.ts"]
   module_src_features_scheduler_public_ts["src/features/scheduler/public.ts"]
   module_src_features_scheduler_schedulerMeta_ts["src/features/scheduler/schedulerMeta.ts"]
   module_src_features_section_adapters_inbound_ScreenSection_tsx["src/features/section/adapters/inbound/ScreenSection.tsx"]
@@ -1791,6 +1793,7 @@ graph LR
   module_src_features_picker_composition_PickerHeader_tsx --> module_src_features_layout_public_ts
   module_src_features_picker_composition_PickerHeader_tsx --> module_src_features_typography_public_ts
   module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_button_public_ts
+  module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_grid_interactions_public_ts
   module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_layout_public_ts
   module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_planner_application_createPlannerPresentation_ts
   module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -2118,8 +2121,10 @@ graph LR
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_button_public_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_grid_interactions_public_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_layout_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createSchedulerBacklogDrop_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createSchedulerPresentation_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createTimedRange_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_snapSchedulerMinute_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_time_grid_public_ts
@@ -2127,6 +2132,10 @@ graph LR
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_grid_interactions_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_scheduler_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_temporal_ts
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts --> module_src_features_scheduler_application_createTimedRange_ts
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts --> module_src_features_scheduler_application_snapSchedulerMinute_ts
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts --> module_src_types_scheduler_ts
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts --> module_src_types_temporal_ts
   module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_grid_interactions_ts
   module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_scheduler_ts
   module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_temporal_ts
@@ -2542,6 +2551,7 @@ graph LR
   module_src_types_palette_icon_ts --> module_src_types_button_ts
   module_src_types_palette_item_ts --> module_src_types_base_ts
   module_src_types_planner_ts --> module_src_types_base_ts
+  module_src_types_planner_ts --> module_src_types_grid_interactions_ts
   module_src_types_planner_ts --> module_src_types_temporal_ts
   module_src_types_popover_menu_ts --> module_src_types_base_ts
   module_src_types_popover_ts --> module_src_types_base_ts
@@ -2565,6 +2575,7 @@ graph LR
   module_src_types_scanner_ts --> module_src_types_base_ts
   module_src_types_scanner_ts --> module_src_types_button_ts
   module_src_types_scheduler_ts --> module_src_types_base_ts
+  module_src_types_scheduler_ts --> module_src_types_grid_interactions_ts
   module_src_types_scheduler_ts --> module_src_types_temporal_ts
   module_src_types_search_input_ts --> module_src_types_base_ts
   module_src_types_search_input_ts --> module_src_types_control_ts

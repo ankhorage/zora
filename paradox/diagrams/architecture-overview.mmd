@@ -1922,6 +1922,7 @@ graph TD
   module_src_features_planner_adapters_inbound_Planner_tsx["src/features/planner/adapters/inbound/Planner.tsx"]
   package__ankhorage_zora -.-> module_src_features_planner_adapters_inbound_Planner_tsx
   module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_button_public_ts
+  module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_grid_interactions_public_ts
   module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_layout_public_ts
   module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_planner_application_createPlannerPresentation_ts
   module_src_features_planner_adapters_inbound_Planner_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -2361,8 +2362,10 @@ graph TD
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_button_public_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_grid_interactions_public_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_layout_public_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createSchedulerBacklogDrop_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createSchedulerPresentation_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_createTimedRange_ts
+  module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_scheduler_application_snapSchedulerMinute_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_features_time_grid_public_ts
@@ -2370,6 +2373,12 @@ graph TD
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_grid_interactions_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_scheduler_ts
   module_src_features_scheduler_adapters_inbound_Scheduler_tsx --> module_src_types_temporal_ts
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts["src/features/scheduler/application/createSchedulerBacklogDrop.ts"]
+  package__ankhorage_zora -.-> module_src_features_scheduler_application_createSchedulerBacklogDrop_ts
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts --> module_src_features_scheduler_application_createTimedRange_ts
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts --> module_src_features_scheduler_application_snapSchedulerMinute_ts
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts --> module_src_types_scheduler_ts
+  module_src_features_scheduler_application_createSchedulerBacklogDrop_ts --> module_src_types_temporal_ts
   module_src_features_scheduler_application_createSchedulerPresentation_ts["src/features/scheduler/application/createSchedulerPresentation.ts"]
   package__ankhorage_zora -.-> module_src_features_scheduler_application_createSchedulerPresentation_ts
   module_src_features_scheduler_application_createSchedulerPresentation_ts --> module_src_types_grid_interactions_ts
@@ -2382,6 +2391,8 @@ graph TD
   module_src_features_scheduler_application_localDateMinuteToInstant_ts["src/features/scheduler/application/localDateMinuteToInstant.ts"]
   package__ankhorage_zora -.-> module_src_features_scheduler_application_localDateMinuteToInstant_ts
   module_src_features_scheduler_application_localDateMinuteToInstant_ts --> module_src_types_temporal_ts
+  module_src_features_scheduler_application_snapSchedulerMinute_ts["src/features/scheduler/application/snapSchedulerMinute.ts"]
+  package__ankhorage_zora -.-> module_src_features_scheduler_application_snapSchedulerMinute_ts
   module_src_features_scheduler_public_ts["src/features/scheduler/public.ts"]
   package__ankhorage_zora -.-> module_src_features_scheduler_public_ts
   module_src_features_scheduler_schedulerMeta_ts["src/features/scheduler/schedulerMeta.ts"]
@@ -3230,6 +3241,7 @@ graph TD
   module_src_types_planner_ts["src/types/planner.ts"]
   package__ankhorage_zora -.-> module_src_types_planner_ts
   module_src_types_planner_ts --> module_src_types_base_ts
+  module_src_types_planner_ts --> module_src_types_grid_interactions_ts
   module_src_types_planner_ts --> module_src_types_temporal_ts
   module_src_types_popover_menu_ts["src/types/popover-menu.ts"]
   package__ankhorage_zora -.-> module_src_types_popover_menu_ts
@@ -3283,6 +3295,7 @@ graph TD
   module_src_types_scheduler_ts["src/types/scheduler.ts"]
   package__ankhorage_zora -.-> module_src_types_scheduler_ts
   module_src_types_scheduler_ts --> module_src_types_base_ts
+  module_src_types_scheduler_ts --> module_src_types_grid_interactions_ts
   module_src_types_scheduler_ts --> module_src_types_temporal_ts
   module_src_types_search_input_ts["src/types/search-input.ts"]
   package__ankhorage_zora -.-> module_src_types_search_input_ts

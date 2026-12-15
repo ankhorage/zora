@@ -1,5 +1,15 @@
 # Changelog
 
+## 32.6.0
+
+### Minor Changes
+
+- cd814e8: Add controlled Planner backlog drops to Scheduler GridInteractions destinations.
+
+### Patch Changes
+
+- 7b4bdd5: Update dependencies: `@ankhorage/contracts`.
+
 ## 32.5.1
 
 ### Patch Changes
