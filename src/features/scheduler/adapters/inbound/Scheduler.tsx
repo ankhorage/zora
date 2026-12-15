@@ -293,6 +293,7 @@ function SchedulerInner({
           visibleStartMinute,
           intent.marquee.y - TIME_GRID_HEADER_HEIGHT + visibleStartMinute,
         ),
+        visibleStartMinute,
         slotMinutes,
       );
       const endMinute = Math.min(
@@ -301,6 +302,7 @@ function SchedulerInner({
           startMinute + slotMinutes,
           snapMinute(
             intent.marquee.y + intent.marquee.height - TIME_GRID_HEADER_HEIGHT + visibleStartMinute,
+            visibleStartMinute,
             slotMinutes,
           ),
         ),
@@ -667,9 +669,9 @@ function createSlotSnaps(start: number, end: number, slotMinutes: number) {
   }));
 }
 
-/*** Snaps a raw grid minute to Scheduler's caller-selected slot granularity. */
-function snapMinute(minute: number, slotMinutes: number): number {
-  return Math.round(minute / slotMinutes) * slotMinutes;
+/*** Snaps a raw grid minute to the visible Scheduler slot origin. */
+function snapMinute(minute: number, visibleStartMinute: number, slotMinutes: number): number {
+  return visibleStartMinute + Math.round((minute - visibleStartMinute) / slotMinutes) * slotMinutes;
 }
 
 /*** Produces a compact accessible time label without creating locale-specific scheduling state. */
