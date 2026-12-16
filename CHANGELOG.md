@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.7.1
+
+### Patch Changes
+
+- 12aae4f: Update dependencies: `@ankhorage/contracts`.
+
 ## 32.7.0
 
 ### Minor Changes
