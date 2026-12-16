@@ -333,15 +333,17 @@ describe('projectStructure semantics', () => {
       'root:add',
     ]);
     expect(result.bindings['root/0:move-down'].events?.press[0].target.input).toEqual({
-      kind: { kind: 'literal', value: 'set' },
-      path: { kind: 'literal', value: [] },
-      value: {
+      destinationIndex: { kind: 'literal', value: 1 },
+      expectedList: {
         kind: 'array',
         items: [
           { kind: 'literal', value: 'x' },
           { kind: 'literal', value: 'x' },
         ],
       },
+      kind: { kind: 'literal', value: 'move-ordered-list-item' },
+      path: { kind: 'literal', value: [] },
+      sourceIndex: { kind: 'literal', value: 0 },
     });
     expect(result.bindings['root:add'].events?.press[0].target.input?.path).toEqual({
       kind: 'literal',

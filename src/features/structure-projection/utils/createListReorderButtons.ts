@@ -14,7 +14,7 @@ import { createNodeId } from './createNodeId';
 import { createPathExpression } from './createPathExpression';
 import { isEditable } from './isEditable';
 
-/*** Create adjacent-order controls that replace the list atomically through the owner mutation path. */
+/*** Create adjacent-order controls that dispatch canonical ordered-list moves through the owner mutation path. */
 export function createListReorderButtons(
   context: StructureProjectionContext,
   listPosition: StructureProjectionPosition,
@@ -34,7 +34,7 @@ export function createListReorderButtons(
   return actions;
 }
 
-/*** Move one positional item by one slot through one atomic owner mutation built from the projection value. */
+/*** Move one positional item by one slot through Structure's atomic ordered-list mutation. */
 function createReorderButton(
   context: StructureProjectionContext,
   listPosition: StructureProjectionPosition,
@@ -44,34 +44,24 @@ function createReorderButton(
   offset: -1 | 1,
 ): StructureProjectionFragment {
   const destination = index + offset;
-  const order = items.map((_, current) => {
-    if (current === index) return destination;
-    if (current === destination) return index;
-    return current;
-  });
   const direction = offset < 0 ? 'up' : 'down';
   const label = offset < 0 ? context.labels.moveUp : context.labels.moveDown;
-  const value: BindingExpression = {
+  const expectedList: BindingExpression = {
     kind: 'array',
-    items: order.map((current) => createLiteral(getListItem(items, current))),
+    items: items.map(createLiteral),
   };
   return createActionButton(
     createNodeId(context, itemPosition.path, `move-${direction}`),
     label,
     `${label} ${itemPosition.label}`,
     createMutationEvent(context, {
-      kind: 'set',
+      destinationIndex: createLiteral(destination),
+      expectedList,
+      kind: 'move-ordered-list-item',
       path: createPathExpression(listPosition.path),
-      value,
+      sourceIndex: createLiteral(index),
     }),
   );
-}
-
-/*** Read one known list index; reordering only constructs indices already present in the projection. */
-function getListItem(items: readonly StructureValue[], index: number): StructureValue {
-  const item = items.at(index);
-  if (item === undefined) throw new Error(`Cannot reorder missing list index ${index}.`);
-  return item;
 }
 
 /*** Describe one list item position so adjacent editability can be checked before a move is emitted. */

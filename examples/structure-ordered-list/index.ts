@@ -22,7 +22,7 @@ console.log('node:', JSON.stringify(edit.node));
 console.log('bindings:', Object.keys(edit.bindings).join(', ') || '(none)');
 console.log('diagnostics:', JSON.stringify(edit.diagnostics));
 
-// Resolve the control event exactly as Runtime does, then let Structure apply the mutation.
+// Resolve the canonical move event exactly as Runtime does, then let Structure validate and apply it.
 const target = edit.bindings['example/0:move-down']?.events?.press?.[0]?.target;
 const event = { type: 'button.press', sourceNodeId: 'example/0:move-down', payload: {} };
 const mutation = resolveBindingInputMapSync(target?.input, {

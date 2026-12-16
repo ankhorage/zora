@@ -80,20 +80,23 @@ describe('projectStructure collection editing through Runtime', () => {
       initialState: { data: ['first', 'same', 'same', 'last'] as never },
     });
     const view = () => project(structure, readValue(adapter));
-    const run = (id: string) =>
+    const run = (id: string, bindings = view().bindings) =>
       dispatchRuntimeComponentEvent({
         node: { id, type: 'Button' },
         eventName: 'press',
-        dataBindings: view().bindings,
+        dataBindings: bindings,
         stateAdapter: adapter,
         executeCapability: createOwner(adapter, structure),
         event: { type: 'button.press', sourceNodeId: id, payload: {} },
       });
 
     const before = flatten(view().node).map((node) => node.id);
+    const staleBindings = view().bindings;
     expect(await run('root/0:move-down')).toEqual([]);
     expect(readValue(adapter)).toEqual(['same', 'first', 'same', 'last']);
     expect(flatten(view().node).map((node) => node.id)).toEqual(before);
+    expect((await run('root/0:move-down', staleBindings)).length).toBeGreaterThan(0);
+    expect(readValue(adapter)).toEqual(['same', 'first', 'same', 'last']);
   });
 
   test('renames value-map keys through Structure and leaves invalid or duplicate keys unchanged', async () => {

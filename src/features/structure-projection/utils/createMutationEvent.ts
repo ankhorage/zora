@@ -6,6 +6,13 @@ import { createLiteral } from './createLiteral';
 
 type MutationSpec =
   | {
+      readonly destinationIndex: BindingExpression;
+      readonly expectedList: BindingExpression;
+      readonly kind: 'move-ordered-list-item';
+      readonly path: BindingExpression;
+      readonly sourceIndex: BindingExpression;
+    }
+  | {
       readonly fromKey: BindingExpression;
       readonly kind: 'rename-key';
       readonly path: BindingExpression;
@@ -33,6 +40,13 @@ export function createMutationEvent(
         input: {
           kind: createLiteral(mutation.kind),
           path: mutation.path,
+          ...(mutation.kind === 'move-ordered-list-item'
+            ? {
+                destinationIndex: mutation.destinationIndex,
+                expectedList: mutation.expectedList,
+                sourceIndex: mutation.sourceIndex,
+              }
+            : {}),
           ...(mutation.kind === 'set' ? { value: mutation.value } : {}),
           ...(mutation.kind === 'rename-key'
             ? { fromKey: mutation.fromKey, toKey: mutation.toKey }
