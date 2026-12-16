@@ -763,6 +763,32 @@
     "category": "zora",
     "capabilities": [
       {
+        "id": "audioProgress.seek",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Seek",
+        "description": "Emitted with the position in seconds requested by the user.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "number",
+                "title": "Time"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "authScreen.modeChange",
         "owner": "@ankhorage/zora",
         "access": [
@@ -3360,6 +3386,62 @@
               },
               "types": {
                 "title": "Transition types"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "waveform.rangeChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Range change",
+        "description": "Emitted with the normalized interval requested by the user.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "number",
+                "title": "Start"
+              },
+              "end": {
+                "type": "number",
+                "title": "End"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "waveform.seek",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Seek",
+        "description": "Emitted with the normalized position requested by the user.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "progress": {
+                "type": "number",
+                "title": "Progress"
               }
             }
           }
