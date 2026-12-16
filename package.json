@@ -4165,7 +4165,7 @@
     "@ankhorage/maps": "^0.3.0",
     "@ankhorage/navigator": "3.10.1",
     "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^6.0.0",
+    "@ankhorage/runtime": "^6.0.3",
     "@ankhorage/surface": "^13.0.0",
     "@ankhorage/utility": "^1.14.0",
     "expo-asset": "~57.0.21 || ~58.0.21",
