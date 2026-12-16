@@ -1,6 +1,5 @@
-import { readFile } from 'node:fs/promises';
-
 import { expect, test } from 'bun:test';
+import { readFile } from 'node:fs/promises';
 
 test('declares the React versions supported by the web artifact boundary', async () => {
   const packageJson = (await Bun.file('package.json').json()) as {

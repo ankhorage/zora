@@ -1,6 +1,5 @@
-import { readFile } from 'node:fs/promises';
-
 import { expect, test } from 'bun:test';
+import { readFile } from 'node:fs/promises';
 
 const EXPO_58_NATIVE_PEER_VERSIONS = {
   '@react-native-vector-icons/fontawesome': '13.1.4',

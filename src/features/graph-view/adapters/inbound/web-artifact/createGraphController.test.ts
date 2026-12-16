@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import cytoscape, { type Core } from 'cytoscape';
 
 import { createGraphController } from './createGraphController';

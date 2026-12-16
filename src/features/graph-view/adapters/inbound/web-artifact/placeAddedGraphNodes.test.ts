@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import cytoscape from 'cytoscape';
 
 import { placeAddedGraphNodes } from './placeAddedGraphNodes';

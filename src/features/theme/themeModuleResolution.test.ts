@@ -1,7 +1,6 @@
+import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 const themeRoot = import.meta.dir;
 const sourceModules = [
