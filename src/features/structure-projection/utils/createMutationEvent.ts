@@ -6,6 +6,12 @@ import { createLiteral } from './createLiteral';
 
 type MutationSpec =
   | {
+      readonly fromKey: BindingExpression;
+      readonly kind: 'rename-key';
+      readonly path: BindingExpression;
+      readonly toKey: BindingExpression;
+    }
+  | {
       readonly kind: 'set';
       readonly path: BindingExpression;
       readonly value: BindingExpression;
@@ -28,6 +34,9 @@ export function createMutationEvent(
           kind: createLiteral(mutation.kind),
           path: mutation.path,
           ...(mutation.kind === 'set' ? { value: mutation.value } : {}),
+          ...(mutation.kind === 'rename-key'
+            ? { fromKey: mutation.fromKey, toKey: mutation.toKey }
+            : {}),
         },
       },
     },

@@ -318,18 +318,31 @@ describe('projectStructure semantics', () => {
     ).toEqual([]);
   });
 
-  test('projects ordered lists positionally, keeping duplicates, with append and remove', () => {
+  test('projects ordered lists positionally, keeping duplicates, with reorder, append and remove', () => {
     const result = project({
       structure: { kind: 'ordered-list', item: string },
       value: ['x', 'x'],
     });
     expect(Object.keys(result.bindings)).toEqual([
       'root/0:control',
+      'root/0:move-down',
       'root/0:remove',
       'root/1:control',
+      'root/1:move-up',
       'root/1:remove',
       'root:add',
     ]);
+    expect(result.bindings['root/0:move-down'].events?.press[0].target.input).toEqual({
+      kind: { kind: 'literal', value: 'set' },
+      path: { kind: 'literal', value: [] },
+      value: {
+        kind: 'array',
+        items: [
+          { kind: 'literal', value: 'x' },
+          { kind: 'literal', value: 'x' },
+        ],
+      },
+    });
     expect(result.bindings['root:add'].events?.press[0].target.input?.path).toEqual({
       kind: 'literal',
       value: ['2'],
@@ -369,6 +382,7 @@ describe('projectStructure semantics', () => {
     expect(result.bindings['root/flags/b:control'].props?.checked).toBeDefined();
     expect(result.bindings['root/people/ada/name:control']).toBeDefined();
     expect(result.bindings['root/people/ada/id:control']).toBeUndefined();
+    expect(result.bindings['root/people/ada:rename']).toBeUndefined();
     const addBob = result.bindings['root/people/bob:add'];
     expect(addBob.events?.press[0].target.input?.value).toEqual({
       kind: 'literal',
@@ -681,7 +695,7 @@ describe('projectStructure through the Runtime action path', () => {
     expect(flatten(readOnly.node).map((node) => node.id)).toEqual(
       flatten(edited.node)
         .map((node) => node.id)
-        .filter((id) => !/:(add|entry|optional|remove)$/u.test(id)),
+        .filter((id) => !/:(add|entry|move-(?:up|down)|optional|remove)$/u.test(id)),
     );
     expect(Object.values(readOnly.bindings).every((binding) => binding.events === undefined)).toBe(
       true,

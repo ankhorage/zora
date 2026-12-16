@@ -15,11 +15,13 @@ export function createEntryNode(
   position: StructureProjectionPosition,
   entry: StructureProjectionFragment,
   removable: boolean,
+  actions: readonly StructureProjectionFragment[] = [],
 ): StructureProjectionFragment {
-  if (!removable) return entry;
+  if (!removable && actions.length === 0) return entry;
   const collected: StructureProjectionCollected = collectFragments([
     entry,
-    createRemoveButton(context, position),
+    ...actions,
+    ...(removable ? [createRemoveButton(context, position)] : []),
   ]);
   return {
     node: {
