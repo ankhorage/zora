@@ -25,7 +25,7 @@ export function createKeyDraftControl(
   position: StructureProjectionPosition,
   role: 'new-key' | 'rename-key',
 ): KeyDraftControl {
-  const draftPath = createDraftPath(context, position);
+  const draftPath = createDraftPath(context, position, role);
   const draft: BindingExpression = { kind: 'state', path: createLiteral(draftPath) };
   const inputId = createNodeId(context, position.path, role);
   const controlId = `${inputId}:control`;

@@ -132,4 +132,57 @@ describe('projectStructure collection editing through Runtime', () => {
     expect((await run('root/gpu:rename', 'press')).length).toBeGreaterThan(0);
     expect(readValue(adapter)).toEqual({ gpu: 2, memory: 8 });
   });
+
+  test('keeps parent add and nested rename key drafts independent in Runtime state', async () => {
+    const structure = {
+      kind: 'value-map',
+      key: string,
+      value: {
+        kind: 'value-map',
+        key: string,
+        value: { kind: 'scalar', type: 'number' },
+      },
+    } as const satisfies StructureDescriptor;
+    const adapter = createRuntimeMemoryStateAdapter({
+      initialState: { data: { outer: { inner: 1 } } as never },
+    });
+    const view = project(structure, readValue(adapter));
+    const run = (id: string, eventName: 'changeText' | 'press', value?: string) =>
+      dispatchRuntimeComponentEvent({
+        node: { id, type: eventName === 'press' ? 'Button' : 'TextInput' },
+        eventName,
+        dataBindings: view.bindings,
+        stateAdapter: adapter,
+        executeCapability: createOwner(adapter, structure),
+        event: {
+          type: eventName === 'press' ? 'button.press' : 'textInput.changeText',
+          sourceNodeId: id,
+          payload: value === undefined ? {} : { value },
+        },
+      });
+
+    expect(await run('root:new-key:control', 'changeText', 'parent')).toEqual([]);
+    expect(await run('root/outer/inner:rename-key:control', 'changeText', 'renamed')).toEqual([]);
+    expect(await run('root:add', 'press')).toEqual([]);
+    expect(await run('root/outer/inner:rename', 'press')).toEqual([]);
+    expect(readValue(adapter)).toEqual({ outer: { renamed: 1 }, parent: {} });
+  });
+
+  test('omits moves that would change a read-only neighboring list position', () => {
+    const structure = { kind: 'ordered-list', item: string } as const satisfies StructureDescriptor;
+    const result = projectStructure({
+      idPrefix: 'root',
+      mode: 'edit',
+      mutationCapability: CAPABILITY,
+      presentation: { '1': { readOnly: true } },
+      structure,
+      value: ['first', 'second', 'third', 'fourth'],
+    });
+    if (!result.ok) throw new Error(JSON.stringify(result.diagnostics));
+
+    expect(Object.keys(result.bindings)).not.toContain('root/0:move-down');
+    expect(Object.keys(result.bindings)).not.toContain('root/2:move-up');
+    expect(Object.keys(result.bindings)).toContain('root/2:move-down');
+    expect(Object.keys(result.bindings)).toContain('root/3:move-up');
+  });
 });
