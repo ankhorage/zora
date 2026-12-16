@@ -44,6 +44,13 @@
       "import": "./dist/features/bottom-sheet/public.js",
       "default": "./dist/features/bottom-sheet/public.js"
     },
+    "./structure-projection": {
+      "react-native": "./src/features/structure-projection/public.ts",
+      "browser": "./src/features/structure-projection/public.ts",
+      "types": "./dist/features/structure-projection/public.d.ts",
+      "import": "./dist/features/structure-projection/public.js",
+      "default": "./dist/features/structure-projection/public.js"
+    },
     "./graph-node": {
       "react-native": "./src/features/graph-node/public.ts",
       "browser": "./src/features/graph-node/public.ts",
@@ -4166,6 +4173,7 @@
     "@ankhorage/navigator": "3.10.1",
     "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^6.0.0",
+    "@ankhorage/structure": "^0.2.0",
     "@ankhorage/surface": "^13.0.0",
     "@ankhorage/utility": "^1.14.0",
     "expo-asset": "~57.0.21 || ~58.0.21",

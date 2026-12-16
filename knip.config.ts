@@ -10,6 +10,7 @@ export default createKnipConfig({
     'examples/carousel/main.tsx',
     'examples/carousel/serve.ts',
     'examples/game-presentation/index.ts',
+    'examples/structure-*/index.ts',
     'examples/grid-workspaces/index.ts',
     'src/features/**/public.ts',
     'src/features/**/adapters/inbound/web-artifact/**/*.{ts,tsx}',
