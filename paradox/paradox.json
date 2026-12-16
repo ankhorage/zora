@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v32.7.1",
+      "value": "v32.8.0",
       "color": "cb3837"
     },
     {
@@ -36,14 +36,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -103,7 +103,7 @@
       "security": []
     }
   ],
-  "exampleCount": 8,
+  "exampleCount": 21,
   "findings": [
     {
       "ruleId": "documentation.public-function.description",
@@ -315,6 +315,17 @@
       "exports": [
         "DATA_TABLE_ACTIVE_ROW_ID_BINDING",
         "DATA_TABLE_SELECTION_EVENTS"
+      ]
+    },
+    {
+      "path": "src/constants/structureProjection.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "STRUCTURE_PROJECTION_DEFAULT_LABELS",
+        "STRUCTURE_PROJECTION_DRAFT_ROOT"
       ]
     },
     {
@@ -7153,6 +7164,455 @@
       ]
     },
     {
+      "path": "src/features/structure-projection/projectEnum.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createLiteralOption.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/features/structure-projection/utils/resolveEditor.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectEnum"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/projectKeyedCollection.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/collectFragments.ts",
+        "src/features/structure-projection/utils/combineCollected.ts",
+        "src/features/structure-projection/utils/createContainerFragment.ts",
+        "src/features/structure-projection/utils/createEntryNode.ts",
+        "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createTextFragment.ts",
+        "src/features/structure-projection/utils/isEditable.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectKeyedCollection"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/projectNode.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/projectEnum.ts",
+        "src/features/structure-projection/projectKeyedCollection.ts",
+        "src/features/structure-projection/projectObject.ts",
+        "src/features/structure-projection/projectOrderedList.ts",
+        "src/features/structure-projection/projectScalar.ts",
+        "src/features/structure-projection/projectSet.ts",
+        "src/features/structure-projection/projectUnion.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectNode"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/projectObject.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/projectObjectFields.ts",
+        "src/features/structure-projection/utils/createContainerFragment.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectObject"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/projectObjectFields.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/collectFragments.ts",
+        "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createTextFragment.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectObjectFields"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/projectOrderedList.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/collectFragments.ts",
+        "src/features/structure-projection/utils/combineCollected.ts",
+        "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createContainerFragment.ts",
+        "src/features/structure-projection/utils/createEntryNode.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createTextFragment.ts",
+        "src/features/structure-projection/utils/isEditable.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectOrderedList"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/projectScalar.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/features/structure-projection/utils/createTextFragment.ts",
+        "src/features/structure-projection/utils/resolveEditor.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectScalar"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/projectSet.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/collectFragments.ts",
+        "src/features/structure-projection/utils/combineCollected.ts",
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createContainerFragment.ts",
+        "src/features/structure-projection/utils/createEntryNode.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/features/structure-projection/utils/createTextFragment.ts",
+        "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "src/features/structure-projection/utils/isEditable.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectSet"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/projectStructure.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/structureProjection.ts",
+        "src/features/structure-projection/projectNode.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectStructure"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/projectUnion.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/projectObjectFields.ts",
+        "src/features/structure-projection/utils/collectFragments.ts",
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createContainerFragment.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "src/features/structure-projection/utils/isEditable.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectUnion"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "projectStructure",
+        "StructureEditorHint",
+        "StructurePresentation",
+        "StructurePresentationHint",
+        "StructureProjectionDiagnostic",
+        "StructureProjectionDiagnosticCode",
+        "StructureProjectionInput",
+        "StructureProjectionLabels",
+        "StructureProjectionMode",
+        "StructureProjectionResult",
+        "StructureUnmappedSemanticHint"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/collectFragments.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "collectFragments"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/combineCollected.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "combineCollected"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createActionButton.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createActionButton"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createBindingEntry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createBindingEntry"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createContainerFragment.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createContainerFragment"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createDraftPath.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/structureProjection.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createDraftPath"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createEntryNode.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/collectFragments.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createRemoveButton.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createEntryNode"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createEventValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createEventValue"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createFieldNode.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createFieldNode"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createKeyAddControls.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/collectFragments.ts",
+        "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createDraftPath.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createKeyAddControls"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createLiteral.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createLiteral"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createLiteralOption.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createLiteralOption"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createMutationEvent.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createMutationEvent"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createNodeId.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createNodeId"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createPathExpression.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createLiteral.ts"
+      ],
+      "exports": [
+        "createPathExpression"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createRemoveButton.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createRemoveButton"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createStateValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createStateValue"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createTextFragment.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createTextFragment"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "DereferencedDescriptor",
+        "dereferenceDescriptor"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/isEditable.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "isEditable"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/resolveEditor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "resolveEditor"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/resolveHint.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "resolveHint"
+      ]
+    },
+    {
       "path": "src/features/surface/adapters/inbound/Surface.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -10749,6 +11209,28 @@
       "exports": [
         "SpectrumAnalyzerManifestProps",
         "SpectrumAnalyzerProps"
+      ]
+    },
+    {
+      "path": "src/types/structure-projection.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "StructureEditorHint",
+        "StructurePresentation",
+        "StructurePresentationHint",
+        "StructureProjectChild",
+        "StructureProjectionCollected",
+        "StructureProjectionContext",
+        "StructureProjectionDiagnostic",
+        "StructureProjectionDiagnosticCode",
+        "StructureProjectionFragment",
+        "StructureProjectionInput",
+        "StructureProjectionLabels",
+        "StructureProjectionMode",
+        "StructureProjectionPosition",
+        "StructureProjectionResult",
+        "StructureUnmappedSemanticHint"
       ]
     },
     {
@@ -93335,6 +93817,567 @@
       }
     },
     {
+      "name": "projectEnum",
+      "description": "Project an enum to a Select or RadioGroup whose options are its declared literals.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectEnum.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectKeyedCollection",
+      "description": "Project a value-map or entity-registry entry by entry; keys are identity and are never renamed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectNode",
+      "description": "Project one value; an explicit read-only hint removes mutation authority for the whole subtree.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectNode.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectKind",
+      "description": "Project one value to the ZORA control or layout that its structure kind maps to.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectNode.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectObject",
+      "description": "Project an object as one container of its field nodes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectObject.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectObjectFields",
+      "description": "Project the fields of an object as sibling nodes; absent optional fields become inherited text or an add control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectObjectFields.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectPresentField",
+      "description": "Project a present field; an optional one also gets a remove control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectObjectFields.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectAbsentField",
+      "description": "Project an absent optional field as inherited or \"not set\" text, with an add control when editable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectObjectFields.ts",
+        "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectOrderedList",
+      "description": "Project an ordered list item by item; append sets the next index, remove unsets an index.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectOrderedList.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAppendControl",
+      "description": "Append one initial item at the next index.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectOrderedList.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectScalar",
+      "description": "Project a string, number, integer, boolean or null scalar to one bound Field control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectScalar.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "identity",
+      "description": "Leave a bound owner value unchanged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectScalar.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "createControl",
+      "description": "Pick the existing ZORA control for one scalar type and editor hint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectScalar.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "withDatePickerText",
+      "description": "DatePicker carries its own label and description, so it is not wrapped in a Field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectScalar.ts",
+        "line": 140,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectSet",
+      "description": "Project a set: one Switch per member of a finite set, or removable members with a typed-key add.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectSet.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "createMemberSwitch",
+      "description": "One Switch per allowed member: on adds the member with true, off removes it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectSet.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "when",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectSet.ts",
+        "line": 114,
+        "column": 9
+      }
+    },
+    {
+      "name": "projectStructure",
+      "description": "Project one canonical structure descriptor and its current owner value to a serializable UiNode tree\nwith its component data bindings, for the existing Runtime renderer.\n\nRead projections have no events. Edit projections dispatch `set` and `unset` structure mutations to\nthe owner capability, which authorizes and applies them with Structure; the UI never stores data.\nCollections, optional fields and union variants project from the current value, so the owner\nre-projects after each change while node ids stay derived from the value path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectStructure.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectUnion",
+      "description": "Project a union through its active variant; discriminated unions add a variant Select.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnion.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectOpenUnion",
+      "description": "A union without a discriminator cannot be edited by structure mutations, so its matching member is read-only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnion.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectDiscriminatedUnion",
+      "description": "Variant Select plus the fields of the active variant, minus the discriminator it already shows.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnion.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "createVariantSelector",
+      "description": "Select the variant; switching writes the value Structure builds for it, keeping identical shared fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnion.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveVariants",
+      "description": "Resolve each variant to an object carrying one required string literal discriminator.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnion.ts",
+        "line": 206,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveVariant",
+      "description": "Resolve one variant, failing closed instead of guessing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnion.ts",
+        "line": 224,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": "Build an error fragment; the projection fails as a whole.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnion.ts",
+        "line": 260,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectFragments",
+      "description": "Merge sibling fragments into ordered nodes with their bindings and diagnostics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/collectFragments.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "combineCollected",
+      "description": "Concatenate collected sibling groups in order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/combineCollected.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createActionButton",
+      "description": "Create one outline Button whose press dispatches the given owner mutation bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createActionButton.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBindingEntry",
+      "description": "Register the data bindings of one node; empty events are omitted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "createContainerFragment",
+      "description": "Stack child nodes, inside a titled Card when the position is framed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "stack",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "line": 20,
+        "column": 9
+      }
+    },
+    {
+      "name": "createDraftPath",
+      "description": "Runtime state path of the new-key draft for one collection position.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createDraftPath.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "createEntryNode",
+      "description": "Pair a projected entry with its remove control when its position is editable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "createEventValue",
+      "description": "Read one field of the emitted component event payload.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createEventValue.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFieldNode",
+      "description": "Wrap one form control with the label, description and helper text of its position.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "createKeyAddControls",
+      "description": "Offer one Add control per missing allowed key, or a typed-key draft for open string keys.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "warn",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "line": 38,
+        "column": 9
+      }
+    },
+    {
+      "name": "createOpenKeyControls",
+      "description": "A typed-key draft kept in Runtime state plus an Add that never overwrites an existing key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLiteral",
+      "description": "Wrap one serializable value in a literal binding expression.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createLiteral.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLiteralOption",
+      "description": "Stable option text for one enum literal; null is shown as the word null.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createLiteralOption.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createMutationEvent",
+      "description": "Dispatch one structure mutation to the owner capability; none exists for read projections.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNodeId",
+      "description": "Derive a stable node id from the root id, the value path and an optional role suffix.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createNodeId.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPathExpression",
+      "description": "Build a structure path whose segments are fixed strings or resolved from Runtime bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRemoveButton",
+      "description": "Create the Button that unsets one list item, collection entry or set member.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createRemoveButton.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "createStateValue",
+      "description": "Read the owner value at one structure path through the Runtime state binding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createStateValue.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTextFragment",
+      "description": "Create a static text node; it carries structural labels, never owner data.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createTextFragment.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "dereferenceDescriptor",
+      "description": "Follow a reference chain to its first concrete descriptor, failing closed on unknown owners and cycles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEditable",
+      "description": "A position is editable when an owner mutation capability exists and no hint marks it read-only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/isEditable.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveEditor",
+      "description": "Accept an editor hint only for compatible structures; report unmapped or incompatible hints explicitly.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/resolveEditor.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveHint",
+      "description": "Look up the explicit hint for a position: exact value path first, then its wildcard pattern.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/resolveHint.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "toKey",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/resolveHint.ts",
+        "line": 14,
+        "column": 9
+      }
+    },
+    {
       "name": "SurfaceInner",
       "description": "Forwards presentation props to the published Surface boundary.",
       "see": [],
@@ -96413,6 +97456,11 @@
         "fromPath": "src/capabilities/index.ts",
         "toPath": "src/capabilities/createZoraCapabilities.ts",
         "sourcePath": "src/capabilities/index.ts"
+      },
+      {
+        "fromPath": "src/constants/structureProjection.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/constants/structureProjection.ts"
       },
       {
         "fromPath": "src/types/accordion.ts",
@@ -100675,6 +101723,526 @@
         "sourcePath": "src/features/spectrum-analyzer/spectrumAnalyzerMeta.ts"
       },
       {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteralOption.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/resolveEditor.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/collectFragments.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/combineCollected.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/createTextFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/isEditable.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/projectEnum.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/projectObject.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/projectOrderedList.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/projectScalar.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/projectSet.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/projectUnion.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObject.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectObject.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObject.ts",
+        "toPath": "src/features/structure-projection/projectObjectFields.ts",
+        "sourcePath": "src/features/structure-projection/projectObject.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObject.ts",
+        "toPath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectObject.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/collectFragments.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/createTextFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/collectFragments.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/combineCollected.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createTextFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/isEditable.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createTextFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/resolveEditor.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/collectFragments.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/combineCollected.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/createTextFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectSet.ts",
+        "toPath": "src/features/structure-projection/utils/isEditable.ts",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectStructure.ts",
+        "toPath": "src/constants/structureProjection.ts",
+        "sourcePath": "src/features/structure-projection/projectStructure.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectStructure.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectStructure.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectStructure.ts",
+        "toPath": "src/features/structure-projection/projectNode.ts",
+        "sourcePath": "src/features/structure-projection/projectStructure.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/projectObjectFields.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/collectFragments.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/isEditable.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/public.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/public.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/public.ts",
+        "toPath": "src/features/structure-projection/projectStructure.ts",
+        "sourcePath": "src/features/structure-projection/public.ts"
+      },
+      {
         "fromPath": "src/features/surface/public.ts",
         "toPath": "src/types/surface.ts",
         "sourcePath": "src/features/surface/public.ts"
@@ -102018,6 +103586,226 @@
         "fromPath": "src/features/spatial-grid/application/sortSpatialGridItems.ts",
         "toPath": "src/types/spatial-grid.ts",
         "sourcePath": "src/features/spatial-grid/application/sortSpatialGridItems.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/collectFragments.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/collectFragments.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/combineCollected.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/combineCollected.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createActionButton.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/utils/createActionButton.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createContainerFragment.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createDraftPath.ts",
+        "toPath": "src/constants/structureProjection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createDraftPath.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createDraftPath.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createDraftPath.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "toPath": "src/features/structure-projection/utils/collectFragments.ts",
+        "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "toPath": "src/features/structure-projection/utils/createRemoveButton.ts",
+        "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createFieldNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/collectFragments.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/createDraftPath.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toPath": "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createMutationEvent.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createMutationEvent.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createNodeId.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createPathExpression.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createRemoveButton.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createRemoveButton.ts",
+        "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createRemoveButton.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createRemoveButton.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createRemoveButton.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createRemoveButton.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createStateValue.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createStateValue.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createTextFragment.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createTextFragment.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/dereferenceDescriptor.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/dereferenceDescriptor.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/isEditable.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/isEditable.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/isEditable.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/utils/isEditable.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/resolveEditor.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/resolveEditor.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/resolveHint.ts"
       },
       {
         "fromPath": "src/features/tabletop/utils/createPokerTrainingTableState.ts",
@@ -108369,6 +110157,864 @@
         "sourcePath": "src/features/registry/finalizeFeatureMetadata.ts"
       },
       {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "resolveEditor",
+        "callExpression": "resolveEditor",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectEnum.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectKeyedCollection",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "projectKeyedCollection",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toSymbol": "createEntryNode",
+        "callExpression": "createEntryNode",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toSymbol": "project",
+        "callExpression": "project",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "projectKeyedCollection",
+        "toSymbol": "createTextFragment",
+        "callExpression": "createTextFragment",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "projectKeyedCollection",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "projectKeyedCollection",
+        "toSymbol": "createKeyAddControls",
+        "callExpression": "createKeyAddControls",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "createInitialRegistryEntry",
+        "callExpression": "createInitialRegistryEntry",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "createEntry",
+        "toSymbol": "createInitialValue",
+        "callExpression": "createInitialValue",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "projectKeyedCollection",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "projectKeyedCollection",
+        "toSymbol": "combineCollected",
+        "callExpression": "combineCollected",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "projectKeyedCollection",
+        "toSymbol": "createContainerFragment",
+        "callExpression": "createContainerFragment",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "projectNode",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectNode",
+        "toSymbol": "projectKind",
+        "callExpression": "projectKind",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "dereferenceDescriptor",
+        "callExpression": "dereferenceDescriptor",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "projectScalar",
+        "callExpression": "projectScalar",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "projectEnum",
+        "callExpression": "projectEnum",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "projectObject",
+        "callExpression": "projectObject",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "projectOrderedList",
+        "callExpression": "projectOrderedList",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "projectSet",
+        "callExpression": "projectSet",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "projectKeyedCollection",
+        "callExpression": "projectKeyedCollection",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "projectUnion",
+        "callExpression": "projectUnion",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectObject",
+        "toSymbol": "projectObjectFields",
+        "callExpression": "projectObjectFields",
+        "sourcePath": "src/features/structure-projection/projectObject.ts"
+      },
+      {
+        "fromSymbol": "projectObject",
+        "toSymbol": "createContainerFragment",
+        "callExpression": "createContainerFragment",
+        "sourcePath": "src/features/structure-projection/projectObject.ts"
+      },
+      {
+        "fromSymbol": "projectObjectFields",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectObjectFields.ts",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectObjectFields.ts",
+        "toSymbol": "projectAbsentField",
+        "callExpression": "projectAbsentField",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectObjectFields.ts",
+        "toSymbol": "projectPresentField",
+        "callExpression": "projectPresentField",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectObjectFields",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectPresentField",
+        "toSymbol": "project",
+        "callExpression": "project",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectPresentField",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectPresentField",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectPresentField",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectPresentField",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectPresentField",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectPresentField",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectAbsentField",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectAbsentField",
+        "toSymbol": "createTextFragment",
+        "callExpression": "createTextFragment",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectAbsentField",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectAbsentField",
+        "toSymbol": "createInitialValue",
+        "callExpression": "createInitialValue",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectAbsentField",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectAbsentField",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectAbsentField",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectAbsentField",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectAbsentField",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectOrderedList",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectOrderedList.ts",
+        "toSymbol": "createEntryNode",
+        "callExpression": "createEntryNode",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectOrderedList.ts",
+        "toSymbol": "project",
+        "callExpression": "project",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectOrderedList.ts",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "projectOrderedList",
+        "toSymbol": "createTextFragment",
+        "callExpression": "createTextFragment",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "projectOrderedList",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "projectOrderedList",
+        "toSymbol": "createAppendControl",
+        "callExpression": "createAppendControl",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "projectOrderedList",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "projectOrderedList",
+        "toSymbol": "combineCollected",
+        "callExpression": "combineCollected",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "projectOrderedList",
+        "toSymbol": "createContainerFragment",
+        "callExpression": "createContainerFragment",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "createAppendControl",
+        "toSymbol": "createInitialValue",
+        "callExpression": "createInitialValue",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "createAppendControl",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "createAppendControl",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "createAppendControl",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "createAppendControl",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "createAppendControl",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "createAppendControl",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createTextFragment",
+        "callExpression": "createTextFragment",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "resolveEditor",
+        "callExpression": "resolveEditor",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createControl",
+        "callExpression": "createControl",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "read",
+        "callExpression": "control.read",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "withDatePickerText",
+        "callExpression": "withDatePickerText",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "createControl",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectSet",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "projectSet",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "projectSet",
+        "toSymbol": "dereferenceDescriptor",
+        "callExpression": "dereferenceDescriptor",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "projectSet",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "projectSet",
+        "toSymbol": "combineCollected",
+        "callExpression": "combineCollected",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "projectSet",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectSet.ts",
+        "toSymbol": "createEntryNode",
+        "callExpression": "createEntryNode",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectSet.ts",
+        "toSymbol": "createTextFragment",
+        "callExpression": "createTextFragment",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectSet.ts",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectSet.ts",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "projectSet",
+        "toSymbol": "createTextFragment",
+        "callExpression": "createTextFragment",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "projectSet",
+        "toSymbol": "createKeyAddControls",
+        "callExpression": "createKeyAddControls",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectSet.ts",
+        "toSymbol": "createMemberSwitch",
+        "callExpression": "createMemberSwitch",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "projectSet",
+        "toSymbol": "createContainerFragment",
+        "callExpression": "createContainerFragment",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "when",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "createMemberSwitch",
+        "toSymbol": "when",
+        "callExpression": "when",
+        "sourcePath": "src/features/structure-projection/projectSet.ts"
+      },
+      {
+        "fromSymbol": "projectStructure",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/structure-projection/projectStructure.ts"
+      },
+      {
+        "fromSymbol": "projectStructure",
+        "toSymbol": "projectNode",
+        "callExpression": "projectNode",
+        "sourcePath": "src/features/structure-projection/projectStructure.ts"
+      },
+      {
+        "fromSymbol": "projectUnion",
+        "toSymbol": "projectOpenUnion",
+        "callExpression": "projectOpenUnion",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectUnion",
+        "toSymbol": "projectDiscriminatedUnion",
+        "callExpression": "projectDiscriminatedUnion",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectUnion.ts",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectOpenUnion",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectOpenUnion",
+        "toSymbol": "project",
+        "callExpression": "project",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectDiscriminatedUnion",
+        "toSymbol": "resolveVariants",
+        "callExpression": "resolveVariants",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectDiscriminatedUnion",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectDiscriminatedUnion",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectDiscriminatedUnion",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectDiscriminatedUnion",
+        "toSymbol": "createVariantSelector",
+        "callExpression": "createVariantSelector",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectDiscriminatedUnion",
+        "toSymbol": "projectObjectFields",
+        "callExpression": "projectObjectFields",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectDiscriminatedUnion",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectDiscriminatedUnion",
+        "toSymbol": "createContainerFragment",
+        "callExpression": "createContainerFragment",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectUnion.ts",
+        "toSymbol": "createUnionVariantValue",
+        "callExpression": "createUnionVariantValue",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectUnion.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectUnion.ts",
+        "toSymbol": "resolveVariant",
+        "callExpression": "resolveVariant",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "resolveVariant",
+        "toSymbol": "dereferenceDescriptor",
+        "callExpression": "dereferenceDescriptor",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "resolveVariant",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "failure",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
         "fromSymbol": "src/features/time-picker/timePickerMeta.ts",
         "toSymbol": "createTemporalPickerMeta",
         "callExpression": "createTemporalPickerMeta",
@@ -110521,6 +113167,270 @@
         "toSymbol": "arraysEqual",
         "callExpression": "arraysEqual",
         "sourcePath": "src/features/selection/utils/resolveSelectionNextIds.ts"
+      },
+      {
+        "fromSymbol": "createActionButton",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/utils/createActionButton.ts"
+      },
+      {
+        "fromSymbol": "createContainerFragment",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
+      },
+      {
+        "fromSymbol": "createContainerFragment",
+        "toSymbol": "stack",
+        "callExpression": "stack",
+        "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
+      },
+      {
+        "fromSymbol": "createContainerFragment",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
+      },
+      {
+        "fromSymbol": "createEntryNode",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
+      },
+      {
+        "fromSymbol": "createEntryNode",
+        "toSymbol": "createRemoveButton",
+        "callExpression": "createRemoveButton",
+        "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
+      },
+      {
+        "fromSymbol": "createEntryNode",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
+      },
+      {
+        "fromSymbol": "createKeyAddControls",
+        "toSymbol": "dereferenceDescriptor",
+        "callExpression": "dereferenceDescriptor",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "warn",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createKeyAddControls",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createKeyAddControls",
+        "toSymbol": "createOpenKeyControls",
+        "callExpression": "createOpenKeyControls",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toSymbol": "createEntry",
+        "callExpression": "input.createEntry",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createKeyAddControls",
+        "toSymbol": "warn",
+        "callExpression": "warn",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createDraftPath",
+        "callExpression": "createDraftPath",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createEntry",
+        "callExpression": "input.createEntry",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "collectFragments",
+        "callExpression": "collectFragments",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createMutationEvent",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createMutationEvent.ts"
+      },
+      {
+        "fromSymbol": "createPathExpression",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createPathExpression.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createPathExpression.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createPathExpression.ts"
+      },
+      {
+        "fromSymbol": "createRemoveButton",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromSymbol": "createRemoveButton",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromSymbol": "createRemoveButton",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromSymbol": "createRemoveButton",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromSymbol": "createRemoveButton",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/utils/createRemoveButton.ts"
+      },
+      {
+        "fromSymbol": "createStateValue",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createStateValue.ts"
+      },
+      {
+        "fromSymbol": "dereferenceDescriptor",
+        "toSymbol": "resolveReference",
+        "callExpression": "resolveReference",
+        "sourcePath": "src/features/structure-projection/utils/dereferenceDescriptor.ts"
+      },
+      {
+        "fromSymbol": "dereferenceDescriptor",
+        "toSymbol": "dereferenceDescriptor",
+        "callExpression": "dereferenceDescriptor",
+        "sourcePath": "src/features/structure-projection/utils/dereferenceDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isEditable",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/utils/isEditable.ts"
+      },
+      {
+        "fromSymbol": "resolveHint",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/structure-projection/utils/resolveHint.ts"
+      },
+      {
+        "fromSymbol": "resolveHint",
+        "toSymbol": "toKey",
+        "callExpression": "toKey",
+        "sourcePath": "src/features/structure-projection/utils/resolveHint.ts"
       },
       {
         "fromSymbol": "createPokerTrainingTableState",
