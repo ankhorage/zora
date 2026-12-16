@@ -31,13 +31,13 @@ const RNVI_PLUGINS = [
   '@react-native-vector-icons/ionicons',
 ] as const;
 const EXPO_58_GRID_WORKSPACES_CONTRACT = {
-  expo: '58.1.3',
+  expo: '58.1.4',
   metroConfig: '0.88.2',
   typesReact: '~19.3.3',
 } as const;
 // Mirrors EXPO_PLATFORM from the published @ankhorage/expo-runtime@9.0.5 (Expo SDK 58).
 const EXPO_58_SCAFFOLD_CONTRACT = {
-  expo: '58.1.3',
+  expo: '58.1.4',
   expoAsset: '~58.0.21',
   expoAudio: '~58.0.12',
   expoConstants: '~58.0.16',
