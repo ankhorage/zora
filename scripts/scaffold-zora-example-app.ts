@@ -58,7 +58,7 @@ const EXPO_58_SCAFFOLD_VERSIONS = {
   reactNativeWorklets: '0.13.0',
   reactNativeWeb: '~0.21.4',
   reactNativeVectorIcons: '^13.1.4',
-  typesReact: '~19.3.3',
+  typesReact: '~19.3.4',
   typescript: '~6.0.3',
 } as const;
 

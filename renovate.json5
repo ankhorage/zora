@@ -65,7 +65,7 @@
       matchDatasources: ['npm'],
       matchFileNames: ['examples/grid-workspaces/package.json'],
       matchPackageNames: ['@types/react'],
-      allowedVersions: '~19.3.3',
+      allowedVersions: '~19.3.4',
     },
     {
       description: 'Keep Gesture Handler on the active Expo 58 runtime baseline.',
