@@ -25,7 +25,11 @@ console.log('diagnostics:', JSON.stringify(edit.diagnostics));
 
 // Resolve the control event exactly as Runtime does, then let Structure apply the mutation.
 const stateAdapter = createRuntimeMemoryStateAdapter({
-  initialState: { structureProjection: { example: { cpu: 'gpu' } } },
+  initialState: {
+    structureProjection: {
+      example: { 'rename-key': { '%5B%22cpu%22%5D': 'gpu' } },
+    },
+  },
 });
 const target = edit.bindings['example/cpu:rename']?.events?.press?.[0]?.target;
 const event = { type: 'button.press', sourceNodeId: 'example/cpu:rename', payload: {} };
