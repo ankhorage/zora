@@ -265,21 +265,21 @@ Run only the applicable validation established above:
 
 - `bun run build`
 - `bun run typecheck`
-- `bun run lint`
-- `bun run knip:check`
+- `bun run devtools:lint:check`
+- `bun run devtools:knip:check`
 - Relevant unit tests
 - Existing required CI checks when execution is required
 
 Create the required Changeset for release-impacting work.
 No release impact means no Changeset. Never create empty Changesets.
 
-After Changeset creation, run `bun run format` as the final regular
+After Changeset creation, run `bun run devtools:format:apply` as the final regular
 file-writing validation operation.
 
 Then run applicable read-only checks:
 
-- `bun run format:check`
-- `bun run changeset:status`
+- `bun run devtools:format:check`
+- `bun run devtools:changeset:status`
 
 Include the Changeset file in formatting.
 Repeat necessary final checks after subsequent file modifications.

@@ -4,8 +4,6 @@ export default createKnipConfig({
   entry: [
     'eslint.config.mjs',
     'scripts/scaffold-zora-example-app.ts',
-    'scripts/utils/createExpoNativeCommand.test.ts',
-    'scripts/utils/verifyExpoMetroBundle.test.ts',
     'examples/basic-app/App.tsx',
     'examples/carousel/main.tsx',
     'examples/carousel/serve.ts',
@@ -29,5 +27,6 @@ export default createKnipConfig({
     'test-fixtures/flow-canvas-native/App.tsx',
     'type-tests/**/*.ts',
   ],
+  ignoreBinaries: ['ankh'],
   ignoreFiles: ['examples/expo-showcase/**', 'examples/*/*/**', 'paradox.config.ts'],
 });

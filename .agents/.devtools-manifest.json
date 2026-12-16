@@ -23,16 +23,29 @@
         ".agents/skills/zora-designer/references/artifact.md": "sha256:0f43caa66063acaec6d1a02ce31cc7cd904eace1ed914c20d1533ec335d58856",
         ".agents/skills/zora-designer/references/audit.md": "sha256:c9247c62da4c0fb9c01f22fce770e78aea96a074cb775f4e9c6f2108fb06f1de",
         ".agents/skills/zora-designer/references/runtime-assets.md": "sha256:60d0b518faa49d6d43c14bd3492ad66db029df233c9c03025cb961e2d4a3dcf1",
-        ".agents/skills/zora-designer/references/screen-analysis.md": "sha256:96997bbe0409fcf3a8e7dee62dee534b8834762ca3de75a3ce13438ed7784786",
+        ".agents/skills/zora-designer/references/screen-analysis.md": "sha256:5ebac0d21dfab17a556f61789ff4710f7d435b8d4a23c445d3aed28323205cf3",
         ".agents/skills/zora-designer/references/screens.md": "sha256:5ef4d8bdaa0411ac2e3beb1b92fc222c0c0a9c6d8cb42a3f27f746fcb11003b9",
         ".agents/skills/zora-designer/references/workflow.md": "sha256:4a37b2dde2cbbd56001586b900e0f28f93286a6007ce9f2389b3161465d6ad13",
-        ".agents/skills/zora-designer/scripts/analyze-screen.ts": "sha256:445325f81aaeae71ff467b2dd23eec43688eef0fe666543b817fd12891e316b2",
+        ".agents/skills/zora-designer/scripts/analyze-screen.ts": "sha256:32023a27f6ff542e6e7f81b4ce08d693f9bc2c22d05a5f51e38a6539644d4729",
         ".agents/skills/zora-designer/scripts/asset-bundle.ts": "sha256:7ef5d6a14c04d0c32decdd693354a93b13c941eaf65579cb2e8a0edb0dc05a26",
         ".agents/skills/zora-designer/scripts/asset-files.ts": "sha256:3a7387a311656ca3ce61b3011d9b3c07f80b2b65fa21f20e5ab41b50c7b45a06",
         ".agents/skills/zora-designer/scripts/audit.ts": "sha256:1e3c826ba5ddbf43b73adab121f499c3b653711646308fa13a90fcbd597320cd",
+        ".agents/skills/zora-designer/scripts/constants/screenRecognition.ts": "sha256:bf91810befad742741f0baf9c0df744f7d112be19eb4dac0d3a48bdc35ad9926",
         ".agents/skills/zora-designer/scripts/generate-template-catalog.ts": "sha256:ed1e52aa622425c7677bbffcf12af6e93e78b856a7af973bd4a1dbacd40adaff",
         ".agents/skills/zora-designer/scripts/owner-api.ts": "sha256:32e35ff67a8107da930344edea6498596dba6c826b0829f4f1d5c57255824724",
+        ".agents/skills/zora-designer/scripts/recognition/analyzeScreenImageAsync.ts": "sha256:39695ba99d57b75f2cacf495934aea915af9e55b2a3ea5977a3b44b937d0d8ed",
+        ".agents/skills/zora-designer/scripts/recognition/assertScreenComponentMeta.ts": "sha256:71f8aefe0917045d4329d513752b8358a27973901477a8ff947eb46cdd12f5b1",
+        ".agents/skills/zora-designer/scripts/recognition/collectScreenVisualTexts.ts": "sha256:394ad0d25093de268274a70a2401b827f034f36469e9d5ceffaf395bd640f654",
+        ".agents/skills/zora-designer/scripts/recognition/consumeScreenVisualRepeatedProps.ts": "sha256:dbc490a485316bfb610b991af7b5fdbc92b7734c161742161d9f620955b7a5b6",
+        ".agents/skills/zora-designer/scripts/recognition/consumeScreenVisualTextProps.ts": "sha256:3cfb918f8d56d2c1b83d9ebb4c5d6317be2142d42a8aacdb3bf82e6053d1ab07",
+        ".agents/skills/zora-designer/scripts/recognition/createScreenOcr.ts": "sha256:89238def8adbe517f3ce89f8f7fda7bea80c1664e05740f9e98e73fd63772391",
+        ".agents/skills/zora-designer/scripts/recognition/groupRepeatedScreenVisualChildren.ts": "sha256:ce820506c8b200d107dfb983f2f05f65621e8cef8ea59a9837634635b7c740b9",
+        ".agents/skills/zora-designer/scripts/recognition/isScreenTextContentPropName.ts": "sha256:d7f8d23cb1a69fa04252edba4c020a7bc6b58d36db25bd599e7c768f85f855fa",
+        ".agents/skills/zora-designer/scripts/recognition/matchScreenComponentTree.ts": "sha256:133d679f2f2dadc9b7e932cabefb49a0e7fdf217b73e13d236be6536c92b205f",
+        ".agents/skills/zora-designer/scripts/recognition/scoreScreenComponentCandidates.ts": "sha256:1558f1fbefa28a31a6bf446cfe26b66f34dff9fd51fbc740034367ea5934ab31",
+        ".agents/skills/zora-designer/scripts/recognition/toScreenTextObservations.ts": "sha256:0a83c0f5fae78eec47a4f3153a26d7ed9c8a323d7defcdb17544b4e11de5a23b",
         ".agents/skills/zora-designer/scripts/scaffold-template.ts": "sha256:de33b1327e1d9ebfb74d9372e319d598499e25d4ed634be46e96db60346032d4",
+        ".agents/skills/zora-designer/scripts/types/screenRecognition.ts": "sha256:ba3bd04d70eaf17a4a1bb2a42681b187f054b9e1af7cfc6afe611bfc551974c5",
         ".agents/skills/zora-designer/scripts/utils/assertNonEmptyString.ts": "sha256:2fa25fe2c94d91ec6bd8b47ab17676e882a5f6efc428cdbe3f1a8d0e4be96197",
         ".agents/skills/zora-designer/scripts/utils/assertRecord.ts": "sha256:d5aba01d374c05c33660bc10845128e23079fb635b0c517547b4e383c1bf304d",
         ".agents/skills/zora-designer/scripts/utils/isRecord.ts": "sha256:ec2cb9fa1c584b4077756201af8b0e850e52782fb813c7efd3e1fe31be096d51",
@@ -42,5 +55,5 @@
       }
     }
   },
-  "sourceDevtoolsVersion": "2.20.1"
+  "sourceDevtoolsVersion": "3.4.4"
 }

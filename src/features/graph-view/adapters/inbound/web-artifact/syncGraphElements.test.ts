@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import cytoscape from 'cytoscape';
 
 import { syncGraphElements } from './syncGraphElements';

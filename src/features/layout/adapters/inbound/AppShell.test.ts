@@ -1,7 +1,6 @@
+import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-
-import { describe, expect, test } from 'bun:test';
 
 const implementationSource = readFileSync(join(import.meta.dir, 'AppShell.tsx'), 'utf8');
 const layoutTypesSource = readFileSync(

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+
 import cytoscape, { type LayoutOptions } from 'cytoscape';
 
 import { runDetachedGraphLayout } from './runDetachedGraphLayout';

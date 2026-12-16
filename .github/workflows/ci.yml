@@ -67,7 +67,15 @@ jobs:
           base_sha='${{ github.event.pull_request.base.sha }}'
           head_sha='${{ github.event.pull_request.head.sha }}'
           merge_base="$(git merge-base "$base_sha" "$head_sha")"
-          generated_files="$(git diff --name-only "$merge_base" "$head_sha" -- README.md paradox)"
+          generated_files="$(git diff --name-only "$merge_base" "$head_sha" -- paradox)"
+          if git cat-file -e "${base_sha}:README.md"; then
+            generated_files="$(printf '%s\n%s' "$generated_files" "$(git diff --name-only "$merge_base" "$head_sha" -- README.md)")"
+          else
+            readme_change="$(git diff --name-status --no-renames "$merge_base" "$head_sha" -- README.md)"
+            if [ -n "$readme_change" ] && [ "$readme_change" != "$(printf 'A\tREADME.md')" ]; then
+              generated_files="$(printf '%s\n%s' "$generated_files" "$readme_change")"
+            fi
+          fi
           if [ -n "$generated_files" ]; then
             echo 'Release-generated documentation must be changed by the release workflow, not a pull request:'
             echo "$generated_files"
@@ -132,35 +140,35 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
             bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.40 validate . --enforce-repository-metadata
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.16.3 validate . --enforce-repository-metadata
           fi
 
       - name: Run lint
         run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.lint ? 0 : 1)"; then
-            bun run lint
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:lint:check'] ? 0 : 1)"; then
+            bun run devtools:lint:check
           else
-            echo "No lint script found; skipping."
+            echo "No devtools:lint:check script found; skipping."
           fi
 
       - name: Run format check
         run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['format:check'] ? 0 : 1)"; then
-            bun run format:check
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:format:check'] ? 0 : 1)"; then
+            bun run devtools:format:check
           else
-            echo "No format:check script found; skipping."
+            echo "No devtools:format:check script found; skipping."
           fi
 
       - name: Run Knip
         run: |
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['knip:check'] ? 0 : 1)"; then
-            bun run knip:check
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:knip:check'] ? 0 : 1)"; then
+            bun run devtools:knip:check
           else
-            echo "No knip:check script found; skipping."
+            echo "No devtools:knip:check script found; skipping."
           fi
 
       - name: Check duplicate code
-        run: bunx fallow dupes --fail-on-issues
+        run: bun run devtools:fallow:check
 
       - name: Run unit tests
         if: steps.impact.outputs.unit != 'skip' && steps.impact.outputs.reuse_unit != 'true'
@@ -207,10 +215,10 @@ jobs:
               throw new Error("Empty Changesets are not supported. Remove " + empty.join(", ") + " for a no-release PR, or add release intent.");
             }
           '
-          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['changeset:status'] ? 0 : 1)"; then
-            bun run changeset:status
+          if node -e "const p=require('./package.json'); process.exit(p.scripts?.['devtools:changeset:status'] ? 0 : 1)"; then
+            bun run devtools:changeset:status
           else
-            echo "No changeset:status script found; skipping validation."
+            echo "No devtools:changeset:status script found; skipping validation."
           fi
 
       - name: Enforce Atlas cyclic-dependencies rule

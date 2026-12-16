@@ -233,7 +233,7 @@ jobs:
           if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/doctor' ? 0 : 1)"; then
             bun ./dist/cli/standalone.js validate . --enforce-repository-metadata
           else
-            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.15.40 validate . --enforce-repository-metadata
+            BUN_INSTALL_CACHE_DIR="${RUNNER_TEMP}/doctor-cache" bunx @ankhorage/doctor@0.16.3 validate . --enforce-repository-metadata
           fi
 
       - name: Determine immutable pre-publish release intent
@@ -350,7 +350,7 @@ jobs:
             exit 0
           fi
           before_version="$(node -p "require('./package.json').version")"
-          bun run version-packages
+          bun run devtools:changeset:version
           if node -e "const p=require('./package.json'); process.exit(p.ankh?.apm === undefined ? 1 : 0)"; then
             ./node_modules/.bin/ankhorage-apm-release sync .
           fi
@@ -877,7 +877,13 @@ jobs:
               exit 1
             fi
 
-            if ! bun run changeset -- publish; then
+            if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+              publish_command=(bun ./dist/cli/bin/changeset.js publish)
+            else
+              publish_command=(bun ./node_modules/.bin/ankh devtools changeset publish)
+            fi
+
+            if ! "${publish_command[@]}"; then
               if [ "$package_absent" = true ]; then
                 echo "::error title=npm scope publish access required::Initial publish of ${package_name}@${package_version} failed while the package is absent from npm. Verify that the configured npm publishing credential has Read and write (publish and stage) access to the @ankhorage scope or All Packages, then rerun Release. The already-versioned release commit on main is reusable; do not create another version bump. Bootstrap guidance: https://github.com/ankhorage/devtools/issues/225"
               fi

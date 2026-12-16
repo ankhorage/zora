@@ -1,6 +1,5 @@
-import { existsSync, readdirSync } from 'node:fs';
-
 import { describe, expect, test } from 'bun:test';
+import { existsSync, readdirSync } from 'node:fs';
 
 describe('src ownership', () => {
   test('keeps the required package-wide and feature owner directories at the package source root', () => {

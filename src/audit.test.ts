@@ -5,10 +5,9 @@
  * re-appear in the ZORA source, examples, or public exports.
  */
 
+import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-
-import { describe, expect, test } from 'bun:test';
 
 const ROOT = process.cwd();
 const SRC_ROOT = join(ROOT, 'src');

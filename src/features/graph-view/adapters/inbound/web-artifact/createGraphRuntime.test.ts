@@ -1,6 +1,7 @@
 import './createGraphRuntime';
 
 import { expect, test } from 'bun:test';
+
 import cytoscape from 'cytoscape';
 
 import type {

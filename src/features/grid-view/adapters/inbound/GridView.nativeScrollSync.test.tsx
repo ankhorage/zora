@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeEach, expect, jest, mock, test } from 'bun:test';
+
 import { Window } from 'happy-dom';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
