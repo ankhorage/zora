@@ -18,11 +18,12 @@ import { combineCollected } from './utils/combineCollected';
 import { createContainerFragment } from './utils/createContainerFragment';
 import { createEntryNode } from './utils/createEntryNode';
 import { createKeyAddControls } from './utils/createKeyAddControls';
+import { createKeyRenameControl } from './utils/createKeyRenameControl';
 import { createNodeId } from './utils/createNodeId';
 import { createTextFragment } from './utils/createTextFragment';
 import { isEditable } from './utils/isEditable';
 
-/*** Project a value-map or entity-registry entry by entry; keys are identity and are never renamed. */
+/*** Project keyed entries; value-map keys can rename while entity-registry identities stay immutable. */
 export function projectKeyedCollection(
   context: StructureProjectionContext,
   descriptor: StructureEntityRegistryDescriptor | StructureValueMapDescriptor,
@@ -47,6 +48,9 @@ export function projectKeyedCollection(
       entryPosition,
       project(context, descriptor.value, entry, entryPosition),
       isEditable(context, entryPosition),
+      descriptor.kind === 'value-map' && isEditable(context, entryPosition)
+        ? [createKeyRenameControl(context, entryPosition)]
+        : [],
     );
   });
   const empty =

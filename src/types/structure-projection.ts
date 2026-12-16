@@ -38,9 +38,12 @@ export type StructurePresentation = ValueMap<string, StructurePresentationHint>;
 export interface StructureProjectionLabels {
   readonly add: string;
   readonly empty: string;
+  readonly moveDown: string;
+  readonly moveUp: string;
   readonly newKey: string;
   readonly notSet: string;
   readonly remove: string;
+  readonly rename: string;
 }
 
 export type StructureProjectionDiagnosticCode =
@@ -65,7 +68,7 @@ export interface StructureProjectionInput {
   /** Current owner value; collections, optional fields and union variants project from it. */
   readonly value: StructureValue;
   readonly labels?: Partial<StructureProjectionLabels>;
-  /** Owner capability that authorizes and applies `set`/`unset` structure mutations; required for edit. */
+  /** Owner capability that authorizes and applies Structure mutations; required for edit. */
   readonly mutationCapability?: Capability['id'];
   readonly presentation?: StructurePresentation;
   readonly resolveReference?: StructureReferenceResolver;

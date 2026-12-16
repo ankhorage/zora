@@ -14,6 +14,7 @@ import { combineCollected } from './utils/combineCollected';
 import { createActionButton } from './utils/createActionButton';
 import { createContainerFragment } from './utils/createContainerFragment';
 import { createEntryNode } from './utils/createEntryNode';
+import { createListReorderButtons } from './utils/createListReorderButtons';
 import { createLiteral } from './utils/createLiteral';
 import { createMutationEvent } from './utils/createMutationEvent';
 import { createNodeId } from './utils/createNodeId';
@@ -21,7 +22,7 @@ import { createPathExpression } from './utils/createPathExpression';
 import { createTextFragment } from './utils/createTextFragment';
 import { isEditable } from './utils/isEditable';
 
-/*** Project an ordered list item by item; append sets the next index, remove unsets an index. */
+/*** Project an ordered list item by item, retaining positional order and duplicate values. */
 export function projectOrderedList(
   context: StructureProjectionContext,
   descriptor: StructureOrderedListDescriptor,
@@ -38,11 +39,13 @@ export function projectOrderedList(
       path: [...position.path, String(index)],
       pattern: [...position.pattern, '*'],
     };
+    const itemEditable = isEditable(context, itemPosition);
     return createEntryNode(
       context,
       itemPosition,
       project(context, descriptor.item, item, itemPosition),
-      isEditable(context, itemPosition),
+      itemEditable,
+      itemEditable ? createListReorderButtons(context, position, itemPosition, items, index) : [],
     );
   });
   const empty =

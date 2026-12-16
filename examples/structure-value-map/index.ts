@@ -1,4 +1,4 @@
-import { resolveBindingInputMapSync } from '@ankhorage/runtime/bindings';
+import { createRuntimeMemoryStateAdapter, resolveBindingInputMapSync } from '@ankhorage/runtime';
 import { applyMutation } from '@ankhorage/structure';
 import type { StructureDescriptor, StructureMutation, StructureValue } from '@ankhorage/structure';
 import { projectStructure } from '@ankhorage/zora/structure-projection';
@@ -24,17 +24,21 @@ console.log('bindings:', Object.keys(edit.bindings).join(', ') || '(none)');
 console.log('diagnostics:', JSON.stringify(edit.diagnostics));
 
 // Resolve the control event exactly as Runtime does, then let Structure apply the mutation.
-const target = edit.bindings['example/cpu:control']?.events?.changeText?.[0]?.target;
-const event = {
-  type: 'textInput.changeText',
-  sourceNodeId: 'example/cpu:control',
-  payload: { value: '4' },
-};
+const stateAdapter = createRuntimeMemoryStateAdapter({
+  initialState: {
+    structureProjection: {
+      example: { 'rename-key': { '%5B%22cpu%22%5D': 'gpu' } },
+    },
+  },
+});
+const target = edit.bindings['example/cpu:rename']?.events?.press?.[0]?.target;
+const event = { type: 'button.press', sourceNodeId: 'example/cpu:rename', payload: {} };
 const mutation = resolveBindingInputMapSync(target?.input, {
   event,
+  stateAdapter,
 }) as unknown as StructureMutation;
-console.log('mutation:', JSON.stringify(mutation));
-console.log('applied:', JSON.stringify(applyMutation(structure, value, mutation)));
+console.log('rename mutation:', JSON.stringify(mutation));
+console.log('renamed:', JSON.stringify(applyMutation(structure, value, mutation)));
 
 const read = projectStructure({ ...common, mode: 'read', value });
 console.log(

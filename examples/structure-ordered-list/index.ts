@@ -7,7 +7,7 @@ const structure = {
   kind: 'ordered-list',
   item: { kind: 'object', fields: { label: { value: { kind: 'scalar', type: 'string' } } } },
 } as const satisfies StructureDescriptor;
-const value: StructureValue = [{ label: 'one' }, { label: 'one' }];
+const value: StructureValue = [{ label: 'first' }, { label: 'same' }, { label: 'same' }];
 
 const common = {
   idPrefix: 'example',
@@ -22,14 +22,14 @@ console.log('node:', JSON.stringify(edit.node));
 console.log('bindings:', Object.keys(edit.bindings).join(', ') || '(none)');
 console.log('diagnostics:', JSON.stringify(edit.diagnostics));
 
-// Resolve the control event exactly as Runtime does, then let Structure apply the mutation.
-const target = edit.bindings['example:add']?.events?.press?.[0]?.target;
-const event = { type: 'button.press', sourceNodeId: 'example:add', payload: {} };
+// Resolve the canonical move event exactly as Runtime does, then let Structure validate and apply it.
+const target = edit.bindings['example/0:move-down']?.events?.press?.[0]?.target;
+const event = { type: 'button.press', sourceNodeId: 'example/0:move-down', payload: {} };
 const mutation = resolveBindingInputMapSync(target?.input, {
   event,
 }) as unknown as StructureMutation;
-console.log('mutation:', JSON.stringify(mutation));
-console.log('applied:', JSON.stringify(applyMutation(structure, value, mutation)));
+console.log('reorder mutation:', JSON.stringify(mutation));
+console.log('reordered:', JSON.stringify(applyMutation(structure, value, mutation)));
 
 const read = projectStructure({ ...common, mode: 'read', value });
 console.log(

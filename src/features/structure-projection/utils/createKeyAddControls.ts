@@ -10,10 +10,7 @@ import type {
 
 import { collectFragments } from './collectFragments';
 import { createActionButton } from './createActionButton';
-import { createBindingEntry } from './createBindingEntry';
-import { createDraftPath } from './createDraftPath';
-import { createEventValue } from './createEventValue';
-import { createFieldNode } from './createFieldNode';
+import { createKeyDraftControl } from './createKeyDraftControl';
 import { createLiteral } from './createLiteral';
 import { createMutationEvent } from './createMutationEvent';
 import { createNodeId } from './createNodeId';
@@ -80,8 +77,7 @@ function createOpenKeyControls(
   position: StructureProjectionPosition,
   input: KeyAddInput,
 ): StructureProjectionCollected {
-  const draftPath = createDraftPath(context, position);
-  const draft: BindingExpression = { kind: 'state', path: createLiteral(draftPath) };
+  const { draft, fragment: control } = createKeyDraftControl(context, position, 'new-key');
   const sample = input.createEntry('new');
   if (!sample.ok) {
     return {
@@ -97,34 +93,6 @@ function createOpenKeyControls(
     };
   }
 
-  const inputId = createNodeId(context, position.path, 'new-key');
-  const controlId = `${inputId}:control`;
-  const control = {
-    node: createFieldNode(inputId, { ...position, label: context.labels.newKey }, {}, false, {
-      id: controlId,
-      type: 'TextInput',
-      props: {},
-    }),
-    bindings: createBindingEntry(
-      controlId,
-      'TextInput',
-      { value: { value: draft } },
-      {
-        changeText: [
-          {
-            target: {
-              capability: 'state.set',
-              input: {
-                path: createLiteral(draftPath),
-                value: createEventValue('textInput.changeText', 'value'),
-              },
-            },
-          },
-        ],
-      },
-    ),
-    diagnostics: [],
-  };
   const keyed: BindingExpression = {
     kind: 'state',
     path: createPathExpression([...context.statePath, ...position.path, draft]),
