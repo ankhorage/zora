@@ -60,6 +60,11 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   timeline: ['Timeline'],
   uploader: ['Uploader'],
   video: ['Video'],
+  'audio-progress': ['AudioProgress'],
+  'level-meter': ['LevelMeter'],
+  spectrogram: ['Spectrogram'],
+  'spectrum-analyzer': ['SpectrumAnalyzer'],
+  waveform: ['Waveform'],
   map: ['Map'],
   'bottom-sheet': ['BottomSheet'],
   chess: ['ChessBoard', 'OpeningBook'],
@@ -151,6 +156,11 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'ContentRail',
   'MissingElement',
   'Video',
+  'AudioProgress',
+  'LevelMeter',
+  'Spectrogram',
+  'SpectrumAnalyzer',
+  'Waveform',
 ] as const;
 
 export const GAME_ALLOWED_CHILDREN = ['Game', 'GameField'] as const;

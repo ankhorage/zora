@@ -4,6 +4,7 @@ import { accordionMeta } from '../accordion/accordionMeta';
 import { activityIndicatorMeta } from '../activity-indicator/activityIndicatorMeta';
 import { appBarMeta } from '../app-bar/appBarMeta';
 import { appHeaderMeta } from '../app-header/appHeaderMeta';
+import { audioProgressMeta } from '../audio-progress/audioProgressMeta';
 import { audioMeta } from '../audio/audioMeta';
 import { authScreenMeta } from '../auth/authScreenMeta';
 import { forgotPasswordFormMeta } from '../auth/forgotPasswordFormMeta';
@@ -72,6 +73,7 @@ import { gridMeta } from '../layout/gridMeta';
 import { screenMeta } from '../layout/screenMeta';
 import { scrollViewMeta } from '../layout/scrollViewMeta';
 import { viewMeta } from '../layout/viewMeta';
+import { levelMeterMeta } from '../level-meter/levelMeterMeta';
 import { linkMeta } from '../link/linkMeta';
 import { flatListMeta } from '../list/flatListMeta';
 import { listItemMeta, listMeta, listSectionMeta } from '../list/meta';
@@ -104,6 +106,8 @@ import {
   skeletonTextMeta,
 } from '../skeleton/skeletonMeta';
 import { spatialGridMeta } from '../spatial-grid/meta';
+import { spectrogramMeta } from '../spectrogram/spectrogramMeta';
+import { spectrumAnalyzerMeta } from '../spectrum-analyzer/spectrumAnalyzerMeta';
 import { surfaceMeta } from '../surface/surfaceMeta';
 import {
   cardBackMeta,
@@ -129,6 +133,7 @@ import { textMeta } from '../typography/textMeta';
 import { uploaderMeta } from '../uploader/uploaderMeta';
 import { videoMeta } from '../video/videoMeta';
 import { viewTransitionMeta } from '../view-transition/viewTransitionMeta';
+import { waveformMeta } from '../waveform/waveformMeta';
 
 import { finalizeFeatureMetadata } from './finalizeFeatureMetadata';
 
@@ -216,6 +221,11 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Toolbar: toolbarMeta,
   Uploader: uploaderMeta,
   Video: videoMeta,
+  AudioProgress: audioProgressMeta,
+  LevelMeter: levelMeterMeta,
+  Spectrogram: spectrogramMeta,
+  SpectrumAnalyzer: spectrumAnalyzerMeta,
+  Waveform: waveformMeta,
   ViewTransition: viewTransitionMeta,
   BottomSheet: bottomSheetMeta,
   FlatList: flatListMeta,

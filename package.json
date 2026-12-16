@@ -646,6 +646,41 @@
       "import": "./dist/features/typography/public.js",
       "default": "./dist/features/typography/public.js"
     },
+    "./audio-progress": {
+      "react-native": "./src/features/audio-progress/public.ts",
+      "browser": "./src/features/audio-progress/public.ts",
+      "types": "./dist/features/audio-progress/public.d.ts",
+      "import": "./dist/features/audio-progress/public.js",
+      "default": "./dist/features/audio-progress/public.js"
+    },
+    "./level-meter": {
+      "react-native": "./src/features/level-meter/public.ts",
+      "browser": "./src/features/level-meter/public.ts",
+      "types": "./dist/features/level-meter/public.d.ts",
+      "import": "./dist/features/level-meter/public.js",
+      "default": "./dist/features/level-meter/public.js"
+    },
+    "./spectrogram": {
+      "react-native": "./src/features/spectrogram/public.ts",
+      "browser": "./src/features/spectrogram/public.ts",
+      "types": "./dist/features/spectrogram/public.d.ts",
+      "import": "./dist/features/spectrogram/public.js",
+      "default": "./dist/features/spectrogram/public.js"
+    },
+    "./spectrum-analyzer": {
+      "react-native": "./src/features/spectrum-analyzer/public.ts",
+      "browser": "./src/features/spectrum-analyzer/public.ts",
+      "types": "./dist/features/spectrum-analyzer/public.d.ts",
+      "import": "./dist/features/spectrum-analyzer/public.js",
+      "default": "./dist/features/spectrum-analyzer/public.js"
+    },
+    "./waveform": {
+      "react-native": "./src/features/waveform/public.ts",
+      "browser": "./src/features/waveform/public.ts",
+      "types": "./dist/features/waveform/public.d.ts",
+      "import": "./dist/features/waveform/public.js",
+      "default": "./dist/features/waveform/public.js"
+    },
     "./video": {
       "react-native": "./src/features/video/public.ts",
       "browser": "./src/features/video/public.ts",
@@ -727,6 +762,32 @@
   "ankh": {
     "category": "zora",
     "capabilities": [
+      {
+        "id": "audioProgress.seek",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Seek",
+        "description": "Emitted with the position in seconds requested by the user.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "time": {
+                "type": "number",
+                "title": "Time"
+              }
+            }
+          }
+        }
+      },
       {
         "id": "authScreen.modeChange",
         "owner": "@ankhorage/zora",
@@ -3331,6 +3392,62 @@
         }
       },
       {
+        "id": "waveform.rangeChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Range change",
+        "description": "Emitted with the normalized interval requested by the user.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "start": {
+                "type": "number",
+                "title": "Start"
+              },
+              "end": {
+                "type": "number",
+                "title": "End"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "waveform.seek",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Seek",
+        "description": "Emitted with the normalized position requested by the user.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "progress": {
+                "type": "number",
+                "title": "Progress"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "zora.theme.compile",
         "owner": "@ankhorage/zora",
         "access": [
@@ -4168,6 +4285,7 @@
     "@ankhorage/runtime": "^6.0.4",
     "@ankhorage/surface": "^13.0.0",
     "@ankhorage/utility": "^1.14.0",
+    "@ankhorage/visualizations": "^0.5.0",
     "expo-asset": "~57.0.21 || ~58.0.21",
     "expo-audio": "~57.0.5 || ~58.0.12",
     "expo-document-picker": "~57.0.3 || ~58.0.5",

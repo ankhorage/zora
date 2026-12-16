@@ -7,6 +7,7 @@ import { Accordion, AccordionItem } from '../accordion/public';
 import { ActivityIndicator } from '../activity-indicator/public';
 import { AppBar } from '../app-bar/public';
 import { AppHeader } from '../app-header/public';
+import { AudioProgress } from '../audio-progress/public';
 import { Audio } from '../audio/public';
 import {
   AuthScreen,
@@ -59,6 +60,7 @@ import { Icon } from '../icon/public';
 import { Image } from '../image/public';
 import { KeyboardAvoidingView } from '../keyboard-avoiding-view/public';
 import { AppShell, Divider, Grid, Screen, ScrollView, View } from '../layout/public';
+import { LevelMeter } from '../level-meter/public';
 import { Link } from '../link/public';
 import { FlatList, List, ListItem, ListSection, SectionList } from '../list/public';
 import { Map } from '../map/public';
@@ -82,6 +84,8 @@ import { SegmentedControl } from '../segmented-control/public';
 import { SelectableItem } from '../selection/public';
 import { Skeleton, SkeletonCard, SkeletonList, SkeletonText } from '../skeleton/public';
 import { SpatialGrid } from '../spatial-grid/public';
+import { Spectrogram } from '../spectrogram/public';
+import { SpectrumAnalyzer } from '../spectrum-analyzer/public';
 import { Surface } from '../surface/public';
 import {
   CardBack,
@@ -102,6 +106,7 @@ import { Heading, Text } from '../typography/public';
 import { Uploader } from '../uploader/public';
 import { Video } from '../video/public';
 import { ViewTransition } from '../view-transition/public';
+import { Waveform } from '../waveform/public';
 
 type ComponentPropsFor<K extends keyof typeof _ZORA_COMPONENT_REGISTRY> = React.ComponentProps<
   (typeof _ZORA_COMPONENT_REGISTRY)[K]
@@ -203,6 +208,11 @@ const _ZORA_COMPONENT_REGISTRY = {
   Toolbar,
   Uploader,
   Video,
+  AudioProgress,
+  LevelMeter,
+  Spectrogram,
+  SpectrumAnalyzer,
+  Waveform,
   ViewTransition,
   BottomSheet,
   FlatList,
