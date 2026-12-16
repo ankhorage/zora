@@ -33,7 +33,7 @@ const RNVI_PLUGINS = [
 const EXPO_58_GRID_WORKSPACES_CONTRACT = {
   expo: '58.1.3',
   metroConfig: '0.88.2',
-  typesReact: '~19.3.3',
+  typesReact: '~19.3.4',
 } as const;
 // Mirrors EXPO_PLATFORM from the published @ankhorage/expo-runtime@9.0.5 (Expo SDK 58).
 const EXPO_58_SCAFFOLD_CONTRACT = {
@@ -60,7 +60,7 @@ const EXPO_58_SCAFFOLD_CONTRACT = {
   reactNativeWeb: '~0.21.4',
   reactNativeWorklets: '0.13.0',
   typescript: '~6.0.3',
-  typesReact: '~19.3.3',
+  typesReact: '~19.3.4',
 } as const;
 // Native modules ZORA accepts at Expo 57 or 58; active examples pin the Expo 58 platform version.
 const EXPO_58_NATIVE_MODULES = {
