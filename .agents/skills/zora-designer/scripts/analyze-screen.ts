@@ -2,34 +2,25 @@
 
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { loadOwnerApis } from './owner-api.ts';
+import { analyzeScreenImageAsync } from './recognition/analyzeScreenImageAsync.ts';
+import { assertScreenComponentMeta } from './recognition/assertScreenComponentMeta.ts';
+import type {
+  ImageRecognitionApi,
+  ScreenComponentMeta,
+  ScreenOcrOptions,
+} from './types/screenRecognition.ts';
 import { assertNonEmptyString } from './utils/assertNonEmptyString.ts';
 import { assertRecord } from './utils/assertRecord.ts';
 import { isRecord } from './utils/isRecord.ts';
 import { runSkillCli } from './utils/runSkillCli.ts';
 
 const DEVTOOLS_PACKAGE_NAME = '@ankhorage/devtools';
-const UTILITY_PACKAGE_NAME = '@ankhorage/utility';
-const REQUIRED_IMAGE_ENGINES = ['sharp', '@techstark/opencv-js'] as const;
-
-interface ScreenOcr {
-  readonly recognizeAsync: (image: Uint8Array) => Promise<readonly unknown[]>;
-  readonly terminateAsync?: () => Promise<void>;
-}
-
-interface UtilityImageApi {
-  readonly analyzeScreenImageAsync: (
-    image: string,
-    options: Readonly<Record<string, unknown>>,
-  ) => Promise<unknown>;
-  readonly createTesseractScreenOcrAsync: (options: {
-    readonly langPath: string;
-    readonly language?: string;
-  }) => Promise<ScreenOcr>;
-}
+const IMAGE_PACKAGE_NAME = '@ankhorage/image';
+const IMAGE_OCR_SPECIFIER = `${IMAGE_PACKAGE_NAME}/ocr`;
 
 interface AnalyzeScreenInput {
   readonly image: string;
@@ -40,86 +31,92 @@ interface AnalyzeScreenInput {
     readonly title?: string;
   };
   readonly minConfidence?: number;
-  readonly ocr?: {
-    readonly langPath: string;
-    readonly language?: string;
-  };
+  readonly ocr?: ScreenOcrOptions;
 }
 
 interface ScreenAnalysisRuntime {
-  readonly api: UtilityImageApi;
-  readonly utilityVersion: string;
+  readonly api: ImageRecognitionApi;
+  readonly imageVersion: string;
 }
 
-/*** Analyze one supplied UI screen with current owner metadata and the released Utility image pipeline. */
+/*** Analyze one supplied UI screen with current owner metadata and released Image recognition primitives. */
 export async function analyzeScreenAsync(
   input: unknown,
   targetDirectory = process.cwd(),
 ): Promise<Record<string, unknown>> {
-  const parsedInput = readAnalyzeScreenInput(input);
+  const parsedInput = readAnalyzeScreenInput(input, targetDirectory);
   const owners = await loadOwnerApis(targetDirectory);
   const components = readComponentCatalog(owners.zoraMetadata.ZORA_COMPONENT_META);
   const unresolvedComponentName = resolveUnresolvedComponentName(components);
   const runtime = await loadScreenAnalysisRuntime(targetDirectory);
-  const ocr = await createOptionalOcr(runtime.api, parsedInput.ocr);
-
-  try {
-    const analysis = await runtime.api.analyzeScreenImageAsync(
-      resolve(targetDirectory, parsedInput.image),
-      {
-        components,
-        screen: parsedInput.screen,
-        ...(unresolvedComponentName ? { unresolvedComponentName } : {}),
-        ...(parsedInput.minConfidence === undefined
-          ? {}
-          : { minConfidence: parsedInput.minConfidence }),
-        ...(ocr ? { ocr } : {}),
-      },
-    );
-    assertRecord(analysis, 'Utility screen analysis result');
-    return {
-      componentCount: components.length,
-      componentNames: components.map((component) => String(component.name)).sort(),
-      owners: { ...owners.versions, utility: runtime.utilityVersion },
-      ...(unresolvedComponentName ? { unresolvedComponentName } : {}),
-      ...analysis,
-    };
-  } finally {
-    await ocr?.terminateAsync?.();
-  }
+  const imagePath = resolve(targetDirectory, parsedInput.image);
+  const analysis = await analyzeScreenImageAsync(runtime.api, imagePath, {
+    components,
+    screen: parsedInput.screen,
+    ...(unresolvedComponentName ? { unresolvedComponentName } : {}),
+    ...(parsedInput.minConfidence === undefined
+      ? {}
+      : { minConfidence: parsedInput.minConfidence }),
+    ...(parsedInput.ocr ? { ocr: parsedInput.ocr } : {}),
+  });
+  return {
+    componentCount: components.length,
+    componentNames: components.map((component) => component.name).sort(),
+    owners: { ...owners.versions, image: runtime.imageVersion },
+    ...(unresolvedComponentName ? { unresolvedComponentName } : {}),
+    ...analysis,
+  };
 }
 
-/*** Load Utility image analysis through the installed Devtools dependency boundary. */
+/*** Load Image recognition through the installed Devtools dependency boundary. */
 async function loadScreenAnalysisRuntime(targetDirectory: string): Promise<ScreenAnalysisRuntime> {
   const devtoolsManifestPath = await resolveDevtoolsManifestPath(targetDirectory);
   const devtoolsRequire = createRequire(devtoolsManifestPath);
-  let utilityManifestPath: string;
+  const recognition = await importImageModuleAsync(devtoolsRequire, IMAGE_PACKAGE_NAME);
+  const ocr = await importImageModuleAsync(devtoolsRequire, IMAGE_OCR_SPECIFIER);
+  assertRecord(recognition.module, IMAGE_PACKAGE_NAME);
+  assertRecord(ocr.module, IMAGE_OCR_SPECIFIER);
+  const api = { ...recognition.module, recognizeTextAsync: ocr.module.recognizeTextAsync };
+  assertImageRecognitionApi(api);
+  return { api, imageVersion: await readPackageVersionAsync(recognition.path) };
+}
+
+/*** Import one public Image entrypoint through the Devtools dependency boundary. */
+async function importImageModuleAsync(
+  devtoolsRequire: ReturnType<typeof createRequire>,
+  specifier: string,
+): Promise<{ readonly module: unknown; readonly path: string }> {
   try {
-    utilityManifestPath = devtoolsRequire.resolve(`${UTILITY_PACKAGE_NAME}/package.json`);
+    const path = devtoolsRequire.resolve(specifier);
+    return { module: await import(pathToFileURL(path).href), path };
   } catch (error) {
     throw new Error(
-      'zora-designer screen analysis requires @ankhorage/utility 0.5.x through the installed @ankhorage/devtools dependency. Update Devtools through the normal release/Renovate workflow and retry.',
+      `zora-designer screen analysis requires ${specifier} through the installed @ankhorage/devtools dependency. Update Devtools through the normal release/Renovate workflow and retry.`,
       { cause: error },
     );
   }
+}
 
-  assertRequiredImageEngines(devtoolsRequire);
-  const utilityManifest: unknown = JSON.parse(await readFile(utilityManifestPath, 'utf8'));
-  assertRecord(utilityManifest, '@ankhorage/utility package manifest');
-  assertNonEmptyString(utilityManifest.version, '@ankhorage/utility version');
+/*** Read the version of the installed Image package that owns a resolved entry file. */
+async function readPackageVersionAsync(entryPath: string): Promise<string> {
+  const manifest = await findImageManifestAsync(dirname(entryPath));
+  assertNonEmptyString(manifest.version, '@ankhorage/image version');
+  return manifest.version;
+}
 
-  let modulePath: string;
+/*** Walk upward to the Image package manifest, because its exports hide `package.json`. */
+async function findImageManifestAsync(directory: string): Promise<Record<string, unknown>> {
   try {
-    modulePath = devtoolsRequire.resolve(`${UTILITY_PACKAGE_NAME}/image`);
-  } catch (error) {
-    throw new Error(
-      'Installed @ankhorage/utility does not expose the required public /image subpath. Update @ankhorage/devtools so it selects Utility 0.5.x or newer and retry.',
-      { cause: error },
-    );
+    const manifest: unknown = JSON.parse(await readFile(join(directory, 'package.json'), 'utf8'));
+    if (isRecord(manifest) && manifest.name === IMAGE_PACKAGE_NAME) return manifest;
+  } catch {
+    // Keep walking: directories without a readable manifest are not the package root.
   }
-  const module: unknown = await import(pathToFileURL(modulePath).href);
-  assertUtilityImageApi(module);
-  return { api: module, utilityVersion: utilityManifest.version };
+  const parent = dirname(directory);
+  if (parent === directory) {
+    throw new Error(`Cannot locate the ${IMAGE_PACKAGE_NAME} package manifest.`);
+  }
+  return findImageManifestAsync(parent);
 }
 
 /*** Resolve the installed Devtools package manifest used as the dependency-resolution anchor. */
@@ -150,71 +147,27 @@ async function resolveDevtoolsManifestPath(targetDirectory: string): Promise<str
   }
 }
 
-/*** Require the local deterministic engines used by Utility without making them global Devtools runtime dependencies. */
-function assertRequiredImageEngines(devtoolsRequire: ReturnType<typeof createRequire>): void {
-  const missing = REQUIRED_IMAGE_ENGINES.filter((packageName) => {
-    try {
-      devtoolsRequire.resolve(packageName);
-      return false;
-    } catch {
-      return true;
-    }
-  });
-  if (missing.length > 0) {
-    throw new Error(
-      `zora-designer screen analysis requires local image engines ${missing.join(', ')}. Install the screen-analysis engines in the target repository with "bun add -D sharp @techstark/opencv-js" and retry.`,
-    );
-  }
-}
-
-/*** Create supplementary local OCR while converting setup failures into evidence rather than geometry blockers. */
-async function createOptionalOcr(
-  api: UtilityImageApi,
-  options: AnalyzeScreenInput['ocr'],
-): Promise<ScreenOcr | undefined> {
-  if (!options) return undefined;
-  try {
-    return await api.createTesseractScreenOcrAsync(options);
-  } catch (error) {
-    const rejection = error instanceof Error ? error : new Error(String(error));
-    return { recognizeAsync: () => Promise.reject(rejection) };
-  }
-}
-
-/*** Preserve the full composed owner metadata while validating the fields required by the Utility matcher. */
-function readComponentCatalog(value: unknown): Record<string, unknown>[] {
+/*** Preserve the full composed owner metadata while validating the fields required by the matcher. */
+function readComponentCatalog(value: unknown): ScreenComponentMeta[] {
   assertRecord(value, 'Composed ZORA component metadata');
   return Object.values(value)
     .filter((component) => component !== undefined)
     .map((component, index) => {
-      assertRecord(component, `ZORA component metadata[${index}]`);
-      assertNonEmptyString(component.name, `ZORA component metadata[${index}].name`);
-      assertComponentCategory(component.category, `ZORA component metadata[${index}].category`);
-      if (typeof component.directManifestNode !== 'boolean') {
-        throw new Error(`ZORA component metadata[${index}].directManifestNode must be a boolean.`);
-      }
-      assertStringArray(
-        component.allowedChildren,
-        `ZORA component metadata[${index}].allowedChildren`,
-      );
-      assertRecord(component.props, `ZORA component metadata[${index}].props`);
+      assertScreenComponentMeta(component, `ZORA component metadata[${index}]`);
       return component;
     });
 }
 
 /*** Resolve the owner-declared unresolved manifest component without hard-coding a ZORA component name. */
 function resolveUnresolvedComponentName(
-  components: readonly Record<string, unknown>[],
+  components: readonly ScreenComponentMeta[],
 ): string | undefined {
-  const unresolved = components.find((component) => {
-    const policy = component.manifestPolicy;
-    return isRecord(policy) && policy.kind === 'unresolved-element';
-  });
-  return typeof unresolved?.name === 'string' ? unresolved.name : undefined;
+  return components.find((component) => component.manifestPolicy?.kind === 'unresolved-element')
+    ?.name;
 }
 
 /*** Parse and validate portable JSON input for one recognition operation. */
-function readAnalyzeScreenInput(value: unknown): AnalyzeScreenInput {
+function readAnalyzeScreenInput(value: unknown, targetDirectory: string): AnalyzeScreenInput {
   assertRecord(value, 'Screen analysis input');
   assertNonEmptyString(value.image, 'image');
   assertRecord(value.screen, 'screen');
@@ -223,7 +176,7 @@ function readAnalyzeScreenInput(value: unknown): AnalyzeScreenInput {
   assertOptionalString(value.screen.title, 'screen.title');
   assertOptionalString(value.screen.description, 'screen.description');
   const minConfidence = readMinConfidence(value.minConfidence);
-  const ocr = readOcrOptions(value.ocr);
+  const ocr = readOcrOptions(value.ocr, targetDirectory);
 
   return {
     image: value.image,
@@ -238,7 +191,7 @@ function readAnalyzeScreenInput(value: unknown): AnalyzeScreenInput {
   };
 }
 
-/*** Read one optional confidence threshold constrained to the Utility matcher interval. */
+/*** Read one optional confidence threshold constrained to the matcher interval. */
 function readMinConfidence(value: unknown): number | undefined {
   if (value === undefined) return undefined;
   if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 1) {
@@ -247,41 +200,34 @@ function readMinConfidence(value: unknown): number | undefined {
   return value;
 }
 
-/*** Read optional local OCR configuration without making OCR a geometry prerequisite. */
-function readOcrOptions(value: unknown): AnalyzeScreenInput['ocr'] {
+/*** Read optional local OCR configuration; enabling OCR requires offline trained data via `langPath`. */
+function readOcrOptions(value: unknown, targetDirectory: string): AnalyzeScreenInput['ocr'] {
   if (value === undefined) return undefined;
   assertRecord(value, 'ocr');
-  assertNonEmptyString(value.langPath, 'ocr.langPath');
   assertOptionalString(value.language, 'ocr.language');
+  assertNonEmptyString(value.langPath, 'ocr.langPath');
   return {
-    langPath: value.langPath,
-    ...(value.language === undefined ? {} : { language: value.language }),
+    langPath: resolve(targetDirectory, value.langPath),
+    ...(value.language === undefined ? {} : { lang: value.language }),
   };
 }
 
-/*** Narrow the released Utility image subpath to the two capabilities used by the skill. */
-function assertUtilityImageApi(value: unknown): asserts value is UtilityImageApi {
-  assertRecord(value, '@ankhorage/utility/image');
-  if (typeof value.analyzeScreenImageAsync !== 'function') {
-    throw new Error('@ankhorage/utility/image must export analyzeScreenImageAsync.');
-  }
-  if (typeof value.createTesseractScreenOcrAsync !== 'function') {
-    throw new Error('@ankhorage/utility/image must export createTesseractScreenOcrAsync.');
-  }
-}
-
-/*** Require one current ZORA component category. */
-function assertComponentCategory(value: unknown, label: string): void {
-  if (!['component', 'foundation', 'layout', 'pattern'].includes(String(value))) {
-    throw new Error(`${label} must be a current ZORA component category.`);
-  }
-}
-
-/*** Require an array containing only strings. */
-function assertStringArray(value: unknown, label: string): asserts value is string[] {
-  if (!Array.isArray(value) || value.some((entry) => typeof entry !== 'string')) {
-    throw new Error(`${label} must be a string array.`);
-  }
+/*** Narrow the released Image root export to the recognition primitives used by the skill. */
+function assertImageRecognitionApi(value: unknown): asserts value is ImageRecognitionApi {
+  assertRecord(value, IMAGE_PACKAGE_NAME);
+  const required = {
+    attachOcrObservations: value.attachOcrObservations,
+    createVisualGraph: value.createVisualGraph,
+    detectContourRegionsAsync: value.detectContourRegionsAsync,
+    normalizeImageRgbaAsync: value.normalizeImageRgbaAsync,
+    recognizeTextAsync: value.recognizeTextAsync,
+    recoverRegionOcrObservationsAsync: value.recoverRegionOcrObservationsAsync,
+  };
+  Object.entries(required).forEach(([name, primitive]) => {
+    if (typeof primitive !== 'function') {
+      throw new Error(`${IMAGE_PACKAGE_NAME} must export ${name}.`);
+    }
+  });
 }
 
 /*** Require an optional non-empty string when present. */

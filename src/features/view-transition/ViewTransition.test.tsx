@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, mock, test } from 'bun:test';
+
 import { Window } from 'happy-dom';
 import * as RealReact from 'react';
 import { act } from 'react';

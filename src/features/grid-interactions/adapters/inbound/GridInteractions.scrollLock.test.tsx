@@ -3,6 +3,7 @@
 // process-wide in Bun, so this file relies on the repository's `bun test --isolate` script;
 // DOM globals are restored in afterAll.
 import { afterAll, expect, mock, test } from 'bun:test';
+
 import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';

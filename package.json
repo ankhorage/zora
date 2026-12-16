@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/zora",
-  "version": "32.7.1",
+  "version": "32.8.0",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "keywords": [
     "ankhorage",
@@ -4254,16 +4254,18 @@
   "scripts": {
     "benchmark:flow-canvas": "bun scripts/benchmark-flow-canvas.ts",
     "build": "rm -rf dist web-dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun scripts/build-capabilities.ts && bun scripts/build-web-components.ts && bun scripts/normalize-node-esm-imports.ts",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
     "examples:validate": "bun scripts/validate-example-projects.ts",
     "expo:candidate": "bun scripts/validate-expo-candidate.ts",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "prepack": "bun run build",
     "test": "bun run build && bun test src examples/grid-workspaces/time examples/grid-workspaces/plugins --isolate",
     "test:checkbox:chromium": "bun scripts/test-packed-checkbox-chromium.ts",
@@ -4276,8 +4278,7 @@
     "test:packed-next-web-consumer": "bun scripts/verify-packed-next-web-consumer.ts",
     "test:packed-theme-consumer": "bun scripts/verify-packed-theme-consumer.ts",
     "test:packed-web-consumer": "bun scripts/verify-packed-web-consumer.ts",
-    "typecheck": "bun x tsc -p tsconfig.native.json && bun x tsc -p tsconfig.web.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json",
-    "version-packages": "ankhorage-changeset version"
+    "typecheck": "bun x tsc -p tsconfig.native.json && bun x tsc -p tsconfig.web.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json"
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
@@ -4320,7 +4321,7 @@
     "react-native-worklets": "0.10.1 || 0.13.0 || 0.14"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.20.1",
+    "@ankhorage/devtools": "^3.4.4",
     "@ankhorage/paradox": "^0.7.8",
     "@react-native-vector-icons/fontawesome": "^14.0.0",
     "@react-native-vector-icons/fontawesome5": "^14.0.0",

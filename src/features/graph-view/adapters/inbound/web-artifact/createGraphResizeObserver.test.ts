@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import type { Core } from 'cytoscape';
 
 import { createGraphResizeObserver } from './createGraphResizeObserver';

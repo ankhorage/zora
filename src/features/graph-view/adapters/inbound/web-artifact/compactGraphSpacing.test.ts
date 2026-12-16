@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import cytoscape, { type Core, type CytoscapeOptions, type NodeSingular } from 'cytoscape';
 
 import { compactGraphSpacing } from './compactGraphSpacing';

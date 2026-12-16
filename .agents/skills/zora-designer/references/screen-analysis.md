@@ -17,15 +17,17 @@ bun .agents/skills/zora-designer/scripts/analyze-screen.ts screen-analysis-input
 ```
 
 The analyzer uses the current canonical core ZORA metadata from released `@ankhorage/zora` and
-delegates image processing to released `@ankhorage/utility/image`:
+consumes the generic recognition primitives of released `@ankhorage/image`. Image owns image
+normalization, deterministic contour consolidation, the visual graph, OCR evidence and regional OCR
+recovery; the skill owns the ZORA component matching and `ScreenSpec` mapping:
 
 ```text
 supplied image
-  -> Sharp normalization
-  -> OpenCV geometry and visual graph
-  -> optional local Tesseract OCR
-  -> owner-metadata component matching
-  -> global tree validation
+  -> Image: Sharp normalization
+  -> Image: OpenCV contour consolidation and visual graph
+  -> Image: optional local Tesseract OCR evidence and regional OCR recovery
+  -> skill: owner-metadata component matching
+  -> skill: global tree validation
   -> Contracts ScreenSpec
 ```
 
@@ -48,16 +50,20 @@ target repository root.
 }
 ```
 
-OCR is supplementary. Enable it only when local trained data is available and text evidence helps
-distinguish visually similar components:
+OCR is supplementary. Enable it only when text evidence helps distinguish visually similar
+components. When `ocr` is given, `langPath` is required: it points to a local directory of trained
+data (resolved against the target repository), and no trained data is ever fetched remotely.
+`language` optionally selects the Tesseract language.
+The whole screen is read with automatic page segmentation and regional crops with single-line
+segmentation, both from the normalized screen bytes that also define the geometry:
 
 ```json
 {
   "image": "design/screens/home.png",
   "screen": { "id": "home", "name": "Home" },
   "ocr": {
-    "langPath": "./tessdata",
-    "language": "eng"
+    "language": "eng",
+    "langPath": "design/tessdata"
   }
 }
 ```
@@ -67,13 +73,9 @@ diagnostic instead of replacing the visual graph.
 
 ## Local engine boundary
 
-`@ankhorage/utility` owns the image implementation. The target authoring repository supplies the
-optional native/WASM engines required by the recognition path. If they are absent, install them as
-development tooling:
-
-```text
-bun add -D sharp @techstark/opencv-js
-```
+`@ankhorage/image` owns the generic recognition implementation and declares its Sharp, OpenCV and
+Tesseract engines. The skill resolves Image through the installed `@ankhorage/devtools` dependency,
+so the target repository adds no separate image or engine dependency.
 
 Do not add a copied matcher, OpenCV wrapper, fallback parser, remote vision service, or alternate
 component catalogue to the skill.
@@ -87,7 +89,7 @@ The analyzer returns:
 - aggregate confidence;
 - ranked component candidates by region;
 - unresolved diagnostics;
-- the exact core component names and owner version provenance used for the pass.
+- the exact core component names and owner version provenance, including `@ankhorage/image`, used for the pass.
 
 Use the generated `ScreenSpec` as the structural baseline. Do not discard a high-confidence exact
 metadata match merely because another component looks visually similar.
