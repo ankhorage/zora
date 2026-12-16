@@ -1,7 +1,7 @@
+import { expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join, parse } from 'node:path';
 
-import { expect, test } from 'bun:test';
 import * as ts from 'typescript';
 
 const featureRoots = ['src/features/chess', 'src/features/tabletop'] as const;
