@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.6.2
+
+### Patch Changes
+
+- d39cbbe: Update dependencies: `@ankhorage/contracts`.
+
 ## 32.6.1
 
 ### Patch Changes
