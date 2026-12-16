@@ -37,7 +37,7 @@ type AppCategory = (typeof APP_CATEGORIES)[number];
 // adding Expo Runtime (and its required Expo peers) to portable ZORA tooling.
 const EXPO_58_SCAFFOLD_VERSIONS = {
   navigator: '^3.9.12',
-  expo: '58.1.3',
+  expo: '58.1.4',
   expoAsset: '~58.0.21',
   expoAudio: '~58.0.12',
   expoConstants: '~58.0.16',
