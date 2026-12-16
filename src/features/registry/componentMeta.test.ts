@@ -269,7 +269,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
     const expectedLeafNodes = new Set([
       'ActivityIndicator',
       'Map',
-      'Audio',
+      ...['Audio', 'AudioProgress', 'LevelMeter', 'Spectrogram', 'SpectrumAnalyzer', 'Waveform'],
       'AuthScreen',
       'ForgotPasswordForm',
       'OAuthProviderButton',

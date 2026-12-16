@@ -1,5 +1,37 @@
 # Changelog
 
+## 32.7.1
+
+### Patch Changes
+
+- 12aae4f: Update dependencies: `@ankhorage/contracts`.
+
+## 32.7.0
+
+### Minor Changes
+
+- 0c31a80: Add themed Waveform, AudioProgress, LevelMeter, SpectrumAnalyzer and Spectrogram components with individual entrypoints, serializable manifest metadata and normalized seek and range events, delegating rendering to the published `@ankhorage/visualizations` package.
+
+## 32.6.3
+
+### Patch Changes
+
+- 8d04039: Update dependencies: `@ankhorage/runtime`.
+- 08f2fcb: Update dependencies: `@ankhorage/runtime`.
+
+## 32.6.2
+
+### Patch Changes
+
+- d39cbbe: Update dependencies: `@ankhorage/contracts`.
+
+## 32.6.1
+
+### Patch Changes
+
+- bde6ce8: Update dependencies: `@ankhorage/surface`.
+- e708f21: Update dependencies: `@ankhorage/navigator`, `@ankhorage/surface`.
+
 ## 32.6.0
 
 ### Minor Changes
