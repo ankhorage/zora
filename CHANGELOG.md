@@ -1,5 +1,12 @@
 # Changelog
 
+## 32.6.1
+
+### Patch Changes
+
+- bde6ce8: Update dependencies: `@ankhorage/surface`.
+- e708f21: Update dependencies: `@ankhorage/navigator`, `@ankhorage/surface`.
+
 ## 32.6.0
 
 ### Minor Changes

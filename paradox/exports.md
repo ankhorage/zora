@@ -1315,8 +1315,8 @@ Source: `src/types/card.ts:9:1`
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
 | actions | property | `React.ReactNode` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
@@ -1335,7 +1335,7 @@ Source: `src/types/card.ts:9:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -1658,8 +1658,8 @@ Source: `src/types/checkbox.ts:7:1`
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -1682,7 +1682,7 @@ Source: `src/types/checkbox.ts:7:1`
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | invalid | property | `boolean \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -2901,8 +2901,8 @@ Source: `src/types/layout.ts:17:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -2918,7 +2918,7 @@ Source: `src/types/layout.ts:17:1`
 | gap | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -4206,8 +4206,8 @@ Source: `src/types/layout.ts:19:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -4226,7 +4226,7 @@ Source: `src/types/layout.ts:19:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -6401,8 +6401,8 @@ Source: `src/types/radio.ts:8:1`
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -6425,7 +6425,7 @@ Source: `src/types/radio.ts:8:1`
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | invalid | property | `boolean \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -7160,8 +7160,8 @@ Source: `src/types/layout.ts:15:1`
 | accessibilityValue | property | `Readonly<{ min?: number \| undefined; max?: number \| undefined; now?: number \| undefined; text?: string \| undefined; }> \| undefined` | no |  |
 | accessibilityViewIsModal | property | `boolean \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | alwaysBounceHorizontal | property | `boolean \| undefined` | no |  |
 | alwaysBounceVertical | property | `boolean \| undefined` | no |  |
 | aria-busy | property | `boolean \| undefined` | no |  |
@@ -7222,7 +7222,7 @@ Source: `src/types/layout.ts:15:1`
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | invertStickyHeaders | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | keyboardDismissMode | property | `"none" \| "interactive" \| "on-drag" \| undefined` | no |  |
 | keyboardShouldPersistTaps | property | `"never" \| "always" \| "handled" \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
@@ -8049,8 +8049,8 @@ Source: `src/types/surface.ts:6:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
@@ -8064,7 +8064,7 @@ Source: `src/types/surface.ts:6:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -8131,8 +8131,8 @@ Source: `src/types/switch.ts:5:1`
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | accessibilityLabelledBy | property | `string \| string[] \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -8155,7 +8155,7 @@ Source: `src/types/switch.ts:5:1`
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | invalid | property | `boolean \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -8395,8 +8395,8 @@ Source: `src/types/tabs.ts:19:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -8412,7 +8412,7 @@ Source: `src/types/tabs.ts:19:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -8486,8 +8486,8 @@ Source: `src/types/tabs.ts:10:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
@@ -8504,7 +8504,7 @@ Source: `src/types/tabs.ts:10:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
@@ -9988,8 +9988,8 @@ Source: `src/types/layout.ts:14:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | accessibilityState | property | `import("react-native").AccessibilityState \| undefined` | no |  |
 | accessible | property | `boolean \| undefined` | no |  |
-| align | property | `Responsive<"center" \| "stretch" \| "flex-start" \| "flex-end" \| "baseline"> \| undefined` | no |  |
-| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "flex-start" \| "flex-end" \| "baseline" \| undefined>` | no |  |
+| align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
+| alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
 | bg | property | `Responsive<ColorValue> \| undefined` | no |  |
 | borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
@@ -10006,7 +10006,7 @@ Source: `src/types/layout.ts:14:1`
 | height | property | `Responsive<string \| number> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| justify | property | `Responsive<"center" \| "flex-start" \| "flex-end" \| "space-between" \| "space-around" \| "space-evenly"> \| undefined` | no |  |
+| justify | property | `Responsive<"center" \| "flex-end" \| "flex-start" \| "space-around" \| "space-between" \| "space-evenly"> \| undefined` | no |  |
 | left | property | `Responsive<number> \| undefined` | no |  |
 | m | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | maxHeight | property | `Responsive<string \| number> \| undefined` | no |  |
