@@ -4282,7 +4282,7 @@
     "@ankhorage/maps": "^0.3.0",
     "@ankhorage/navigator": "3.10.1",
     "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^6.0.4",
+    "@ankhorage/runtime": "^6.1.2",
     "@ankhorage/surface": "^13.0.2",
     "@ankhorage/utility": "^1.14.0",
     "@ankhorage/visualizations": "^0.5.0",
