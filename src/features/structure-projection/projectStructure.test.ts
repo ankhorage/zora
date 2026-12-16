@@ -23,6 +23,7 @@ const {
   createRuntimeMemoryStateAdapter,
   dispatchRuntimeComponentEvent,
   composeRuntimeCapabilityExecutor,
+  resolveRuntimeBindingValueSync,
 } = await import('@ankhorage/runtime');
 
 const CAPABILITY = 'owner.applyMutation';
@@ -170,6 +171,29 @@ describe('projectStructure conformance', () => {
 });
 
 describe('projectStructure semantics', () => {
+  test('resolves number and integer owner values to string TextInput values', () => {
+    const result = project({
+      structure: {
+        kind: 'object',
+        fields: {
+          ratio: { value: { kind: 'scalar', type: 'number' } },
+          count: { value: { kind: 'scalar', type: 'integer' } },
+        },
+      },
+      value: { count: 3, ratio: 1.5 },
+    });
+    const adapter = createRuntimeMemoryStateAdapter({
+      initialState: { data: { count: 3, ratio: 1.5 } as never },
+    });
+    const resolve = (id: string) => {
+      const binding = new Map(Object.entries(result.bindings)).get(id)?.props?.value;
+      if (binding === undefined) throw new Error(`No value binding on ${id}`);
+      return resolveRuntimeBindingValueSync(binding, { stateAdapter: adapter });
+    };
+    expect(resolve('root/ratio:control')).toBe('1.5');
+    expect(resolve('root/count:control')).toBe('3');
+  });
+
   test('maps the documented scalar/enum example to TextInput, Switch and Select with source bindings', () => {
     const result = project({
       structure: {

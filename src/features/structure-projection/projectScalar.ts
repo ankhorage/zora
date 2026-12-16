@@ -24,6 +24,7 @@ interface Control {
   readonly type: string;
   readonly valueProp: string;
   readonly written: BindingExpression;
+  readonly read: (value: BindingExpression) => BindingExpression;
 }
 
 /*** Project a string, number, integer, boolean or null scalar to one bound Field control. */
@@ -61,7 +62,7 @@ export function projectScalar(
   const bindings = createBindingEntry(
     control.node.id,
     control.node.type,
-    { [control.valueProp]: { value: createStateValue(context, position.path) } },
+    { [control.valueProp]: { value: control.read(createStateValue(context, position.path)) } },
     { [control.eventName]: press },
   );
   const node =
@@ -69,6 +70,11 @@ export function projectScalar(
       ? withDatePickerText(control.node, hint.label ?? position.label, hint.description)
       : createFieldNode(id, position, hint, !editable, control.node);
   return { node, bindings, diagnostics: editors.diagnostics };
+}
+
+/*** Leave a bound owner value unchanged. */
+function identity(value: BindingExpression): BindingExpression {
+  return value;
 }
 
 /*** Pick the existing ZORA control for one scalar type and editor hint. */
@@ -83,6 +89,7 @@ function createControl(
     return {
       eventName: 'checkedChange',
       node: { id, type: 'Switch', props: { disabled: !editable } },
+      read: identity,
       type: 'Switch',
       valueProp: 'checked',
       written: createEventValue('switch.checkedChange', 'checked'),
@@ -96,6 +103,7 @@ function createControl(
         type: 'DatePicker',
         props: { disabled: !editable, ...(placeholder === undefined ? {} : { placeholder }) },
       },
+      read: identity,
       type: 'DatePicker',
       valueProp: 'value',
       written: createEventValue('datePicker.valueChange', 'value'),
@@ -114,6 +122,11 @@ function createControl(
         ...(editor === 'password' ? { secureTextEntry: true } : {}),
       },
     },
+    // TextInput.value is a string: numeric owner values are read through the Runtime string transform.
+    read:
+      descriptor.type === 'string'
+        ? identity
+        : (value) => ({ kind: 'transform', transforms: ['string'], value }),
     type: 'TextInput',
     valueProp: 'value',
     written:
