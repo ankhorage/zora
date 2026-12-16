@@ -6,9 +6,11 @@ import localConfig from './eslint.local.config.mjs';
 
 const exampleFiles = ['examples/**/*.{ts,tsx}'];
 const localEntries = Array.isArray(localConfig) ? localConfig : [localConfig];
-const rootProjects = ['./tsconfig.eslint.json', './tsconfig.json'].filter((project) =>
-  existsSync(new URL(project, import.meta.url)),
-);
+function hasExistingProject(project) {
+  return existsSync(new URL(project, import.meta.url));
+}
+const rootProjectCandidates = ['./tsconfig.eslint.json', './tsconfig.json'];
+const rootProjects = rootProjectCandidates.filter(hasExistingProject);
 
 export default [
   ...createConfig({
