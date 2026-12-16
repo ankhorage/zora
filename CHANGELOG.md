@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.7.0
+
+### Minor Changes
+
+- 0c31a80: Add themed Waveform, AudioProgress, LevelMeter, SpectrumAnalyzer and Spectrogram components with individual entrypoints, serializable manifest metadata and normalized seek and range events, delegating rendering to the published `@ankhorage/visualizations` package.
+
 ## 32.6.3
 
 ### Patch Changes
