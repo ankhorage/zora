@@ -21,6 +21,6 @@ export interface AudioProgressManifestProps {
 
 /** Props for ZORA's compact seekable waveform progress composition. */
 export interface AudioProgressProps extends AudioProgressManifestProps, ZoraBaseProps {
-  /** Receives the requested position in seconds. */
-  readonly onSeek?: (time: number) => void;
+  /** Receives the requested position as `time` in seconds. */
+  readonly onSeek?: (event: { readonly time: number }) => void;
 }

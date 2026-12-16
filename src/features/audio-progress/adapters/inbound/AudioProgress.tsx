@@ -33,9 +33,9 @@ function AudioProgressInner({
 
   /** Converts a normalized waveform position into a time in seconds. */
   const seek = React.useCallback(
-    (fraction: number) => {
+    ({ progress: fraction }: { readonly progress: number }) => {
       if (!seekable) return;
-      onSeek?.(Math.max(0, Math.min(1, fraction)) * duration);
+      onSeek?.({ time: Math.max(0, Math.min(1, fraction)) * duration });
     },
     [duration, onSeek, seekable],
   );

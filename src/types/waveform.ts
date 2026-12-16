@@ -23,6 +23,6 @@ export interface WaveformManifestProps {
 export interface WaveformProps extends WaveformManifestProps, ZoraBaseProps {
   /** Receives the normalized displayed interval. */
   readonly onRangeChange?: (range: WaveformRange) => void;
-  /** Receives the normalized seek position in the inclusive range 0..1. */
-  readonly onSeek?: (progress: number) => void;
+  /** Receives the normalized seek position as `progress` in the inclusive range 0..1. */
+  readonly onSeek?: (event: { readonly progress: number }) => void;
 }

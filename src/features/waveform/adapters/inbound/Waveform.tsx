@@ -31,6 +31,14 @@ function WaveformInner({
   const { theme } = useZoraTheme();
   const passive = interactionPolicy === 'passive';
 
+  /** Adapts the renderer's raw normalized seek number to the manifest event payload. */
+  const seek = React.useCallback(
+    (progress: number) => {
+      onSeek?.({ progress });
+    },
+    [onSeek],
+  );
+
   return (
     <View testID={testID}>
       <VisualizationWaveform
@@ -41,7 +49,7 @@ function WaveformInner({
         progressColor={resolveProgressRole(theme, progressColor).base}
         width={width}
         onRangeChange={passive ? undefined : rendererProps.onRangeChange}
-        onSeek={passive ? undefined : onSeek}
+        onSeek={passive || !onSeek ? undefined : seek}
       />
     </View>
   );
