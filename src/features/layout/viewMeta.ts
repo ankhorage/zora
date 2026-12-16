@@ -13,6 +13,7 @@ export const viewMeta = {
   directManifestNode: true,
   allowedChildren: [
     ...CONTAINER_ALLOWED_CHILDREN,
+    'Field',
     ...CHESS_ALLOWED_CHILDREN,
     ...GAME_ALLOWED_CHILDREN,
   ],

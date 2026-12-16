@@ -138,6 +138,14 @@ describe('projectStructure conformance', () => {
         for (const event of Object.keys(binding.events ?? {}))
           expect(meta.events, `${id}.${event}`).toHaveProperty(event);
       }
+      for (const parent of nodes) {
+        for (const child of parent.children ?? []) {
+          expect(
+            ZORA_COMPONENT_META[parent.type].allowedChildren,
+            `${parent.id} (${parent.type}) > ${child.id} (${child.type})`,
+          ).toContain(child.type);
+        }
+      }
       expect(new Set(nodes.map((node) => node.id)).size).toBe(nodes.length);
       expect(JSON.parse(JSON.stringify(result))).toEqual(result);
       if (mode === 'read') {
@@ -466,6 +474,123 @@ function createOwner(
     },
   });
 }
+
+describe('projectStructure review contracts', () => {
+  const mapStructure = {
+    kind: 'object',
+    fields: {
+      limits: {
+        value: { kind: 'value-map', key: string, value: { kind: 'scalar', type: 'number' } },
+      },
+      tags: { value: { kind: 'ordered-list', item: string } },
+      flags: { value: { kind: 'set', member: string } },
+    },
+  } as const satisfies StructureDescriptor;
+  const mapValue: StructureValue = { limits: { cpu: 2 }, tags: ['a'], flags: { x: true } };
+
+  /*** Writable means the node still has event handlers in the projected bindings. */
+  function writableIds(result: Projected): readonly string[] {
+    return Object.entries(result.bindings)
+      .filter(([, binding]) =>
+        Object.values(binding.events ?? {}).some((events) => events.length > 0),
+      )
+      .map(([id]) => id);
+  }
+
+  test('keeps a read-only object subtree free of writable descendants and mutations', () => {
+    const result = project({
+      structure: mapStructure,
+      value: mapValue,
+      presentation: { '': { readOnly: true } },
+    });
+    expect(writableIds(result)).toEqual([]);
+    expect(Object.keys(result.bindings).some((id) => /:(add|remove)/.test(id))).toBe(false);
+    const controls = flatten(result.node).filter((node) => node.type === 'TextInput');
+    expect(controls.length).toBeGreaterThan(0);
+    expect(controls.every((node) => node.props?.readOnly === true)).toBe(true);
+  });
+
+  test('keeps a read-only collection from adding, removing or editing its entries', () => {
+    const result = project({
+      structure: mapStructure,
+      value: mapValue,
+      presentation: { limits: { readOnly: true }, tags: { readOnly: true } },
+    });
+    expect(
+      Object.keys(result.bindings).filter(
+        (id) => /^root\/(limits|tags)/.test(id) && /:(add|remove)/.test(id),
+      ),
+    ).toEqual([]);
+    expect(writableIds(result).filter((id) => /^root\/(limits|tags)/.test(id))).toEqual([]);
+    expect(Object.keys(result.bindings)).toContain('root/flags/x:remove');
+  });
+
+  test('keeps a read-only entry without Remove while its siblings stay removable', () => {
+    const result = project({
+      structure: mapStructure,
+      value: { ...(mapValue as Record<string, StructureValue>), limits: { cpu: 2, ram: 4 } },
+      presentation: { 'limits/cpu': { readOnly: true }, 'tags/*': { readOnly: true } },
+    });
+    expect(Object.keys(result.bindings)).toContain('root/limits/ram:remove');
+    expect(Object.keys(result.bindings)).not.toContain('root/limits/cpu:remove');
+    expect(writableIds(result)).not.toContain('root/limits/cpu:control');
+    expect(Object.keys(result.bindings)).not.toContain('root/tags/0:remove');
+  });
+
+  test('honors the explicit label hint for a framed container title', () => {
+    const result = project({
+      structure: mapStructure,
+      value: mapValue,
+      presentation: { limits: { label: 'Resource limits' } },
+    });
+    const card = flatten(result.node).find((node) => node.id === 'root/limits');
+    expect(card?.type).toBe('Card');
+    expect(card?.props?.title).toBe('Resource limits');
+  });
+
+  test('offers only creatable union variants and keeps the active one visible', () => {
+    const structure = {
+      kind: 'union',
+      discriminator: 'kind',
+      variants: [
+        {
+          kind: 'object',
+          fields: {
+            kind: { value: { kind: 'enum', values: ['plain'] } },
+            value: { value: string },
+          },
+        },
+        {
+          kind: 'object',
+          fields: {
+            kind: { value: { kind: 'enum', values: ['broken'] } },
+            missing: { value: { id: 'Missing', kind: 'ref' } },
+          },
+        },
+        {
+          kind: 'object',
+          fields: { kind: { value: { kind: 'enum', values: ['other'] } } },
+        },
+      ],
+    } as const satisfies StructureDescriptor;
+    const resolveReference = () => undefined;
+    const result = project({ structure, value: { kind: 'plain', value: 'x' }, resolveReference });
+    const select = flatten(result.node).find((node) => node.type === 'Select');
+    const input = result.bindings['root:variant:control'].events?.valueChange[0].target.input;
+
+    expect(select?.props?.options).toEqual([
+      { label: 'plain', value: 'plain' },
+      { label: 'other', value: 'other' },
+    ]);
+    expect(input?.value).toMatchObject({
+      kind: 'lookup',
+      cases: [{ key: 'plain' }, { key: 'other' }],
+    });
+    expect(result.diagnostics.map((diagnostic) => diagnostic.code)).toContain(
+      'unsupported-editing',
+    );
+  });
+});
 
 describe('projectStructure through the Runtime action path', () => {
   const document = STRUCTURE_DESCRIPTOR;

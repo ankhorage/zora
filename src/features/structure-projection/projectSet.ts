@@ -67,7 +67,7 @@ export function projectSet(
                 context,
                 memberPosition,
                 createTextFragment(createNodeId(context, memberPosition.path), name),
-                editable,
+                isEditable(context, memberPosition),
               );
             }),
           ),
@@ -90,9 +90,7 @@ export function projectSet(
               })
             : collectFragments([]),
         ])
-      : collectFragments(
-          allowed.map((name) => createMemberSwitch(context, position, name, editable)),
-        );
+      : collectFragments(allowed.map((name) => createMemberSwitch(context, position, name)));
   return createContainerFragment(context, position, collected.nodes, collected);
 }
 
@@ -101,7 +99,6 @@ function createMemberSwitch(
   context: StructureProjectionContext,
   position: StructureProjectionPosition,
   name: string,
-  editable: boolean,
 ): StructureProjectionFragment {
   const memberPosition: StructureProjectionPosition = {
     framed: false,
@@ -109,6 +106,7 @@ function createMemberSwitch(
     path: [...position.path, name],
     pattern: [...position.pattern, '*'],
   };
+  const editable = isEditable(context, memberPosition);
   const id = createNodeId(context, memberPosition.path);
   const controlId = `${id}:control`;
   const checked = createEventValue('switch.checkedChange', 'checked');

@@ -46,7 +46,7 @@ export function projectKeyedCollection(
       context,
       entryPosition,
       project(context, descriptor.value, entry, entryPosition),
-      editable,
+      isEditable(context, entryPosition),
     );
   });
   const empty =

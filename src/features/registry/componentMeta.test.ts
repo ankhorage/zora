@@ -241,7 +241,8 @@ describe('ZORA_COMPONENT_META invariants', () => {
     for (const [name, meta] of Object.entries(ZORA_COMPONENT_META)) {
       if (name === 'Form') continue;
       expect(meta.allowedChildren).not.toContain('FormError');
-      expect(meta.allowedChildren).not.toContain('Field');
+      // Field is a standalone control wrapper that the generic View accepts directly.
+      if (name !== 'View') expect(meta.allowedChildren).not.toContain('Field');
     }
   });
 

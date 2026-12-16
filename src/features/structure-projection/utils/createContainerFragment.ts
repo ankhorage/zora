@@ -25,13 +25,16 @@ export function createContainerFragment(
   });
   if (!position.framed) return { ...rest, node: stack(id) };
 
-  const { description } = resolveHint(context, position);
+  const { description, label } = resolveHint(context, position);
   return {
     ...rest,
     node: {
       id,
       type: 'Card',
-      props: { title: position.label, ...(description === undefined ? {} : { description }) },
+      props: {
+        title: label ?? position.label,
+        ...(description === undefined ? {} : { description }),
+      },
       children: [stack(`${id}:content`)],
     },
   };

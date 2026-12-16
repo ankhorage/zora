@@ -42,7 +42,7 @@ export function projectOrderedList(
       context,
       itemPosition,
       project(context, descriptor.item, item, itemPosition),
-      editable,
+      isEditable(context, itemPosition),
     );
   });
   const empty =

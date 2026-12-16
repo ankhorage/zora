@@ -15,9 +15,22 @@ import { projectSet } from './projectSet';
 import { projectUnion } from './projectUnion';
 import { createNodeId } from './utils/createNodeId';
 import { dereferenceDescriptor } from './utils/dereferenceDescriptor';
+import { resolveHint } from './utils/resolveHint';
+
+/*** Project one value; an explicit read-only hint removes mutation authority for the whole subtree. */
+export function projectNode(
+  context: StructureProjectionContext,
+  structure: StructureDescriptor,
+  value: StructureValue,
+  position: StructureProjectionPosition,
+): StructureProjectionFragment {
+  return resolveHint(context, position).readOnly === true
+    ? projectKind({ ...context, mutationCapability: undefined }, structure, value, position)
+    : projectKind(context, structure, value, position);
+}
 
 /*** Project one value to the ZORA control or layout that its structure kind maps to. */
-export function projectNode(
+function projectKind(
   context: StructureProjectionContext,
   structure: StructureDescriptor,
   value: StructureValue,

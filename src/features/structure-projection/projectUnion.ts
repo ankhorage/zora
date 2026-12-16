@@ -111,6 +111,7 @@ function projectDiscriminatedUnion(
     descriptor,
     variants.variants,
     discriminator,
+    active.literal,
     value,
     position,
   );
@@ -130,6 +131,7 @@ function createVariantSelector(
   descriptor: StructureUnionDescriptor,
   variants: readonly Variant[],
   discriminator: string,
+  active: string,
   value: StructureValue,
   position: StructureProjectionPosition,
 ): StructureProjectionFragment {
@@ -156,7 +158,10 @@ function createVariantSelector(
           },
         ];
   const path = createPathExpression(position.path);
-  const options = variants.map((variant) => ({ label: variant.literal, value: variant.literal }));
+  const selectable = new Set(cases.map((entry) => entry.key));
+  const options = variants
+    .filter((variant) => selectable.has(variant.literal) || variant.literal === active)
+    .map((variant) => ({ label: variant.literal, value: variant.literal }));
   return {
     node: createFieldNode(
       id,
@@ -166,7 +171,7 @@ function createVariantSelector(
       {
         id: controlId,
         type: 'Select',
-        props: { options: cases.length === 0 ? [] : options, readOnly: !editable },
+        props: { options, readOnly: !editable },
       },
     ),
     bindings: createBindingEntry(
