@@ -34,7 +34,7 @@ export const waveformMeta = {
       label: 'Seek',
       eventType: 'waveform.seek',
       description: 'Emitted with the normalized position requested by the user.',
-      payloadFields: [{ label: 'Progress', path: 'progress', type: 'number' }],
+      payloadFields: [{ label: 'ProgressBar', path: 'progress', type: 'number' }],
     },
     rangeChange: {
       label: 'Range change',
@@ -51,7 +51,7 @@ export const waveformMeta = {
     progress: {
       type: 'number',
       category: 'State',
-      label: 'Progress',
+      label: 'ProgressBar',
       authoring: instanceAuthoring,
     },
     range: { type: 'object', category: 'State', label: 'Range', authoring: instanceAuthoring },
@@ -74,7 +74,7 @@ export const waveformMeta = {
     progressColor: {
       type: 'enum',
       category: 'Style',
-      label: 'Progress color',
+      label: 'ProgressBar color',
       enum: [...ZORA_COLORS],
       default: 'primary',
       authoring: instanceAuthoring,

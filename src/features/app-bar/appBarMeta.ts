@@ -15,7 +15,13 @@ export const appBarMeta = {
     search: { label: 'Search', allowedChildren: ['SearchInput'] },
     actions: {
       label: 'Actions',
-      allowedChildren: ['ActionGroup', 'Button', 'CTA', 'IconButton', 'PaletteIcon'],
+      allowedChildren: [
+        'ActionGroup',
+        'Button',
+        'CallToActionButton',
+        'IconButton',
+        'PaletteIconButton',
+      ],
     },
   },
   props: {

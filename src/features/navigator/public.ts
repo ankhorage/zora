@@ -1,2 +1,2 @@
-export type { ZoraNavigatorProps } from '../../types/navigator';
-export { ZoraNavigator } from './adapters/inbound/ZoraNavigator';
+export type { NavigatorViewProps } from '../../types/navigator';
+export { NavigatorView } from './adapters/inbound/NavigatorView';

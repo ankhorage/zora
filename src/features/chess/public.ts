@@ -1,23 +1,23 @@
 export type {
-  ChessBoardCell,
-  ChessBoardColorOverrides,
-  ChessBoardColorScheme,
-  ChessBoardDimensions,
-  ChessBoardOrientation,
-  ChessBoardProps,
+  ChessboardCell,
+  ChessboardColorOverrides,
+  ChessboardColorScheme,
+  ChessboardDimensions,
+  ChessboardOrientation,
+  ChessboardProps,
   ChessMoveAttempt,
+  ChessOpeningBookColorOverrides,
+  ChessOpeningBookColorScheme,
+  ChessOpeningBookMove,
+  ChessOpeningBookProps,
   ChessPieceCode,
   ChessPieceRenderContext,
   ChessPieceRenderer,
   ChessPieceState,
-  OpeningBookColorOverrides,
-  OpeningBookColorScheme,
-  OpeningBookMove,
-  OpeningBookProps,
 } from '../../types/chess';
-export { ChessBoard } from './adapters/inbound/ChessBoard';
-export { OpeningBook } from './adapters/inbound/OpeningBook';
-export { chessBoardMeta, openingBookMeta } from './meta';
-export type { ChessColorThemeShape } from './utils/createChessBoardColorScheme';
-export { createChessBoardColorScheme } from './utils/createChessBoardColorScheme';
-export { createOpeningBookColorScheme } from './utils/createOpeningBookColorScheme';
+export { Chessboard } from './adapters/inbound/Chessboard';
+export { ChessOpeningBook } from './adapters/inbound/ChessOpeningBook';
+export { chessboardMeta, chessOpeningBookMeta } from './meta';
+export type { ChessColorThemeShape } from './utils/createChessboardColorScheme';
+export { createChessboardColorScheme } from './utils/createChessboardColorScheme';
+export { createChessOpeningBookColorScheme } from './utils/createChessOpeningBookColorScheme';

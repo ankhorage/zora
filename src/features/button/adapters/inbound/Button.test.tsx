@@ -60,20 +60,20 @@ test('forwards an explicit accessible name for empty children', () => {
   expect(captured[0]?.accessibilityLabel).toBe('Close');
 });
 
-const { CTA } = await import('./CTA');
-const { PaletteIcon } = await import('./PaletteIcon');
+const { CallToActionButton } = await import('./CallToActionButton');
+const { PaletteIconButton } = await import('./PaletteIconButton');
 
-test('CTA delegates to Button with solid primary defaults and allows overrides', () => {
+test('CallToActionButton delegates to Button with solid primary defaults and allows overrides', () => {
   captured.length = 0;
-  renderToStaticMarkup(<CTA>Start</CTA>);
-  renderToStaticMarkup(<CTA variant="outline">Start</CTA>);
+  renderToStaticMarkup(<CallToActionButton>Start</CallToActionButton>);
+  renderToStaticMarkup(<CallToActionButton variant="outline">Start</CallToActionButton>);
   expect(captured[0]).toMatchObject({ children: 'Start', variant: 'solid' });
   expect(captured[1]).toMatchObject({ variant: 'outline' });
 });
 
-test('PaletteIcon renders a vertical icon-above-label Button with a soft default', () => {
+test('PaletteIconButton renders a vertical icon-above-label Button with a soft default', () => {
   captured.length = 0;
-  renderToStaticMarkup(<PaletteIcon iconName="home">Home</PaletteIcon>);
+  renderToStaticMarkup(<PaletteIconButton iconName="home">Home</PaletteIconButton>);
   expect(captured[0]).toMatchObject({
     children: 'Home',
     leadingIcon: { name: 'home' },
@@ -82,9 +82,11 @@ test('PaletteIcon renders a vertical icon-above-label Button with a soft default
   });
 });
 
-test('PaletteIcon supports icon-only content with an explicit accessible name', () => {
+test('PaletteIconButton supports icon-only content with an explicit accessible name', () => {
   captured.length = 0;
-  renderToStaticMarkup(<PaletteIcon accessibilityLabel="Favorites" icon={{ name: 'star' }} />);
+  renderToStaticMarkup(
+    <PaletteIconButton accessibilityLabel="Favorites" icon={{ name: 'star' }} />,
+  );
   expect(captured[0]).toMatchObject({
     accessibilityLabel: 'Favorites',
     leadingIcon: { name: 'star' },

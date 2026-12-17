@@ -1,8 +1,9 @@
 export type {
-  CardBackProps,
-  CardHandProps,
   CreatePokerTrainingTableStateOptions,
   CreateTabletopGameSeatsInput,
+  GameTabletopProps,
+  PlayingCardBackProps,
+  PlayingCardHandProps,
   PlayingCardProps,
   PlayingCardSuit,
   PlayingCardValue,
@@ -20,14 +21,13 @@ export type {
   TabletopSeatCount,
   TabletopSeatState,
   TabletopShape,
-  TabletopTableProps,
 } from '../../types/tabletop';
-export { CardBack } from './adapters/inbound/CardBack';
-export { CardHand } from './adapters/inbound/CardHand';
+export { GameTabletop } from './adapters/inbound/GameTabletop';
 export { PlayingCard } from './adapters/inbound/PlayingCard';
+export { PlayingCardBack } from './adapters/inbound/PlayingCardBack';
+export { PlayingCardHand } from './adapters/inbound/PlayingCardHand';
 export { PokerTrainingTable } from './adapters/inbound/PokerTrainingTable';
-export { TabletopTable } from './adapters/inbound/TabletopTable';
-export { pokerTrainingTableMeta, tabletopTableMeta } from './meta';
+export { gameTabletopMeta, pokerTrainingTableMeta } from './meta';
 export { createPokerTrainingTableState } from './utils/createPokerTrainingTableState';
 export { createTabletopColorScheme } from './utils/createTabletopColorScheme';
 export { createTabletopGameSeats } from './utils/createTabletopGameSeats';

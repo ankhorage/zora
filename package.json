@@ -429,6 +429,13 @@
       "import": "./dist/features/layout/public.js",
       "default": "./dist/features/layout/public.js"
     },
+    "./tooltip": {
+      "react-native": "./src/features/tooltip/public.ts",
+      "browser": "./src/features/tooltip/public.ts",
+      "types": "./dist/features/tooltip/public.d.ts",
+      "import": "./dist/features/tooltip/public.js",
+      "default": "./dist/features/tooltip/public.js"
+    },
     "./navigator": {
       "react-native": "./src/features/navigator/public.ts",
       "browser": "./src/features/navigator/public.ts",
@@ -3448,7 +3455,7 @@
             "properties": {
               "progress": {
                 "type": "number",
-                "title": "Progress"
+                "title": "ProgressBar"
               }
             }
           }
@@ -4292,7 +4299,7 @@
     "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^6.1.6",
     "@ankhorage/structure": "^0.3.0",
-    "@ankhorage/surface": "^13.0.4",
+    "@ankhorage/surface": "^14.0.0",
     "@ankhorage/utility": "^1.14.0",
     "@ankhorage/visualizations": "^0.5.0",
     "expo-asset": "~57.0.21 || ~58.0.21",

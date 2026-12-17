@@ -10,7 +10,7 @@ export interface BarcodeScanResult {
   type?: string;
 }
 
-export interface ScanOverlayProps extends ZoraBaseProps {
+export interface ScannerOverlayProps extends ZoraBaseProps {
   cornerLabel?: React.ReactNode;
   description?: React.ReactNode;
   title?: React.ReactNode;

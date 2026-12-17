@@ -375,7 +375,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           acceptsTransforms: true,
         },
         progress: {
-          label: 'Progress',
+          label: 'ProgressBar',
           description: 'Reading progression clamped from zero to one.',
           value: { type: 'number' },
           acceptsFallback: true,

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { ChessBoard } from '../src/features/chess/public';
+import { Chessboard } from '../src/features/chess/public';
 import type { ChessBoardCell, ChessMoveAttempt } from '../src/types/chess';
 
 interface ChessAcceptanceState {
@@ -55,7 +55,7 @@ function ChessChromiumAcceptance() {
   return (
     <main style={{ display: 'flex', gap: 24, width }}>
       <section style={{ width: '50%' }}>
-        <ChessBoard
+        <Chessboard
           columns={3}
           onCellPress={onCellPress}
           onMoveAttempt={onMoveAttempt}
@@ -66,7 +66,7 @@ function ChessChromiumAcceptance() {
         />
       </section>
       <section style={{ width: '50%' }}>
-        <ChessBoard
+        <Chessboard
           columns={3}
           onCellPress={onCellPress}
           orientation="black"

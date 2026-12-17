@@ -6,7 +6,7 @@ import type { ReaderProps, ReaderStatus } from '../../../../types/reader';
 import { AppBar } from '../../../app-bar/public';
 import { IconButton } from '../../../button/public';
 import { View } from '../../../layout/public';
-import { Progress } from '../../../progress/public';
+import { ProgressBar } from '../../../progress/public';
 import { Surface } from '../../../surface/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -185,7 +185,7 @@ function ReaderFooter({
       gap="s"
       p="m"
     >
-      <Progress max={1} size="s" value={resolvedProgress} />
+      <ProgressBar max={1} size="s" value={resolvedProgress} />
       <View align="center" direction="row" gap="m" justify="space-between" wrap="nowrap">
         <IconButton
           disabled={!previousEnabled}

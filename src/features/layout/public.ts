@@ -1,4 +1,6 @@
 export type {
+  AbsoluteViewPlacement,
+  AbsoluteViewProps,
   AppShellProps,
   DividerProps,
   GridProps,
@@ -7,6 +9,7 @@ export type {
   ScrollViewProps,
   ViewProps,
 } from '../../types/layout';
+export { AbsoluteView } from './adapters/inbound/AbsoluteView';
 export { AppShell } from './adapters/inbound/AppShell';
 export { Divider } from './adapters/inbound/Divider';
 export { Grid } from './adapters/inbound/Grid';

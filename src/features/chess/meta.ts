@@ -1,7 +1,7 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
 
-export const chessBoardMeta = {
-  name: 'ChessBoard',
+export const chessboardMeta = {
+  name: 'Chessboard',
   category: 'component',
   description:
     'Renders caller-owned chess pieces, highlights, and move-attempt interactions without chess rules.',
@@ -158,8 +158,8 @@ export const chessBoardMeta = {
     },
   },
 } as const satisfies ZoraComponentMeta;
-export const openingBookMeta = {
-  name: 'OpeningBook',
+export const chessOpeningBookMeta = {
+  name: 'ChessOpeningBook',
   category: 'component',
   description:
     'Presents caller-owned opening suggestions and their loading, empty, selected, and press states.',

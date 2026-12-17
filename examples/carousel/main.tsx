@@ -207,7 +207,7 @@ function CarouselExample() {
             <Toggle label="Autoplay" value={autoPlay} onChange={setAutoPlay} />
             <Toggle label="Arrows" value={showArrows} onChange={setShowArrows} />
             <Toggle label="Dots" value={showIndicators} onChange={setShowIndicators} />
-            <Toggle label="Progress" value={showProgress} onChange={setShowProgress} />
+            <Toggle label="ProgressBar" value={showProgress} onChange={setShowProgress} />
             <Toggle label="Reduce motion" value={reducedMotion} onChange={setReducedMotion} />
           </div>
         </div>

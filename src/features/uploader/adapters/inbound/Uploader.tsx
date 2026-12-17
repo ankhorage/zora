@@ -10,7 +10,7 @@ import { Icon } from '../../../icon/public';
 import { Image } from '../../../image/public';
 import { View } from '../../../layout/public';
 import { Modal } from '../../../modal/public';
-import { Progress } from '../../../progress/public';
+import { ProgressBar } from '../../../progress/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Text } from '../../../typography/public';
 import { validateUploadAsset } from '../../application/use-cases/validateUploadAsset';
@@ -248,7 +248,7 @@ function UploaderInner({
                 Uploading…
               </Text>
               {uploadProgress !== undefined || progress !== null ? (
-                <Progress max={1} value={clampProgress(uploadProgress ?? progress) ?? 0} />
+                <ProgressBar max={1} value={clampProgress(uploadProgress ?? progress) ?? 0} />
               ) : null}
             </View>
           ) : null}

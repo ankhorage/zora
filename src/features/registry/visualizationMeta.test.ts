@@ -3,7 +3,7 @@ import { expect, test } from 'bun:test';
 import { ZORA_COMPONENT_META } from './componentMeta';
 
 const VISUALIZATIONS = [
-  'AudioProgress',
+  'AudioWaveformProgress',
   'LevelMeter',
   'Spectrogram',
   'SpectrumAnalyzer',
@@ -40,10 +40,10 @@ test('data props bind to object values and never to callbacks or buffers', () =>
 test('seek and range interactions are normalized events', () => {
   const waveform = ZORA_COMPONENT_META.Waveform?.bindings?.events;
   expect(waveform?.seek?.payload?.fields).toEqual([
-    { label: 'Progress', path: 'progress', type: 'number' },
+    { label: 'ProgressBar', path: 'progress', type: 'number' },
   ]);
   expect(waveform?.rangeChange?.payload?.eventType).toBe('waveform.rangeChange');
-  expect(ZORA_COMPONENT_META.AudioProgress?.bindings?.events?.seek?.payload?.fields).toEqual([
-    { label: 'Time', path: 'time', type: 'number' },
-  ]);
+  expect(
+    ZORA_COMPONENT_META.AudioWaveformProgress?.bindings?.events?.seek?.payload?.fields,
+  ).toEqual([{ label: 'Time', path: 'time', type: 'number' }]);
 });

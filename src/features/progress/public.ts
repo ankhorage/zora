@@ -1,3 +1,3 @@
-export type { ProgressProps, ProgressRingProps } from '../../types/progress';
-export { Progress } from './adapters/inbound/Progress';
+export type { ProgressBarProps, ProgressRingProps } from '../../types/progress';
+export { ProgressBar } from './adapters/inbound/ProgressBar';
 export { ProgressRing } from './adapters/inbound/ProgressRing';

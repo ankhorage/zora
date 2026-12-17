@@ -4,7 +4,7 @@ export const buttonGroupMeta = {
   name: 'ButtonGroup',
   category: 'component',
   directManifestNode: true,
-  allowedChildren: ['Button', 'CTA', 'PaletteIcon', 'IconButton'],
+  allowedChildren: ['Button', 'CallToActionButton', 'PaletteIconButton', 'IconButton'],
   blueprint: {
     label: 'Button group',
     defaultProps: {

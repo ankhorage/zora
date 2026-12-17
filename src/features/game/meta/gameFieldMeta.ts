@@ -6,7 +6,7 @@ export const gameFieldMeta = {
   category: 'layout',
   description: 'Relative positioning surface for embeddable game presentation content.',
   directManifestNode: true,
-  allowedChildren: ['GameEntity', 'GameOverlay', 'Gradient', 'Image', 'View'],
+  allowedChildren: ['GameEntity', 'AbsoluteView', 'Gradient', 'Image', 'View'],
   blueprint: {
     label: 'Game field',
     defaultProps: { clip: true, minHeight: 320 },

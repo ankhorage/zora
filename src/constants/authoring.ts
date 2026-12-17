@@ -36,7 +36,14 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   pressable: ['Pressable'],
   form: ['Form', 'FormError', 'Field'],
   gradient: ['Gradient'],
-  button: ['Button', 'CTA', 'PaletteIcon', 'IconButton', 'ButtonGroup', 'ActionGroup'],
+  button: [
+    'Button',
+    'CallToActionButton',
+    'PaletteIconButton',
+    'IconButton',
+    'ButtonGroup',
+    'ActionGroup',
+  ],
   'segmented-control': ['SegmentedControl'],
   icon: ['Icon'],
   image: ['Image'],
@@ -46,7 +53,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   'master-detail': ['MasterDetail'],
   'content-rail': ['ContentRail'],
   'rich-text': ['RichText'],
-  layout: ['Divider', 'Grid', 'Screen', 'ScrollView', 'View'],
+  layout: ['AbsoluteView', 'Divider', 'Grid', 'Screen', 'ScrollView', 'View'],
   section: ['ScreenSection', 'SectionHeader'],
   list: ['FlatList', 'SectionList'],
   pagination: ['Pagination'],
@@ -60,16 +67,17 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   timeline: ['Timeline'],
   uploader: ['Uploader'],
   video: ['Video'],
-  'audio-progress': ['AudioProgress'],
+  'audio-progress': ['AudioWaveformProgress'],
   'level-meter': ['LevelMeter'],
   spectrogram: ['Spectrogram'],
   'spectrum-analyzer': ['SpectrumAnalyzer'],
   waveform: ['Waveform'],
   map: ['Map'],
   'bottom-sheet': ['BottomSheet'],
-  chess: ['ChessBoard', 'OpeningBook'],
-  game: ['Game', 'GameField', 'GameEntity', 'GameInputZone', 'GameMeasurementProbe', 'GameOverlay'],
-  tabletop: ['TabletopTable', 'PokerTrainingTable'],
+  chess: ['Chessboard', 'ChessOpeningBook'],
+  game: ['Game', 'GameField', 'GameEntity', 'GameInputZone', 'GameMeasurementProbe'],
+  tabletop: ['GameTabletop', 'PokerTrainingTable'],
+  tooltip: ['Tooltip'],
 } as const;
 
 export const CONTAINER_ALLOWED_CHILDREN = [
@@ -131,8 +139,8 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'ViewTransition',
   'MasterDetail',
   'Button',
-  'CTA',
-  'PaletteIcon',
+  'CallToActionButton',
+  'PaletteIconButton',
   'ButtonGroup',
   'ActionGroup',
   'SegmentedControl',
@@ -149,14 +157,14 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'SectionHeader',
   'PostCard',
   'ChatListItem',
-  'MessageBubble',
-  'Progress',
+  'ChatMessageBubble',
+  'ProgressBar',
   'ProgressRing',
   'Reader',
   'ContentRail',
   'MissingElement',
   'Video',
-  'AudioProgress',
+  'AudioWaveformProgress',
   'LevelMeter',
   'Spectrogram',
   'SpectrumAnalyzer',
@@ -165,8 +173,8 @@ export const CONTAINER_ALLOWED_CHILDREN = [
 
 export const GAME_ALLOWED_CHILDREN = ['Game', 'GameField'] as const;
 
-export const CHESS_ALLOWED_CHILDREN = ['ChessBoard', 'OpeningBook'] as const;
-export const TABLETOP_ALLOWED_CHILDREN = ['TabletopTable', 'PokerTrainingTable'] as const;
+export const CHESS_ALLOWED_CHILDREN = ['Chessboard', 'ChessOpeningBook'] as const;
+export const TABLETOP_ALLOWED_CHILDREN = ['GameTabletop', 'PokerTrainingTable'] as const;
 
 export const CONTENT_RAIL_ALLOWED_CHILDREN = [
   'Chip',
@@ -177,8 +185,8 @@ export const CONTENT_RAIL_ALLOWED_CHILDREN = [
   'AvatarGroup',
   'Badge',
   'Button',
-  'CTA',
-  'PaletteIcon',
+  'CallToActionButton',
+  'PaletteIconButton',
   'IconButton',
   'View',
   'ScrollView',
@@ -187,7 +195,7 @@ export const CONTENT_RAIL_ALLOWED_CHILDREN = [
   'ProductCard',
   'PostCard',
   'ChatListItem',
-  'MessageBubble',
+  'ChatMessageBubble',
   'MissingElement',
 ] as const;
 

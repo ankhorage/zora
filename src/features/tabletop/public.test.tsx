@@ -6,11 +6,11 @@ import { Window } from 'happy-dom';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { pokerTrainingTableMeta, tabletopTableMeta } from './meta';
+import { gameTabletopMeta, pokerTrainingTableMeta } from './meta';
 import type {
-  CardHand as CardHandComponent,
+  GameTabletop as GameTabletopComponent,
+  PlayingCardHand as PlayingCardHandComponent,
   PokerTrainingTable as PokerTrainingTableComponent,
-  TabletopTable as TabletopTableComponent,
 } from './public';
 import { createPokerTrainingTableState } from './utils/createPokerTrainingTableState';
 import { createTabletopGameSeats } from './utils/createTabletopGameSeats';
@@ -67,7 +67,7 @@ describe('Tabletop presentation', () => {
   });
 
   test('preserves the standalone Tabletop authoring bindings in core metadata', () => {
-    expect(Object.keys(tabletopTableMeta.bindings.props)).toEqual([
+    expect(Object.keys(gameTabletopMeta.bindings.props)).toEqual([
       'seats',
       'centerCards',
       'centerLabel',
@@ -78,24 +78,24 @@ describe('Tabletop presentation', () => {
   });
 
   test('renders card sizing, per-card IDs, seat accessibility, and table shapes', async () => {
-    const { CardHand } = (await load('components/card-hand/index.js')) as {
-      CardHand: typeof CardHandComponent;
+    const { PlayingCardHand } = (await load('components/playing-card-hand/index.js')) as {
+      PlayingCardHand: typeof PlayingCardHandComponent;
     };
-    const { TabletopTable } = (await load('components/tabletop-table/index.js')) as {
-      TabletopTable: typeof TabletopTableComponent;
+    const { GameTabletop } = (await load('components/game-tabletop/index.js')) as {
+      GameTabletop: typeof GameTabletopComponent;
     };
     const { PokerTrainingTable } = (await load('components/poker-training-table/index.js')) as {
       PokerTrainingTable: typeof PokerTrainingTableComponent;
     };
     const markup = renderToStaticMarkup(
       <>
-        <CardHand
+        <PlayingCardHand
           cards={[{ rank: 'A', suit: 'spades' }]}
           colorScheme={{ cardSurface: '#000000' }}
           faceDownCards={1}
           testID="hand"
         />
-        <TabletopTable
+        <GameTabletop
           seats={[
             { id: 'hero', label: 'Hero', sublabel: '100 BB', selected: true, tokenLabel: 'D' },
           ]}
@@ -128,7 +128,7 @@ describe('Tabletop presentation', () => {
     expect(circleTable?.getAttribute('style')).toContain('aspect-ratio:1');
     const circleSurface = circleTable?.firstElementChild.getAttribute('class');
     browser.document.body.innerHTML = renderToStaticMarkup(
-      <TabletopTable seats={[]} shape="rounded" testID="table" />,
+      <GameTabletop seats={[]} shape="rounded" testID="table" />,
     );
     const roundedSurface = browser.document
       .querySelector('[data-testid="table"]')

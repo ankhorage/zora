@@ -9,7 +9,7 @@ import {
   Gradient,
   Icon,
   OAuthProviderList,
-  Radio,
+  RadioButton,
   RadioGroup,
   ScreenSection,
   Text,
@@ -30,7 +30,7 @@ export function ComponentFormsSection() {
   return (
     <ScreenSection title="Component coverage additions">
       <Card
-        title="Standalone Checkbox and Radio"
+        title="Standalone Checkbox and RadioButton"
         description="Single controls are available outside grouped inputs."
       >
         <View gap="s">
@@ -40,10 +40,10 @@ export function ComponentFormsSection() {
           <Checkbox checked disabled>
             Disabled checked checkbox
           </Checkbox>
-          <Radio checked={standaloneRadioChecked} onCheckedChange={setStandaloneRadioChecked}>
+          <RadioButton checked={standaloneRadioChecked} onCheckedChange={setStandaloneRadioChecked}>
             Standalone radio
-          </Radio>
-          <Radio disabled>Disabled radio</Radio>
+          </RadioButton>
+          <RadioButton disabled>Disabled radio</RadioButton>
         </View>
       </Card>
 

@@ -15,7 +15,7 @@ import {
   MediaCard,
   MetricCard,
   Pagination,
-  Progress,
+  ProgressBar,
   ProgressRing,
   RadioGroup,
   Rating,
@@ -390,7 +390,7 @@ export function ComponentsPage() {
           <TextInput multiline numberOfLines={3} placeholder="Textarea multi-line" />
 
           <SectionHeader
-            title="Radio groups"
+            title="RadioButton groups"
             description="Use RadioGroup when exactly one option in a related set can be active."
           />
           <RadioGroup
@@ -543,16 +543,16 @@ export function ComponentsPage() {
             />
           </View>
 
-          <Card title="Progress" description="Linear progress v1 using semantic tones.">
+          <Card title="ProgressBar" description="Linear progress v1 using semantic tones.">
             <View gap="m">
-              <Progress value={72} />
-              <Progress color="success" value={38} />
-              <Progress color="warning" value={55} />
+              <ProgressBar value={72} />
+              <ProgressBar color="success" value={38} />
+              <ProgressBar color="warning" value={55} />
             </View>
           </Card>
 
           <Card
-            title="Progress rings"
+            title="ProgressBar rings"
             description="Circular determinate progress supports serializable center value and label compositions."
           >
             <View direction="row" gap="l" wrap="wrap">

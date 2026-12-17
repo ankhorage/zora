@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { progressRingMeta } from '../../progressMeta';
+import { progressRingMeta } from '../../progressBarMeta';
 
 describe('ProgressRing public contract', () => {
   test('is exported from the component and package entrypoints', async () => {
@@ -38,7 +38,7 @@ describe('ProgressRing public contract', () => {
       thickness: 10,
       centerValue: '68%',
       centerLabel: 'Complete',
-      accessibilityLabel: 'Progress',
+      accessibilityLabel: 'ProgressBar',
       accessibilityValueText: '68% complete',
     });
     expect(Object.keys(progressRingMeta.props).sort()).toEqual(

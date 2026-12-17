@@ -7,7 +7,7 @@ import { Accordion, AccordionItem } from '../accordion/public';
 import { ActivityIndicator } from '../activity-indicator/public';
 import { AppBar } from '../app-bar/public';
 import { AppHeader } from '../app-header/public';
-import { AudioProgress } from '../audio-progress/public';
+import { AudioWaveformProgress } from '../audio-progress/public';
 import { Audio } from '../audio/public';
 import {
   AuthScreen,
@@ -22,11 +22,18 @@ import { Avatar, AvatarGroup } from '../avatar/public';
 import { Badge } from '../badge/public';
 import { BottomSheet } from '../bottom-sheet/public';
 import { Breadcrumbs } from '../breadcrumbs/public';
-import { ActionGroup, Button, ButtonGroup, CTA, IconButton, PaletteIcon } from '../button/public';
+import {
+  ActionGroup,
+  Button,
+  ButtonGroup,
+  CallToActionButton,
+  IconButton,
+  PaletteIconButton,
+} from '../button/public';
 import { Calendar } from '../calendar/public';
 import { Card, MediaCard, MetricCard, PostCard, ProductCard } from '../card/public';
-import { ChatListItem, MessageBubble } from '../chat/public';
-import { ChessBoard, OpeningBook } from '../chess/public';
+import { ChatListItem, ChatMessageBubble } from '../chat/public';
+import { Chessboard, ChessOpeningBook } from '../chess/public';
 import { Chip, ChipGroup } from '../chip/public';
 import { CollectionEditor } from '../collection-editor/public';
 import { ContentRail } from '../content-rail/public';
@@ -37,19 +44,12 @@ import { EmptyState } from '../empty-state/public';
 import { Explorer, FileExplorer, MediaExplorer } from '../explorer/public';
 import { Checkbox, CheckboxGroup } from '../form/checkbox/public';
 import { Field, Form, FormActions, FormError } from '../form/public';
-import { Radio, RadioGroup } from '../form/radio/public';
+import { RadioButton, RadioGroup } from '../form/radio/public';
 import { SearchInput } from '../form/search-input/public';
 import { Select } from '../form/select/public';
 import { Switch } from '../form/switch/public';
 import { TextInput } from '../form/text-input/public';
-import {
-  Game,
-  GameEntity,
-  GameField,
-  GameInputZone,
-  GameMeasurementProbe,
-  GameOverlay,
-} from '../game/public';
+import { Game, GameEntity, GameField, GameInputZone, GameMeasurementProbe } from '../game/public';
 import { Gantt } from '../gantt/public';
 import { Gradient } from '../gradient/public';
 import { GridInteractions } from '../grid-interactions/public';
@@ -59,7 +59,7 @@ import { Hero } from '../hero/public';
 import { Icon } from '../icon/public';
 import { Image } from '../image/public';
 import { KeyboardAvoidingView } from '../keyboard-avoiding-view/public';
-import { AppShell, Divider, Grid, Screen, ScrollView, View } from '../layout/public';
+import { AbsoluteView, AppShell, Divider, Grid, Screen, ScrollView, View } from '../layout/public';
 import { LevelMeter } from '../level-meter/public';
 import { Link } from '../link/public';
 import { FlatList, List, ListItem, ListSection, SectionList } from '../list/public';
@@ -73,11 +73,11 @@ import { PaletteItem } from '../palette-item/public';
 import { Planner } from '../planner/public';
 import { PopoverMenu } from '../popover-menu/public';
 import { Popover } from '../popover/public';
-import { Progress, ProgressRing } from '../progress/public';
+import { ProgressBar, ProgressRing } from '../progress/public';
 import { Rating } from '../rating/public';
 import { Reader } from '../reader/public';
 import { RichText } from '../rich-text/public';
-import { BarcodeScannerView, CameraPermissionView, ScanOverlay } from '../scanner/public';
+import { BarcodeScannerView, CameraPermissionView, ScannerOverlay } from '../scanner/public';
 import { Scheduler } from '../scheduler/public';
 import { ScreenSection, SectionHeader } from '../section/public';
 import { SegmentedControl } from '../segmented-control/public';
@@ -88,11 +88,11 @@ import { Spectrogram } from '../spectrogram/public';
 import { SpectrumAnalyzer } from '../spectrum-analyzer/public';
 import { Surface } from '../surface/public';
 import {
-  CardBack,
-  CardHand,
+  GameTabletop,
   PlayingCard,
+  PlayingCardBack,
+  PlayingCardHand,
   PokerTrainingTable,
-  TabletopTable,
 } from '../tabletop/public';
 import { Tab, TabList, TabPanel, Tabs } from '../tabs/public';
 import { ThemeModeToggle } from '../theme/adapters/inbound/ThemeModeToggle';
@@ -101,6 +101,7 @@ import { TimePicker } from '../time-picker/public';
 import { Timeline } from '../timeline/public';
 import { Toast } from '../toast/public';
 import { Toolbar } from '../toolbar/public';
+import { Tooltip } from '../tooltip/public';
 import { TreeItem, TreeView } from '../tree-view/public';
 import { Heading, Text } from '../typography/public';
 import { Uploader } from '../uploader/public';
@@ -165,14 +166,14 @@ const _ZORA_COMPONENT_REGISTRY = {
   GameField,
   GameInputZone,
   GameMeasurementProbe,
-  GameOverlay,
+  AbsoluteView,
   Gantt,
   Planner,
   Heading,
   Icon,
   IconButton,
-  CTA,
-  PaletteIcon,
+  CallToActionButton,
+  PaletteIconButton,
   Image,
   Map,
   KeyboardAvoidingView,
@@ -183,10 +184,10 @@ const _ZORA_COMPONENT_REGISTRY = {
   Pagination,
   Popover,
   PopoverMenu,
-  Progress,
+  ProgressBar,
   ProgressRing,
   RichText,
-  Radio,
+  RadioButton,
   RadioGroup,
   Rating,
   Reader,
@@ -205,10 +206,11 @@ const _ZORA_COMPONENT_REGISTRY = {
   Text,
   TimePicker,
   Toast,
+  Tooltip,
   Toolbar,
   Uploader,
   Video,
-  AudioProgress,
+  AudioWaveformProgress,
   LevelMeter,
   Spectrogram,
   SpectrumAnalyzer,
@@ -234,7 +236,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   SignInForm,
   SignUpForm,
   ChatListItem,
-  ChessBoard,
+  Chessboard,
   CollectionEditor,
   ContentRail,
   EmptyState,
@@ -253,22 +255,22 @@ const _ZORA_COMPONENT_REGISTRY = {
   List,
   ListItem,
   ListSection,
-  MessageBubble,
-  OpeningBook,
+  ChatMessageBubble,
+  ChessOpeningBook,
   MissingElement,
   PostCard,
   ProductCard,
   BarcodeScannerView,
   CameraPermissionView,
-  ScanOverlay,
+  ScannerOverlay,
   SectionHeader,
   SelectableItem,
   SpatialGrid,
   PaletteItem,
-  CardBack,
-  CardHand,
+  PlayingCardBack,
+  PlayingCardHand,
   PlayingCard,
-  TabletopTable,
+  GameTabletop,
   PokerTrainingTable,
   DescriptionList,
   Timeline,

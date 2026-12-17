@@ -1,52 +1,46 @@
 import { describe, expect, test } from 'bun:test';
 
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
-import type { ZoraComponentMeta } from '../../types/authoring';
 import { ZORA_COLORS } from '../theme/colorModel';
 
 import type { BarcodeScannerViewProps, ZoraComponentEventPayloadKind } from '.';
 import { ZORA_COMPONENT_META } from '.';
-
 const componentMetaByName = new Map(Object.entries(ZORA_COMPONENT_META));
 describe('ZORA_COMPONENT_META public API', () => {
   test('src/index.ts re-exports ZORA_COMPONENT_META', () => {
     expect(ZORA_COMPONENT_META).toBeDefined();
   });
-
   test('src/index.ts re-exports component event metadata types', () => {
     const eventType: ZoraComponentEventPayloadKind = 'button.press';
-
     expect(eventType).toBe('button.press');
   });
 });
-
 describe('ZORA_COMPONENT_META registry coverage', () => {
-  test('registers the six Game components and their canonical placements', () => {
+  test('registers the five Game components and the shared AbsoluteView layout component', () => {
     const names = [
       'Game',
       'GameField',
       'GameEntity',
       'GameInputZone',
       'GameMeasurementProbe',
-      'GameOverlay',
     ] as const;
     const gameMetadata = Object.values(ZORA_COMPONENT_META).filter((meta) =>
       names.some((name) => name === meta.name),
     );
     expect(gameMetadata).toHaveLength(names.length);
     for (const meta of gameMetadata) expect(meta.directManifestNode).toBe(true);
+    expect(ZORA_COMPONENT_META.AbsoluteView.directManifestNode).toBe(true);
     expect(ZORA_COMPONENT_META.Screen.allowedChildren).toContain('Game');
     expect(ZORA_COMPONENT_META.ScreenSection.allowedChildren).toContain('GameField');
     expect(ZORA_COMPONENT_META.Game.allowedChildren).toContain('GameInputZone');
     expect(ZORA_COMPONENT_META.Game.allowedChildren).toContain('GameMeasurementProbe');
     expect(ZORA_COMPONENT_META.GameField.allowedChildren).toContain('GameEntity');
-    expect(ZORA_COMPONENT_META.GameField.allowedChildren).toContain('GameOverlay');
+    expect(ZORA_COMPONENT_META.GameField.allowedChildren).toContain('AbsoluteView');
     expect(ZORA_COMPONENT_META.Game.bindings?.props?.definition?.value.type).toBe('object');
     expect(ZORA_COMPONENT_META.Game.bindings?.events?.output?.payload.eventType).toBe(
       'game.output',
     );
   });
-
   test('covers every public UI React component export (foundation/components/patterns/layout)', async () => {
     const source = await Bun.file('src/index.ts').text();
     const componentExports = Array.from(
@@ -59,7 +53,6 @@ describe('ZORA_COMPONENT_META registry coverage', () => {
       .filter((name) => /^[A-Z][A-Za-z0-9]+$/.test(name))
       .filter((name) => !['GradientRendererProvider', 'ToastProvider'].includes(name));
     componentExports.push('ThemeModeToggle');
-
     for (const name of componentExports) {
       expect(
         componentMetaByName.get(name),
@@ -90,32 +83,6 @@ describe('ZORA_COMPONENT_META event metadata', () => {
 
     expect(eventType).toBe('button.press');
     expect(event?.payloadFields).toEqual([]);
-  });
-
-  test('declares CTA and PaletteIcon metadata sharing Button content modes', () => {
-    const { Button, CTA, PaletteIcon } = ZORA_COMPONENT_META;
-
-    expect(Button.props.orientation?.enum).toEqual(['horizontal', 'vertical']);
-    expect(Button.props.leadingIcon).toMatchObject({ type: 'object' });
-    expect(CTA.props.orientation).toEqual(Button.props.orientation);
-    expect(PaletteIcon.props.iconName).toMatchObject({ type: 'string' });
-    expect(PaletteIcon.events?.press.eventType).toBe('button.press');
-    expect(CTA.events?.press.eventType).toBe('button.press');
-  });
-
-  test('composes CTA and PaletteIcon wherever Button composes, preserving button.press', () => {
-    const { Button, CTA, PaletteIcon } = ZORA_COMPONENT_META;
-    const lists = Object.values<ZoraComponentMeta>(ZORA_COMPONENT_META).flatMap((meta) => [
-      meta.allowedChildren,
-      ...Object.values(meta.slots ?? {}).map((slot) => slot.allowedChildren ?? []),
-    ]);
-    const allows = (list: readonly string[]) =>
-      ['CTA', 'PaletteIcon'].every((c) => list.includes(c));
-
-    expect(lists.filter((list) => list.includes('Button') && !allows(list))).toEqual([]);
-    expect(allows(CONTAINER_ALLOWED_CHILDREN)).toBe(true);
-    expect(CTA.events?.press).toEqual(Button.events?.press);
-    expect(PaletteIcon.events?.press).toEqual(Button.events?.press);
   });
 
   test('declares Link navigation metadata with its serializable press payload', () => {
@@ -222,7 +189,7 @@ describe('ZORA_COMPONENT_META requirement metadata', () => {
   });
 
   test('does not declare runtime requirements for the camera-agnostic scan overlay', () => {
-    expect(ZORA_COMPONENT_META.ScanOverlay.requirements).toBeUndefined();
+    expect(ZORA_COMPONENT_META.ScannerOverlay.requirements).toBeUndefined();
   });
 });
 
@@ -269,7 +236,14 @@ describe('ZORA_COMPONENT_META invariants', () => {
     const expectedLeafNodes = new Set([
       ...['ActivityIndicator', 'AppBar'],
       'Map',
-      ...['Audio', 'AudioProgress', 'LevelMeter', 'Spectrogram', 'SpectrumAnalyzer', 'Waveform'],
+      ...[
+        'Audio',
+        'AudioWaveformProgress',
+        'LevelMeter',
+        'Spectrogram',
+        'SpectrumAnalyzer',
+        'Waveform',
+      ],
       'AuthScreen',
       'ForgotPasswordForm',
       'OAuthProviderButton',
@@ -296,8 +270,8 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'SkeletonList',
       'SkeletonText',
       'IconButton',
-      'CTA',
-      'PaletteIcon',
+      'CallToActionButton',
+      'PaletteIconButton',
       'MetricCard',
       'Uploader',
       'MediaExplorer',
@@ -309,7 +283,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'FormError',
       'Checkbox',
       'CheckboxGroup',
-      'Radio',
+      'RadioButton',
       'RadioGroup',
       'Select',
       'ThemeModeToggle',
@@ -322,20 +296,20 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'Divider',
       'ChatListItem',
       'CameraPermissionView',
-      'ChessBoard',
+      'Chessboard',
       'GameInputZone',
       'GameMeasurementProbe',
-      'OpeningBook',
-      'ScanOverlay',
+      'ChessOpeningBook',
+      'ScannerOverlay',
       'Scheduler',
       'ProductCard',
-      'Progress',
+      'ProgressBar',
       'ProgressRing',
       'Reader',
       'RichText',
       'MissingElement',
       'TimePicker',
-      'TabletopTable',
+      'GameTabletop',
       'PokerTrainingTable',
       'Timeline',
       'DescriptionList',
@@ -353,7 +327,8 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'Game',
       'GameEntity',
       'GameField',
-      'GameOverlay',
+      'AbsoluteView',
+      'Tooltip',
       'Surface',
       'MediaCard',
       'MasterDetail',
@@ -368,7 +343,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'ScreenSection',
       'Card',
       'PostCard',
-      'MessageBubble',
+      'ChatMessageBubble',
       'View',
       'ScrollView',
       'Grid',
@@ -411,7 +386,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
   });
 
   test('Chess and Tabletop retain their direct placement hierarchy without exposing card subprimitives', () => {
-    for (const name of ['CardBack', 'CardHand', 'PlayingCard']) {
+    for (const name of ['PlayingCardBack', 'PlayingCardHand', 'PlayingCard']) {
       expect(
         Object.values(ZORA_COMPONENT_META).find((meta) => meta.name === name)?.directManifestNode,
       ).toBe(false);
@@ -425,21 +400,21 @@ describe('ZORA_COMPONENT_META invariants', () => {
       ZORA_COMPONENT_META.Screen,
       ZORA_COMPONENT_META.ScreenSection,
     ]) {
-      for (const name of ['ChessBoard', 'OpeningBook', 'TabletopTable', 'PokerTrainingTable']) {
+      for (const name of ['Chessboard', 'ChessOpeningBook', 'GameTabletop', 'PokerTrainingTable']) {
         expect(parent.allowedChildren).toContain(name);
       }
     }
-    expect(ZORA_COMPONENT_META.View.allowedChildren).toContain('ChessBoard');
-    expect(ZORA_COMPONENT_META.View.allowedChildren).not.toContain('TabletopTable');
+    expect(ZORA_COMPONENT_META.View.allowedChildren).toContain('Chessboard');
+    expect(ZORA_COMPONENT_META.View.allowedChildren).not.toContain('GameTabletop');
     expect(ZORA_COMPONENT_META.ScrollView.allowedChildren).not.toContain('PokerTrainingTable');
   });
 
   test('Chess and Tabletop presentation bindings retain typed inputs and interaction intents', () => {
-    expect(ZORA_COMPONENT_META.ChessBoard.bindings?.props?.pieces?.value).toEqual({
+    expect(ZORA_COMPONENT_META.Chessboard.bindings?.props?.pieces?.value).toEqual({
       type: 'array',
       itemType: 'object',
     });
-    expect(ZORA_COMPONENT_META.ChessBoard.bindings?.props?.legalTargets?.value).toEqual({
+    expect(ZORA_COMPONENT_META.Chessboard.bindings?.props?.legalTargets?.value).toEqual({
       type: 'array',
       itemType: 'object',
       fields: [
@@ -447,21 +422,21 @@ describe('ZORA_COMPONENT_META invariants', () => {
         { label: 'Row', path: '[].row', type: 'number' },
       ],
     });
-    expect(ZORA_COMPONENT_META.ChessBoard.bindings?.props?.selectedCell?.value).toEqual({
+    expect(ZORA_COMPONENT_META.Chessboard.bindings?.props?.selectedCell?.value).toEqual({
       type: 'object',
       fields: [
         { label: 'Column', path: 'column', type: 'number' },
         { label: 'Row', path: 'row', type: 'number' },
       ],
     });
-    expect(ZORA_COMPONENT_META.OpeningBook.bindings?.props?.moves?.value).toEqual({
+    expect(ZORA_COMPONENT_META.ChessOpeningBook.bindings?.props?.moves?.value).toEqual({
       type: 'array',
       itemType: 'object',
     });
-    expect(ZORA_COMPONENT_META.OpeningBook.bindings?.events?.movePress?.payload.eventType).toBe(
-      'chess.openingMovePress',
-    );
-    expect(ZORA_COMPONENT_META.TabletopTable.bindings?.props?.seats?.value).toEqual({
+    expect(
+      ZORA_COMPONENT_META.ChessOpeningBook.bindings?.events?.movePress?.payload.eventType,
+    ).toBe('chess.openingMovePress');
+    expect(ZORA_COMPONENT_META.GameTabletop.bindings?.props?.seats?.value).toEqual({
       type: 'array',
       itemType: 'object',
     });
@@ -628,10 +603,10 @@ describe('ZORA_COMPONENT_META invariants', () => {
     });
   });
 
-  test('Progress is a direct manifest leaf with serializable defaults', () => {
-    expect(ZORA_COMPONENT_META.Progress.directManifestNode).toBe(true);
-    expect(ZORA_COMPONENT_META.Progress.allowedChildren).toEqual([]);
-    expect(ZORA_COMPONENT_META.Progress.blueprint?.defaultProps).toEqual({
+  test('ProgressBar is a direct manifest leaf with serializable defaults', () => {
+    expect(ZORA_COMPONENT_META.ProgressBar.directManifestNode).toBe(true);
+    expect(ZORA_COMPONENT_META.ProgressBar.allowedChildren).toEqual([]);
+    expect(ZORA_COMPONENT_META.ProgressBar.blueprint?.defaultProps).toEqual({
       value: 50,
       max: 100,
       color: 'primary',
@@ -697,8 +672,8 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'AvatarGroup',
       'Badge',
       'Button',
-      'CTA',
-      'PaletteIcon',
+      'CallToActionButton',
+      'PaletteIconButton',
       'IconButton',
       'View',
       'ScrollView',
@@ -707,7 +682,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'ProductCard',
       'PostCard',
       'ChatListItem',
-      'MessageBubble',
+      'ChatMessageBubble',
       'MissingElement',
     ]);
     expect(rail.slots?.children?.allowedChildren).toEqual(rail.allowedChildren);
