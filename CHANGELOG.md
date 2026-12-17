@@ -1,5 +1,12 @@
 # Changelog
 
+## 32.9.1
+
+### Patch Changes
+
+- 801700a: Update dependencies: `@ankhorage/contracts`.
+- c5b1c20: Update dependencies: `@ankhorage/runtime`.
+
 ## 32.9.0
 
 ### Minor Changes
