@@ -54,9 +54,9 @@ export const progressRingMeta = {
   directManifestNode: true,
   allowedChildren: [],
   blueprint: {
-    label: 'ProgressBar ring',
+    label: 'Progress ring',
     defaultProps: {
-      accessibilityLabel: 'ProgressBar',
+      accessibilityLabel: 'Progress',
       accessibilityValueText: '68% complete',
       centerLabel: 'Complete',
       centerValue: '68%',
@@ -101,7 +101,7 @@ export const progressRingMeta = {
       type: 'string',
       category: 'Accessibility',
       label: 'Accessibility label',
-      default: 'ProgressBar',
+      default: 'Progress',
       authoring: instanceAuthoring,
     },
     accessibilityValueText: {
@@ -114,7 +114,7 @@ export const progressRingMeta = {
     color: {
       type: 'enum',
       category: 'Style',
-      label: 'ProgressBar color',
+      label: 'Progress color',
       enum: [...ZORA_COLORS],
       default: 'primary',
       authoring: instanceAuthoring,

@@ -136,7 +136,7 @@ export const readerMeta = {
     },
     progress: {
       category: 'State',
-      label: 'ProgressBar',
+      label: 'Progress',
       type: 'number',
     },
     canGoPrevious: {

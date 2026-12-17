@@ -22,7 +22,7 @@ test('resolves RadioGroup theme defaults while preserving instance overrides', (
 
 test('icon radio options expose serializable authoring metadata', () => {
   expect(radioGroupMeta.directManifestNode).toBe(true);
-  expect(radioGroupMeta.blueprint.label).toBe('RadioButton button group');
+  expect(radioGroupMeta.blueprint.label).toBe('Radio button group');
   expect(radioGroupMeta.blueprint.defaultProps.options.map((option) => option.value)).toContain(
     radioGroupMeta.blueprint.defaultProps.defaultValue,
   );

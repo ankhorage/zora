@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { Chessboard } from '../src/features/chess/public';
-import type { ChessBoardCell, ChessMoveAttempt } from '../src/types/chess';
+import type { ChessboardCell, ChessMoveAttempt } from '../src/types/chess';
 
 interface ChessAcceptanceState {
   readonly events: readonly string[];
@@ -31,7 +31,7 @@ const moves: ChessMoveAttempt[] = [];
 
 /*** Mount rectangular, caller-controlled boards for native Chromium input acceptance. */
 function ChessChromiumAcceptance() {
-  const [selectedCell, setSelectedCell] = useState<ChessBoardCell | null>(null);
+  const [selectedCell, setSelectedCell] = useState<ChessboardCell | null>(null);
   const [width, setWidth] = useState(600);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ function ChessChromiumAcceptance() {
     };
   }, []);
 
-  const onCellPress = (cell: ChessBoardCell) => {
+  const onCellPress = (cell: ChessboardCell) => {
     events.push(`press:${cell.column}:${cell.row}`);
     setSelectedCell(cell);
   };

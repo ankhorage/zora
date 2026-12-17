@@ -40,7 +40,7 @@ test('data props bind to object values and never to callbacks or buffers', () =>
 test('seek and range interactions are normalized events', () => {
   const waveform = ZORA_COMPONENT_META.Waveform?.bindings?.events;
   expect(waveform?.seek?.payload?.fields).toEqual([
-    { label: 'ProgressBar', path: 'progress', type: 'number' },
+    { label: 'Progress', path: 'progress', type: 'number' },
   ]);
   expect(waveform?.rangeChange?.payload?.eventType).toBe('waveform.rangeChange');
   expect(

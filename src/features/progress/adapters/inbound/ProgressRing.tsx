@@ -13,7 +13,7 @@ function ProgressRingInner({
   themeId: _themeId,
   mode: _mode,
   interactionPolicy: _interactionPolicy,
-  accessibilityLabel = 'ProgressBar',
+  accessibilityLabel = 'Progress',
   accessibilityValueText,
   centerLabel,
   centerValue,

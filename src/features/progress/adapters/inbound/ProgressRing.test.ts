@@ -38,7 +38,7 @@ describe('ProgressRing public contract', () => {
       thickness: 10,
       centerValue: '68%',
       centerLabel: 'Complete',
-      accessibilityLabel: 'ProgressBar',
+      accessibilityLabel: 'Progress',
       accessibilityValueText: '68% complete',
     });
     expect(Object.keys(progressRingMeta.props).sort()).toEqual(

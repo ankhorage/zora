@@ -128,6 +128,8 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'Grid',
   'Gradient',
   'Divider',
+  'AbsoluteView',
+  'Tooltip',
   'Text',
   'Heading',
   'Icon',

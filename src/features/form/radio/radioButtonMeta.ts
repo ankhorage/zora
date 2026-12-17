@@ -29,7 +29,7 @@ export const radioGroupMeta = {
   directManifestNode: true,
   allowedChildren: [],
   blueprint: {
-    label: 'RadioButton button group',
+    label: 'Radio button group',
     defaultProps: {
       defaultValue: 'option-b',
       options: [

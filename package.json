@@ -3455,7 +3455,7 @@
             "properties": {
               "progress": {
                 "type": "number",
-                "title": "ProgressBar"
+                "title": "Progress"
               }
             }
           }

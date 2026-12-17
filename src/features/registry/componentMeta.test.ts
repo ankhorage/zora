@@ -41,6 +41,14 @@ describe('ZORA_COMPONENT_META registry coverage', () => {
       'game.output',
     );
   });
+  test('exposes AbsoluteView and Tooltip in generic containers while preserving Game placement', () => {
+    for (const name of ['View', 'Screen', 'ScreenSection'] as const) {
+      expect(ZORA_COMPONENT_META[name].allowedChildren).toContain('AbsoluteView');
+      expect(ZORA_COMPONENT_META[name].allowedChildren).toContain('Tooltip');
+    }
+    expect(ZORA_COMPONENT_META.Game.allowedChildren).toContain('AbsoluteView');
+    expect(ZORA_COMPONENT_META.GameField.allowedChildren).toContain('AbsoluteView');
+  });
   test('covers every public UI React component export (foundation/components/patterns/layout)', async () => {
     const source = await Bun.file('src/index.ts').text();
     const componentExports = Array.from(
