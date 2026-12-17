@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v32.8.0",
+      "value": "v32.8.1",
       "color": "cb3837"
     },
     {
@@ -7193,6 +7193,7 @@
         "src/features/structure-projection/utils/createContainerFragment.ts",
         "src/features/structure-projection/utils/createEntryNode.ts",
         "src/features/structure-projection/utils/createKeyAddControls.ts",
+        "src/features/structure-projection/utils/createKeyRenameControl.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
         "src/features/structure-projection/utils/createTextFragment.ts",
         "src/features/structure-projection/utils/isEditable.ts",
@@ -7261,6 +7262,7 @@
         "src/features/structure-projection/utils/createActionButton.ts",
         "src/features/structure-projection/utils/createContainerFragment.ts",
         "src/features/structure-projection/utils/createEntryNode.ts",
+        "src/features/structure-projection/utils/createListReorderButtons.ts",
         "src/features/structure-projection/utils/createLiteral.ts",
         "src/features/structure-projection/utils/createMutationEvent.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
@@ -7472,10 +7474,7 @@
       "dependencies": [
         "src/features/structure-projection/utils/collectFragments.ts",
         "src/features/structure-projection/utils/createActionButton.ts",
-        "src/features/structure-projection/utils/createBindingEntry.ts",
-        "src/features/structure-projection/utils/createDraftPath.ts",
-        "src/features/structure-projection/utils/createEventValue.ts",
-        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createKeyDraftControl.ts",
         "src/features/structure-projection/utils/createLiteral.ts",
         "src/features/structure-projection/utils/createMutationEvent.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
@@ -7485,6 +7484,54 @@
       ],
       "exports": [
         "createKeyAddControls"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createDraftPath.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createKeyDraftControl"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createKeyRenameControl"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createListReorderButtons.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/isEditable.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createListReorderButtons"
       ]
     },
     {
@@ -93829,12 +93876,12 @@
     },
     {
       "name": "projectKeyedCollection",
-      "description": "Project a value-map or entity-registry entry by entry; keys are identity and are never renamed.",
+      "description": "Project keyed entries; value-map keys can rename while entity-registry identities stay immutable.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectKeyedCollection.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -93906,12 +93953,12 @@
     },
     {
       "name": "projectOrderedList",
-      "description": "Project an ordered list item by item; append sets the next index, remove unsets an index.",
+      "description": "Project an ordered list item by item, retaining positional order and duplicate values.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectOrderedList.ts",
-        "line": 25,
+        "line": 26,
         "column": 1
       }
     },
@@ -93922,7 +93969,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectOrderedList.ts",
-        "line": 65,
+        "line": 68,
         "column": 1
       }
     },
@@ -94159,7 +94206,7 @@
     },
     {
       "name": "createDraftPath",
-      "description": "Runtime state path of the new-key draft for one collection position.",
+      "description": "Runtime state path of one role-specific key draft for a complete collection position.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -94208,7 +94255,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "line": 32,
+        "line": 29,
         "column": 1
       }
     },
@@ -94219,7 +94266,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "line": 38,
+        "line": 35,
         "column": 9
       }
     },
@@ -94230,7 +94277,62 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "line": 78,
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "createKeyDraftControl",
+      "description": "Create one Runtime-backed key draft TextInput for adding or renaming a keyed collection entry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "createKeyRenameControl",
+      "description": "Create a value-map key draft and dispatch the owner-authorized canonical rename-key mutation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "createListReorderButtons",
+      "description": "Create adjacent-order controls that dispatch canonical ordered-list moves through the owner mutation path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "createReorderButton",
+      "description": "Move one positional item by one slot through Structure's atomic ordered-list mutation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "createListItemPosition",
+      "description": "Describe one list item position so adjacent editability can be checked before a move is emitted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "line": 68,
         "column": 1
       }
     },
@@ -94263,7 +94365,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createMutationEvent.ts",
-        "line": 16,
+        "line": 29,
         "column": 1
       }
     },
@@ -101814,6 +101916,11 @@
       },
       {
         "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
         "toPath": "src/features/structure-projection/utils/createNodeId.ts",
         "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
       },
@@ -101970,6 +102077,11 @@
       {
         "fromPath": "src/features/structure-projection/projectOrderedList.ts",
         "toPath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createListReorderButtons.ts",
         "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
       },
       {
@@ -103674,22 +103786,7 @@
       },
       {
         "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
-        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
-      },
-      {
-        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "toPath": "src/features/structure-projection/utils/createDraftPath.ts",
-        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
-      },
-      {
-        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
-        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
-      },
-      {
-        "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "toPath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
         "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
       },
       {
@@ -103716,6 +103813,111 @@
         "fromPath": "src/features/structure-projection/utils/createKeyAddControls.ts",
         "toPath": "src/features/structure-projection/utils/dereferenceDescriptor.ts",
         "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "toPath": "src/features/structure-projection/utils/createDraftPath.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+        "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+        "toPath": "src/features/structure-projection/utils/createKeyDraftControl.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createKeyRenameControl.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createListReorderButtons.ts",
+        "toPath": "src/features/structure-projection/utils/isEditable.ts",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
       },
       {
         "fromPath": "src/features/structure-projection/utils/createMutationEvent.ts",
@@ -110253,6 +110455,12 @@
         "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
       },
       {
+        "fromSymbol": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toSymbol": "createKeyRenameControl",
+        "callExpression": "createKeyRenameControl",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
         "fromSymbol": "projectKeyedCollection",
         "toSymbol": "createTextFragment",
         "callExpression": "createTextFragment",
@@ -110512,6 +110720,12 @@
       },
       {
         "fromSymbol": "src/features/structure-projection/projectOrderedList.ts",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectOrderedList.ts",
         "toSymbol": "createEntryNode",
         "callExpression": "createEntryNode",
         "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
@@ -110524,8 +110738,8 @@
       },
       {
         "fromSymbol": "src/features/structure-projection/projectOrderedList.ts",
-        "toSymbol": "isEditable",
-        "callExpression": "isEditable",
+        "toSymbol": "createListReorderButtons",
+        "callExpression": "createListReorderButtons",
         "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
       },
       {
@@ -113278,14 +113492,8 @@
       },
       {
         "fromSymbol": "createOpenKeyControls",
-        "toSymbol": "createDraftPath",
-        "callExpression": "createDraftPath",
-        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
-      },
-      {
-        "fromSymbol": "createOpenKeyControls",
-        "toSymbol": "createLiteral",
-        "callExpression": "createLiteral",
+        "toSymbol": "createKeyDraftControl",
+        "callExpression": "createKeyDraftControl",
         "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
       },
       {
@@ -113302,30 +113510,6 @@
       },
       {
         "fromSymbol": "createOpenKeyControls",
-        "toSymbol": "createNodeId",
-        "callExpression": "createNodeId",
-        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
-      },
-      {
-        "fromSymbol": "createOpenKeyControls",
-        "toSymbol": "createFieldNode",
-        "callExpression": "createFieldNode",
-        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
-      },
-      {
-        "fromSymbol": "createOpenKeyControls",
-        "toSymbol": "createBindingEntry",
-        "callExpression": "createBindingEntry",
-        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
-      },
-      {
-        "fromSymbol": "createOpenKeyControls",
-        "toSymbol": "createEventValue",
-        "callExpression": "createEventValue",
-        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
-      },
-      {
-        "fromSymbol": "createOpenKeyControls",
         "toSymbol": "createPathExpression",
         "callExpression": "createPathExpression",
         "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
@@ -113338,8 +113522,20 @@
       },
       {
         "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
         "toSymbol": "createActionButton",
         "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createOpenKeyControls",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
         "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
       },
       {
@@ -113347,6 +113543,126 @@
         "toSymbol": "createMutationEvent",
         "callExpression": "createMutationEvent",
         "sourcePath": "src/features/structure-projection/utils/createKeyAddControls.ts"
+      },
+      {
+        "fromSymbol": "createKeyDraftControl",
+        "toSymbol": "createDraftPath",
+        "callExpression": "createDraftPath",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyDraftControl",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyDraftControl",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyDraftControl",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyDraftControl",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyDraftControl",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/utils/createKeyDraftControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyRenameControl",
+        "toSymbol": "createKeyDraftControl",
+        "callExpression": "createKeyDraftControl",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyRenameControl",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyRenameControl",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyRenameControl",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyRenameControl",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromSymbol": "createKeyRenameControl",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/utils/createKeyRenameControl.ts"
+      },
+      {
+        "fromSymbol": "createListReorderButtons",
+        "toSymbol": "isEditable",
+        "callExpression": "isEditable",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromSymbol": "createListReorderButtons",
+        "toSymbol": "createListItemPosition",
+        "callExpression": "createListItemPosition",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromSymbol": "createListReorderButtons",
+        "toSymbol": "createReorderButton",
+        "callExpression": "createReorderButton",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromSymbol": "createReorderButton",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromSymbol": "createReorderButton",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromSymbol": "createReorderButton",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromSymbol": "createReorderButton",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
+      },
+      {
+        "fromSymbol": "createReorderButton",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/utils/createListReorderButtons.ts"
       },
       {
         "fromSymbol": "createMutationEvent",

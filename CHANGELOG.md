@@ -1,5 +1,20 @@
 # Changelog
 
+## 32.8.1
+
+### Patch Changes
+
+- fd46074: Update dependencies: `@ankhorage/surface`.
+- 582e515: Update dependencies: `@ankhorage/navigator`.
+- ae74fdc: Add ordered-list reordering and value-map key renaming to the canonical Structure-to-UiNode projection.
+- 38409f3: Update dependencies: `@ankhorage/contracts`.
+- a5a18bb: Update dependencies: `@ankhorage/runtime`.
+- 3db1a15: Update dependencies: `@ankhorage/runtime`.
+- bb404b2: Update dependencies: `@ankhorage/runtime`, `@ankhorage/surface`.
+- dcb1510: Update dependencies: `@ankhorage/runtime`.
+- fe169ca: Update dependencies: `@ankhorage/surface`.
+- dd41b52: Update dependencies: `@ankhorage/contracts`.
+
 ## 32.8.0
 
 ### Minor Changes
