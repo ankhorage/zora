@@ -133,3 +133,50 @@ test('maps serializable Timeline markers through the runtime while preserving it
     browser.close();
   }
 });
+
+test('renders Timeline items with repeated ids without colliding React keys', async () => {
+  const { Timeline, ZoraProvider } = await loadTimelineRuntime();
+  const { createRoot } = await import('react-dom/client');
+  const { flushSync } = await import('react-dom');
+  const browser = new Window();
+  const container = browser.document.createElement('div');
+  const errors: unknown[][] = [];
+  const original = console.error;
+  console.error = (...args: unknown[]) => {
+    errors.push(args);
+  };
+  Object.assign(globalThis, {
+    window: browser,
+    document: browser.document,
+    IS_REACT_ACT_ENVIRONMENT: false,
+  });
+  const root = createRoot(container as unknown as Element);
+
+  try {
+    flushSync(() => {
+      root.render(
+        <ZoraProvider mode="light">
+          <Timeline
+            items={[
+              { id: 'a', title: 'First' },
+              { id: 'b', title: 'Unique' },
+              { id: 'a', title: 'Second' },
+              { id: 'a::1', title: 'Literal' },
+              { id: 'a', title: 'Third' },
+            ]}
+          />
+        </ZoraProvider>,
+      );
+    });
+
+    const text = container.textContent;
+    for (const title of ['First', 'Unique', 'Second', 'Literal', 'Third']) {
+      expect(text).toContain(title);
+    }
+    expect(errors.filter((args) => String(args[0]).includes('same key'))).toEqual([]);
+  } finally {
+    flushSync(() => root.unmount());
+    console.error = original;
+    browser.close();
+  }
+});
