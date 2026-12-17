@@ -267,7 +267,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
 
   test('direct manifest node leaf/container rules', () => {
     const expectedLeafNodes = new Set([
-      'ActivityIndicator',
+      ...['ActivityIndicator', 'AppBar'],
       'Map',
       ...['Audio', 'AudioProgress', 'LevelMeter', 'Spectrogram', 'SpectrumAnalyzer', 'Waveform'],
       'AuthScreen',

@@ -107,6 +107,23 @@ test('final ownership form and tab components retain bindings in core metadata',
   expect(meta.Tabs?.bindings?.events?.valueChange?.payload?.eventType).toBe('tabs.valueChange');
 });
 
+test('AppBar exposes the composed application header regions through existing interactive nodes', () => {
+  const appBar = ZORA_COMPONENT_META.AppBar;
+
+  expect(appBar?.directManifestNode).toBe(true);
+  expect(appBar?.slots?.branding?.allowedChildren).toEqual(['Heading', 'Icon', 'Image', 'Text']);
+  expect(appBar?.slots?.workspace?.allowedChildren).toEqual(['Select']);
+  expect(appBar?.slots?.search?.allowedChildren).toEqual(['SearchInput']);
+  expect(appBar?.slots?.actions?.allowedChildren).toContain('ActionGroup');
+  expect(ZORA_COMPONENT_META.Select?.bindings?.events?.valueChange?.payload?.eventType).toBe(
+    'select.valueChange',
+  );
+  expect(ZORA_COMPONENT_META.SearchInput?.bindings?.events?.submit?.payload?.eventType).toBe(
+    'searchInput.submit',
+  );
+  expect(ZORA_COMPONENT_META.IconButton?.events?.press?.eventType).toBe('iconButton.press');
+});
+
 test('Select retains reactive options and searchable manifest bindings', () => {
   const select = ZORA_COMPONENT_META.Select;
   expect(select?.bindings?.props?.options?.value).toMatchObject({
