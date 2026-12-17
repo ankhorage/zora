@@ -4,8 +4,30 @@ import type { ZoraComponentMeta } from '../../types/authoring';
 export const appBarMeta = {
   name: 'AppBar',
   category: 'component',
-  directManifestNode: false,
+  directManifestNode: true,
   allowedChildren: [],
-  note: 'Application chrome component; not represented as a manifest node in v1.',
-  props: { inverted: INVERTED_POLARITY_PROP },
+  description:
+    'Application header chrome with declarative branding, workspace, search, and action regions.',
+  blueprint: { label: 'Application header' },
+  slots: {
+    branding: { label: 'Branding', allowedChildren: ['Heading', 'Icon', 'Image', 'Text'] },
+    workspace: { label: 'Workspace selection', allowedChildren: ['Select'] },
+    search: { label: 'Search', allowedChildren: ['SearchInput'] },
+    actions: {
+      label: 'Actions',
+      allowedChildren: ['ActionGroup', 'Button', 'CTA', 'IconButton', 'PaletteIcon'],
+    },
+  },
+  props: {
+    inverted: INVERTED_POLARITY_PROP,
+    divider: { category: 'Layout', default: true, label: 'Show divider', type: 'boolean' },
+    safeAreaTop: {
+      category: 'Layout',
+      default: true,
+      label: 'Respect top safe area',
+      type: 'boolean',
+    },
+    subtitle: { category: 'Content', label: 'Subtitle', type: 'string' },
+    title: { category: 'Content', label: 'Title', type: 'string' },
+  },
 } as const satisfies ZoraComponentMeta;

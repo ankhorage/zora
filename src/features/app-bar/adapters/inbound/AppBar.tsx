@@ -24,6 +24,9 @@ function AppBarInner({
   title,
   subtitle,
   leading,
+  branding,
+  workspace,
+  search,
   actions,
   overflow,
   appMode,
@@ -36,15 +39,18 @@ function AppBarInner({
   const { theme } = useZoraTheme();
   const resolvedMode = resolveMode(appMode);
   const isSelectionMode = resolvedMode.type === 'selection';
-  const resolvedLeading = leading ?? resolveSelectionLeading(resolvedMode, interactionPolicy);
+  const resolvedLeading =
+    branding ?? leading ?? resolveSelectionLeading(resolvedMode, interactionPolicy);
   const overflowMenu = resolveOverflowMenu(overflow, interactionPolicy, testID);
   const resolvedTrailing = resolveTrailing(actions, overflowMenu);
   const resolvedCenter = resolveCenter({
     children,
     isSelectionMode,
     resolvedMode,
+    search,
     subtitle,
     title,
+    workspace,
   });
 
   return (
@@ -149,15 +155,32 @@ function resolveCenter({
   children,
   isSelectionMode,
   resolvedMode,
+  search,
   subtitle,
   title,
+  workspace,
 }: {
   children: React.ReactNode;
   isSelectionMode: boolean;
   resolvedMode: AppBarMode;
+  search: React.ReactNode;
   subtitle: React.ReactNode;
   title: React.ReactNode;
+  workspace: React.ReactNode;
 }): React.ReactNode {
+  if (workspace !== undefined || search !== undefined) {
+    return (
+      <View align="center" direction="row" flex={1} gap="s" minWidth={0} wrap="nowrap">
+        {workspace}
+        {search !== undefined ? (
+          <View flex={1} minWidth={0}>
+            {search}
+          </View>
+        ) : null}
+        {children}
+      </View>
+    );
+  }
   if (children !== undefined) return children;
   if (isSelectionMode && resolvedMode.type === 'selection') {
     return (

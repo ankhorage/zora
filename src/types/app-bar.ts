@@ -30,11 +30,14 @@ export interface AppBarOverflowMenu {
 export interface AppBarProps extends ZoraBaseProps {
   actions?: React.ReactNode;
   appMode?: AppBarMode;
+  branding?: React.ReactNode;
   children?: React.ReactNode;
   divider?: boolean;
   leading?: React.ReactNode;
   overflow?: AppBarOverflowMenu;
   safeAreaTop?: boolean;
+  search?: React.ReactNode;
   subtitle?: React.ReactNode;
   title?: React.ReactNode;
+  workspace?: React.ReactNode;
 }
