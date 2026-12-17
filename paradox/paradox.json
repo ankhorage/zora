@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.0.0",
+      "value": "v33.0.1",
       "color": "cb3837"
     },
     {
@@ -1502,6 +1502,7 @@
       "path": "src/features/card/adapters/inbound/Card.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/card/utils/resolveCardStyle.ts",
         "src/features/card/utils/resolveCardThemeRecipe.ts",
         "src/features/card/utils/resolveCardVariant.ts",
         "src/features/card/utils/themeRecipeMeta.ts",
@@ -1657,6 +1658,14 @@
         "PostCardProps",
         "ProductCard",
         "ProductCardProps"
+      ]
+    },
+    {
+      "path": "src/features/card/utils/resolveCardStyle.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveCardStyle"
       ]
     },
     {
@@ -17041,7 +17050,7 @@
       "modulePath": "src/features/card/adapters/inbound/Card.tsx",
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/Card.tsx",
-        "line": 21,
+        "line": 22,
         "column": 14
       },
       "exportPaths": [
@@ -17134,6 +17143,13 @@
           "name": "backgroundLayers",
           "kind": "property",
           "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bg",
+          "kind": "property",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -63151,7 +63167,7 @@
       "modulePath": "src/features/card/adapters/inbound/Card.tsx",
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/Card.tsx",
-        "line": 21,
+        "line": 22,
         "column": 14
       },
       "exportPaths": [
@@ -63209,6 +63225,12 @@
         {
           "name": "backgroundLayers",
           "type": "readonly BackgroundLayer[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "bg",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -85805,7 +85827,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/Card.tsx",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -85982,6 +86004,17 @@
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/ProductCard.tsx",
         "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCardStyle",
+      "description": "Merges an individual Card background into the style forwarded to the Surface Card; the published Surface Card contract exposes background colour only through `style`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/card/utils/resolveCardStyle.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -105455,6 +105488,11 @@
       },
       {
         "fromPath": "src/features/card/adapters/inbound/Card.tsx",
+        "toPath": "src/features/card/utils/resolveCardStyle.ts",
+        "sourcePath": "src/features/card/adapters/inbound/Card.tsx"
+      },
+      {
+        "fromPath": "src/features/card/adapters/inbound/Card.tsx",
         "toPath": "src/features/card/utils/resolveCardThemeRecipe.ts",
         "sourcePath": "src/features/card/adapters/inbound/Card.tsx"
       },
@@ -115760,6 +115798,12 @@
         "fromSymbol": "CardInner",
         "toSymbol": "resolveCardThemeRecipe",
         "callExpression": "resolveCardThemeRecipe",
+        "sourcePath": "src/features/card/adapters/inbound/Card.tsx"
+      },
+      {
+        "fromSymbol": "CardInner",
+        "toSymbol": "resolveCardStyle",
+        "callExpression": "resolveCardStyle",
         "sourcePath": "src/features/card/adapters/inbound/Card.tsx"
       },
       {

@@ -438,6 +438,7 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_calendar_public_ts
   module_src_features_card_adapters_inbound_Card_tsx["src/features/card/adapters/inbound/Card.tsx"]
   package__ankhorage_zora -.-> module_src_features_card_adapters_inbound_Card_tsx
+  module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_card_utils_resolveCardStyle_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_card_utils_resolveCardThemeRecipe_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_card_utils_resolveCardVariant_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_card_utils_themeRecipeMeta_ts
@@ -507,6 +508,8 @@ graph TD
   module_src_features_card_productCardMeta_ts --> module_src_types_authoring_ts
   module_src_features_card_public_ts["src/features/card/public.ts"]
   package__ankhorage_zora -.-> module_src_features_card_public_ts
+  module_src_features_card_utils_resolveCardStyle_ts["src/features/card/utils/resolveCardStyle.ts"]
+  package__ankhorage_zora -.-> module_src_features_card_utils_resolveCardStyle_ts
   module_src_features_card_utils_resolveCardThemeRecipe_ts["src/features/card/utils/resolveCardThemeRecipe.ts"]
   package__ankhorage_zora -.-> module_src_features_card_utils_resolveCardThemeRecipe_ts
   module_src_features_card_utils_resolveCardThemeRecipe_ts --> module_src_types_card_ts

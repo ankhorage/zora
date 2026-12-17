@@ -1359,7 +1359,7 @@ Source: `src/types/scanner.ts:19:1`
 
 Kind: `value`
 Module: `src/features/card/adapters/inbound/Card.tsx`
-Source: `src/features/card/adapters/inbound/Card.tsx:21:14`
+Source: `src/features/card/adapters/inbound/Card.tsx:22:14`
 
 Structured content container with built-in heading, description, actions, and footer slots.
 
@@ -1385,6 +1385,7 @@ Source: `src/types/card.ts:9:1`
 | align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
+| bg | property | `string \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | columnGap | property | `Responsive<SpaceValue> \| undefined` | no |  |

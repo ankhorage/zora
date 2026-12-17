@@ -5379,7 +5379,7 @@
     "modulePath": "src/features/card/adapters/inbound/Card.tsx",
     "sourceLocation": {
       "filePath": "src/features/card/adapters/inbound/Card.tsx",
-      "line": 21,
+      "line": 22,
       "column": 14
     },
     "exportPaths": [
@@ -5472,6 +5472,13 @@
         "name": "backgroundLayers",
         "kind": "property",
         "type": "readonly BackgroundLayer[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "bg",
+        "kind": "property",
+        "type": "string | undefined",
         "required": false,
         "description": null
       },

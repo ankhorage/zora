@@ -1392,7 +1392,7 @@ Export paths: `src/index.ts`
 
 ## Card
 
-Source: `src/features/card/adapters/inbound/Card.tsx:21:14`
+Source: `src/features/card/adapters/inbound/Card.tsx:22:14`
 
 Structured content container with built-in heading, description, actions, and footer slots.
 
@@ -1412,6 +1412,7 @@ Export paths: `src/index.ts`
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
+| bg | `string \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
 | columnGap | `Responsive<SpaceValue> \| undefined` | no | — |  |

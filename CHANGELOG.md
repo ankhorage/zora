@@ -1,5 +1,14 @@
 # Changelog
 
+## 33.0.1
+
+### Patch Changes
+
+- 410492b: Update dependencies: `@ankhorage/runtime`.
+- 30a0260: Expose an individual background colour on `Card` through the `bg` prop and its component metadata, so migrated cards keep their own background.
+- 0337fb8: Update dependencies: `@ankhorage/runtime`.
+- f9472c0: Update dependencies: `@ankhorage/surface`.
+
 ## 33.0.0
 
 ### Major Changes
