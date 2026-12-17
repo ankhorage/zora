@@ -1,5 +1,26 @@
 # Changelog
 
+## 32.9.3
+
+### Patch Changes
+
+- 99c5a36: Update dependencies: `@ankhorage/contracts`.
+
+## 32.9.2
+
+### Patch Changes
+
+- 55eef85: Update dependencies: `@ankhorage/navigator`.
+- 8c9ba9a: Update dependencies: `@ankhorage/navigator`.
+- 8e4867e: Update dependencies: `@ankhorage/contracts`.
+
+## 32.9.1
+
+### Patch Changes
+
+- 801700a: Update dependencies: `@ankhorage/contracts`.
+- c5b1c20: Update dependencies: `@ankhorage/runtime`.
+
 ## 32.9.0
 
 ### Minor Changes
