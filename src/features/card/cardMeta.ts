@@ -38,6 +38,12 @@ export const cardMeta = {
       label: 'Eyebrow',
       authoring: { authority: 'instance' },
     },
+    bg: {
+      type: 'color',
+      category: 'Style',
+      label: 'Background',
+      authoring: { authority: 'instance' },
+    },
     tone: {
       type: 'enum',
       category: 'Style',

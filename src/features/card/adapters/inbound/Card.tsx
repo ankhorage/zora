@@ -8,6 +8,7 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
 import { Heading } from '../../../typography/public';
 import { Text } from '../../../typography/public';
+import { resolveCardStyle } from '../../utils/resolveCardStyle';
 import { resolveCardThemeRecipe } from '../../utils/resolveCardThemeRecipe';
 import { resolveCardVariant } from '../../utils/resolveCardVariant';
 import { cardThemeRecipeMeta } from '../../utils/themeRecipeMeta';
@@ -33,6 +34,8 @@ function CardInner({
   compact,
   padding,
   radius,
+  bg,
+  style,
   onPress,
   interactionPolicy,
   ...props
@@ -50,6 +53,7 @@ function CardInner({
       {...props}
       p={recipe.padding}
       radius={recipe.radius}
+      style={resolveCardStyle(style, bg)}
       variant={resolveCardVariant(recipe.tone)}
       onPress={isInteractive && !passive ? onPress : undefined}
     >
