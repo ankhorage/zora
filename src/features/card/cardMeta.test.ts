@@ -1,0 +1,20 @@
+import { describe, expect, test } from 'bun:test';
+
+import { LAYOUT_PROPS } from '../layout/constants';
+
+import { cardMeta } from './cardMeta';
+
+describe('cardMeta layout contract', () => {
+  test('exposes the canonical responsive size and flex props', () => {
+    expect(cardMeta.props.width).toEqual(LAYOUT_PROPS.width);
+    expect(cardMeta.props.minWidth).toEqual(LAYOUT_PROPS.minWidth);
+    expect(cardMeta.props.maxWidth).toEqual(LAYOUT_PROPS.maxWidth);
+    expect(cardMeta.props.flex).toEqual(LAYOUT_PROPS.flex);
+  });
+
+  test('keeps the explicit background and themed padding and radius props', () => {
+    expect(cardMeta.props.bg.type).toBe('color');
+    expect(cardMeta.props.padding.type).toBe('spacing');
+    expect(cardMeta.props.radius.type).toBe('radius');
+  });
+});
