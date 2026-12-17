@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.9.3
+
+### Patch Changes
+
+- 99c5a36: Update dependencies: `@ankhorage/contracts`.
+
 ## 32.9.2
 
 ### Patch Changes
