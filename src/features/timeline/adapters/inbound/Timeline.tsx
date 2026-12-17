@@ -39,6 +39,28 @@ function resolveRoleSemantics(theme: SurfaceTheme, color: ZoraColor): RoleSemant
   }
 }
 
+/***
+ * Resolves one deterministic internal React key per item. Ids that occur once keep their identity;
+ * the first occurrence of a repeated id keeps it too, and later occurrences receive an occurrence
+ * suffix that never collides with any id present in the list.
+ */
+function resolveItemKeys(items: readonly TimelineItem[]): readonly string[] {
+  const used = new Set(items.map((item) => item.id));
+  const seen = new Map<string, number>();
+
+  return items.map((item) => {
+    const occurrence = seen.get(item.id) ?? 0;
+    seen.set(item.id, occurrence + 1);
+    if (occurrence === 0) return item.id;
+
+    const nextFree = (n: number): string =>
+      used.has(`${item.id}::${n}`) ? nextFree(n + 1) : `${item.id}::${n}`;
+    const key = nextFree(occurrence);
+    used.add(key);
+    return key;
+  });
+}
+
 function TimelineInner({
   themeId: _themeId,
   mode: _mode,
@@ -55,6 +77,8 @@ function TimelineInner({
     ? imageMarkerSize
     : iconMarkerSize;
 
+  const itemKeys = resolveItemKeys(items);
+
   const renderItem = (item: TimelineItem, index: number) => {
     const status = item.status ?? 'neutral';
     const role = resolveRoleSemantics(theme, status);
@@ -67,7 +91,7 @@ function TimelineInner({
         align="stretch"
         direction="row"
         gap="m"
-        key={item.id}
+        key={itemKeys.at(index)}
         testID={item.testID}
         wrap="nowrap"
       >
