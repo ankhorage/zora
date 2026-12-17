@@ -3,8 +3,8 @@ export type {
   BarcodeScanResult,
   CameraPermissionStatus,
   CameraPermissionViewProps,
-  ScanOverlayProps,
+  ScannerOverlayProps,
 } from '../../types/scanner';
 export { BarcodeScannerView } from './adapters/inbound/BarcodeScannerView';
 export { CameraPermissionView } from './adapters/inbound/CameraPermissionView';
-export { ScanOverlay } from './adapters/inbound/ScanOverlay';
+export { ScannerOverlay } from './adapters/inbound/ScannerOverlay';

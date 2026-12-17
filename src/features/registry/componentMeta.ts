@@ -4,7 +4,7 @@ import { accordionMeta } from '../accordion/accordionMeta';
 import { activityIndicatorMeta } from '../activity-indicator/activityIndicatorMeta';
 import { appBarMeta } from '../app-bar/appBarMeta';
 import { appHeaderMeta } from '../app-header/appHeaderMeta';
-import { audioProgressMeta } from '../audio-progress/audioProgressMeta';
+import { audioWaveformProgressMeta } from '../audio-progress/audioWaveformProgressMeta';
 import { audioMeta } from '../audio/audioMeta';
 import { authScreenMeta } from '../auth/authScreenMeta';
 import { forgotPasswordFormMeta } from '../auth/forgotPasswordFormMeta';
@@ -21,9 +21,9 @@ import { breadcrumbsMeta } from '../breadcrumbs/breadcrumbsMeta';
 import { actionGroupMeta } from '../button/actionGroupMeta';
 import { buttonGroupMeta } from '../button/buttonGroupMeta';
 import { buttonMeta } from '../button/buttonMeta';
-import { ctaMeta } from '../button/ctaMeta';
+import { callToActionButtonMeta } from '../button/callToActionButtonMeta';
 import { iconButtonMeta } from '../button/iconButtonMeta';
-import { paletteIconMeta } from '../button/paletteIconMeta';
+import { paletteIconButtonMeta } from '../button/paletteIconButtonMeta';
 import { calendarMeta } from '../calendar/calendarMeta';
 import { cardMeta } from '../card/cardMeta';
 import { mediaCardMeta } from '../card/mediaCardMeta';
@@ -31,8 +31,8 @@ import { metricCardMeta } from '../card/metricCardMeta';
 import { postCardMeta } from '../card/postCardMeta';
 import { productCardMeta } from '../card/productCardMeta';
 import { chatListItemMeta } from '../chat/chatListItemMeta';
-import { messageBubbleMeta } from '../chat/messageBubbleMeta';
-import { chessBoardMeta, openingBookMeta } from '../chess/meta';
+import { chatMessageBubbleMeta } from '../chat/chatMessageBubbleMeta';
+import { chessboardMeta, chessOpeningBookMeta } from '../chess/meta';
 import { chipGroupMeta } from '../chip/chipGroupMeta';
 import { chipMeta } from '../chip/chipMeta';
 import { collectionEditorMeta } from '../collection-editor/meta';
@@ -47,7 +47,7 @@ import { fieldMeta } from '../form/field/meta';
 import { formActionsMeta } from '../form/formActionsMeta';
 import { formErrorMeta } from '../form/formErrorMeta';
 import { formMeta } from '../form/formMeta';
-import { radioGroupMeta, radioMeta } from '../form/radio/radioMeta';
+import { radioButtonMeta, radioGroupMeta } from '../form/radio/radioButtonMeta';
 import { searchInputMeta } from '../form/search-input/searchInputMeta';
 import { selectMeta } from '../form/select/selectMeta';
 import { switchMeta } from '../form/switch/switchMeta';
@@ -57,7 +57,6 @@ import { gameFieldMeta } from '../game/meta/gameFieldMeta';
 import { gameInputZoneMeta } from '../game/meta/gameInputZoneMeta';
 import { gameMeasurementProbeMeta } from '../game/meta/gameMeasurementProbeMeta';
 import { gameMeta } from '../game/meta/gameMeta';
-import { gameOverlayMeta } from '../game/meta/gameOverlayMeta';
 import { ganttMeta } from '../gantt/ganttMeta';
 import { gradientMeta } from '../gradient/gradientMeta';
 import { gridInteractionsMeta } from '../grid-interactions/meta';
@@ -67,6 +66,7 @@ import { heroMeta } from '../hero/heroMeta';
 import { iconMeta } from '../icon/iconMeta';
 import { imageMeta } from '../image/imageMeta';
 import { keyboardAvoidingViewMeta } from '../keyboard-avoiding-view/keyboardAvoidingViewMeta';
+import { absoluteViewMeta } from '../layout/absoluteViewMeta';
 import { appShellMeta } from '../layout/appShellMeta';
 import { dividerMeta } from '../layout/dividerMeta';
 import { gridMeta } from '../layout/gridMeta';
@@ -89,11 +89,15 @@ import { plannerMeta } from '../planner/plannerMeta';
 import { popoverMenuMeta } from '../popover-menu/popoverMenuMeta';
 import { popoverMeta } from '../popover/popoverMeta';
 import { pressableMeta } from '../pressable/pressableMeta';
-import { progressMeta, progressRingMeta } from '../progress/progressMeta';
+import { progressBarMeta, progressRingMeta } from '../progress/progressBarMeta';
 import { ratingMeta } from '../rating/ratingMeta';
 import { readerMeta } from '../reader/meta';
 import { richTextMeta } from '../rich-text/richTextMeta';
-import { barcodeScannerViewMeta, cameraPermissionViewMeta, scanOverlayMeta } from '../scanner/meta';
+import {
+  barcodeScannerViewMeta,
+  cameraPermissionViewMeta,
+  scannerOverlayMeta,
+} from '../scanner/meta';
 import { schedulerMeta } from '../scheduler/schedulerMeta';
 import { screenSectionMeta } from '../section/screenSectionMeta';
 import { sectionHeaderMeta } from '../section/sectionHeaderMeta';
@@ -110,11 +114,11 @@ import { spectrogramMeta } from '../spectrogram/spectrogramMeta';
 import { spectrumAnalyzerMeta } from '../spectrum-analyzer/spectrumAnalyzerMeta';
 import { surfaceMeta } from '../surface/surfaceMeta';
 import {
-  cardBackMeta,
-  cardHandMeta,
+  gameTabletopMeta,
+  playingCardBackMeta,
+  playingCardHandMeta,
   playingCardMeta,
   pokerTrainingTableMeta,
-  tabletopTableMeta,
 } from '../tabletop/meta';
 import { tabListMeta } from '../tabs/tabListMeta';
 import { tabMeta } from '../tabs/tabMeta';
@@ -127,6 +131,7 @@ import { timelineMeta } from '../timeline/meta';
 import { toastMeta } from '../toast/toastMeta';
 import { toastProviderMeta } from '../toast/toastProviderMeta';
 import { toolbarMeta } from '../toolbar/toolbarMeta';
+import { tooltipMeta } from '../tooltip/tooltipMeta';
 import { treeItemMeta, treeViewMeta } from '../tree-view/meta';
 import { headingMeta } from '../typography/headingMeta';
 import { textMeta } from '../typography/textMeta';
@@ -154,8 +159,8 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Badge: badgeMeta,
   Breadcrumbs: breadcrumbsMeta,
   Button: buttonMeta,
-  CTA: ctaMeta,
-  PaletteIcon: paletteIconMeta,
+  CallToActionButton: callToActionButtonMeta,
+  PaletteIconButton: paletteIconButtonMeta,
   ActionGroup: actionGroupMeta,
   ButtonGroup: buttonGroupMeta,
   Card: cardMeta,
@@ -180,7 +185,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   GameEntity: gameEntityMeta,
   GameInputZone: gameInputZoneMeta,
   GameMeasurementProbe: gameMeasurementProbeMeta,
-  GameOverlay: gameOverlayMeta,
+  AbsoluteView: absoluteViewMeta,
   Heading: headingMeta,
   Icon: iconMeta,
   IconButton: iconButtonMeta,
@@ -196,10 +201,10 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   Popover: popoverMeta,
   PopoverMenu: popoverMenuMeta,
   Pressable: pressableMeta,
-  Progress: progressMeta,
+  ProgressBar: progressBarMeta,
   ProgressRing: progressRingMeta,
   RichText: richTextMeta,
-  Radio: radioMeta,
+  RadioButton: radioButtonMeta,
   RadioGroup: radioGroupMeta,
   Rating: ratingMeta,
   SearchInput: searchInputMeta,
@@ -218,10 +223,11 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   TimePicker: timePickerMeta,
   Toast: toastMeta,
   ToastProvider: toastProviderMeta,
+  Tooltip: tooltipMeta,
   Toolbar: toolbarMeta,
   Uploader: uploaderMeta,
   Video: videoMeta,
-  AudioProgress: audioProgressMeta,
+  AudioWaveformProgress: audioWaveformProgressMeta,
   LevelMeter: levelMeterMeta,
   Spectrogram: spectrogramMeta,
   SpectrumAnalyzer: spectrumAnalyzerMeta,
@@ -242,7 +248,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   SignInForm: signInFormMeta,
   SignUpForm: signUpFormMeta,
   ChatListItem: chatListItemMeta,
-  ChessBoard: chessBoardMeta,
+  Chessboard: chessboardMeta,
   CollectionEditor: collectionEditorMeta,
   ContentRail: contentRailMeta,
   EmptyState: emptyStateMeta,
@@ -260,15 +266,15 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   List: listMeta,
   ListItem: listItemMeta,
   ListSection: listSectionMeta,
-  MessageBubble: messageBubbleMeta,
-  OpeningBook: openingBookMeta,
+  ChatMessageBubble: chatMessageBubbleMeta,
+  ChessOpeningBook: chessOpeningBookMeta,
   MissingElement: missingElementMeta,
   PostCard: postCardMeta,
   ProductCard: productCardMeta,
   Reader: readerMeta,
   BarcodeScannerView: barcodeScannerViewMeta,
   CameraPermissionView: cameraPermissionViewMeta,
-  ScanOverlay: scanOverlayMeta,
+  ScannerOverlay: scannerOverlayMeta,
   SectionHeader: sectionHeaderMeta,
   SelectableItem: selectableItemMeta,
   SpatialGrid: spatialGridMeta,
@@ -276,10 +282,10 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   PaletteItem: paletteItemMeta,
   DescriptionList: descriptionListMeta,
   Timeline: timelineMeta,
-  CardBack: cardBackMeta,
-  CardHand: cardHandMeta,
+  PlayingCardBack: playingCardBackMeta,
+  PlayingCardHand: playingCardHandMeta,
   PlayingCard: playingCardMeta,
-  TabletopTable: tabletopTableMeta,
+  GameTabletop: gameTabletopMeta,
   PokerTrainingTable: pokerTrainingTableMeta,
   TreeItem: treeItemMeta,
   TreeView: treeViewMeta,

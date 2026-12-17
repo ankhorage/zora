@@ -32,8 +32,8 @@ const tabletopPresentationProps = {
   },
 } as const;
 
-export const cardBackMeta = {
-  name: 'CardBack',
+export const playingCardBackMeta = {
+  name: 'PlayingCardBack',
   category: 'component',
   description: 'Renders one face-down playing card.',
   directManifestNode: false,
@@ -58,8 +58,8 @@ export const cardBackMeta = {
     },
   },
 } as const satisfies ZoraComponentMeta;
-export const cardHandMeta = {
-  name: 'CardHand',
+export const playingCardHandMeta = {
+  name: 'PlayingCardHand',
   category: 'component',
   description: 'Renders a compact caller-owned card hand.',
   directManifestNode: false,
@@ -123,8 +123,8 @@ export const playingCardMeta = {
     },
   },
 } as const satisfies ZoraComponentMeta;
-export const tabletopTableMeta = {
-  name: 'TabletopTable',
+export const gameTabletopMeta = {
+  name: 'GameTabletop',
   category: 'component',
   description:
     'Arranges caller-owned player seats and shared cards around a responsive tabletop surface.',

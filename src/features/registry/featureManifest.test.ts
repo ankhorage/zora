@@ -157,7 +157,7 @@ test('integrated Chess, Game, and Tabletop placements preserve their former pack
     ['View', ZORA_COMPONENT_META.View],
   ] as const;
   for (const [parent, metadata] of chessAndGameParents) {
-    for (const child of ['ChessBoard', 'OpeningBook', 'Game', 'GameField'] as const) {
+    for (const child of ['Chessboard', 'ChessOpeningBook', 'Game', 'GameField'] as const) {
       expect(metadata.allowedChildren, `${parent} -> ${child}`).toContain(child);
     }
   }
@@ -169,20 +169,20 @@ test('integrated Chess, Game, and Tabletop placements preserve their former pack
     ['ScreenSection', ZORA_COMPONENT_META.ScreenSection],
   ] as const;
   for (const [parent, metadata] of tabletopParents) {
-    for (const child of ['TabletopTable', 'PokerTrainingTable'] as const) {
+    for (const child of ['GameTabletop', 'PokerTrainingTable'] as const) {
       expect(metadata.allowedChildren, `${parent} -> ${child}`).toContain(child);
     }
   }
-  expect(ZORA_COMPONENT_META.View.allowedChildren).not.toContain('TabletopTable');
+  expect(ZORA_COMPONENT_META.View.allowedChildren).not.toContain('GameTabletop');
   expect(ZORA_COMPONENT_META.View.allowedChildren).not.toContain('PokerTrainingTable');
 
-  for (const child of ['GameEntity', 'GameInputZone', 'GameMeasurementProbe', 'GameOverlay']) {
+  for (const child of ['GameEntity', 'GameInputZone', 'GameMeasurementProbe', 'AbsoluteView']) {
     expect(ZORA_COMPONENT_META.Game.allowedChildren).toContain(child);
   }
-  for (const child of ['GameEntity', 'GameOverlay']) {
+  for (const child of ['GameEntity', 'AbsoluteView']) {
     expect(ZORA_COMPONENT_META.GameField.allowedChildren).toContain(child);
   }
-  expect(ZORA_COMPONENT_META.GameOverlay.allowedChildren).toContain('GameEntity');
+  expect(ZORA_COMPONENT_META.AbsoluteView.allowedChildren).toContain('GameEntity');
 });
 
 test('ContentRail accepts chips and all card elements and offers intrinsic-width scrolling', () => {

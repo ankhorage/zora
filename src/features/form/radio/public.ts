@@ -1,3 +1,3 @@
-export type { RadioGroupOption, RadioGroupProps, RadioProps } from '../../../types/radio';
-export { Radio } from './adapters/inbound/Radio';
+export type { RadioButtonProps, RadioGroupOption, RadioGroupProps } from '../../../types/radio';
+export { RadioButton } from './adapters/inbound/RadioButton';
 export { RadioGroup } from './adapters/inbound/RadioGroup';

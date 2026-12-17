@@ -25,5 +25,5 @@ interface ZoraButtonOwnProps extends ZoraBaseProps {
 export type ButtonProps = ZoraButtonOwnProps &
   DistributiveOmit<SurfaceButtonProps, 'color' | 'size' | 'variant'>;
 
-/*** CTA accepts the full Button contract and only changes the default emphasis. */
-export type CTAProps = ButtonProps;
+/*** CallToActionButton accepts the full Button contract and only changes the default emphasis. */
+export type CallToActionButtonProps = ButtonProps;

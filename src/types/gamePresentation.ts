@@ -4,8 +4,6 @@ import type { GameDefinition, GameInput, GameOutput } from '@ankhorage/game';
 
 import type { ZoraBaseProps } from './base';
 
-type GameOverlayCornerPlacement = 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
-
 export type GamePointerEvents = 'auto' | 'box-none' | 'box-only' | 'none';
 export type GameEntityEasing = 'ease-in' | 'ease-in-out' | 'ease-out' | 'linear';
 
@@ -25,8 +23,6 @@ export interface GameEntityMotionProps {
   readonly transitionDurationMs?: number;
   readonly transitionEasing?: GameEntityEasing;
 }
-export type GameOverlayPlacement =
-  'bottom' | 'center' | 'fill' | 'top' | GameOverlayCornerPlacement;
 
 export interface GameFieldProps extends ZoraBaseProps {
   readonly accessibilityLabel?: string;
@@ -84,15 +80,6 @@ export interface GameMeasurementProbeProps extends ZoraBaseProps {
   readonly enabled?: boolean;
   readonly entityId?: string;
   readonly eventType?: string;
-}
-
-export interface GameOverlayProps extends ZoraBaseProps {
-  readonly accessibilityLabel?: string;
-  readonly blocking?: boolean;
-  readonly children?: React.ReactNode;
-  readonly padding?: number;
-  readonly placement?: GameOverlayPlacement;
-  readonly testID?: string;
 }
 
 export interface GameProps extends GameFieldProps {

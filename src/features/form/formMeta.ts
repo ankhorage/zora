@@ -26,7 +26,10 @@ export const formMeta = {
     },
   },
   slots: {
-    actions: { label: 'Actions', allowedChildren: ['Button', 'CTA', 'PaletteIcon', 'ButtonGroup'] },
+    actions: {
+      label: 'Actions',
+      allowedChildren: ['Button', 'CallToActionButton', 'PaletteIconButton', 'ButtonGroup'],
+    },
   },
   props: {
     submitLabel: { category: 'Content', default: 'Submit', label: 'Submit label', type: 'string' },

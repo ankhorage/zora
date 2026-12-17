@@ -3,7 +3,7 @@ import {
   GameEntity,
   GameInputZone,
   GameMeasurementProbe,
-  GameOverlay,
+  AbsoluteView,
   Text,
   ZoraProvider,
   type ZoraTheme,
@@ -85,9 +85,9 @@ export default function App() {
               { key: 'ArrowRight', eventType: 'game.right', preventDefault: true },
             ]}
           />
-          <GameOverlay placement="top" padding={12}>
+          <AbsoluteView placement="top" padding={12}>
             <Text>Expo 57 · RN · RN Web</Text>
-          </GameOverlay>
+          </AbsoluteView>
         </Game>
       </ZoraProvider>
     </GestureHandlerRootView>

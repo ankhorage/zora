@@ -2,7 +2,7 @@ import {
   Badge,
   ChatListItem,
   IconButton,
-  MessageBubble,
+  ChatMessageBubble,
   Screen,
   ScreenSection,
   Text,
@@ -77,10 +77,10 @@ export function ChatsPage() {
 
       <ScreenSection
         title="Stacked message bubbles"
-        description="MessageBubble owns one message. The surrounding screen owns scrolling, keyboard handling, realtime updates, pagination, and composer behavior."
+        description="ChatMessageBubble owns one message. The surrounding screen owns scrolling, keyboard handling, realtime updates, pagination, and composer behavior."
       >
         <View gap="s">
-          <MessageBubble
+          <ChatMessageBubble
             author={{
               name: 'Ada Lovelace',
               avatar: { name: 'Ada Lovelace', color: 'primary' },
@@ -91,17 +91,17 @@ export function ChatsPage() {
             onPress={noop}
           />
 
-          <MessageBubble
+          <ChatMessageBubble
             direction="outgoing"
             status="read"
-            text="Yes, the row/list boundary looks correct. MessageBubble should stay independent from the thread renderer too."
+            text="Yes, the row/list boundary looks correct. ChatMessageBubble should stay independent from the thread renderer too."
             timestamp="10:42"
             onPress={noop}
           />
 
-          <MessageBubble direction="system" compact text="Today" />
+          <ChatMessageBubble direction="system" compact text="Today" />
 
-          <MessageBubble
+          <ChatMessageBubble
             author={{
               name: 'Grace Hopper',
               avatar: { name: 'Grace Hopper', color: 'success' },
@@ -112,7 +112,7 @@ export function ChatsPage() {
             timestamp="10:44"
           />
 
-          <MessageBubble
+          <ChatMessageBubble
             direction="outgoing"
             selected
             status="delivered"
@@ -120,7 +120,7 @@ export function ChatsPage() {
             timestamp="10:45"
           />
 
-          <MessageBubble
+          <ChatMessageBubble
             compact
             direction="outgoing"
             disabled
@@ -133,8 +133,8 @@ export function ChatsPage() {
 
       <ScreenSection title="Usage note">
         <Text emphasis="muted" variant="bodySmall">
-          ChatListItem and MessageBubble own presentation only. Real long chat lists should use an
-          app-owned FlatList, pagination, refresh, keyboard handling, and data loading strategy.
+          ChatListItem and ChatMessageBubble own presentation only. Real long chat lists should use
+          an app-owned FlatList, pagination, refresh, keyboard handling, and data loading strategy.
         </Text>
       </ScreenSection>
     </Screen>

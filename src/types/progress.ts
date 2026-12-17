@@ -4,7 +4,7 @@ import type { ZoraBaseProps } from './base';
 import type { ZoraControlSize } from './control';
 import type { ZoraColor } from './theme';
 
-export interface ProgressProps extends ZoraBaseProps {
+export interface ProgressBarProps extends ZoraBaseProps {
   value: number;
   color?: ZoraColor;
   max?: number;

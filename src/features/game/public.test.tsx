@@ -28,16 +28,10 @@ test('generic web materialization renders Game field and entity without a plugin
     )
     .map((artifact) => artifact.exportName);
   const exports = new Set(artifactNames);
-  for (const name of [
-    'Game',
-    'GameField',
-    'GameEntity',
-    'GameInputZone',
-    'GameMeasurementProbe',
-    'GameOverlay',
-  ]) {
+  for (const name of ['Game', 'GameField', 'GameEntity', 'GameInputZone', 'GameMeasurementProbe']) {
     expect(exports.has(name), name).toBe(true);
   }
+  expect(exports.has('AbsoluteView'), 'AbsoluteView').toBe(true);
 
   const { GameField } = (await import(
     pathToFileURL(join(webDistRoot, 'components/game-field/index.js')).href

@@ -6,7 +6,7 @@ export const actionGroupMeta = {
   name: 'ActionGroup',
   category: 'component',
   directManifestNode: true,
-  allowedChildren: ['Button', 'CTA', 'PaletteIcon', 'IconButton'],
+  allowedChildren: ['Button', 'CallToActionButton', 'PaletteIconButton', 'IconButton'],
   description: 'Canonical grouping of Button or IconButton actions.',
   blueprint: {
     label: 'Action group',

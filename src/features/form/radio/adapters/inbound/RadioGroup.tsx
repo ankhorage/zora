@@ -2,7 +2,7 @@ import React from 'react';
 import type { Pressable } from 'react-native';
 import { StyleSheet } from 'react-native';
 
-import { Radio } from '@ankhorage/surface/radio';
+import { RadioButton } from '@ankhorage/surface/radio-button';
 
 import type { RadioGroupProps } from '../../../../../types/radio';
 import type { ReactNativeComponentInstance } from '../../../../../types/react-native';
@@ -13,7 +13,7 @@ import { Text } from '../../../../typography/public';
 import { radioGroupThemeRecipeMeta } from '../../themeRecipeMeta';
 import { resolveRadioGroupThemeRecipe } from '../../utils/resolveRadioGroupThemeRecipe';
 
-import { RadioOptionControl } from './RadioOptionControl';
+import { RadioButtonOptionControl } from './RadioButtonOptionControl';
 
 /*** Present one controlled single-choice group as inline radios or icon radio options. */
 export const RadioGroup = withZoraThemeScope(RadioGroupInner);
@@ -103,7 +103,7 @@ function RadioGroupInline<TValue extends string>(props: RadioGroupProps<TValue>)
   );
 }
 
-/*** Delegate icon options to their composed radio boundary and ordinary options to Surface Radio. */
+/*** Delegate icon options to their composed radio boundary and ordinary options to Surface RadioButton. */
 function RadioGroupItem<TValue extends string>(
   props: RadioGroupProps<TValue> & {
     option: RadioGroupProps<TValue>['options'][number];
@@ -126,7 +126,7 @@ function RadioGroupItem<TValue extends string>(
   };
   if (props.presentation === 'card') {
     return (
-      <RadioOptionControl
+      <RadioButtonOptionControl
         {...props}
         checked={checked}
         disabled={inactive}
@@ -140,7 +140,7 @@ function RadioGroupItem<TValue extends string>(
     );
   }
   return (
-    <Radio
+    <RadioButton
       checked={checked}
       color={color}
       disabled={inactive}
@@ -159,7 +159,7 @@ function RadioGroupItem<TValue extends string>(
           </Text>
         ) : null}
       </View>
-    </Radio>
+    </RadioButton>
   );
 }
 

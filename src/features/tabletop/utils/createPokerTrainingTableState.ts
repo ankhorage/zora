@@ -17,7 +17,7 @@ import { createTabletopGameSeats } from './createTabletopGameSeats';
  * configured default stack.
  *
  * Accepts serializable poker training task data plus presentation defaults for omitted fields and
- * returns seats and shared-table content ready for `TabletopTable`.
+ * returns seats and shared-table content ready for `GameTabletop`.
  */
 export function createPokerTrainingTableState(
   task: PokerTrainingTaskTableData,

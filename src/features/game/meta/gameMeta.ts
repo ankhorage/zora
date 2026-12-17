@@ -11,7 +11,7 @@ export const gameMeta = {
     'GameEntity',
     'GameInputZone',
     'GameMeasurementProbe',
-    'GameOverlay',
+    'AbsoluteView',
     'Gradient',
     'Image',
     'View',

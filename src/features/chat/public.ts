@@ -1,11 +1,11 @@
 export type {
   ChatListAvatar,
   ChatListItemProps,
-  MessageBubbleAuthor,
-  MessageBubbleAvatar,
-  MessageBubbleDirection,
-  MessageBubbleProps,
-  MessageBubbleStatus,
+  ChatMessageBubbleAuthor,
+  ChatMessageBubbleAvatar,
+  ChatMessageBubbleDirection,
+  ChatMessageBubbleProps,
+  ChatMessageBubbleStatus,
 } from '../../types/chat';
 export { ChatListItem } from './adapters/inbound/ChatListItem';
-export { MessageBubble } from './adapters/inbound/MessageBubble';
+export { ChatMessageBubble } from './adapters/inbound/ChatMessageBubble';

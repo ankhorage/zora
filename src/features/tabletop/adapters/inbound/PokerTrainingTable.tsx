@@ -4,7 +4,7 @@ import type { PokerTrainingTableProps } from '../../../../types/tabletop';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { createPokerTrainingTableState } from '../../utils/createPokerTrainingTableState';
 
-import { TabletopTable } from './TabletopTable';
+import { GameTabletop } from './GameTabletop';
 
 /*** Maps a serializable training task to presentation without running poker or training policy. */
 export const PokerTrainingTable = withZoraThemeScope(PokerTrainingTableInner);
@@ -22,7 +22,7 @@ function PokerTrainingTableInner({
   );
 
   return (
-    <TabletopTable
+    <GameTabletop
       {...tableProps}
       accessibilityLabel={accessibilityLabel ?? state.accessibilityLabel}
       centerCards={state.centerCards}

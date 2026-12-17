@@ -6,7 +6,7 @@ import { resolveRadioOptionColors } from './resolveRadioOptionColors';
 
 const source = {
   id: 'radio',
-  name: 'Radio',
+  name: 'RadioButton',
   light: { primaryColor: '#0060FF', harmony: 'monochromatic' as const },
   dark: { primaryColor: '#0060FF', harmony: 'monochromatic' as const },
 };

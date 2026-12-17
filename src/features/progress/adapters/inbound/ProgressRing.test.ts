@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { progressRingMeta } from '../../progressMeta';
+import { progressRingMeta } from '../../progressBarMeta';
 
 describe('ProgressRing public contract', () => {
   test('is exported from the component and package entrypoints', async () => {

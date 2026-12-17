@@ -1,6 +1,8 @@
 import type React from 'react';
 
 import type {
+  AbsoluteViewPlacement as SurfaceAbsoluteViewPlacement,
+  AbsoluteViewProps as SurfaceAbsoluteViewProps,
   DividerProps as SurfaceDividerProps,
   GridProps as SurfaceGridProps,
   ScrollViewProps as SurfaceScrollViewProps,
@@ -17,6 +19,9 @@ export interface ScrollViewProps
 export interface DividerProps
   extends ZoraBaseProps, Omit<SurfaceDividerProps, 'mode' | 'themeId'> {}
 export interface GridProps extends ZoraBaseProps, Omit<SurfaceGridProps, 'mode' | 'themeId'> {}
+export type AbsoluteViewPlacement = SurfaceAbsoluteViewPlacement;
+export interface AbsoluteViewProps
+  extends ZoraBaseProps, Omit<SurfaceAbsoluteViewProps, 'mode' | 'themeId'> {}
 
 export interface AppShellProps extends ZoraBaseProps {
   children?: React.ReactNode;

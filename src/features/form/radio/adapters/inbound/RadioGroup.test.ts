@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { radioGroupMeta } from '../../radioMeta';
+import { radioGroupMeta } from '../../radioButtonMeta';
 import { resolveRadioGroupThemeRecipe } from '../../utils/resolveRadioGroupThemeRecipe';
 
 test('resolves RadioGroup theme defaults while preserving instance overrides', () => {

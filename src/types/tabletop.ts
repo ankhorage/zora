@@ -59,13 +59,13 @@ export interface TabletopColorScheme {
   readonly tokenText: string;
 }
 export type TabletopColorOverrides = Partial<TabletopColorScheme>;
-export interface CardBackProps extends ZoraBaseProps {
+export interface PlayingCardBackProps extends ZoraBaseProps {
   readonly accessibilityLabel?: string;
   readonly colorScheme?: TabletopColorOverrides;
   readonly muted?: boolean;
   readonly size?: TabletopCardSize;
 }
-export interface CardHandProps extends ZoraBaseProps {
+export interface PlayingCardHandProps extends ZoraBaseProps {
   readonly accessibilityLabel?: string;
   readonly cards?: readonly PlayingCardValue[];
   readonly colorScheme?: TabletopColorOverrides;
@@ -81,7 +81,7 @@ export interface PlayingCardProps extends ZoraBaseProps {
   readonly selected?: boolean;
   readonly size?: TabletopCardSize;
 }
-export interface TabletopTableProps extends ZoraBaseProps {
+export interface GameTabletopProps extends ZoraBaseProps {
   readonly seats: readonly TabletopSeatState[];
   readonly accessibilityLabel?: string;
   readonly cardSize?: TabletopCardSize;
@@ -112,7 +112,7 @@ export interface PokerTrainingTaskTableData {
   readonly tableSize?: PokerTrainingTableSize;
 }
 export interface PokerTrainingTableProps extends Omit<
-  TabletopTableProps,
+  GameTabletopProps,
   'centerCards' | 'centerLabel' | 'centerSublabel' | 'seatCount' | 'seats'
 > {
   readonly defaultStackBigBlinds?: number;

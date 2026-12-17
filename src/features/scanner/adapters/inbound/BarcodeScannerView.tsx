@@ -9,7 +9,7 @@ import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
 
 import { CameraPermissionView } from './CameraPermissionView';
-import { ScanOverlay } from './ScanOverlay';
+import { ScannerOverlay } from './ScannerOverlay';
 
 function BarcodeScannerViewInner({
   themeId: _themeId,
@@ -72,7 +72,7 @@ function BarcodeScannerViewInner({
               <View style={[styles.placeholder, placeholderStyle]} />
             )}
             <View style={[styles.overlay, { pointerEvents: 'none' }]}>
-              <ScanOverlay
+              <ScannerOverlay
                 cornerLabel={cornerLabel}
                 description={overlayDescription}
                 title={overlayTitle}

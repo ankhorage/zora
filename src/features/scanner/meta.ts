@@ -1,8 +1,8 @@
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
-export const scanOverlayMeta = {
-  name: 'ScanOverlay',
+export const scannerOverlayMeta = {
+  name: 'ScannerOverlay',
   category: 'pattern',
   description: 'Camera-agnostic scan frame overlay for barcode and QR scanning flows.',
   directManifestNode: true,

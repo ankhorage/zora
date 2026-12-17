@@ -36,7 +36,7 @@ test('prints the canonical ZORA component registry snapshot', async () => {
   for (const componentName of registryKeys) {
     expect(ZORA_COMPONENT_META).toHaveProperty(componentName);
   }
-  expect(ZORA_COMPONENT_META.Screen.allowedChildren).toContain('TabletopTable');
+  expect(ZORA_COMPONENT_META.Screen.allowedChildren).toContain('GameTabletop');
 
   console.log(`${SNAPSHOT_PREFIX}${JSON.stringify(registryKeys)}`);
 });

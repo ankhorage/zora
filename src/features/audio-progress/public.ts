@@ -1,2 +1,5 @@
-export type { AudioProgressManifestProps, AudioProgressProps } from '../../types/audio-progress';
-export { AudioProgress } from './adapters/inbound/AudioProgress';
+export type {
+  AudioWaveformProgressManifestProps,
+  AudioWaveformProgressProps,
+} from '../../types/audio-waveform-progress';
+export { AudioWaveformProgress } from './adapters/inbound/AudioWaveformProgress';

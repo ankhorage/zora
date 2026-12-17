@@ -20,7 +20,7 @@ required. The slides and their artwork work without network image requests.
 
 Try **Fade / Slide / None**, autoplay intervals, arrows, dots, progress,
 and reduced motion. The carousel demonstrates both image backgrounds and
-arbitrary React content within each slide. Its heading, copy and CTA are
+arbitrary React content within each slide. Its heading, copy and CallToActionButton are
 provided by the consumer, not hard-coded into the library.
 
 The downstream website migration remains tracked separately in

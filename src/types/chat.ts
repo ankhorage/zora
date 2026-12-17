@@ -32,11 +32,11 @@ export interface ChatListItemProps extends ZoraBaseProps {
   onPress?: () => void;
 }
 
-export type MessageBubbleDirection = 'incoming' | 'outgoing' | 'system';
-export type MessageBubbleStatus = 'delivered' | 'failed' | 'read' | 'sending' | 'sent';
-type MessageBubbleStatusContent = Exclude<React.ReactNode, string> | MessageBubbleStatus;
+export type ChatMessageBubbleDirection = 'incoming' | 'outgoing' | 'system';
+export type ChatMessageBubbleStatus = 'delivered' | 'failed' | 'read' | 'sending' | 'sent';
+type ChatMessageBubbleStatusContent = ChatMessageBubbleStatus | Exclude<React.ReactNode, string>;
 
-export interface MessageBubbleAvatar {
+export interface ChatMessageBubbleAvatar {
   color?: ZoraColor;
   initials?: string;
   label?: string;
@@ -46,23 +46,23 @@ export interface MessageBubbleAvatar {
   source?: ImageSourcePropType;
 }
 
-export interface MessageBubbleAuthor {
-  avatar?: MessageBubbleAvatar;
+export interface ChatMessageBubbleAuthor {
+  avatar?: ChatMessageBubbleAvatar;
   name?: React.ReactNode;
 }
 
-export interface MessageBubbleProps extends ZoraBaseProps {
+export interface ChatMessageBubbleProps extends ZoraBaseProps {
   accessibilityLabel?: string;
-  author?: MessageBubbleAuthor;
+  author?: ChatMessageBubbleAuthor;
   children?: React.ReactNode;
   compact?: boolean;
-  direction?: MessageBubbleDirection;
+  direction?: ChatMessageBubbleDirection;
   disabled?: boolean;
   footer?: React.ReactNode;
   leading?: React.ReactNode;
   meta?: React.ReactNode;
   selected?: boolean;
-  status?: MessageBubbleStatusContent;
+  status?: ChatMessageBubbleStatusContent;
   text?: React.ReactNode;
   timestamp?: React.ReactNode;
   trailing?: React.ReactNode;

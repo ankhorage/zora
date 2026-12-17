@@ -1,11 +1,12 @@
 import type React from 'react';
 
-import type { RadioProps as SurfaceRadioProps } from '@ankhorage/surface';
+import type { RadioButtonProps as SurfaceRadioProps } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { IconProps } from './icon';
 
-export interface RadioProps extends ZoraBaseProps, Omit<SurfaceRadioProps, 'mode' | 'themeId'> {}
+export interface RadioButtonProps
+  extends ZoraBaseProps, Omit<SurfaceRadioProps, 'mode' | 'themeId'> {}
 
 export interface RadioGroupOption<TValue extends string> {
   label: React.ReactNode;

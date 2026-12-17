@@ -14,7 +14,13 @@ export const accordionItemMeta = {
   slots: {
     actions: {
       label: 'Actions',
-      allowedChildren: ['Button', 'CTA', 'PaletteIcon', 'ButtonGroup', 'IconButton'],
+      allowedChildren: [
+        'Button',
+        'CallToActionButton',
+        'PaletteIconButton',
+        'ButtonGroup',
+        'IconButton',
+      ],
     },
   },
   props: {

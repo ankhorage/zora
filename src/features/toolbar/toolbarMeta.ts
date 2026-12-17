@@ -7,8 +7,8 @@ export const toolbarMeta = {
   allowedChildren: [
     'ActionGroup',
     'Button',
-    'CTA',
-    'PaletteIcon',
+    'CallToActionButton',
+    'PaletteIconButton',
     'IconButton',
     'SearchInput',
     'Select',

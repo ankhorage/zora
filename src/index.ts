@@ -196,6 +196,7 @@ export * from './features/time-picker/public';
 export * from './features/timeline/public';
 export * from './features/toast/public';
 export * from './features/toolbar/public';
+export * from './features/tooltip/public';
 export * from './features/tree-view/public';
 export * from './features/typography/public';
 export * from './features/uploader/public';
