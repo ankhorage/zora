@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.0.0
+
+### Major Changes
+
+- 2291ce3: Rename component APIs, adopt Surface 14's RadioButton and AbsoluteView, and expose Tooltip through ZORA's public and manifest registries.
+
 ## 32.9.4
 
 ### Patch Changes

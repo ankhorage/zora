@@ -88,19 +88,19 @@ graph TD
   module_src_features_app_header_appHeaderMeta_ts --> module_src_types_authoring_ts
   module_src_features_app_header_public_ts["src/features/app-header/public.ts"]
   package__ankhorage_zora -.-> module_src_features_app_header_public_ts
-  module_src_features_audio_progress_adapters_inbound_AudioProgress_tsx["src/features/audio-progress/adapters/inbound/AudioProgress.tsx"]
-  package__ankhorage_zora -.-> module_src_features_audio_progress_adapters_inbound_AudioProgress_tsx
-  module_src_features_audio_progress_adapters_inbound_AudioProgress_tsx --> module_src_features_audio_progress_utils_formatAudioProgressTime_ts
-  module_src_features_audio_progress_adapters_inbound_AudioProgress_tsx --> module_src_features_audio_progress_utils_resolveAudioProgressFraction_ts
-  module_src_features_audio_progress_adapters_inbound_AudioProgress_tsx --> module_src_features_layout_public_ts
-  module_src_features_audio_progress_adapters_inbound_AudioProgress_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_audio_progress_adapters_inbound_AudioProgress_tsx --> module_src_features_typography_public_ts
-  module_src_features_audio_progress_adapters_inbound_AudioProgress_tsx --> module_src_features_waveform_public_ts
-  module_src_features_audio_progress_adapters_inbound_AudioProgress_tsx --> module_src_types_audio_progress_ts
-  module_src_features_audio_progress_audioProgressMeta_ts["src/features/audio-progress/audioProgressMeta.ts"]
-  package__ankhorage_zora -.-> module_src_features_audio_progress_audioProgressMeta_ts
-  module_src_features_audio_progress_audioProgressMeta_ts --> module_src_features_theme_colorModel_ts
-  module_src_features_audio_progress_audioProgressMeta_ts --> module_src_types_authoring_ts
+  module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx["src/features/audio-progress/adapters/inbound/AudioWaveformProgress.tsx"]
+  package__ankhorage_zora -.-> module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx
+  module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_features_audio_progress_utils_formatAudioProgressTime_ts
+  module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_features_audio_progress_utils_resolveAudioProgressFraction_ts
+  module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_features_layout_public_ts
+  module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_features_typography_public_ts
+  module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_features_waveform_public_ts
+  module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_types_audio_waveform_progress_ts
+  module_src_features_audio_progress_audioWaveformProgressMeta_ts["src/features/audio-progress/audioWaveformProgressMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_audio_progress_audioWaveformProgressMeta_ts
+  module_src_features_audio_progress_audioWaveformProgressMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_audio_progress_audioWaveformProgressMeta_ts --> module_src_types_authoring_ts
   module_src_features_audio_progress_public_ts["src/features/audio-progress/public.ts"]
   package__ankhorage_zora -.-> module_src_features_audio_progress_public_ts
   module_src_features_audio_progress_utils_formatAudioProgressTime_ts["src/features/audio-progress/utils/formatAudioProgressTime.ts"]
@@ -344,19 +344,19 @@ graph TD
   module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_features_button_adapters_inbound_ActionGroupLayout_tsx
   module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_button_adapters_inbound_ButtonGroup_tsx --> module_src_types_button_group_ts
-  module_src_features_button_adapters_inbound_CTA_tsx["src/features/button/adapters/inbound/CTA.tsx"]
-  package__ankhorage_zora -.-> module_src_features_button_adapters_inbound_CTA_tsx
-  module_src_features_button_adapters_inbound_CTA_tsx --> module_src_features_button_adapters_inbound_Button_tsx
-  module_src_features_button_adapters_inbound_CTA_tsx --> module_src_types_button_ts
+  module_src_features_button_adapters_inbound_CallToActionButton_tsx["src/features/button/adapters/inbound/CallToActionButton.tsx"]
+  package__ankhorage_zora -.-> module_src_features_button_adapters_inbound_CallToActionButton_tsx
+  module_src_features_button_adapters_inbound_CallToActionButton_tsx --> module_src_features_button_adapters_inbound_Button_tsx
+  module_src_features_button_adapters_inbound_CallToActionButton_tsx --> module_src_types_button_ts
   module_src_features_button_adapters_inbound_IconButton_tsx["src/features/button/adapters/inbound/IconButton.tsx"]
   package__ankhorage_zora -.-> module_src_features_button_adapters_inbound_IconButton_tsx
   module_src_features_button_adapters_inbound_IconButton_tsx --> module_src_features_button_utils_resolveButtonRecipe_ts
   module_src_features_button_adapters_inbound_IconButton_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_button_adapters_inbound_IconButton_tsx --> module_src_types_icon_button_ts
-  module_src_features_button_adapters_inbound_PaletteIcon_tsx["src/features/button/adapters/inbound/PaletteIcon.tsx"]
-  package__ankhorage_zora -.-> module_src_features_button_adapters_inbound_PaletteIcon_tsx
-  module_src_features_button_adapters_inbound_PaletteIcon_tsx --> module_src_features_button_adapters_inbound_Button_tsx
-  module_src_features_button_adapters_inbound_PaletteIcon_tsx --> module_src_types_palette_icon_ts
+  module_src_features_button_adapters_inbound_PaletteIconButton_tsx["src/features/button/adapters/inbound/PaletteIconButton.tsx"]
+  package__ankhorage_zora -.-> module_src_features_button_adapters_inbound_PaletteIconButton_tsx
+  module_src_features_button_adapters_inbound_PaletteIconButton_tsx --> module_src_features_button_adapters_inbound_Button_tsx
+  module_src_features_button_adapters_inbound_PaletteIconButton_tsx --> module_src_types_palette_icon_button_ts
   module_src_features_button_buttonGroupMeta_ts["src/features/button/buttonGroupMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_button_buttonGroupMeta_ts
   module_src_features_button_buttonGroupMeta_ts --> module_src_types_authoring_ts
@@ -365,17 +365,17 @@ graph TD
   module_src_features_button_buttonMeta_ts --> module_src_constants_authoring_ts
   module_src_features_button_buttonMeta_ts --> module_src_features_theme_colorModel_ts
   module_src_features_button_buttonMeta_ts --> module_src_types_authoring_ts
-  module_src_features_button_ctaMeta_ts["src/features/button/ctaMeta.ts"]
-  package__ankhorage_zora -.-> module_src_features_button_ctaMeta_ts
-  module_src_features_button_ctaMeta_ts --> module_src_features_button_buttonMeta_ts
-  module_src_features_button_ctaMeta_ts --> module_src_types_authoring_ts
+  module_src_features_button_callToActionButtonMeta_ts["src/features/button/callToActionButtonMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_button_callToActionButtonMeta_ts
+  module_src_features_button_callToActionButtonMeta_ts --> module_src_features_button_buttonMeta_ts
+  module_src_features_button_callToActionButtonMeta_ts --> module_src_types_authoring_ts
   module_src_features_button_iconButtonMeta_ts["src/features/button/iconButtonMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_button_iconButtonMeta_ts
   module_src_features_button_iconButtonMeta_ts --> module_src_types_authoring_ts
-  module_src_features_button_paletteIconMeta_ts["src/features/button/paletteIconMeta.ts"]
-  package__ankhorage_zora -.-> module_src_features_button_paletteIconMeta_ts
-  module_src_features_button_paletteIconMeta_ts --> module_src_features_button_buttonMeta_ts
-  module_src_features_button_paletteIconMeta_ts --> module_src_types_authoring_ts
+  module_src_features_button_paletteIconButtonMeta_ts["src/features/button/paletteIconButtonMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_button_paletteIconButtonMeta_ts
+  module_src_features_button_paletteIconButtonMeta_ts --> module_src_features_button_buttonMeta_ts
+  module_src_features_button_paletteIconButtonMeta_ts --> module_src_types_authoring_ts
   module_src_features_button_public_ts["src/features/button/public.ts"]
   package__ankhorage_zora -.-> module_src_features_button_public_ts
   module_src_features_button_utils_resolveButtonRecipe_ts["src/features/button/utils/resolveButtonRecipe.ts"]
@@ -535,56 +535,56 @@ graph TD
   module_src_features_chat_adapters_inbound_ChatListItem_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_chat_adapters_inbound_ChatListItem_tsx --> module_src_features_typography_public_ts
   module_src_features_chat_adapters_inbound_ChatListItem_tsx --> module_src_types_chat_ts
-  module_src_features_chat_adapters_inbound_MessageBubble_tsx["src/features/chat/adapters/inbound/MessageBubble.tsx"]
-  package__ankhorage_zora -.-> module_src_features_chat_adapters_inbound_MessageBubble_tsx
-  module_src_features_chat_adapters_inbound_MessageBubble_tsx --> module_src_features_avatar_public_ts
-  module_src_features_chat_adapters_inbound_MessageBubble_tsx --> module_src_features_layout_public_ts
-  module_src_features_chat_adapters_inbound_MessageBubble_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_chat_adapters_inbound_MessageBubble_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_chat_adapters_inbound_MessageBubble_tsx --> module_src_features_typography_public_ts
-  module_src_features_chat_adapters_inbound_MessageBubble_tsx --> module_src_types_chat_ts
+  module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx["src/features/chat/adapters/inbound/ChatMessageBubble.tsx"]
+  package__ankhorage_zora -.-> module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx
+  module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx --> module_src_features_avatar_public_ts
+  module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx --> module_src_features_layout_public_ts
+  module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx --> module_src_features_typography_public_ts
+  module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx --> module_src_types_chat_ts
   module_src_features_chat_chatListItemMeta_ts["src/features/chat/chatListItemMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_chat_chatListItemMeta_ts
   module_src_features_chat_chatListItemMeta_ts --> module_src_types_authoring_ts
-  module_src_features_chat_messageBubbleMeta_ts["src/features/chat/messageBubbleMeta.ts"]
-  package__ankhorage_zora -.-> module_src_features_chat_messageBubbleMeta_ts
-  module_src_features_chat_messageBubbleMeta_ts --> module_src_constants_authoring_ts
-  module_src_features_chat_messageBubbleMeta_ts --> module_src_types_authoring_ts
+  module_src_features_chat_chatMessageBubbleMeta_ts["src/features/chat/chatMessageBubbleMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_chat_chatMessageBubbleMeta_ts
+  module_src_features_chat_chatMessageBubbleMeta_ts --> module_src_constants_authoring_ts
+  module_src_features_chat_chatMessageBubbleMeta_ts --> module_src_types_authoring_ts
   module_src_features_chat_public_ts["src/features/chat/public.ts"]
   package__ankhorage_zora -.-> module_src_features_chat_public_ts
-  module_src_features_chess_adapters_inbound_ChessBoard_tsx["src/features/chess/adapters/inbound/ChessBoard.tsx"]
-  package__ankhorage_zora -.-> module_src_features_chess_adapters_inbound_ChessBoard_tsx
-  module_src_features_chess_adapters_inbound_ChessBoard_tsx --> module_src_features_chess_utils_createChessBoardCellPressHandler_ts
-  module_src_features_chess_adapters_inbound_ChessBoard_tsx --> module_src_features_chess_utils_createChessBoardCells_ts
-  module_src_features_chess_adapters_inbound_ChessBoard_tsx --> module_src_features_chess_utils_createChessBoardColorScheme_ts
-  module_src_features_chess_adapters_inbound_ChessBoard_tsx --> module_src_features_grid_view_public_ts
-  module_src_features_chess_adapters_inbound_ChessBoard_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_chess_adapters_inbound_ChessBoard_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_chess_adapters_inbound_ChessBoard_tsx --> module_src_types_chess_ts
-  module_src_features_chess_adapters_inbound_OpeningBook_tsx["src/features/chess/adapters/inbound/OpeningBook.tsx"]
-  package__ankhorage_zora -.-> module_src_features_chess_adapters_inbound_OpeningBook_tsx
-  module_src_features_chess_adapters_inbound_OpeningBook_tsx --> module_src_features_chess_utils_createOpeningBookColorScheme_ts
-  module_src_features_chess_adapters_inbound_OpeningBook_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_chess_adapters_inbound_OpeningBook_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_chess_adapters_inbound_OpeningBook_tsx --> module_src_types_chess_ts
+  module_src_features_chess_adapters_inbound_Chessboard_tsx["src/features/chess/adapters/inbound/Chessboard.tsx"]
+  package__ankhorage_zora -.-> module_src_features_chess_adapters_inbound_Chessboard_tsx
+  module_src_features_chess_adapters_inbound_Chessboard_tsx --> module_src_features_chess_utils_createChessboardCellPressHandler_ts
+  module_src_features_chess_adapters_inbound_Chessboard_tsx --> module_src_features_chess_utils_createChessboardCells_ts
+  module_src_features_chess_adapters_inbound_Chessboard_tsx --> module_src_features_chess_utils_createChessboardColorScheme_ts
+  module_src_features_chess_adapters_inbound_Chessboard_tsx --> module_src_features_grid_view_public_ts
+  module_src_features_chess_adapters_inbound_Chessboard_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_chess_adapters_inbound_Chessboard_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_chess_adapters_inbound_Chessboard_tsx --> module_src_types_chess_ts
+  module_src_features_chess_adapters_inbound_ChessOpeningBook_tsx["src/features/chess/adapters/inbound/ChessOpeningBook.tsx"]
+  package__ankhorage_zora -.-> module_src_features_chess_adapters_inbound_ChessOpeningBook_tsx
+  module_src_features_chess_adapters_inbound_ChessOpeningBook_tsx --> module_src_features_chess_utils_createChessOpeningBookColorScheme_ts
+  module_src_features_chess_adapters_inbound_ChessOpeningBook_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_chess_adapters_inbound_ChessOpeningBook_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_chess_adapters_inbound_ChessOpeningBook_tsx --> module_src_types_chess_ts
   module_src_features_chess_meta_ts["src/features/chess/meta.ts"]
   package__ankhorage_zora -.-> module_src_features_chess_meta_ts
   module_src_features_chess_meta_ts --> module_src_types_authoring_ts
   module_src_features_chess_public_ts["src/features/chess/public.ts"]
   package__ankhorage_zora -.-> module_src_features_chess_public_ts
-  module_src_features_chess_utils_createChessBoardCellPressHandler_ts["src/features/chess/utils/createChessBoardCellPressHandler.ts"]
-  package__ankhorage_zora -.-> module_src_features_chess_utils_createChessBoardCellPressHandler_ts
-  module_src_features_chess_utils_createChessBoardCellPressHandler_ts --> module_src_types_chess_ts
-  module_src_features_chess_utils_createChessBoardCells_ts["src/features/chess/utils/createChessBoardCells.ts"]
-  package__ankhorage_zora -.-> module_src_features_chess_utils_createChessBoardCells_ts
-  module_src_features_chess_utils_createChessBoardCells_ts --> module_src_types_chess_ts
-  module_src_features_chess_utils_createChessBoardColorScheme_ts["src/features/chess/utils/createChessBoardColorScheme.ts"]
-  package__ankhorage_zora -.-> module_src_features_chess_utils_createChessBoardColorScheme_ts
-  module_src_features_chess_utils_createChessBoardColorScheme_ts --> module_src_types_chess_ts
-  module_src_features_chess_utils_createOpeningBookColorScheme_ts["src/features/chess/utils/createOpeningBookColorScheme.ts"]
-  package__ankhorage_zora -.-> module_src_features_chess_utils_createOpeningBookColorScheme_ts
-  module_src_features_chess_utils_createOpeningBookColorScheme_ts --> module_src_features_chess_utils_createChessBoardColorScheme_ts
-  module_src_features_chess_utils_createOpeningBookColorScheme_ts --> module_src_types_chess_ts
+  module_src_features_chess_utils_createChessboardCellPressHandler_ts["src/features/chess/utils/createChessboardCellPressHandler.ts"]
+  package__ankhorage_zora -.-> module_src_features_chess_utils_createChessboardCellPressHandler_ts
+  module_src_features_chess_utils_createChessboardCellPressHandler_ts --> module_src_types_chess_ts
+  module_src_features_chess_utils_createChessboardCells_ts["src/features/chess/utils/createChessboardCells.ts"]
+  package__ankhorage_zora -.-> module_src_features_chess_utils_createChessboardCells_ts
+  module_src_features_chess_utils_createChessboardCells_ts --> module_src_types_chess_ts
+  module_src_features_chess_utils_createChessboardColorScheme_ts["src/features/chess/utils/createChessboardColorScheme.ts"]
+  package__ankhorage_zora -.-> module_src_features_chess_utils_createChessboardColorScheme_ts
+  module_src_features_chess_utils_createChessboardColorScheme_ts --> module_src_types_chess_ts
+  module_src_features_chess_utils_createChessOpeningBookColorScheme_ts["src/features/chess/utils/createChessOpeningBookColorScheme.ts"]
+  package__ankhorage_zora -.-> module_src_features_chess_utils_createChessOpeningBookColorScheme_ts
+  module_src_features_chess_utils_createChessOpeningBookColorScheme_ts --> module_src_features_chess_utils_createChessboardColorScheme_ts
+  module_src_features_chess_utils_createChessOpeningBookColorScheme_ts --> module_src_types_chess_ts
   module_src_features_chip_adapters_inbound_Chip_tsx["src/features/chip/adapters/inbound/Chip.tsx"]
   package__ankhorage_zora -.-> module_src_features_chip_adapters_inbound_Chip_tsx
   module_src_features_chip_adapters_inbound_Chip_tsx --> module_src_features_chip_utils_resolveChipColors_ts
@@ -1001,13 +1001,21 @@ graph TD
   module_src_features_form_formMeta_ts --> module_src_types_authoring_ts
   module_src_features_form_public_ts["src/features/form/public.ts"]
   package__ankhorage_zora -.-> module_src_features_form_public_ts
-  module_src_features_form_radio_adapters_inbound_Radio_tsx["src/features/form/radio/adapters/inbound/Radio.tsx"]
-  package__ankhorage_zora -.-> module_src_features_form_radio_adapters_inbound_Radio_tsx
-  module_src_features_form_radio_adapters_inbound_Radio_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_form_radio_adapters_inbound_Radio_tsx --> module_src_types_radio_ts
+  module_src_features_form_radio_adapters_inbound_RadioButton_tsx["src/features/form/radio/adapters/inbound/RadioButton.tsx"]
+  package__ankhorage_zora -.-> module_src_features_form_radio_adapters_inbound_RadioButton_tsx
+  module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> module_src_types_radio_ts
+  module_src_features_form_radio_adapters_inbound_RadioButtonOptionControl_tsx["src/features/form/radio/adapters/inbound/RadioButtonOptionControl.tsx"]
+  package__ankhorage_zora -.-> module_src_features_form_radio_adapters_inbound_RadioButtonOptionControl_tsx
+  module_src_features_form_radio_adapters_inbound_RadioButtonOptionControl_tsx --> module_src_features_form_radio_utils_handleRadioOptionKeyDown_ts
+  module_src_features_form_radio_adapters_inbound_RadioButtonOptionControl_tsx --> module_src_features_form_radio_utils_resolveRadioOptionColors_ts
+  module_src_features_form_radio_adapters_inbound_RadioButtonOptionControl_tsx --> module_src_features_icon_public_ts
+  module_src_features_form_radio_adapters_inbound_RadioButtonOptionControl_tsx --> module_src_features_typography_public_ts
+  module_src_features_form_radio_adapters_inbound_RadioButtonOptionControl_tsx --> module_src_types_radio_ts
+  module_src_features_form_radio_adapters_inbound_RadioButtonOptionControl_tsx --> module_src_types_react_native_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx["src/features/form/radio/adapters/inbound/RadioGroup.tsx"]
   package__ankhorage_zora -.-> module_src_features_form_radio_adapters_inbound_RadioGroup_tsx
-  module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_form_radio_adapters_inbound_RadioOptionControl_tsx
+  module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_form_radio_adapters_inbound_RadioButtonOptionControl_tsx
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_form_radio_themeRecipeMeta_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_form_radio_utils_resolveRadioGroupThemeRecipe_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_layout_public_ts
@@ -1016,23 +1024,15 @@ graph TD
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_typography_public_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_types_radio_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_types_react_native_ts
-  module_src_features_form_radio_adapters_inbound_RadioOptionControl_tsx["src/features/form/radio/adapters/inbound/RadioOptionControl.tsx"]
-  package__ankhorage_zora -.-> module_src_features_form_radio_adapters_inbound_RadioOptionControl_tsx
-  module_src_features_form_radio_adapters_inbound_RadioOptionControl_tsx --> module_src_features_form_radio_utils_handleRadioOptionKeyDown_ts
-  module_src_features_form_radio_adapters_inbound_RadioOptionControl_tsx --> module_src_features_form_radio_utils_resolveRadioOptionColors_ts
-  module_src_features_form_radio_adapters_inbound_RadioOptionControl_tsx --> module_src_features_icon_public_ts
-  module_src_features_form_radio_adapters_inbound_RadioOptionControl_tsx --> module_src_features_typography_public_ts
-  module_src_features_form_radio_adapters_inbound_RadioOptionControl_tsx --> module_src_types_radio_ts
-  module_src_features_form_radio_adapters_inbound_RadioOptionControl_tsx --> module_src_types_react_native_ts
   module_src_features_form_radio_constants_ts["src/features/form/radio/constants.ts"]
   package__ankhorage_zora -.-> module_src_features_form_radio_constants_ts
   module_src_features_form_radio_public_ts["src/features/form/radio/public.ts"]
   package__ankhorage_zora -.-> module_src_features_form_radio_public_ts
-  module_src_features_form_radio_radioMeta_ts["src/features/form/radio/radioMeta.ts"]
-  package__ankhorage_zora -.-> module_src_features_form_radio_radioMeta_ts
-  module_src_features_form_radio_radioMeta_ts --> module_src_features_form_utils_createOptionItemSchema_ts
-  module_src_features_form_radio_radioMeta_ts --> module_src_features_theme_colorModel_ts
-  module_src_features_form_radio_radioMeta_ts --> module_src_types_authoring_ts
+  module_src_features_form_radio_radioButtonMeta_ts["src/features/form/radio/radioButtonMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_form_radio_radioButtonMeta_ts
+  module_src_features_form_radio_radioButtonMeta_ts --> module_src_features_form_utils_createOptionItemSchema_ts
+  module_src_features_form_radio_radioButtonMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_form_radio_radioButtonMeta_ts --> module_src_types_authoring_ts
   module_src_features_form_radio_themeRecipeMeta_ts["src/features/form/radio/themeRecipeMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_form_radio_themeRecipeMeta_ts
   module_src_features_form_radio_themeRecipeMeta_ts --> module_src_features_theme_colorModel_ts
@@ -1201,11 +1201,6 @@ graph TD
   module_src_features_game_adapters_inbound_GameMeasurementProbe_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_game_adapters_inbound_GameMeasurementProbe_tsx --> module_src_types_gamePresentation_ts
   module_src_features_game_adapters_inbound_GameMeasurementProbe_tsx --> module_src_types_gameRuntime_ts
-  module_src_features_game_adapters_inbound_GameOverlay_tsx["src/features/game/adapters/inbound/GameOverlay.tsx"]
-  package__ankhorage_zora -.-> module_src_features_game_adapters_inbound_GameOverlay_tsx
-  module_src_features_game_adapters_inbound_GameOverlay_tsx --> module_src_features_layout_public_ts
-  module_src_features_game_adapters_inbound_GameOverlay_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_game_adapters_inbound_GameOverlay_tsx --> module_src_types_gamePresentation_ts
   module_src_features_game_adapters_inbound_useGameInputZoneResponder_ts["src/features/game/adapters/inbound/useGameInputZoneResponder.ts"]
   package__ankhorage_zora -.-> module_src_features_game_adapters_inbound_useGameInputZoneResponder_ts
   module_src_features_game_adapters_inbound_useGameInputZoneResponder_ts --> module_src_features_game_adapters_inbound_createGameKeyboardEvent_ts
@@ -1243,9 +1238,6 @@ graph TD
   module_src_features_game_meta_gameMeta_ts["src/features/game/meta/gameMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_game_meta_gameMeta_ts
   module_src_features_game_meta_gameMeta_ts --> module_src_types_authoring_ts
-  module_src_features_game_meta_gameOverlayMeta_ts["src/features/game/meta/gameOverlayMeta.ts"]
-  package__ankhorage_zora -.-> module_src_features_game_meta_gameOverlayMeta_ts
-  module_src_features_game_meta_gameOverlayMeta_ts --> module_src_types_authoring_ts
   module_src_features_game_public_ts["src/features/game/public.ts"]
   package__ankhorage_zora -.-> module_src_features_game_public_ts
   module_src_features_game_utils_clampGamePercentage_ts["src/features/game/utils/clampGamePercentage.ts"]
@@ -1613,6 +1605,13 @@ graph TD
   module_src_features_keyboard_avoiding_view_keyboardAvoidingViewMeta_ts --> module_src_types_authoring_ts
   module_src_features_keyboard_avoiding_view_public_ts["src/features/keyboard-avoiding-view/public.ts"]
   package__ankhorage_zora -.-> module_src_features_keyboard_avoiding_view_public_ts
+  module_src_features_layout_absoluteViewMeta_ts["src/features/layout/absoluteViewMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_layout_absoluteViewMeta_ts
+  module_src_features_layout_absoluteViewMeta_ts --> module_src_types_authoring_ts
+  module_src_features_layout_adapters_inbound_AbsoluteView_tsx["src/features/layout/adapters/inbound/AbsoluteView.tsx"]
+  package__ankhorage_zora -.-> module_src_features_layout_adapters_inbound_AbsoluteView_tsx
+  module_src_features_layout_adapters_inbound_AbsoluteView_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_layout_adapters_inbound_AbsoluteView_tsx --> module_src_types_layout_ts
   module_src_features_layout_adapters_inbound_AppShell_tsx["src/features/layout/adapters/inbound/AppShell.tsx"]
   package__ankhorage_zora -.-> module_src_features_layout_adapters_inbound_AppShell_tsx
   module_src_features_layout_adapters_inbound_AppShell_tsx --> module_src_features_layout_adapters_inbound_View_tsx
@@ -1903,15 +1902,16 @@ graph TD
   module_src_features_modal_modalMeta_ts --> module_src_types_authoring_ts
   module_src_features_modal_public_ts["src/features/modal/public.ts"]
   package__ankhorage_zora -.-> module_src_features_modal_public_ts
-  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx["src/features/navigator/adapters/inbound/ZoraNavigator.tsx"]
-  package__ankhorage_zora -.-> module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx
-  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx --> module_src_features_icon_public_ts
-  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx --> module_src_features_layout_public_ts
-  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx --> module_src_features_pressable_public_ts
-  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx --> module_src_features_typography_public_ts
-  module_src_features_navigator_adapters_inbound_ZoraNavigator_tsx --> module_src_types_navigator_ts
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx["src/features/navigator/adapters/inbound/NavigatorView.tsx"]
+  package__ankhorage_zora -.-> module_src_features_navigator_adapters_inbound_NavigatorView_tsx
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_icon_public_ts
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_layout_public_ts
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_pressable_public_ts
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_tooltip_public_ts
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_typography_public_ts
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_types_navigator_ts
   module_src_features_navigator_public_ts["src/features/navigator/public.ts"]
   package__ankhorage_zora -.-> module_src_features_navigator_public_ts
   module_src_features_pagination_adapters_inbound_Pagination_tsx["src/features/pagination/adapters/inbound/Pagination.tsx"]
@@ -2009,13 +2009,13 @@ graph TD
   module_src_features_pressable_pressableMeta_ts --> module_src_types_authoring_ts
   module_src_features_pressable_public_ts["src/features/pressable/public.ts"]
   package__ankhorage_zora -.-> module_src_features_pressable_public_ts
-  module_src_features_progress_adapters_inbound_Progress_tsx["src/features/progress/adapters/inbound/Progress.tsx"]
-  package__ankhorage_zora -.-> module_src_features_progress_adapters_inbound_Progress_tsx
-  module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_layout_public_ts
-  module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_progress_utils_resolveProgressFraction_ts
-  module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_progress_adapters_inbound_Progress_tsx --> module_src_types_progress_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx["src/features/progress/adapters/inbound/ProgressBar.tsx"]
+  package__ankhorage_zora -.-> module_src_features_progress_adapters_inbound_ProgressBar_tsx
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_layout_public_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_progress_utils_resolveProgressFraction_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_types_progress_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx["src/features/progress/adapters/inbound/ProgressRing.tsx"]
   package__ankhorage_zora -.-> module_src_features_progress_adapters_inbound_ProgressRing_tsx
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_layout_public_ts
@@ -2025,10 +2025,10 @@ graph TD
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_typography_public_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_types_progress_ts
-  module_src_features_progress_progressMeta_ts["src/features/progress/progressMeta.ts"]
-  package__ankhorage_zora -.-> module_src_features_progress_progressMeta_ts
-  module_src_features_progress_progressMeta_ts --> module_src_features_theme_colorModel_ts
-  module_src_features_progress_progressMeta_ts --> module_src_types_authoring_ts
+  module_src_features_progress_progressBarMeta_ts["src/features/progress/progressBarMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_progress_progressBarMeta_ts
+  module_src_features_progress_progressBarMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_progress_progressBarMeta_ts --> module_src_types_authoring_ts
   module_src_features_progress_public_ts["src/features/progress/public.ts"]
   package__ankhorage_zora -.-> module_src_features_progress_public_ts
   module_src_features_progress_utils_resolveProgressFraction_ts["src/features/progress/utils/resolveProgressFraction.ts"]
@@ -2104,7 +2104,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_activity_indicator_activityIndicatorMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_app_bar_appBarMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_app_header_appHeaderMeta_ts
-  module_src_features_registry_componentMeta_ts --> module_src_features_audio_progress_audioProgressMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_audio_progress_audioWaveformProgressMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_audio_audioMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_auth_authScreenMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_auth_forgotPasswordFormMeta_ts
@@ -2121,9 +2121,9 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_button_actionGroupMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_button_buttonGroupMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_button_buttonMeta_ts
-  module_src_features_registry_componentMeta_ts --> module_src_features_button_ctaMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_button_callToActionButtonMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_button_iconButtonMeta_ts
-  module_src_features_registry_componentMeta_ts --> module_src_features_button_paletteIconMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_button_paletteIconButtonMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_calendar_calendarMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_card_cardMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_card_mediaCardMeta_ts
@@ -2131,7 +2131,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_card_postCardMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_card_productCardMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chat_chatListItemMeta_ts
-  module_src_features_registry_componentMeta_ts --> module_src_features_chat_messageBubbleMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_chat_chatMessageBubbleMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chess_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chip_chipGroupMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chip_chipMeta_ts
@@ -2147,7 +2147,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_form_formActionsMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_formErrorMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_formMeta_ts
-  module_src_features_registry_componentMeta_ts --> module_src_features_form_radio_radioMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_form_radio_radioButtonMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_search_input_searchInputMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_select_selectMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_switch_switchMeta_ts
@@ -2157,7 +2157,6 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_game_meta_gameInputZoneMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_game_meta_gameMeasurementProbeMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_game_meta_gameMeta_ts
-  module_src_features_registry_componentMeta_ts --> module_src_features_game_meta_gameOverlayMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_gantt_ganttMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_gradient_gradientMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_grid_interactions_meta_ts
@@ -2167,6 +2166,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_icon_iconMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_image_imageMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_keyboard_avoiding_view_keyboardAvoidingViewMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_layout_absoluteViewMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_layout_appShellMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_layout_dividerMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_layout_gridMeta_ts
@@ -2189,7 +2189,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_popover_menu_popoverMenuMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_popover_popoverMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_pressable_pressableMeta_ts
-  module_src_features_registry_componentMeta_ts --> module_src_features_progress_progressMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_progress_progressBarMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_rating_ratingMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_reader_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_registry_finalizeFeatureMetadata_ts
@@ -2217,6 +2217,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_toast_toastMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_toast_toastProviderMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_toolbar_toolbarMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_tooltip_tooltipMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_tree_view_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_typography_headingMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_typography_textMeta_ts
@@ -2335,6 +2336,7 @@ graph TD
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_timeline_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_toast_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_toolbar_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_tooltip_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_tree_view_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_typography_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_uploader_public_ts
@@ -2375,7 +2377,7 @@ graph TD
   module_src_features_scanner_adapters_inbound_BarcodeScannerView_tsx --> module_src_features_card_public_ts
   module_src_features_scanner_adapters_inbound_BarcodeScannerView_tsx --> module_src_features_layout_public_ts
   module_src_features_scanner_adapters_inbound_BarcodeScannerView_tsx --> module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx
-  module_src_features_scanner_adapters_inbound_BarcodeScannerView_tsx --> module_src_features_scanner_adapters_inbound_ScanOverlay_tsx
+  module_src_features_scanner_adapters_inbound_BarcodeScannerView_tsx --> module_src_features_scanner_adapters_inbound_ScannerOverlay_tsx
   module_src_features_scanner_adapters_inbound_BarcodeScannerView_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_scanner_adapters_inbound_BarcodeScannerView_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_scanner_adapters_inbound_BarcodeScannerView_tsx --> module_src_features_typography_public_ts
@@ -2388,14 +2390,14 @@ graph TD
   module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx --> module_src_features_typography_public_ts
   module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx --> module_src_types_scanner_ts
-  module_src_features_scanner_adapters_inbound_ScanOverlay_tsx["src/features/scanner/adapters/inbound/ScanOverlay.tsx"]
-  package__ankhorage_zora -.-> module_src_features_scanner_adapters_inbound_ScanOverlay_tsx
-  module_src_features_scanner_adapters_inbound_ScanOverlay_tsx --> module_src_features_badge_public_ts
-  module_src_features_scanner_adapters_inbound_ScanOverlay_tsx --> module_src_features_layout_public_ts
-  module_src_features_scanner_adapters_inbound_ScanOverlay_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_scanner_adapters_inbound_ScanOverlay_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_scanner_adapters_inbound_ScanOverlay_tsx --> module_src_features_typography_public_ts
-  module_src_features_scanner_adapters_inbound_ScanOverlay_tsx --> module_src_types_scanner_ts
+  module_src_features_scanner_adapters_inbound_ScannerOverlay_tsx["src/features/scanner/adapters/inbound/ScannerOverlay.tsx"]
+  package__ankhorage_zora -.-> module_src_features_scanner_adapters_inbound_ScannerOverlay_tsx
+  module_src_features_scanner_adapters_inbound_ScannerOverlay_tsx --> module_src_features_badge_public_ts
+  module_src_features_scanner_adapters_inbound_ScannerOverlay_tsx --> module_src_features_layout_public_ts
+  module_src_features_scanner_adapters_inbound_ScannerOverlay_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_scanner_adapters_inbound_ScannerOverlay_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_scanner_adapters_inbound_ScannerOverlay_tsx --> module_src_features_typography_public_ts
+  module_src_features_scanner_adapters_inbound_ScannerOverlay_tsx --> module_src_types_scanner_ts
   module_src_features_scanner_meta_ts["src/features/scanner/meta.ts"]
   package__ankhorage_zora -.-> module_src_features_scanner_meta_ts
   module_src_features_scanner_meta_ts --> module_src_constants_authoring_ts
@@ -2820,19 +2822,14 @@ graph TD
   module_src_features_surface_surfaceMeta_ts --> module_src_constants_authoring_ts
   module_src_features_surface_surfaceMeta_ts --> module_src_features_layout_constants_ts
   module_src_features_surface_surfaceMeta_ts --> module_src_types_authoring_ts
-  module_src_features_tabletop_adapters_inbound_CardBack_tsx["src/features/tabletop/adapters/inbound/CardBack.tsx"]
-  package__ankhorage_zora -.-> module_src_features_tabletop_adapters_inbound_CardBack_tsx
-  module_src_features_tabletop_adapters_inbound_CardBack_tsx --> module_src_features_tabletop_utils_createTabletopColorScheme_ts
-  module_src_features_tabletop_adapters_inbound_CardBack_tsx --> module_src_features_tabletop_utils_getTabletopCardDimensions_ts
-  module_src_features_tabletop_adapters_inbound_CardBack_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_tabletop_adapters_inbound_CardBack_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_tabletop_adapters_inbound_CardBack_tsx --> module_src_types_tabletop_ts
-  module_src_features_tabletop_adapters_inbound_CardHand_tsx["src/features/tabletop/adapters/inbound/CardHand.tsx"]
-  package__ankhorage_zora -.-> module_src_features_tabletop_adapters_inbound_CardHand_tsx
-  module_src_features_tabletop_adapters_inbound_CardHand_tsx --> module_src_features_tabletop_adapters_inbound_CardBack_tsx
-  module_src_features_tabletop_adapters_inbound_CardHand_tsx --> module_src_features_tabletop_adapters_inbound_PlayingCard_tsx
-  module_src_features_tabletop_adapters_inbound_CardHand_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_tabletop_adapters_inbound_CardHand_tsx --> module_src_types_tabletop_ts
+  module_src_features_tabletop_adapters_inbound_GameTabletop_tsx["src/features/tabletop/adapters/inbound/GameTabletop.tsx"]
+  package__ankhorage_zora -.-> module_src_features_tabletop_adapters_inbound_GameTabletop_tsx
+  module_src_features_tabletop_adapters_inbound_GameTabletop_tsx --> module_src_features_tabletop_adapters_inbound_PlayingCardHand_tsx
+  module_src_features_tabletop_adapters_inbound_GameTabletop_tsx --> module_src_features_tabletop_utils_createTabletopColorScheme_ts
+  module_src_features_tabletop_adapters_inbound_GameTabletop_tsx --> module_src_features_tabletop_utils_getTabletopSeatPosition_ts
+  module_src_features_tabletop_adapters_inbound_GameTabletop_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_tabletop_adapters_inbound_GameTabletop_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_tabletop_adapters_inbound_GameTabletop_tsx --> module_src_types_tabletop_ts
   module_src_features_tabletop_adapters_inbound_PlayingCard_tsx["src/features/tabletop/adapters/inbound/PlayingCard.tsx"]
   package__ankhorage_zora -.-> module_src_features_tabletop_adapters_inbound_PlayingCard_tsx
   module_src_features_tabletop_adapters_inbound_PlayingCard_tsx --> module_src_features_tabletop_utils_createTabletopColorScheme_ts
@@ -2841,20 +2838,25 @@ graph TD
   module_src_features_tabletop_adapters_inbound_PlayingCard_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_tabletop_adapters_inbound_PlayingCard_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_tabletop_adapters_inbound_PlayingCard_tsx --> module_src_types_tabletop_ts
+  module_src_features_tabletop_adapters_inbound_PlayingCardBack_tsx["src/features/tabletop/adapters/inbound/PlayingCardBack.tsx"]
+  package__ankhorage_zora -.-> module_src_features_tabletop_adapters_inbound_PlayingCardBack_tsx
+  module_src_features_tabletop_adapters_inbound_PlayingCardBack_tsx --> module_src_features_tabletop_utils_createTabletopColorScheme_ts
+  module_src_features_tabletop_adapters_inbound_PlayingCardBack_tsx --> module_src_features_tabletop_utils_getTabletopCardDimensions_ts
+  module_src_features_tabletop_adapters_inbound_PlayingCardBack_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_tabletop_adapters_inbound_PlayingCardBack_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_tabletop_adapters_inbound_PlayingCardBack_tsx --> module_src_types_tabletop_ts
+  module_src_features_tabletop_adapters_inbound_PlayingCardHand_tsx["src/features/tabletop/adapters/inbound/PlayingCardHand.tsx"]
+  package__ankhorage_zora -.-> module_src_features_tabletop_adapters_inbound_PlayingCardHand_tsx
+  module_src_features_tabletop_adapters_inbound_PlayingCardHand_tsx --> module_src_features_tabletop_adapters_inbound_PlayingCard_tsx
+  module_src_features_tabletop_adapters_inbound_PlayingCardHand_tsx --> module_src_features_tabletop_adapters_inbound_PlayingCardBack_tsx
+  module_src_features_tabletop_adapters_inbound_PlayingCardHand_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_tabletop_adapters_inbound_PlayingCardHand_tsx --> module_src_types_tabletop_ts
   module_src_features_tabletop_adapters_inbound_PokerTrainingTable_tsx["src/features/tabletop/adapters/inbound/PokerTrainingTable.tsx"]
   package__ankhorage_zora -.-> module_src_features_tabletop_adapters_inbound_PokerTrainingTable_tsx
-  module_src_features_tabletop_adapters_inbound_PokerTrainingTable_tsx --> module_src_features_tabletop_adapters_inbound_TabletopTable_tsx
+  module_src_features_tabletop_adapters_inbound_PokerTrainingTable_tsx --> module_src_features_tabletop_adapters_inbound_GameTabletop_tsx
   module_src_features_tabletop_adapters_inbound_PokerTrainingTable_tsx --> module_src_features_tabletop_utils_createPokerTrainingTableState_ts
   module_src_features_tabletop_adapters_inbound_PokerTrainingTable_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_tabletop_adapters_inbound_PokerTrainingTable_tsx --> module_src_types_tabletop_ts
-  module_src_features_tabletop_adapters_inbound_TabletopTable_tsx["src/features/tabletop/adapters/inbound/TabletopTable.tsx"]
-  package__ankhorage_zora -.-> module_src_features_tabletop_adapters_inbound_TabletopTable_tsx
-  module_src_features_tabletop_adapters_inbound_TabletopTable_tsx --> module_src_features_tabletop_adapters_inbound_CardHand_tsx
-  module_src_features_tabletop_adapters_inbound_TabletopTable_tsx --> module_src_features_tabletop_utils_createTabletopColorScheme_ts
-  module_src_features_tabletop_adapters_inbound_TabletopTable_tsx --> module_src_features_tabletop_utils_getTabletopSeatPosition_ts
-  module_src_features_tabletop_adapters_inbound_TabletopTable_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
-  module_src_features_tabletop_adapters_inbound_TabletopTable_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_tabletop_adapters_inbound_TabletopTable_tsx --> module_src_types_tabletop_ts
   module_src_features_tabletop_meta_ts["src/features/tabletop/meta.ts"]
   package__ankhorage_zora -.-> module_src_features_tabletop_meta_ts
   module_src_features_tabletop_meta_ts --> module_src_types_authoring_ts
@@ -3101,6 +3103,16 @@ graph TD
   module_src_features_toolbar_toolbarMeta_ts["src/features/toolbar/toolbarMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_toolbar_toolbarMeta_ts
   module_src_features_toolbar_toolbarMeta_ts --> module_src_types_authoring_ts
+  module_src_features_tooltip_adapters_inbound_Tooltip_tsx["src/features/tooltip/adapters/inbound/Tooltip.tsx"]
+  package__ankhorage_zora -.-> module_src_features_tooltip_adapters_inbound_Tooltip_tsx
+  module_src_features_tooltip_adapters_inbound_Tooltip_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_tooltip_adapters_inbound_Tooltip_tsx --> module_src_types_tooltip_ts
+  module_src_features_tooltip_public_ts["src/features/tooltip/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_tooltip_public_ts
+  module_src_features_tooltip_tooltipMeta_ts["src/features/tooltip/tooltipMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_tooltip_tooltipMeta_ts
+  module_src_features_tooltip_tooltipMeta_ts --> module_src_constants_authoring_ts
+  module_src_features_tooltip_tooltipMeta_ts --> module_src_types_authoring_ts
   module_src_features_tree_view_adapters_inbound_TreeItem_tsx["src/features/tree-view/adapters/inbound/TreeItem.tsx"]
   package__ankhorage_zora -.-> module_src_features_tree_view_adapters_inbound_TreeItem_tsx
   module_src_features_tree_view_adapters_inbound_TreeItem_tsx --> module_src_features_button_public_ts
@@ -3336,10 +3348,10 @@ graph TD
   module_src_types_app_header_ts["src/types/app-header.ts"]
   package__ankhorage_zora -.-> module_src_types_app_header_ts
   module_src_types_app_header_ts --> module_src_types_app_bar_ts
-  module_src_types_audio_progress_ts["src/types/audio-progress.ts"]
-  package__ankhorage_zora -.-> module_src_types_audio_progress_ts
-  module_src_types_audio_progress_ts --> module_src_types_base_ts
-  module_src_types_audio_progress_ts --> module_src_types_theme_ts
+  module_src_types_audio_waveform_progress_ts["src/types/audio-waveform-progress.ts"]
+  package__ankhorage_zora -.-> module_src_types_audio_waveform_progress_ts
+  module_src_types_audio_waveform_progress_ts --> module_src_types_base_ts
+  module_src_types_audio_waveform_progress_ts --> module_src_types_theme_ts
   module_src_types_audio_ts["src/types/audio.ts"]
   package__ankhorage_zora -.-> module_src_types_audio_ts
   module_src_types_audio_ts --> module_src_types_base_ts
@@ -3560,9 +3572,9 @@ graph TD
   module_src_types_pagination_ts["src/types/pagination.ts"]
   package__ankhorage_zora -.-> module_src_types_pagination_ts
   module_src_types_pagination_ts --> module_src_types_base_ts
-  module_src_types_palette_icon_ts["src/types/palette-icon.ts"]
-  package__ankhorage_zora -.-> module_src_types_palette_icon_ts
-  module_src_types_palette_icon_ts --> module_src_types_button_ts
+  module_src_types_palette_icon_button_ts["src/types/palette-icon-button.ts"]
+  package__ankhorage_zora -.-> module_src_types_palette_icon_button_ts
+  module_src_types_palette_icon_button_ts --> module_src_types_button_ts
   module_src_types_palette_item_ts["src/types/palette-item.ts"]
   package__ankhorage_zora -.-> module_src_types_palette_item_ts
   module_src_types_palette_item_ts --> module_src_types_base_ts
@@ -3713,6 +3725,9 @@ graph TD
   package__ankhorage_zora -.-> module_src_types_toolbar_ts
   module_src_types_toolbar_ts --> module_src_types_action_group_ts
   module_src_types_toolbar_ts --> module_src_types_base_ts
+  module_src_types_tooltip_ts["src/types/tooltip.ts"]
+  package__ankhorage_zora -.-> module_src_types_tooltip_ts
+  module_src_types_tooltip_ts --> module_src_types_base_ts
   module_src_types_tree_view_ts["src/types/tree-view.ts"]
   package__ankhorage_zora -.-> module_src_types_tree_view_ts
   module_src_types_tree_view_ts --> module_src_types_base_ts

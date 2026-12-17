@@ -1,5 +1,40 @@
 # Public API
 
+## AbsoluteView
+
+Kind: `value`
+Module: `src/features/layout/adapters/inbound/AbsoluteView.tsx`
+Source: `src/features/layout/adapters/inbound/AbsoluteView.tsx:9:14`
+
+Render a themed parent-relative absolute layout layer.
+
+## AbsoluteViewPlacement
+
+Kind: `unknown`
+Module: `src/types/layout.ts`
+Source: `src/types/layout.ts:22:1`
+
+## AbsoluteViewProps
+
+Kind: `type`
+Module: `src/types/layout.ts`
+Source: `src/types/layout.ts:23:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| blocking | property | `boolean \| undefined` | no |  |
+| children | property | `React.ReactNode` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| padding | property | `number \| undefined` | no |  |
+| placement | property | `AbsoluteViewPlacement \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
 ## Accordion
 
 Kind: `value`
@@ -333,7 +368,7 @@ Root application frame with explicit header, content, footer, and overlay slots.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:21:1`
+Source: `src/types/layout.ts:26:1`
 
 ### Members
 
@@ -367,60 +402,6 @@ Source: `src/types/audio.ts:9:1`
 | --- | --- | --- | --- | --- |
 | source | property | `MediaAssetReference` | yes |  |
 
-## AudioProgress
-
-Kind: `value`
-Module: `src/features/audio-progress/adapters/inbound/AudioProgress.tsx`
-Source: `src/features/audio-progress/adapters/inbound/AudioProgress.tsx:12:14`
-
-Renders a compact seekable waveform with played styling and optional time labels.
-
-## AudioProgressManifestProps
-
-Kind: `type`
-Module: `src/types/audio-progress.ts`
-Source: `src/types/audio-progress.ts:7:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabel | property | `string \| undefined` | no |  |
-| currentTime | property | `number \| undefined` | no |  |
-| data | property | `WaveformData` | yes |  |
-| duration | property | `number \| undefined` | no |  |
-| height | property | `number \| undefined` | no |  |
-| playedColor | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
-| showTime | property | `boolean \| undefined` | no |  |
-| unplayedColor | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
-| width | property | `number \| undefined` | no |  |
-
-## AudioProgressProps
-
-Kind: `type`
-Module: `src/types/audio-progress.ts`
-Source: `src/types/audio-progress.ts:23:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabel | property | `string \| undefined` | no |  |
-| currentTime | property | `number \| undefined` | no |  |
-| data | property | `WaveformData` | yes |  |
-| duration | property | `number \| undefined` | no |  |
-| height | property | `number \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onSeek | property | `((event: { readonly time: number; }) => void) \| undefined` | no |  |
-| playedColor | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
-| showTime | property | `boolean \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-| unplayedColor | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
-| width | property | `number \| undefined` | no |  |
-
 ## AudioProps
 
 Kind: `type`
@@ -443,6 +424,60 @@ Source: `src/types/audio.ts:14:1`
 Kind: `unknown`
 Module: `src/types/audio.ts`
 Source: `src/types/audio.ts:6:1`
+
+## AudioWaveformProgress
+
+Kind: `value`
+Module: `src/features/audio-progress/adapters/inbound/AudioWaveformProgress.tsx`
+Source: `src/features/audio-progress/adapters/inbound/AudioWaveformProgress.tsx:12:14`
+
+Renders a compact seekable waveform with played styling and optional time labels.
+
+## AudioWaveformProgressManifestProps
+
+Kind: `type`
+Module: `src/types/audio-waveform-progress.ts`
+Source: `src/types/audio-waveform-progress.ts:7:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| currentTime | property | `number \| undefined` | no |  |
+| data | property | `WaveformData` | yes |  |
+| duration | property | `number \| undefined` | no |  |
+| height | property | `number \| undefined` | no |  |
+| playedColor | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
+| showTime | property | `boolean \| undefined` | no |  |
+| unplayedColor | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
+| width | property | `number \| undefined` | no |  |
+
+## AudioWaveformProgressProps
+
+Kind: `type`
+Module: `src/types/audio-waveform-progress.ts`
+Source: `src/types/audio-waveform-progress.ts:23:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| currentTime | property | `number \| undefined` | no |  |
+| data | property | `WaveformData` | yes |  |
+| duration | property | `number \| undefined` | no |  |
+| height | property | `number \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onSeek | property | `((event: { readonly time: number; }) => void) \| undefined` | no |  |
+| playedColor | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
+| showTime | property | `boolean \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| unplayedColor | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
+| width | property | `number \| undefined` | no |  |
 
 ## AuthFormBaseProps
 
@@ -1244,6 +1279,39 @@ Kind: `unknown`
 Module: `src/types/calendar.ts`
 Source: `src/types/calendar.ts:6:1`
 
+## CallToActionButton
+
+Kind: `function`
+Module: `src/features/button/adapters/inbound/CallToActionButton.tsx`
+Source: `src/features/button/adapters/inbound/CallToActionButton.tsx:12:1`
+
+Primary-emphasis call-to-action `Button`.
+
+`CallToActionButton` renders the canonical `Button` with solid primary defaults; every `Button` prop,
+including `variant`, `color`, icons, `orientation`, and event bindings, remains available.
+
+### Signatures
+
+- `({
+  color = 'primary',
+  variant = 'solid',
+  ...props
+}: import("../../public").ButtonProps) => React.JSX.Element`
+  - {
+  color = 'primary',
+  variant = 'solid',
+  ...props
+}: `import("../../public").ButtonProps`
+  - returns: `React.JSX.Element`
+
+## CallToActionButtonProps
+
+Kind: `unknown`
+Module: `src/types/button.ts`
+Source: `src/types/button.ts:29:1`
+
+CallToActionButton accepts the full Button contract and only changes the default emphasis.
+
 ## CameraPermissionStatus
 
 Kind: `unknown`
@@ -1297,64 +1365,6 @@ Structured content container with built-in heading, description, actions, and fo
 
 Use `Card` for reusable content blocks that should inherit ZORA spacing,
 radius, tone, and responsive header layout without hand-assembling primitives.
-
-## CardBack
-
-Kind: `value`
-Module: `src/features/tabletop/adapters/inbound/CardBack.tsx`
-Source: `src/features/tabletop/adapters/inbound/CardBack.tsx:11:14`
-
-Renders a face-down card with a non-revealing accessible label.
-
-## CardBackProps
-
-Kind: `type`
-Module: `src/types/tabletop.ts`
-Source: `src/types/tabletop.ts:62:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabel | property | `string \| undefined` | no |  |
-| colorScheme | property | `Partial<TabletopColorScheme> \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| muted | property | `boolean \| undefined` | no |  |
-| size | property | `TabletopCardSize \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-
-## CardHand
-
-Kind: `value`
-Module: `src/features/tabletop/adapters/inbound/CardHand.tsx`
-Source: `src/features/tabletop/adapters/inbound/CardHand.tsx:11:14`
-
-Renders a compact row of face-up and face-down cards.
-
-## CardHandProps
-
-Kind: `type`
-Module: `src/types/tabletop.ts`
-Source: `src/types/tabletop.ts:68:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabel | property | `string \| undefined` | no |  |
-| cards | property | `readonly PlayingCardValue[] \| undefined` | no |  |
-| colorScheme | property | `Partial<TabletopColorScheme> \| undefined` | no |  |
-| faceDownCards | property | `number \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| muted | property | `boolean \| undefined` | no |  |
-| size | property | `TabletopCardSize \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
 
 ## CardProps
 
@@ -1644,6 +1654,88 @@ Source: `src/types/chat.ts:18:1`
 | unread | property | `boolean \| undefined` | no |  |
 | unreadCount | property | `React.ReactNode` | no |  |
 
+## ChatMessageBubble
+
+Kind: `value`
+Module: `src/features/chat/adapters/inbound/ChatMessageBubble.tsx`
+Source: `src/features/chat/adapters/inbound/ChatMessageBubble.tsx:277:14`
+
+Message bubble pattern for chat UIs with direction and status styling.
+
+## ChatMessageBubbleAuthor
+
+Kind: `type`
+Module: `src/types/chat.ts`
+Source: `src/types/chat.ts:49:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| avatar | property | `ChatMessageBubbleAvatar \| undefined` | no |  |
+| name | property | `React.ReactNode` | no |  |
+
+## ChatMessageBubbleAvatar
+
+Kind: `type`
+Module: `src/types/chat.ts`
+Source: `src/types/chat.ts:39:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
+| initials | property | `string \| undefined` | no |  |
+| label | property | `string \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| shape | property | `AvatarShape \| undefined` | no |  |
+| size | property | `AvatarSize \| undefined` | no |  |
+| source | property | `import("react-native").ImageSource \| undefined` | no |  |
+
+## ChatMessageBubbleDirection
+
+Kind: `unknown`
+Module: `src/types/chat.ts`
+Source: `src/types/chat.ts:35:1`
+
+## ChatMessageBubbleProps
+
+Kind: `type`
+Module: `src/types/chat.ts`
+Source: `src/types/chat.ts:54:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| author | property | `ChatMessageBubbleAuthor \| undefined` | no |  |
+| children | property | `React.ReactNode` | no |  |
+| compact | property | `boolean \| undefined` | no |  |
+| direction | property | `ChatMessageBubbleDirection \| undefined` | no |  |
+| disabled | property | `boolean \| undefined` | no |  |
+| footer | property | `React.ReactNode` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| leading | property | `React.ReactNode` | no |  |
+| meta | property | `React.ReactNode` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onPress | property | `(() => void) \| undefined` | no |  |
+| selected | property | `boolean \| undefined` | no |  |
+| status | property | `ChatMessageBubbleStatusContent` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| text | property | `React.ReactNode` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| timestamp | property | `React.ReactNode` | no |  |
+| trailing | property | `React.ReactNode` | no |  |
+
+## ChatMessageBubbleStatus
+
+Kind: `unknown`
+Module: `src/types/chat.ts`
+Source: `src/types/chat.ts:36:1`
+
 ## Checkbox
 
 Kind: `value`
@@ -1780,15 +1872,15 @@ Source: `src/types/checkbox.ts:7:1`
 | wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
 | zIndex | property | `Responsive<number> \| undefined` | no |  |
 
-## ChessBoard
+## Chessboard
 
 Kind: `value`
-Module: `src/features/chess/adapters/inbound/ChessBoard.tsx`
-Source: `src/features/chess/adapters/inbound/ChessBoard.tsx:36:14`
+Module: `src/features/chess/adapters/inbound/Chessboard.tsx`
+Source: `src/features/chess/adapters/inbound/Chessboard.tsx:36:14`
 
 Renders a configurable caller-owned chess presentation through the shared GridView surface.
 
-## ChessBoardCell
+## ChessboardCell
 
 Kind: `type`
 Module: `src/types/chess.ts`
@@ -1801,13 +1893,13 @@ Source: `src/types/chess.ts:9:1`
 | column | property | `number` | yes |  |
 | row | property | `number` | yes |  |
 
-## ChessBoardColorOverrides
+## ChessboardColorOverrides
 
 Kind: `unknown`
 Module: `src/types/chess.ts`
 Source: `src/types/chess.ts:56:1`
 
-## ChessBoardColorScheme
+## ChessboardColorScheme
 
 Kind: `type`
 Module: `src/types/chess.ts`
@@ -1830,7 +1922,7 @@ Source: `src/types/chess.ts:41:1`
 | lightSquareText | property | `string` | yes |  |
 | selectedSquare | property | `string` | yes |  |
 
-## ChessBoardDimensions
+## ChessboardDimensions
 
 Kind: `type`
 Module: `src/types/chess.ts`
@@ -1843,19 +1935,19 @@ Source: `src/types/chess.ts:15:1`
 | columns | property | `number` | yes |  |
 | rows | property | `number` | yes |  |
 
-## chessBoardMeta
+## chessboardMeta
 
 Kind: `value`
 Module: `src/features/chess/meta.ts`
 Source: `src/features/chess/meta.ts:3:14`
 
-## ChessBoardOrientation
+## ChessboardOrientation
 
 Kind: `unknown`
 Module: `src/types/chess.ts`
 Source: `src/types/chess.ts:5:1`
 
-## ChessBoardProps
+## ChessboardProps
 
 Kind: `type`
 Module: `src/types/chess.ts`
@@ -1865,23 +1957,23 @@ Source: `src/types/chess.ts:70:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| colorScheme | property | `Partial<ChessBoardColorScheme> \| undefined` | no |  |
+| colorScheme | property | `Partial<ChessboardColorScheme> \| undefined` | no |  |
 | columns | property | `number \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | lastMove | property | `ChessMoveAttempt \| null \| undefined` | no |  |
-| legalTargets | property | `readonly ChessBoardCell[] \| undefined` | no |  |
+| legalTargets | property | `readonly ChessboardCell[] \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onCellPress | property | `((cell: ChessBoardCell) => void) \| undefined` | no |  |
-| onDimensionsChange | property | `((dimensions: ChessBoardDimensions) => void) \| undefined` | no |  |
+| onCellPress | property | `((cell: ChessboardCell) => void) \| undefined` | no |  |
+| onDimensionsChange | property | `((dimensions: ChessboardDimensions) => void) \| undefined` | no |  |
 | onMoveAttempt | property | `((move: ChessMoveAttempt) => void) \| undefined` | no |  |
-| orientation | property | `ChessBoardOrientation \| undefined` | no |  |
+| orientation | property | `ChessboardOrientation \| undefined` | no |  |
 | pieces | property | `readonly ChessPieceState[] \| undefined` | no |  |
 | renderPiece | property | `ChessPieceRenderer \| undefined` | no |  |
 | resizable | property | `boolean \| undefined` | no |  |
 | rows | property | `number \| undefined` | no |  |
-| selectedCell | property | `ChessBoardCell \| null \| undefined` | no |  |
+| selectedCell | property | `ChessboardCell \| null \| undefined` | no |  |
 | showCoordinates | property | `boolean \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -1889,8 +1981,8 @@ Source: `src/types/chess.ts:70:1`
 ## ChessColorThemeShape
 
 Kind: `type`
-Module: `src/features/chess/utils/createChessBoardColorScheme.ts`
-Source: `src/features/chess/utils/createChessBoardColorScheme.ts:3:1`
+Module: `src/features/chess/utils/createChessboardColorScheme.ts`
+Source: `src/features/chess/utils/createChessboardColorScheme.ts:3:1`
 
 ### Members
 
@@ -1908,8 +2000,91 @@ Source: `src/types/chess.ts:20:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| from | property | `ChessBoardCell` | yes |  |
-| to | property | `ChessBoardCell` | yes |  |
+| from | property | `ChessboardCell` | yes |  |
+| to | property | `ChessboardCell` | yes |  |
+
+## ChessOpeningBook
+
+Kind: `value`
+Module: `src/features/chess/adapters/inbound/ChessOpeningBook.tsx`
+Source: `src/features/chess/adapters/inbound/ChessOpeningBook.tsx:10:14`
+
+Renders caller-owned opening suggestions and their visual states.
+
+## ChessOpeningBookColorOverrides
+
+Kind: `unknown`
+Module: `src/types/chess.ts`
+Source: `src/types/chess.ts:68:1`
+
+## ChessOpeningBookColorScheme
+
+Kind: `type`
+Module: `src/types/chess.ts`
+Source: `src/types/chess.ts:58:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| border | property | `string` | yes |  |
+| metricSurface | property | `string` | yes |  |
+| primaryText | property | `string` | yes |  |
+| secondaryText | property | `string` | yes |  |
+| selectedSurface | property | `string` | yes |  |
+| surface | property | `string` | yes |  |
+| surfaceHover | property | `string` | yes |  |
+| titleText | property | `string` | yes |  |
+
+## chessOpeningBookMeta
+
+Kind: `value`
+Module: `src/features/chess/meta.ts`
+Source: `src/features/chess/meta.ts:161:14`
+
+## ChessOpeningBookMove
+
+Kind: `type`
+Module: `src/types/chess.ts`
+Source: `src/types/chess.ts:92:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| blackWinRate | property | `number \| undefined` | no |  |
+| drawRate | property | `number \| undefined` | no |  |
+| eco | property | `string \| undefined` | no |  |
+| fen | property | `string \| undefined` | no |  |
+| games | property | `number \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| san | property | `string` | yes |  |
+| uci | property | `string \| undefined` | no |  |
+| whiteWinRate | property | `number \| undefined` | no |  |
+
+## ChessOpeningBookProps
+
+Kind: `type`
+Module: `src/types/chess.ts`
+Source: `src/types/chess.ts:104:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| colorScheme | property | `Partial<ChessOpeningBookColorScheme> \| undefined` | no |  |
+| emptyText | property | `string \| undefined` | no |  |
+| errorText | property | `string \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| loading | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| moves | property | `readonly ChessOpeningBookMove[] \| undefined` | no |  |
+| onMovePress | property | `((move: ChessOpeningBookMove) => void) \| undefined` | no |  |
+| selectedMove | property | `string \| null \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| title | property | `string \| undefined` | no |  |
 
 ## ChessPieceCode
 
@@ -1927,7 +2102,7 @@ Source: `src/types/chess.ts:31:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| cell | property | `ChessBoardCell` | yes |  |
+| cell | property | `ChessboardCell` | yes |  |
 | color | property | `string` | yes |  |
 | piece | property | `string` | yes |  |
 | size | property | `number` | yes |  |
@@ -1948,7 +2123,7 @@ Source: `src/types/chess.ts:25:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| cell | property | `ChessBoardCell` | yes |  |
+| cell | property | `ChessboardCell` | yes |  |
 | color | property | `"black" \| "white"` | yes |  |
 | piece | property | `string` | yes |  |
 
@@ -2351,24 +2526,42 @@ Source: `src/types/content-rail.ts:15:1`
 | itemCount | property | `number` | yes |  |
 | lastVisibleIndex | property | `number` | yes |  |
 
-## createChessBoardColorScheme
+## createChessboardColorScheme
 
 Kind: `function`
-Module: `src/features/chess/utils/createChessBoardColorScheme.ts`
-Source: `src/features/chess/utils/createChessBoardColorScheme.ts:36:1`
+Module: `src/features/chess/utils/createChessboardColorScheme.ts`
+Source: `src/features/chess/utils/createChessboardColorScheme.ts:36:1`
 
-Creates the theme-derived palette used by `ChessBoard`.
+Creates the theme-derived palette used by `Chessboard`.
 
-Use `createChessBoardColorScheme` when custom board overlays, piece renderers,
+Use `createChessboardColorScheme` when custom board overlays, piece renderers,
 or adjacent chess UI need to share the same square, highlight, coordinate, and
 piece colors as the built-in board.
 
 ### Signatures
 
-- `(theme: ChessColorThemeShape, overrides?: Partial<ChessBoardColorScheme> | undefined) => ChessBoardColorScheme`
-  - overrides: `Partial<ChessBoardColorScheme> | undefined` (optional)
+- `(theme: ChessColorThemeShape, overrides?: Partial<ChessboardColorScheme> | undefined) => ChessboardColorScheme`
+  - overrides: `Partial<ChessboardColorScheme> | undefined` (optional)
   - theme: `ChessColorThemeShape`
-  - returns: `ChessBoardColorScheme`
+  - returns: `ChessboardColorScheme`
+
+## createChessOpeningBookColorScheme
+
+Kind: `function`
+Module: `src/features/chess/utils/createChessOpeningBookColorScheme.ts`
+Source: `src/features/chess/utils/createChessOpeningBookColorScheme.ts:15:1`
+
+Creates the theme-derived palette used by `ChessOpeningBook`.
+
+Use `createChessOpeningBookColorScheme` when custom opening-list rows, badges, or
+trainer panels should match the built-in book surface and selected-move states.
+
+### Signatures
+
+- `(theme: ChessColorThemeShape, overrides?: Partial<ChessOpeningBookColorScheme> | undefined) => ChessOpeningBookColorScheme`
+  - overrides: `Partial<ChessOpeningBookColorScheme> | undefined` (optional)
+  - theme: `ChessColorThemeShape`
+  - returns: `ChessOpeningBookColorScheme`
 
 ## createGridInteractionsController
 
@@ -2383,24 +2576,6 @@ Create a platform-neutral controlled interaction controller using grid-view geom
 - `(props: GridInteractionsControllerProps) => GridInteractionsController`
   - props: `GridInteractionsControllerProps`
   - returns: `GridInteractionsController`
-
-## createOpeningBookColorScheme
-
-Kind: `function`
-Module: `src/features/chess/utils/createOpeningBookColorScheme.ts`
-Source: `src/features/chess/utils/createOpeningBookColorScheme.ts:12:1`
-
-Creates the theme-derived palette used by `OpeningBook`.
-
-Use `createOpeningBookColorScheme` when custom opening-list rows, badges, or
-trainer panels should match the built-in book surface and selected-move states.
-
-### Signatures
-
-- `(theme: ChessColorThemeShape, overrides?: Partial<OpeningBookColorScheme> | undefined) => OpeningBookColorScheme`
-  - overrides: `Partial<OpeningBookColorScheme> | undefined` (optional)
-  - theme: `ChessColorThemeShape`
-  - returns: `OpeningBookColorScheme`
 
 ## createPlannerScheduleProposal
 
@@ -2435,7 +2610,7 @@ The canonical poker ring for the task table size is rotated so the hero occupies
 configured default stack.
 
 Accepts serializable poker training task data plus presentation defaults for omitted fields and
-returns seats and shared-table content ready for `TabletopTable`.
+returns seats and shared-table content ready for `GameTabletop`.
 
 ### Signatures
 
@@ -2620,31 +2795,6 @@ Convert the concise ZORA design seed into canonical persisted theme source.
 - `(theme?: ZoraTheme) => ThemeConfig`
   - theme: `ZoraTheme` (optional)
   - returns: `ThemeConfig`
-
-## CTA
-
-Kind: `function`
-Module: `src/features/button/adapters/inbound/CTA.tsx`
-Source: `src/features/button/adapters/inbound/CTA.tsx:12:1`
-
-Primary-emphasis call-to-action `Button`.
-
-`CTA` renders the canonical `Button` with solid primary defaults; every `Button` prop,
-including `variant`, `color`, icons, `orientation`, and event bindings, remains available.
-
-### Signatures
-
-- `({ color = 'primary', variant = 'solid', ...props }: import("../../public").ButtonProps) => React.JSX.Element`
-  - { color = 'primary', variant = 'solid', ...props }: `import("../../public").ButtonProps`
-  - returns: `React.JSX.Element`
-
-## CTAProps
-
-Kind: `unknown`
-Module: `src/types/button.ts`
-Source: `src/types/button.ts:29:1`
-
-CTA accepts the full Button contract and only changes the default emphasis.
 
 ## DataTable
 
@@ -2947,7 +3097,7 @@ Adapts the themed Surface Divider primitive to ZORA scope and interaction props.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:17:1`
+Source: `src/types/layout.ts:19:1`
 
 ### Members
 
@@ -3470,13 +3620,13 @@ Render one generic positioned game entity without owning gameplay semantics.
 
 Kind: `unknown`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:10:1`
+Source: `src/types/gamePresentation.ts:8:1`
 
 ## GameEntityMotionProps
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:12:1`
+Source: `src/types/gamePresentation.ts:10:1`
 
 ### Members
 
@@ -3501,7 +3651,7 @@ Source: `src/types/gamePresentation.ts:12:1`
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:41:1`
+Source: `src/types/gamePresentation.ts:37:1`
 
 ### Members
 
@@ -3552,7 +3702,7 @@ Render a bounded relative-positioning surface for game presentation content.
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:31:1`
+Source: `src/types/gamePresentation.ts:27:1`
 
 ### Members
 
@@ -3582,7 +3732,7 @@ Capture pointer/touch geometry and optional keyboard input as normalized generic
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:65:1`
+Source: `src/types/gamePresentation.ts:61:1`
 
 ### Members
 
@@ -3609,7 +3759,7 @@ Source: `src/types/gamePresentation.ts:65:1`
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:58:1`
+Source: `src/types/gamePresentation.ts:54:1`
 
 ### Members
 
@@ -3632,7 +3782,7 @@ Measure two registered game entities and dispatch only their raw rendered geomet
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:80:1`
+Source: `src/types/gamePresentation.ts:76:1`
 
 ### Members
 
@@ -3650,52 +3800,17 @@ Source: `src/types/gamePresentation.ts:80:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
-## GameOverlay
-
-Kind: `value`
-Module: `src/features/game/adapters/inbound/GameOverlay.tsx`
-Source: `src/features/game/adapters/inbound/GameOverlay.tsx:8:14`
-
-Render an absolute game presentation layer for HUD, feedback, and phase content.
-
-## GameOverlayPlacement
-
-Kind: `unknown`
-Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:28:1`
-
-## GameOverlayProps
-
-Kind: `type`
-Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:89:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabel | property | `string \| undefined` | no |  |
-| blocking | property | `boolean \| undefined` | no |  |
-| children | property | `React.ReactNode` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| padding | property | `number \| undefined` | no |  |
-| placement | property | `GameOverlayPlacement \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-
 ## GamePointerEvents
 
 Kind: `unknown`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:9:1`
+Source: `src/types/gamePresentation.ts:7:1`
 
 ## GameProps
 
 Kind: `type`
 Module: `src/types/gamePresentation.ts`
-Source: `src/types/gamePresentation.ts:98:1`
+Source: `src/types/gamePresentation.ts:85:1`
 
 ### Members
 
@@ -3716,6 +3831,46 @@ Source: `src/types/gamePresentation.ts:98:1`
 | onOutput | property | `((output: GameOutput) => void) \| undefined` | no |  |
 | resetKey | property | `string \| undefined` | no |  |
 | seed | property | `number \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
+## GameTabletop
+
+Kind: `value`
+Module: `src/features/tabletop/adapters/inbound/GameTabletop.tsx`
+Source: `src/features/tabletop/adapters/inbound/GameTabletop.tsx:14:14`
+
+Renders a responsive table surface and caller-owned seats.
+
+## gameTabletopMeta
+
+Kind: `value`
+Module: `src/features/tabletop/meta.ts`
+Source: `src/features/tabletop/meta.ts:126:14`
+
+## GameTabletopProps
+
+Kind: `type`
+Module: `src/types/tabletop.ts`
+Source: `src/types/tabletop.ts:84:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| cardSize | property | `TabletopCardSize \| undefined` | no |  |
+| centerCards | property | `readonly PlayingCardValue[] \| undefined` | no |  |
+| centerLabel | property | `React.ReactNode` | no |  |
+| centerSublabel | property | `React.ReactNode` | no |  |
+| colorScheme | property | `Partial<TabletopColorScheme> \| undefined` | no |  |
+| disabled | property | `boolean \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| seatCount | property | `TabletopSeatCount \| undefined` | no |  |
+| seats | property | `readonly TabletopSeatState[]` | yes |  |
+| shape | property | `TabletopShape \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
@@ -4252,7 +4407,7 @@ Source: `src/types/grid-rulers.ts:51:1`
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:19:1`
+Source: `src/types/layout.ts:21:1`
 
 ### Members
 
@@ -5398,88 +5553,6 @@ Specialized media catalogue presentation sharing the canonical Explorer/TileGrid
   - props: `ExplorerProps`
   - returns: `React.JSX.Element`
 
-## MessageBubble
-
-Kind: `value`
-Module: `src/features/chat/adapters/inbound/MessageBubble.tsx`
-Source: `src/features/chat/adapters/inbound/MessageBubble.tsx:277:14`
-
-Message bubble pattern for chat UIs with direction and status styling.
-
-## MessageBubbleAuthor
-
-Kind: `type`
-Module: `src/types/chat.ts`
-Source: `src/types/chat.ts:49:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| avatar | property | `MessageBubbleAvatar \| undefined` | no |  |
-| name | property | `React.ReactNode` | no |  |
-
-## MessageBubbleAvatar
-
-Kind: `type`
-Module: `src/types/chat.ts`
-Source: `src/types/chat.ts:39:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| color | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
-| initials | property | `string \| undefined` | no |  |
-| label | property | `string \| undefined` | no |  |
-| name | property | `string \| undefined` | no |  |
-| shape | property | `AvatarShape \| undefined` | no |  |
-| size | property | `AvatarSize \| undefined` | no |  |
-| source | property | `import("react-native").ImageSource \| undefined` | no |  |
-
-## MessageBubbleDirection
-
-Kind: `unknown`
-Module: `src/types/chat.ts`
-Source: `src/types/chat.ts:35:1`
-
-## MessageBubbleProps
-
-Kind: `type`
-Module: `src/types/chat.ts`
-Source: `src/types/chat.ts:54:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabel | property | `string \| undefined` | no |  |
-| author | property | `MessageBubbleAuthor \| undefined` | no |  |
-| children | property | `React.ReactNode` | no |  |
-| compact | property | `boolean \| undefined` | no |  |
-| direction | property | `MessageBubbleDirection \| undefined` | no |  |
-| disabled | property | `boolean \| undefined` | no |  |
-| footer | property | `React.ReactNode` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| leading | property | `React.ReactNode` | no |  |
-| meta | property | `React.ReactNode` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onPress | property | `(() => void) \| undefined` | no |  |
-| selected | property | `boolean \| undefined` | no |  |
-| status | property | `MessageBubbleStatusContent` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| text | property | `React.ReactNode` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-| timestamp | property | `React.ReactNode` | no |  |
-| trailing | property | `React.ReactNode` | no |  |
-
-## MessageBubbleStatus
-
-Kind: `unknown`
-Module: `src/types/chat.ts`
-Source: `src/types/chat.ts:36:1`
-
 ## MetricCard
 
 Kind: `value`
@@ -5559,6 +5632,32 @@ Exposes the native React Native Modal without Surface-owned presentation behavio
 Kind: `unknown`
 Module: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts`
 Source: `node_modules/react-native/types_generated/Libraries/Modal/Modal.d.ts:134:1`
+
+## NavigatorView
+
+Kind: `value`
+Module: `src/features/navigator/adapters/inbound/NavigatorView.tsx`
+Source: `src/features/navigator/adapters/inbound/NavigatorView.tsx:19:14`
+
+Render Navigator-owned routes through ZORA chrome without taking ownership of navigation state.
+
+## NavigatorViewProps
+
+Kind: `type`
+Module: `src/types/navigator.ts`
+Source: `src/types/navigator.ts:5:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| orientation | property | `HeadlessTabsPresentationOrientation` | yes |  |
+| presentation | property | `HeadlessTabsPresentation` | yes |  |
+| renderItem | property | `(route: HeadlessTabsRoute, render: (item: HeadlessTabsItem) => ReactNode) => ReactNode` | yes |  |
+| routes | property | `readonly HeadlessTabsRoute[]` | yes |  |
+| sidebarBackground | property | `SurfaceImageSource \| undefined` | no |  |
+| sidebarCollapse | property | `HeadlessTabsSidebarCollapse \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
 
 ## OAuthProviderButton
 
@@ -5658,89 +5757,6 @@ Source: `src/types/auth.ts:118:1`
 | themeId | property | `string \| undefined` | no |  |
 | variant | property | `import("./button").ZoraButtonVariant \| undefined` | no |  |
 
-## OpeningBook
-
-Kind: `value`
-Module: `src/features/chess/adapters/inbound/OpeningBook.tsx`
-Source: `src/features/chess/adapters/inbound/OpeningBook.tsx:10:14`
-
-Renders caller-owned opening suggestions and their visual states.
-
-## OpeningBookColorOverrides
-
-Kind: `unknown`
-Module: `src/types/chess.ts`
-Source: `src/types/chess.ts:68:1`
-
-## OpeningBookColorScheme
-
-Kind: `type`
-Module: `src/types/chess.ts`
-Source: `src/types/chess.ts:58:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| border | property | `string` | yes |  |
-| metricSurface | property | `string` | yes |  |
-| primaryText | property | `string` | yes |  |
-| secondaryText | property | `string` | yes |  |
-| selectedSurface | property | `string` | yes |  |
-| surface | property | `string` | yes |  |
-| surfaceHover | property | `string` | yes |  |
-| titleText | property | `string` | yes |  |
-
-## openingBookMeta
-
-Kind: `value`
-Module: `src/features/chess/meta.ts`
-Source: `src/features/chess/meta.ts:161:14`
-
-## OpeningBookMove
-
-Kind: `type`
-Module: `src/types/chess.ts`
-Source: `src/types/chess.ts:92:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| blackWinRate | property | `number \| undefined` | no |  |
-| drawRate | property | `number \| undefined` | no |  |
-| eco | property | `string \| undefined` | no |  |
-| fen | property | `string \| undefined` | no |  |
-| games | property | `number \| undefined` | no |  |
-| name | property | `string \| undefined` | no |  |
-| san | property | `string` | yes |  |
-| uci | property | `string \| undefined` | no |  |
-| whiteWinRate | property | `number \| undefined` | no |  |
-
-## OpeningBookProps
-
-Kind: `type`
-Module: `src/types/chess.ts`
-Source: `src/types/chess.ts:104:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| colorScheme | property | `Partial<OpeningBookColorScheme> \| undefined` | no |  |
-| emptyText | property | `string \| undefined` | no |  |
-| errorText | property | `string \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| loading | property | `boolean \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| moves | property | `readonly OpeningBookMove[] \| undefined` | no |  |
-| onMovePress | property | `((move: OpeningBookMove) => void) \| undefined` | no |  |
-| selectedMove | property | `string \| null \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-| title | property | `string \| undefined` | no |  |
-
 ## OtpForm
 
 Kind: `value`
@@ -5824,29 +5840,39 @@ Source: `src/types/pagination.ts:3:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
-## PaletteIcon
+## PaletteIconButton
 
 Kind: `function`
-Module: `src/features/button/adapters/inbound/PaletteIcon.tsx`
-Source: `src/features/button/adapters/inbound/PaletteIcon.tsx:13:1`
+Module: `src/features/button/adapters/inbound/PaletteIconButton.tsx`
+Source: `src/features/button/adapters/inbound/PaletteIconButton.tsx:13:1`
 
 Vertical icon-with-optional-text `Button` for palette-style tiles.
 
-`PaletteIcon` renders the canonical `Button` with the icon above the optional label and a soft
+`PaletteIconButton` renders the canonical `Button` with the icon above the optional label and a soft
 tinted background by default. Icon and label share the button foreground color, and the whole
 tile is the pressable target. Provide `accessibilityLabel` when no label is rendered.
 
 ### Signatures
 
-- `({ icon, iconName, variant = 'soft', ...props }: PaletteIconProps) => React.JSX.Element`
-  - { icon, iconName, variant = 'soft', ...props }: `PaletteIconProps`
+- `({
+  icon,
+  iconName,
+  variant = 'soft',
+  ...props
+}: PaletteIconButtonProps) => React.JSX.Element`
+  - {
+  icon,
+  iconName,
+  variant = 'soft',
+  ...props
+}: `PaletteIconButtonProps`
   - returns: `React.JSX.Element`
 
-## PaletteIconProps
+## PaletteIconButtonProps
 
 Kind: `unknown`
-Module: `src/types/palette-icon.ts`
-Source: `src/types/palette-icon.ts:8:1`
+Module: `src/types/palette-icon-button.ts`
+Source: `src/types/palette-icon-button.ts:8:1`
 
 Button props with a fixed vertical icon layout; the optional label is `children`.
 
@@ -6020,6 +6046,64 @@ Module: `src/features/tabletop/adapters/inbound/PlayingCard.tsx`
 Source: `src/features/tabletop/adapters/inbound/PlayingCard.tsx:14:14`
 
 Renders a face-up playing card with an accessible rank and suit.
+
+## PlayingCardBack
+
+Kind: `value`
+Module: `src/features/tabletop/adapters/inbound/PlayingCardBack.tsx`
+Source: `src/features/tabletop/adapters/inbound/PlayingCardBack.tsx:11:14`
+
+Renders a face-down card with a non-revealing accessible label.
+
+## PlayingCardBackProps
+
+Kind: `type`
+Module: `src/types/tabletop.ts`
+Source: `src/types/tabletop.ts:62:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| colorScheme | property | `Partial<TabletopColorScheme> \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| muted | property | `boolean \| undefined` | no |  |
+| size | property | `TabletopCardSize \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
+## PlayingCardHand
+
+Kind: `value`
+Module: `src/features/tabletop/adapters/inbound/PlayingCardHand.tsx`
+Source: `src/features/tabletop/adapters/inbound/PlayingCardHand.tsx:11:14`
+
+Renders a compact row of face-up and face-down cards.
+
+## PlayingCardHandProps
+
+Kind: `type`
+Module: `src/types/tabletop.ts`
+Source: `src/types/tabletop.ts:68:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| cards | property | `readonly PlayingCardValue[] \| undefined` | no |  |
+| colorScheme | property | `Partial<TabletopColorScheme> \| undefined` | no |  |
+| faceDownCards | property | `number \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| muted | property | `boolean \| undefined` | no |  |
+| size | property | `TabletopCardSize \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
 
 ## PlayingCardProps
 
@@ -6369,15 +6453,15 @@ Source: `src/types/product-card.ts:3:1`
 | title | property | `string` | yes |  |
 | vendor | property | `string \| undefined` | no |  |
 
-## Progress
+## ProgressBar
 
 Kind: `value`
-Module: `src/features/progress/adapters/inbound/Progress.tsx`
-Source: `src/features/progress/adapters/inbound/Progress.tsx:54:14`
+Module: `src/features/progress/adapters/inbound/ProgressBar.tsx`
+Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:54:14`
 
-Progress indicator for determinate and indeterminate loading states.
+ProgressBar indicator for determinate and indeterminate loading states.
 
-## ProgressProps
+## ProgressBarProps
 
 Kind: `type`
 Module: `src/types/progress.ts`
@@ -6431,70 +6515,15 @@ Source: `src/types/progress.ts:14:1`
 | trackColor | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
 | value | property | `number` | yes |  |
 
-## Radio
+## RadioButton
 
 Kind: `value`
-Module: `src/features/form/radio/adapters/inbound/Radio.tsx`
-Source: `src/features/form/radio/adapters/inbound/Radio.tsx:15:14`
+Module: `src/features/form/radio/adapters/inbound/RadioButton.tsx`
+Source: `src/features/form/radio/adapters/inbound/RadioButton.tsx:20:14`
 
 Single-choice selection control used within a radio group.
 
-## RadioGroup
-
-Kind: `value`
-Module: `src/features/form/radio/adapters/inbound/RadioGroup.tsx`
-Source: `src/features/form/radio/adapters/inbound/RadioGroup.tsx:19:14`
-
-Present one controlled single-choice group as inline radios or icon radio options.
-
-## RadioGroupOption
-
-Kind: `type`
-Module: `src/types/radio.ts`
-Source: `src/types/radio.ts:10:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| description | property | `React.ReactNode` | no |  |
-| disabled | property | `boolean \| undefined` | no |  |
-| iconSource | property | `import("@ankhorage/surface").SurfaceImageSource \| undefined` | no |  |
-| label | property | `React.ReactNode` | yes |  |
-| testID | property | `string \| undefined` | no |  |
-| value | property | `TValue` | yes |  |
-
-## RadioGroupProps
-
-Kind: `type`
-Module: `src/types/radio.ts`
-Source: `src/types/radio.ts:20:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| color | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
-| columns | property | `1 \| 2 \| 3 \| 4 \| undefined` | no |  |
-| contentOrientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
-| defaultValue | property | `TValue \| undefined` | no |  |
-| disabled | property | `boolean \| undefined` | no |  |
-| gap | property | `"s" \| "m" \| "l" \| "xs" \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| invalid | property | `boolean \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onValueChange | property | `((value: TValue) => void) \| undefined` | no |  |
-| options | property | `readonly RadioGroupOption<TValue>[]` | yes |  |
-| orientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
-| presentation | property | `"inline" \| "card" \| undefined` | no |  |
-| readOnly | property | `boolean \| undefined` | no |  |
-| size | property | `ControlSize \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-| value | property | `TValue \| undefined` | no |  |
-
-## RadioProps
+## RadioButtonProps
 
 Kind: `type`
 Module: `src/types/radio.ts`
@@ -6571,6 +6600,61 @@ Source: `src/types/radio.ts:8:1`
 | width | property | `Responsive<string \| number> \| undefined` | no |  |
 | wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
 | zIndex | property | `Responsive<number> \| undefined` | no |  |
+
+## RadioGroup
+
+Kind: `value`
+Module: `src/features/form/radio/adapters/inbound/RadioGroup.tsx`
+Source: `src/features/form/radio/adapters/inbound/RadioGroup.tsx:19:14`
+
+Present one controlled single-choice group as inline radios or icon radio options.
+
+## RadioGroupOption
+
+Kind: `type`
+Module: `src/types/radio.ts`
+Source: `src/types/radio.ts:11:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| description | property | `React.ReactNode` | no |  |
+| disabled | property | `boolean \| undefined` | no |  |
+| iconSource | property | `import("@ankhorage/surface").SurfaceImageSource \| undefined` | no |  |
+| label | property | `React.ReactNode` | yes |  |
+| testID | property | `string \| undefined` | no |  |
+| value | property | `TValue` | yes |  |
+
+## RadioGroupProps
+
+Kind: `type`
+Module: `src/types/radio.ts`
+Source: `src/types/radio.ts:21:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
+| columns | property | `1 \| 2 \| 3 \| 4 \| undefined` | no |  |
+| contentOrientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
+| defaultValue | property | `TValue \| undefined` | no |  |
+| disabled | property | `boolean \| undefined` | no |  |
+| gap | property | `"s" \| "m" \| "l" \| "xs" \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| invalid | property | `boolean \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onValueChange | property | `((value: TValue) => void) \| undefined` | no |  |
+| options | property | `readonly RadioGroupOption<TValue>[]` | yes |  |
+| orientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
+| presentation | property | `"inline" \| "card" \| undefined` | no |  |
+| readOnly | property | `boolean \| undefined` | no |  |
+| size | property | `ControlSize \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| value | property | `TValue \| undefined` | no |  |
 
 ## Rating
 
@@ -6972,18 +7056,18 @@ Source: `src/types/selection.ts:56:1`
 | onSelectionChange | property | `((componentId: string \| undefined) => void) \| undefined` | no |  |
 | selectedComponentId | property | `string \| undefined` | no |  |
 
-## ScanOverlay
+## ScannerOverlay
 
 Kind: `value`
-Module: `src/features/scanner/adapters/inbound/ScanOverlay.tsx`
-Source: `src/features/scanner/adapters/inbound/ScanOverlay.tsx:100:14`
+Module: `src/features/scanner/adapters/inbound/ScannerOverlay.tsx`
+Source: `src/features/scanner/adapters/inbound/ScannerOverlay.tsx:100:14`
 
 Camera-agnostic scan frame overlay for barcode and QR scanning flows.
 
-`ScanOverlay` intentionally renders no native camera. Apps provide camera
+`ScannerOverlay` intentionally renders no native camera. Apps provide camera
 capability separately while ZORA owns the visible scan affordance.
 
-## ScanOverlayProps
+## ScannerOverlayProps
 
 Kind: `type`
 Module: `src/types/scanner.ts`
@@ -7173,7 +7257,7 @@ Screen content boundary with independent width policy and scroll ownership.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:28:1`
+Source: `src/types/layout.ts:33:1`
 
 ### Members
 
@@ -7223,7 +7307,7 @@ Source: `src/types/section.ts:12:1`
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:39:1`
+Source: `src/types/layout.ts:44:1`
 
 ### Members
 
@@ -7244,7 +7328,7 @@ Adapts the token-aware Surface ScrollView primitive to ZORA theme scope.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:15:1`
+Source: `src/types/layout.ts:17:1`
 
 ### Members
 
@@ -8513,46 +8597,6 @@ Kind: `unknown`
 Module: `src/types/tabletop.ts`
 Source: `src/types/tabletop.ts:7:1`
 
-## TabletopTable
-
-Kind: `value`
-Module: `src/features/tabletop/adapters/inbound/TabletopTable.tsx`
-Source: `src/features/tabletop/adapters/inbound/TabletopTable.tsx:14:14`
-
-Renders a responsive table surface and caller-owned seats.
-
-## tabletopTableMeta
-
-Kind: `value`
-Module: `src/features/tabletop/meta.ts`
-Source: `src/features/tabletop/meta.ts:126:14`
-
-## TabletopTableProps
-
-Kind: `type`
-Module: `src/types/tabletop.ts`
-Source: `src/types/tabletop.ts:84:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| accessibilityLabel | property | `string \| undefined` | no |  |
-| cardSize | property | `TabletopCardSize \| undefined` | no |  |
-| centerCards | property | `readonly PlayingCardValue[] \| undefined` | no |  |
-| centerLabel | property | `React.ReactNode` | no |  |
-| centerSublabel | property | `React.ReactNode` | no |  |
-| colorScheme | property | `Partial<TabletopColorScheme> \| undefined` | no |  |
-| disabled | property | `boolean \| undefined` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| seatCount | property | `TabletopSeatCount \| undefined` | no |  |
-| seats | property | `readonly TabletopSeatState[]` | yes |  |
-| shape | property | `TabletopShape \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-
 ## TabList
 
 Kind: `value`
@@ -9705,6 +9749,34 @@ Source: `src/types/toolbar.ts:17:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 
+## Tooltip
+
+Kind: `value`
+Module: `src/features/tooltip/adapters/inbound/Tooltip.tsx`
+Source: `src/features/tooltip/adapters/inbound/Tooltip.tsx:9:14`
+
+Render a themed tooltip through Surface's owned interaction and accessibility behavior.
+
+## TooltipProps
+
+Kind: `type`
+Module: `src/types/tooltip.ts`
+Source: `src/types/tooltip.ts:5:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| children | property | `React.ReactNode` | no |  |
+| content | property | `React.ReactNode` | no |  |
+| delay | property | `number \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| placement | property | `"bottom" \| "top" \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
 ## TreeItem
 
 Kind: `value`
@@ -10179,7 +10251,7 @@ Adapts the token-aware Surface View primitive to ZORA theme scope.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:14:1`
+Source: `src/types/layout.ts:16:1`
 
 ### Members
 
@@ -10422,13 +10494,13 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:140:14`
+Source: `src/features/registry/componentMeta.ts:145:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:280:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:282:14`
 
 The complete ZORA runtime component registry for deliberate whole-library consumption.
 
@@ -10460,7 +10532,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:206:14`
+Source: `src/constants/authoring.ts:216:14`
 
 ## ZoraBaseProps
 
@@ -10722,32 +10794,6 @@ Source: `src/features/theme/zoraDefaultTheme.ts:3:14`
 Kind: `unknown`
 Module: `src/types/theme.ts`
 Source: `src/types/theme.ts:43:1`
-
-## ZoraNavigator
-
-Kind: `value`
-Module: `src/features/navigator/adapters/inbound/ZoraNavigator.tsx`
-Source: `src/features/navigator/adapters/inbound/ZoraNavigator.tsx:19:14`
-
-Render Navigator-owned routes through ZORA chrome without taking ownership of navigation state.
-
-## ZoraNavigatorProps
-
-Kind: `type`
-Module: `src/types/navigator.ts`
-Source: `src/types/navigator.ts:5:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| orientation | property | `HeadlessTabsPresentationOrientation` | yes |  |
-| presentation | property | `HeadlessTabsPresentation` | yes |  |
-| renderItem | property | `(route: HeadlessTabsRoute, render: (item: HeadlessTabsItem) => ReactNode) => ReactNode` | yes |  |
-| routes | property | `readonly HeadlessTabsRoute[]` | yes |  |
-| sidebarBackground | property | `SurfaceImageSource \| undefined` | no |  |
-| sidebarCollapse | property | `HeadlessTabsSidebarCollapse \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
 
 ## ZoraPaletteColor
 
