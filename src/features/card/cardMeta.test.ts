@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { LAYOUT_PROPS } from '../layout/constants';
+
 import { cardMeta } from './cardMeta';
 
 describe('cardMeta layout contract', () => {
