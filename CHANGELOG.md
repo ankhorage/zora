@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.8.2
+
+### Patch Changes
+
+- 6c65c8b: Update dependencies: `@ankhorage/navigator`.
+
 ## 32.8.1
 
 ### Patch Changes
