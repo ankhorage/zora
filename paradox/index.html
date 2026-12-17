@@ -2200,7 +2200,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/timeline/adapters/inbound/Timeline.tsx">
       src/features/timeline/adapters/inbound/Timeline.tsx
-      <small>3 functions</small>
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/toast/adapters/inbound/Toast.tsx">
@@ -3082,10 +3082,10 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/badge/public.ts</code>, <code>src/features/button/public.ts</code>, <code>src/features/card/public.ts</code>, <code>src/features/image/public.ts</code>, <code>src/features/layout/public.ts</code>, <code>src/features/theme/adapters/inbound/withZoraThemeScope.tsx</code>, <code>src/features/typography/public.ts</code>, <code>src/types/base.ts</code>, <code>src/types/product-card.ts</code></p>
     <p><strong>Exports:</strong> <code>ProductCard</code></p>
-  </article><article class="item" data-search="src/features/card/cardMeta.ts src/constants/authoring.ts src/types/authoring.ts cardMeta">
+  </article><article class="item" data-search="src/features/card/cardMeta.ts src/constants/authoring.ts src/features/layout/constants.ts src/types/authoring.ts cardMeta">
     <h3>src/features/card/cardMeta.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/constants/authoring.ts</code>, <code>src/types/authoring.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/constants/authoring.ts</code>, <code>src/features/layout/constants.ts</code>, <code>src/types/authoring.ts</code></p>
     <p><strong>Exports:</strong> <code>cardMeta</code></p>
   </article><article class="item" data-search="src/features/card/mediaCardMeta.ts src/constants/authoring.ts src/types/authoring.ts mediaCardMeta">
     <h3>src/features/card/mediaCardMeta.ts</h3>
@@ -11520,7 +11520,7 @@ This function is pure and does not mount React or reproduce owner algorithms.</p
               <article class="item" id="symbol-timeline" data-search="Timeline  value src/features/timeline/adapters/inbound/Timeline.tsx Timeline pattern for displaying a sequence of events.">
     <h4>Timeline</h4>
     
-    <p class="muted">value • <code>src/features/timeline/adapters/inbound/Timeline.tsx:149:14</code></p>
+    <p class="muted">value • <code>src/features/timeline/adapters/inbound/Timeline.tsx:173:14</code></p>
     <p>Timeline pattern for displaying a sequence of events.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -62647,7 +62647,7 @@ Use `TextInput` for single-line, multiline, and password form controls with ZORA
     </table>
   </article><article class="item" id="component-timeline" data-search="Timeline src/features/timeline/adapters/inbound/Timeline.tsx Timeline pattern for displaying a sequence of events. compact boolean | undefined interactionPolicy InteractionPolicy | undefined inverted boolean | undefined items readonly TimelineItem[] mode ZoraThemeMode | undefined testID string | undefined themeId string | undefined">
     <h3>Timeline</h3>
-    <p class="muted"><code>src/features/timeline/adapters/inbound/Timeline.tsx:149:14</code></p>
+    <p class="muted"><code>src/features/timeline/adapters/inbound/Timeline.tsx:173:14</code></p>
     <p>Timeline pattern for displaying a sequence of events.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -64455,6 +64455,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_cardMeta_ts[&quot;src/features/card/cardMeta.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_card_cardMeta_ts
   module_src_features_card_cardMeta_ts --&gt; module_src_constants_authoring_ts
+  module_src_features_card_cardMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_card_cardMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_card_mediaCardMeta_ts[&quot;src/features/card/mediaCardMeta.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_card_mediaCardMeta_ts
@@ -68209,6 +68210,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_cardMeta_ts[&quot;src/features/card/cardMeta.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_card_cardMeta_ts
   module_src_features_card_cardMeta_ts --&gt; module_src_constants_authoring_ts
+  module_src_features_card_cardMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_card_cardMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_card_mediaCardMeta_ts[&quot;src/features/card/mediaCardMeta.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_card_mediaCardMeta_ts
@@ -72589,6 +72591,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_adapters_inbound_ProductCard_tsx --&gt; module_src_types_base_ts
   module_src_features_card_adapters_inbound_ProductCard_tsx --&gt; module_src_types_product_card_ts
   module_src_features_card_cardMeta_ts --&gt; module_src_constants_authoring_ts
+  module_src_features_card_cardMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_card_cardMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_card_mediaCardMeta_ts --&gt; module_src_constants_authoring_ts
   module_src_features_card_mediaCardMeta_ts --&gt; module_src_types_authoring_ts
@@ -75504,6 +75507,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_adapters_inbound_ProductCard_tsx --&gt; module_src_types_base_ts
   module_src_features_card_adapters_inbound_ProductCard_tsx --&gt; module_src_types_product_card_ts
   module_src_features_card_cardMeta_ts --&gt; module_src_constants_authoring_ts
+  module_src_features_card_cardMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_card_cardMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_card_mediaCardMeta_ts --&gt; module_src_constants_authoring_ts
   module_src_features_card_mediaCardMeta_ts --&gt; module_src_types_authoring_ts
@@ -90234,13 +90238,23 @@ This function is pure and does not mount React or reproduce owner algorithms.</p
     <h3>resolveRoleSemantics</h3>
     <p class="muted"><code>src/features/timeline/adapters/inbound/Timeline.tsx:16:1</code></p>
     <p class="empty">No description available.</p>
+</article><article class="item" data-search="resolveItemKeys src/features/timeline/adapters/inbound/Timeline.tsx Resolves one deterministic internal React key per item. Ids that occur once keep their identity;&#10;the first occurrence of a repeated id keeps it too, and later occurrences receive an occurrence&#10;suffix that never collides with any id present in the list.">
+    <h3>resolveItemKeys</h3>
+    <p class="muted"><code>src/features/timeline/adapters/inbound/Timeline.tsx:47:1</code></p>
+    <p>Resolves one deterministic internal React key per item. Ids that occur once keep their identity;
+the first occurrence of a repeated id keeps it too, and later occurrences receive an occurrence
+suffix that never collides with any id present in the list.</p>
+</article><article class="item" data-search="nextFree src/features/timeline/adapters/inbound/Timeline.tsx ">
+    <h3>nextFree</h3>
+    <p class="muted"><code>src/features/timeline/adapters/inbound/Timeline.tsx:56:11</code></p>
+    <p class="empty">No description available.</p>
 </article><article class="item" data-search="TimelineInner src/features/timeline/adapters/inbound/Timeline.tsx ">
     <h3>TimelineInner</h3>
-    <p class="muted"><code>src/features/timeline/adapters/inbound/Timeline.tsx:42:1</code></p>
+    <p class="muted"><code>src/features/timeline/adapters/inbound/Timeline.tsx:64:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="renderItem src/features/timeline/adapters/inbound/Timeline.tsx ">
     <h3>renderItem</h3>
-    <p class="muted"><code>src/features/timeline/adapters/inbound/Timeline.tsx:58:9</code></p>
+    <p class="muted"><code>src/features/timeline/adapters/inbound/Timeline.tsx:82:9</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

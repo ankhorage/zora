@@ -1,5 +1,17 @@
 # Changelog
 
+## 33.1.0
+
+### Minor Changes
+
+- 98dbaa7: Expose the canonical `width`, `minWidth`, `maxWidth`, and `flex` layout props in the `Card` component metadata so cards can take part in responsive flex layouts.
+
+### Patch Changes
+
+- 33f113d: Resolve colliding internal React keys in `Timeline` when item ids repeat, while items with unique ids keep their identity.
+- c0262df: Update dependencies: `@ankhorage/runtime`.
+- 07b2f83: Update dependencies: `@ankhorage/navigator`, `@ankhorage/surface`.
+
 ## 33.0.4
 
 ### Patch Changes

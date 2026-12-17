@@ -9526,7 +9526,7 @@ Source: `src/types/time-grid.ts:18:1`
 
 Kind: `value`
 Module: `src/features/timeline/adapters/inbound/Timeline.tsx`
-Source: `src/features/timeline/adapters/inbound/Timeline.tsx:149:14`
+Source: `src/features/timeline/adapters/inbound/Timeline.tsx:173:14`
 
 Timeline pattern for displaying a sequence of events.
 

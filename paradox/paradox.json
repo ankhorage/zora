@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.0.4",
+      "value": "v33.1.0",
       "color": "cb3837"
     },
     {
@@ -1590,6 +1590,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/constants/authoring.ts",
+        "src/features/layout/constants.ts",
         "src/types/authoring.ts"
       ],
       "exports": [
@@ -50448,7 +50449,7 @@
       "modulePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 149,
+        "line": 173,
         "column": 14
       },
       "exportPaths": [
@@ -82499,7 +82500,7 @@
       "modulePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 149,
+        "line": 173,
         "column": 14
       },
       "exportPaths": [
@@ -95897,13 +95898,35 @@
       }
     },
     {
+      "name": "resolveItemKeys",
+      "description": "Resolves one deterministic internal React key per item. Ids that occur once keep their identity;\nthe first occurrence of a repeated id keeps it too, and later occurrences receive an occurrence\nsuffix that never collides with any id present in the list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "nextFree",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
+        "line": 56,
+        "column": 11
+      }
+    },
+    {
       "name": "TimelineInner",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 42,
+        "line": 64,
         "column": 1
       }
     },
@@ -95914,7 +95937,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 58,
+        "line": 82,
         "column": 9
       }
     },
@@ -99259,6 +99282,11 @@
       {
         "fromPath": "src/features/card/cardMeta.ts",
         "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/card/cardMeta.ts"
+      },
+      {
+        "fromPath": "src/features/card/cardMeta.ts",
+        "toPath": "src/features/layout/constants.ts",
         "sourcePath": "src/features/card/cardMeta.ts"
       },
       {
@@ -120319,9 +120347,27 @@
         "sourcePath": "src/features/time-picker/adapters/inbound/TimePicker.web.tsx"
       },
       {
+        "fromSymbol": "nextFree",
+        "toSymbol": "nextFree",
+        "callExpression": "nextFree",
+        "sourcePath": "src/features/timeline/adapters/inbound/Timeline.tsx"
+      },
+      {
+        "fromSymbol": "src/features/timeline/adapters/inbound/Timeline.tsx",
+        "toSymbol": "nextFree",
+        "callExpression": "nextFree",
+        "sourcePath": "src/features/timeline/adapters/inbound/Timeline.tsx"
+      },
+      {
         "fromSymbol": "TimelineInner",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/timeline/adapters/inbound/Timeline.tsx"
+      },
+      {
+        "fromSymbol": "TimelineInner",
+        "toSymbol": "resolveItemKeys",
+        "callExpression": "resolveItemKeys",
         "sourcePath": "src/features/timeline/adapters/inbound/Timeline.tsx"
       },
       {

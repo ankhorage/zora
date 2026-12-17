@@ -5610,7 +5610,7 @@ Export paths: `src/index.ts`
 
 ## Timeline
 
-Source: `src/features/timeline/adapters/inbound/Timeline.tsx:149:14`
+Source: `src/features/timeline/adapters/inbound/Timeline.tsx:173:14`
 
 Timeline pattern for displaying a sequence of events.
 
