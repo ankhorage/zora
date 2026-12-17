@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.9.0
+
+### Minor Changes
+
+- 50c9632: Add declarative AppBar regions for application branding, workspace selection, search, and actions.
+
 ## 32.8.2
 
 ### Patch Changes

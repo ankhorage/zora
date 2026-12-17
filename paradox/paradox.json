@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v32.8.2",
+      "value": "v32.9.0",
       "color": "cb3837"
     },
     {
@@ -13024,6 +13024,13 @@
           "description": null
         },
         {
+          "name": "branding",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "children",
           "kind": "property",
           "type": "React.ReactNode",
@@ -13080,6 +13087,13 @@
           "description": null
         },
         {
+          "name": "search",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "subtitle",
           "kind": "property",
           "type": "React.ReactNode",
@@ -13102,6 +13116,13 @@
         },
         {
           "name": "title",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "workspace",
           "kind": "property",
           "type": "React.ReactNode",
           "required": false,
@@ -58479,6 +58500,12 @@
           "description": null
         },
         {
+          "name": "branding",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "children",
           "type": "React.ReactNode",
           "required": false,
@@ -58527,6 +58554,12 @@
           "description": null
         },
         {
+          "name": "search",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "subtitle",
           "type": "React.ReactNode",
           "required": false,
@@ -58546,6 +58579,12 @@
         },
         {
           "name": "title",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "workspace",
           "type": "React.ReactNode",
           "required": false,
           "description": null
@@ -58581,6 +58620,12 @@
           "description": null
         },
         {
+          "name": "branding",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "children",
           "type": "React.ReactNode | undefined",
           "required": false,
@@ -58629,6 +58674,12 @@
           "description": null
         },
         {
+          "name": "search",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "subtitle",
           "type": "React.ReactNode | undefined",
           "required": false,
@@ -58648,6 +58699,12 @@
         },
         {
           "name": "title",
+          "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "workspace",
           "type": "React.ReactNode | undefined",
           "required": false,
           "description": null
@@ -83926,7 +83983,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 65,
+        "line": 71,
         "column": 1
       }
     },
@@ -83937,7 +83994,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 70,
+        "line": 76,
         "column": 1
       }
     },
@@ -83948,7 +84005,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 76,
+        "line": 82,
         "column": 1
       }
     },
@@ -83959,7 +84016,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 81,
+        "line": 87,
         "column": 1
       }
     },
@@ -83970,7 +84027,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 86,
+        "line": 92,
         "column": 1
       }
     },
@@ -83981,7 +84038,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 106,
+        "line": 112,
         "column": 1
       }
     },
@@ -83992,7 +84049,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 137,
+        "line": 143,
         "column": 1
       }
     },
@@ -84003,7 +84060,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 148,
+        "line": 154,
         "column": 1
       }
     },

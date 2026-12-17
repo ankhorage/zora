@@ -285,6 +285,7 @@ Source: `src/types/app-bar.ts:30:1`
 | --- | --- | --- | --- | --- |
 | actions | property | `React.ReactNode` | no |  |
 | appMode | property | `AppBarMode \| undefined` | no |  |
+| branding | property | `React.ReactNode` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | divider | property | `boolean \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
@@ -293,10 +294,12 @@ Source: `src/types/app-bar.ts:30:1`
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | overflow | property | `AppBarOverflowMenu \| undefined` | no |  |
 | safeAreaTop | property | `boolean \| undefined` | no |  |
+| search | property | `React.ReactNode` | no |  |
 | subtitle | property | `React.ReactNode` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | title | property | `React.ReactNode` | no |  |
+| workspace | property | `React.ReactNode` | no |  |
 
 ## AppHeader
 

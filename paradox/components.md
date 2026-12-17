@@ -441,6 +441,7 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | actions | `React.ReactNode` | no | — |  |
 | appMode | `AppBarMode \| undefined` | no | — |  |
+| branding | `React.ReactNode` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
 | divider | `boolean \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
@@ -449,10 +450,12 @@ Export paths: `src/index.ts`
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | overflow | `AppBarOverflowMenu \| undefined` | no | — |  |
 | safeAreaTop | `boolean \| undefined` | no | — |  |
+| search | `React.ReactNode` | no | — |  |
 | subtitle | `React.ReactNode` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 | title | `React.ReactNode` | no | — |  |
+| workspace | `React.ReactNode` | no | — |  |
 
 ## AppHeader
 
@@ -466,6 +469,7 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | actions | `React.ReactNode \| undefined` | no | — |  |
 | appMode | `AppBarMode \| undefined` | no | — |  |
+| branding | `React.ReactNode \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
 | divider | `boolean \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
@@ -474,10 +478,12 @@ Export paths: `src/index.ts`
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | overflow | `AppBarOverflowMenu \| undefined` | no | — |  |
 | safeAreaTop | `boolean \| undefined` | no | — |  |
+| search | `React.ReactNode \| undefined` | no | — |  |
 | subtitle | `React.ReactNode \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
 | title | `React.ReactNode \| undefined` | no | — |  |
+| workspace | `React.ReactNode \| undefined` | no | — |  |
 
 ## AppShell
 

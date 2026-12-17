@@ -1407,6 +1407,13 @@
         "description": null
       },
       {
+        "name": "branding",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "children",
         "kind": "property",
         "type": "React.ReactNode",
@@ -1463,6 +1470,13 @@
         "description": null
       },
       {
+        "name": "search",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "subtitle",
         "kind": "property",
         "type": "React.ReactNode",
@@ -1485,6 +1499,13 @@
       },
       {
         "name": "title",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "workspace",
         "kind": "property",
         "type": "React.ReactNode",
         "required": false,
