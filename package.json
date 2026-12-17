@@ -4290,7 +4290,7 @@
     "@ankhorage/maps": "^0.3.0",
     "@ankhorage/navigator": "3.10.4",
     "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^6.1.6",
+    "@ankhorage/runtime": "^6.1.7",
     "@ankhorage/structure": "^0.3.0",
     "@ankhorage/surface": "^13.0.4",
     "@ankhorage/utility": "^1.14.0",
