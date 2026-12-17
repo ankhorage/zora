@@ -6,6 +6,7 @@ import {
 } from '../../constants/authoring';
 import { COMPONENT_THEME_AUTHORING } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+import { LAYOUT_PROPS } from '../layout/constants';
 
 export const cardMeta = {
   name: 'Card',
@@ -38,6 +39,10 @@ export const cardMeta = {
       label: 'Eyebrow',
       authoring: { authority: 'instance' },
     },
+    width: LAYOUT_PROPS.width,
+    minWidth: LAYOUT_PROPS.minWidth,
+    maxWidth: LAYOUT_PROPS.maxWidth,
+    flex: LAYOUT_PROPS.flex,
     bg: {
       type: 'color',
       category: 'Style',
