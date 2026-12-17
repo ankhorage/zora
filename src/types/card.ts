@@ -9,6 +9,7 @@ export type ZoraCardTone = 'default' | 'outline' | 'subtle';
 export interface CardProps
   extends ZoraBaseProps, Omit<SurfaceCardProps, 'children' | 'p' | 'radius' | 'variant'> {
   actions?: React.ReactNode;
+  bg?: string;
   children?: React.ReactNode;
   compact?: boolean;
   description?: React.ReactNode;
