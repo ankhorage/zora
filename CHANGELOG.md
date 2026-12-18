@@ -1,5 +1,12 @@
 # Changelog
 
+## 33.1.1
+
+### Patch Changes
+
+- ac1205c: Update dependencies: `@ankhorage/contracts`.
+- 0d01268: Update dependencies: `@ankhorage/contracts`, `@ankhorage/navigator`, `@ankhorage/runtime`.
+
 ## 33.1.0
 
 ### Minor Changes
