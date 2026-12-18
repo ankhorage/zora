@@ -1,5 +1,12 @@
 # Changelog
 
+## 33.2.2
+
+### Patch Changes
+
+- c72aed3: Update dependencies: `@ankhorage/navigator`, `@ankhorage/surface`.
+- e9aa997: Update dependencies: `@ankhorage/runtime`.
+
 ## 33.2.1
 
 ### Patch Changes
