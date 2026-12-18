@@ -16,6 +16,7 @@ export const imageMeta = {
     },
     aspectRatio: { category: 'Layout', type: 'number' },
     width: RELATIVE_WIDTH_PROPS.width,
+    maxWidth: RELATIVE_WIDTH_PROPS.maxWidth,
     height: { category: 'Layout', type: 'number' },
     radius: { category: 'Style', type: 'radius' },
     fallbackSource: { type: 'media', category: 'Content', mediaKinds: ['image'] },

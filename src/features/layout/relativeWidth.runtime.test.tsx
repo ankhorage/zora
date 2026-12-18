@@ -104,3 +104,20 @@ test('Image applies percentage width, numeric width, and the placeholder percent
   expect(read('placeholder')).toBe('25%');
   unmount();
 });
+
+test('Image applies maxWidth to the rendered image and the placeholder', () => {
+  const { container, unmount } = renderInTheme(
+    <>
+      <Image alt="a" maxWidth="100%" source="https://example.test/a.png" testID="percent" />
+      <Image alt="b" maxWidth={200} source="https://example.test/b.png" testID="numeric" />
+      <Image alt="c" maxWidth="50%" source={null} testID="placeholder" />
+    </>,
+  );
+
+  const read = (id: string) =>
+    (container.querySelector(`[data-testid="${id}"]`) as HTMLElement).style.maxWidth;
+  expect(read('percent')).toBe('100%');
+  expect(read('numeric')).toBe('200px');
+  expect(read('placeholder')).toBe('50%');
+  unmount();
+});
