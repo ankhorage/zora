@@ -21,6 +21,15 @@ export const LAYOUT_PROPS = {
 } as const satisfies ZoraComponentMeta['props'];
 
 /**
+ * Supported breakpoints for the responsive props below are the Surface breakpoints, all min-width:
+ * `base` 0, `sm` 480, `md` 768, `lg` 1024, `xl` 1280. A value applies from its breakpoint upwards.
+ * Source thresholds that do not coincide with one of these (for example Elementor's `max-width:
+ * 1024px` / `min-width: 1025px` split, which differs by one pixel from `lg`, or Astra 544/921) are
+ * not represented exactly. Arbitrary CSS media queries are not supported; projecting conditions
+ * that Surface cannot express onto these breakpoints is the consumer's responsibility.
+ */
+
+/**
  * Width props that accept a number, a Surface spacing token, `auto`, or a percentage such as `50%`,
  * either unconditionally or per Surface breakpoint. Surface resolves them and rejects any other
  * string, so no arbitrary CSS value reaches the style.
