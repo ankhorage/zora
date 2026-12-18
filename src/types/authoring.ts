@@ -41,6 +41,11 @@ export interface ZoraComponentPropSchema {
   itemSchema?: readonly ZoraComponentPropArrayItemSchema[];
   label?: string;
   mediaKinds?: readonly MediaAssetKind[];
+  /**
+   * Accepts a per-breakpoint object keyed by the Surface breakpoints (`base`, `sm`, `md`, `lg`, `xl`)
+   * whose values follow this schema, in addition to a single unconditional value.
+   */
+  responsive?: boolean;
 }
 
 export interface ZoraComponentBlueprint {

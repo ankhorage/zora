@@ -21,11 +21,20 @@ export const LAYOUT_PROPS = {
 } as const satisfies ZoraComponentMeta['props'];
 
 /**
- * Width props that accept a number, a Surface spacing token, `auto`, or a percentage such as `50%`.
- * Surface resolves them and rejects any other string, so no arbitrary CSS value reaches the style.
+ * Width props that accept a number, a Surface spacing token, `auto`, or a percentage such as `50%`,
+ * either unconditionally or per Surface breakpoint. Surface resolves them and rejects any other
+ * string, so no arbitrary CSS value reaches the style.
  */
 export const RELATIVE_WIDTH_PROPS = {
-  width: { category: 'Layout', type: 'spacing' },
-  minWidth: { category: 'Layout', type: 'spacing' },
-  maxWidth: { category: 'Layout', type: 'spacing' },
+  width: { category: 'Layout', responsive: true, type: 'spacing' },
+  minWidth: { category: 'Layout', responsive: true, type: 'spacing' },
+  maxWidth: { category: 'Layout', responsive: true, type: 'spacing' },
+} as const satisfies ZoraComponentMeta['props'];
+
+/** Flex share and gap props that accept one value or one value per Surface breakpoint. */
+export const RESPONSIVE_FLEX_GAP_PROPS = {
+  flex: { category: 'Layout', responsive: true, type: 'number' },
+  gap: { category: 'Spacing', responsive: true, type: 'spacing' },
+  rowGap: { category: 'Spacing', responsive: true, type: 'spacing' },
+  columnGap: { category: 'Spacing', responsive: true, type: 'spacing' },
 } as const satisfies ZoraComponentMeta['props'];

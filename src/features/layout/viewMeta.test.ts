@@ -45,7 +45,7 @@ describe('View authoring metadata', () => {
     expect(viewMeta.props.width).toEqual(RELATIVE_WIDTH_PROPS.width);
     expect(viewMeta.props.minWidth).toEqual(RELATIVE_WIDTH_PROPS.minWidth);
     expect(viewMeta.props.maxWidth).toEqual(RELATIVE_WIDTH_PROPS.maxWidth);
-    expect(viewMeta.props.width).toEqual({ category: 'Layout', type: 'spacing' });
+    expect(viewMeta.props.width).toEqual({ category: 'Layout', type: 'spacing', responsive: true });
     expect(viewMeta.props.flex.type).toBe('number');
     expect(viewMeta.props.height.type).toBe('number');
   });

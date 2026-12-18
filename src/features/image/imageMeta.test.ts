@@ -8,6 +8,7 @@ test('Image width uses the portable spacing size type while height stays numeric
   expect(imageMeta.props.width).toEqual({
     category: 'Layout',
     type: 'spacing',
+    responsive: true,
   });
   expect(imageMeta.props.height.type).toBe('number');
 });
