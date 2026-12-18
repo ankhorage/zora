@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.3.0
+
+### Minor Changes
+
+- 6f48729: Declare View's existing responsive direction, wrap, alignment, and justification support, and declare Divider's existing responsive relative bounds and placement support in authoring metadata.
+
 ## 33.2.3
 
 ### Patch Changes
