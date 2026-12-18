@@ -1,9 +1,7 @@
-import type { ImageProps } from '../../../types/image';
-
 /*** Resolves an Image maxWidth through spacing tokens, numbers, `auto`, and percentages only. */
 export function resolveImageMaxWidth(
   spacing: Readonly<Record<string, number | string>>,
-  maxWidth: ImageProps['maxWidth'],
+  maxWidth: number | string | undefined,
 ): number | string | undefined {
   if (maxWidth === undefined) {
     return undefined;

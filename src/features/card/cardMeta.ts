@@ -6,7 +6,7 @@ import {
 } from '../../constants/authoring';
 import { COMPONENT_THEME_AUTHORING } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { LAYOUT_PROPS, RELATIVE_WIDTH_PROPS } from '../layout/constants';
+import { RELATIVE_WIDTH_PROPS, RESPONSIVE_FLEX_GAP_PROPS } from '../layout/constants';
 
 export const cardMeta = {
   name: 'Card',
@@ -42,7 +42,7 @@ export const cardMeta = {
     width: RELATIVE_WIDTH_PROPS.width,
     minWidth: RELATIVE_WIDTH_PROPS.minWidth,
     maxWidth: RELATIVE_WIDTH_PROPS.maxWidth,
-    flex: LAYOUT_PROPS.flex,
+    flex: RESPONSIVE_FLEX_GAP_PROPS.flex,
     bg: {
       type: 'color',
       category: 'Style',

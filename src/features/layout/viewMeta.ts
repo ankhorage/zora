@@ -5,7 +5,12 @@ import {
 } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
-import { LAYOUT_PROPS, RELATIVE_WIDTH_PROPS, SAFE_AREA_EDGES } from './constants';
+import {
+  LAYOUT_PROPS,
+  RELATIVE_WIDTH_PROPS,
+  RESPONSIVE_FLEX_GAP_PROPS,
+  SAFE_AREA_EDGES,
+} from './constants';
 
 export const viewMeta = {
   name: 'View',
@@ -20,6 +25,7 @@ export const viewMeta = {
   props: {
     ...LAYOUT_PROPS,
     ...RELATIVE_WIDTH_PROPS,
+    ...RESPONSIVE_FLEX_GAP_PROPS,
     safeArea: {
       category: 'Layout',
       default: [],
@@ -28,9 +34,6 @@ export const viewMeta = {
       type: 'array',
     },
     direction: { type: 'enum', category: 'Layout', enum: ['row', 'column'] },
-    gap: { category: 'Spacing', type: 'spacing' },
-    rowGap: { category: 'Spacing', type: 'spacing' },
-    columnGap: { category: 'Spacing', type: 'spacing' },
     align: {
       type: 'enum',
       category: 'Layout',

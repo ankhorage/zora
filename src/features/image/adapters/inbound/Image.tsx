@@ -1,6 +1,8 @@
 import React from 'react';
 
 import { Image as SurfaceImage, type SurfaceImageSource } from '@ankhorage/surface/image';
+import { resolveResponsive } from '@ankhorage/surface/resolve-responsive';
+import { useResponsiveRuntime } from '@ankhorage/surface/use-responsive-runtime';
 
 import type { ImageProps } from '../../../../types/image';
 import type { UploadAsset } from '../../../../types/upload';
@@ -33,7 +35,12 @@ function ImageInner({
   ...props
 }: ImageProps) {
   const { theme } = useZoraTheme();
-  const resolvedMaxWidth = resolveImageMaxWidth(theme.spacing, maxWidth);
+  const { breakpoint } = useResponsiveRuntime();
+  const resolvedWidth = resolveResponsive(width, breakpoint);
+  const resolvedMaxWidth = resolveImageMaxWidth(
+    theme.spacing,
+    resolveResponsive(maxWidth, breakpoint),
+  );
   const resolvedSource = resolveImageSource(source);
   const sourceKey = resolveImageSourceKey(source);
   const firstFailureKeyRef = React.useRef<null | string>(null);
@@ -64,7 +71,7 @@ function ImageInner({
           style,
         ]}
         testID={testID}
-        width={width}
+        width={resolvedWidth}
       >
         <Icon color={theme.semantics.content.muted} name="image-outline" size={24} />
       </View>
@@ -83,7 +90,7 @@ function ImageInner({
       source={resolvedSource}
       style={[resolvedMaxWidth === undefined ? null : { maxWidth: resolvedMaxWidth }, style]}
       testID={testID}
-      width={width}
+      width={resolvedWidth}
       onError={(event) => {
         onError?.(event);
 
