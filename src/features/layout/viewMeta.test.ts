@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { SAFE_AREA_EDGES } from './constants';
+import { RELATIVE_WIDTH_PROPS, SAFE_AREA_EDGES } from './constants';
 import { viewMeta } from './viewMeta';
 
 describe('View authoring metadata', () => {
@@ -39,5 +39,14 @@ describe('View authoring metadata', () => {
     const source = viewMeta.props.backgroundLayers.itemSchema.find((item) => item.key === 'source');
 
     expect(source?.schema).toMatchObject({ type: 'media', mediaKinds: ['image'] });
+  });
+
+  test('declares width, minWidth, and maxWidth with the portable spacing size type', () => {
+    expect(viewMeta.props.width).toEqual(RELATIVE_WIDTH_PROPS.width);
+    expect(viewMeta.props.minWidth).toEqual(RELATIVE_WIDTH_PROPS.minWidth);
+    expect(viewMeta.props.maxWidth).toEqual(RELATIVE_WIDTH_PROPS.maxWidth);
+    expect(viewMeta.props.width).toEqual({ category: 'Layout', type: 'spacing' });
+    expect(viewMeta.props.flex.type).toBe('number');
+    expect(viewMeta.props.height.type).toBe('number');
   });
 });

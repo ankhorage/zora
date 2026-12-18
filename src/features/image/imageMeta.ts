@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+import { RELATIVE_WIDTH_PROPS } from '../layout/constants';
 
 export const imageMeta = {
   name: 'Image',
@@ -14,7 +15,7 @@ export const imageMeta = {
       enum: ['cover', 'contain', 'stretch', 'repeat', 'center', 'none'],
     },
     aspectRatio: { category: 'Layout', type: 'number' },
-    width: { category: 'Layout', type: 'number' },
+    width: RELATIVE_WIDTH_PROPS.width,
     height: { category: 'Layout', type: 'number' },
     radius: { category: 'Style', type: 'radius' },
     fallbackSource: { type: 'media', category: 'Content', mediaKinds: ['image'] },
