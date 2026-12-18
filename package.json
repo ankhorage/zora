@@ -4299,7 +4299,7 @@
     "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^6.4.0",
     "@ankhorage/structure": "^0.3.0",
-    "@ankhorage/surface": "^14.0.6",
+    "@ankhorage/surface": "^14.0.7",
     "@ankhorage/utility": "^1.14.0",
     "@ankhorage/visualizations": "^0.5.0",
     "expo-asset": "~57.0.21 || ~58.0.21",
