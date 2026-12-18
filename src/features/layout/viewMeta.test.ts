@@ -49,4 +49,11 @@ describe('View authoring metadata', () => {
     expect(viewMeta.props.flex.type).toBe('number');
     expect(viewMeta.props.height.type).toBe('number');
   });
+
+  test('declares responsive layout controls that Surface already resolves per breakpoint', () => {
+    expect(viewMeta.props.direction.responsive).toBe(true);
+    expect(viewMeta.props.align.responsive).toBe(true);
+    expect(viewMeta.props.justify.responsive).toBe(true);
+    expect(viewMeta.props.wrap.responsive).toBe(true);
+  });
 });
