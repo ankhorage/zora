@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@ankhorage/grid-view": "^0.5.0",
-    "@ankhorage/zora": "33.2.0",
+    "@ankhorage/zora": "33.2.1",
     "@react-native/metro-config": "0.88.2",
     "@react-native-vector-icons/fontawesome": "^14.0.2",
     "@react-native-vector-icons/fontawesome5": "^14.0.2",
