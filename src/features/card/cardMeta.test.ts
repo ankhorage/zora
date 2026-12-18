@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
-import { LAYOUT_PROPS } from '../layout/constants';
+import { LAYOUT_PROPS, RELATIVE_WIDTH_PROPS } from '../layout/constants';
 
 import { cardMeta } from './cardMeta';
 
 describe('cardMeta layout contract', () => {
   test('exposes the canonical responsive size and flex props', () => {
-    expect(cardMeta.props.width).toEqual(LAYOUT_PROPS.width);
-    expect(cardMeta.props.minWidth).toEqual(LAYOUT_PROPS.minWidth);
-    expect(cardMeta.props.maxWidth).toEqual(LAYOUT_PROPS.maxWidth);
+    expect(cardMeta.props.width).toEqual(RELATIVE_WIDTH_PROPS.width);
+    expect(cardMeta.props.minWidth).toEqual(RELATIVE_WIDTH_PROPS.minWidth);
+    expect(cardMeta.props.maxWidth).toEqual(RELATIVE_WIDTH_PROPS.maxWidth);
     expect(cardMeta.props.flex).toEqual(LAYOUT_PROPS.flex);
   });
 

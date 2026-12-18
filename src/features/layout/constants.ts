@@ -19,3 +19,13 @@ export const LAYOUT_PROPS = {
   radius: { category: 'Style', type: 'radius' },
   accessibilityLabel: { category: 'Accessibility', type: 'string' },
 } as const satisfies ZoraComponentMeta['props'];
+
+/**
+ * Width props that accept a number, a Surface spacing token, `auto`, or a percentage such as `50%`.
+ * Surface resolves them and rejects any other string, so no arbitrary CSS value reaches the style.
+ */
+export const RELATIVE_WIDTH_PROPS = {
+  width: { category: 'Layout', type: 'spacing' },
+  minWidth: { category: 'Layout', type: 'spacing' },
+  maxWidth: { category: 'Layout', type: 'spacing' },
+} as const satisfies ZoraComponentMeta['props'];

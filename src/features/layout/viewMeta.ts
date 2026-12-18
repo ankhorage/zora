@@ -5,7 +5,7 @@ import {
 } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
-import { LAYOUT_PROPS, SAFE_AREA_EDGES } from './constants';
+import { LAYOUT_PROPS, RELATIVE_WIDTH_PROPS, SAFE_AREA_EDGES } from './constants';
 
 export const viewMeta = {
   name: 'View',
@@ -19,6 +19,7 @@ export const viewMeta = {
   ],
   props: {
     ...LAYOUT_PROPS,
+    ...RELATIVE_WIDTH_PROPS,
     safeArea: {
       category: 'Layout',
       default: [],
