@@ -1,5 +1,13 @@
 # Changelog
 
+## 33.2.1
+
+### Patch Changes
+
+- 198be60: Update dependencies: `@ankhorage/contracts`, `@ankhorage/runtime`.
+- 9def386: Update dependencies: `@ankhorage/surface`.
+- c82800b: Update dependencies: `@ankhorage/contracts`.
+
 ## 33.2.0
 
 ### Minor Changes
