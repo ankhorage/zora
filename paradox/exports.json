@@ -19079,7 +19079,7 @@
     "modulePath": "src/features/image/adapters/inbound/Image.tsx",
     "sourceLocation": {
       "filePath": "src/features/image/adapters/inbound/Image.tsx",
-      "line": 14,
+      "line": 16,
       "column": 14
     },
     "exportPaths": [
@@ -19123,7 +19123,7 @@
     "modulePath": "src/types/image.ts",
     "sourceLocation": {
       "filePath": "src/types/image.ts",
-      "line": 8,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -19195,7 +19195,7 @@
       {
         "name": "maxWidth",
         "kind": "property",
-        "type": "string | number | undefined",
+        "type": "Responsive<string | number> | undefined",
         "required": false,
         "description": null
       },
@@ -19258,7 +19258,7 @@
       {
         "name": "width",
         "kind": "property",
-        "type": "string | number | undefined",
+        "type": "Responsive<string | number> | undefined",
         "required": false,
         "description": null
       }
@@ -42721,7 +42721,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 46,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -42789,7 +42789,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 67,
+      "line": 72,
       "column": 1
     },
     "exportPaths": [
@@ -42843,7 +42843,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 60,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -42896,7 +42896,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 57,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -42918,7 +42918,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 56,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -42940,7 +42940,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 52,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -42970,7 +42970,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 79,
+      "line": 84,
       "column": 1
     },
     "exportPaths": [
@@ -43014,7 +43014,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 85,
+      "line": 90,
       "column": 1
     },
     "exportPaths": [
@@ -43143,7 +43143,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 102,
+      "line": 107,
       "column": 1
     },
     "exportPaths": [
@@ -43290,6 +43290,13 @@
         "description": null
       },
       {
+        "name": "responsive",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "type",
         "kind": "property",
         "type": "ZoraComponentPropType",
@@ -43376,7 +43383,7 @@
     "modulePath": "src/types/authoring.ts",
     "sourceLocation": {
       "filePath": "src/types/authoring.ts",
-      "line": 74,
+      "line": 79,
       "column": 1
     },
     "exportPaths": [

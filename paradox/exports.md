@@ -4858,7 +4858,7 @@ Source: `src/types/icon.ts:5:1`
 
 Kind: `value`
 Module: `src/features/image/adapters/inbound/Image.tsx`
-Source: `src/features/image/adapters/inbound/Image.tsx:14:14`
+Source: `src/features/image/adapters/inbound/Image.tsx:16:14`
 
 Displays an image asset and owns its missing, unrenderable, and failed presentation states.
 
@@ -4872,7 +4872,7 @@ Source: `node_modules/@ankhorage/surface/dist/types/image.d.ts:4:1`
 
 Kind: `type`
 Module: `src/types/image.ts`
-Source: `src/types/image.ts:8:1`
+Source: `src/types/image.ts:12:1`
 
 ### Members
 
@@ -4886,7 +4886,7 @@ Source: `src/types/image.ts:8:1`
 | height | property | `string \| number \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| maxWidth | property | `string \| number \| undefined` | no |  |
+| maxWidth | property | `Responsive<string \| number> \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onError | property | `((event: import("react-native").ImageErrorEvent) => void) \| undefined` | no |  |
 | radius | property | `string \| number \| undefined` | no |  |
@@ -4895,7 +4895,7 @@ Source: `src/types/image.ts:8:1`
 | style | property | `StyleProp<ImageStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
-| width | property | `string \| number \| undefined` | no |  |
+| width | property | `Responsive<string \| number> \| undefined` | no |  |
 
 ## KeyboardAvoidingView
 
@@ -10568,7 +10568,7 @@ Source: `src/types/theme.ts:42:1`
 
 Kind: `type`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:46:1`
+Source: `src/types/authoring.ts:51:1`
 
 ### Members
 
@@ -10588,7 +10588,7 @@ Source: `src/types/authoring.ts:9:1`
 
 Kind: `type`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:67:1`
+Source: `src/types/authoring.ts:72:1`
 
 ### Members
 
@@ -10603,7 +10603,7 @@ Source: `src/types/authoring.ts:67:1`
 
 Kind: `type`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:60:1`
+Source: `src/types/authoring.ts:65:1`
 
 ### Members
 
@@ -10618,19 +10618,19 @@ Source: `src/types/authoring.ts:60:1`
 
 Kind: `unknown`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:57:1`
+Source: `src/types/authoring.ts:62:1`
 
 ## ZoraComponentEventPayloadKind
 
 Kind: `unknown`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:56:1`
+Source: `src/types/authoring.ts:61:1`
 
 ## ZoraComponentI18nMeta
 
 Kind: `type`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:52:1`
+Source: `src/types/authoring.ts:57:1`
 
 ### Members
 
@@ -10642,7 +10642,7 @@ Source: `src/types/authoring.ts:52:1`
 
 Kind: `type`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:79:1`
+Source: `src/types/authoring.ts:84:1`
 
 ### Members
 
@@ -10656,7 +10656,7 @@ Source: `src/types/authoring.ts:79:1`
 
 Kind: `type`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:85:1`
+Source: `src/types/authoring.ts:90:1`
 
 ### Members
 
@@ -10681,7 +10681,7 @@ Source: `src/types/authoring.ts:85:1`
 
 Kind: `unknown`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:102:1`
+Source: `src/types/authoring.ts:107:1`
 
 ## ZoraComponentPropArrayItemSchema
 
@@ -10719,6 +10719,7 @@ Source: `src/types/authoring.ts:35:1`
 | itemSchema | property | `readonly ZoraComponentPropArrayItemSchema[] \| undefined` | no |  |
 | label | property | `string \| undefined` | no |  |
 | mediaKinds | property | `readonly ("audio" \| "video" \| "image" \| "font" \| "file")[] \| undefined` | no |  |
+| responsive | property | `boolean \| undefined` | no |  |
 | type | property | `ZoraComponentPropType` | yes |  |
 
 ## ZoraComponentPropType
@@ -10743,7 +10744,7 @@ Source: `src/types/registry.ts:3:1`
 
 Kind: `type`
 Module: `src/types/authoring.ts`
-Source: `src/types/authoring.ts:74:1`
+Source: `src/types/authoring.ts:79:1`
 
 ### Members
 

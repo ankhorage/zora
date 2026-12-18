@@ -2876,7 +2876,7 @@ Export paths: `src/index.ts`
 
 ## Image
 
-Source: `src/features/image/adapters/inbound/Image.tsx:14:14`
+Source: `src/features/image/adapters/inbound/Image.tsx:16:14`
 
 Displays an image asset and owns its missing, unrenderable, and failed presentation states.
 
@@ -2892,7 +2892,7 @@ Export paths: `src/index.ts`
 | height | `string \| number \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
-| maxWidth | `string \| number \| undefined` | no | — |  |
+| maxWidth | `Responsive<string \| number> \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | onError | `((event: import("react-native").ImageErrorEvent) => void) \| undefined` | no | — |  |
 | radius | `string \| number \| undefined` | no | — |  |
@@ -2901,7 +2901,7 @@ Export paths: `src/index.ts`
 | style | `StyleProp<ImageStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
-| width | `string \| number \| undefined` | no | — |  |
+| width | `Responsive<string \| number> \| undefined` | no | — |  |
 
 ## KeyboardAvoidingView
 

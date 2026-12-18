@@ -1,5 +1,20 @@
 # Changelog
 
+## 33.2.0
+
+### Minor Changes
+
+- b1f539f: Declare per-breakpoint `width`, `minWidth`, `maxWidth`, `flex`, and gap props in the View, Card, and Image authoring metadata, and resolve responsive Image `width` and `maxWidth` through the Surface breakpoints. Scalar values keep working unchanged.
+
+  Supported breakpoints are the Surface min-width breakpoints (`base` 0, `sm` 480, `md` 768, `lg` 1024, `xl` 1280). Thresholds that differ from these, such as Elementor's 1025px, are not represented exactly, and arbitrary CSS media queries are not supported; projecting them is up to the consumer.
+
+### Patch Changes
+
+- 810905a: Update dependencies: `@ankhorage/navigator`, `@ankhorage/runtime`.
+- d1a3307: Update dependencies: `@ankhorage/navigator`.
+- c8d5fad: Update dependencies: `@ankhorage/navigator`.
+- 6c53c9d: Update dependencies: `@ankhorage/runtime`.
+
 ## 33.1.5
 
 ### Patch Changes
