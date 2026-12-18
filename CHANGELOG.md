@@ -1,5 +1,13 @@
 # Changelog
 
+## 33.1.2
+
+### Patch Changes
+
+- 4c8d666: Update dependencies: `@ankhorage/runtime`.
+- 7772539: Update dependencies: `@ankhorage/runtime`.
+- f28a118: Update dependencies: `@ankhorage/surface`.
+
 ## 33.1.1
 
 ### Patch Changes
