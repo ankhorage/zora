@@ -4402,10 +4402,10 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/icon/public.ts</code>, <code>src/features/layout/public.ts</code>, <code>src/features/theme/adapters/inbound/withZoraThemeScope.tsx</code>, <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/types/image.ts</code>, <code>src/types/upload.ts</code></p>
     <p><strong>Exports:</strong> <code>Image</code></p>
-  </article><article class="item" data-search="src/features/image/imageMeta.ts src/types/authoring.ts imageMeta">
+  </article><article class="item" data-search="src/features/image/imageMeta.ts src/features/layout/constants.ts src/types/authoring.ts imageMeta">
     <h3>src/features/image/imageMeta.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types/authoring.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/layout/constants.ts</code>, <code>src/types/authoring.ts</code></p>
     <p><strong>Exports:</strong> <code>imageMeta</code></p>
   </article><article class="item" data-search="src/features/image/public.ts Image ImageFit ImageProps SurfaceImageSource">
     <h3>src/features/image/public.ts</h3>
@@ -4487,11 +4487,11 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/authoring.ts</code></p>
     <p><strong>Exports:</strong> <code>appShellMeta</code></p>
-  </article><article class="item" data-search="src/features/layout/constants.ts src/types/authoring.ts LAYOUT_PROPS SAFE_AREA_EDGES">
+  </article><article class="item" data-search="src/features/layout/constants.ts src/types/authoring.ts LAYOUT_PROPS RELATIVE_WIDTH_PROPS SAFE_AREA_EDGES">
     <h3>src/features/layout/constants.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/authoring.ts</code></p>
-    <p><strong>Exports:</strong> <code>LAYOUT_PROPS</code>, <code>SAFE_AREA_EDGES</code></p>
+    <p><strong>Exports:</strong> <code>LAYOUT_PROPS</code>, <code>RELATIVE_WIDTH_PROPS</code>, <code>SAFE_AREA_EDGES</code></p>
   </article><article class="item" data-search="src/features/layout/dividerMeta.ts src/features/layout/constants.ts src/types/authoring.ts dividerMeta">
     <h3>src/features/layout/dividerMeta.ts</h3>
     <p class="muted">Referenced module</p>
@@ -65560,6 +65560,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_types_upload_ts
   module_src_features_image_imageMeta_ts[&quot;src/features/image/imageMeta.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_image_imageMeta_ts
+  module_src_features_image_imageMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_image_imageMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_image_public_ts[&quot;src/features/image/public.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_image_public_ts
@@ -69315,6 +69316,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_types_upload_ts
   module_src_features_image_imageMeta_ts[&quot;src/features/image/imageMeta.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_image_imageMeta_ts
+  module_src_features_image_imageMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_image_imageMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_image_public_ts[&quot;src/features/image/public.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_image_public_ts
@@ -73168,6 +73170,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_types_image_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_types_upload_ts
+  module_src_features_image_imageMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_image_imageMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_types_keyboard_avoiding_view_ts
@@ -76084,6 +76087,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_types_image_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_types_upload_ts
+  module_src_features_image_imageMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_image_imageMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_types_keyboard_avoiding_view_ts

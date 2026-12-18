@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.1.3",
+      "value": "v33.1.4",
       "color": "cb3837"
     },
     {
@@ -4755,6 +4755,7 @@
       "path": "src/features/image/imageMeta.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/layout/constants.ts",
         "src/types/authoring.ts"
       ],
       "exports": [
@@ -4947,6 +4948,7 @@
       ],
       "exports": [
         "LAYOUT_PROPS",
+        "RELATIVE_WIDTH_PROPS",
         "SAFE_AREA_EDGES"
       ]
     },
@@ -100232,6 +100234,11 @@
       {
         "fromPath": "src/features/image/imageMeta.ts",
         "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/image/imageMeta.ts"
+      },
+      {
+        "fromPath": "src/features/image/imageMeta.ts",
+        "toPath": "src/features/layout/constants.ts",
         "sourcePath": "src/features/image/imageMeta.ts"
       },
       {
