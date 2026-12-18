@@ -45,6 +45,7 @@ await mock.module('react-native-svg', () => ({ SvgUri: () => null }));
 
 const { ThemeProvider } = await import('@ankhorage/surface');
 const { View } = await import('../layout/adapters/inbound/View');
+const { Divider } = await import('../layout/adapters/inbound/Divider');
 const { Card } = await import('../card/adapters/inbound/Card');
 const { Image } = await import('../image/adapters/inbound/Image');
 
@@ -124,6 +125,69 @@ test('View resolves responsive flex and gap per breakpoint', () => {
     '8px',
     '8px',
   ]);
+  desktop.unmount();
+});
+
+test('View resolves responsive direction, wrap, align, and justify per breakpoint', () => {
+  const element = (
+    <View
+      align={{ base: 'flex-start', md: 'center' }}
+      direction={{ base: 'column', md: 'row' }}
+      justify={{ base: 'center', md: 'space-between' }}
+      testID="layout"
+      wrap={{ base: 'nowrap', md: 'wrap' }}
+    />
+  );
+  const mobile = renderInTheme(element, 600);
+  const mobileStyle = readStyle(mobile.container, 'layout');
+  expect([
+    mobileStyle.flexDirection,
+    mobileStyle.flexWrap,
+    mobileStyle.alignItems,
+    mobileStyle.justifyContent,
+  ]).toEqual(['column', 'nowrap', 'flex-start', 'center']);
+  mobile.unmount();
+
+  const desktop = renderInTheme(element, 900);
+  const desktopStyle = readStyle(desktop.container, 'layout');
+  expect([
+    desktopStyle.flexDirection,
+    desktopStyle.flexWrap,
+    desktopStyle.alignItems,
+    desktopStyle.justifyContent,
+  ]).toEqual(['row', 'wrap', 'center', 'space-between']);
+  desktop.unmount();
+});
+
+test('Divider resolves responsive relative bounds and placement through Surface', () => {
+  const element = (
+    <Divider
+      bottom={{ base: 0, md: 8 }}
+      maxWidth={{ base: '50%', md: '75%' }}
+      position={{ base: 'relative', md: 'absolute' }}
+      right={{ base: 0, md: 12 }}
+      testID="divider"
+      top={{ base: 4, md: 0 }}
+    />
+  );
+  const mobile = renderInTheme(element, 600);
+  const mobileStyle = readStyle(mobile.container, 'divider');
+  expect([mobileStyle.width, mobileStyle.maxWidth, mobileStyle.position, mobileStyle.top]).toEqual([
+    '100%',
+    '50%',
+    'relative',
+    '4px',
+  ]);
+  mobile.unmount();
+
+  const desktop = renderInTheme(element, 900);
+  const desktopStyle = readStyle(desktop.container, 'divider');
+  expect([
+    desktopStyle.maxWidth,
+    desktopStyle.position,
+    desktopStyle.right,
+    desktopStyle.bottom,
+  ]).toEqual(['75%', 'absolute', '12px', '8px']);
   desktop.unmount();
 });
 
