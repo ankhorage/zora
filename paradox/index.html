@@ -1293,6 +1293,11 @@
       <small>4 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/image/utils/resolveImageMaxWidth.ts">
+      src/features/image/utils/resolveImageMaxWidth.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx">
       src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx
       <small>1 function</small>
@@ -2384,7 +2389,7 @@
       <div class="summary">
         <div><strong>725</strong><span class="muted">public exports</span></div>
         <div><strong>162</strong><span class="muted">components</span></div>
-        <div><strong>837</strong><span class="muted">modules</span></div>
+        <div><strong>838</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -4397,10 +4402,10 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/control.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveIconSize</code></p>
-  </article><article class="item" data-search="src/features/image/adapters/inbound/Image.tsx src/features/icon/public.ts src/features/layout/public.ts src/features/theme/adapters/inbound/withZoraThemeScope.tsx src/features/theme/composition/useZoraTheme.ts src/types/image.ts src/types/upload.ts Image">
+  </article><article class="item" data-search="src/features/image/adapters/inbound/Image.tsx src/features/icon/public.ts src/features/image/utils/resolveImageMaxWidth.ts src/features/layout/public.ts src/features/theme/adapters/inbound/withZoraThemeScope.tsx src/features/theme/composition/useZoraTheme.ts src/types/image.ts src/types/upload.ts Image">
     <h3>src/features/image/adapters/inbound/Image.tsx</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/icon/public.ts</code>, <code>src/features/layout/public.ts</code>, <code>src/features/theme/adapters/inbound/withZoraThemeScope.tsx</code>, <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/types/image.ts</code>, <code>src/types/upload.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/icon/public.ts</code>, <code>src/features/image/utils/resolveImageMaxWidth.ts</code>, <code>src/features/layout/public.ts</code>, <code>src/features/theme/adapters/inbound/withZoraThemeScope.tsx</code>, <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/types/image.ts</code>, <code>src/types/upload.ts</code></p>
     <p><strong>Exports:</strong> <code>Image</code></p>
   </article><article class="item" data-search="src/features/image/imageMeta.ts src/features/layout/constants.ts src/types/authoring.ts imageMeta">
     <h3>src/features/image/imageMeta.ts</h3>
@@ -4412,6 +4417,11 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>Image</code>, <code>ImageFit</code>, <code>ImageProps</code>, <code>SurfaceImageSource</code></p>
+  </article><article class="item" data-search="src/features/image/utils/resolveImageMaxWidth.ts src/types/image.ts resolveImageMaxWidth">
+    <h3>src/features/image/utils/resolveImageMaxWidth.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/image.ts</code></p>
+    <p><strong>Exports:</strong> <code>resolveImageMaxWidth</code></p>
   </article><article class="item" data-search="src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx src/features/theme/adapters/inbound/withZoraThemeScope.tsx src/types/keyboard-avoiding-view.ts KeyboardAvoidingView">
     <h3>src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx</h3>
     <p class="muted">Referenced module</p>
@@ -9380,7 +9390,7 @@ forwarded to the Surface foundation so there is a single gradient painter.</p>
               <article class="item" id="symbol-image" data-search="Image  value src/features/image/adapters/inbound/Image.tsx Displays an image asset and owns its missing, unrenderable, and failed presentation states.">
     <h4>Image</h4>
     
-    <p class="muted">value • <code>src/features/image/adapters/inbound/Image.tsx:13:14</code></p>
+    <p class="muted">value • <code>src/features/image/adapters/inbound/Image.tsx:14:14</code></p>
     <p>Displays an image asset and owns its missing, unrenderable, and failed presentation states.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -24478,6 +24488,12 @@ Requires React 19.3 or newer on web.</p>
             <td><code>inverted</code></td>
             <td>property</td>
             <td><code>boolean | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>maxWidth</code></td>
+            <td>property</td>
+            <td><code>string | number | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr><tr>
@@ -52177,9 +52193,9 @@ responsive sizes, and theme-aware emphasis while preserving header semantics.</p
             </tr>
       </tbody>
     </table>
-  </article><article class="item" id="component-image" data-search="Image src/features/image/adapters/inbound/Image.tsx Displays an image asset and owns its missing, unrenderable, and failed presentation states. accessibilityLabel string | undefined alt string | undefined aspectRatio number | undefined fallbackSource SurfaceImageSource | null | undefined fit ImageResizeMode | undefined height string | number | undefined interactionPolicy InteractionPolicy | undefined inverted boolean | undefined mode ZoraThemeMode | undefined onError ((event: import(&quot;react-native&quot;).ImageErrorEvent) =&gt; void) | undefined radius string | number | undefined resizeMode ImageResizeMode | undefined source SurfaceImageSource | UploadAsset | null | undefined style StyleProp&lt;ImageStyle&gt; | undefined testID string | undefined themeId string | undefined width string | number | undefined">
+  </article><article class="item" id="component-image" data-search="Image src/features/image/adapters/inbound/Image.tsx Displays an image asset and owns its missing, unrenderable, and failed presentation states. accessibilityLabel string | undefined alt string | undefined aspectRatio number | undefined fallbackSource SurfaceImageSource | null | undefined fit ImageResizeMode | undefined height string | number | undefined interactionPolicy InteractionPolicy | undefined inverted boolean | undefined maxWidth string | number | undefined mode ZoraThemeMode | undefined onError ((event: import(&quot;react-native&quot;).ImageErrorEvent) =&gt; void) | undefined radius string | number | undefined resizeMode ImageResizeMode | undefined source SurfaceImageSource | UploadAsset | null | undefined style StyleProp&lt;ImageStyle&gt; | undefined testID string | undefined themeId string | undefined width string | number | undefined">
     <h3>Image</h3>
-    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:13:14</code></p>
+    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:14:14</code></p>
     <p>Displays an image asset and owns its missing, unrenderable, and failed presentation states.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -52224,6 +52240,11 @@ responsive sizes, and theme-aware emphasis while preserving header semantics.</p
             </tr><tr>
               <td><code>inverted</code></td>
               <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>maxWidth</code></td>
+              <td><code>string | number | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
@@ -65553,6 +65574,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx[&quot;src/features/image/adapters/inbound/Image.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_image_adapters_inbound_Image_tsx
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_icon_public_ts
+  module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_image_utils_resolveImageMaxWidth_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
@@ -65564,6 +65586,9 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_imageMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_image_public_ts[&quot;src/features/image/public.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_image_public_ts
+  module_src_features_image_utils_resolveImageMaxWidth_ts[&quot;src/features/image/utils/resolveImageMaxWidth.ts&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_image_utils_resolveImageMaxWidth_ts
+  module_src_features_image_utils_resolveImageMaxWidth_ts --&gt; module_src_types_image_ts
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx[&quot;src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -69309,6 +69334,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx[&quot;src/features/image/adapters/inbound/Image.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_image_adapters_inbound_Image_tsx
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_icon_public_ts
+  module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_image_utils_resolveImageMaxWidth_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
@@ -69320,6 +69346,9 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_imageMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_image_public_ts[&quot;src/features/image/public.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_image_public_ts
+  module_src_features_image_utils_resolveImageMaxWidth_ts[&quot;src/features/image/utils/resolveImageMaxWidth.ts&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_image_utils_resolveImageMaxWidth_ts
+  module_src_features_image_utils_resolveImageMaxWidth_ts --&gt; module_src_types_image_ts
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx[&quot;src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -71847,6 +71876,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx[&quot;src/features/image/adapters/inbound/Image.tsx&quot;]
   module_src_features_image_imageMeta_ts[&quot;src/features/image/imageMeta.ts&quot;]
   module_src_features_image_public_ts[&quot;src/features/image/public.ts&quot;]
+  module_src_features_image_utils_resolveImageMaxWidth_ts[&quot;src/features/image/utils/resolveImageMaxWidth.ts&quot;]
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx[&quot;src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx&quot;]
   module_src_features_keyboard_avoiding_view_keyboardAvoidingViewMeta_ts[&quot;src/features/keyboard-avoiding-view/keyboardAvoidingViewMeta.ts&quot;]
   module_src_features_keyboard_avoiding_view_public_ts[&quot;src/features/keyboard-avoiding-view/public.ts&quot;]
@@ -73165,6 +73195,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_icon_iconMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_icon_utils_resolveIconSize_ts --&gt; module_src_types_control_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_icon_public_ts
+  module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_image_utils_resolveImageMaxWidth_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
@@ -73172,6 +73203,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_types_upload_ts
   module_src_features_image_imageMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_image_imageMeta_ts --&gt; module_src_types_authoring_ts
+  module_src_features_image_utils_resolveImageMaxWidth_ts --&gt; module_src_types_image_ts
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_types_keyboard_avoiding_view_ts
   module_src_features_keyboard_avoiding_view_keyboardAvoidingViewMeta_ts --&gt; module_src_constants_authoring_ts
@@ -74764,6 +74796,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx[&quot;src/features/image/adapters/inbound/Image.tsx&quot;]
   module_src_features_image_imageMeta_ts[&quot;src/features/image/imageMeta.ts&quot;]
   module_src_features_image_public_ts[&quot;src/features/image/public.ts&quot;]
+  module_src_features_image_utils_resolveImageMaxWidth_ts[&quot;src/features/image/utils/resolveImageMaxWidth.ts&quot;]
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx[&quot;src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx&quot;]
   module_src_features_keyboard_avoiding_view_keyboardAvoidingViewMeta_ts[&quot;src/features/keyboard-avoiding-view/keyboardAvoidingViewMeta.ts&quot;]
   module_src_features_keyboard_avoiding_view_public_ts[&quot;src/features/keyboard-avoiding-view/public.ts&quot;]
@@ -76082,6 +76115,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_icon_iconMeta_ts --&gt; module_src_types_authoring_ts
   module_src_features_icon_utils_resolveIconSize_ts --&gt; module_src_types_control_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_icon_public_ts
+  module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_image_utils_resolveImageMaxWidth_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
@@ -76089,6 +76123,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx --&gt; module_src_types_upload_ts
   module_src_features_image_imageMeta_ts --&gt; module_src_features_layout_constants_ts
   module_src_features_image_imageMeta_ts --&gt; module_src_types_authoring_ts
+  module_src_features_image_utils_resolveImageMaxWidth_ts --&gt; module_src_types_image_ts
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --&gt; module_src_types_keyboard_avoiding_view_ts
   module_src_features_keyboard_avoiding_view_keyboardAvoidingViewMeta_ts --&gt; module_src_constants_authoring_ts
@@ -77683,6 +77718,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx[&quot;src/features/image/adapters/inbound/Image.tsx&quot;]
   module_src_features_image_imageMeta_ts[&quot;src/features/image/imageMeta.ts&quot;]
   module_src_features_image_public_ts[&quot;src/features/image/public.ts&quot;]
+  module_src_features_image_utils_resolveImageMaxWidth_ts[&quot;src/features/image/utils/resolveImageMaxWidth.ts&quot;]
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx[&quot;src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx&quot;]
   module_src_features_keyboard_avoiding_view_keyboardAvoidingViewMeta_ts[&quot;src/features/keyboard-avoiding-view/keyboardAvoidingViewMeta.ts&quot;]
   module_src_features_keyboard_avoiding_view_public_ts[&quot;src/features/keyboard-avoiding-view/public.ts&quot;]
@@ -80566,6 +80602,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_image_adapters_inbound_Image_tsx[&quot;src/features/image/adapters/inbound/Image.tsx&quot;]
   module_src_features_image_imageMeta_ts[&quot;src/features/image/imageMeta.ts&quot;]
   module_src_features_image_public_ts[&quot;src/features/image/public.ts&quot;]
+  module_src_features_image_utils_resolveImageMaxWidth_ts[&quot;src/features/image/utils/resolveImageMaxWidth.ts&quot;]
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx[&quot;src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx&quot;]
   module_src_features_keyboard_avoiding_view_keyboardAvoidingViewMeta_ts[&quot;src/features/keyboard-avoiding-view/keyboardAvoidingViewMeta.ts&quot;]
   module_src_features_keyboard_avoiding_view_public_ts[&quot;src/features/keyboard-avoiding-view/public.ts&quot;]
@@ -87799,20 +87836,33 @@ per-element selector scans would add avoidable work. Runtime tests cover hover/s
       <h2>src/features/image/adapters/inbound/Image.tsx</h2>
       <article class="item" data-search="ImageInner src/features/image/adapters/inbound/Image.tsx Renders the resolved image source or the canonical ZORA image placeholder.">
     <h3>ImageInner</h3>
-    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:16:1</code></p>
+    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:17:1</code></p>
     <p>Renders the resolved image source or the canonical ZORA image placeholder.</p>
 </article><article class="item" data-search="resolveImageSource src/features/image/adapters/inbound/Image.tsx Resolves a generic upload asset into a source understood by the Surface Image primitive.">
     <h3>resolveImageSource</h3>
-    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:102:1</code></p>
+    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:106:1</code></p>
     <p>Resolves a generic upload asset into a source understood by the Surface Image primitive.</p>
 </article><article class="item" data-search="resolveImageSourceKey src/features/image/adapters/inbound/Image.tsx Produces a stable-enough key for tracking image failures across source changes.">
     <h3>resolveImageSourceKey</h3>
-    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:118:1</code></p>
+    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:122:1</code></p>
     <p>Produces a stable-enough key for tracking image failures across source changes.</p>
 </article><article class="item" data-search="isUploadAsset src/features/image/adapters/inbound/Image.tsx Identifies the generic ZORA upload asset shape without leaking picker-specific types.">
     <h3>isUploadAsset</h3>
-    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:146:1</code></p>
+    <p class="muted"><code>src/features/image/adapters/inbound/Image.tsx:150:1</code></p>
     <p>Identifies the generic ZORA upload asset shape without leaking picker-specific types.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-image-utils-resolveimagemaxwidth-ts" class="view" data-view="src/features/image/utils/resolveImageMaxWidth.ts" hidden>
+    <section class="panel">
+      <h2>src/features/image/utils/resolveImageMaxWidth.ts</h2>
+      <article class="item" data-search="resolveImageMaxWidth src/features/image/utils/resolveImageMaxWidth.ts Resolves an Image maxWidth through spacing tokens, numbers, `auto`, and percentages only.">
+    <h3>resolveImageMaxWidth</h3>
+    <p class="muted"><code>src/features/image/utils/resolveImageMaxWidth.ts:4:1</code></p>
+    <p>Resolves an Image maxWidth through spacing tokens, numbers, `auto`, and percentages only.</p>
+</article><article class="item" data-search="isPortableDimension src/features/image/utils/resolveImageMaxWidth.ts Narrows raw strings to `auto` or percentages, the values shared by supported React Native lines.">
+    <h3>isPortableDimension</h3>
+    <p class="muted"><code>src/features/image/utils/resolveImageMaxWidth.ts:23:1</code></p>
+    <p>Narrows raw strings to `auto` or percentages, the values shared by supported React Native lines.</p>
 </article>
     </section>
   </section><section id="view-src-features-keyboard-avoiding-view-adapters-inbound-keyboardavoidingview-tsx" class="view" data-view="src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx" hidden>

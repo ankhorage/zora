@@ -1589,6 +1589,7 @@ graph TD
   module_src_features_image_adapters_inbound_Image_tsx["src/features/image/adapters/inbound/Image.tsx"]
   package__ankhorage_zora -.-> module_src_features_image_adapters_inbound_Image_tsx
   module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_icon_public_ts
+  module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_image_utils_resolveImageMaxWidth_ts
   module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_layout_public_ts
   module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -1600,6 +1601,9 @@ graph TD
   module_src_features_image_imageMeta_ts --> module_src_types_authoring_ts
   module_src_features_image_public_ts["src/features/image/public.ts"]
   package__ankhorage_zora -.-> module_src_features_image_public_ts
+  module_src_features_image_utils_resolveImageMaxWidth_ts["src/features/image/utils/resolveImageMaxWidth.ts"]
+  package__ankhorage_zora -.-> module_src_features_image_utils_resolveImageMaxWidth_ts
+  module_src_features_image_utils_resolveImageMaxWidth_ts --> module_src_types_image_ts
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx["src/features/keyboard-avoiding-view/adapters/inbound/KeyboardAvoidingView.tsx"]
   package__ankhorage_zora -.-> module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx
   module_src_features_keyboard_avoiding_view_adapters_inbound_KeyboardAvoidingView_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx

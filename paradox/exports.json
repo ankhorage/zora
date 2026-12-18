@@ -19079,7 +19079,7 @@
     "modulePath": "src/features/image/adapters/inbound/Image.tsx",
     "sourceLocation": {
       "filePath": "src/features/image/adapters/inbound/Image.tsx",
-      "line": 13,
+      "line": 14,
       "column": 14
     },
     "exportPaths": [
@@ -19189,6 +19189,13 @@
         "name": "inverted",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxWidth",
+        "kind": "property",
+        "type": "string | number | undefined",
         "required": false,
         "description": null
       },

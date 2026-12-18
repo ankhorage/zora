@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.1.4",
+      "value": "v33.1.5",
       "color": "cb3837"
     },
     {
@@ -4741,6 +4741,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/icon/public.ts",
+        "src/features/image/utils/resolveImageMaxWidth.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -4771,6 +4772,16 @@
         "ImageFit",
         "ImageProps",
         "SurfaceImageSource"
+      ]
+    },
+    {
+      "path": "src/features/image/utils/resolveImageMaxWidth.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/image.ts"
+      ],
+      "exports": [
+        "resolveImageMaxWidth"
       ]
     },
     {
@@ -30753,7 +30764,7 @@
       "modulePath": "src/features/image/adapters/inbound/Image.tsx",
       "sourceLocation": {
         "filePath": "src/features/image/adapters/inbound/Image.tsx",
-        "line": 13,
+        "line": 14,
         "column": 14
       },
       "exportPaths": [
@@ -30863,6 +30874,13 @@
           "name": "inverted",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxWidth",
+          "kind": "property",
+          "type": "string | number | undefined",
           "required": false,
           "description": null
         },
@@ -69715,7 +69733,7 @@
       "modulePath": "src/features/image/adapters/inbound/Image.tsx",
       "sourceLocation": {
         "filePath": "src/features/image/adapters/inbound/Image.tsx",
-        "line": 13,
+        "line": 14,
         "column": 14
       },
       "exportPaths": [
@@ -69767,6 +69785,12 @@
         {
           "name": "inverted",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxWidth",
+          "type": "string | number | undefined",
           "required": false,
           "description": null
         },
@@ -91759,7 +91783,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/image/adapters/inbound/Image.tsx",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -91770,7 +91794,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/image/adapters/inbound/Image.tsx",
-        "line": 102,
+        "line": 106,
         "column": 1
       }
     },
@@ -91781,7 +91805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/image/adapters/inbound/Image.tsx",
-        "line": 118,
+        "line": 122,
         "column": 1
       }
     },
@@ -91792,7 +91816,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/image/adapters/inbound/Image.tsx",
-        "line": 146,
+        "line": 150,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveImageMaxWidth",
+      "description": "Resolves an Image maxWidth through spacing tokens, numbers, `auto`, and percentages only.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/image/utils/resolveImageMaxWidth.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPortableDimension",
+      "description": "Narrows raw strings to `auto` or percentages, the values shared by supported React Native lines.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/image/utils/resolveImageMaxWidth.ts",
+        "line": 23,
         "column": 1
       }
     },
@@ -103942,6 +103988,11 @@
         "sourcePath": "src/features/icon/utils/resolveIconSize.ts"
       },
       {
+        "fromPath": "src/features/image/utils/resolveImageMaxWidth.ts",
+        "toPath": "src/types/image.ts",
+        "sourcePath": "src/features/image/utils/resolveImageMaxWidth.ts"
+      },
+      {
         "fromPath": "src/features/layout/utils/createScrollGestureLock.ts",
         "toPath": "src/types/layout.ts",
         "sourcePath": "src/features/layout/utils/createScrollGestureLock.ts"
@@ -107079,6 +107130,11 @@
       {
         "fromPath": "src/features/image/adapters/inbound/Image.tsx",
         "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/image/adapters/inbound/Image.tsx"
+      },
+      {
+        "fromPath": "src/features/image/adapters/inbound/Image.tsx",
+        "toPath": "src/features/image/utils/resolveImageMaxWidth.ts",
         "sourcePath": "src/features/image/adapters/inbound/Image.tsx"
       },
       {
@@ -113304,6 +113360,12 @@
         "sourcePath": "src/features/grid-view/application/createGridScrollSync.ts"
       },
       {
+        "fromSymbol": "resolveImageMaxWidth",
+        "toSymbol": "isPortableDimension",
+        "callExpression": "isPortableDimension",
+        "sourcePath": "src/features/image/utils/resolveImageMaxWidth.ts"
+      },
+      {
         "fromSymbol": "acquire",
         "toSymbol": "acquire",
         "callExpression": "parent.acquire",
@@ -118383,6 +118445,12 @@
         "fromSymbol": "ImageInner",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/image/adapters/inbound/Image.tsx"
+      },
+      {
+        "fromSymbol": "ImageInner",
+        "toSymbol": "resolveImageMaxWidth",
+        "callExpression": "resolveImageMaxWidth",
         "sourcePath": "src/features/image/adapters/inbound/Image.tsx"
       },
       {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 33.1.5
+
+### Patch Changes
+
+- 5447d9b: Update dependencies: `@ankhorage/contracts`.
+- 59321c2: Add the canonical relative `maxWidth` prop to `Image` runtime props and authoring metadata, supporting numbers and percentages while preserving aspect ratio, fit, and placeholder behavior.
+
 ## 33.1.4
 
 ### Patch Changes

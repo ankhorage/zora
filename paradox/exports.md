@@ -4858,7 +4858,7 @@ Source: `src/types/icon.ts:5:1`
 
 Kind: `value`
 Module: `src/features/image/adapters/inbound/Image.tsx`
-Source: `src/features/image/adapters/inbound/Image.tsx:13:14`
+Source: `src/features/image/adapters/inbound/Image.tsx:14:14`
 
 Displays an image asset and owns its missing, unrenderable, and failed presentation states.
 
@@ -4886,6 +4886,7 @@ Source: `src/types/image.ts:8:1`
 | height | property | `string \| number \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
+| maxWidth | property | `string \| number \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onError | property | `((event: import("react-native").ImageErrorEvent) => void) \| undefined` | no |  |
 | radius | property | `string \| number \| undefined` | no |  |
