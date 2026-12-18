@@ -8,6 +8,7 @@ import { Icon } from '../../../icon/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
+import { resolveImageMaxWidth } from '../../utils/resolveImageMaxWidth';
 
 /*** Displays an image asset and owns its missing, unrenderable, and failed presentation states. */
 export const Image = withZoraThemeScope(ImageInner);
@@ -24,6 +25,7 @@ function ImageInner({
   width,
   height,
   aspectRatio,
+  maxWidth,
   radius,
   style,
   testID,
@@ -31,6 +33,7 @@ function ImageInner({
   ...props
 }: ImageProps) {
   const { theme } = useZoraTheme();
+  const resolvedMaxWidth = resolveImageMaxWidth(theme.spacing, maxWidth);
   const resolvedSource = resolveImageSource(source);
   const sourceKey = resolveImageSourceKey(source);
   const firstFailureKeyRef = React.useRef<null | string>(null);
@@ -49,6 +52,7 @@ function ImageInner({
         borderColor={theme.semantics.neutral.divider}
         borderWidth={1}
         height={height}
+        maxWidth={resolvedMaxWidth}
         overflow="hidden"
         radius={radius}
         style={[
@@ -77,7 +81,7 @@ function ImageInner({
       height={height}
       radius={radius}
       source={resolvedSource}
-      style={style}
+      style={[resolvedMaxWidth === undefined ? null : { maxWidth: resolvedMaxWidth }, style]}
       testID={testID}
       width={width}
       onError={(event) => {
