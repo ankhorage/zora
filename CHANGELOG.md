@@ -1,5 +1,12 @@
 # Changelog
 
+## 33.3.1
+
+### Patch Changes
+
+- 8037b59: Update dependencies: `@ankhorage/runtime`.
+- e4ed004: Update dependencies: `@ankhorage/navigator`, `@ankhorage/runtime`, `@ankhorage/surface`.
+
 ## 33.3.0
 
 ### Minor Changes
