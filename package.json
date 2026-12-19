@@ -718,13 +718,9 @@
       "bun": "./src/features/theme/node.ts",
       "react-native": "./src/features/theme/public.ts",
       "browser": "./src/features/theme/public.ts",
-      "node": {
-        "types": "./dist/features/theme/node.d.ts",
-        "default": "./dist/features/theme/node.js"
-      },
-      "types": "./dist/features/theme/public.d.ts",
-      "import": "./dist/features/theme/public.js",
-      "default": "./dist/features/theme/public.js"
+      "types": "./dist/features/theme/node.d.ts",
+      "import": "./dist/features/theme/node.js",
+      "default": "./dist/features/theme/node.js"
     },
     "./authoring": {
       "react-native": "./src/authoring.ts",
