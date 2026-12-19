@@ -48,7 +48,10 @@ test('declares a jointly satisfiable Expo SDK 58 native peer contract with Surfa
   }
 
   const surfaceRange = dependencies['@ankhorage/surface'];
+  const contractsRange = dependencies['@ankhorage/contracts'];
   expect(typeof surfaceRange).toBe('string');
+  expect(typeof contractsRange).toBe('string');
+  expect(Bun.semver.satisfies('29.17.0', contractsRange as string)).toBe(true);
 
   const surfacePackageJson = JSON.parse(
     await readFile(
