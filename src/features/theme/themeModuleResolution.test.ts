@@ -44,7 +44,7 @@ test('keeps theme source imports resolvable through package-owned conditional ta
   }
 });
 
-test('routes strict NodeNext theme types through the Node-only declaration facade', () => {
+test('routes portable theme imports through the Node-only compiler facade', () => {
   const packageJson = JSON.parse(readFileSync('package.json', 'utf8')) as {
     readonly exports?: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
   };
@@ -54,12 +54,8 @@ test('routes strict NodeNext theme types through the Node-only declaration facad
     bun: './src/features/theme/node.ts',
     'react-native': './src/features/theme/public.ts',
     browser: './src/features/theme/public.ts',
-    node: {
-      default: './dist/features/theme/node.js',
-      types: './dist/features/theme/node.d.ts',
-    },
-    types: './dist/features/theme/public.d.ts',
-    import: './dist/features/theme/public.js',
-    default: './dist/features/theme/public.js',
+    types: './dist/features/theme/node.d.ts',
+    import: './dist/features/theme/node.js',
+    default: './dist/features/theme/node.js',
   });
 });
