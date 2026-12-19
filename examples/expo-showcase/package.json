@@ -11,7 +11,7 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "@ankhorage/zora": "^33.3.2",
+    "@ankhorage/zora": "^33.3.3",
     "@react-native-picker/picker": "2.13.4",
     "@react-native-vector-icons/fontawesome": "^14.0.2",
     "@react-native-vector-icons/fontawesome5": "^14.0.2",
