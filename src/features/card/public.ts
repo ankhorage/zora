@@ -5,6 +5,7 @@ export type {
   PostAction,
   PostAuthor,
   PostAuthorAvatar,
+  PostCardContentOrder,
   PostCardMedia,
   PostCardProps,
 } from '../../types/post-card';

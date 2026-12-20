@@ -192,6 +192,7 @@ function PostCardInner({
   footer,
   tone = 'default',
   compact = false,
+  contentOrder = 'textFirst',
   onPress,
 }: PostCardProps) {
   const mediaItems = normalizeMedia(media);
@@ -199,6 +200,21 @@ function PostCardInner({
   const isInteractive = Boolean(onPress) && !headerAction;
   const hasBody = text != null || children != null || mediaItems.length > 0;
   const hasEngagement = actions.length > 0 || comments.length > 0;
+  const content =
+    text || children ? (
+      <>
+        {text ? <Text variant="body">{text}</Text> : null}
+        {children ? <View>{children}</View> : null}
+      </>
+    ) : null;
+  const mediaContent =
+    mediaItems.length > 0 ? (
+      <View gap="s">
+        {mediaItems.map((item, index) => (
+          <PostCardMediaItem key={`${index}`} media={item} />
+        ))}
+      </View>
+    ) : null;
 
   return (
     <Card
@@ -218,15 +234,8 @@ function PostCardInner({
 
         {hasBody ? (
           <View gap={gap}>
-            {text ? <Text variant="body">{text}</Text> : null}
-            {children ? <View>{children}</View> : null}
-            {mediaItems.length > 0 ? (
-              <View gap="s">
-                {mediaItems.map((item, index) => (
-                  <PostCardMediaItem key={`${index}`} media={item} />
-                ))}
-              </View>
-            ) : null}
+            {contentOrder === 'mediaFirst' ? mediaContent : content}
+            {contentOrder === 'mediaFirst' ? content : mediaContent}
           </View>
         ) : null}
 

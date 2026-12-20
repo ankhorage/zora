@@ -40,6 +40,8 @@ interface PostCardCustomMedia {
 
 export type PostCardMedia = PostCardCustomMedia | PostCardSourceMedia;
 
+export type PostCardContentOrder = 'mediaFirst' | 'textFirst';
+
 export interface PostAction {
   id: string;
   label: string;
@@ -64,6 +66,7 @@ export interface PostCardProps extends ZoraBaseProps {
   children?: React.ReactNode;
   comments?: readonly PostCommentPreview[];
   compact?: boolean;
+  contentOrder?: PostCardContentOrder;
   footer?: React.ReactNode;
   headerAction?: React.ReactNode;
   media?: PostCardMedia | readonly PostCardMedia[];
