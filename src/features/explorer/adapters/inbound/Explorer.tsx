@@ -8,7 +8,9 @@ import { Image } from '../../../image/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
+import { getExplorerTileMetadata } from '../../application/getExplorerTileMetadata';
 import { resolveExplorerSelection } from '../../application/resolveExplorerSelection';
+import { resolveExplorerThumbnailAspectRatio } from '../../application/resolveExplorerThumbnailAspectRatio';
 import {
   type ExplorerPageRequestSignature,
   shouldDispatchExplorerPageRequest,
@@ -46,6 +48,8 @@ function ExplorerInner({
   emptyText = 'No items',
   disabled = false,
   readOnly = false,
+  showMetadata = false,
+  thumbnailAspectRatio = 1,
   interactionPolicy,
   testID,
 }: ExplorerProps) {
@@ -64,6 +68,7 @@ function ExplorerInner({
   );
   const selected = new Set(effectiveSelectedIds);
   const passive = interactionPolicy === 'passive' || disabled || readOnly;
+  const resolvedThumbnailAspectRatio = resolveExplorerThumbnailAspectRatio(thumbnailAspectRatio);
 
   React.useEffect(() => {
     const request = {
@@ -171,7 +176,7 @@ function ExplorerInner({
             {item.thumbnailUri ? (
               <Image
                 accessibilityLabel={item.name}
-                aspectRatio={1}
+                aspectRatio={resolvedThumbnailAspectRatio}
                 source={item.thumbnailUri}
                 width="100%"
               />
@@ -185,6 +190,7 @@ function ExplorerInner({
           <Text numberOfLines={1} variant="caption">
             {item.name}
           </Text>
+          {showMetadata ? <ExplorerTileMetadata item={item} /> : null}
         </NativePressable>
       </ExplorerKeyboardProxy>
     );
@@ -226,6 +232,19 @@ function ExplorerInner({
       />
       {loadingMore ? <Text>Loading more…</Text> : null}
     </NativeView>
+  );
+}
+
+/*** Renders only media metadata that the provider has explicitly supplied. */
+function ExplorerTileMetadata({ item }: { readonly item: ExplorerItem }) {
+  const metadata = getExplorerTileMetadata(item);
+
+  if (metadata.length === 0) return null;
+
+  return (
+    <Text numberOfLines={2} variant="caption">
+      {metadata.join(' · ')}
+    </Text>
   );
 }
 

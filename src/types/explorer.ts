@@ -10,10 +10,14 @@ export interface ExplorerItem {
   readonly contentType?: string;
   readonly disabled?: boolean;
   readonly durationSeconds?: number;
+  /** Original media height when the provider has supplied it. */
+  readonly height?: number;
   readonly providerId?: string;
   readonly sizeBytes?: number;
   readonly thumbnailUri?: string;
   readonly uri?: string;
+  /** Original media width when the provider has supplied it. */
+  readonly width?: number;
 }
 
 export type ExplorerSelectionMode = 'multi' | 'single';
@@ -65,6 +69,10 @@ export interface ExplorerProps extends ZoraBaseProps {
   readOnly?: boolean;
   selectedIds?: readonly string[];
   selectionMode?: ExplorerSelectionMode;
+  /** Reveals available file metadata below each tile name. */
+  showMetadata?: boolean;
+  /** Width divided by height for tile thumbnails; defaults to the established square presentation. */
+  thumbnailAspectRatio?: number;
   tileSize?: number;
   width?: number;
   zoom?: number;

@@ -25,7 +25,7 @@ describe('Explorer authoring metadata', () => {
     'readOnly',
   ] as const;
 
-  test('keeps MediaExplorer and FileExplorer serializable props in parity', () => {
+  test('keeps shared MediaExplorer and FileExplorer serializable props in parity', () => {
     for (const meta of [mediaExplorerMeta, fileExplorerMeta]) {
       expect(meta.directManifestNode).toBe(true);
       for (const prop of authorableProps) expect(meta.props).toHaveProperty(prop);
@@ -36,6 +36,27 @@ describe('Explorer authoring metadata', () => {
         enum: ['granted', 'limited', 'denied', 'unavailable'],
       });
     }
+  });
+
+  test('describes MediaExplorer-specific tile presentation and supplied metadata', () => {
+    expect(mediaExplorerMeta.props.thumbnailAspectRatio).toMatchObject({
+      type: 'number',
+      category: 'Layout',
+      default: 1,
+    });
+    expect(mediaExplorerMeta.props.showMetadata).toMatchObject({
+      type: 'boolean',
+      category: 'Content',
+      default: false,
+    });
+    const itemFieldNames = mediaExplorerMeta.props.items.itemSchema.map((field) => field.key);
+    expect(itemFieldNames).toContain('width');
+    expect(itemFieldNames).toContain('height');
+    expect(itemFieldNames).toContain('sizeBytes');
+    expect(itemFieldNames).toContain('contentType');
+    expect(itemFieldNames).toContain('durationSeconds');
+    expect(fileExplorerMeta.props).not.toHaveProperty('thumbnailAspectRatio');
+    expect(fileExplorerMeta.props).not.toHaveProperty('showMetadata');
   });
 
   test('normalizes paging and permission actions without exposing provider objects', () => {
