@@ -48,7 +48,7 @@ export const masterDetailMeta = {
       type: 'enum',
       category: 'Layout',
       label: 'Master width percent',
-      enum: [25, 30, 35, 40],
+      enum: [25, 30, 35, 40, 60, 65],
       default: 30,
     },
     masterScroll: {

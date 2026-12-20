@@ -11,7 +11,7 @@ export type MasterDetailActivePane = 'detail' | 'master';
 export type MasterDetailDesktopMode = 'master' | 'split';
 
 /** Limits the master column to readable workspace proportions. */
-export type MasterDetailMasterWidth = 25 | 30 | 35 | 40;
+export type MasterDetailMasterWidth = 25 | 30 | 35 | 40 | 60 | 65;
 
 /**
  * Presentation-only workspace composition. Place it as a direct child of a non-scrolling Screen
