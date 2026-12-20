@@ -4666,7 +4666,7 @@
     "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
     "sourceLocation": {
       "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-      "line": 48,
+      "line": 51,
       "column": 14
     },
     "exportPaths": [
@@ -4688,7 +4688,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 9,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -4740,7 +4740,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 19,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -4760,6 +4760,81 @@
     "structuredRows": []
   },
   {
+    "name": "CalendarEventField",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/calendar.ts",
+    "sourceLocation": {
+      "filePath": "src/types/calendar.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CalendarEventPresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/calendar.ts",
+    "sourceLocation": {
+      "filePath": "src/types/calendar.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "CalendarEventField"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "leadingImage",
+        "kind": "property",
+        "type": "CalendarEventField | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "CalendarEventField | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "thumbnail",
+        "kind": "property",
+        "type": "CalendarEventField | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "CalendarEventField | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "CalendarManifestProps",
     "title": null,
     "description": null,
@@ -4770,7 +4845,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 24,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -4778,7 +4853,9 @@
     ],
     "relatedSymbols": [
       "CalendarDensity",
+      "CalendarEventPresentation",
       "CalendarView",
+      "CalendarVisibleTimeRange",
       "CalendarWeekStart",
       "TemporalEvent"
     ],
@@ -4802,6 +4879,13 @@
         "name": "displayedDate",
         "kind": "property",
         "type": "`${number}-${number}-${number}` | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "eventPresentation",
+        "kind": "property",
+        "type": "CalendarEventPresentation | undefined",
         "required": false,
         "description": null
       },
@@ -4834,6 +4918,13 @@
         "description": null
       },
       {
+        "name": "visibleTimeRange",
+        "kind": "property",
+        "type": "CalendarVisibleTimeRange | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "weekStartsOn",
         "kind": "property",
         "type": "CalendarWeekStart | undefined",
@@ -4854,7 +4945,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 36,
+      "line": 55,
       "column": 1
     },
     "exportPaths": [
@@ -4864,8 +4955,10 @@
       "CalendarDateChangeEvent",
       "CalendarDensity",
       "CalendarEventActivateEvent",
+      "CalendarEventPresentation",
       "CalendarView",
       "CalendarViewChangeEvent",
+      "CalendarVisibleTimeRange",
       "CalendarWeekStart",
       "TemporalEvent",
       "ZoraThemeMode"
@@ -4918,6 +5011,13 @@
         "name": "displayedMonth",
         "kind": "property",
         "type": "Date | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "eventPresentation",
+        "kind": "property",
+        "type": "CalendarEventPresentation | undefined",
         "required": false,
         "description": null
       },
@@ -5048,6 +5148,13 @@
         "description": null
       },
       {
+        "name": "visibleTimeRange",
+        "kind": "property",
+        "type": "CalendarVisibleTimeRange | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "weekStartsOn",
         "kind": "property",
         "type": "CalendarWeekStart | undefined",
@@ -5068,7 +5175,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 5,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -5090,7 +5197,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 14,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -5112,6 +5219,43 @@
     "structuredRows": []
   },
   {
+    "name": "CalendarVisibleTimeRange",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/calendar.ts",
+    "sourceLocation": {
+      "filePath": "src/types/calendar.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "end",
+        "kind": "property",
+        "type": "`${number}:${number}`",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "start",
+        "kind": "property",
+        "type": "`${number}:${number}`",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "CalendarWeekStart",
     "title": null,
     "description": null,
@@ -5122,7 +5266,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 6,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -12584,7 +12728,7 @@
     "modulePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
     "sourceLocation": {
       "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-      "line": 22,
+      "line": 24,
       "column": 14
     },
     "exportPaths": [
@@ -12606,7 +12750,7 @@
     "modulePath": "src/types/explorer.ts",
     "sourceLocation": {
       "filePath": "src/types/explorer.ts",
-      "line": 24,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -12669,6 +12813,13 @@
         "description": null
       },
       {
+        "name": "height",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "id",
         "kind": "property",
         "type": "string",
@@ -12716,6 +12867,13 @@
         "type": "string | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -12753,7 +12911,7 @@
     "modulePath": "src/types/explorer.ts",
     "sourceLocation": {
       "filePath": "src/types/explorer.ts",
-      "line": 33,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -12783,7 +12941,7 @@
     "modulePath": "src/types/explorer.ts",
     "sourceLocation": {
       "filePath": "src/types/explorer.ts",
-      "line": 22,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -12805,7 +12963,7 @@
     "modulePath": "src/types/explorer.ts",
     "sourceLocation": {
       "filePath": "src/types/explorer.ts",
-      "line": 37,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -12984,6 +13142,13 @@
         "description": null
       },
       {
+        "name": "showMetadata",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "testID",
         "kind": "property",
         "type": "string | undefined",
@@ -12994,6 +13159,13 @@
         "name": "themeId",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "thumbnailAspectRatio",
+        "kind": "property",
+        "type": "number | undefined",
         "required": false,
         "description": null
       },
@@ -13032,7 +13204,7 @@
     "modulePath": "src/types/explorer.ts",
     "sourceLocation": {
       "filePath": "src/types/explorer.ts",
-      "line": 28,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -13062,7 +13234,7 @@
     "modulePath": "src/types/explorer.ts",
     "sourceLocation": {
       "filePath": "src/types/explorer.ts",
-      "line": 19,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -20601,6 +20773,235 @@
     "structuredRows": []
   },
   {
+    "name": "LineChart",
+    "title": null,
+    "description": "Renders a serializable numeric or time-series line with optional area fill on the shared GridView geometry.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/chart/adapters/inbound/LineChart.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/chart/adapters/inbound/LineChart.tsx",
+      "line": 21,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "LineChartDatum",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/chart.ts",
+    "sourceLocation": {
+      "filePath": "src/types/chart.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "x",
+        "kind": "property",
+        "type": "string | number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "y",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LineChartManifestProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/chart.ts",
+    "sourceLocation": {
+      "filePath": "src/types/chart.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "LineChartDatum"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "area",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "readonly LineChartDatum[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "height",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "xAxisLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "yAxisLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LineChartProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/chart.ts",
+    "sourceLocation": {
+      "filePath": "src/types/chart.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "LineChartDatum",
+      "ZoraThemeMode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "area",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "readonly LineChartDatum[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "height",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "xAxisLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "yAxisLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "Link",
     "title": null,
     "description": "Renders a semantic browser anchor for internal navigation, external URLs, and downloads.",
@@ -25404,7 +25805,7 @@
     "modulePath": "src/types/post-card.ts",
     "sourceLocation": {
       "filePath": "src/types/post-card.ts",
-      "line": 43,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -25609,6 +26010,28 @@
     "structuredRows": []
   },
   {
+    "name": "PostCardContentOrder",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/post-card.ts",
+    "sourceLocation": {
+      "filePath": "src/types/post-card.ts",
+      "line": 43,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "PostCardMedia",
     "title": null,
     "description": null,
@@ -25641,7 +26064,7 @@
     "modulePath": "src/types/post-card.ts",
     "sourceLocation": {
       "filePath": "src/types/post-card.ts",
-      "line": 61,
+      "line": 63,
       "column": 1
     },
     "exportPaths": [
@@ -25650,6 +26073,7 @@
     "relatedSymbols": [
       "PostAction",
       "PostAuthor",
+      "PostCardContentOrder",
       "PostCardMedia",
       "ZoraThemeMode"
     ],
@@ -25687,6 +26111,13 @@
         "name": "compact",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "contentOrder",
+        "kind": "property",
+        "type": "PostCardContentOrder | undefined",
         "required": false,
         "description": null
       },
@@ -28840,7 +29271,7 @@
       {
         "name": "slotMinutes",
         "kind": "property",
-        "type": "30 | 5 | 10 | 15 | 60 | undefined",
+        "type": "30 | 60 | 5 | 10 | 15 | undefined",
         "required": false,
         "description": null
       },
@@ -29048,7 +29479,7 @@
       {
         "name": "slotMinutes",
         "kind": "property",
-        "type": "30 | 5 | 10 | 15 | 60 | undefined",
+        "type": "30 | 60 | 5 | 10 | 15 | undefined",
         "required": false,
         "description": null
       },
@@ -42610,7 +43041,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 146,
+      "line": 147,
       "column": 14
     },
     "exportPaths": [
@@ -42632,7 +43063,7 @@
     "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-      "line": 284,
+      "line": 286,
       "column": 14
     },
     "exportPaths": [

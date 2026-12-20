@@ -1165,7 +1165,7 @@ Surface's accessible-name contract: empty children require an explicit `accessib
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:48:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:51:14`
 
 Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
@@ -1173,7 +1173,7 @@ Renders controlled year, month, week, day, and agenda Calendar views through Gri
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:9:1`
+Source: `src/types/calendar.ts:26:1`
 
 ### Members
 
@@ -1191,7 +1191,7 @@ Source: `src/types/calendar.ts:4:1`
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:19:1`
+Source: `src/types/calendar.ts:36:1`
 
 ### Members
 
@@ -1199,11 +1199,32 @@ Source: `src/types/calendar.ts:19:1`
 | --- | --- | --- | --- | --- |
 | eventId | property | `string` | yes |  |
 
+## CalendarEventField
+
+Kind: `unknown`
+Module: `src/types/calendar.ts`
+Source: `src/types/calendar.ts:6:1`
+
+## CalendarEventPresentation
+
+Kind: `type`
+Module: `src/types/calendar.ts`
+Source: `src/types/calendar.ts:9:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| leadingImage | property | `CalendarEventField \| undefined` | no |  |
+| status | property | `CalendarEventField \| undefined` | no |  |
+| thumbnail | property | `CalendarEventField \| undefined` | no |  |
+| title | property | `CalendarEventField \| undefined` | no |  |
+
 ## CalendarManifestProps
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:24:1`
+Source: `src/types/calendar.ts:41:1`
 
 ### Members
 
@@ -1212,17 +1233,19 @@ Source: `src/types/calendar.ts:24:1`
 | defaultDisplayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | density | property | `CalendarDensity \| undefined` | no |  |
 | displayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
+| eventPresentation | property | `CalendarEventPresentation \| undefined` | no |  |
 | events | property | `readonly TemporalEvent[] \| undefined` | no |  |
 | locale | property | `string \| undefined` | no |  |
 | timeZone | property | `string \| undefined` | no |  |
 | view | property | `CalendarView \| undefined` | no |  |
+| visibleTimeRange | property | `CalendarVisibleTimeRange \| undefined` | no |  |
 | weekStartsOn | property | `CalendarWeekStart \| undefined` | no |  |
 
 ## CalendarProps
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:36:1`
+Source: `src/types/calendar.ts:55:1`
 
 ### Members
 
@@ -1235,6 +1258,7 @@ Source: `src/types/calendar.ts:36:1`
 | disabledDates | property | `readonly Date[] \| undefined` | no |  |
 | displayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | displayedMonth | property | `Date \| undefined` | no |  |
+| eventPresentation | property | `CalendarEventPresentation \| undefined` | no |  |
 | events | property | `readonly TemporalEvent[] \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
@@ -1253,19 +1277,20 @@ Source: `src/types/calendar.ts:36:1`
 | themeId | property | `string \| undefined` | no |  |
 | timeZone | property | `string \| undefined` | no |  |
 | view | property | `CalendarView \| undefined` | no |  |
+| visibleTimeRange | property | `CalendarVisibleTimeRange \| undefined` | no |  |
 | weekStartsOn | property | `CalendarWeekStart \| undefined` | no |  |
 
 ## CalendarView
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:5:1`
+Source: `src/types/calendar.ts:22:1`
 
 ## CalendarViewChangeEvent
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:14:1`
+Source: `src/types/calendar.ts:31:1`
 
 ### Members
 
@@ -1273,11 +1298,24 @@ Source: `src/types/calendar.ts:14:1`
 | --- | --- | --- | --- | --- |
 | view | property | `CalendarView` | yes |  |
 
+## CalendarVisibleTimeRange
+
+Kind: `type`
+Module: `src/types/calendar.ts`
+Source: `src/types/calendar.ts:17:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| end | property | ``${number}:${number}`` | yes |  |
+| start | property | ``${number}:${number}`` | yes |  |
+
 ## CalendarWeekStart
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:6:1`
+Source: `src/types/calendar.ts:23:1`
 
 ## CallToActionButton
 
@@ -3233,7 +3271,7 @@ Expands one temporal series within an explicit bounded range without involving a
 
 Kind: `value`
 Module: `src/features/explorer/adapters/inbound/Explorer.tsx`
-Source: `src/features/explorer/adapters/inbound/Explorer.tsx:22:14`
+Source: `src/features/explorer/adapters/inbound/Explorer.tsx:24:14`
 
 Single canonical Explorer implementation for media and file catalogue presentation.
 
@@ -3241,7 +3279,7 @@ Single canonical Explorer implementation for media and file catalogue presentati
 
 Kind: `type`
 Module: `src/types/explorer.ts`
-Source: `src/types/explorer.ts:24:1`
+Source: `src/types/explorer.ts:28:1`
 
 ### Members
 
@@ -3262,6 +3300,7 @@ Source: `src/types/explorer.ts:6:1`
 | contentType | property | `string \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | durationSeconds | property | `number \| undefined` | no |  |
+| height | property | `number \| undefined` | no |  |
 | id | property | `string` | yes |  |
 | kind | property | `ExplorerItemKind` | yes |  |
 | name | property | `string` | yes |  |
@@ -3269,6 +3308,7 @@ Source: `src/types/explorer.ts:6:1`
 | sizeBytes | property | `number \| undefined` | no |  |
 | thumbnailUri | property | `string \| undefined` | no |  |
 | uri | property | `string \| undefined` | no |  |
+| width | property | `number \| undefined` | no |  |
 
 ## ExplorerItemKind
 
@@ -3280,7 +3320,7 @@ Source: `src/types/explorer.ts:4:1`
 
 Kind: `type`
 Module: `src/types/explorer.ts`
-Source: `src/types/explorer.ts:33:1`
+Source: `src/types/explorer.ts:37:1`
 
 ### Members
 
@@ -3292,13 +3332,13 @@ Source: `src/types/explorer.ts:33:1`
 
 Kind: `unknown`
 Module: `src/types/explorer.ts`
-Source: `src/types/explorer.ts:22:1`
+Source: `src/types/explorer.ts:26:1`
 
 ## ExplorerProps
 
 Kind: `type`
 Module: `src/types/explorer.ts`
-Source: `src/types/explorer.ts:37:1`
+Source: `src/types/explorer.ts:41:1`
 
 ### Members
 
@@ -3327,8 +3367,10 @@ Source: `src/types/explorer.ts:37:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | selectedIds | property | `readonly string[] \| undefined` | no |  |
 | selectionMode | property | `ExplorerSelectionMode \| undefined` | no |  |
+| showMetadata | property | `boolean \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+| thumbnailAspectRatio | property | `number \| undefined` | no |  |
 | tileSize | property | `number \| undefined` | no |  |
 | width | property | `number \| undefined` | no |  |
 | zoom | property | `number \| undefined` | no |  |
@@ -3337,7 +3379,7 @@ Source: `src/types/explorer.ts:37:1`
 
 Kind: `type`
 Module: `src/types/explorer.ts`
-Source: `src/types/explorer.ts:28:1`
+Source: `src/types/explorer.ts:32:1`
 
 ### Members
 
@@ -3349,7 +3391,7 @@ Source: `src/types/explorer.ts:28:1`
 
 Kind: `unknown`
 Module: `src/types/explorer.ts`
-Source: `src/types/explorer.ts:19:1`
+Source: `src/types/explorer.ts:23:1`
 
 ## Field
 
@@ -5152,6 +5194,66 @@ Source: `src/types/level-meter.ts:19:1`
 | themeId | property | `string \| undefined` | no |  |
 | width | property | `number \| undefined` | no |  |
 
+## LineChart
+
+Kind: `value`
+Module: `src/features/chart/adapters/inbound/LineChart.tsx`
+Source: `src/features/chart/adapters/inbound/LineChart.tsx:21:14`
+
+Renders a serializable numeric or time-series line with optional area fill on the shared GridView geometry.
+
+## LineChartDatum
+
+Kind: `type`
+Module: `src/types/chart.ts`
+Source: `src/types/chart.ts:4:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| x | property | `string \| number` | yes |  |
+| y | property | `number` | yes |  |
+
+## LineChartManifestProps
+
+Kind: `type`
+Module: `src/types/chart.ts`
+Source: `src/types/chart.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| area | property | `boolean \| undefined` | no |  |
+| data | property | `readonly LineChartDatum[]` | yes |  |
+| height | property | `number \| undefined` | no |  |
+| width | property | `number \| undefined` | no |  |
+| xAxisLabel | property | `string \| undefined` | no |  |
+| yAxisLabel | property | `string \| undefined` | no |  |
+
+## LineChartProps
+
+Kind: `type`
+Module: `src/types/chart.ts`
+Source: `src/types/chart.ts:20:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| area | property | `boolean \| undefined` | no |  |
+| data | property | `readonly LineChartDatum[]` | yes |  |
+| height | property | `number \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| width | property | `number \| undefined` | no |  |
+| xAxisLabel | property | `string \| undefined` | no |  |
+| yAxisLabel | property | `string \| undefined` | no |  |
+
 ## Link
 
 Kind: `value`
@@ -6371,7 +6473,7 @@ A custom anchor owns its own label; the default trigger button requires a `trigg
 
 Kind: `type`
 Module: `src/types/post-card.ts`
-Source: `src/types/post-card.ts:43:1`
+Source: `src/types/post-card.ts:45:1`
 
 ### Members
 
@@ -6425,6 +6527,12 @@ Source: `src/features/card/adapters/inbound/PostCard.tsx:23:14`
 
 Social-style post card pattern with author, content, media, and actions.
 
+## PostCardContentOrder
+
+Kind: `unknown`
+Module: `src/types/post-card.ts`
+Source: `src/types/post-card.ts:43:1`
+
 ## PostCardMedia
 
 Kind: `unknown`
@@ -6435,7 +6543,7 @@ Source: `src/types/post-card.ts:41:1`
 
 Kind: `type`
 Module: `src/types/post-card.ts`
-Source: `src/types/post-card.ts:61:1`
+Source: `src/types/post-card.ts:63:1`
 
 ### Members
 
@@ -6446,6 +6554,7 @@ Source: `src/types/post-card.ts:61:1`
 | children | property | `React.ReactNode` | no |  |
 | comments | property | `readonly PostCommentPreview[] \| undefined` | no |  |
 | compact | property | `boolean \| undefined` | no |  |
+| contentOrder | property | `PostCardContentOrder \| undefined` | no |  |
 | footer | property | `React.ReactNode` | no |  |
 | headerAction | property | `React.ReactNode` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
@@ -7222,7 +7331,7 @@ Source: `src/types/scheduler.ts:54:1`
 | events | property | `readonly TemporalEvent[] \| undefined` | no |  |
 | readOnly | property | `boolean \| undefined` | no |  |
 | resources | property | `readonly SchedulerResource[] \| undefined` | no |  |
-| slotMinutes | property | `30 \| 5 \| 10 \| 15 \| 60 \| undefined` | no |  |
+| slotMinutes | property | `30 \| 60 \| 5 \| 10 \| 15 \| undefined` | no |  |
 | timeZone | property | `string \| undefined` | no |  |
 | view | property | `SchedulerView \| undefined` | no |  |
 | visibleEndMinute | property | `number \| undefined` | no |  |
@@ -7258,7 +7367,7 @@ Source: `src/types/scheduler.ts:71:1`
 | readOnly | property | `boolean \| undefined` | no |  |
 | resources | property | `readonly SchedulerResource[] \| undefined` | no |  |
 | selectedEventId | property | `string \| undefined` | no |  |
-| slotMinutes | property | `30 \| 5 \| 10 \| 15 \| 60 \| undefined` | no |  |
+| slotMinutes | property | `30 \| 60 \| 5 \| 10 \| 15 \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | timeZone | property | `string \| undefined` | no |  |
@@ -10537,13 +10646,13 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:146:14`
+Source: `src/features/registry/componentMeta.ts:147:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:284:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:286:14`
 
 The complete ZORA runtime component registry for deliberate whole-library consumption.
 

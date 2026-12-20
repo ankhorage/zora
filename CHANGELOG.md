@@ -1,5 +1,19 @@
 # Changelog
 
+## 33.5.0
+
+### Minor Changes
+
+- b4874e8: Add a GridView-based LineChart with serializable data and optional area fill.
+- d6ac686: Add 60/40 and 65/35 MasterDetail proportions for master-dominant desktop layouts.
+- cc5e6d7: Add declarative Calendar event presentation and configurable day/week visible time ranges.
+- c1c4482: Add declarative PostCard media slots and configurable content order.
+- 7c117db: Add configurable MediaExplorer thumbnail ratios and optional provider-supplied tile metadata.
+
+### Patch Changes
+
+- 2e39a6e: Update dependencies: `@ankhorage/navigator`.
+
 ## 33.4.1
 
 ### Patch Changes
