@@ -42,6 +42,7 @@ import { DatePicker } from '../date-picker/public';
 import { DescriptionList } from '../description-list/public';
 import { EmptyState } from '../empty-state/public';
 import { Explorer, FileExplorer, MediaExplorer } from '../explorer/public';
+import { FontGlyph } from '../font-glyph/public';
 import { Checkbox, CheckboxGroup } from '../form/checkbox/public';
 import { Field, Form, FormActions, FormError } from '../form/public';
 import { RadioButton, RadioGroup } from '../form/radio/public';
@@ -169,6 +170,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   AbsoluteView,
   Gantt,
   Planner,
+  FontGlyph,
   Heading,
   Icon,
   IconButton,

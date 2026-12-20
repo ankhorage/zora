@@ -42,6 +42,7 @@ import { datePickerMeta } from '../date-picker/datePickerMeta';
 import { descriptionListMeta } from '../description-list/meta';
 import { emptyStateMeta } from '../empty-state/emptyStateMeta';
 import { explorerMeta, fileExplorerMeta, mediaExplorerMeta } from '../explorer/meta';
+import { fontGlyphMeta } from '../font-glyph/fontGlyphMeta';
 import { checkboxGroupMeta, checkboxMeta } from '../form/checkbox/checkboxMeta';
 import { fieldMeta } from '../form/field/meta';
 import { formActionsMeta } from '../form/formActionsMeta';
@@ -186,6 +187,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   GameInputZone: gameInputZoneMeta,
   GameMeasurementProbe: gameMeasurementProbeMeta,
   AbsoluteView: absoluteViewMeta,
+  FontGlyph: fontGlyphMeta,
   Heading: headingMeta,
   Icon: iconMeta,
   IconButton: iconButtonMeta,

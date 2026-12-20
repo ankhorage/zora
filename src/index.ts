@@ -54,6 +54,7 @@ export * from './features/date-picker/public';
 export * from './features/description-list/public';
 export * from './features/empty-state/public';
 export * from './features/explorer/public';
+export * from './features/font-glyph/public';
 export * from './features/form/checkbox/public';
 export * from './features/form/public';
 export * from './features/form/radio/public';

@@ -1,5 +1,5 @@
 ---
-'@ankhorage/zora': patch
+'@ankhorage/zora': minor
 ---
 
-Update the published Contracts dependency to include verified source-linked font glyph contracts.
+Add FontGlyph for rendering explicitly selected verified source-linked font glyph observations.

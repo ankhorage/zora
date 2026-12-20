@@ -401,6 +401,13 @@
       "import": "./dist/features/hero/public.js",
       "default": "./dist/features/hero/public.js"
     },
+    "./font-glyph": {
+      "react-native": "./src/features/font-glyph/public.ts",
+      "browser": "./src/features/font-glyph/public.ts",
+      "types": "./dist/features/font-glyph/public.d.ts",
+      "import": "./dist/features/font-glyph/public.js",
+      "default": "./dist/features/font-glyph/public.js"
+    },
     "./icon": {
       "react-native": "./src/features/icon/public.ts",
       "browser": "./src/features/icon/public.ts",
