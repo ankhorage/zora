@@ -181,6 +181,82 @@ test('renders responsive day columns, a time axis, and activatable event cards i
   });
 });
 
+test('renders mapped event media and status only inside the configured visible time range', async () => {
+  const { Calendar, ZoraProvider } = await loadCalendar();
+
+  await withBrowserAsync(async (host) => {
+    const root = createRoot(host);
+    try {
+      await interactAsync(() =>
+        root.render(
+          <ZoraProvider mode="light">
+            <Calendar
+              defaultDisplayedDate="2026-12-04"
+              defaultView="day"
+              eventPresentation={{
+                leadingImage: 'metadata.media.leading',
+                status: 'metadata.workflow.status',
+                thumbnail: 'metadata.media.thumbnail',
+                title: 'metadata.workflow.title',
+              }}
+              events={[
+                {
+                  id: 'inside',
+                  metadata: {
+                    media: {
+                      leading: 'https://example.test/leading.png',
+                      thumbnail: 'https://example.test/thumbnail.png',
+                    },
+                    workflow: { status: 'Draft', title: 'Review brief' },
+                  },
+                  range: {
+                    allDay: false,
+                    end: '2026-12-04T09:00:00Z',
+                    start: '2026-12-04T08:00:00Z',
+                    timeZone: 'Europe/Zurich',
+                  },
+                  title: 'Provider title',
+                },
+                {
+                  id: 'outside',
+                  range: {
+                    allDay: false,
+                    end: '2026-12-04T07:00:00Z',
+                    start: '2026-12-04T06:00:00Z',
+                    timeZone: 'Europe/Zurich',
+                  },
+                  title: 'Outside range',
+                },
+              ]}
+              testID="rich-day-calendar"
+              timeZone="Europe/Zurich"
+              visibleTimeRange={{ end: '18:00', start: '08:00' }}
+            />
+          </ZoraProvider>,
+        ),
+      );
+
+      expect(host.textContent).toContain('Review brief');
+      expect(host.textContent).toContain('Draft');
+      expect(host.textContent).not.toContain('Provider title');
+      expect(host.textContent).not.toContain('Outside range');
+      expect(
+        host.querySelector('[data-testid="rich-day-calendar-day-leading-image-2026-12-04:inside"]'),
+      ).not.toBeNull();
+      expect(
+        host.querySelector('[data-testid="rich-day-calendar-day-thumbnail-2026-12-04:inside"]'),
+      ).not.toBeNull();
+      expect(
+        host.querySelector(
+          '[data-testid="rich-day-calendar-day-grid-interval-2026-12-04:outside"]',
+        ),
+      ).toBeNull();
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
 test('navigates years and drills from a year month into its selected day', async () => {
   const { Calendar, ZoraProvider } = await loadCalendar();
 
