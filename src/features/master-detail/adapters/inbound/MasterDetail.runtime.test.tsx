@@ -1,5 +1,4 @@
 import { expect, mock, test } from 'bun:test';
-
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -168,6 +167,29 @@ test('renders both serializable MasterDetail children through RuntimeRenderer in
   expect(markup).toContain('data-view="screen"');
   expect(markup).toContain('data-min-width="0"');
 });
+
+for (const [masterWidth, detailWidth] of [
+  [60, 40],
+  [65, 35],
+] as const) {
+  test(`renders both serializable MasterDetail children in a bounded ${masterWidth}/${detailWidth} Screen`, () => {
+    runtimeEnvironment.breakpoint = 'md';
+    const markup = renderWorkspace({
+      ...workspaceNode,
+      children: [
+        {
+          ...workspaceNode.children[0],
+          props: { ...workspaceNode.children[0].props, masterWidth },
+        },
+      ],
+    });
+
+    expect(markup).toContain('Master content');
+    expect(markup).toContain('Detail content');
+    expect(markup).toContain(`data-flex="${masterWidth}"`);
+    expect(markup).toContain(`data-flex="${detailWidth}"`);
+  });
+}
 
 test('projects the same Runtime children through host-owned compact pane state', () => {
   runtimeEnvironment.breakpoint = 'base';
