@@ -184,6 +184,13 @@
       "import": "./dist/features/calendar/public.js",
       "default": "./dist/features/calendar/public.js"
     },
+    "./chart": {
+      "react-native": "./src/features/chart/public.ts",
+      "browser": "./src/features/chart/public.ts",
+      "types": "./dist/features/chart/public.d.ts",
+      "import": "./dist/features/chart/public.js",
+      "default": "./dist/features/chart/public.js"
+    },
     "./scheduler": {
       "react-native": "./src/features/scheduler/public.ts",
       "browser": "./src/features/scheduler/public.ts",
@@ -4298,7 +4305,7 @@
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/maps": "^0.3.0",
-    "@ankhorage/navigator": "3.10.20",
+    "@ankhorage/navigator": "3.10.21",
     "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^6.5.0",
     "@ankhorage/structure": "^0.3.0",

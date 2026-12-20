@@ -324,6 +324,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'PokerTrainingTable',
       'Timeline',
       'DescriptionList',
+      'LineChart',
       'Link',
       'Video',
     ]);
@@ -603,7 +604,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
     expect(masterDetail.directManifestNode).toBe(true);
     expect(masterDetail.allowedChildren).toEqual(CONTAINER_ALLOWED_CHILDREN);
     expect(masterDetail.props.activePane?.enum).toEqual(['master', 'detail']);
-    expect(masterDetail.props.masterWidth?.enum).toEqual([25, 30, 35, 40]);
+    expect(masterDetail.props.masterWidth?.enum).toEqual([25, 30, 35, 40, 60, 65]);
     expect(masterDetail.props.masterScroll).toMatchObject({ type: 'boolean', default: true });
     expect(masterDetail.props.detailScroll).toMatchObject({ type: 'boolean', default: true });
     expect(masterDetail.slots).toBeUndefined();

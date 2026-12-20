@@ -2,6 +2,23 @@ import type { ZoraBaseProps } from './base';
 import type { TemporalDate, TemporalEvent, TemporalTimeZone } from './temporal';
 
 export type CalendarDensity = 'compact' | 'regular';
+/** A serializable event field available to Calendar's declarative event presentation. */
+export type CalendarEventField = 'status' | 'title' | `metadata.${string}`;
+
+/** Maps provider-neutral TemporalEvent fields into optional Calendar event content. */
+export interface CalendarEventPresentation {
+  readonly leadingImage?: CalendarEventField;
+  readonly status?: CalendarEventField;
+  readonly thumbnail?: CalendarEventField;
+  readonly title?: CalendarEventField;
+}
+
+/** The inclusive start and exclusive end wall-clock bounds visible in day and week views. */
+export interface CalendarVisibleTimeRange {
+  readonly end: `${number}:${number}`;
+  readonly start: `${number}:${number}`;
+}
+
 export type CalendarView = 'agenda' | 'day' | 'month' | 'week' | 'year';
 export type CalendarWeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -25,10 +42,12 @@ export interface CalendarManifestProps {
   readonly defaultDisplayedDate?: TemporalDate;
   readonly density?: CalendarDensity;
   readonly displayedDate?: TemporalDate;
+  readonly eventPresentation?: CalendarEventPresentation;
   readonly events?: readonly TemporalEvent[];
   readonly locale?: string;
   readonly timeZone?: TemporalTimeZone;
   readonly view?: CalendarView;
+  readonly visibleTimeRange?: CalendarVisibleTimeRange;
   readonly weekStartsOn?: CalendarWeekStart;
 }
 

@@ -28,8 +28,11 @@ import { createCalendarAgenda } from '../../application/createCalendarAgenda';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
 import { resolveCalendarDurationMilliseconds } from '../../application/resolveCalendarDurationMilliseconds';
+import { resolveCalendarVisibleTimeRange } from '../../application/resolveCalendarVisibleTimeRange';
 
 import { CalendarAgenda } from './CalendarAgenda';
+import { CalendarEventCard } from './CalendarEventCard';
+import { CalendarTimeGridGeometry } from './CalendarTimeGridGeometry';
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 6;
@@ -56,6 +59,7 @@ function CalendarInner(props: CalendarProps) {
     density = 'regular',
     displayedDate: controlledDisplayedDate,
     displayedMonth: controlledDisplayedMonth,
+    eventPresentation,
     events = [],
     locale,
     onDateChange,
@@ -174,6 +178,7 @@ function CalendarInner(props: CalendarProps) {
           activateEvent={(id) => onEventActivate?.({ eventId: id })}
           cellSize={density === 'compact' ? 42 : 48}
           displayedDate={displayedDate}
+          eventPresentation={eventPresentation}
           events={events}
           timeZone={timeZone}
           weekStartsOn={weekStartsOn}
@@ -195,12 +200,14 @@ function CalendarInner(props: CalendarProps) {
         <CalendarTimeView
           activateEvent={(id) => onEventActivate?.({ eventId: id })}
           displayedDate={displayedDate}
+          eventPresentation={eventPresentation}
           events={events}
           interactionPolicy={props.interactionPolicy}
           locale={locale}
           testID={props.testID}
           timeZone={timeZone}
           view={view}
+          visibleTimeRange={props.visibleTimeRange}
           weekStartsOn={weekStartsOn}
         />
       )}
@@ -401,21 +408,25 @@ function CalendarMonth({
 function CalendarTimeView({
   activateEvent,
   displayedDate,
+  eventPresentation,
   events,
   interactionPolicy,
   locale,
   testID,
   timeZone,
   view,
+  visibleTimeRange,
   weekStartsOn,
 }: {
   readonly displayedDate: Date;
+  readonly eventPresentation: CalendarProps['eventPresentation'];
   readonly events: readonly TemporalEvent[];
   readonly interactionPolicy: CalendarProps['interactionPolicy'];
   readonly locale: string | undefined;
   readonly testID: string | undefined;
   readonly timeZone: TemporalTimeZone | undefined;
-  readonly view: Exclude<CalendarView, 'month'>;
+  readonly view: Exclude<CalendarView, 'agenda' | 'month' | 'year'>;
+  readonly visibleTimeRange: CalendarProps['visibleTimeRange'];
   readonly weekStartsOn: number;
   readonly activateEvent: (eventId: string) => void;
 }) {
@@ -432,9 +443,13 @@ function CalendarTimeView({
     MINIMUM_TIME_GRID_HEIGHT,
     Math.min(MAXIMUM_TIME_GRID_HEIGHT, windowHeight - 180),
   );
+  const resolvedVisibleTimeRange = React.useMemo(
+    () => resolveCalendarVisibleTimeRange(visibleTimeRange),
+    [visibleTimeRange],
+  );
   const intervals = React.useMemo(
-    () => createTimeGridIntervals(events, dates, timeZone),
-    [dates, events, timeZone],
+    () => createTimeGridIntervals(events, dates, timeZone, resolvedVisibleTimeRange),
+    [dates, events, resolvedVisibleTimeRange, timeZone],
   );
   const eventByIntervalId = React.useMemo(
     () =>
@@ -454,7 +469,11 @@ function CalendarTimeView({
     >
       {width > 0 ? (
         <TimeGrid
-          contentHeight={TIME_GRID_HEADER_HEIGHT + MINUTES_PER_DAY}
+          contentHeight={
+            TIME_GRID_HEADER_HEIGHT +
+            resolvedVisibleTimeRange.endMinute -
+            resolvedVisibleTimeRange.startMinute
+          }
           contentWidth={contentWidth}
           height={height}
           interactionPolicy={interactionPolicy}
@@ -465,19 +484,27 @@ function CalendarTimeView({
           ]}
           orientation="vertical"
           overscanPixels={0}
-          renderInterval={(interval) => (
-            <View bg="subtle" borderColor="primary" borderWidth={1} gap="xxs" p="xs" radius="s">
-              <Text numberOfLines={1} variant="caption" weight="semiBold">
-                {eventByIntervalId.get(interval.id)?.title}
-              </Text>
-            </View>
-          )}
+          renderInterval={(interval) => {
+            const event = eventByIntervalId.get(interval.id);
+            return event ? (
+              <CalendarEventCard
+                event={event}
+                intervalId={interval.id}
+                presentation={eventPresentation}
+                testID={testID}
+                view={view}
+              />
+            ) : null;
+          }}
           renderWorldLayer={(layer) => (
             <CalendarTimeGridGeometry
               dates={dates}
               dayWidth={dayWidth}
               layer={layer}
               locale={locale}
+              timeAxisWidth={TIME_AXIS_WIDTH}
+              timeGridHeaderHeight={TIME_GRID_HEADER_HEIGHT}
+              visibleTimeRange={resolvedVisibleTimeRange}
             />
           )}
           testID={withTestId(testID, `${view}-grid`)}
@@ -489,92 +516,6 @@ function CalendarTimeView({
           }}
         />
       ) : null}
-    </NativeView>
-  );
-}
-
-/*** Draws the fixed Calendar time axis, weekday headers, and hourly world geometry. */
-function CalendarTimeGridGeometry({
-  dates,
-  dayWidth,
-  layer,
-  locale,
-}: {
-  readonly dates: readonly Date[];
-  readonly dayWidth: number;
-  readonly layer: {
-    readonly height: number;
-    readonly origin: { readonly x: number; readonly y: number };
-    readonly pixelsPerUnitX: number;
-    readonly pixelsPerUnitY: number;
-    readonly width: number;
-  };
-  readonly locale: string | undefined;
-}) {
-  const hourFormatter = new Intl.DateTimeFormat(locale, { hour: 'numeric' });
-  return (
-    <NativeView pointerEvents="none" style={{ height: layer.height, width: layer.width }}>
-      {dates.map((date, index) => (
-        <React.Fragment key={formatLocalDate(date)}>
-          <NativeView
-            style={{
-              borderLeftWidth: 1,
-              height: layer.height - layer.origin.y,
-              left: layer.origin.x + (TIME_AXIS_WIDTH + index * dayWidth) * layer.pixelsPerUnitX,
-              position: 'absolute',
-              top: layer.origin.y,
-              width: dayWidth * layer.pixelsPerUnitX,
-            }}
-          >
-            <Text align="center" variant="caption" weight="semiBold">
-              {formatDayLabel(date, locale)}
-            </Text>
-          </NativeView>
-          {index === dates.length - 1 ? (
-            <NativeView
-              style={{
-                borderLeftWidth: 1,
-                height: layer.height - layer.origin.y,
-                left:
-                  layer.origin.x +
-                  (TIME_AXIS_WIDTH + (index + 1) * dayWidth) * layer.pixelsPerUnitX,
-                position: 'absolute',
-                top: layer.origin.y,
-              }}
-            />
-          ) : null}
-        </React.Fragment>
-      ))}
-      {Array.from({ length: 25 }, (_, hour) => {
-        const top = layer.origin.y + (TIME_GRID_HEADER_HEIGHT + hour * 60) * layer.pixelsPerUnitY;
-        return (
-          <React.Fragment key={hour}>
-            <NativeView
-              style={{
-                borderTopWidth: 1,
-                left: layer.origin.x + TIME_AXIS_WIDTH * layer.pixelsPerUnitX,
-                position: 'absolute',
-                top,
-                width: layer.width - TIME_AXIS_WIDTH * layer.pixelsPerUnitX,
-              }}
-            />
-            {hour < 24 ? (
-              <Text
-                align="right"
-                style={{
-                  left: layer.origin.x,
-                  position: 'absolute',
-                  top,
-                  width: TIME_AXIS_WIDTH * layer.pixelsPerUnitX - 6,
-                }}
-                variant="caption"
-              >
-                {hourFormatter.format(new Date(2023, 0, 1, hour))}
-              </Text>
-            ) : null}
-          </React.Fragment>
-        );
-      })}
     </NativeView>
   );
 }
@@ -622,6 +563,7 @@ function createTimeGridIntervals(
   events: readonly TemporalEvent[],
   dates: readonly Date[],
   timeZone: TemporalTimeZone | undefined,
+  visibleTimeRange: { readonly endMinute: number; readonly startMinute: number },
 ) {
   return dates.flatMap((date) =>
     events.flatMap((event) => {
@@ -633,12 +575,15 @@ function createTimeGridIntervals(
       const end = getZonedDateTimeParts(resolveTimedEnd(event), zone);
       const startMinute = start.date === dateId ? start.hour * 60 + start.minute : 0;
       const endMinute = end.date === dateId ? end.hour * 60 + end.minute : MINUTES_PER_DAY;
+      const visibleStart = Math.max(startMinute, visibleTimeRange.startMinute);
+      const visibleEnd = Math.min(endMinute, visibleTimeRange.endMinute);
+      if (visibleStart >= visibleEnd) return [];
       return [
         {
-          extent: Math.max(1, endMinute - startMinute),
+          extent: Math.max(1, visibleEnd - visibleStart),
           id: `${dateId}:${event.id}`,
           laneId: dateId,
-          start: TIME_GRID_HEADER_HEIGHT + startMinute,
+          start: TIME_GRID_HEADER_HEIGHT + visibleStart - visibleTimeRange.startMinute,
         },
       ];
     }),
@@ -745,10 +690,6 @@ function formatViewLabel(value: Date, locale: string | undefined, view: Calendar
         ? { month: 'long', year: 'numeric' }
         : { day: 'numeric', month: 'short', year: 'numeric' },
   ).format(value);
-}
-/*** Formats a compact lane label for day and week views. */
-function formatDayLabel(value: Date, locale: string | undefined): string {
-  return new Intl.DateTimeFormat(locale, { day: 'numeric', weekday: 'short' }).format(value);
 }
 /*** Reads the browser viewport only when native layout measurement is not yet available. */
 function getBrowserViewportWidth(): number {
