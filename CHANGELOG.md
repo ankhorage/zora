@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.6.1
+
+### Patch Changes
+
+- b2bab1d: Update dependencies: `@ankhorage/navigator`.
+
 ## 33.6.0
 
 ### Minor Changes
