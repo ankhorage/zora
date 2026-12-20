@@ -301,6 +301,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'TextInput',
       'Text',
       'Heading',
+      'FontGlyph',
       'Icon',
       'Image',
       'Divider',
