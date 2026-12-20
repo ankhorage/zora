@@ -32,6 +32,7 @@ export * from './features/calendar/public';
 export * from './features/card/public';
 export type { CarouselProps, CarouselSlide, CarouselTransition } from './features/carousel/public';
 export { Carousel } from './features/carousel/public';
+export * from './features/chart/public';
 export * from './features/chat/public';
 export * from './features/chess/public';
 export * from './features/chip/public';

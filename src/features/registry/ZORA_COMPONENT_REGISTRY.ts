@@ -32,6 +32,7 @@ import {
 } from '../button/public';
 import { Calendar } from '../calendar/public';
 import { Card, MediaCard, MetricCard, PostCard, ProductCard } from '../card/public';
+import { LineChart } from '../chart/public';
 import { ChatListItem, ChatMessageBubble } from '../chat/public';
 import { Chessboard, ChessOpeningBook } from '../chess/public';
 import { Chip, ChipGroup } from '../chip/public';
@@ -149,6 +150,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   ButtonGroup,
   Card,
   Calendar,
+  LineChart,
   Scheduler,
   Checkbox,
   CheckboxGroup,
