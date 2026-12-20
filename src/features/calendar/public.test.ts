@@ -5,15 +5,22 @@ import type { TemporalCalDavResource, TemporalImipEnvelope, TemporalInvitation }
 
 test('Calendar publishes serializable GridView and TimeGrid manifest presentations', async () => {
   const source = await Bun.file('src/features/calendar/adapters/inbound/Calendar.tsx').text();
+  const eventCardSource = await Bun.file(
+    'src/features/calendar/adapters/inbound/CalendarEventCard.tsx',
+  ).text();
 
   expect(calendarMeta.directManifestNode).toBe(true);
   expect(calendarMeta.description).toContain('GridView');
   expect(calendarMeta.description).toContain('TimeGrid');
   expect(calendarMeta.bindings.props.displayedDate.value.type).toBe('string');
+  expect(calendarMeta.bindings.props.eventPresentation.value.type).toBe('object');
+  expect(calendarMeta.bindings.props.visibleTimeRange.value.type).toBe('object');
   expect(calendarMeta.events.eventActivate.eventType).toBe('calendar.eventActivate');
   expect(source).toContain('<GridView');
   expect(source).toContain('<TimeGrid');
   expect(source).toContain('getZonedDateTimeParts');
+  expect(eventCardSource).toContain('resolveCalendarEventPresentation');
+  expect(source).toContain('resolveCalendarVisibleTimeRange');
   expect(source).toContain('onEventActivate?.({ eventId: id })');
 });
 

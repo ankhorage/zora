@@ -2,10 +2,13 @@ export type {
   CalendarDateChangeEvent,
   CalendarDensity,
   CalendarEventActivateEvent,
+  CalendarEventField,
+  CalendarEventPresentation,
   CalendarManifestProps,
   CalendarProps,
   CalendarView,
   CalendarViewChangeEvent,
+  CalendarVisibleTimeRange,
   CalendarWeekStart,
 } from '../../types/calendar';
 export type {

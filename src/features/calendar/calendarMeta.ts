@@ -36,7 +36,9 @@ export const calendarMeta = {
         acceptsFallback: true,
         acceptsTransforms: true,
       },
+      eventPresentation: { value: { type: 'object' }, acceptsFallback: true },
       view: { value: { type: 'string' }, acceptsFallback: true },
+      visibleTimeRange: { value: { type: 'object' }, acceptsFallback: true },
     },
   },
   props: {
@@ -45,8 +47,14 @@ export const calendarMeta = {
     view: { type: 'enum', category: 'State', enum: ['agenda', 'day', 'week', 'month', 'year'] },
     timeZone: { category: 'State', label: 'Timezone', type: 'string' },
     events: { category: 'Data', label: 'Events', type: 'array' },
+    eventPresentation: {
+      category: 'Content',
+      label: 'Event presentation',
+      type: 'object',
+    },
     locale: { category: 'Content', label: 'Locale', type: 'string' },
     weekStartsOn: { category: 'Layout', label: 'Week starts on', type: 'number' },
     density: { type: 'enum', category: 'Layout', enum: ['regular', 'compact'] },
+    visibleTimeRange: { category: 'Layout', label: 'Visible time range', type: 'object' },
   },
 } as const satisfies ZoraComponentMeta;
