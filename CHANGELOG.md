@@ -1,5 +1,20 @@
 # Changelog
 
+## 33.3.4
+
+### Patch Changes
+
+- d81b5e3: Update dependencies: `@ankhorage/surface`.
+
+## 33.3.3
+
+### Patch Changes
+
+- 5aee0b8: Update dependencies: `@ankhorage/contracts`.
+- 5d2e63f: Update dependencies: `@ankhorage/runtime`.
+- 02794f0: Expose the Node-only theme compiler to portable ESM consumers without loading React Native.
+- b2076a8: Update dependencies: `@ankhorage/contracts`, `@ankhorage/navigator`, `@ankhorage/runtime`, `@ankhorage/surface`.
+
 ## 33.3.2
 
 ### Patch Changes

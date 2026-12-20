@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/zora",
-  "version": "33.3.2",
+  "version": "33.3.4",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "keywords": [
     "ankhorage",
@@ -718,13 +718,9 @@
       "bun": "./src/features/theme/node.ts",
       "react-native": "./src/features/theme/public.ts",
       "browser": "./src/features/theme/public.ts",
-      "node": {
-        "types": "./dist/features/theme/node.d.ts",
-        "default": "./dist/features/theme/node.js"
-      },
-      "types": "./dist/features/theme/public.d.ts",
-      "import": "./dist/features/theme/public.js",
-      "default": "./dist/features/theme/public.js"
+      "types": "./dist/features/theme/node.d.ts",
+      "import": "./dist/features/theme/node.js",
+      "default": "./dist/features/theme/node.js"
     },
     "./authoring": {
       "react-native": "./src/authoring.ts",
@@ -4295,11 +4291,11 @@
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/maps": "^0.3.0",
-    "@ankhorage/navigator": "3.10.16",
+    "@ankhorage/navigator": "3.10.19",
     "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^6.4.10",
+    "@ankhorage/runtime": "^6.5.0",
     "@ankhorage/structure": "^0.3.0",
-    "@ankhorage/surface": "^14.0.11",
+    "@ankhorage/surface": "^14.1.0",
     "@ankhorage/utility": "^1.14.0",
     "@ankhorage/visualizations": "^0.5.0",
     "expo-asset": "~57.0.21 || ~58.0.21",
@@ -4328,7 +4324,7 @@
     "react-native-worklets": "0.10.1 || 0.13.0 || 0.14"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^3.4.5",
+    "@ankhorage/devtools": "^3.4.6",
     "@ankhorage/paradox": "^0.7.8",
     "@react-native-vector-icons/fontawesome": "^14.0.2",
     "@react-native-vector-icons/fontawesome5": "^14.0.2",
