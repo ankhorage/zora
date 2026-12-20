@@ -818,13 +818,13 @@ graph TD
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_button_public_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_card_public_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_data_table_adapters_inbound_DataTableGrid_tsx
+  module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_data_table_application_resolveDataTableLayout_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_data_table_application_resolveDataTableRowHeight_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_data_table_constants_layout_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_data_table_utils_resolveDataTableRowKey_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_empty_state_public_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_form_checkbox_public_ts
-  module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_image_public_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_layout_public_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_popover_menu_public_ts
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> module_src_features_skeleton_public_ts
@@ -836,6 +836,15 @@ graph TD
   module_src_features_data_table_adapters_inbound_DataTableGrid_tsx --> module_src_features_data_table_application_createDataTableRowItems_ts
   module_src_features_data_table_adapters_inbound_DataTableGrid_tsx --> module_src_features_data_table_constants_layout_ts
   module_src_features_data_table_adapters_inbound_DataTableGrid_tsx --> module_src_features_grid_view_public_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx["src/features/data-table/adapters/inbound/renderDataTableCell.tsx"]
+  package__ankhorage_zora -.-> module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_badge_public_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_button_public_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_image_public_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_layout_public_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_theme_colorModel_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_typography_public_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_types_data_table_ts
   module_src_features_data_table_application_createDataTableRowItems_ts["src/features/data-table/application/createDataTableRowItems.ts"]
   package__ankhorage_zora -.-> module_src_features_data_table_application_createDataTableRowItems_ts
   module_src_features_data_table_application_resolveDataTableLayout_ts["src/features/data-table/application/resolveDataTableLayout.ts"]
@@ -3518,9 +3527,12 @@ graph TD
   package__ankhorage_zora -.-> module_src_types_control_ts
   module_src_types_data_table_ts["src/types/data-table.ts"]
   package__ankhorage_zora -.-> module_src_types_data_table_ts
+  module_src_types_data_table_ts --> module_src_types_badge_ts
   module_src_types_data_table_ts --> module_src_types_base_ts
+  module_src_types_data_table_ts --> module_src_types_button_ts
   module_src_types_data_table_ts --> module_src_types_popover_menu_ts
   module_src_types_data_table_ts --> module_src_types_text_ts
+  module_src_types_data_table_ts --> module_src_types_theme_ts
   module_src_types_date_picker_ts["src/types/date-picker.ts"]
   package__ankhorage_zora -.-> module_src_types_date_picker_ts
   module_src_types_date_picker_ts --> module_src_types_base_ts

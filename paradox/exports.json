@@ -10913,7 +10913,7 @@
     "modulePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
     "sourceLocation": {
       "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-      "line": 43,
+      "line": 42,
       "column": 14
     },
     "exportPaths": [
@@ -10922,6 +10922,43 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DataTableActionEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/data-table.ts",
+    "sourceLocation": {
+      "filePath": "src/types/data-table.ts",
+      "line": 92,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "actionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "rowId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -10935,7 +10972,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 48,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
@@ -10988,7 +11025,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 17,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -11010,7 +11047,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 55,
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
@@ -11100,7 +11137,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 9,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -11122,7 +11159,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 10,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -11144,13 +11181,14 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 86,
+      "line": 107,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "DataTableActionEvent",
       "DataTableColumn",
       "DataTableDensity",
       "DataTableRowAction",
@@ -11228,6 +11266,13 @@
         "name": "mode",
         "kind": "property",
         "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onAction",
+        "kind": "property",
+        "type": "((event: DataTableActionEvent) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -11329,7 +11374,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 76,
+      "line": 97,
       "column": 1
     },
     "exportPaths": [
@@ -11403,7 +11448,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 72,
+      "line": 88,
       "column": 1
     },
     "exportPaths": [
@@ -11433,7 +11478,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 14,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -11455,7 +11500,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 68,
+      "line": 84,
       "column": 1
     },
     "exportPaths": [
@@ -11485,7 +11530,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 11,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -11507,7 +11552,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 43,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [

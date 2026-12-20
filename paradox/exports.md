@@ -2839,15 +2839,28 @@ Convert the concise ZORA design seed into canonical persisted theme source.
 
 Kind: `value`
 Module: `src/features/data-table/adapters/inbound/DataTable.tsx`
-Source: `src/features/data-table/adapters/inbound/DataTable.tsx:43:14`
+Source: `src/features/data-table/adapters/inbound/DataTable.tsx:42:14`
 
 Displays structured tabular data with responsive columns and optional controlled row selection.
+
+## DataTableActionEvent
+
+Kind: `type`
+Module: `src/types/data-table.ts`
+Source: `src/types/data-table.ts:92:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| actionId | property | `string` | yes |  |
+| rowId | property | `string` | yes |  |
 
 ## DataTableCellContext
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:48:1`
+Source: `src/types/data-table.ts:64:1`
 
 ### Members
 
@@ -2862,13 +2875,13 @@ Source: `src/types/data-table.ts:48:1`
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:17:1`
+Source: `src/types/data-table.ts:20:1`
 
 ## DataTableColumn
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:55:1`
+Source: `src/types/data-table.ts:71:1`
 
 ### Members
 
@@ -2888,19 +2901,19 @@ Source: `src/types/data-table.ts:55:1`
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:9:1`
+Source: `src/types/data-table.ts:12:1`
 
 ## DataTableDensity
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:10:1`
+Source: `src/types/data-table.ts:13:1`
 
 ## DataTableProps
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:86:1`
+Source: `src/types/data-table.ts:107:1`
 
 ### Members
 
@@ -2916,6 +2929,7 @@ Source: `src/types/data-table.ts:86:1`
 | loading | property | `boolean \| undefined` | no |  |
 | loadingRows | property | `number \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onAction | property | `((event: DataTableActionEvent) => void) \| undefined` | no |  |
 | onRowActivate | property | `((event: DataTableRowActivateEvent) => void) \| undefined` | no |  |
 | onSelectedRowIdsChange | property | `((selectedRowIds: readonly string[]) => void) \| undefined` | no |  |
 | onSelectionChange | property | `((event: DataTableSelectionChangeEvent) => void) \| undefined` | no |  |
@@ -2933,7 +2947,7 @@ Source: `src/types/data-table.ts:86:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:76:1`
+Source: `src/types/data-table.ts:97:1`
 
 ### Members
 
@@ -2951,7 +2965,7 @@ Source: `src/types/data-table.ts:76:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:72:1`
+Source: `src/types/data-table.ts:88:1`
 
 ### Members
 
@@ -2963,13 +2977,13 @@ Source: `src/types/data-table.ts:72:1`
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:14:1`
+Source: `src/types/data-table.ts:17:1`
 
 ## DataTableSelectionChangeEvent
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:68:1`
+Source: `src/types/data-table.ts:84:1`
 
 ### Members
 
@@ -2981,13 +2995,13 @@ Source: `src/types/data-table.ts:68:1`
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:11:1`
+Source: `src/types/data-table.ts:14:1`
 
 ## DataTableSortState
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:43:1`
+Source: `src/types/data-table.ts:59:1`
 
 ### Members
 

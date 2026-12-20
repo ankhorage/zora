@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.6.0
+
+### Minor Changes
+
+- f5bb571: Add serializable DataTable badge and action cell presentations with row-scoped action events.
+
 ## 33.5.0
 
 ### Minor Changes

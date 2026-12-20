@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.5.0",
+      "value": "v33.6.0",
       "color": "cb3837"
     },
     {
@@ -2500,13 +2500,13 @@
         "src/features/button/public.ts",
         "src/features/card/public.ts",
         "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
         "src/features/data-table/application/resolveDataTableLayout.ts",
         "src/features/data-table/application/resolveDataTableRowHeight.ts",
         "src/features/data-table/constants/layout.ts",
         "src/features/data-table/utils/resolveDataTableRowKey.ts",
         "src/features/empty-state/public.ts",
         "src/features/form/checkbox/public.ts",
-        "src/features/image/public.ts",
         "src/features/layout/public.ts",
         "src/features/popover-menu/public.ts",
         "src/features/skeleton/public.ts",
@@ -2528,6 +2528,22 @@
       ],
       "exports": [
         "DataTableGrid"
+      ]
+    },
+    {
+      "path": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/badge/public.ts",
+        "src/features/button/public.ts",
+        "src/features/image/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/theme/colorModel.ts",
+        "src/features/typography/public.ts",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "renderDataTableCell"
       ]
     },
     {
@@ -2596,6 +2612,7 @@
       "dependencies": [],
       "exports": [
         "DataTable",
+        "DataTableActionEvent",
         "DataTableCellContext",
         "DataTableCellSpec",
         "DataTableColumn",
@@ -9599,6 +9616,7 @@
         "createZoraComponentRegistry",
         "createZoraThemeConfig",
         "DataTable",
+        "DataTableActionEvent",
         "DataTableCellContext",
         "DataTableCellSpec",
         "DataTableColumn",
@@ -10606,11 +10624,15 @@
       "path": "src/types/data-table.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/types/badge.ts",
         "src/types/base.ts",
+        "src/types/button.ts",
         "src/types/popover-menu.ts",
-        "src/types/text.ts"
+        "src/types/text.ts",
+        "src/types/theme.ts"
       ],
       "exports": [
+        "DataTableActionEvent",
         "DataTableCellContext",
         "DataTableCellSpec",
         "DataTableColumn",
@@ -22807,7 +22829,7 @@
       "modulePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 43,
+        "line": 42,
         "column": 14
       },
       "exportPaths": [
@@ -22816,6 +22838,43 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DataTableActionEvent",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/data-table.ts",
+      "sourceLocation": {
+        "filePath": "src/types/data-table.ts",
+        "line": 92,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "actionId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "rowId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -22829,7 +22888,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 48,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -22882,7 +22941,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 17,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -22904,7 +22963,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 55,
+        "line": 71,
         "column": 1
       },
       "exportPaths": [
@@ -22994,7 +23053,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 9,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -23016,7 +23075,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 10,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -23038,13 +23097,14 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 86,
+        "line": 107,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "DataTableActionEvent",
         "DataTableColumn",
         "DataTableDensity",
         "DataTableRowAction",
@@ -23122,6 +23182,13 @@
           "name": "mode",
           "kind": "property",
           "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onAction",
+          "kind": "property",
+          "type": "((event: DataTableActionEvent) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -23223,7 +23290,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 76,
+        "line": 97,
         "column": 1
       },
       "exportPaths": [
@@ -23297,7 +23364,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 72,
+        "line": 88,
         "column": 1
       },
       "exportPaths": [
@@ -23327,7 +23394,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 14,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -23349,7 +23416,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 68,
+        "line": 84,
         "column": 1
       },
       "exportPaths": [
@@ -23379,7 +23446,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 11,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -23401,7 +23468,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 43,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -66478,7 +66545,7 @@
       "modulePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 43,
+        "line": 42,
         "column": 14
       },
       "exportPaths": [
@@ -66542,6 +66609,12 @@
         {
           "name": "mode",
           "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onAction",
+          "type": "((event: DataTableActionEvent) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -88535,7 +88608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 45,
+        "line": 44,
         "column": 1
       }
     },
@@ -88546,7 +88619,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 57,
+        "line": 56,
         "column": 1
       }
     },
@@ -88557,7 +88630,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 70,
+        "line": 69,
         "column": 1
       }
     },
@@ -88568,7 +88641,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 81,
+        "line": 80,
         "column": 1
       }
     },
@@ -88579,7 +88652,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 85,
+        "line": 84,
         "column": 1
       }
     },
@@ -88590,7 +88663,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 91,
+        "line": 90,
         "column": 1
       }
     },
@@ -88601,62 +88674,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 99,
+        "line": 98,
         "column": 1
       }
     },
     {
-      "name": "resolveCellField",
+      "name": "isInteractivePortableCell",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 120,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveCellString",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 125,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveExternalWebsiteUrl",
-      "description": "Resolves an untrusted row value to the HTTP(S) URL accepted by the platform navigation boundary.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 130,
-        "column": 1
-      }
-    },
-    {
-      "name": "openExternalUrl",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 140,
-        "column": 1
-      }
-    },
-    {
-      "name": "renderPortableCell",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 148,
+        "line": 108,
         "column": 1
       }
     },
@@ -88667,7 +88696,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 195,
+        "line": 116,
         "column": 1
       }
     },
@@ -88678,7 +88707,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 208,
+        "line": 129,
         "column": 1
       }
     },
@@ -88689,7 +88718,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 219,
+        "line": 143,
         "column": 1
       }
     },
@@ -88700,7 +88729,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 234,
+        "line": 161,
         "column": 1
       }
     },
@@ -88711,7 +88740,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 241,
+        "line": 168,
         "column": 1
       }
     },
@@ -88722,7 +88751,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 252,
+        "line": 179,
         "column": 1
       }
     },
@@ -88733,7 +88762,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 264,
+        "line": 191,
         "column": 1
       }
     },
@@ -88744,7 +88773,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 274,
+        "line": 201,
         "column": 1
       }
     },
@@ -88755,7 +88784,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 290,
+        "line": 217,
         "column": 1
       }
     },
@@ -88766,7 +88795,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 328,
+        "line": 255,
         "column": 1
       }
     },
@@ -88777,7 +88806,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 431,
+        "line": 358,
         "column": 1
       }
     },
@@ -88788,7 +88817,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 466,
+        "line": 393,
         "column": 1
       }
     },
@@ -88799,7 +88828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 529,
+        "line": 457,
         "column": 9
       }
     },
@@ -88810,7 +88839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 627,
+        "line": 555,
         "column": 1
       }
     },
@@ -88821,8 +88850,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 667,
+        "line": 596,
         "column": 9
+      }
+    },
+    {
+      "name": "renderMobileCell",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "line": 607,
+        "column": 11
       }
     },
     {
@@ -88832,7 +88872,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 746,
+        "line": 712,
         "column": 1
       }
     },
@@ -88855,6 +88895,83 @@
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
         "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderDataTableCell",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCellField",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCellString",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCellColor",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderLinkCell",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveExternalWebsiteUrl",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderDefaultCell",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "line": 127,
         "column": 1
       }
     },
@@ -99508,7 +99625,17 @@
       },
       {
         "fromPath": "src/types/data-table.ts",
+        "toPath": "src/types/badge.ts",
+        "sourcePath": "src/types/data-table.ts"
+      },
+      {
+        "fromPath": "src/types/data-table.ts",
         "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/data-table.ts"
+      },
+      {
+        "fromPath": "src/types/data-table.ts",
+        "toPath": "src/types/button.ts",
         "sourcePath": "src/types/data-table.ts"
       },
       {
@@ -99519,6 +99646,11 @@
       {
         "fromPath": "src/types/data-table.ts",
         "toPath": "src/types/text.ts",
+        "sourcePath": "src/types/data-table.ts"
+      },
+      {
+        "fromPath": "src/types/data-table.ts",
+        "toPath": "src/types/theme.ts",
         "sourcePath": "src/types/data-table.ts"
       },
       {
@@ -107548,11 +107680,6 @@
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toPath": "src/features/image/public.ts",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
@@ -107602,6 +107729,11 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
         "fromPath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
         "toPath": "src/features/grid-view/public.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
@@ -107615,6 +107747,41 @@
         "fromPath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
         "toPath": "src/features/data-table/constants/layout.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toPath": "src/features/badge/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toPath": "src/features/image/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toPath": "src/features/theme/colorModel.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
       },
       {
         "fromPath": "src/features/date-picker/adapters/inbound/DatePicker.native.tsx",
@@ -118151,45 +118318,9 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
-        "fromSymbol": "openExternalUrl",
-        "toSymbol": "resolveExternalWebsiteUrl",
-        "callExpression": "resolveExternalWebsiteUrl",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "renderPortableCell",
-        "toSymbol": "resolveCellString",
-        "callExpression": "resolveCellString",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "renderPortableCell",
-        "toSymbol": "resolveCellField",
-        "callExpression": "resolveCellField",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "renderPortableCell",
-        "toSymbol": "renderDefaultCell",
-        "callExpression": "renderDefaultCell",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "renderPortableCell",
-        "toSymbol": "resolveExternalWebsiteUrl",
-        "callExpression": "resolveExternalWebsiteUrl",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "openExternalUrl",
-        "callExpression": "openExternalUrl",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "renderPortableCell",
-        "callExpression": "renderPortableCell",
+        "toSymbol": "isInteractivePortableCell",
+        "callExpression": "isInteractivePortableCell",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -118212,8 +118343,8 @@
       },
       {
         "fromSymbol": "renderCell",
-        "toSymbol": "renderPortableCell",
-        "callExpression": "renderPortableCell",
+        "toSymbol": "renderDataTableCell",
+        "callExpression": "renderDataTableCell",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -118236,8 +118367,8 @@
       },
       {
         "fromSymbol": "renderTableCell",
-        "toSymbol": "renderPortableCell",
-        "callExpression": "renderPortableCell",
+        "toSymbol": "renderDataTableCell",
+        "callExpression": "renderDataTableCell",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -118379,6 +118510,12 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toSymbol": "onRowActivate",
+        "callExpression": "onRowActivate",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
         "fromSymbol": "renderRow",
         "toSymbol": "resolveSelectionColumnStyle",
         "callExpression": "resolveSelectionColumnStyle",
@@ -118394,12 +118531,6 @@
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toSymbol": "resolveNextSelectedRowIds",
         "callExpression": "resolveNextSelectedRowIds",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "onRowActivate",
-        "callExpression": "onRowActivate",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -118421,9 +118552,27 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
+        "fromSymbol": "renderMobileCell",
+        "toSymbol": "isInteractivePortableCell",
+        "callExpression": "isInteractivePortableCell",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "renderRow",
+        "toSymbol": "renderMobileCell",
+        "callExpression": "renderMobileCell",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
         "fromSymbol": "renderRow",
         "toSymbol": "renderCell",
         "callExpression": "renderCell",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toSymbol": "renderMobileCell",
+        "callExpression": "renderMobileCell",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -118497,6 +118646,66 @@
         "toSymbol": "renderRow",
         "callExpression": "renderRow",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "renderDataTableCell",
+        "toSymbol": "resolveCellString",
+        "callExpression": "resolveCellString",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderDataTableCell",
+        "toSymbol": "resolveCellField",
+        "callExpression": "resolveCellField",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toSymbol": "onAction",
+        "callExpression": "onAction",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderDataTableCell",
+        "toSymbol": "resolveCellColor",
+        "callExpression": "resolveCellColor",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderDataTableCell",
+        "toSymbol": "renderDefaultCell",
+        "callExpression": "renderDefaultCell",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderDataTableCell",
+        "toSymbol": "renderLinkCell",
+        "callExpression": "renderLinkCell",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toSymbol": "renderDataTableCell",
+        "callExpression": "renderDataTableCell",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderLinkCell",
+        "toSymbol": "resolveCellString",
+        "callExpression": "resolveCellString",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderLinkCell",
+        "toSymbol": "resolveCellField",
+        "callExpression": "resolveCellField",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderLinkCell",
+        "toSymbol": "resolveExternalWebsiteUrl",
+        "callExpression": "resolveExternalWebsiteUrl",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
       },
       {
         "fromSymbol": "src/features/date-picker/adapters/inbound/DatePicker.native.tsx",
@@ -127060,6 +127269,11 @@
       {
         "fromSymbol": "DataTableColumn",
         "toType": "TRow",
+        "sourcePath": "src/types/data-table.ts"
+      },
+      {
+        "fromSymbol": "DataTableProps",
+        "toType": "DataTableActionEvent",
         "sourcePath": "src/types/data-table.ts"
       },
       {

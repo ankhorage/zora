@@ -179,6 +179,7 @@ graph LR
   module_src_features_content_rail_utils_useContentRailReducedMotion_ts["src/features/content-rail/utils/useContentRailReducedMotion.ts"]
   module_src_features_data_table_adapters_inbound_DataTable_tsx["src/features/data-table/adapters/inbound/DataTable.tsx"]
   module_src_features_data_table_adapters_inbound_DataTableGrid_tsx["src/features/data-table/adapters/inbound/DataTableGrid.tsx"]
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx["src/features/data-table/adapters/inbound/renderDataTableCell.tsx"]
   module_src_features_data_table_application_createDataTableRowItems_ts["src/features/data-table/application/createDataTableRowItems.ts"]
   module_src_features_data_table_application_resolveDataTableLayout_ts["src/features/data-table/application/resolveDataTableLayout.ts"]
   module_src_features_data_table_application_resolveDataTableRowHeight_ts["src/features/data-table/application/resolveDataTableRowHeight.ts"]
@@ -1365,6 +1366,8 @@ graph LR
   export_createZoraThemeConfig -.-> export_ZoraTheme
   export_DataTable["DataTable"]
   module_src_features_data_table_adapters_inbound_DataTable_tsx --> export_DataTable
+  export_DataTableActionEvent["DataTableActionEvent"]
+  module_src_types_data_table_ts --> export_DataTableActionEvent
   export_DataTableCellContext["DataTableCellContext"]
   module_src_types_data_table_ts --> export_DataTableCellContext
   export_DataTableCellContext -.-> export_DataTableColumn
@@ -1381,6 +1384,7 @@ graph LR
   module_src_types_data_table_ts --> export_DataTableDensity
   export_DataTableProps["DataTableProps"]
   module_src_types_data_table_ts --> export_DataTableProps
+  export_DataTableProps -.-> export_DataTableActionEvent
   export_DataTableProps -.-> export_DataTableColumn
   export_DataTableProps -.-> export_DataTableDensity
   export_DataTableProps -.-> export_DataTableRowAction
