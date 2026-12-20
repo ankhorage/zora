@@ -22,11 +22,11 @@
     "url": "https://github.com/ankhorage/zora/issues"
   },
   "type": "module",
+  "packageManager": "bun@1.4.5",
   "publishConfig": {
     "access": "public"
   },
   "sideEffects": false,
-  "packageManager": "bun@1.4.5",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -4372,6 +4372,7 @@
     "@react-native-vector-icons/fontawesome6": "^14.0.2",
     "@react-native-vector-icons/ionicons": "^14.0.2",
     "@react-native-vector-icons/material-design-icons": "^14.0.2",
+    "@types/bun": "^1.4.5",
     "@types/culori": "^4.0.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
@@ -4389,7 +4390,6 @@
     "react-native-svg": "15.16.2",
     "react-native-web": "~0.21.4",
     "react-native-worklets": "0.13.0",
-    "@types/bun": "^1.4.5",
     "typescript": "~6.0.3"
   }
 }
