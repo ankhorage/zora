@@ -91,11 +91,15 @@ graph LR
   module_src_features_button_utils_themeRecipeMeta_ts["src/features/button/utils/themeRecipeMeta.ts"]
   module_src_features_calendar_adapters_inbound_Calendar_tsx["src/features/calendar/adapters/inbound/Calendar.tsx"]
   module_src_features_calendar_adapters_inbound_CalendarAgenda_tsx["src/features/calendar/adapters/inbound/CalendarAgenda.tsx"]
+  module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx["src/features/calendar/adapters/inbound/CalendarEventCard.tsx"]
+  module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx["src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx"]
   module_src_features_calendar_application_createCalendarAgenda_ts["src/features/calendar/application/createCalendarAgenda.ts"]
   module_src_features_calendar_application_createCalendarMonth_ts["src/features/calendar/application/createCalendarMonth.ts"]
   module_src_features_calendar_application_expandTemporalRecurrence_ts["src/features/calendar/application/expandTemporalRecurrence.ts"]
   module_src_features_calendar_application_isCalendarDateDisabled_ts["src/features/calendar/application/isCalendarDateDisabled.ts"]
   module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts["src/features/calendar/application/resolveCalendarDurationMilliseconds.ts"]
+  module_src_features_calendar_application_resolveCalendarEventPresentation_ts["src/features/calendar/application/resolveCalendarEventPresentation.ts"]
+  module_src_features_calendar_application_resolveCalendarVisibleTimeRange_ts["src/features/calendar/application/resolveCalendarVisibleTimeRange.ts"]
   module_src_features_calendar_calendarMeta_ts["src/features/calendar/calendarMeta.ts"]
   module_src_features_calendar_public_ts["src/features/calendar/public.ts"]
   module_src_features_card_adapters_inbound_Card_tsx["src/features/card/adapters/inbound/Card.tsx"]
@@ -116,6 +120,10 @@ graph LR
   module_src_features_carousel_Carousel_tsx["src/features/carousel/Carousel.tsx"]
   module_src_features_carousel_public_ts["src/features/carousel/public.ts"]
   module_src_features_carousel_useCarouselPlayback_ts["src/features/carousel/useCarouselPlayback.ts"]
+  module_src_features_chart_adapters_inbound_LineChart_tsx["src/features/chart/adapters/inbound/LineChart.tsx"]
+  module_src_features_chart_application_resolveLineChartGeometry_ts["src/features/chart/application/resolveLineChartGeometry.ts"]
+  module_src_features_chart_chartMeta_ts["src/features/chart/chartMeta.ts"]
+  module_src_features_chart_public_ts["src/features/chart/public.ts"]
   module_src_features_chat_adapters_inbound_ChatListItem_tsx["src/features/chat/adapters/inbound/ChatListItem.tsx"]
   module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx["src/features/chat/adapters/inbound/ChatMessageBubble.tsx"]
   module_src_features_chat_chatListItemMeta_ts["src/features/chat/chatListItemMeta.ts"]
@@ -200,7 +208,9 @@ graph LR
   module_src_features_explorer_adapters_inbound_MediaExplorer_tsx["src/features/explorer/adapters/inbound/MediaExplorer.tsx"]
   module_src_features_explorer_adapters_inbound_useExplorerKeyboardFocus_ts["src/features/explorer/adapters/inbound/useExplorerKeyboardFocus.ts"]
   module_src_features_explorer_application_getExplorerNextFocusId_ts["src/features/explorer/application/getExplorerNextFocusId.ts"]
+  module_src_features_explorer_application_getExplorerTileMetadata_ts["src/features/explorer/application/getExplorerTileMetadata.ts"]
   module_src_features_explorer_application_resolveExplorerSelection_ts["src/features/explorer/application/resolveExplorerSelection.ts"]
+  module_src_features_explorer_application_resolveExplorerThumbnailAspectRatio_ts["src/features/explorer/application/resolveExplorerThumbnailAspectRatio.ts"]
   module_src_features_explorer_application_shouldDispatchExplorerPageRequest_ts["src/features/explorer/application/shouldDispatchExplorerPageRequest.ts"]
   module_src_features_explorer_application_shouldRequestExplorerPage_ts["src/features/explorer/application/shouldRequestExplorerPage.ts"]
   module_src_features_explorer_meta_ts["src/features/explorer/meta.ts"]
@@ -744,6 +754,7 @@ graph LR
   module_src_types_calendarAgenda_ts["src/types/calendarAgenda.ts"]
   module_src_types_card_ts["src/types/card.ts"]
   module_src_types_carousel_ts["src/types/carousel.ts"]
+  module_src_types_chart_ts["src/types/chart.ts"]
   module_src_types_chat_ts["src/types/chat.ts"]
   module_src_types_checkbox_ts["src/types/checkbox.ts"]
   module_src_types_chess_ts["src/types/chess.ts"]
@@ -1059,10 +1070,17 @@ graph LR
   module_src_types_calendar_ts --> export_CalendarDensity
   export_CalendarEventActivateEvent["CalendarEventActivateEvent"]
   module_src_types_calendar_ts --> export_CalendarEventActivateEvent
+  export_CalendarEventField["CalendarEventField"]
+  module_src_types_calendar_ts --> export_CalendarEventField
+  export_CalendarEventPresentation["CalendarEventPresentation"]
+  module_src_types_calendar_ts --> export_CalendarEventPresentation
+  export_CalendarEventPresentation -.-> export_CalendarEventField
   export_CalendarManifestProps["CalendarManifestProps"]
   module_src_types_calendar_ts --> export_CalendarManifestProps
   export_CalendarManifestProps -.-> export_CalendarDensity
+  export_CalendarManifestProps -.-> export_CalendarEventPresentation
   export_CalendarManifestProps -.-> export_CalendarView
+  export_CalendarManifestProps -.-> export_CalendarVisibleTimeRange
   export_CalendarManifestProps -.-> export_CalendarWeekStart
   export_CalendarManifestProps -.-> export_TemporalEvent
   export_CalendarProps["CalendarProps"]
@@ -1070,8 +1088,10 @@ graph LR
   export_CalendarProps -.-> export_CalendarDateChangeEvent
   export_CalendarProps -.-> export_CalendarDensity
   export_CalendarProps -.-> export_CalendarEventActivateEvent
+  export_CalendarProps -.-> export_CalendarEventPresentation
   export_CalendarProps -.-> export_CalendarView
   export_CalendarProps -.-> export_CalendarViewChangeEvent
+  export_CalendarProps -.-> export_CalendarVisibleTimeRange
   export_CalendarProps -.-> export_CalendarWeekStart
   export_CalendarProps -.-> export_TemporalEvent
   export_CalendarProps -.-> export_ZoraThemeMode
@@ -1080,6 +1100,8 @@ graph LR
   export_CalendarViewChangeEvent["CalendarViewChangeEvent"]
   module_src_types_calendar_ts --> export_CalendarViewChangeEvent
   export_CalendarViewChangeEvent -.-> export_CalendarView
+  export_CalendarVisibleTimeRange["CalendarVisibleTimeRange"]
+  module_src_types_calendar_ts --> export_CalendarVisibleTimeRange
   export_CalendarWeekStart["CalendarWeekStart"]
   module_src_types_calendar_ts --> export_CalendarWeekStart
   export_CallToActionButton["CallToActionButton"]
@@ -1765,6 +1787,17 @@ graph LR
   export_LevelMeterProps["LevelMeterProps"]
   module_src_types_level_meter_ts --> export_LevelMeterProps
   export_LevelMeterProps -.-> export_ZoraThemeMode
+  export_LineChart["LineChart"]
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> export_LineChart
+  export_LineChartDatum["LineChartDatum"]
+  module_src_types_chart_ts --> export_LineChartDatum
+  export_LineChartManifestProps["LineChartManifestProps"]
+  module_src_types_chart_ts --> export_LineChartManifestProps
+  export_LineChartManifestProps -.-> export_LineChartDatum
+  export_LineChartProps["LineChartProps"]
+  module_src_types_chart_ts --> export_LineChartProps
+  export_LineChartProps -.-> export_LineChartDatum
+  export_LineChartProps -.-> export_ZoraThemeMode
   export_Link["Link"]
   module_src_features_link_adapters_inbound_Link_web_tsx --> export_Link
   export_LinkPressEvent["LinkPressEvent"]
@@ -2040,12 +2073,15 @@ graph LR
   export_PostAuthorAvatar -.-> export_AvatarSize
   export_PostCard["PostCard"]
   module_src_features_card_adapters_inbound_PostCard_tsx --> export_PostCard
+  export_PostCardContentOrder["PostCardContentOrder"]
+  module_src_types_post_card_ts --> export_PostCardContentOrder
   export_PostCardMedia["PostCardMedia"]
   module_src_types_post_card_ts --> export_PostCardMedia
   export_PostCardProps["PostCardProps"]
   module_src_types_post_card_ts --> export_PostCardProps
   export_PostCardProps -.-> export_PostAction
   export_PostCardProps -.-> export_PostAuthor
+  export_PostCardProps -.-> export_PostCardContentOrder
   export_PostCardProps -.-> export_PostCardMedia
   export_PostCardProps -.-> export_ZoraThemeMode
   export_ProductCard["ProductCard"]

@@ -397,10 +397,13 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_calendar_adapters_inbound_Calendar_tsx
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_button_public_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_adapters_inbound_CalendarAgenda_tsx
+  module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx
+  module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_createCalendarAgenda_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_createCalendarMonth_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_isCalendarDateDisabled_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts
+  module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_resolveCalendarVisibleTimeRange_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_grid_view_public_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_layout_public_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -415,6 +418,18 @@ graph TD
   module_src_features_calendar_adapters_inbound_CalendarAgenda_tsx --> module_src_features_typography_public_ts
   module_src_features_calendar_adapters_inbound_CalendarAgenda_tsx --> module_src_types_calendar_ts
   module_src_features_calendar_adapters_inbound_CalendarAgenda_tsx --> module_src_types_calendarAgenda_ts
+  module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx["src/features/calendar/adapters/inbound/CalendarEventCard.tsx"]
+  package__ankhorage_zora -.-> module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx
+  module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_features_badge_public_ts
+  module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_features_calendar_application_resolveCalendarEventPresentation_ts
+  module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_features_image_public_ts
+  module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_features_layout_public_ts
+  module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_features_typography_public_ts
+  module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_types_calendar_ts
+  module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_types_temporal_ts
+  module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx["src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx"]
+  package__ankhorage_zora -.-> module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx
+  module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx --> module_src_features_typography_public_ts
   module_src_features_calendar_application_createCalendarAgenda_ts["src/features/calendar/application/createCalendarAgenda.ts"]
   package__ankhorage_zora -.-> module_src_features_calendar_application_createCalendarAgenda_ts
   module_src_features_calendar_application_createCalendarAgenda_ts --> module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts
@@ -431,6 +446,13 @@ graph TD
   module_src_features_calendar_application_isCalendarDateDisabled_ts --> module_src_types_calendar_ts
   module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts["src/features/calendar/application/resolveCalendarDurationMilliseconds.ts"]
   package__ankhorage_zora -.-> module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts
+  module_src_features_calendar_application_resolveCalendarEventPresentation_ts["src/features/calendar/application/resolveCalendarEventPresentation.ts"]
+  package__ankhorage_zora -.-> module_src_features_calendar_application_resolveCalendarEventPresentation_ts
+  module_src_features_calendar_application_resolveCalendarEventPresentation_ts --> module_src_types_calendar_ts
+  module_src_features_calendar_application_resolveCalendarEventPresentation_ts --> module_src_types_temporal_ts
+  module_src_features_calendar_application_resolveCalendarVisibleTimeRange_ts["src/features/calendar/application/resolveCalendarVisibleTimeRange.ts"]
+  package__ankhorage_zora -.-> module_src_features_calendar_application_resolveCalendarVisibleTimeRange_ts
+  module_src_features_calendar_application_resolveCalendarVisibleTimeRange_ts --> module_src_types_calendar_ts
   module_src_features_calendar_calendarMeta_ts["src/features/calendar/calendarMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_calendar_calendarMeta_ts
   module_src_features_calendar_calendarMeta_ts --> module_src_types_authoring_ts
@@ -503,6 +525,7 @@ graph TD
   module_src_features_card_postCardMeta_ts["src/features/card/postCardMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_card_postCardMeta_ts
   module_src_features_card_postCardMeta_ts --> module_src_constants_authoring_ts
+  module_src_features_card_postCardMeta_ts --> module_src_features_avatar_avatarMeta_ts
   module_src_features_card_postCardMeta_ts --> module_src_types_authoring_ts
   module_src_features_card_productCardMeta_ts["src/features/card/productCardMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_card_productCardMeta_ts
@@ -530,6 +553,25 @@ graph TD
   module_src_features_carousel_useCarouselPlayback_ts["src/features/carousel/useCarouselPlayback.ts"]
   package__ankhorage_zora -.-> module_src_features_carousel_useCarouselPlayback_ts
   module_src_features_carousel_useCarouselPlayback_ts --> module_src_types_carousel_ts
+  module_src_features_chart_adapters_inbound_LineChart_tsx["src/features/chart/adapters/inbound/LineChart.tsx"]
+  package__ankhorage_zora -.-> module_src_features_chart_adapters_inbound_LineChart_tsx
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_features_chart_application_resolveLineChartGeometry_ts
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_features_grid_rulers_public_ts
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_features_grid_view_public_ts
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_features_layout_public_ts
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_features_typography_public_ts
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_types_chart_ts
+  module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_types_grid_view_ts
+  module_src_features_chart_application_resolveLineChartGeometry_ts["src/features/chart/application/resolveLineChartGeometry.ts"]
+  package__ankhorage_zora -.-> module_src_features_chart_application_resolveLineChartGeometry_ts
+  module_src_features_chart_application_resolveLineChartGeometry_ts --> module_src_types_chart_ts
+  module_src_features_chart_chartMeta_ts["src/features/chart/chartMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_chart_chartMeta_ts
+  module_src_features_chart_chartMeta_ts --> module_src_types_authoring_ts
+  module_src_features_chart_public_ts["src/features/chart/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_chart_public_ts
   module_src_features_chat_adapters_inbound_ChatListItem_tsx["src/features/chat/adapters/inbound/ChatListItem.tsx"]
   package__ankhorage_zora -.-> module_src_features_chat_adapters_inbound_ChatListItem_tsx
   module_src_features_chat_adapters_inbound_ChatListItem_tsx --> module_src_features_avatar_public_ts
@@ -881,7 +923,9 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_explorer_adapters_inbound_Explorer_tsx
   module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_explorer_adapters_inbound_ExplorerKeyboardProxy_tsx
   module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_explorer_adapters_inbound_useExplorerKeyboardFocus_ts
+  module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_explorer_application_getExplorerTileMetadata_ts
   module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_explorer_application_resolveExplorerSelection_ts
+  module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_explorer_application_resolveExplorerThumbnailAspectRatio_ts
   module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_explorer_application_shouldDispatchExplorerPageRequest_ts
   module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_explorer_application_shouldRequestExplorerPage_ts
   module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_grid_view_public_ts
@@ -912,9 +956,14 @@ graph TD
   module_src_features_explorer_adapters_inbound_useExplorerKeyboardFocus_ts --> module_src_types_explorer_ts
   module_src_features_explorer_application_getExplorerNextFocusId_ts["src/features/explorer/application/getExplorerNextFocusId.ts"]
   package__ankhorage_zora -.-> module_src_features_explorer_application_getExplorerNextFocusId_ts
+  module_src_features_explorer_application_getExplorerTileMetadata_ts["src/features/explorer/application/getExplorerTileMetadata.ts"]
+  package__ankhorage_zora -.-> module_src_features_explorer_application_getExplorerTileMetadata_ts
+  module_src_features_explorer_application_getExplorerTileMetadata_ts --> module_src_types_explorer_ts
   module_src_features_explorer_application_resolveExplorerSelection_ts["src/features/explorer/application/resolveExplorerSelection.ts"]
   package__ankhorage_zora -.-> module_src_features_explorer_application_resolveExplorerSelection_ts
   module_src_features_explorer_application_resolveExplorerSelection_ts --> module_src_types_explorer_ts
+  module_src_features_explorer_application_resolveExplorerThumbnailAspectRatio_ts["src/features/explorer/application/resolveExplorerThumbnailAspectRatio.ts"]
+  package__ankhorage_zora -.-> module_src_features_explorer_application_resolveExplorerThumbnailAspectRatio_ts
   module_src_features_explorer_application_shouldDispatchExplorerPageRequest_ts["src/features/explorer/application/shouldDispatchExplorerPageRequest.ts"]
   package__ankhorage_zora -.-> module_src_features_explorer_application_shouldDispatchExplorerPageRequest_ts
   module_src_features_explorer_application_shouldRequestExplorerPage_ts["src/features/explorer/application/shouldRequestExplorerPage.ts"]
@@ -2151,6 +2200,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_card_metricCardMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_card_postCardMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_card_productCardMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_chart_chartMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chat_chatListItemMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chat_chatMessageBubbleMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chess_meta_ts
@@ -2295,6 +2345,7 @@ graph TD
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_button_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_calendar_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_card_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_chart_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_chat_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_chess_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_chip_public_ts
@@ -3429,6 +3480,9 @@ graph TD
   module_src_types_card_ts --> module_src_types_base_ts
   module_src_types_carousel_ts["src/types/carousel.ts"]
   package__ankhorage_zora -.-> module_src_types_carousel_ts
+  module_src_types_chart_ts["src/types/chart.ts"]
+  package__ankhorage_zora -.-> module_src_types_chart_ts
+  module_src_types_chart_ts --> module_src_types_base_ts
   module_src_types_chat_ts["src/types/chat.ts"]
   package__ankhorage_zora -.-> module_src_types_chat_ts
   module_src_types_chat_ts --> module_src_types_avatar_ts

@@ -1240,7 +1240,7 @@ Export paths: `src/index.ts`
 
 ## Calendar
 
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:48:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:51:14`
 
 Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
@@ -1255,6 +1255,7 @@ Export paths: `src/index.ts`
 | disabledDates | `readonly Date[] \| undefined` | no | — |  |
 | displayedDate | ``${number}-${number}-${number}` \| undefined` | no | — |  |
 | displayedMonth | `Date \| undefined` | no | — |  |
+| eventPresentation | `CalendarEventPresentation \| undefined` | no | — |  |
 | events | `readonly TemporalEvent[] \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
@@ -1273,6 +1274,7 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | timeZone | `string \| undefined` | no | — |  |
 | view | `CalendarView \| undefined` | no | — |  |
+| visibleTimeRange | `CalendarVisibleTimeRange \| undefined` | no | — |  |
 | weekStartsOn | `CalendarWeekStart \| undefined` | no | — |  |
 
 ## CallToActionButton
@@ -2113,7 +2115,7 @@ Export paths: `src/index.ts`
 
 ## Explorer
 
-Source: `src/features/explorer/adapters/inbound/Explorer.tsx:22:14`
+Source: `src/features/explorer/adapters/inbound/Explorer.tsx:24:14`
 
 Single canonical Explorer implementation for media and file catalogue presentation.
 
@@ -2144,8 +2146,10 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | — |  |
 | selectedIds | `readonly string[] \| undefined` | no | — |  |
 | selectionMode | `ExplorerSelectionMode \| undefined` | no | — |  |
+| showMetadata | `boolean \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
+| thumbnailAspectRatio | `number \| undefined` | no | — |  |
 | tileSize | `number \| undefined` | no | — |  |
 | width | `number \| undefined` | no | — |  |
 | zoom | `number \| undefined` | no | — |  |
@@ -2208,8 +2212,10 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | — |  |
 | selectedIds | `readonly string[] \| undefined` | no | — |  |
 | selectionMode | `ExplorerSelectionMode \| undefined` | no | — |  |
+| showMetadata | `boolean \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
+| thumbnailAspectRatio | `number \| undefined` | no | — |  |
 | tileSize | `number \| undefined` | no | — |  |
 | width | `number \| undefined` | no | — |  |
 | zoom | `number \| undefined` | no | — |  |
@@ -3078,6 +3084,28 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | width | `number \| undefined` | no | — |  |
 
+## LineChart
+
+Source: `src/features/chart/adapters/inbound/LineChart.tsx:21:14`
+
+Renders a serializable numeric or time-series line with optional area fill on the shared GridView geometry.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| area | `boolean \| undefined` | no | — |  |
+| data | `readonly LineChartDatum[]` | yes | — |  |
+| height | `number \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+| width | `number \| undefined` | no | — |  |
+| xAxisLabel | `string \| undefined` | no | — |  |
+| yAxisLabel | `string \| undefined` | no | — |  |
+
 ## Link
 
 Source: `src/features/link/adapters/inbound/Link.web.tsx:9:14`
@@ -3310,8 +3338,10 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | — |  |
 | selectedIds | `readonly string[] \| undefined` | no | — |  |
 | selectionMode | `ExplorerSelectionMode \| undefined` | no | — |  |
+| showMetadata | `boolean \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
+| thumbnailAspectRatio | `number \| undefined` | no | — |  |
 | tileSize | `number \| undefined` | no | — |  |
 | width | `number \| undefined` | no | — |  |
 | zoom | `number \| undefined` | no | — |  |
@@ -3913,6 +3943,7 @@ Export paths: `src/index.ts`
 | children | `React.ReactNode` | no | — |  |
 | comments | `readonly PostCommentPreview[] \| undefined` | no | — |  |
 | compact | `boolean \| undefined` | no | — |  |
+| contentOrder | `PostCardContentOrder \| undefined` | no | — |  |
 | footer | `React.ReactNode` | no | — |  |
 | headerAction | `React.ReactNode` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
@@ -4267,7 +4298,7 @@ Export paths: `src/index.ts`
 | readOnly | `boolean \| undefined` | no | — |  |
 | resources | `readonly SchedulerResource[] \| undefined` | no | — |  |
 | selectedEventId | `string \| undefined` | no | — |  |
-| slotMinutes | `30 \| 5 \| 10 \| 15 \| 60 \| undefined` | no | — |  |
+| slotMinutes | `30 \| 60 \| 5 \| 10 \| 15 \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 | timeZone | `string \| undefined` | no | — |  |
