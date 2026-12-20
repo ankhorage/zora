@@ -6,6 +6,7 @@ test('describes serializable controlled selection and row activation manifest ev
   expect(JSON.parse(JSON.stringify(dataTableMeta))).toMatchObject({
     bindings: {
       events: {
+        action: { payload: { eventType: 'dataTable.action' } },
         rowActivate: { payload: { eventType: 'dataTable.rowActivate' } },
         selectionChange: { payload: { eventType: 'dataTable.selectionChange' } },
       },
@@ -19,6 +20,12 @@ test('describes serializable controlled selection and row activation manifest ev
       },
     },
     events: {
+      action: {
+        payloadFields: [
+          { path: 'rowId', type: 'string' },
+          { path: 'actionId', type: 'string' },
+        ],
+      },
       rowActivate: { payloadFields: [{ path: 'rowId', type: 'string' }] },
       selectionChange: { payloadFields: [{ path: 'selectedRowIds', type: 'unknown' }] },
     },

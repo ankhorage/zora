@@ -1,4 +1,5 @@
 export type {
+  DataTableActionEvent,
   DataTableCellContext,
   DataTableCellSpec,
   DataTableColumn,

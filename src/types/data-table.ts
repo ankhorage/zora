@@ -2,9 +2,12 @@ import type React from 'react';
 
 import type { ButtonIconSpec } from '@ankhorage/surface';
 
+import type { ZoraBadgeVariant } from './badge';
 import type { ZoraBaseProps } from './base';
+import type { ZoraButtonVariant } from './button';
 import type { PopoverMenuActionIntent } from './popover-menu';
 import type { TextVariant } from './text';
+import type { ZoraColor } from './theme';
 
 export type DataTableColumnAlign = 'center' | 'end' | 'start';
 export type DataTableDensity = 'comfortable' | 'compact';
@@ -15,6 +18,13 @@ export type DataTableRowField<TRow extends object> = Extract<keyof TRow, string>
 
 /** Serializable rich presentations for a DataTable column. */
 export type DataTableCellSpec<TRow extends object> =
+  | {
+      readonly actionId: string;
+      readonly kind: 'action';
+      readonly label: DataTableRowField<TRow>;
+      readonly color?: ZoraColor;
+      readonly variant?: ZoraButtonVariant;
+    }
   | {
       readonly children: readonly DataTableCellSpec<TRow>[];
       readonly direction: 'column' | 'row';
@@ -27,6 +37,12 @@ export type DataTableCellSpec<TRow extends object> =
       readonly kind: 'link';
       readonly label?: DataTableRowField<TRow>;
       readonly variant?: TextVariant;
+    }
+  | {
+      readonly kind: 'badge';
+      readonly label: DataTableRowField<TRow>;
+      readonly color?: DataTableRowField<TRow>;
+      readonly variant?: ZoraBadgeVariant;
     }
   | {
       readonly kind: 'image';
@@ -73,6 +89,11 @@ export interface DataTableRowActivateEvent {
   readonly rowId: string;
 }
 
+export interface DataTableActionEvent {
+  readonly actionId: string;
+  readonly rowId: string;
+}
+
 export interface DataTableRowAction<TRow extends object> {
   id: string;
   title: React.ReactNode;
@@ -98,6 +119,8 @@ export interface DataTableProps<TRow extends object> extends ZoraBaseProps {
   selectedRowIds?: readonly string[];
   sort?: DataTableSortState;
   testID?: string;
+  /** Emits the stable row and action identities from a portable action cell. */
+  onAction?: (event: DataTableActionEvent) => void;
   /** Emits a row activation independently of checkbox selection. */
   onRowActivate?: (event: DataTableRowActivateEvent) => void;
   /** Receives the next controlled selection after a row or visible-row toggle. */

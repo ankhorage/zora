@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   type LayoutChangeEvent,
-  Linking,
   View as NativeView,
   Pressable,
   type ViewStyle,
@@ -24,7 +23,6 @@ import { Button, IconButton } from '../../../button/public';
 import { Card } from '../../../card/public';
 import { EmptyState } from '../../../empty-state/public';
 import { Checkbox } from '../../../form/checkbox/public';
-import { Image } from '../../../image/public';
 import { View } from '../../../layout/public';
 import { PopoverMenu, type PopoverMenuAction } from '../../../popover-menu/public';
 import { SkeletonList } from '../../../skeleton/public';
@@ -37,6 +35,7 @@ import { DATA_TABLE_ACTIONS_WIDTH, DATA_TABLE_SELECTION_WIDTH } from '../../cons
 import { resolveDataTableRowKey } from '../../utils/resolveDataTableRowKey';
 
 import { DataTableGrid } from './DataTableGrid';
+import { renderDataTableCell } from './renderDataTableCell';
 /***
  * Displays structured tabular data with responsive columns and optional controlled row selection.
  */
@@ -97,99 +96,21 @@ function resolveAccessorValue<TRow extends object>(row: TRow, column: DataTableC
 }
 
 function renderDefaultCell(value: unknown): React.ReactNode {
-  if (value === null || value === undefined) {
-    return '—';
-  }
-
+  if (value === null || value === undefined) return '—';
   if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
     return String(value);
   }
-
-  if (typeof value === 'bigint') {
-    return value.toString();
-  }
-
-  if (value instanceof Date) {
-    return value.toLocaleDateString();
-  }
-
-  return '—';
+  if (typeof value === 'bigint') return value.toString();
+  return value instanceof Date ? value.toLocaleDateString() : '—';
 }
 
-/** Reads a manifest cell field without accepting executable accessor behavior. */
-function resolveCellField<TRow extends object>(row: TRow, field: keyof TRow): unknown {
-  return Object.getOwnPropertyDescriptor(row, field)?.value;
-}
-
-/** Resolves a row value into a string suitable for portable text and URL presentation. */
-function resolveCellString(value: unknown): string | undefined {
-  return typeof value === 'string' || typeof value === 'number' ? String(value) : undefined;
-}
-
-/*** Resolves an untrusted row value to the HTTP(S) URL accepted by the platform navigation boundary. */
-function resolveExternalWebsiteUrl(url: string): string | undefined {
-  try {
-    const parsedUrl = new URL(url);
-    return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:' ? url : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-/** Opens a validated portable website cell through React Native's platform URL boundary. */
-function openExternalUrl(url: string): void {
-  const externalUrl = resolveExternalWebsiteUrl(url);
-  if (externalUrl) {
-    void Linking.openURL(externalUrl);
-  }
-}
-
-/** Renders one serializable manifest cell specification with canonical ZORA primitives. */
-function renderPortableCell<TRow extends object>(
-  cell: DataTableCellSpec<TRow>,
-  row: TRow,
-): React.ReactNode {
-  switch (cell.kind) {
-    case 'image': {
-      const source = resolveCellString(resolveCellField(row, cell.source));
-      const alt = resolveCellString(resolveCellField(row, cell.alt ?? cell.source));
-      return <Image alt={alt} height={32} radius="s" source={source} width={32} />;
-    }
-    case 'text':
-      return (
-        <Text variant={cell.variant ?? 'bodySmall'} weight={cell.weight}>
-          {renderDefaultCell(resolveCellField(row, cell.value))}
-        </Text>
-      );
-    case 'link': {
-      const href = resolveCellString(resolveCellField(row, cell.href));
-      const label = resolveCellString(resolveCellField(row, cell.label ?? cell.href)) ?? href;
-      const externalUrl = href ? resolveExternalWebsiteUrl(href) : undefined;
-      return externalUrl ? (
-        <Pressable
-          accessibilityRole="link"
-          onPress={(event) => {
-            event.stopPropagation();
-            openExternalUrl(externalUrl);
-          }}
-        >
-          <Text color="primary" variant={cell.variant ?? 'bodySmall'} weight="medium">
-            {label}
-          </Text>
-        </Pressable>
-      ) : (
-        <Text variant="bodySmall">—</Text>
-      );
-    }
-    case 'stack':
-      return (
-        <View align={cell.align} direction={cell.direction} gap={cell.gap}>
-          {cell.children.map((child, index) => (
-            <React.Fragment key={`cell-${index}`}>{renderPortableCell(child, row)}</React.Fragment>
-          ))}
-        </View>
-      );
-  }
+/** Identifies portable cells that manage their own interaction rather than activating a row. */
+function isInteractivePortableCell<TRow extends object>(cell: DataTableCellSpec<TRow>): boolean {
+  return (
+    cell.kind === 'action' ||
+    cell.kind === 'link' ||
+    (cell.kind === 'stack' && cell.children.some((child) => isInteractivePortableCell(child)))
+  );
 }
 
 function createCellContext<TRow extends object>(
@@ -209,10 +130,13 @@ function renderCell<TRow extends object>(
   column: DataTableColumn<TRow>,
   row: TRow,
   rowIndex: number,
+  rowId: string,
+  onAction: DataTableProps<TRow>['onAction'],
+  interactionPolicy: InteractionPolicy | undefined,
 ) {
   const context = createCellContext(column, row, rowIndex);
   if (column.renderCell) return column.renderCell(context);
-  if (column.cell) return renderPortableCell(column.cell, row);
+  if (column.cell) return renderDataTableCell(column.cell, row, rowId, onAction, interactionPolicy);
   return renderDefaultCell(context.value);
 }
 
@@ -220,9 +144,12 @@ function renderTableCell<TRow extends object>(
   column: DataTableColumn<TRow>,
   row: TRow,
   rowIndex: number,
+  rowId: string,
+  onAction: DataTableProps<TRow>['onAction'],
+  interactionPolicy: InteractionPolicy | undefined,
 ) {
   if (column.renderCell) return column.renderCell(createCellContext(column, row, rowIndex));
-  if (column.cell) return renderPortableCell(column.cell, row);
+  if (column.cell) return renderDataTableCell(column.cell, row, rowId, onAction, interactionPolicy);
 
   return (
     <Text align={resolveTextAlign(column.align)} variant="bodySmall">
@@ -470,6 +397,7 @@ function DataTableDesktop<TRow extends object>({
   rowActions,
   rowId,
   rowKey,
+  onAction,
   activeRowId,
   selectedRowIds,
   onSelectedRowIdsChange,
@@ -532,16 +460,28 @@ function DataTableDesktop<TRow extends object>({
     if (row === undefined || currentRowId === undefined) return null;
     const selected = selectedRowIdSet.has(currentRowId);
     const active = activeRowId === currentRowId;
-    const cells = columns.map((column) => (
-      <View
-        key={column.id}
-        px={padding.px}
-        py={padding.py}
-        style={resolveCellStyle(column, layout)}
-      >
-        {renderTableCell(column, row, rowIndex)}
-      </View>
-    ));
+    const cells = columns.map((column) => {
+      const cell = (
+        <View px={padding.px} py={padding.py} style={resolveCellStyle(column, layout)}>
+          {renderTableCell(column, row, rowIndex, currentRowId, onAction, interactionPolicy)}
+        </View>
+      );
+      const hasIndependentInteraction = column.cell && isInteractivePortableCell(column.cell);
+
+      return onRowActivate && !hasIndependentInteraction ? (
+        <Pressable
+          accessibilityLabel={column === columns[0] ? `Activate row ${currentRowId}` : undefined}
+          accessibilityRole={column === columns[0] ? 'button' : undefined}
+          disabled={interactionPolicy === 'passive'}
+          key={column.id}
+          onPress={() => onRowActivate({ rowId: currentRowId })}
+        >
+          {cell}
+        </Pressable>
+      ) : (
+        <React.Fragment key={column.id}>{cell}</React.Fragment>
+      );
+    });
 
     return (
       <View
@@ -571,21 +511,9 @@ function DataTableDesktop<TRow extends object>({
               />
             </View>
           ) : null}
-          {onRowActivate ? (
-            <Pressable
-              accessibilityLabel={`Activate row ${currentRowId}`}
-              accessibilityRole="button"
-              disabled={interactionPolicy === 'passive'}
-              style={{ alignItems: 'center', flexDirection: 'row' }}
-              onPress={() => onRowActivate({ rowId: currentRowId })}
-            >
-              {cells}
-            </Pressable>
-          ) : (
-            <View align="center" direction="row">
-              {cells}
-            </View>
-          )}
+          <View align="center" direction="row">
+            {cells}
+          </View>
           {hasRowActions ? (
             <View
               px={padding.px}
@@ -636,6 +564,7 @@ function DataTableMobile<TRow extends object>({
   onSelectedRowIdsChange,
   onSelectionChange,
   onRowActivate,
+  onAction,
   testID,
   interactionPolicy,
 }: DataTablePresentationProps<TRow>) {
@@ -669,18 +598,52 @@ function DataTableMobile<TRow extends object>({
     const currentRowId = rowIds.at(rowIndex);
     if (row === undefined || currentRowId === undefined) return null;
     const active = activeRowId === currentRowId;
-    const title = primaryColumn ? renderCell(primaryColumn, row, rowIndex) : `Row ${rowIndex + 1}`;
+    const hasIndependentInteraction = columns.some(
+      (column) => column.cell && isInteractivePortableCell(column.cell),
+    );
+    const activationColumnId = columns.find(
+      (column) => !column.cell || !isInteractivePortableCell(column.cell),
+    )?.id;
+    const renderMobileCell = (column: DataTableColumn<TRow>, content: React.ReactNode) =>
+      onRowActivate &&
+      hasIndependentInteraction &&
+      (!column.cell || !isInteractivePortableCell(column.cell)) ? (
+        <Pressable
+          accessibilityLabel={
+            column.id === activationColumnId ? `Activate row ${currentRowId}` : undefined
+          }
+          accessibilityRole={column.id === activationColumnId ? 'button' : undefined}
+          disabled={interactionPolicy === 'passive'}
+          onPress={() => onRowActivate({ rowId: currentRowId })}
+        >
+          {content}
+        </Pressable>
+      ) : (
+        content
+      );
+    const title = primaryColumn
+      ? renderMobileCell(
+          primaryColumn,
+          renderCell(primaryColumn, row, rowIndex, currentRowId, onAction, interactionPolicy),
+        )
+      : `Row ${rowIndex + 1}`;
     const actions = renderRowActions({ row, rowActions, rowIndex, testID, interactionPolicy });
     const card = (
       <Card
         compact
-        accessibilityLabel={onRowActivate ? `Activate row ${currentRowId}` : undefined}
+        accessibilityLabel={
+          onRowActivate && !hasIndependentInteraction ? `Activate row ${currentRowId}` : undefined
+        }
         actions={onRowActivate ? undefined : actions}
         interactionPolicy={interactionPolicy}
         testID={testID ? `${testID}-card-${rowIndex}` : undefined}
         title={title}
         tone={active ? 'subtle' : undefined}
-        onPress={onRowActivate ? () => onRowActivate({ rowId: currentRowId }) : undefined}
+        onPress={
+          onRowActivate && !hasIndependentInteraction
+            ? () => onRowActivate({ rowId: currentRowId })
+            : undefined
+        }
       >
         <View gap="s">
           {detailColumns.map((column) => (
@@ -688,12 +651,15 @@ function DataTableMobile<TRow extends object>({
               <Text emphasis="muted" variant="caption" weight="semiBold">
                 {column.header}
               </Text>
-              {column.renderCell || column.cell ? (
-                renderCell(column, row, rowIndex)
-              ) : (
-                <Text variant="bodySmall">
-                  {renderDefaultCell(resolveAccessorValue(row, column))}
-                </Text>
+              {renderMobileCell(
+                column,
+                column.renderCell || column.cell ? (
+                  renderCell(column, row, rowIndex, currentRowId, onAction, interactionPolicy)
+                ) : (
+                  <Text variant="bodySmall">
+                    {renderDefaultCell(resolveAccessorValue(row, column))}
+                  </Text>
+                ),
               )}
             </View>
           ))}
