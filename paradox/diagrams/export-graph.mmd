@@ -210,6 +210,10 @@ graph LR
   module_src_features_flow_application_getFlowPortAnchor_ts["src/features/flow/application/getFlowPortAnchor.ts"]
   module_src_features_flow_application_mapFlowViewport_ts["src/features/flow/application/mapFlowViewport.ts"]
   module_src_features_flow_public_ts["src/features/flow/public.ts"]
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx["src/features/font-glyph/adapters/inbound/FontGlyph.tsx"]
+  module_src_features_font_glyph_fontGlyphMeta_ts["src/features/font-glyph/fontGlyphMeta.ts"]
+  module_src_features_font_glyph_public_ts["src/features/font-glyph/public.ts"]
+  module_src_features_font_glyph_utils_mapRuntimeFontGlyphProps_ts["src/features/font-glyph/utils/mapRuntimeFontGlyphProps.ts"]
   module_src_features_form_adapters_inbound_Form_tsx["src/features/form/adapters/inbound/Form.tsx"]
   module_src_features_form_adapters_inbound_FormActions_tsx["src/features/form/adapters/inbound/FormActions.tsx"]
   module_src_features_form_adapters_inbound_FormError_tsx["src/features/form/adapters/inbound/FormError.tsx"]
@@ -755,6 +759,7 @@ graph LR
   module_src_types_empty_state_ts["src/types/empty-state.ts"]
   module_src_types_explorer_ts["src/types/explorer.ts"]
   module_src_types_flow_ts["src/types/flow.ts"]
+  module_src_types_font_glyph_ts["src/types/font-glyph.ts"]
   module_src_types_form_ts["src/types/form.ts"]
   module_src_types_gamePresentation_ts["src/types/gamePresentation.ts"]
   module_src_types_gameRuntime_ts["src/types/gameRuntime.ts"]
@@ -1455,6 +1460,13 @@ graph LR
   export_FileExplorer -.-> export_ExplorerProps
   export_FlatList["FlatList"]
   module_src_features_list_adapters_inbound_FlatList_tsx --> export_FlatList
+  export_FontGlyph["FontGlyph"]
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx --> export_FontGlyph
+  export_FontGlyphManifestProps["FontGlyphManifestProps"]
+  module_src_types_font_glyph_ts --> export_FontGlyphManifestProps
+  export_FontGlyphProps["FontGlyphProps"]
+  module_src_types_font_glyph_ts --> export_FontGlyphProps
+  export_FontGlyphProps -.-> export_ZoraThemeMode
   export_ForgotPasswordForm["ForgotPasswordForm"]
   module_src_features_auth_adapters_inbound_ForgotPasswordForm_tsx --> export_ForgotPasswordForm
   export_ForgotPasswordFormProps["ForgotPasswordFormProps"]

@@ -3406,6 +3406,47 @@ Source: `src/features/list/adapters/inbound/FlatList.tsx:13:14`
 
 Virtualizes keyed manifest children using React Native FlatList and the Runtime repeat contract.
 
+## FontGlyph
+
+Kind: `value`
+Module: `src/features/font-glyph/adapters/inbound/FontGlyph.tsx`
+Source: `src/features/font-glyph/adapters/inbound/FontGlyph.tsx:10:14`
+
+Delegates one explicitly selected observed font glyph to the Surface Runtime font boundary.
+
+## FontGlyphManifestProps
+
+Kind: `type`
+Module: `src/types/font-glyph.ts`
+Source: `src/types/font-glyph.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| font | property | `import("@ankhorage/contracts").MediaAssetReference` | yes |  |
+| glyph | property | `string` | yes |  |
+| observation | property | `WebsiteRecognizedFontGlyphObservation` | yes |  |
+
+## FontGlyphProps
+
+Kind: `type`
+Module: `src/types/font-glyph.ts`
+Source: `src/types/font-glyph.ts:17:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| font | property | `RuntimeResolvedMediaAsset \| undefined` | no |  |
+| glyph | property | `string` | yes |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| observation | property | `WebsiteRecognizedFontGlyphObservation` | yes |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+
 ## ForgotPasswordForm
 
 Kind: `value`
@@ -10496,13 +10537,13 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:145:14`
+Source: `src/features/registry/componentMeta.ts:146:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:282:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:284:14`
 
 The complete ZORA runtime component registry for deliberate whole-library consumption.
 
@@ -10534,7 +10575,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:216:14`
+Source: `src/constants/authoring.ts:218:14`
 
 ## ZoraBaseProps
 

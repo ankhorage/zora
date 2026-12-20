@@ -210,6 +210,10 @@ graph LR
   module_src_features_flow_application_getFlowPortAnchor_ts["src/features/flow/application/getFlowPortAnchor.ts"]
   module_src_features_flow_application_mapFlowViewport_ts["src/features/flow/application/mapFlowViewport.ts"]
   module_src_features_flow_public_ts["src/features/flow/public.ts"]
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx["src/features/font-glyph/adapters/inbound/FontGlyph.tsx"]
+  module_src_features_font_glyph_fontGlyphMeta_ts["src/features/font-glyph/fontGlyphMeta.ts"]
+  module_src_features_font_glyph_public_ts["src/features/font-glyph/public.ts"]
+  module_src_features_font_glyph_utils_mapRuntimeFontGlyphProps_ts["src/features/font-glyph/utils/mapRuntimeFontGlyphProps.ts"]
   module_src_features_form_adapters_inbound_Form_tsx["src/features/form/adapters/inbound/Form.tsx"]
   module_src_features_form_adapters_inbound_FormActions_tsx["src/features/form/adapters/inbound/FormActions.tsx"]
   module_src_features_form_adapters_inbound_FormError_tsx["src/features/form/adapters/inbound/FormError.tsx"]
@@ -755,6 +759,7 @@ graph LR
   module_src_types_empty_state_ts["src/types/empty-state.ts"]
   module_src_types_explorer_ts["src/types/explorer.ts"]
   module_src_types_flow_ts["src/types/flow.ts"]
+  module_src_types_font_glyph_ts["src/types/font-glyph.ts"]
   module_src_types_form_ts["src/types/form.ts"]
   module_src_types_gamePresentation_ts["src/types/gamePresentation.ts"]
   module_src_types_gameRuntime_ts["src/types/gameRuntime.ts"]
@@ -1362,6 +1367,11 @@ graph LR
   module_src_features_flow_application_getFlowPortAnchor_ts --> module_src_features_graph_node_getGraphNodePortGeometry_ts
   module_src_features_flow_application_getFlowPortAnchor_ts --> module_src_types_flow_ts
   module_src_features_flow_application_mapFlowViewport_ts --> module_src_types_flow_ts
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx --> module_src_features_font_glyph_utils_mapRuntimeFontGlyphProps_ts
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx --> module_src_types_font_glyph_ts
+  module_src_features_font_glyph_fontGlyphMeta_ts --> module_src_types_authoring_ts
+  module_src_features_font_glyph_utils_mapRuntimeFontGlyphProps_ts --> module_src_types_font_glyph_ts
   module_src_features_form_adapters_inbound_Form_tsx --> module_src_features_form_adapters_inbound_FormActions_tsx
   module_src_features_form_adapters_inbound_Form_tsx --> module_src_features_layout_public_ts
   module_src_features_form_adapters_inbound_Form_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -1997,6 +2007,7 @@ graph LR
   module_src_features_registry_componentMeta_ts --> module_src_features_description_list_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_empty_state_emptyStateMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_explorer_meta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_font_glyph_fontGlyphMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_checkbox_checkboxMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_field_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_formActionsMeta_ts
@@ -2120,6 +2131,7 @@ graph LR
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_description_list_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_empty_state_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_explorer_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_font_glyph_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_form_checkbox_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_form_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_form_radio_public_ts
@@ -2794,6 +2806,7 @@ graph LR
   module_src_types_empty_state_ts --> module_src_types_theme_ts
   module_src_types_explorer_ts --> module_src_types_base_ts
   module_src_types_flow_ts --> module_src_types_base_ts
+  module_src_types_font_glyph_ts --> module_src_types_base_ts
   module_src_types_form_ts --> module_src_types_base_ts
   module_src_types_form_ts --> module_src_types_button_ts
   module_src_types_form_ts --> module_src_types_text_input_ts

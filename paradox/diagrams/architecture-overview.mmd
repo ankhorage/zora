@@ -949,6 +949,19 @@ graph TD
   module_src_features_flow_application_mapFlowViewport_ts --> module_src_types_flow_ts
   module_src_features_flow_public_ts["src/features/flow/public.ts"]
   package__ankhorage_zora -.-> module_src_features_flow_public_ts
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx["src/features/font-glyph/adapters/inbound/FontGlyph.tsx"]
+  package__ankhorage_zora -.-> module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx --> module_src_features_font_glyph_utils_mapRuntimeFontGlyphProps_ts
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_font_glyph_adapters_inbound_FontGlyph_tsx --> module_src_types_font_glyph_ts
+  module_src_features_font_glyph_fontGlyphMeta_ts["src/features/font-glyph/fontGlyphMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_font_glyph_fontGlyphMeta_ts
+  module_src_features_font_glyph_fontGlyphMeta_ts --> module_src_types_authoring_ts
+  module_src_features_font_glyph_public_ts["src/features/font-glyph/public.ts"]
+  package__ankhorage_zora -.-> module_src_features_font_glyph_public_ts
+  module_src_features_font_glyph_utils_mapRuntimeFontGlyphProps_ts["src/features/font-glyph/utils/mapRuntimeFontGlyphProps.ts"]
+  package__ankhorage_zora -.-> module_src_features_font_glyph_utils_mapRuntimeFontGlyphProps_ts
+  module_src_features_font_glyph_utils_mapRuntimeFontGlyphProps_ts --> module_src_types_font_glyph_ts
   module_src_features_form_adapters_inbound_Form_tsx["src/features/form/adapters/inbound/Form.tsx"]
   package__ankhorage_zora -.-> module_src_features_form_adapters_inbound_Form_tsx
   module_src_features_form_adapters_inbound_Form_tsx --> module_src_features_form_adapters_inbound_FormActions_tsx
@@ -2150,6 +2163,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_description_list_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_empty_state_emptyStateMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_explorer_meta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_font_glyph_fontGlyphMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_checkbox_checkboxMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_field_meta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_form_formActionsMeta_ts
@@ -2291,6 +2305,7 @@ graph TD
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_description_list_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_empty_state_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_explorer_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_font_glyph_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_form_checkbox_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_form_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_form_radio_public_ts
@@ -3470,6 +3485,9 @@ graph TD
   module_src_types_flow_ts["src/types/flow.ts"]
   package__ankhorage_zora -.-> module_src_types_flow_ts
   module_src_types_flow_ts --> module_src_types_base_ts
+  module_src_types_font_glyph_ts["src/types/font-glyph.ts"]
+  package__ankhorage_zora -.-> module_src_types_font_glyph_ts
+  module_src_types_font_glyph_ts --> module_src_types_base_ts
   module_src_types_form_ts["src/types/form.ts"]
   package__ankhorage_zora -.-> module_src_types_form_ts
   module_src_types_form_ts --> module_src_types_base_ts

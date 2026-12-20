@@ -2246,6 +2246,25 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | windowSize | `number \| undefined` | no | — |  |
 
+## FontGlyph
+
+Source: `src/features/font-glyph/adapters/inbound/FontGlyph.tsx:10:14`
+
+Delegates one explicitly selected observed font glyph to the Surface Runtime font boundary.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| font | `RuntimeResolvedMediaAsset \| undefined` | no | — |  |
+| glyph | `string` | yes | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| observation | `WebsiteRecognizedFontGlyphObservation` | yes | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+
 ## ForgotPasswordForm
 
 Source: `src/features/auth/adapters/inbound/ForgotPasswordForm.tsx:91:14`

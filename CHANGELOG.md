@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.4.0
+
+### Minor Changes
+
+- ad11c3c: Add FontGlyph for rendering explicitly selected verified source-linked font glyph observations.
+
 ## 33.3.4
 
 ### Patch Changes

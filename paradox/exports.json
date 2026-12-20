@@ -13279,6 +13279,153 @@
     "structuredRows": []
   },
   {
+    "name": "FontGlyph",
+    "title": null,
+    "description": "Delegates one explicitly selected observed font glyph to the Surface Runtime font boundary.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+      "line": 10,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "FontGlyphManifestProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/font-glyph.ts",
+    "sourceLocation": {
+      "filePath": "src/types/font-glyph.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "font",
+        "kind": "property",
+        "type": "import(\"@ankhorage/contracts\").MediaAssetReference",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "glyph",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "observation",
+        "kind": "property",
+        "type": "WebsiteRecognizedFontGlyphObservation",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "FontGlyphProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/font-glyph.ts",
+    "sourceLocation": {
+      "filePath": "src/types/font-glyph.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZoraThemeMode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "font",
+        "kind": "property",
+        "type": "RuntimeResolvedMediaAsset | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "glyph",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "observation",
+        "kind": "property",
+        "type": "WebsiteRecognizedFontGlyphObservation",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ForgotPasswordForm",
     "title": null,
     "description": "Password reset form pattern with validation and submit actions.",
@@ -42463,7 +42610,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 145,
+      "line": 146,
       "column": 14
     },
     "exportPaths": [
@@ -42485,7 +42632,7 @@
     "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-      "line": 282,
+      "line": 284,
       "column": 14
     },
     "exportPaths": [
@@ -42595,7 +42742,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 216,
+      "line": 218,
       "column": 14
     },
     "exportPaths": [

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.3.4",
+      "value": "v33.4.0",
       "color": "cb3837"
     },
     {
@@ -2896,6 +2896,48 @@
         "FlowPort",
         "FlowPortAddress",
         "FlowViewport"
+      ]
+    },
+    {
+      "path": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/font-glyph/utils/mapRuntimeFontGlyphProps.ts",
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/types/font-glyph.ts"
+      ],
+      "exports": [
+        "FontGlyph"
+      ]
+    },
+    {
+      "path": "src/features/font-glyph/fontGlyphMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "fontGlyphMeta"
+      ]
+    },
+    {
+      "path": "src/features/font-glyph/public.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "FontGlyph",
+        "FontGlyphManifestProps",
+        "FontGlyphProps"
+      ]
+    },
+    {
+      "path": "src/features/font-glyph/utils/mapRuntimeFontGlyphProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/font-glyph.ts"
+      ],
+      "exports": [
+        "mapRuntimeFontGlyphProps"
       ]
     },
     {
@@ -6251,6 +6293,7 @@
         "src/features/description-list/meta.ts",
         "src/features/empty-state/emptyStateMeta.ts",
         "src/features/explorer/meta.ts",
+        "src/features/font-glyph/fontGlyphMeta.ts",
         "src/features/form/checkbox/checkboxMeta.ts",
         "src/features/form/field/meta.ts",
         "src/features/form/formActionsMeta.ts",
@@ -6482,6 +6525,7 @@
         "src/features/description-list/public.ts",
         "src/features/empty-state/public.ts",
         "src/features/explorer/public.ts",
+        "src/features/font-glyph/public.ts",
         "src/features/form/checkbox/public.ts",
         "src/features/form/public.ts",
         "src/features/form/radio/public.ts",
@@ -9465,6 +9509,9 @@
         "FieldProps",
         "FileExplorer",
         "FlatList",
+        "FontGlyph",
+        "FontGlyphManifestProps",
+        "FontGlyphProps",
         "ForgotPasswordForm",
         "ForgotPasswordFormProps",
         "ForgotPasswordFormValues",
@@ -10500,6 +10547,17 @@
         "FlowPort",
         "FlowPortAddress",
         "FlowViewport"
+      ]
+    },
+    {
+      "path": "src/types/font-glyph.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/base.ts"
+      ],
+      "exports": [
+        "FontGlyphManifestProps",
+        "FontGlyphProps"
       ]
     },
     {
@@ -24960,6 +25018,153 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "FontGlyph",
+      "title": null,
+      "description": "Delegates one explicitly selected observed font glyph to the Surface Runtime font boundary.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+        "line": 10,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "FontGlyphManifestProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/font-glyph.ts",
+      "sourceLocation": {
+        "filePath": "src/types/font-glyph.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "font",
+          "kind": "property",
+          "type": "import(\"@ankhorage/contracts\").MediaAssetReference",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "glyph",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "observation",
+          "kind": "property",
+          "type": "WebsiteRecognizedFontGlyphObservation",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "FontGlyphProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/font-glyph.ts",
+      "sourceLocation": {
+        "filePath": "src/types/font-glyph.ts",
+        "line": 17,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZoraThemeMode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "font",
+          "kind": "property",
+          "type": "RuntimeResolvedMediaAsset | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "glyph",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "kind": "property",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "observation",
+          "kind": "property",
+          "type": "WebsiteRecognizedFontGlyphObservation",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -54147,7 +54352,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 145,
+        "line": 146,
         "column": 14
       },
       "exportPaths": [
@@ -54169,7 +54374,7 @@
       "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-        "line": 282,
+        "line": 284,
         "column": 14
       },
       "exportPaths": [
@@ -54279,7 +54484,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 216,
+        "line": 218,
         "column": 14
       },
       "exportPaths": [
@@ -67080,6 +67285,72 @@
         {
           "name": "windowSize",
           "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "name": "FontGlyph",
+      "description": "Delegates one explicitly selected observed font glyph to the Surface Runtime font boundary.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+        "line": 10,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "font",
+          "type": "RuntimeResolvedMediaAsset | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "glyph",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "observation",
+          "type": "WebsiteRecognizedFontGlyphObservation",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "string | undefined",
           "required": false,
           "description": null
         }
@@ -88318,6 +88589,28 @@
       }
     },
     {
+      "name": "FontGlyphInner",
+      "description": "Renders nothing until Runtime has supplied the verified font asset envelope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapRuntimeFontGlyphProps",
+      "description": "Maps one Runtime-resolved ZORA font glyph to the canonical Surface rendering boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/font-glyph/utils/mapRuntimeFontGlyphProps.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "FormInner",
       "description": null,
       "see": [],
@@ -97610,6 +97903,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/font-glyph/public.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/form/checkbox/public.ts",
         "sourcePath": "src/index.ts"
       },
@@ -98267,6 +98565,11 @@
         "fromPath": "src/types/flow.ts",
         "toPath": "src/types/base.ts",
         "sourcePath": "src/types/flow.ts"
+      },
+      {
+        "fromPath": "src/types/font-glyph.ts",
+        "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/font-glyph.ts"
       },
       {
         "fromPath": "src/types/form.ts",
@@ -100024,6 +100327,21 @@
         "sourcePath": "src/features/flow/public.ts"
       },
       {
+        "fromPath": "src/features/font-glyph/fontGlyphMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/font-glyph/fontGlyphMeta.ts"
+      },
+      {
+        "fromPath": "src/features/font-glyph/public.ts",
+        "toPath": "src/types/font-glyph.ts",
+        "sourcePath": "src/features/font-glyph/public.ts"
+      },
+      {
+        "fromPath": "src/features/font-glyph/public.ts",
+        "toPath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+        "sourcePath": "src/features/font-glyph/public.ts"
+      },
+      {
         "fromPath": "src/features/form/formActionsMeta.ts",
         "toPath": "src/types/authoring.ts",
         "sourcePath": "src/features/form/formActionsMeta.ts"
@@ -101075,6 +101393,11 @@
       },
       {
         "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/font-glyph/fontGlyphMeta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/form/checkbox/checkboxMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
@@ -101726,6 +102049,11 @@
       {
         "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/explorer/public.ts",
+        "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
+        "toPath": "src/features/font-glyph/public.ts",
         "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
       },
       {
@@ -103592,6 +103920,11 @@
         "fromPath": "src/features/flow/application/mapFlowViewport.ts",
         "toPath": "src/types/flow.ts",
         "sourcePath": "src/features/flow/application/mapFlowViewport.ts"
+      },
+      {
+        "fromPath": "src/features/font-glyph/utils/mapRuntimeFontGlyphProps.ts",
+        "toPath": "src/types/font-glyph.ts",
+        "sourcePath": "src/features/font-glyph/utils/mapRuntimeFontGlyphProps.ts"
       },
       {
         "fromPath": "src/features/form/checkbox/checkboxMeta.ts",
@@ -106397,6 +106730,21 @@
         "fromPath": "src/features/flow/adapters/inbound/FlowCanvas.tsx",
         "toPath": "src/features/flow/application/mapFlowViewport.ts",
         "sourcePath": "src/features/flow/adapters/inbound/FlowCanvas.tsx"
+      },
+      {
+        "fromPath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+        "toPath": "src/types/font-glyph.ts",
+        "sourcePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx"
+      },
+      {
+        "fromPath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx"
+      },
+      {
+        "fromPath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+        "toPath": "src/features/font-glyph/utils/mapRuntimeFontGlyphProps.ts",
+        "sourcePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx"
       },
       {
         "fromPath": "src/features/form/adapters/inbound/Form.tsx",
@@ -117291,6 +117639,18 @@
         "sourcePath": "src/features/flow/adapters/inbound/FlowCanvas.tsx"
       },
       {
+        "fromSymbol": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx"
+      },
+      {
+        "fromSymbol": "FontGlyphInner",
+        "toSymbol": "mapRuntimeFontGlyphProps",
+        "callExpression": "mapRuntimeFontGlyphProps",
+        "sourcePath": "src/features/font-glyph/adapters/inbound/FontGlyph.tsx"
+      },
+      {
         "fromSymbol": "src/features/form/adapters/inbound/Form.tsx",
         "toSymbol": "onSubmit",
         "callExpression": "onSubmit",
@@ -125604,6 +125964,36 @@
         "fromSymbol": "resolveExplorerSelection",
         "toType": "ExplorerSelectionMode",
         "sourcePath": "src/features/explorer/application/resolveExplorerSelection.ts"
+      },
+      {
+        "fromSymbol": "FontGlyphManifestProps",
+        "toType": "MediaAssetReference",
+        "sourcePath": "src/types/font-glyph.ts"
+      },
+      {
+        "fromSymbol": "FontGlyphManifestProps",
+        "toType": "WebsiteRecognizedFontGlyphObservation",
+        "sourcePath": "src/types/font-glyph.ts"
+      },
+      {
+        "fromSymbol": "FontGlyphProps",
+        "toType": "InteractionPolicy",
+        "sourcePath": "src/types/font-glyph.ts"
+      },
+      {
+        "fromSymbol": "FontGlyphProps",
+        "toType": "RuntimeResolvedMediaAsset",
+        "sourcePath": "src/types/font-glyph.ts"
+      },
+      {
+        "fromSymbol": "FontGlyphProps",
+        "toType": "WebsiteRecognizedFontGlyphObservation",
+        "sourcePath": "src/types/font-glyph.ts"
+      },
+      {
+        "fromSymbol": "FontGlyphProps",
+        "toType": "ZoraThemeMode",
+        "sourcePath": "src/types/font-glyph.ts"
       },
       {
         "fromSymbol": "CheckboxGroupOption",
