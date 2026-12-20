@@ -324,6 +324,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'PokerTrainingTable',
       'Timeline',
       'DescriptionList',
+      'LineChart',
       'Link',
       'Video',
     ]);

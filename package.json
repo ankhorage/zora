@@ -184,6 +184,13 @@
       "import": "./dist/features/calendar/public.js",
       "default": "./dist/features/calendar/public.js"
     },
+    "./chart": {
+      "react-native": "./src/features/chart/public.ts",
+      "browser": "./src/features/chart/public.ts",
+      "types": "./dist/features/chart/public.d.ts",
+      "import": "./dist/features/chart/public.js",
+      "default": "./dist/features/chart/public.js"
+    },
     "./scheduler": {
       "react-native": "./src/features/scheduler/public.ts",
       "browser": "./src/features/scheduler/public.ts",
