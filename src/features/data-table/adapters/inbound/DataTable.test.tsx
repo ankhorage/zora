@@ -93,11 +93,20 @@ await mock.module('../../../grid-view/public', () => ({
   ),
 }));
 await mock.module('../../../button/public', () => ({
-  Button: ({ children, onPress }: { children?: React.ReactNode; onPress?: () => void }) => (
-    <button onClick={onPress}>{children}</button>
-  ),
+  Button: ({
+    children,
+    onPress,
+  }: {
+    children?: React.ReactNode;
+    onPress?: (event: { stopPropagation: () => void }) => void;
+  }) => <button onClick={(event) => onPress?.(event)}>{children}</button>,
   IconButton: ({ label, onPress }: { label?: string; onPress?: () => void }) => (
     <button aria-label={label} onClick={onPress} />
+  ),
+}));
+await mock.module('../../../badge/public', () => ({
+  Badge: ({ children, color }: { children?: React.ReactNode; color?: string }) => (
+    <span data-color={color}>{children}</span>
   ),
 }));
 await mock.module('../../../card/public', () => ({
@@ -456,6 +465,43 @@ test('keeps mobile row activation and row actions independent', async () => {
     expect(activationEvents).toEqual([{ rowId: 'acme' }]);
   } finally {
     mobilePresentation = false;
+    await mounted.unmount();
+    mounted.host.remove();
+  }
+});
+
+test('renders portable badge and action cells without activating the action row', async () => {
+  const mounted = mount();
+  const actionEvents: { actionId: string; rowId: string }[] = [];
+  const activationEvents: { rowId: string }[] = [];
+
+  try {
+    await mounted.render(
+      <DataTable
+        columns={[
+          {
+            cell: { color: 'statusColor', kind: 'badge', label: 'status' },
+            header: 'Status',
+            id: 'status',
+          },
+          {
+            cell: { actionId: 'publish', kind: 'action', label: 'actionLabel' },
+            header: 'Action',
+            id: 'action',
+          },
+        ]}
+        rowKey="id"
+        rows={[{ actionLabel: 'Publish', id: 'queue-1', status: 'Ready', statusColor: 'success' }]}
+        onAction={(event) => actionEvents.push(event)}
+        onRowActivate={(event) => activationEvents.push(event)}
+      />,
+    );
+
+    expect(mounted.host.querySelector('[data-color="success"]')?.textContent).toBe('Ready');
+    mounted.host.querySelector<HTMLButtonElement>('button:not([aria-label])')?.click();
+    expect(actionEvents).toEqual([{ actionId: 'publish', rowId: 'queue-1' }]);
+    expect(activationEvents).toEqual([]);
+  } finally {
     await mounted.unmount();
     mounted.host.remove();
   }

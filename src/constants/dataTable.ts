@@ -8,8 +8,18 @@ export const DATA_TABLE_ACTIVE_ROW_ID_BINDING = {
   acceptsTransforms: true,
 } as const;
 
-/** Selection and activation events shared by the DataTable authoring and bindable registries. */
+/** Selection, activation, and action events shared by the DataTable authoring and bindable registries. */
 export const DATA_TABLE_SELECTION_EVENTS = {
+  action: {
+    label: 'Action',
+    payload: {
+      eventType: 'dataTable.action',
+      fields: [
+        { label: 'Row ID', path: 'rowId', type: 'string' },
+        { label: 'Action ID', path: 'actionId', type: 'string' },
+      ],
+    },
+  },
   selectionChange: {
     label: 'Selection change',
     payload: {

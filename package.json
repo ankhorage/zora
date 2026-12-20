@@ -1349,6 +1349,33 @@
         }
       },
       {
+        "id": "dataTable.action",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Action",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "rowId": {
+                "type": "string"
+              },
+              "actionId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "dataTable.rowActivate",
         "owner": "@ankhorage/zora",
         "access": [

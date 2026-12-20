@@ -11,6 +11,14 @@ export const dataTableMeta = {
   allowedChildren: [],
   blueprint: { label: 'Data table', defaultProps: { rows: [], columns: [], rowKey: 'id' } },
   events: {
+    action: {
+      label: 'Action',
+      eventType: 'dataTable.action',
+      payloadFields: [
+        { path: 'rowId', type: 'string' },
+        { path: 'actionId', type: 'string' },
+      ],
+    },
     sortChange: {
       label: 'Sort change',
       eventType: 'dataTable.sortChange',
