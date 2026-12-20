@@ -18,7 +18,10 @@ const explorerProps = {
       { key: 'uri', schema: { category: 'Data', type: 'string' } },
       { key: 'thumbnailUri', schema: { category: 'Media', type: 'string' } },
       { key: 'contentType', schema: { category: 'Data', type: 'string' } },
+      { key: 'width', schema: { category: 'Media', type: 'number' } },
+      { key: 'height', schema: { category: 'Media', type: 'number' } },
       { key: 'sizeBytes', schema: { category: 'Data', type: 'number' } },
+      { key: 'durationSeconds', schema: { category: 'Media', type: 'number' } },
       { key: 'providerId', schema: { category: 'Identity', type: 'string' } },
       { key: 'disabled', schema: { category: 'State', type: 'boolean' } },
     ],
@@ -55,6 +58,12 @@ const explorerProps = {
   onActivate: { category: 'Events', type: 'action' },
   onLoadMore: { category: 'Events', type: 'action' },
   onRequestPermission: { category: 'Events', type: 'action' },
+} as const;
+
+const mediaExplorerProps = {
+  ...explorerProps,
+  showMetadata: { category: 'Content', default: false, type: 'boolean' },
+  thumbnailAspectRatio: { category: 'Layout', default: 1, type: 'number' },
 } as const;
 
 const explorerEvents = {
@@ -101,7 +110,7 @@ export const mediaExplorerMeta = {
     defaultProps: { items: [], selectionMode: 'single', tileSize: 120 },
   },
   events: explorerEvents,
-  props: explorerProps,
+  props: mediaExplorerProps,
 } as const satisfies ZoraComponentMeta;
 
 export const fileExplorerMeta = {
