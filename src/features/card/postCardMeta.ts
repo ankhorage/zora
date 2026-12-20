@@ -1,5 +1,6 @@
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+import { avatarMeta } from '../avatar/avatarMeta';
 
 export const postCardMeta = {
   name: 'PostCard',
@@ -22,9 +23,15 @@ export const postCardMeta = {
       text: 'Share an update, image, or announcement with a reusable ZORA PostCard.',
     },
   },
+  slots: {
+    media: {
+      label: 'Media',
+      allowedChildren: ['Image', 'Video'],
+    },
+  },
   props: {
     author: {
-      type: 'array',
+      type: 'object',
       category: 'Content',
       label: 'Author',
       itemSchema: [
@@ -44,12 +51,28 @@ export const postCardMeta = {
             type: 'string',
           },
         },
+        {
+          key: 'avatar',
+          schema: {
+            type: 'object',
+            category: 'Content',
+            label: 'Avatar',
+            itemSchema: Object.entries(avatarMeta.props).map(([key, schema]) => ({ key, schema })),
+          },
+        },
       ],
     },
     text: {
       category: 'Content',
       label: 'Text',
       type: 'string',
+    },
+    contentOrder: {
+      type: 'enum',
+      category: 'Layout',
+      label: 'Content order',
+      enum: ['textFirst', 'mediaFirst'],
+      default: 'textFirst',
     },
     compact: {
       category: 'Layout',
