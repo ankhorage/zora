@@ -28,7 +28,7 @@
         "xss": "^1.0.17",
       },
       "devDependencies": {
-        "@ankhorage/devtools": "^3.4.6",
+        "@ankhorage/devtools": "^3.4.7",
         "@ankhorage/paradox": "^0.7.8",
         "@react-native-vector-icons/fontawesome": "^14.0.2",
         "@react-native-vector-icons/fontawesome5": "^14.0.2",
