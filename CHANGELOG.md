@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.7.3
+
+### Patch Changes
+
+- eca64cb: Update dependencies: `@ankhorage/navigator`.
+
 ## 33.7.2
 
 ### Patch Changes
