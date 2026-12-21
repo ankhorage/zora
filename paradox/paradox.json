@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.6.3",
+      "value": "v33.7.0",
       "color": "cb3837"
     },
     {
@@ -7428,6 +7428,7 @@
         "src/features/structure-projection/projectSet.ts",
         "src/features/structure-projection/projectUnion.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createTextFragment.ts",
         "src/features/structure-projection/utils/dereferenceDescriptor.ts",
         "src/features/structure-projection/utils/resolveHint.ts",
         "src/types/structure-projection.ts"
@@ -95648,7 +95649,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectNode.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       }
     },
@@ -95659,7 +95660,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectNode.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -95731,12 +95732,12 @@
     },
     {
       "name": "projectScalar",
-      "description": "Project a string, number, integer, boolean or null scalar to one bound Field control.",
+      "description": "Project a scalar or constrained string to one bound Field control.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 31,
+        "line": 36,
         "column": 1
       }
     },
@@ -95747,7 +95748,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 76,
+        "line": 83,
         "column": 1
       }
     },
@@ -95758,7 +95759,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 81,
+        "line": 88,
         "column": 1
       }
     },
@@ -95769,7 +95770,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 140,
+        "line": 147,
         "column": 1
       }
     },
@@ -103891,6 +103892,11 @@
       {
         "fromPath": "src/features/structure-projection/projectNode.ts",
         "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectNode.ts",
+        "toPath": "src/features/structure-projection/utils/createTextFragment.ts",
         "sourcePath": "src/features/structure-projection/projectNode.ts"
       },
       {
@@ -112675,6 +112681,12 @@
         "fromSymbol": "projectKind",
         "toSymbol": "projectScalar",
         "callExpression": "projectScalar",
+        "sourcePath": "src/features/structure-projection/projectNode.ts"
+      },
+      {
+        "fromSymbol": "projectKind",
+        "toSymbol": "createTextFragment",
+        "callExpression": "createTextFragment",
         "sourcePath": "src/features/structure-projection/projectNode.ts"
       },
       {

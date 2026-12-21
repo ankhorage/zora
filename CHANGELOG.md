@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.7.0
+
+### Minor Changes
+
+- 9e2882c: Project `constrained-string` descriptors with canonical text controls and show opaque values as non-editable leaves.
+
 ## 33.6.3
 
 ### Patch Changes
