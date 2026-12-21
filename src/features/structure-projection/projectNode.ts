@@ -14,6 +14,7 @@ import { projectScalar } from './projectScalar';
 import { projectSet } from './projectSet';
 import { projectUnion } from './projectUnion';
 import { createNodeId } from './utils/createNodeId';
+import { createTextFragment } from './utils/createTextFragment';
 import { dereferenceDescriptor } from './utils/dereferenceDescriptor';
 import { resolveHint } from './utils/resolveHint';
 
@@ -51,7 +52,12 @@ function projectKind(
   const { descriptor } = resolved;
   switch (descriptor.kind) {
     case 'scalar':
+    case 'constrained-string':
       return projectScalar(context, descriptor, position);
+    case 'opaque':
+      return createTextFragment(createNodeId(context, position.path), `${position.label}: opaque`, {
+        emphasis: 'muted',
+      });
     case 'enum':
       return projectEnum(context, descriptor, position);
     case 'object':
