@@ -1,5 +1,8 @@
 import type { BindingExpression, EventBinding, UiNode } from '@ankhorage/contracts';
-import type { StructureScalarDescriptor } from '@ankhorage/structure';
+import type {
+  StructureConstrainedStringDescriptor,
+  StructureScalarDescriptor,
+} from '@ankhorage/structure';
 
 import type {
   StructureProjectionContext,
@@ -18,6 +21,8 @@ import { createTextFragment } from './utils/createTextFragment';
 import { resolveEditor } from './utils/resolveEditor';
 import { resolveHint } from './utils/resolveHint';
 
+type StructureStringDescriptor = StructureConstrainedStringDescriptor | StructureScalarDescriptor;
+
 interface Control {
   readonly eventName: string;
   readonly node: UiNode;
@@ -27,22 +32,24 @@ interface Control {
   readonly read: (value: BindingExpression) => BindingExpression;
 }
 
-/*** Project a string, number, integer, boolean or null scalar to one bound Field control. */
+/*** Project a scalar or constrained string to one bound Field control. */
 export function projectScalar(
   context: StructureProjectionContext,
-  descriptor: StructureScalarDescriptor,
+  descriptor: StructureStringDescriptor,
   position: StructureProjectionPosition,
 ): StructureProjectionFragment {
   const id = createNodeId(context, position.path);
   const hint = resolveHint(context, position);
-  if (descriptor.type === 'null') {
+  if (descriptor.kind === 'scalar' && descriptor.type === 'null') {
     return createTextFragment(id, `${hint.label ?? position.label}: null`, { emphasis: 'muted' });
   }
 
   const editable = hint.readOnly !== true && context.mutationCapability !== undefined;
   const editors = resolveEditor(
     hint,
-    descriptor.type === 'string' ? ['date', 'multiline', 'password'] : [],
+    descriptor.kind === 'constrained-string' || descriptor.type === 'string'
+      ? ['date', 'multiline', 'password']
+      : [],
     position,
   );
   const control = createControl(
@@ -80,12 +87,12 @@ function identity(value: BindingExpression): BindingExpression {
 /*** Pick the existing ZORA control for one scalar type and editor hint. */
 function createControl(
   id: string,
-  descriptor: StructureScalarDescriptor,
+  descriptor: StructureStringDescriptor,
   editor: string | undefined,
   placeholder: string | undefined,
   editable: boolean,
 ): Control {
-  if (descriptor.type === 'boolean') {
+  if (descriptor.kind === 'scalar' && descriptor.type === 'boolean') {
     return {
       eventName: 'checkedChange',
       node: { id, type: 'Switch', props: { disabled: !editable } },
@@ -124,13 +131,13 @@ function createControl(
     },
     // TextInput.value is a string: numeric owner values are read through the Runtime string transform.
     read:
-      descriptor.type === 'string'
+      descriptor.kind === 'constrained-string' || descriptor.type === 'string'
         ? identity
         : (value) => ({ kind: 'transform', transforms: ['string'], value }),
     type: 'TextInput',
     valueProp: 'value',
     written:
-      descriptor.type === 'string'
+      descriptor.kind === 'constrained-string' || descriptor.type === 'string'
         ? typed
         : { kind: 'transform', transforms: ['number'], value: typed },
   };
