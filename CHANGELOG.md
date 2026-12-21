@@ -1,5 +1,12 @@
 # Changelog
 
+## 33.7.1
+
+### Patch Changes
+
+- 95be2bf: Update dependencies: `@ankhorage/navigator`.
+- c8df8d0: Update dependencies: `react-native-enriched-html`.
+
 ## 33.7.0
 
 ### Minor Changes
