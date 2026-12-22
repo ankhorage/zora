@@ -1,6 +1,7 @@
 import type React from 'react';
 
 import type {
+  Responsive,
   AbsoluteViewPlacement as SurfaceAbsoluteViewPlacement,
   AbsoluteViewProps as SurfaceAbsoluteViewProps,
   DividerProps as SurfaceDividerProps,
@@ -13,7 +14,10 @@ import type { ZoraBaseProps } from './base';
 
 export type ZoraContentWidth = 'default' | 'narrow' | 'wide';
 
-export interface ViewProps extends ZoraBaseProps, Omit<SurfaceViewProps, 'mode' | 'themeId'> {}
+export interface ViewProps extends ZoraBaseProps, Omit<SurfaceViewProps, 'mode' | 'themeId'> {
+  /** Controls whether the View subtree renders at the active Surface breakpoint. */
+  when?: Responsive<boolean>;
+}
 export interface ScrollViewProps
   extends ZoraBaseProps, Omit<SurfaceScrollViewProps, 'mode' | 'testID' | 'themeId'> {}
 export interface DividerProps

@@ -56,4 +56,13 @@ describe('View authoring metadata', () => {
     expect(viewMeta.props.justify.responsive).toBe(true);
     expect(viewMeta.props.wrap.responsive).toBe(true);
   });
+
+  test('declares Surface Show visibility with the portable responsive boolean contract', () => {
+    expect(viewMeta.props.when).toEqual({
+      category: 'Layout',
+      label: 'Visible when',
+      responsive: true,
+      type: 'boolean',
+    });
+  });
 });

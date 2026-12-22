@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { Show } from '@ankhorage/surface/show';
 import { View as SurfaceView } from '@ankhorage/surface/view';
 
 import type { ViewProps } from '../../../../types/layout';
@@ -16,13 +17,16 @@ function ViewInner({
   interactionPolicy: _interactionPolicy,
   backgroundLayers,
   safeArea = [],
+  when,
   ...props
 }: ViewProps) {
-  return (
+  const view = (
     <SurfaceView
       {...props}
       backgroundLayers={resolveBackgroundLayers(backgroundLayers)}
       safeArea={safeArea}
     />
   );
+
+  return when === undefined ? view : <Show when={when}>{view}</Show>;
 }

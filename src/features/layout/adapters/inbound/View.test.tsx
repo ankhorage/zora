@@ -136,3 +136,23 @@ test('malformed gradient layers are dropped before Surface and do not crash rend
     root.unmount();
   });
 });
+
+test('renders View content by default without a responsive visibility condition', () => {
+  const container = browser.document.createElement('div');
+  const root = createRoot(container as unknown as Element);
+
+  act(() => {
+    root.render(
+      <ThemeProvider>
+        <View>
+          <button type="button">Always visible</button>
+        </View>
+      </ThemeProvider>,
+    );
+  });
+
+  expect(container.querySelector('button')?.textContent).toBe('Always visible');
+  act(() => {
+    root.unmount();
+  });
+});
