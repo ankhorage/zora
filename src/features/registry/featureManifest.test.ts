@@ -1,6 +1,5 @@
-import { existsSync } from 'node:fs';
-
 import { expect, test } from 'bun:test';
+import { existsSync } from 'node:fs';
 
 import { FEATURE_MANIFEST_ELEMENTS } from '../../constants/authoring';
 
