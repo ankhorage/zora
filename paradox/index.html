@@ -443,6 +443,21 @@
       <small>13 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/carousel/CarouselSwipe.tsx">
+      src/features/carousel/CarouselSwipe.tsx
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/carousel/CarouselSwipe.web.tsx">
+      src/features/carousel/CarouselSwipe.web.tsx
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/carousel/resolveCarouselSwipeDirection.ts">
+      src/features/carousel/resolveCarouselSwipeDirection.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/carousel/useCarouselPlayback.ts">
       src/features/carousel/useCarouselPlayback.ts
       <small>3 functions</small>
@@ -2444,7 +2459,7 @@
       <div class="summary">
         <div><strong>738</strong><span class="muted">public exports</span></div>
         <div><strong>164</strong><span class="muted">components</span></div>
-        <div><strong>856</strong><span class="muted">modules</span></div>
+        <div><strong>860</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -3212,21 +3227,41 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/theme-recipe.ts</code></p>
     <p><strong>Exports:</strong> <code>cardThemeRecipeMeta</code></p>
-  </article><article class="item" data-search="src/features/carousel/Carousel.tsx src/features/carousel/useCarouselPlayback.ts src/features/theme/composition/useZoraTheme.ts src/types/carousel.ts Carousel">
+  </article><article class="item" data-search="src/features/carousel/Carousel.tsx src/features/carousel/CarouselSwipe.tsx src/features/carousel/useCarouselPlayback.ts src/features/theme/composition/useZoraTheme.ts src/types/carousel.ts Carousel">
     <h3>src/features/carousel/Carousel.tsx</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/carousel/useCarouselPlayback.ts</code>, <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/types/carousel.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/carousel/CarouselSwipe.tsx</code>, <code>src/features/carousel/useCarouselPlayback.ts</code>, <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/types/carousel.ts</code></p>
     <p><strong>Exports:</strong> <code>Carousel</code></p>
   </article><article class="item" data-search="src/features/carousel/carouselMeta.ts src/constants/authoring.ts src/types/authoring.ts carouselMeta">
     <h3>src/features/carousel/carouselMeta.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/constants/authoring.ts</code>, <code>src/types/authoring.ts</code></p>
     <p><strong>Exports:</strong> <code>carouselMeta</code></p>
+  </article><article class="item" data-search="src/features/carousel/CarouselSwipe.tsx src/features/carousel/CarouselSwipeProps.ts src/features/carousel/resolveCarouselSwipeDirection.ts CarouselSwipe">
+    <h3>src/features/carousel/CarouselSwipe.tsx</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/carousel/CarouselSwipeProps.ts</code>, <code>src/features/carousel/resolveCarouselSwipeDirection.ts</code></p>
+    <p><strong>Exports:</strong> <code>CarouselSwipe</code></p>
+  </article><article class="item" data-search="src/features/carousel/CarouselSwipe.web.tsx src/features/carousel/CarouselSwipeProps.ts src/features/carousel/resolveCarouselSwipeDirection.ts CarouselSwipe">
+    <h3>src/features/carousel/CarouselSwipe.web.tsx</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/carousel/CarouselSwipeProps.ts</code>, <code>src/features/carousel/resolveCarouselSwipeDirection.ts</code></p>
+    <p><strong>Exports:</strong> <code>CarouselSwipe</code></p>
+  </article><article class="item" data-search="src/features/carousel/CarouselSwipeProps.ts CarouselSwipeProps">
+    <h3>src/features/carousel/CarouselSwipeProps.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>CarouselSwipeProps</code></p>
   </article><article class="item" data-search="src/features/carousel/public.ts Carousel CarouselProps CarouselSlide CarouselTransition">
     <h3>src/features/carousel/public.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>Carousel</code>, <code>CarouselProps</code>, <code>CarouselSlide</code>, <code>CarouselTransition</code></p>
+  </article><article class="item" data-search="src/features/carousel/resolveCarouselSwipeDirection.ts resolveCarouselSwipeDirection">
+    <h3>src/features/carousel/resolveCarouselSwipeDirection.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>resolveCarouselSwipeDirection</code></p>
   </article><article class="item" data-search="src/features/carousel/useCarouselPlayback.ts src/types/carousel.ts useCarouselPlayback">
     <h3>src/features/carousel/useCarouselPlayback.ts</h3>
     <p class="muted">Referenced module</p>
@@ -8066,7 +8101,7 @@ radius, tone, and responsive header layout without hand-assembling primitives.</
               <article class="item" id="symbol-carousel" data-search="Carousel  function src/features/carousel/Carousel.tsx Present images, arbitrary React content, or both as a cross-platform slideshow.&#10;A published web artifact exposes the same API without consumer source imports. CarouselProps ({&#10;  slides: providedSlides,&#10;  children,&#10;  interactionPolicy,&#10;  index,&#10;  defaultIndex,&#10;  onIndexChange,&#10;  autoPlay,&#10;  paused,&#10;  loop,&#10;  intervalMs,&#10;  transition = &#39;fade&#39;,&#10;  enterDurationMs = 1200,&#10;  exitDurationMs = 800,&#10;  initialScale = 1.06,&#10;  animateOnMount = false,&#10;  reducedMotion,&#10;  showProgress = true,&#10;  progressHeight = 4,&#10;  progressTrackColor,&#10;  progressIndicatorColor,&#10;  progressTrackStyle,&#10;  progressIndicatorStyle,&#10;  showArrows = false,&#10;  showIndicators = false,&#10;  previousLabel = &#39;Previous slide&#39;,&#10;  nextLabel = &#39;Next slide&#39;,&#10;  controlColor,&#10;  controlBackgroundColor,&#10;  controlsStyle,&#10;  activeIndicatorColor,&#10;  inactiveIndicatorColor,&#10;  indicatorsStyle,&#10;  resizeMode = &#39;cover&#39;,&#10;  imageStyle,&#10;  style,&#10;  renderImage,&#10;  testID,&#10;}: CarouselProps) =&gt; React.JSX.Element | null">
     <h4>Carousel</h4>
     
-    <p class="muted">function • <code>src/features/carousel/Carousel.tsx:13:1</code></p>
+    <p class="muted">function • <code>src/features/carousel/Carousel.tsx:14:1</code></p>
     <p>Present images, arbitrary React content, or both as a cross-platform slideshow.
 A published web artifact exposes the same API without consumer source imports.</p>
     
@@ -47898,7 +47933,7 @@ radius, tone, and responsive header layout without hand-assembling primitives.</
     </table>
   </article><article class="item" id="component-carousel" data-search="Carousel src/features/carousel/Carousel.tsx Present images, arbitrary React content, or both as a cross-platform slideshow.&#10;A published web artifact exposes the same API without consumer source imports. activeIndicatorColor string | undefined animateOnMount boolean | undefined autoPlay boolean | undefined children ReactNode | undefined controlBackgroundColor string | undefined controlColor string | undefined controlsStyle StyleProp&lt;ViewStyle&gt; | undefined defaultIndex number | undefined enterDurationMs number | undefined exitDurationMs number | undefined imageStyle StyleProp&lt;ImageStyle&gt; | undefined inactiveIndicatorColor string | undefined index number | undefined indicatorsStyle StyleProp&lt;ViewStyle&gt; | undefined initialScale number | undefined interactionPolicy InteractionPolicy | undefined intervalMs number | undefined loop boolean | undefined nextLabel string | undefined onIndexChange (index: number) =&gt; void | undefined paused boolean | undefined previousLabel string | undefined progressHeight number | undefined progressIndicatorColor string | undefined progressIndicatorStyle StyleProp&lt;ViewStyle&gt; | undefined progressTrackColor string | undefined progressTrackStyle StyleProp&lt;ViewStyle&gt; | undefined reducedMotion boolean | undefined renderImage (slide: CarouselSlide, index: number) =&gt; ReactNode | undefined resizeMode ImageResizeMode | undefined showArrows boolean | undefined showIndicators boolean | undefined showProgress boolean | undefined slides readonly CarouselSlide[] | undefined style StyleProp&lt;ViewStyle&gt; | undefined testID string | undefined transition CarouselTransition | undefined">
     <h3>Carousel</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:13:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:14:1</code></p>
     <p>Present images, arbitrary React content, or both as a cross-platform slideshow.
 A published web artifact exposes the same API without consumer source imports.</p>
     
@@ -65383,6 +65418,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_utils_themeRecipeMeta_ts --&gt; module_src_types_theme_recipe_ts
   module_src_features_carousel_Carousel_tsx[&quot;src/features/carousel/Carousel.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_carousel_Carousel_tsx
+  module_src_features_carousel_Carousel_tsx --&gt; module_src_features_carousel_CarouselSwipe_tsx
   module_src_features_carousel_Carousel_tsx --&gt; module_src_features_carousel_useCarouselPlayback_ts
   module_src_features_carousel_Carousel_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_carousel_Carousel_tsx --&gt; module_src_types_carousel_ts
@@ -65390,8 +65426,20 @@ Requires React 19.3 or newer on web.</p>
   package__ankhorage_zora -.-&gt; module_src_features_carousel_carouselMeta_ts
   module_src_features_carousel_carouselMeta_ts --&gt; module_src_constants_authoring_ts
   module_src_features_carousel_carouselMeta_ts --&gt; module_src_types_authoring_ts
+  module_src_features_carousel_CarouselSwipe_tsx[&quot;src/features/carousel/CarouselSwipe.tsx&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_carousel_CarouselSwipe_tsx
+  module_src_features_carousel_CarouselSwipe_tsx --&gt; module_src_features_carousel_CarouselSwipeProps_ts
+  module_src_features_carousel_CarouselSwipe_tsx --&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
+  module_src_features_carousel_CarouselSwipe_web_tsx[&quot;src/features/carousel/CarouselSwipe.web.tsx&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_carousel_CarouselSwipe_web_tsx
+  module_src_features_carousel_CarouselSwipe_web_tsx --&gt; module_src_features_carousel_CarouselSwipeProps_ts
+  module_src_features_carousel_CarouselSwipe_web_tsx --&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
+  module_src_features_carousel_CarouselSwipeProps_ts[&quot;src/features/carousel/CarouselSwipeProps.ts&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_carousel_CarouselSwipeProps_ts
   module_src_features_carousel_public_ts[&quot;src/features/carousel/public.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_carousel_public_ts
+  module_src_features_carousel_resolveCarouselSwipeDirection_ts[&quot;src/features/carousel/resolveCarouselSwipeDirection.ts&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
   module_src_features_carousel_useCarouselPlayback_ts[&quot;src/features/carousel/useCarouselPlayback.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_carousel_useCarouselPlayback_ts
   module_src_features_carousel_useCarouselPlayback_ts --&gt; module_src_types_carousel_ts
@@ -69234,6 +69282,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_utils_themeRecipeMeta_ts --&gt; module_src_types_theme_recipe_ts
   module_src_features_carousel_Carousel_tsx[&quot;src/features/carousel/Carousel.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_carousel_Carousel_tsx
+  module_src_features_carousel_Carousel_tsx --&gt; module_src_features_carousel_CarouselSwipe_tsx
   module_src_features_carousel_Carousel_tsx --&gt; module_src_features_carousel_useCarouselPlayback_ts
   module_src_features_carousel_Carousel_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_carousel_Carousel_tsx --&gt; module_src_types_carousel_ts
@@ -69241,8 +69290,20 @@ Requires React 19.3 or newer on web.</p>
   package__ankhorage_zora -.-&gt; module_src_features_carousel_carouselMeta_ts
   module_src_features_carousel_carouselMeta_ts --&gt; module_src_constants_authoring_ts
   module_src_features_carousel_carouselMeta_ts --&gt; module_src_types_authoring_ts
+  module_src_features_carousel_CarouselSwipe_tsx[&quot;src/features/carousel/CarouselSwipe.tsx&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_carousel_CarouselSwipe_tsx
+  module_src_features_carousel_CarouselSwipe_tsx --&gt; module_src_features_carousel_CarouselSwipeProps_ts
+  module_src_features_carousel_CarouselSwipe_tsx --&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
+  module_src_features_carousel_CarouselSwipe_web_tsx[&quot;src/features/carousel/CarouselSwipe.web.tsx&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_carousel_CarouselSwipe_web_tsx
+  module_src_features_carousel_CarouselSwipe_web_tsx --&gt; module_src_features_carousel_CarouselSwipeProps_ts
+  module_src_features_carousel_CarouselSwipe_web_tsx --&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
+  module_src_features_carousel_CarouselSwipeProps_ts[&quot;src/features/carousel/CarouselSwipeProps.ts&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_carousel_CarouselSwipeProps_ts
   module_src_features_carousel_public_ts[&quot;src/features/carousel/public.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_carousel_public_ts
+  module_src_features_carousel_resolveCarouselSwipeDirection_ts[&quot;src/features/carousel/resolveCarouselSwipeDirection.ts&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
   module_src_features_carousel_useCarouselPlayback_ts[&quot;src/features/carousel/useCarouselPlayback.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_carousel_useCarouselPlayback_ts
   module_src_features_carousel_useCarouselPlayback_ts --&gt; module_src_types_carousel_ts
@@ -72661,7 +72722,11 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_utils_themeRecipeMeta_ts[&quot;src/features/card/utils/themeRecipeMeta.ts&quot;]
   module_src_features_carousel_Carousel_tsx[&quot;src/features/carousel/Carousel.tsx&quot;]
   module_src_features_carousel_carouselMeta_ts[&quot;src/features/carousel/carouselMeta.ts&quot;]
+  module_src_features_carousel_CarouselSwipe_tsx[&quot;src/features/carousel/CarouselSwipe.tsx&quot;]
+  module_src_features_carousel_CarouselSwipe_web_tsx[&quot;src/features/carousel/CarouselSwipe.web.tsx&quot;]
+  module_src_features_carousel_CarouselSwipeProps_ts[&quot;src/features/carousel/CarouselSwipeProps.ts&quot;]
   module_src_features_carousel_public_ts[&quot;src/features/carousel/public.ts&quot;]
+  module_src_features_carousel_resolveCarouselSwipeDirection_ts[&quot;src/features/carousel/resolveCarouselSwipeDirection.ts&quot;]
   module_src_features_carousel_useCarouselPlayback_ts[&quot;src/features/carousel/useCarouselPlayback.ts&quot;]
   module_src_features_chart_adapters_inbound_LineChart_tsx[&quot;src/features/chart/adapters/inbound/LineChart.tsx&quot;]
   module_src_features_chart_application_resolveLineChartGeometry_ts[&quot;src/features/chart/application/resolveLineChartGeometry.ts&quot;]
@@ -73702,11 +73767,16 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_utils_resolveCardThemeRecipe_ts --&gt; module_src_types_card_ts
   module_src_features_card_utils_resolveCardVariant_ts --&gt; module_src_types_card_ts
   module_src_features_card_utils_themeRecipeMeta_ts --&gt; module_src_types_theme_recipe_ts
+  module_src_features_carousel_Carousel_tsx --&gt; module_src_features_carousel_CarouselSwipe_tsx
   module_src_features_carousel_Carousel_tsx --&gt; module_src_features_carousel_useCarouselPlayback_ts
   module_src_features_carousel_Carousel_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_carousel_Carousel_tsx --&gt; module_src_types_carousel_ts
   module_src_features_carousel_carouselMeta_ts --&gt; module_src_constants_authoring_ts
   module_src_features_carousel_carouselMeta_ts --&gt; module_src_types_authoring_ts
+  module_src_features_carousel_CarouselSwipe_tsx --&gt; module_src_features_carousel_CarouselSwipeProps_ts
+  module_src_features_carousel_CarouselSwipe_tsx --&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
+  module_src_features_carousel_CarouselSwipe_web_tsx --&gt; module_src_features_carousel_CarouselSwipeProps_ts
+  module_src_features_carousel_CarouselSwipe_web_tsx --&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
   module_src_features_carousel_useCarouselPlayback_ts --&gt; module_src_types_carousel_ts
   module_src_features_chart_adapters_inbound_LineChart_tsx --&gt; module_src_features_chart_application_resolveLineChartGeometry_ts
   module_src_features_chart_adapters_inbound_LineChart_tsx --&gt; module_src_features_grid_rulers_public_ts
@@ -75654,7 +75724,11 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_utils_themeRecipeMeta_ts[&quot;src/features/card/utils/themeRecipeMeta.ts&quot;]
   module_src_features_carousel_Carousel_tsx[&quot;src/features/carousel/Carousel.tsx&quot;]
   module_src_features_carousel_carouselMeta_ts[&quot;src/features/carousel/carouselMeta.ts&quot;]
+  module_src_features_carousel_CarouselSwipe_tsx[&quot;src/features/carousel/CarouselSwipe.tsx&quot;]
+  module_src_features_carousel_CarouselSwipe_web_tsx[&quot;src/features/carousel/CarouselSwipe.web.tsx&quot;]
+  module_src_features_carousel_CarouselSwipeProps_ts[&quot;src/features/carousel/CarouselSwipeProps.ts&quot;]
   module_src_features_carousel_public_ts[&quot;src/features/carousel/public.ts&quot;]
+  module_src_features_carousel_resolveCarouselSwipeDirection_ts[&quot;src/features/carousel/resolveCarouselSwipeDirection.ts&quot;]
   module_src_features_carousel_useCarouselPlayback_ts[&quot;src/features/carousel/useCarouselPlayback.ts&quot;]
   module_src_features_chart_adapters_inbound_LineChart_tsx[&quot;src/features/chart/adapters/inbound/LineChart.tsx&quot;]
   module_src_features_chart_application_resolveLineChartGeometry_ts[&quot;src/features/chart/application/resolveLineChartGeometry.ts&quot;]
@@ -76695,11 +76769,16 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_utils_resolveCardThemeRecipe_ts --&gt; module_src_types_card_ts
   module_src_features_card_utils_resolveCardVariant_ts --&gt; module_src_types_card_ts
   module_src_features_card_utils_themeRecipeMeta_ts --&gt; module_src_types_theme_recipe_ts
+  module_src_features_carousel_Carousel_tsx --&gt; module_src_features_carousel_CarouselSwipe_tsx
   module_src_features_carousel_Carousel_tsx --&gt; module_src_features_carousel_useCarouselPlayback_ts
   module_src_features_carousel_Carousel_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_carousel_Carousel_tsx --&gt; module_src_types_carousel_ts
   module_src_features_carousel_carouselMeta_ts --&gt; module_src_constants_authoring_ts
   module_src_features_carousel_carouselMeta_ts --&gt; module_src_types_authoring_ts
+  module_src_features_carousel_CarouselSwipe_tsx --&gt; module_src_features_carousel_CarouselSwipeProps_ts
+  module_src_features_carousel_CarouselSwipe_tsx --&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
+  module_src_features_carousel_CarouselSwipe_web_tsx --&gt; module_src_features_carousel_CarouselSwipeProps_ts
+  module_src_features_carousel_CarouselSwipe_web_tsx --&gt; module_src_features_carousel_resolveCarouselSwipeDirection_ts
   module_src_features_carousel_useCarouselPlayback_ts --&gt; module_src_types_carousel_ts
   module_src_features_chart_adapters_inbound_LineChart_tsx --&gt; module_src_features_chart_application_resolveLineChartGeometry_ts
   module_src_features_chart_adapters_inbound_LineChart_tsx --&gt; module_src_features_grid_rulers_public_ts
@@ -78649,7 +78728,11 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_utils_themeRecipeMeta_ts[&quot;src/features/card/utils/themeRecipeMeta.ts&quot;]
   module_src_features_carousel_Carousel_tsx[&quot;src/features/carousel/Carousel.tsx&quot;]
   module_src_features_carousel_carouselMeta_ts[&quot;src/features/carousel/carouselMeta.ts&quot;]
+  module_src_features_carousel_CarouselSwipe_tsx[&quot;src/features/carousel/CarouselSwipe.tsx&quot;]
+  module_src_features_carousel_CarouselSwipe_web_tsx[&quot;src/features/carousel/CarouselSwipe.web.tsx&quot;]
+  module_src_features_carousel_CarouselSwipeProps_ts[&quot;src/features/carousel/CarouselSwipeProps.ts&quot;]
   module_src_features_carousel_public_ts[&quot;src/features/carousel/public.ts&quot;]
+  module_src_features_carousel_resolveCarouselSwipeDirection_ts[&quot;src/features/carousel/resolveCarouselSwipeDirection.ts&quot;]
   module_src_features_carousel_useCarouselPlayback_ts[&quot;src/features/carousel/useCarouselPlayback.ts&quot;]
   module_src_features_chart_adapters_inbound_LineChart_tsx[&quot;src/features/chart/adapters/inbound/LineChart.tsx&quot;]
   module_src_features_chart_application_resolveLineChartGeometry_ts[&quot;src/features/chart/application/resolveLineChartGeometry.ts&quot;]
@@ -81589,7 +81672,11 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_card_utils_themeRecipeMeta_ts[&quot;src/features/card/utils/themeRecipeMeta.ts&quot;]
   module_src_features_carousel_Carousel_tsx[&quot;src/features/carousel/Carousel.tsx&quot;]
   module_src_features_carousel_carouselMeta_ts[&quot;src/features/carousel/carouselMeta.ts&quot;]
+  module_src_features_carousel_CarouselSwipe_tsx[&quot;src/features/carousel/CarouselSwipe.tsx&quot;]
+  module_src_features_carousel_CarouselSwipe_web_tsx[&quot;src/features/carousel/CarouselSwipe.web.tsx&quot;]
+  module_src_features_carousel_CarouselSwipeProps_ts[&quot;src/features/carousel/CarouselSwipeProps.ts&quot;]
   module_src_features_carousel_public_ts[&quot;src/features/carousel/public.ts&quot;]
+  module_src_features_carousel_resolveCarouselSwipeDirection_ts[&quot;src/features/carousel/resolveCarouselSwipeDirection.ts&quot;]
   module_src_features_carousel_useCarouselPlayback_ts[&quot;src/features/carousel/useCarouselPlayback.ts&quot;]
   module_src_features_chart_adapters_inbound_LineChart_tsx[&quot;src/features/chart/adapters/inbound/LineChart.tsx&quot;]
   module_src_features_chart_application_resolveLineChartGeometry_ts[&quot;src/features/chart/application/resolveLineChartGeometry.ts&quot;]
@@ -86179,57 +86266,88 @@ tile is the pressable target. Provide `accessibilityLabel` when no label is rend
       <h2>src/features/carousel/Carousel.tsx</h2>
       <article class="item" data-search="Carousel src/features/carousel/Carousel.tsx Present images, arbitrary React content, or both as a cross-platform slideshow.&#10;A published web artifact exposes the same API without consumer source imports.">
     <h3>Carousel</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:13:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:14:1</code></p>
     <p>Present images, arbitrary React content, or both as a cross-platform slideshow.
 A published web artifact exposes the same API without consumer source imports.</p>
 </article><article class="item" data-search="resolveCarouselSlides src/features/carousel/Carousel.tsx Preserves explicit React slides while deriving stable slide identities from keyed manifest nodes.">
     <h3>resolveCarouselSlides</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:229:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:236:1</code></p>
     <p>Preserves explicit React slides while deriving stable slide identities from keyed manifest nodes.</p>
 </article><article class="item" data-search="validateCarouselSlideChildren src/features/carousel/Carousel.tsx Validates original non-empty manifest children before React assigns positional keys.">
     <h3>validateCarouselSlideChildren</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:242:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:249:1</code></p>
     <p>Validates original non-empty manifest children before React assigns positional keys.</p>
 </article><article class="item" data-search="getCarouselSlideKey src/features/carousel/Carousel.tsx Gets a stable React key from a validated manifest slide child.">
     <h3>getCarouselSlideKey</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:249:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:256:1</code></p>
     <p>Gets a stable React key from a validated manifest slide child.</p>
 </article><article class="item" data-search="CarouselLayer src/features/carousel/Carousel.tsx Keep departing slides mounted for an animated overlap without unmounting content.">
     <h3>CarouselLayer</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:275:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:282:1</code></p>
     <p>Keep departing slides mounted for an animated overlap without unmounting content.</p>
 </article><article class="item" data-search="renderCarouselImage src/features/carousel/Carousel.tsx Retain consumer image behavior while observing readiness for adjacent-slide preloading.">
     <h3>renderCarouselImage</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:418:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:425:1</code></p>
     <p>Retain consumer image behavior while observing readiness for adjacent-slide preloading.</p>
 </article><article class="item" data-search="ensureMountedSlide src/features/carousel/Carousel.tsx Return an immutable mounted-key set containing one requested slide.">
     <h3>ensureMountedSlide</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:430:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:437:1</code></p>
     <p>Return an immutable mounted-key set containing one requested slide.</p>
 </article><article class="item" data-search="getPreloadedSlideKey src/features/carousel/Carousel.tsx Return the next slide key only after the active slide image is ready.">
     <h3>getPreloadedSlideKey</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:436:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:443:1</code></p>
     <p>Return the next slide key only after the active slide image is ready.</p>
 </article><article class="item" data-search="getNextSlideIndex src/features/carousel/Carousel.tsx Resolve the slide to preload without wrapping when looping is disabled.">
     <h3>getNextSlideIndex</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:446:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:453:1</code></p>
     <p>Resolve the slide to preload without wrapping when looping is disabled.</p>
 </article><article class="item" data-search="normalizeSlideIndex src/features/carousel/Carousel.tsx Clamp the initial server-rendered slide to the available slide collection.">
     <h3>normalizeSlideIndex</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:452:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:459:1</code></p>
     <p>Clamp the initial server-rendered slide to the available slide collection.</p>
 </article><article class="item" data-search="CarouselControls src/features/carousel/Carousel.tsx Render optional previous/next buttons without coupling the slide content to navigation.">
     <h3>CarouselControls</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:476:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:483:1</code></p>
     <p>Render optional previous/next buttons without coupling the slide content to navigation.</p>
 </article><article class="item" data-search="CarouselIndicators src/features/carousel/Carousel.tsx Render accessible selection dots for the currently controlled slide.">
     <h3>CarouselIndicators</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:528:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:535:1</code></p>
     <p>Render accessible selection dots for the currently controlled slide.</p>
 </article><article class="item" data-search="CarouselProgress src/features/carousel/Carousel.tsx Render an optional linear autoplay timer without adding any required UI to slides.">
     <h3>CarouselProgress</h3>
-    <p class="muted"><code>src/features/carousel/Carousel.tsx:576:1</code></p>
+    <p class="muted"><code>src/features/carousel/Carousel.tsx:583:1</code></p>
     <p>Render an optional linear autoplay timer without adding any required UI to slides.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-carousel-carouselswipe-tsx" class="view" data-view="src/features/carousel/CarouselSwipe.tsx" hidden>
+    <section class="panel">
+      <h2>src/features/carousel/CarouselSwipe.tsx</h2>
+      <article class="item" data-search="CarouselSwipe src/features/carousel/CarouselSwipe.tsx Recognizes native horizontal carousel swipes while leaving vertical scrolling and child presses intact.">
+    <h3>CarouselSwipe</h3>
+    <p class="muted"><code>src/features/carousel/CarouselSwipe.tsx:14:1</code></p>
+    <p>Recognizes native horizontal carousel swipes while leaving vertical scrolling and child presses intact.</p>
+</article><article class="item" data-search="handleGestureStateChange src/features/carousel/CarouselSwipe.tsx Commits a completed native pan while ignoring active, failed, and cancelled state changes.">
+    <h3>handleGestureStateChange</h3>
+    <p class="muted"><code>src/features/carousel/CarouselSwipe.tsx:16:9</code></p>
+    <p>Commits a completed native pan while ignoring active, failed, and cancelled state changes.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-carousel-carouselswipe-web-tsx" class="view" data-view="src/features/carousel/CarouselSwipe.web.tsx" hidden>
+    <section class="panel">
+      <h2>src/features/carousel/CarouselSwipe.web.tsx</h2>
+      <article class="item" data-search="CarouselSwipe src/features/carousel/CarouselSwipe.web.tsx Recognizes browser horizontal carousel swipes without claiming vertical nested scrolling.">
+    <h3>CarouselSwipe</h3>
+    <p class="muted"><code>src/features/carousel/CarouselSwipe.web.tsx:8:1</code></p>
+    <p>Recognizes browser horizontal carousel swipes without claiming vertical nested scrolling.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-carousel-resolvecarouselswipedirection-ts" class="view" data-view="src/features/carousel/resolveCarouselSwipeDirection.ts" hidden>
+    <section class="panel">
+      <h2>src/features/carousel/resolveCarouselSwipeDirection.ts</h2>
+      <article class="item" data-search="resolveCarouselSwipeDirection src/features/carousel/resolveCarouselSwipeDirection.ts Classifies an intentional horizontal drag without consuming vertical nested scrolling.">
+    <h3>resolveCarouselSwipeDirection</h3>
+    <p class="muted"><code>src/features/carousel/resolveCarouselSwipeDirection.ts:2:1</code></p>
+    <p>Classifies an intentional horizontal drag without consuming vertical nested scrolling.</p>
 </article>
     </section>
   </section><section id="view-src-features-carousel-usecarouselplayback-ts" class="view" data-view="src/features/carousel/useCarouselPlayback.ts" hidden>

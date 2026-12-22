@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.9.1",
+      "value": "v33.10.0",
       "color": "cb3837"
     },
     {
@@ -1760,6 +1760,7 @@
       "path": "src/features/carousel/Carousel.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/carousel/CarouselSwipe.tsx",
         "src/features/carousel/useCarouselPlayback.ts",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/types/carousel.ts"
@@ -1780,6 +1781,36 @@
       ]
     },
     {
+      "path": "src/features/carousel/CarouselSwipe.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/carousel/CarouselSwipeProps.ts",
+        "src/features/carousel/resolveCarouselSwipeDirection.ts"
+      ],
+      "exports": [
+        "CarouselSwipe"
+      ]
+    },
+    {
+      "path": "src/features/carousel/CarouselSwipe.web.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/carousel/CarouselSwipeProps.ts",
+        "src/features/carousel/resolveCarouselSwipeDirection.ts"
+      ],
+      "exports": [
+        "CarouselSwipe"
+      ]
+    },
+    {
+      "path": "src/features/carousel/CarouselSwipeProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CarouselSwipeProps"
+      ]
+    },
+    {
       "path": "src/features/carousel/public.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1788,6 +1819,14 @@
         "CarouselProps",
         "CarouselSlide",
         "CarouselTransition"
+      ]
+    },
+    {
+      "path": "src/features/carousel/resolveCarouselSwipeDirection.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveCarouselSwipeDirection"
       ]
     },
     {
@@ -17980,7 +18019,7 @@
       "modulePath": "src/features/carousel/Carousel.tsx",
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -64563,7 +64602,7 @@
       "modulePath": "src/features/carousel/Carousel.tsx",
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -87383,7 +87422,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -87394,7 +87433,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 229,
+        "line": 236,
         "column": 1
       }
     },
@@ -87405,7 +87444,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 242,
+        "line": 249,
         "column": 1
       }
     },
@@ -87416,7 +87455,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 249,
+        "line": 256,
         "column": 1
       }
     },
@@ -87427,7 +87466,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 275,
+        "line": 282,
         "column": 1
       }
     },
@@ -87438,7 +87477,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 418,
+        "line": 425,
         "column": 1
       }
     },
@@ -87449,7 +87488,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 430,
+        "line": 437,
         "column": 1
       }
     },
@@ -87460,7 +87499,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 436,
+        "line": 443,
         "column": 1
       }
     },
@@ -87471,7 +87510,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 446,
+        "line": 453,
         "column": 1
       }
     },
@@ -87482,7 +87521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 452,
+        "line": 459,
         "column": 1
       }
     },
@@ -87493,7 +87532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 476,
+        "line": 483,
         "column": 1
       }
     },
@@ -87504,7 +87543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 528,
+        "line": 535,
         "column": 1
       }
     },
@@ -87515,7 +87554,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 576,
+        "line": 583,
+        "column": 1
+      }
+    },
+    {
+      "name": "CarouselSwipe",
+      "description": "Recognizes native horizontal carousel swipes while leaving vertical scrolling and child presses intact.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/CarouselSwipe.tsx",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "handleGestureStateChange",
+      "description": "Commits a completed native pan while ignoring active, failed, and cancelled state changes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/CarouselSwipe.tsx",
+        "line": 16,
+        "column": 9
+      }
+    },
+    {
+      "name": "CarouselSwipe",
+      "description": "Recognizes browser horizontal carousel swipes without claiming vertical nested scrolling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/CarouselSwipe.web.tsx",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCarouselSwipeDirection",
+      "description": "Classifies an intentional horizontal drag without consuming vertical nested scrolling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/resolveCarouselSwipeDirection.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -101025,6 +101108,11 @@
       },
       {
         "fromPath": "src/features/carousel/Carousel.tsx",
+        "toPath": "src/features/carousel/CarouselSwipe.tsx",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromPath": "src/features/carousel/Carousel.tsx",
         "toPath": "src/features/carousel/useCarouselPlayback.ts",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
@@ -101037,6 +101125,26 @@
         "fromPath": "src/features/carousel/carouselMeta.ts",
         "toPath": "src/types/authoring.ts",
         "sourcePath": "src/features/carousel/carouselMeta.ts"
+      },
+      {
+        "fromPath": "src/features/carousel/CarouselSwipe.tsx",
+        "toPath": "src/features/carousel/CarouselSwipeProps.ts",
+        "sourcePath": "src/features/carousel/CarouselSwipe.tsx"
+      },
+      {
+        "fromPath": "src/features/carousel/CarouselSwipe.tsx",
+        "toPath": "src/features/carousel/resolveCarouselSwipeDirection.ts",
+        "sourcePath": "src/features/carousel/CarouselSwipe.tsx"
+      },
+      {
+        "fromPath": "src/features/carousel/CarouselSwipe.web.tsx",
+        "toPath": "src/features/carousel/CarouselSwipeProps.ts",
+        "sourcePath": "src/features/carousel/CarouselSwipe.web.tsx"
+      },
+      {
+        "fromPath": "src/features/carousel/CarouselSwipe.web.tsx",
+        "toPath": "src/features/carousel/resolveCarouselSwipeDirection.ts",
+        "sourcePath": "src/features/carousel/CarouselSwipe.web.tsx"
       },
       {
         "fromPath": "src/features/carousel/public.ts",
@@ -111923,6 +112031,12 @@
       },
       {
         "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "navigate",
+        "callExpression": "navigate",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
         "toSymbol": "markSlideLoaded",
         "callExpression": "markSlideLoaded",
         "sourcePath": "src/features/carousel/Carousel.tsx"
@@ -111970,10 +112084,28 @@
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
-        "fromSymbol": "src/features/carousel/Carousel.tsx",
-        "toSymbol": "navigate",
-        "callExpression": "navigate",
-        "sourcePath": "src/features/carousel/Carousel.tsx"
+        "fromSymbol": "handleGestureStateChange",
+        "toSymbol": "resolveCarouselSwipeDirection",
+        "callExpression": "resolveCarouselSwipeDirection",
+        "sourcePath": "src/features/carousel/CarouselSwipe.tsx"
+      },
+      {
+        "fromSymbol": "handleGestureStateChange",
+        "toSymbol": "onSwipe",
+        "callExpression": "onSwipe",
+        "sourcePath": "src/features/carousel/CarouselSwipe.tsx"
+      },
+      {
+        "fromSymbol": "onPanResponderRelease",
+        "toSymbol": "resolveCarouselSwipeDirection",
+        "callExpression": "resolveCarouselSwipeDirection",
+        "sourcePath": "src/features/carousel/CarouselSwipe.web.tsx"
+      },
+      {
+        "fromSymbol": "onPanResponderRelease",
+        "toSymbol": "onSwipe",
+        "callExpression": "onSwipe",
+        "sourcePath": "src/features/carousel/CarouselSwipe.web.tsx"
       },
       {
         "fromSymbol": "useCarouselPlayback",
@@ -132223,8 +132355,20 @@
       },
       {
         "fromComponent": "Carousel",
+        "toComponent": "CarouselSwipe",
+        "jsxElement": "<CarouselSwipe\n        enabled={!controlledWithoutHandler && slides.length > 1}\n        onSwipe={(swipeDirection) => navigate(activeIndex + swipeDirection, swipeDirection)}\n      >",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromComponent": "Carousel",
+        "toComponent": "View",
+        "jsxElement": "<View style={StyleSheet.absoluteFill}>",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromComponent": "Carousel",
         "toComponent": "CarouselLayer",
-        "jsxElement": "<CarouselLayer\n                active={activeIndex === slideIndex}\n                animate={slides.length > 1}\n                animateOnMount={animateOnMount || activeIndex !== initialIndex}\n                direction={direction}\n                enterDurationMs={enterDurationMs}\n                exitDurationMs={exitDurationMs}\n                imageStyle={imageStyle}\n                initialScale={initialScale}\n                key={slide.key}\n                reducedMotion={shouldReduceMotion}\n                renderImage={renderImage}\n                resizeMode={resizeMode}\n                slide={slide}\n                slideIndex={slideIndex}\n                transition={transition}\n                width={width}\n                onImageLoad={() => markSlideLoaded(slide.key)}\n                onTransitionComplete={completeTransition}\n              />",
+        "jsxElement": "<CarouselLayer\n                    active={activeIndex === slideIndex}\n                    animate={slides.length > 1}\n                    animateOnMount={animateOnMount || activeIndex !== initialIndex}\n                    direction={direction}\n                    enterDurationMs={enterDurationMs}\n                    exitDurationMs={exitDurationMs}\n                    imageStyle={imageStyle}\n                    initialScale={initialScale}\n                    key={slide.key}\n                    reducedMotion={shouldReduceMotion}\n                    renderImage={renderImage}\n                    resizeMode={resizeMode}\n                    slide={slide}\n                    slideIndex={slideIndex}\n                    transition={transition}\n                    width={width}\n                    onImageLoad={() => markSlideLoaded(slide.key)}\n                    onTransitionComplete={completeTransition}\n                  />",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {

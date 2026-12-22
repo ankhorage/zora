@@ -1,5 +1,12 @@
 # Changelog
 
+## 33.10.0
+
+### Minor Changes
+
+- fbcc9c3: Add controlled horizontal swipe navigation to Carousel while preserving its existing index-change contract.
+- 96855ac: Add owner-supplied binding context to Structure Projection mutation requests.
+
 ## 33.9.1
 
 ### Patch Changes

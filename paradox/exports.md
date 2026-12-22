@@ -1487,7 +1487,7 @@ Source: `src/types/card.ts:9:1`
 
 Kind: `function`
 Module: `src/features/carousel/Carousel.tsx`
-Source: `src/features/carousel/Carousel.tsx:13:1`
+Source: `src/features/carousel/Carousel.tsx:14:1`
 
 Present images, arbitrary React content, or both as a cross-platform slideshow.
 A published web artifact exposes the same API without consumer source imports.
