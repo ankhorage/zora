@@ -99,6 +99,24 @@ test('renders the controlled initial content slide without mounting deferred con
   expect(html).not.toContain('Create what matters');
 });
 
+test('renders keyed manifest children as stable Carousel slides', () => {
+  const html = renderToStaticMarkup(
+    React.createElement(
+      ZoraProvider,
+      undefined,
+      React.createElement(
+        Carousel,
+        { autoPlay: false, index: 0, transition: 'none' },
+        React.createElement('span', { key: 'intro' }, 'Manifest introduction'),
+        React.createElement('span', { key: 'outro' }, 'Deferred manifest conclusion'),
+      ),
+    ),
+  );
+
+  expect(html).toContain('Manifest introduction');
+  expect(html).not.toContain('Deferred manifest conclusion');
+});
+
 test('renders configurable accessible arrows, indicators and progress', () => {
   const slides = [
     { key: 'one', source: '/one.jpg' },
@@ -120,6 +138,35 @@ test('renders configurable accessible arrows, indicators and progress', () => {
   const minimal = renderCarousel({ slides, showProgress: false });
   expect(minimal).not.toContain('progress');
   expect(minimal).not.toContain('indicator-0');
+});
+
+test('preserves the numeric React index callback for existing consumers', async () => {
+  await withBrowserAsync(async (host) => {
+    const root = createRoot(host);
+    const selected: number[] = [];
+    try {
+      await renderCarouselAsync(
+        root,
+        React.createElement(
+          ZoraProvider,
+          undefined,
+          React.createElement(Carousel, {
+            autoPlay: false,
+            onIndexChange: (index) => selected.push(index),
+            showArrows: true,
+            slides: imageSlides,
+            testID: 'carousel',
+            transition: 'none',
+          }),
+        ),
+      );
+
+      await clickAsync(host, 'carousel-next');
+      expect(selected).toEqual([1]);
+    } finally {
+      await renderCarouselAsync(root, null);
+    }
+  });
 });
 
 test('preloads a following image only after the active image reports readiness', async () => {

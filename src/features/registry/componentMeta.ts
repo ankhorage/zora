@@ -30,6 +30,7 @@ import { mediaCardMeta } from '../card/mediaCardMeta';
 import { metricCardMeta } from '../card/metricCardMeta';
 import { postCardMeta } from '../card/postCardMeta';
 import { productCardMeta } from '../card/productCardMeta';
+import { carouselMeta } from '../carousel/carouselMeta';
 import { lineChartMeta } from '../chart/chartMeta';
 import { chatListItemMeta } from '../chat/chatListItemMeta';
 import { chatMessageBubbleMeta } from '../chat/chatMessageBubbleMeta';
@@ -167,6 +168,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   ButtonGroup: buttonGroupMeta,
   Card: cardMeta,
   Calendar: calendarMeta,
+  Carousel: carouselMeta,
   LineChart: lineChartMeta,
   Scheduler: schedulerMeta,
   Checkbox: checkboxMeta,

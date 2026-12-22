@@ -361,6 +361,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'Grid',
       'BarcodeScannerView',
       'ContentRail',
+      'Carousel',
       'Tabs',
       'TabList',
       'TabPanel',

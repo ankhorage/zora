@@ -1,7 +1,7 @@
 import React from 'react';
 import { AccessibilityInfo, Animated, Easing } from 'react-native';
 
-import type { CarouselProps } from '../../types/carousel';
+import type { CarouselProps, CarouselSlide } from '../../types/carousel';
 
 /*** Own controlled/uncontrolled slide navigation, autoplay, and progress lifecycle. */
 export function useCarouselPlayback({
@@ -13,6 +13,7 @@ export function useCarouselPlayback({
   paused = false,
   loop = true,
   intervalMs = 6000,
+  interactionPolicy,
   reducedMotion,
 }: CarouselPlaybackOptions) {
   const [uncontrolledIndex, setUncontrolledIndex] = React.useState(defaultIndex);
@@ -22,7 +23,8 @@ export function useCarouselPlayback({
   const shouldReduceMotion = reducedMotion ?? systemReducedMotion;
   const activeIndex = normalizeIndex(index ?? uncontrolledIndex, slides.length);
   const duration = Math.max(1, intervalMs);
-  const controlledWithoutHandler = index !== undefined && onIndexChange === undefined;
+  const controlledWithoutHandler =
+    interactionPolicy === 'passive' || (index !== undefined && onIndexChange === undefined);
   const canAdvance = loop || activeIndex < slides.length - 1;
   const shouldPlay =
     autoPlay && !paused && slides.length > 1 && canAdvance && !controlledWithoutHandler;
@@ -78,13 +80,15 @@ type CarouselPlaybackOptions = Pick<
   | 'autoPlay'
   | 'defaultIndex'
   | 'index'
+  | 'interactionPolicy'
   | 'intervalMs'
   | 'loop'
   | 'onIndexChange'
   | 'paused'
   | 'reducedMotion'
-  | 'slides'
->;
+> & {
+  readonly slides: readonly CarouselSlide[];
+};
 
 /*** Clamp a controlled index whenever the consumer changes the slide collection. */
 function normalizeIndex(value: number, count: number): number {

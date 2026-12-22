@@ -11,7 +11,9 @@ import { useCarouselPlayback } from './useCarouselPlayback';
  * A published web artifact exposes the same API without consumer source imports.
  */
 export function Carousel({
-  slides,
+  slides: providedSlides,
+  children,
+  interactionPolicy,
   index,
   defaultIndex,
   onIndexChange,
@@ -47,6 +49,7 @@ export function Carousel({
   renderImage,
   testID,
 }: CarouselProps) {
+  const slides = resolveCarouselSlides(providedSlides, children);
   const { theme } = useZoraTheme();
   const [width, setWidth] = React.useState(0);
   const initialIndex = normalizeSlideIndex(index ?? defaultIndex ?? 0, slides.length);
@@ -75,6 +78,7 @@ export function Carousel({
     paused,
     loop,
     intervalMs,
+    interactionPolicy,
     reducedMotion,
   });
 
@@ -219,6 +223,24 @@ export function Carousel({
       />
     </View>
   );
+}
+
+/*** Preserves explicit React slides while deriving stable slide identities from keyed manifest nodes. */
+function resolveCarouselSlides(
+  slides: CarouselProps['slides'],
+  children: CarouselProps['children'],
+): readonly CarouselSlide[] {
+  if (slides !== undefined) return slides;
+  return React.Children.toArray(children).map((content) => ({
+    content,
+    key: getCarouselSlideKey(content),
+  }));
+}
+
+/*** Requires a stable Runtime-rendered UiNode key instead of inventing an index identity. */
+function getCarouselSlideKey(content: React.ReactNode): string {
+  if (React.isValidElement(content) && content.key !== null) return String(content.key);
+  throw new Error('Carousel manifest slide children require stable React keys.');
 }
 
 interface CarouselLayerProps {
@@ -491,7 +513,7 @@ interface CarouselIndicatorsProps extends CarouselNavigationProps {
   readonly idleColor: string;
   readonly indicatorsStyle: CarouselProps['indicatorsStyle'];
   readonly show: boolean;
-  readonly slides: CarouselProps['slides'];
+  readonly slides: readonly CarouselSlide[];
 }
 
 /*** Render accessible selection dots for the currently controlled slide. */
