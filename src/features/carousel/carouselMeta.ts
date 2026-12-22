@@ -5,7 +5,7 @@ export const carouselMeta = {
   name: 'Carousel',
   category: 'pattern',
   description:
-    'Presents keyed UiNode slides with existing arrow and indicator controls. Swipe and drag gestures are unavailable.',
+    'Presents keyed UiNode slides with controlled arrows, indicators, and horizontal swipe navigation.',
   directManifestNode: true,
   allowedChildren: [...CONTAINER_ALLOWED_CHILDREN],
   blueprint: {
@@ -25,7 +25,8 @@ export const carouselMeta = {
     indexChange: {
       label: 'Selection change',
       eventType: 'carousel.indexChange',
-      description: 'Emitted when an arrow or indicator selects a zero-based slide index.',
+      description:
+        'Emitted when an arrow, indicator, or horizontal swipe selects a zero-based slide index.',
       payloadFields: [{ label: 'Index', path: 'value', type: 'number' }],
     },
   },
