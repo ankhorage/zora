@@ -38,6 +38,7 @@ export function createMutationEvent(
       target: {
         capability: context.mutationCapability,
         input: {
+          ...context.mutationContext,
           kind: createLiteral(mutation.kind),
           path: mutation.path,
           ...(mutation.kind === 'move-ordered-list-item'
