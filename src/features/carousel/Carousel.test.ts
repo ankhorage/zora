@@ -99,7 +99,7 @@ test('renders the controlled initial content slide without mounting deferred con
   expect(html).not.toContain('Create what matters');
 });
 
-test('renders keyed manifest children as stable Carousel slides', () => {
+test('renders explicitly keyed manifest children as stable Carousel slides', () => {
   const html = renderToStaticMarkup(
     React.createElement(
       ZoraProvider,
@@ -115,6 +115,22 @@ test('renders keyed manifest children as stable Carousel slides', () => {
 
   expect(html).toContain('Manifest introduction');
   expect(html).not.toContain('Deferred manifest conclusion');
+});
+
+test('rejects manifest children without explicit stable React keys', () => {
+  expect(() =>
+    renderToStaticMarkup(
+      React.createElement(
+        ZoraProvider,
+        undefined,
+        React.createElement(
+          Carousel,
+          { autoPlay: false, index: 0, transition: 'none' },
+          React.createElement('span', undefined, 'Unkeyed manifest child'),
+        ),
+      ),
+    ),
+  ).toThrow('Carousel manifest slide children require stable React keys.');
 });
 
 test('renders configurable accessible arrows, indicators and progress', () => {

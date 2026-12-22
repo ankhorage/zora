@@ -231,13 +231,15 @@ function resolveCarouselSlides(
   children: CarouselProps['children'],
 ): readonly CarouselSlide[] {
   if (slides !== undefined) return slides;
-  return React.Children.toArray(children).map((content) => ({
-    content,
-    key: getCarouselSlideKey(content),
-  }));
+  return (
+    React.Children.map(children, (content) => ({
+      content,
+      key: getCarouselSlideKey(content),
+    })) ?? []
+  );
 }
 
-/*** Requires a stable Runtime-rendered UiNode key instead of inventing an index identity. */
+/*** Requires a stable Runtime-rendered UiNode key before React normalizes child keys. */
 function getCarouselSlideKey(content: React.ReactNode): string {
   if (React.isValidElement(content) && content.key !== null) return String(content.key);
   throw new Error('Carousel manifest slide children require stable React keys.');
