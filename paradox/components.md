@@ -5842,6 +5842,7 @@ Export paths: `src/index.ts`
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | accept | `string \| undefined` | no | — |  |
+| actionLabel | `ZoraButtonLabel \| undefined` | no | — |  |
 | aspectRatio | `number \| undefined` | no | — |  |
 | description | `React.ReactNode` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
@@ -5860,6 +5861,7 @@ Export paths: `src/index.ts`
 | onUploadRequest | `((event: { asset: UploadAsset; }) => void) \| undefined` | no | — |  |
 | onValidationError | `((event: { message: string; }) => void) \| undefined` | no | — |  |
 | onValueChange | `((next: null \| UploadAsset) => void) \| undefined` | no | — |  |
+| presentation | `UploaderPresentation \| undefined` | no | — |  |
 | readOnly | `boolean \| undefined` | no | — |  |
 | required | `boolean \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
@@ -5894,7 +5896,7 @@ Export paths: `src/index.ts`
 
 ## View
 
-Source: `src/features/layout/adapters/inbound/View.tsx:10:14`
+Source: `src/features/layout/adapters/inbound/View.tsx:11:14`
 
 Adapts the token-aware Surface View primitive to ZORA theme scope.
 
@@ -5960,6 +5962,7 @@ Export paths: `src/index.ts`
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 | top | `Responsive<number> \| undefined` | no | — |  |
+| when | `Responsive<boolean> \| undefined` | no | — |  |
 | width | `Responsive<string \| number> \| undefined` | no | — |  |
 | wrap | `Responsive<"wrap" \| "nowrap"> \| undefined` | no | — |  |
 | zIndex | `Responsive<number> \| undefined` | no | — |  |

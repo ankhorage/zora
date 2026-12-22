@@ -1,5 +1,15 @@
 # Changelog
 
+## 33.8.0
+
+### Minor Changes
+
+- ccd3dee: Add a compact button presentation with a configurable upload action label to `Uploader`.
+
+### Patch Changes
+
+- 0d3ee2b: Expose responsive conditional rendering through the declarative `View` `when` prop.
+
 ## 33.7.4
 
 ### Patch Changes

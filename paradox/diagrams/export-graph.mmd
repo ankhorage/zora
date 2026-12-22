@@ -2670,10 +2670,13 @@ graph LR
   module_src_features_uploader_adapters_inbound_Uploader_tsx --> export_Uploader
   export_UploaderExplorerItem["UploaderExplorerItem"]
   module_src_types_upload_ts --> export_UploaderExplorerItem
+  export_UploaderPresentation["UploaderPresentation"]
+  module_src_types_upload_ts --> export_UploaderPresentation
   export_UploaderProps["UploaderProps"]
   module_src_types_upload_ts --> export_UploaderProps
   export_UploaderProps -.-> export_UploadAsset
   export_UploaderProps -.-> export_UploaderExplorerItem
+  export_UploaderProps -.-> export_UploaderPresentation
   export_UploaderProps -.-> export_UploadProgressContext
   export_UploaderProps -.-> export_UploadType
   export_UploaderProps -.-> export_ZoraThemeMode

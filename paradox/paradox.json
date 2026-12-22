@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.7.4",
+      "value": "v33.8.0",
       "color": "cb3837"
     },
     {
@@ -9247,6 +9247,7 @@
         "UploadAssetBase",
         "Uploader",
         "UploaderExplorerItem",
+        "UploaderPresentation",
         "UploaderProps",
         "UploadProgressContext",
         "UploadType",
@@ -10080,6 +10081,7 @@
         "UploadAssetBase",
         "Uploader",
         "UploaderExplorerItem",
+        "UploaderPresentation",
         "UploaderProps",
         "UploadProgressContext",
         "UploadType",
@@ -11864,12 +11866,14 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/types/base.ts",
+        "src/types/button.ts",
         "src/types/explorer.ts"
       ],
       "exports": [
         "UploadAsset",
         "UploadAssetBase",
         "UploaderExplorerItem",
+        "UploaderPresentation",
         "UploaderProps",
         "UploadProgressContext",
         "UploadType",
@@ -11949,7 +11953,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 22,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -11971,7 +11975,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 23,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -13664,7 +13668,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 26,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -24017,7 +24021,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 19,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -29499,7 +29503,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 21,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -41605,7 +41609,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 33,
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -41817,7 +41821,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 44,
+        "line": 48,
         "column": 1
       },
       "exportPaths": [
@@ -41876,7 +41880,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 17,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -52636,7 +52640,7 @@
       "modulePath": "src/types/upload.ts",
       "sourceLocation": {
         "filePath": "src/types/upload.ts",
-        "line": 18,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -52658,7 +52662,7 @@
       "modulePath": "src/types/upload.ts",
       "sourceLocation": {
         "filePath": "src/types/upload.ts",
-        "line": 8,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -52752,7 +52756,29 @@
       "modulePath": "src/types/upload.ts",
       "sourceLocation": {
         "filePath": "src/types/upload.ts",
-        "line": 46,
+        "line": 49,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "UploaderPresentation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/upload.ts",
+      "sourceLocation": {
+        "filePath": "src/types/upload.ts",
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -52774,7 +52800,7 @@
       "modulePath": "src/types/upload.ts",
       "sourceLocation": {
         "filePath": "src/types/upload.ts",
-        "line": 48,
+        "line": 51,
         "column": 1
       },
       "exportPaths": [
@@ -52783,6 +52809,7 @@
       "relatedSymbols": [
         "UploadAsset",
         "UploaderExplorerItem",
+        "UploaderPresentation",
         "UploadProgressContext",
         "UploadType",
         "ZoraThemeMode"
@@ -52793,6 +52820,13 @@
           "name": "accept",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "actionLabel",
+          "kind": "property",
+          "type": "ZoraButtonLabel | undefined",
           "required": false,
           "description": null
         },
@@ -52923,6 +52957,13 @@
           "description": null
         },
         {
+          "name": "presentation",
+          "kind": "property",
+          "type": "UploaderPresentation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "readOnly",
           "kind": "property",
           "type": "boolean | undefined",
@@ -52999,7 +53040,7 @@
       "modulePath": "src/types/upload.ts",
       "sourceLocation": {
         "filePath": "src/types/upload.ts",
-        "line": 35,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -53029,7 +53070,7 @@
       "modulePath": "src/types/upload.ts",
       "sourceLocation": {
         "filePath": "src/types/upload.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       },
       "exportPaths": [
@@ -53618,7 +53659,7 @@
       "modulePath": "src/types/upload.ts",
       "sourceLocation": {
         "filePath": "src/types/upload.ts",
-        "line": 39,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -53969,7 +54010,7 @@
       "modulePath": "src/features/layout/adapters/inbound/View.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 10,
+        "line": 11,
         "column": 14
       },
       "exportPaths": [
@@ -53991,7 +54032,7 @@
       "modulePath": "src/types/layout.ts",
       "sourceLocation": {
         "filePath": "src/types/layout.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -54405,6 +54446,13 @@
           "name": "top",
           "kind": "property",
           "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "when",
+          "kind": "property",
+          "type": "Responsive<boolean> | undefined",
           "required": false,
           "description": null
         },
@@ -84242,6 +84290,12 @@
           "description": null
         },
         {
+          "name": "actionLabel",
+          "type": "ZoraButtonLabel | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "aspectRatio",
           "type": "number | undefined",
           "required": false,
@@ -84346,6 +84400,12 @@
         {
           "name": "onValueChange",
           "type": "((next: null | UploadAsset) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "presentation",
+          "type": "UploaderPresentation | undefined",
           "required": false,
           "description": null
         },
@@ -84498,7 +84558,7 @@
       "modulePath": "src/features/layout/adapters/inbound/View.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 10,
+        "line": 11,
         "column": 14
       },
       "exportPaths": [
@@ -84850,6 +84910,12 @@
         {
           "name": "top",
           "type": "Responsive<number> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "when",
+          "type": "Responsive<boolean> | undefined",
           "required": false,
           "description": null
         },
@@ -93339,7 +93405,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/View.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -97865,13 +97931,24 @@
       }
     },
     {
+      "name": "UploaderField",
+      "description": "Renders the full field presentation around the shared picker action.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/uploader/adapters/inbound/Uploader.tsx",
+        "line": 306,
+        "column": 1
+      }
+    },
+    {
       "name": "UploadPresentation",
       "description": "Renders image previews or generic file metadata without exposing picker-specific assets.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/uploader/adapters/inbound/Uploader.tsx",
-        "line": 337,
+        "line": 430,
         "column": 1
       }
     },
@@ -97882,7 +97959,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/uploader/adapters/inbound/Uploader.tsx",
-        "line": 370,
+        "line": 463,
         "column": 1
       }
     },
@@ -97893,7 +97970,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/uploader/adapters/inbound/Uploader.tsx",
-        "line": 387,
+        "line": 480,
         "column": 1
       }
     },
@@ -97904,7 +97981,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/uploader/adapters/inbound/Uploader.tsx",
-        "line": 403,
+        "line": 496,
         "column": 1
       }
     },
@@ -97915,7 +97992,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/uploader/adapters/inbound/Uploader.tsx",
-        "line": 418,
+        "line": 511,
         "column": 1
       }
     },
@@ -97926,7 +98003,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/uploader/adapters/inbound/Uploader.tsx",
-        "line": 427,
+        "line": 520,
         "column": 1
       }
     },
@@ -100267,6 +100344,11 @@
       {
         "fromPath": "src/types/upload.ts",
         "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/upload.ts"
+      },
+      {
+        "fromPath": "src/types/upload.ts",
+        "toPath": "src/types/button.ts",
         "sourcePath": "src/types/upload.ts"
       },
       {
@@ -122704,21 +122786,15 @@
         "sourcePath": "src/features/uploader/adapters/inbound/Uploader.tsx"
       },
       {
-        "fromSymbol": "UploaderInner",
-        "toSymbol": "formatBytes",
-        "callExpression": "formatBytes",
-        "sourcePath": "src/features/uploader/adapters/inbound/Uploader.tsx"
-      },
-      {
-        "fromSymbol": "UploaderInner",
-        "toSymbol": "clampProgress",
-        "callExpression": "clampProgress",
+        "fromSymbol": "src/features/uploader/adapters/inbound/Uploader.tsx",
+        "toSymbol": "handlePick",
+        "callExpression": "handlePick",
         "sourcePath": "src/features/uploader/adapters/inbound/Uploader.tsx"
       },
       {
         "fromSymbol": "src/features/uploader/adapters/inbound/Uploader.tsx",
-        "toSymbol": "handlePick",
-        "callExpression": "handlePick",
+        "toSymbol": "setPreviewOpen",
+        "callExpression": "setPreviewOpen",
         "sourcePath": "src/features/uploader/adapters/inbound/Uploader.tsx"
       },
       {
@@ -122728,9 +122804,15 @@
         "sourcePath": "src/features/uploader/adapters/inbound/Uploader.tsx"
       },
       {
-        "fromSymbol": "src/features/uploader/adapters/inbound/Uploader.tsx",
-        "toSymbol": "setPreviewOpen",
-        "callExpression": "setPreviewOpen",
+        "fromSymbol": "UploaderField",
+        "toSymbol": "formatBytes",
+        "callExpression": "formatBytes",
+        "sourcePath": "src/features/uploader/adapters/inbound/Uploader.tsx"
+      },
+      {
+        "fromSymbol": "UploaderField",
+        "toSymbol": "clampProgress",
+        "callExpression": "clampProgress",
         "sourcePath": "src/features/uploader/adapters/inbound/Uploader.tsx"
       },
       {
@@ -131820,12 +131902,22 @@
       },
       {
         "fromSymbol": "UploaderProps",
+        "toType": "UploaderPresentation",
+        "sourcePath": "src/types/upload.ts"
+      },
+      {
+        "fromSymbol": "UploaderProps",
         "toType": "UploadProgressContext",
         "sourcePath": "src/types/upload.ts"
       },
       {
         "fromSymbol": "UploaderProps",
         "toType": "UploadType",
+        "sourcePath": "src/types/upload.ts"
+      },
+      {
+        "fromSymbol": "UploaderProps",
+        "toType": "ZoraButtonLabel",
         "sourcePath": "src/types/upload.ts"
       },
       {

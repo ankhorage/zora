@@ -12,13 +12,13 @@ Render a themed parent-relative absolute layout layer.
 
 Kind: `unknown`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:22:1`
+Source: `src/types/layout.ts:26:1`
 
 ## AbsoluteViewProps
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:23:1`
+Source: `src/types/layout.ts:27:1`
 
 ### Members
 
@@ -368,7 +368,7 @@ Root application frame with explicit header, content, footer, and overlay slots.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:26:1`
+Source: `src/types/layout.ts:30:1`
 
 ### Members
 
@@ -3150,7 +3150,7 @@ Adapts the themed Surface Divider primitive to ZORA scope and interaction props.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:19:1`
+Source: `src/types/layout.ts:23:1`
 
 ### Members
 
@@ -4505,7 +4505,7 @@ Source: `src/types/grid-rulers.ts:51:1`
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:21:1`
+Source: `src/types/layout.ts:25:1`
 
 ### Members
 
@@ -7423,7 +7423,7 @@ Screen content boundary with independent width policy and scroll ownership.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:33:1`
+Source: `src/types/layout.ts:37:1`
 
 ### Members
 
@@ -7473,7 +7473,7 @@ Source: `src/types/section.ts:12:1`
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:44:1`
+Source: `src/types/layout.ts:48:1`
 
 ### Members
 
@@ -7494,7 +7494,7 @@ Adapts the token-aware Surface ScrollView primitive to ZORA theme scope.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:17:1`
+Source: `src/types/layout.ts:21:1`
 
 ### Members
 
@@ -10024,13 +10024,13 @@ Source: `src/types/tree-view.ts:27:1`
 
 Kind: `unknown`
 Module: `src/types/upload.ts`
-Source: `src/types/upload.ts:18:1`
+Source: `src/types/upload.ts:21:1`
 
 ## UploadAssetBase
 
 Kind: `type`
 Module: `src/types/upload.ts`
-Source: `src/types/upload.ts:8:1`
+Source: `src/types/upload.ts:11:1`
 
 ### Members
 
@@ -10056,19 +10056,26 @@ Picks, validates, uploads, previews, and removes one generic file asset.
 
 Kind: `unknown`
 Module: `src/types/upload.ts`
-Source: `src/types/upload.ts:46:1`
+Source: `src/types/upload.ts:49:1`
+
+## UploaderPresentation
+
+Kind: `unknown`
+Module: `src/types/upload.ts`
+Source: `src/types/upload.ts:9:1`
 
 ## UploaderProps
 
 Kind: `type`
 Module: `src/types/upload.ts`
-Source: `src/types/upload.ts:48:1`
+Source: `src/types/upload.ts:51:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | accept | property | `string \| undefined` | no |  |
+| actionLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | aspectRatio | property | `number \| undefined` | no |  |
 | description | property | `React.ReactNode` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
@@ -10087,6 +10094,7 @@ Source: `src/types/upload.ts:48:1`
 | onUploadRequest | property | `((event: { asset: UploadAsset; }) => void) \| undefined` | no |  |
 | onValidationError | property | `((event: { message: string; }) => void) \| undefined` | no |  |
 | onValueChange | property | `((next: null \| UploadAsset) => void) \| undefined` | no |  |
+| presentation | property | `UploaderPresentation \| undefined` | no |  |
 | readOnly | property | `boolean \| undefined` | no |  |
 | required | property | `boolean \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -10101,7 +10109,7 @@ Source: `src/types/upload.ts:48:1`
 
 Kind: `type`
 Module: `src/types/upload.ts`
-Source: `src/types/upload.ts:35:1`
+Source: `src/types/upload.ts:38:1`
 
 ### Members
 
@@ -10113,7 +10121,7 @@ Source: `src/types/upload.ts:35:1`
 
 Kind: `unknown`
 Module: `src/types/upload.ts`
-Source: `src/types/upload.ts:6:1`
+Source: `src/types/upload.ts:7:1`
 
 ## useBottomSheet
 
@@ -10317,7 +10325,7 @@ Validates a picked upload asset against MIME, extension, size, and caller rules.
 
 Kind: `type`
 Module: `src/types/upload.ts`
-Source: `src/types/upload.ts:39:1`
+Source: `src/types/upload.ts:42:1`
 
 ### Members
 
@@ -10409,7 +10417,7 @@ Source: `src/types/video.ts:18:1`
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/View.tsx`
-Source: `src/features/layout/adapters/inbound/View.tsx:10:14`
+Source: `src/features/layout/adapters/inbound/View.tsx:11:14`
 
 Adapts the token-aware Surface View primitive to ZORA theme scope.
 
@@ -10417,7 +10425,7 @@ Adapts the token-aware Surface View primitive to ZORA theme scope.
 
 Kind: `type`
 Module: `src/types/layout.ts`
-Source: `src/types/layout.ts:16:1`
+Source: `src/types/layout.ts:17:1`
 
 ### Members
 
@@ -10481,6 +10489,7 @@ Source: `src/types/layout.ts:16:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | top | property | `Responsive<number> \| undefined` | no |  |
+| when | property | `Responsive<boolean> \| undefined` | no |  |
 | width | property | `Responsive<string \| number> \| undefined` | no |  |
 | wrap | property | `Responsive<"wrap" \| "nowrap"> \| undefined` | no |  |
 | zIndex | property | `Responsive<number> \| undefined` | no |  |
