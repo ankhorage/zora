@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.9.0",
+      "value": "v33.9.1",
       "color": "cb3837"
     },
     {
@@ -87399,13 +87399,24 @@
       }
     },
     {
-      "name": "getCarouselSlideKey",
-      "description": "Requires a stable Runtime-rendered UiNode key instead of inventing an index identity.",
+      "name": "validateCarouselSlideChildren",
+      "description": "Validates original non-empty manifest children before React assigns positional keys.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 241,
+        "line": 242,
+        "column": 1
+      }
+    },
+    {
+      "name": "getCarouselSlideKey",
+      "description": "Gets a stable React key from a validated manifest slide child.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 249,
         "column": 1
       }
     },
@@ -87416,7 +87427,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 267,
+        "line": 275,
         "column": 1
       }
     },
@@ -87427,7 +87438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 410,
+        "line": 418,
         "column": 1
       }
     },
@@ -87438,7 +87449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 422,
+        "line": 430,
         "column": 1
       }
     },
@@ -87449,7 +87460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 428,
+        "line": 436,
         "column": 1
       }
     },
@@ -87460,7 +87471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 438,
+        "line": 446,
         "column": 1
       }
     },
@@ -87471,7 +87482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 444,
+        "line": 452,
         "column": 1
       }
     },
@@ -87482,7 +87493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 468,
+        "line": 476,
         "column": 1
       }
     },
@@ -87493,7 +87504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 520,
+        "line": 528,
         "column": 1
       }
     },
@@ -87504,7 +87515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 568,
+        "line": 576,
         "column": 1
       }
     },
@@ -111914,6 +111925,12 @@
         "fromSymbol": "src/features/carousel/Carousel.tsx",
         "toSymbol": "markSlideLoaded",
         "callExpression": "markSlideLoaded",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "resolveCarouselSlides",
+        "toSymbol": "validateCarouselSlideChildren",
+        "callExpression": "validateCarouselSlideChildren",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {

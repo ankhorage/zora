@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.9.1
+
+### Patch Changes
+
+- 8a09f36: Validate manifest Carousel child keys before React normalizes positional keys.
+
 ## 33.9.0
 
 ### Minor Changes
