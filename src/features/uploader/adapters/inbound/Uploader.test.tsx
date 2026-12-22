@@ -74,7 +74,11 @@ test('keeps the field presentation and its existing picker label by default', ()
 
   expect(markup).toContain('<fieldset>');
   expect(markup).toContain('Select file');
-  expect(buttonProps[0]).toMatchObject({ children: 'Select file', testID: undefined });
+  expect(buttonProps[0]).toMatchObject({
+    children: 'Select file',
+    loading: undefined,
+    testID: undefined,
+  });
 });
 
 test('keeps compact upload actions busy, disabled, and explicit about errors', () => {

@@ -215,7 +215,7 @@ function UploaderInner({
     <Button
       disabled={actionsDisabled || uploading || removing}
       interactionPolicy={interactionPolicy}
-      loading={uploading}
+      loading={presentation === 'button' ? uploading : undefined}
       testID={presentation === 'button' ? testID : undefined}
       onPress={() => {
         void handlePick();
