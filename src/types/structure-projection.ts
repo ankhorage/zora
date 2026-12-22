@@ -1,4 +1,4 @@
-import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
+import type { BindingInputMap, ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
 import type { Capability } from '@ankhorage/contracts/capability';
 import type {
   StructureDescriptor,
@@ -70,6 +70,11 @@ export interface StructureProjectionInput {
   readonly labels?: Partial<StructureProjectionLabels>;
   /** Owner capability that authorizes and applies Structure mutations; required for edit. */
   readonly mutationCapability?: Capability['id'];
+  /**
+   * Serializable owner input expressions included with every editable mutation request. Canonical
+   * Structure mutation fields take precedence when a context key has the same name.
+   */
+  readonly mutationContext?: BindingInputMap;
   readonly presentation?: StructurePresentation;
   readonly resolveReference?: StructureReferenceResolver;
   /** Runtime state path under which the owner exposes the value. */
@@ -93,6 +98,7 @@ export interface StructureProjectionContext {
   readonly labels: StructureProjectionLabels;
   readonly mode: StructureProjectionMode;
   readonly mutationCapability: Capability['id'] | undefined;
+  readonly mutationContext: BindingInputMap | undefined;
   readonly presentation: StructurePresentation;
   readonly resolveReference: StructureReferenceResolver | undefined;
   readonly statePath: readonly string[];

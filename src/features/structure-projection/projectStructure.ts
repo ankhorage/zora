@@ -52,6 +52,7 @@ export function projectStructure(input: StructureProjectionInput): StructureProj
     labels: { ...STRUCTURE_PROJECTION_DEFAULT_LABELS, ...input.labels },
     mode: input.mode,
     mutationCapability: input.mode === 'edit' ? input.mutationCapability : undefined,
+    mutationContext: input.mode === 'edit' ? input.mutationContext : undefined,
     presentation: input.presentation ?? {},
     resolveReference: input.resolveReference,
     statePath: input.statePath ?? [],
