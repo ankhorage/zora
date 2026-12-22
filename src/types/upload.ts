@@ -1,9 +1,12 @@
 import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
+import type { ZoraButtonLabel } from './button';
 import type { ExplorerItem } from './explorer';
 
 export type UploadType = 'document' | 'file' | 'image' | 'video';
+
+export type UploaderPresentation = 'button' | 'field';
 
 export interface UploadAssetBase {
   alt?: string;
@@ -47,6 +50,7 @@ export type UploaderExplorerItem = ExplorerItem & { readonly uploadAsset: Upload
 
 export interface UploaderProps extends ZoraBaseProps {
   accept?: string;
+  actionLabel?: ZoraButtonLabel;
   aspectRatio?: number;
   description?: React.ReactNode;
   disabled?: boolean;
@@ -56,6 +60,7 @@ export interface UploaderProps extends ZoraBaseProps {
   helperText?: React.ReactNode;
   label?: React.ReactNode;
   maxSizeBytes?: number;
+  presentation?: UploaderPresentation;
   readOnly?: boolean;
   required?: boolean;
   type?: UploadType;

@@ -53,6 +53,10 @@ test('existing interactive authoring retains bindings in core metadata', () => {
     path: 'asset',
     type: 'object',
   });
+  expect(meta.Uploader?.props).toMatchObject({
+    actionLabel: { category: 'Content', type: 'string' },
+    presentation: { default: 'field', enum: ['field', 'button'], type: 'enum' },
+  });
   expect(meta.BottomSheet?.bindings?.props?.open?.value.type).toBe('boolean');
   expect(meta.MasterDetail?.bindings?.props?.activePane?.value.type).toBe('string');
   expect(meta.MasterDetail?.bindings?.props?.activePane?.acceptsTransforms).toBe(true);

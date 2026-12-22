@@ -51,6 +51,13 @@ export const uploaderMeta = {
     },
   },
   props: {
+    presentation: {
+      type: 'enum',
+      category: 'Layout',
+      default: 'field',
+      enum: ['field', 'button'],
+    },
+    actionLabel: { category: 'Content', label: 'Action label', type: 'string' },
     type: { type: 'enum', category: 'Selection', enum: ['image', 'video', 'document', 'file'] },
     accept: { category: 'Validation', type: 'string' },
     maxSizeBytes: { category: 'Validation', type: 'number' },
