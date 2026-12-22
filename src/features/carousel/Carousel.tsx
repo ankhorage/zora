@@ -231,13 +231,21 @@ function resolveCarouselSlides(
   children: CarouselProps['children'],
 ): readonly CarouselSlide[] {
   if (slides !== undefined) return slides;
+  validateCarouselSlideChildren(children);
   return React.Children.toArray(children).map((content) => ({
     content,
     key: getCarouselSlideKey(content),
   }));
 }
 
-/*** Requires a stable Runtime-rendered UiNode key instead of inventing an index identity. */
+/*** Validates original non-empty manifest children before React assigns positional keys. */
+function validateCarouselSlideChildren(children: CarouselProps['children']): void {
+  React.Children.forEach(children, (content) => {
+    if (content !== null) getCarouselSlideKey(content);
+  });
+}
+
+/*** Gets a stable React key from a validated manifest slide child. */
 function getCarouselSlideKey(content: React.ReactNode): string {
   if (React.isValidElement(content) && content.key !== null) return String(content.key);
   throw new Error('Carousel manifest slide children require stable React keys.');
