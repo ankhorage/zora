@@ -118,6 +118,7 @@ graph LR
   module_src_features_card_utils_resolveCardVariant_ts["src/features/card/utils/resolveCardVariant.ts"]
   module_src_features_card_utils_themeRecipeMeta_ts["src/features/card/utils/themeRecipeMeta.ts"]
   module_src_features_carousel_Carousel_tsx["src/features/carousel/Carousel.tsx"]
+  module_src_features_carousel_carouselMeta_ts["src/features/carousel/carouselMeta.ts"]
   module_src_features_carousel_public_ts["src/features/carousel/public.ts"]
   module_src_features_carousel_useCarouselPlayback_ts["src/features/carousel/useCarouselPlayback.ts"]
   module_src_features_chart_adapters_inbound_LineChart_tsx["src/features/chart/adapters/inbound/LineChart.tsx"]
@@ -1162,6 +1163,8 @@ graph LR
   module_src_features_carousel_Carousel_tsx --> module_src_features_carousel_useCarouselPlayback_ts
   module_src_features_carousel_Carousel_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_carousel_Carousel_tsx --> module_src_types_carousel_ts
+  module_src_features_carousel_carouselMeta_ts --> module_src_constants_authoring_ts
+  module_src_features_carousel_carouselMeta_ts --> module_src_types_authoring_ts
   module_src_features_carousel_useCarouselPlayback_ts --> module_src_types_carousel_ts
   module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_features_chart_application_resolveLineChartGeometry_ts
   module_src_features_chart_adapters_inbound_LineChart_tsx --> module_src_features_grid_rulers_public_ts
@@ -2043,6 +2046,7 @@ graph LR
   module_src_features_registry_componentMeta_ts --> module_src_features_card_metricCardMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_card_postCardMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_card_productCardMeta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_carousel_carouselMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chart_chartMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chat_chatListItemMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chat_chatMessageBubbleMeta_ts
@@ -2170,6 +2174,7 @@ graph LR
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_button_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_calendar_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_card_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_carousel_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_chart_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_chat_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_chess_public_ts

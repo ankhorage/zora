@@ -1488,6 +1488,7 @@ Export paths: `src/index.ts`
 | activeIndicatorColor | `string \| undefined` | no | — |  |
 | animateOnMount | `boolean \| undefined` | no | `false` |  |
 | autoPlay | `boolean \| undefined` | no | — |  |
+| children | `ReactNode \| undefined` | no | — |  |
 | controlBackgroundColor | `string \| undefined` | no | — |  |
 | controlColor | `string \| undefined` | no | — |  |
 | controlsStyle | `StyleProp<ViewStyle> \| undefined` | no | — |  |
@@ -1499,6 +1500,7 @@ Export paths: `src/index.ts`
 | index | `number \| undefined` | no | — |  |
 | indicatorsStyle | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | initialScale | `number \| undefined` | no | `1.06` |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | intervalMs | `number \| undefined` | no | — |  |
 | loop | `boolean \| undefined` | no | — |  |
 | nextLabel | `string \| undefined` | no | `'Next slide'` |  |
@@ -1516,7 +1518,7 @@ Export paths: `src/index.ts`
 | showArrows | `boolean \| undefined` | no | `false` |  |
 | showIndicators | `boolean \| undefined` | no | `false` |  |
 | showProgress | `boolean \| undefined` | no | `true` |  |
-| slides | `readonly CarouselSlide[]` | yes | — |  |
+| slides | `readonly CarouselSlide[] \| undefined` | no | — |  |
 | style | `StyleProp<ViewStyle> \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | transition | `CarouselTransition \| undefined` | no | `'fade'` |  |

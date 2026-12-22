@@ -1495,7 +1495,9 @@ A published web artifact exposes the same API without consumer source imports.
 ### Signatures
 
 - `({
-  slides,
+  slides: providedSlides,
+  children,
+  interactionPolicy,
   index,
   defaultIndex,
   onIndexChange,
@@ -1532,7 +1534,9 @@ A published web artifact exposes the same API without consumer source imports.
   testID,
 }: CarouselProps) => React.JSX.Element | null`
   - {
-  slides,
+  slides: providedSlides,
+  children,
+  interactionPolicy,
   index,
   defaultIndex,
   onIndexChange,
@@ -1574,7 +1578,7 @@ A published web artifact exposes the same API without consumer source imports.
 
 Kind: `type`
 Module: `src/types/carousel.ts`
-Source: `src/types/carousel.ts:21:1`
+Source: `src/types/carousel.ts:23:1`
 
 ### Members
 
@@ -1583,6 +1587,7 @@ Source: `src/types/carousel.ts:21:1`
 | activeIndicatorColor | property | `string \| undefined` | no |  |
 | animateOnMount | property | `boolean \| undefined` | no |  |
 | autoPlay | property | `boolean \| undefined` | no |  |
+| children | property | `ReactNode` | no |  |
 | controlBackgroundColor | property | `string \| undefined` | no |  |
 | controlColor | property | `string \| undefined` | no |  |
 | controlsStyle | property | `StyleProp<ViewStyle> \| undefined` | no |  |
@@ -1594,6 +1599,7 @@ Source: `src/types/carousel.ts:21:1`
 | index | property | `number \| undefined` | no |  |
 | indicatorsStyle | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | initialScale | property | `number \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | intervalMs | property | `number \| undefined` | no |  |
 | loop | property | `boolean \| undefined` | no |  |
 | nextLabel | property | `string \| undefined` | no |  |
@@ -1611,7 +1617,7 @@ Source: `src/types/carousel.ts:21:1`
 | showArrows | property | `boolean \| undefined` | no |  |
 | showIndicators | property | `boolean \| undefined` | no |  |
 | showProgress | property | `boolean \| undefined` | no |  |
-| slides | property | `readonly CarouselSlide[]` | yes |  |
+| slides | property | `readonly CarouselSlide[] \| undefined` | no |  |
 | style | property | `StyleProp<ViewStyle> \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | transition | property | `CarouselTransition \| undefined` | no |  |
@@ -1620,7 +1626,7 @@ Source: `src/types/carousel.ts:21:1`
 
 Kind: `type`
 Module: `src/types/carousel.ts`
-Source: `src/types/carousel.ts:13:1`
+Source: `src/types/carousel.ts:15:1`
 
 ### Members
 
@@ -1635,7 +1641,7 @@ Source: `src/types/carousel.ts:13:1`
 
 Kind: `unknown`
 Module: `src/types/carousel.ts`
-Source: `src/types/carousel.ts:10:1`
+Source: `src/types/carousel.ts:12:1`
 
 ## ChatListAvatar
 
@@ -10669,13 +10675,13 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:147:14`
+Source: `src/features/registry/componentMeta.ts:148:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:286:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:288:14`
 
 The complete ZORA runtime component registry for deliberate whole-library consumption.
 
@@ -10707,7 +10713,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:218:14`
+Source: `src/constants/authoring.ts:220:14`
 
 ## ZoraBaseProps
 

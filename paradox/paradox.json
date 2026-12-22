@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.8.2",
+      "value": "v33.9.0",
       "color": "cb3837"
     },
     {
@@ -1766,6 +1766,17 @@
       ],
       "exports": [
         "Carousel"
+      ]
+    },
+    {
+      "path": "src/features/carousel/carouselMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/authoring.ts",
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "carouselMeta"
       ]
     },
     {
@@ -6424,6 +6435,7 @@
         "src/features/card/metricCardMeta.ts",
         "src/features/card/postCardMeta.ts",
         "src/features/card/productCardMeta.ts",
+        "src/features/carousel/carouselMeta.ts",
         "src/features/chart/chartMeta.ts",
         "src/features/chat/chatListItemMeta.ts",
         "src/features/chat/chatMessageBubbleMeta.ts",
@@ -6659,6 +6671,7 @@
         "src/features/button/public.ts",
         "src/features/calendar/public.ts",
         "src/features/card/public.ts",
+        "src/features/carousel/public.ts",
         "src/features/chart/public.ts",
         "src/features/chat/public.ts",
         "src/features/chess/public.ts",
@@ -17978,10 +17991,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  slides,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}: CarouselProps) => React.JSX.Element | null",
+          "label": "({\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}: CarouselProps) => React.JSX.Element | null",
           "parameters": [
             {
-              "name": "{\n  slides,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}",
+              "name": "{\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}",
               "type": "CarouselProps",
               "required": true,
               "description": null
@@ -18005,7 +18018,7 @@
       "modulePath": "src/types/carousel.ts",
       "sourceLocation": {
         "filePath": "src/types/carousel.ts",
-        "line": 21,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -18035,6 +18048,13 @@
           "name": "autoPlay",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
+          "kind": "property",
+          "type": "ReactNode",
           "required": false,
           "description": null
         },
@@ -18112,6 +18132,13 @@
           "name": "initialScale",
           "kind": "property",
           "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "kind": "property",
+          "type": "InteractionPolicy | undefined",
           "required": false,
           "description": null
         },
@@ -18237,8 +18264,8 @@
         {
           "name": "slides",
           "kind": "property",
-          "type": "readonly CarouselSlide[]",
-          "required": true,
+          "type": "readonly CarouselSlide[] | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -18276,7 +18303,7 @@
       "modulePath": "src/types/carousel.ts",
       "sourceLocation": {
         "filePath": "src/types/carousel.ts",
-        "line": 13,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -18327,7 +18354,7 @@
       "modulePath": "src/types/carousel.ts",
       "sourceLocation": {
         "filePath": "src/types/carousel.ts",
-        "line": 10,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -55051,7 +55078,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 147,
+        "line": 148,
         "column": 14
       },
       "exportPaths": [
@@ -55073,7 +55100,7 @@
       "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-        "line": 286,
+        "line": 288,
         "column": 14
       },
       "exportPaths": [
@@ -55183,7 +55210,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 218,
+        "line": 220,
         "column": 14
       },
       "exportPaths": [
@@ -64563,6 +64590,12 @@
           "description": null
         },
         {
+          "name": "children",
+          "type": "ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "controlBackgroundColor",
           "type": "string | undefined",
           "required": false,
@@ -64629,6 +64662,12 @@
           "type": "number | undefined",
           "required": false,
           "defaultValue": "1.06",
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -64742,8 +64781,8 @@
         },
         {
           "name": "slides",
-          "type": "readonly CarouselSlide[]",
-          "required": true,
+          "type": "readonly CarouselSlide[] | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -87349,13 +87388,35 @@
       }
     },
     {
+      "name": "resolveCarouselSlides",
+      "description": "Preserves explicit React slides while deriving stable slide identities from keyed manifest nodes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 229,
+        "column": 1
+      }
+    },
+    {
+      "name": "getCarouselSlideKey",
+      "description": "Requires a stable Runtime-rendered UiNode key instead of inventing an index identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 241,
+        "column": 1
+      }
+    },
+    {
       "name": "CarouselLayer",
       "description": "Keep departing slides mounted for an animated overlap without unmounting content.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 245,
+        "line": 267,
         "column": 1
       }
     },
@@ -87366,7 +87427,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 388,
+        "line": 410,
         "column": 1
       }
     },
@@ -87377,7 +87438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 400,
+        "line": 422,
         "column": 1
       }
     },
@@ -87388,7 +87449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 406,
+        "line": 428,
         "column": 1
       }
     },
@@ -87399,7 +87460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 416,
+        "line": 438,
         "column": 1
       }
     },
@@ -87410,7 +87471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 422,
+        "line": 444,
         "column": 1
       }
     },
@@ -87421,7 +87482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 446,
+        "line": 468,
         "column": 1
       }
     },
@@ -87432,7 +87493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 498,
+        "line": 520,
         "column": 1
       }
     },
@@ -87443,7 +87504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 546,
+        "line": 568,
         "column": 1
       }
     },
@@ -87465,7 +87526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/useCarouselPlayback.ts",
-        "line": 90,
+        "line": 94,
         "column": 1
       }
     },
@@ -87476,7 +87537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/useCarouselPlayback.ts",
-        "line": 96,
+        "line": 100,
         "column": 1
       }
     },
@@ -100957,6 +101018,16 @@
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
+        "fromPath": "src/features/carousel/carouselMeta.ts",
+        "toPath": "src/constants/authoring.ts",
+        "sourcePath": "src/features/carousel/carouselMeta.ts"
+      },
+      {
+        "fromPath": "src/features/carousel/carouselMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/carousel/carouselMeta.ts"
+      },
+      {
         "fromPath": "src/features/carousel/public.ts",
         "toPath": "src/types/carousel.ts",
         "sourcePath": "src/features/carousel/public.ts"
@@ -102563,6 +102634,11 @@
       },
       {
         "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/carousel/carouselMeta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/chart/chartMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
@@ -103234,6 +103310,11 @@
       {
         "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/card/public.ts",
+        "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
+        "toPath": "src/features/carousel/public.ts",
         "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
       },
       {
@@ -111753,6 +111834,12 @@
       },
       {
         "fromSymbol": "Carousel",
+        "toSymbol": "resolveCarouselSlides",
+        "callExpression": "resolveCarouselSlides",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "Carousel",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
         "sourcePath": "src/features/carousel/Carousel.tsx"
@@ -111827,6 +111914,12 @@
         "fromSymbol": "src/features/carousel/Carousel.tsx",
         "toSymbol": "markSlideLoaded",
         "callExpression": "markSlideLoaded",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "getCarouselSlideKey",
+        "callExpression": "getCarouselSlideKey",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
@@ -125173,6 +125266,11 @@
       {
         "fromSymbol": "CarouselProps",
         "toType": "ImageStyle",
+        "sourcePath": "src/types/carousel.ts"
+      },
+      {
+        "fromSymbol": "CarouselProps",
+        "toType": "InteractionPolicy",
         "sourcePath": "src/types/carousel.ts"
       },
       {

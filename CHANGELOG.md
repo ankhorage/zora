@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.9.0
+
+### Minor Changes
+
+- 8aab12b: Register Carousel for serializable UiNode rendering with controlled index bindings.
+
 ## 33.8.2
 
 ### Patch Changes
