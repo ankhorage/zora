@@ -16,14 +16,32 @@ export type StructureEditorHint = 'date' | 'multiline' | 'password' | 'radio' | 
 /** Semantic hints recognized by the vocabulary that no ZORA manifest control can bind yet. */
 export type StructureUnmappedSemanticHint = 'color' | 'media' | 'url';
 
+/** One owner-declared choice for a string position. */
+export interface StructurePresentationOption {
+  readonly label: string;
+  readonly value: string;
+}
+
 /** Explicit owner-supplied presentation for one structure position; never inferred from names. */
 export interface StructurePresentationHint {
+  /**
+   * `explicit` keeps typed text in a Runtime draft and writes it only on Apply, for owner values
+   * whose partially typed forms are invalid.
+   */
+  readonly commit?: 'explicit';
   readonly description?: string;
   readonly editor?: StructureEditorHint | StructureUnmappedSemanticHint;
   readonly helperText?: string;
   /** Text shown for an absent optional value that is inherited or defaulted by its owner. */
   readonly inherited?: string;
+  /**
+   * Owner-valid value written when this position is added as an optional field, list item or keyed
+   * entry, replacing the structural initial value. It must satisfy the descriptor.
+   */
+  readonly initialValue?: StructureValue;
   readonly label?: string;
+  /** Owner-declared choices for a string position in its current context. */
+  readonly options?: readonly StructurePresentationOption[];
   readonly placeholder?: string;
   readonly readOnly?: boolean;
 }
@@ -37,6 +55,7 @@ export type StructurePresentation = ValueMap<string, StructurePresentationHint>;
 /** Generated control texts; defaults are English. */
 export interface StructureProjectionLabels {
   readonly add: string;
+  readonly apply: string;
   readonly empty: string;
   readonly moveDown: string;
   readonly moveUp: string;

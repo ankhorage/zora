@@ -4,11 +4,11 @@ import type {
   StructureProjectionPosition,
 } from '../../../types/structure-projection';
 
-/*** Runtime state path of one role-specific key draft for a complete collection position. */
+/*** Runtime state path of one role-specific draft for a complete value position. */
 export function createDraftPath(
   context: StructureProjectionContext,
   position: StructureProjectionPosition,
-  role: 'new-key' | 'rename-key',
+  role: 'new-key' | 'rename-key' | 'value',
 ): readonly string[] {
   return [
     STRUCTURE_PROJECTION_DRAFT_ROOT,

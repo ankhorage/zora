@@ -22,7 +22,8 @@ interface KeyAddInput {
   readonly key: StructureDescriptor;
   /** Registry identity field that must equal the typed key. */
   readonly identityField?: string;
-  readonly createEntry: (key: string) => StructureValueResult;
+  /** `hintKey` is the path segment whose presentation hint applies: the key, or `*` when typed. */
+  readonly createEntry: (key: string, hintKey: string) => StructureValueResult;
 }
 
 /*** Offer one Add control per missing allowed key, or a typed-key draft for open string keys. */
@@ -50,7 +51,7 @@ export function createKeyAddControls(
     );
     return collectFragments(
       missing.flatMap((name) => {
-        const entry = input.createEntry(name);
+        const entry = input.createEntry(name, name);
         return entry.ok
           ? [
               createActionButton(
@@ -78,7 +79,7 @@ function createOpenKeyControls(
   input: KeyAddInput,
 ): StructureProjectionCollected {
   const { draft, fragment: control } = createKeyDraftControl(context, position, 'new-key');
-  const sample = input.createEntry('new');
+  const sample = input.createEntry('new', '*');
   if (!sample.ok) {
     return {
       ...collectFragments([]),

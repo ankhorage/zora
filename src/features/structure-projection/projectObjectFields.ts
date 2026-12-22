@@ -12,6 +12,7 @@ import type {
 
 import { collectFragments } from './utils/collectFragments';
 import { createActionButton } from './utils/createActionButton';
+import { createAddValue } from './utils/createAddValue';
 import { createLiteral } from './utils/createLiteral';
 import { createMutationEvent } from './utils/createMutationEvent';
 import { createNodeId } from './utils/createNodeId';
@@ -93,7 +94,9 @@ function projectAbsentField(
   );
   if (context.mutationCapability === undefined || hint.readOnly === true) return text;
 
-  const initial = createInitialValue(field.value, { resolveReference: context.resolveReference });
+  const initial = createAddValue(context, field.value, position, () =>
+    createInitialValue(field.value, { resolveReference: context.resolveReference }),
+  );
   if (!initial.ok) {
     return {
       ...text,

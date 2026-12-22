@@ -2,14 +2,19 @@ import type { BindingExpression, EventBinding, UiNode } from '@ankhorage/contrac
 import type {
   StructureConstrainedStringDescriptor,
   StructureScalarDescriptor,
+  StructureValue,
 } from '@ankhorage/structure';
 
 import type {
+  StructurePresentationHint,
   StructureProjectionContext,
+  StructureProjectionDiagnostic,
   StructureProjectionFragment,
   StructureProjectionPosition,
 } from '../../types/structure-projection';
 
+import { projectDraftScalar } from './projectDraftScalar';
+import { projectOptions } from './projectOptions';
 import { createBindingEntry } from './utils/createBindingEntry';
 import { createEventValue } from './utils/createEventValue';
 import { createFieldNode } from './utils/createFieldNode';
@@ -29,6 +34,8 @@ interface Control {
   readonly type: string;
   readonly valueProp: string;
   readonly written: BindingExpression;
+  /** Turns entered text into the owner value; only TextInput converts. */
+  readonly parse: (text: BindingExpression) => BindingExpression;
   readonly read: (value: BindingExpression) => BindingExpression;
 }
 
@@ -36,6 +43,7 @@ interface Control {
 export function projectScalar(
   context: StructureProjectionContext,
   descriptor: StructureStringDescriptor,
+  value: StructureValue,
   position: StructureProjectionPosition,
 ): StructureProjectionFragment {
   const id = createNodeId(context, position.path);
@@ -45,13 +53,11 @@ export function projectScalar(
   }
 
   const editable = hint.readOnly !== true && context.mutationCapability !== undefined;
-  const editors = resolveEditor(
-    hint,
-    descriptor.kind === 'constrained-string' || descriptor.type === 'string'
-      ? ['date', 'multiline', 'password']
-      : [],
-    position,
-  );
+  const textual = descriptor.kind === 'constrained-string' || descriptor.type === 'string';
+  if (textual && hint.options !== undefined) {
+    return projectOptions(context, descriptor, hint.options, position);
+  }
+  const editors = resolveEditor(hint, textual ? ['date', 'multiline', 'password'] : [], position);
   const control = createControl(
     editors.editor === 'date' ? id : `${id}:control`,
     descriptor,
@@ -59,6 +65,12 @@ export function projectScalar(
     hint.placeholder,
     editable,
   );
+  const unused = resolveUnusedHints(descriptor, hint, editors.editor, position);
+  const diagnostics = [...editors.diagnostics, ...unused];
+  if (editable && hint.commit === 'explicit' && control.type === 'TextInput') {
+    const fragment = projectDraftScalar(context, control, value, position);
+    return { ...fragment, diagnostics };
+  }
   const press: readonly EventBinding[] = editable
     ? createMutationEvent(context, {
         kind: 'set',
@@ -76,7 +88,27 @@ export function projectScalar(
     editors.editor === 'date'
       ? withDatePickerText(control.node, hint.label ?? position.label, hint.description)
       : createFieldNode(id, position, hint, !editable, control.node);
-  return { node, bindings, diagnostics: editors.diagnostics };
+  return { node, bindings, diagnostics };
+}
+
+/*** Report owner hints that the chosen scalar control cannot honor instead of dropping them silently. */
+function resolveUnusedHints(
+  descriptor: StructureStringDescriptor,
+  hint: StructurePresentationHint,
+  editor: string | undefined,
+  position: StructureProjectionPosition,
+): readonly StructureProjectionDiagnostic[] {
+  const boolean = descriptor.kind === 'scalar' && descriptor.type === 'boolean';
+  const unused = [
+    ...(hint.options === undefined ? [] : ['options']),
+    ...(hint.commit === undefined || (!boolean && editor !== 'date') ? [] : ['commit']),
+  ];
+  return unused.map((name) => ({
+    code: 'incompatible-presentation',
+    message: `Presentation "${name}" is not compatible with this structure; the default control is used.`,
+    path: position.path,
+    severity: 'warning',
+  }));
 }
 
 /*** Leave a bound owner value unchanged. */
@@ -96,6 +128,7 @@ function createControl(
     return {
       eventName: 'checkedChange',
       node: { id, type: 'Switch', props: { disabled: !editable } },
+      parse: identity,
       read: identity,
       type: 'Switch',
       valueProp: 'checked',
@@ -110,13 +143,21 @@ function createControl(
         type: 'DatePicker',
         props: { disabled: !editable, ...(placeholder === undefined ? {} : { placeholder }) },
       },
+      parse: identity,
       read: identity,
       type: 'DatePicker',
       valueProp: 'value',
       written: createEventValue('datePicker.valueChange', 'value'),
     };
   }
-  const typed = createEventValue('textInput.changeText', 'value');
+  const textual = descriptor.kind === 'constrained-string' || descriptor.type === 'string';
+  const parse = textual
+    ? identity
+    : (text: BindingExpression): BindingExpression => ({
+        kind: 'transform',
+        transforms: ['number'],
+        value: text,
+      });
   return {
     eventName: 'changeText',
     node: {
@@ -129,17 +170,12 @@ function createControl(
         ...(editor === 'password' ? { secureTextEntry: true } : {}),
       },
     },
+    parse,
     // TextInput.value is a string: numeric owner values are read through the Runtime string transform.
-    read:
-      descriptor.kind === 'constrained-string' || descriptor.type === 'string'
-        ? identity
-        : (value) => ({ kind: 'transform', transforms: ['string'], value }),
+    read: textual ? identity : (value) => ({ kind: 'transform', transforms: ['string'], value }),
     type: 'TextInput',
     valueProp: 'value',
-    written:
-      descriptor.kind === 'constrained-string' || descriptor.type === 'string'
-        ? typed
-        : { kind: 'transform', transforms: ['number'], value: typed },
+    written: parse(createEventValue('textInput.changeText', 'value')),
   };
 }
 

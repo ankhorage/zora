@@ -7,7 +7,7 @@
       "dependencies": {
         "@ankhorage/capability": "^0.2.3",
         "@ankhorage/color-theory": "^0.4.0",
-        "@ankhorage/contracts": "^29.21.0",
+        "@ankhorage/contracts": "^29.25.0",
         "@ankhorage/game": "^0.1.4",
         "@ankhorage/graph": "^0.5.0",
         "@ankhorage/grid-view": "^0.5.0",
@@ -91,7 +91,7 @@
 
     "@ankhorage/connection": ["@ankhorage/connection@0.3.0", "", {}, "sha512-pxXaBy8eTtBdUpbCDzh+MKc/F/br+w1tpWb/gZqB+Q3WRPy9ADZzE7rICXqb9IIzez3C5D62zSbF75xCzEonBw=="],
 
-    "@ankhorage/contracts": ["@ankhorage/contracts@29.24.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/structure": "^0.4.3", "@ankhorage/utility": "^1.14.0" } }, "sha512-CTTr6oG6Rw4iXIZTp9lPm6XAqFFi7Pay8Z7QDLkLrj27/CEumCYV2OmBYSZR5CYTZPwpcJ6V9KOs21J6aRL7qw=="],
+    "@ankhorage/contracts": ["@ankhorage/contracts@29.25.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/structure": "^0.4.3", "@ankhorage/utility": "^1.14.0" } }, "sha512-r9lr3uQ5dLE7XDdMeUVhIdVGLG5ivO86QYHEHWx2FFC5hqOggibPQCmFDAFCLkqDhkL5jfeSxWTwLY17MRQ8bA=="],
 
     "@ankhorage/data-sources": ["@ankhorage/data-sources@2.6.10", "", { "dependencies": { "@ankhorage/contracts": "^29.23.0" } }, "sha512-7IIiBvtsZngd/qlYNu+0cj7w9sVUujQ6ul65F/TTjgNuZxod/swW3IGtOzjFWIL9zw1s7TZmUYA84DqHwbaPvA=="],
 

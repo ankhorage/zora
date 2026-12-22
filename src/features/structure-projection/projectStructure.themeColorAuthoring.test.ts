@@ -1,0 +1,334 @@
+import { describe, expect, mock, test } from 'bun:test';
+
+import type { StateAdapter, ThemeConfig, UiNode } from '@ankhorage/contracts';
+import { parseAppManifest, STRUCTURE_DESCRIPTOR } from '@ankhorage/contracts';
+import { applyMutation, createStructureReferenceResolver } from '@ankhorage/structure';
+import type { StructureDescriptor, StructureMutation, StructureValue } from '@ankhorage/structure';
+
+import { ZORA_COMPONENT_META } from '../registry/componentMeta';
+
+import { projectStructure } from './public';
+import type { StructurePresentation, StructureProjectionResult } from './public';
+
+await mock.module('react-native', () => ({
+  StyleSheet: { create: <T>(styles: T) => styles },
+  Text: 'Text',
+  View: 'View',
+}));
+const {
+  createRuntimeMemoryStateAdapter,
+  dispatchRuntimeComponentEvent,
+  composeRuntimeCapabilityExecutor,
+  resolveRuntimeBindingValueSync,
+} = await import('@ankhorage/runtime');
+
+const CAPABILITY = 'owner.applyMutation';
+const resolveReference = createStructureReferenceResolver(STRUCTURE_DESCRIPTOR);
+const themeStructure: StructureDescriptor = { id: 'ThemeConfig', kind: 'ref' };
+
+const mode = { harmony: 'analogous', primaryColor: '#3366ff' } as const;
+const legacy: ThemeConfig = { dark: mode, id: 'base', light: mode, name: 'Base' };
+const generated = { strategy: 'generated' } as const;
+const manual: ThemeConfig = {
+  ...legacy,
+  colors: {
+    definitions: { ink: '#111111' },
+    mapping: { dark: generated, light: { strategy: 'manual', roles: {} } },
+  },
+};
+
+/*** Owner-side policy for this test: contextual choices and valid initial values. */
+const presentation: StructurePresentation = {
+  'colors/definitions/*': { commit: 'explicit', initialValue: '#000000' },
+  'colors/mapping/light/roles/action': { initialValue: { color: 'primary', step: 500 } },
+  'colors/mapping/light/roles/action/color': {
+    options: [
+      { label: 'Primary', value: 'primary' },
+      { label: 'Ink', value: 'ink' },
+    ],
+  },
+  'colors/mapping/light/roles/action/alpha': { commit: 'explicit', initialValue: 1 },
+};
+
+type Projected = Extract<StructureProjectionResult, { readonly ok: true }>;
+
+/*** Flatten a node tree. */
+function flatten(node: UiNode): readonly UiNode[] {
+  return [node, ...(node.children ?? []).flatMap(flatten)];
+}
+
+/*** Whether the Contracts manifest boundary accepts an app that carries this theme. */
+function isValidTheme(candidate: unknown): boolean {
+  return parseAppManifest({
+    activeThemeId: 'base',
+    infra: {
+      environments: {
+        local: {
+          deployment: { compute: { provider: 'local' }, runtime: { provider: 'docker-compose' } },
+        },
+      },
+      modules: {},
+    },
+    metadata: {
+      category: 'developer_tools',
+      name: 'App',
+      slug: 'app',
+      themeId: 'base',
+      version: '1.0.0',
+    },
+    navigator: { routes: [], type: 'slot' },
+    screens: {},
+    settings: { localization: { defaultLocale: 'en', locales: ['en'] } },
+    themes: { base: candidate },
+  }).ok;
+}
+
+/*** An edit session whose owner commits only Structure mutations that Contracts also accepts. */
+function createSession(initial: ThemeConfig, hints: StructurePresentation = presentation) {
+  const stateAdapter: StateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: { data: initial as never },
+  });
+  const executeCapability = composeRuntimeCapabilityExecutor({
+    stateAdapter,
+    capabilityExecutor: ({ input }) => {
+      const next = applyMutation(themeStructure, current(), input as unknown as StructureMutation, {
+        resolveReference,
+      });
+      if (!next.ok || !isValidTheme(next.value)) {
+        return Promise.resolve({
+          diagnostics: [{ code: 'adapter-error', message: 'rejected', severity: 'error' }],
+          ok: false,
+        } as const);
+      }
+      stateAdapter.set(['data'], next.value);
+      return Promise.resolve({ data: null, ok: true } as const);
+    },
+  });
+
+  /*** The committed owner value. */
+  function current(): StructureValue {
+    return (stateAdapter.get(['data']) as { data: StructureValue }).data;
+  }
+
+  /*** Re-project the committed value. */
+  function view(projectionMode: 'edit' | 'read' = 'edit'): Projected {
+    const result = projectStructure({
+      idPrefix: 'theme',
+      mode: projectionMode,
+      mutationCapability: CAPABILITY,
+      presentation: hints,
+      resolveReference,
+      statePath: ['data'],
+      structure: themeStructure,
+      value: current(),
+    });
+    if (!result.ok) throw new Error(JSON.stringify(result.diagnostics));
+    return result;
+  }
+
+  /*** Emit one component event through the Runtime action path. */
+  async function dispatch(id: string, eventName: string, payload: Record<string, unknown> = {}) {
+    const result = view();
+    const node = flatten(result.node).find((candidate) => candidate.id === id);
+    const binding = new Map(Object.entries(result.bindings)).get(id);
+    const meta = new Map(Object.entries(ZORA_COMPONENT_META)).get(binding?.componentType ?? '');
+    const eventType = new Map(Object.entries(meta?.events ?? {})).get(eventName)?.eventType;
+    if (node === undefined || eventType === undefined) throw new Error(`No ${eventName} on ${id}`);
+    return dispatchRuntimeComponentEvent({
+      node,
+      eventName,
+      dataBindings: result.bindings,
+      stateAdapter,
+      executeCapability,
+      event: { type: eventType, sourceNodeId: id, payload },
+    });
+  }
+
+  /*** What a bound control currently shows. */
+  function shown(id: string, prop = 'value'): unknown {
+    const binding = new Map(Object.entries(view().bindings)).get(id)?.props;
+    const bound = new Map(Object.entries(binding ?? {})).get(prop);
+    if (bound === undefined) throw new Error(`No ${prop} binding on ${id}`);
+    return resolveRuntimeBindingValueSync(bound, { stateAdapter });
+  }
+
+  return { current, dispatch, shown, view };
+}
+
+const DEFINITIONS = 'theme/colors/definitions';
+const LIGHT = 'theme/colors/mapping/light';
+const ACTION = `${LIGHT}/roles/action`;
+
+describe('projectStructure theme color authoring', () => {
+  test('adds a valid color configuration to a legacy theme', async () => {
+    const session = createSession(legacy);
+    expect(isValidTheme(legacy)).toBe(true);
+    expect(await session.dispatch('theme/colors:add', 'press')).toEqual([]);
+    expect(session.current()).toEqual({
+      ...legacy,
+      colors: { definitions: {}, mapping: { dark: generated, light: generated } },
+    });
+    expect(await session.dispatch('theme/colors:remove', 'press')).toEqual([]);
+    expect(session.current()).toEqual(legacy);
+  });
+
+  test('adds a named definition with the owner initial value and edits it on Apply', async () => {
+    const session = createSession(manual);
+    await session.dispatch(`${DEFINITIONS}:new-key:control`, 'changeText', { value: 'accent' });
+    expect(await session.dispatch(`${DEFINITIONS}:add`, 'press')).toEqual([]);
+    expect(session.current()).toMatchObject({
+      colors: { definitions: { accent: '#000000', ink: '#111111' } },
+    });
+
+    const control = `${DEFINITIONS}/accent:control`;
+    expect(session.shown(control)).toBe('#000000');
+    // Partial text stays in the draft and never reaches the owner.
+    expect(await session.dispatch(control, 'changeText', { value: '#ff' })).toEqual([]);
+    expect(session.shown(control)).toBe('#ff');
+    expect(session.current()).toMatchObject({ colors: { definitions: { accent: '#000000' } } });
+    await session.dispatch(control, 'changeText', { value: '#ff8800' });
+    expect(await session.dispatch(`${DEFINITIONS}/accent:apply`, 'press')).toEqual([]);
+    expect(session.current()).toMatchObject({ colors: { definitions: { accent: '#ff8800' } } });
+    expect(session.shown(control)).toBe('#ff8800');
+  });
+
+  test('leaves the committed value alone when the owner rejects an applied color', async () => {
+    const session = createSession(manual);
+    await session.dispatch(`${DEFINITIONS}/ink:control`, 'changeText', { value: 'blue' });
+    expect(await session.dispatch(`${DEFINITIONS}/ink:apply`, 'press')).not.toEqual([]);
+    expect(session.current()).toEqual(manual);
+  });
+
+  test('does not offer an add whose declared initial value the structure rejects', () => {
+    const session = createSession(manual, {
+      'colors/mapping/light/roles/action': { initialValue: { color: 'primary', step: 550 } },
+    });
+    const result = session.view();
+    expect(result.bindings[`${ACTION}:add`]).toBeUndefined();
+    expect(result.diagnostics.map((diagnostic) => diagnostic.path.join('/'))).toContain(
+      'colors/mapping/light/roles/action',
+    );
+  });
+
+  test('selects generated or manual mapping independently per mode', async () => {
+    const session = createSession(legacy);
+    await session.dispatch('theme/colors:add', 'press');
+    await session.dispatch(`${LIGHT}:variant:control`, 'valueChange', { value: 'manual' });
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { dark: generated, light: { strategy: 'manual', roles: {} } } },
+    });
+    await session.dispatch(`${LIGHT}:variant:control`, 'valueChange', { value: 'generated' });
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { dark: generated, light: generated } },
+    });
+  });
+
+  test('adds a role mapping, edits swatch, step and alpha, then removes overrides', async () => {
+    const session = createSession(manual);
+    const path = ['colors', 'mapping', 'light', 'roles', 'action'];
+    expect(session.view().bindings[`${ACTION}:add`].events?.press[0].target.input).toEqual({
+      kind: { kind: 'literal', value: 'set' },
+      path: { kind: 'literal', value: path },
+      value: { kind: 'literal', value: { color: 'primary', step: 500 } },
+    });
+    expect(await session.dispatch(`${ACTION}:add`, 'press')).toEqual([]);
+
+    const swatch = flatten(session.view().node).find(
+      (node) => node.id === `${ACTION}/color:control`,
+    );
+    expect(swatch?.type).toBe('Select');
+    expect(swatch?.props?.options).toEqual(
+      presentation['colors/mapping/light/roles/action/color'].options,
+    );
+    await session.dispatch(`${ACTION}/color:control`, 'valueChange', { value: 'ink' });
+    await session.dispatch(`${ACTION}/step:control`, 'valueChange', { value: '950' });
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { light: { roles: { action: { color: 'ink', step: 950 } } } } },
+    });
+
+    expect(await session.dispatch(`${ACTION}/alpha:add`, 'press')).toEqual([]);
+    for (const [text, alpha] of [
+      ['0', 0],
+      ['0.5', 0.5],
+      ['1', 1],
+    ] as const) {
+      await session.dispatch(`${ACTION}/alpha:control`, 'changeText', { value: text });
+      expect(await session.dispatch(`${ACTION}/alpha:apply`, 'press')).toEqual([]);
+      expect(session.current()).toMatchObject({
+        colors: { mapping: { light: { roles: { action: { alpha } } } } },
+      });
+    }
+
+    // Blank or unparsable text dispatches nothing, so it cannot unset the alpha.
+    for (const text of ['', 'half']) {
+      await session.dispatch(`${ACTION}/alpha:control`, 'changeText', { value: text });
+      expect(await session.dispatch(`${ACTION}/alpha:apply`, 'press')).toEqual([]);
+      expect(session.current()).toMatchObject({
+        colors: { mapping: { light: { roles: { action: { alpha: 1 } } } } },
+      });
+    }
+
+    await session.dispatch(`${ACTION}/alpha:remove`, 'press');
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { light: { roles: { action: { color: 'ink', step: 950 } } } } },
+    });
+    await session.dispatch(`${ACTION}:remove`, 'press');
+    expect(session.current()).toEqual(manual);
+  });
+
+  test('projects read-only without events, drafts or Apply', () => {
+    const result = createSession(manual).view('read');
+    expect(Object.values(result.bindings).every((binding) => binding.events === undefined)).toBe(
+      true,
+    );
+    expect(Object.keys(result.bindings).some((id) => /:(add|apply|remove)$/u.test(id))).toBe(false);
+    expect(JSON.stringify(result)).not.toContain('structureProjection');
+  });
+
+  test('emits only registered components, props and events', async () => {
+    const session = createSession(manual);
+    await session.dispatch(`${ACTION}:add`, 'press');
+    const result = session.view();
+    for (const node of flatten(result.node)) {
+      const meta = ZORA_COMPONENT_META[node.type];
+      for (const prop of Object.keys(node.props ?? {}))
+        expect(meta.props, `${node.type}.${prop}`).toHaveProperty(prop);
+    }
+    for (const binding of Object.values(result.bindings)) {
+      const meta = ZORA_COMPONENT_META[binding.componentType ?? ''];
+      for (const event of Object.keys(binding.events ?? {}))
+        expect(meta.events, `${binding.componentId}.${event}`).toHaveProperty(event);
+    }
+  });
+
+  test('keeps ordered-list append and incompatible hints explicit', () => {
+    const result = projectStructure({
+      idPrefix: 'root',
+      mode: 'edit',
+      mutationCapability: CAPABILITY,
+      presentation: {
+        'tags/*': { initialValue: 'new-tag' },
+        on: { commit: 'explicit', options: [] },
+      },
+      structure: {
+        kind: 'object',
+        fields: {
+          on: { value: { kind: 'scalar', type: 'boolean' } },
+          tags: {
+            value: { kind: 'ordered-list', item: { kind: 'scalar', type: 'string' } },
+          },
+        },
+      },
+      value: { on: true, tags: [] },
+    });
+    if (!result.ok) throw new Error(JSON.stringify(result.diagnostics));
+    expect(result.bindings['root/tags:add'].events?.press[0].target.input?.value).toEqual({
+      kind: 'literal',
+      value: 'new-tag',
+    });
+    expect(result.diagnostics.map((diagnostic) => diagnostic.code)).toEqual([
+      'incompatible-presentation',
+      'incompatible-presentation',
+    ]);
+  });
+});
