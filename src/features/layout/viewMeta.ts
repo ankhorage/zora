@@ -26,6 +26,12 @@ export const viewMeta = {
     ...LAYOUT_PROPS,
     ...RELATIVE_WIDTH_PROPS,
     ...RESPONSIVE_FLEX_GAP_PROPS,
+    when: {
+      category: 'Layout',
+      label: 'Visible when',
+      responsive: true,
+      type: 'boolean',
+    },
     safeArea: {
       category: 'Layout',
       default: [],

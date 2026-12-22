@@ -128,6 +128,21 @@ test('View resolves responsive flex and gap per breakpoint', () => {
   desktop.unmount();
 });
 
+test('View renders responsive visibility subtrees only while they are active', () => {
+  const element = (
+    <View when={{ base: true, md: false }}>
+      <button type="button">Back to content</button>
+    </View>
+  );
+  const compact = renderInTheme(element, 600);
+  expect(compact.container.querySelector('button')?.textContent).toBe('Back to content');
+  compact.unmount();
+
+  const desktop = renderInTheme(element, 900);
+  expect(desktop.container.querySelector('button')).toBeNull();
+  desktop.unmount();
+});
+
 test('View resolves responsive direction, wrap, align, and justify per breakpoint', () => {
   const element = (
     <View
