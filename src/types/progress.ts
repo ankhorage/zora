@@ -7,6 +7,8 @@ import type { ZoraColor } from './theme';
 export interface ProgressBarProps extends ZoraBaseProps {
   value: number;
   color?: ZoraColor;
+  label?: string;
+  labelPlacement?: 'inside';
   max?: number;
   size?: ZoraControlSize;
 }

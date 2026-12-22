@@ -623,6 +623,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       value: 50,
       max: 100,
       color: 'primary',
+      labelPlacement: 'inside',
       size: 'm',
     });
   });

@@ -10,6 +10,7 @@ export const progressBarMeta = {
     label: 'ProgressBar',
     defaultProps: {
       color: 'primary',
+      labelPlacement: 'inside',
       max: 100,
       size: 'm',
       value: 50,
@@ -34,6 +35,18 @@ export const progressBarMeta = {
       label: 'Color',
       enum: [...ZORA_COLORS],
       default: 'primary',
+    },
+    label: {
+      category: 'Content',
+      label: 'Label',
+      type: 'string',
+    },
+    labelPlacement: {
+      type: 'enum',
+      category: 'Layout',
+      label: 'Label placement',
+      enum: ['inside'],
+      default: 'inside',
     },
     size: {
       type: 'enum',
