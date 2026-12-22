@@ -133,6 +133,45 @@ test('rejects manifest children without explicit stable React keys', () => {
   ).toThrow('Carousel manifest slide children require stable React keys.');
 });
 
+test('ignores null and boolean manifest children before validating stable keys', () => {
+  const html = renderToStaticMarkup(
+    React.createElement(
+      ZoraProvider,
+      undefined,
+      React.createElement(
+        Carousel,
+        { autoPlay: false, index: 0, transition: 'none' },
+        null,
+        false,
+        React.createElement('span', { key: 'intro' }, 'Manifest introduction'),
+        true,
+        React.createElement('span', { key: 'outro' }, 'Deferred manifest conclusion'),
+      ),
+    ),
+  );
+
+  expect(html).toContain('Manifest introduction');
+  expect(html).not.toContain('Deferred manifest conclusion');
+});
+
+test('preserves normalized React keys for independently keyed nested child groups', () => {
+  const html = renderToStaticMarkup(
+    React.createElement(
+      ZoraProvider,
+      undefined,
+      React.createElement(
+        Carousel,
+        { autoPlay: false, index: 0, transition: 'none' },
+        [React.createElement('span', { key: 'slide' }, 'Nested first slide')],
+        [React.createElement('span', { key: 'slide' }, 'Nested second slide')],
+      ),
+    ),
+  );
+
+  expect(html).toContain('Nested first slide');
+  expect(html).not.toContain('Nested second slide');
+});
+
 test('renders configurable accessible arrows, indicators and progress', () => {
   const slides = [
     { key: 'one', source: '/one.jpg' },
