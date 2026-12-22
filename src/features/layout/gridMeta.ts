@@ -20,10 +20,10 @@ export const gridMeta = {
   ],
   props: {
     ...LAYOUT_PROPS,
-    cols: { category: 'Layout', default: 1, type: 'number' },
-    gap: { category: 'Spacing', type: 'spacing' },
-    rowGap: { category: 'Spacing', type: 'spacing' },
-    colGap: { category: 'Spacing', type: 'spacing' },
-    minItemWidth: { category: 'Layout', type: 'number' },
+    cols: { category: 'Layout', default: 1, responsive: true, type: 'number' },
+    gap: { category: 'Spacing', responsive: true, type: 'spacing' },
+    rowGap: { category: 'Spacing', responsive: true, type: 'spacing' },
+    colGap: { category: 'Spacing', responsive: true, type: 'spacing' },
+    minItemWidth: { category: 'Layout', responsive: true, type: 'number' },
   },
 } as const satisfies ZoraComponentMeta;

@@ -44,6 +44,7 @@ await mock.module('react-native-safe-area-context', () => ({
 await mock.module('react-native-svg', () => ({ SvgUri: () => null }));
 
 const { ThemeProvider } = await import('@ankhorage/surface');
+const { Grid } = await import('../layout/adapters/inbound/Grid');
 const { View } = await import('../layout/adapters/inbound/View');
 const { Divider } = await import('../layout/adapters/inbound/Divider');
 const { Card } = await import('../card/adapters/inbound/Card');
@@ -73,6 +74,15 @@ function readStyle(container: HTMLElement, id: string): CSSStyleDeclaration {
   const element = container.querySelector<HTMLElement>(`[data-testid="${id}"]`);
   if (element === null) throw new Error(`Missing element ${id}`);
   return element.style;
+}
+
+/*** Reads the Surface Grid wrapper style around one ZORA child. */
+function readParentStyle(container: HTMLElement, id: string): CSSStyleDeclaration {
+  const element = container.querySelector<HTMLElement>(`[data-testid="${id}"]`);
+  if (element === null || element.parentElement === null) {
+    throw new Error(`Missing parent for ${id}`);
+  }
+  return element.parentElement.style;
 }
 
 // Surface breakpoints are min-width: base 0, sm 480, md 768, lg 1024, xl 1280, so the evidenced
@@ -127,6 +137,32 @@ test('View resolves responsive flex and gap per breakpoint', () => {
   ]);
   desktop.unmount();
 });
+
+test.each([
+  [320, '100%', '-7.752px', '7.752px'],
+  [768, '50%', '-15.504px', '15.504px'],
+  [1024, '33.333333333333336%', '-17px', '17px'],
+])(
+  'Grid resolves responsive columns and gaps at %ipx',
+  (viewport, width, marginLeft, paddingLeft) => {
+    const { container, unmount } = renderInTheme(
+      <Grid
+        cols={{ base: 1, md: 2, lg: 3 }}
+        gap={{ base: 15.504, md: 31.008, lg: 34 }}
+        testID="grid"
+      >
+        <View testID="grid-item" />
+      </Grid>,
+      viewport,
+    );
+
+    expect(readStyle(container, 'grid').marginLeft).toBe(marginLeft);
+    const itemStyle = readParentStyle(container, 'grid-item');
+    expect(itemStyle.width).toBe(width);
+    expect(itemStyle.paddingLeft).toBe(paddingLeft);
+    unmount();
+  },
+);
 
 test('View renders responsive visibility subtrees only while they are active', () => {
   const element = (
