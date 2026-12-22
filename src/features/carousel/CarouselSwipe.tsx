@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import {
-  type GestureEvent,
+  type HandlerStateChangeEvent,
   PanGestureHandler,
   type PanGestureHandlerEventPayload,
   State,
@@ -12,7 +12,10 @@ import { resolveCarouselSwipeDirection } from './resolveCarouselSwipeDirection';
 
 /*** Recognizes native horizontal carousel swipes while leaving vertical scrolling and child presses intact. */
 export function CarouselSwipe({ children, enabled, onSwipe }: CarouselSwipeProps) {
-  const handleGesture = (event: GestureEvent<PanGestureHandlerEventPayload>) => {
+  /*** Commits a completed native pan while ignoring active, failed, and cancelled state changes. */
+  const handleGestureStateChange = (
+    event: HandlerStateChangeEvent<PanGestureHandlerEventPayload>,
+  ) => {
     if (event.nativeEvent.state !== State.END) return;
     const direction = resolveCarouselSwipeDirection(
       event.nativeEvent.translationX,
@@ -27,7 +30,7 @@ export function CarouselSwipe({ children, enabled, onSwipe }: CarouselSwipeProps
       cancelsTouchesInView={false}
       enabled={enabled}
       failOffsetY={[-10, 10]}
-      onGestureEvent={handleGesture}
+      onHandlerStateChange={handleGestureStateChange}
     >
       <View style={{ bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 }}>{children}</View>
     </PanGestureHandler>
