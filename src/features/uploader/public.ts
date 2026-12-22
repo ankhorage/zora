@@ -2,6 +2,7 @@ export type {
   UploadAsset,
   UploadAssetBase,
   UploaderExplorerItem,
+  UploaderPresentation,
   UploaderProps,
   UploadProgressContext,
   UploadType,

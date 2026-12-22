@@ -1,5 +1,6 @@
-import { expect, test } from 'bun:test';
 import { existsSync } from 'node:fs';
+
+import { expect, test } from 'bun:test';
 
 import { FEATURE_MANIFEST_ELEMENTS } from '../../constants/authoring';
 
@@ -52,6 +53,10 @@ test('existing interactive authoring retains bindings in core metadata', () => {
   expect(meta.Uploader?.bindings?.events?.uploadRequest?.payload?.fields).toContainEqual({
     path: 'asset',
     type: 'object',
+  });
+  expect(meta.Uploader?.props).toMatchObject({
+    actionLabel: { category: 'Content', type: 'string' },
+    presentation: { default: 'field', enum: ['field', 'button'], type: 'enum' },
   });
   expect(meta.BottomSheet?.bindings?.props?.open?.value.type).toBe('boolean');
   expect(meta.MasterDetail?.bindings?.props?.activePane?.value.type).toBe('string');
