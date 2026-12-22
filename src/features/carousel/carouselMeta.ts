@@ -1,0 +1,74 @@
+import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
+import type { ZoraComponentMeta } from '../../types/authoring';
+
+export const carouselMeta = {
+  name: 'Carousel',
+  category: 'pattern',
+  description:
+    'Presents keyed UiNode slides with existing arrow and indicator controls. Swipe and drag gestures are unavailable.',
+  directManifestNode: true,
+  allowedChildren: [...CONTAINER_ALLOWED_CHILDREN],
+  blueprint: {
+    label: 'Carousel',
+    icon: { name: 'images-outline' },
+    defaultProps: {
+      autoPlay: true,
+      intervalMs: 6000,
+      loop: true,
+      showArrows: true,
+      showIndicators: false,
+      showProgress: true,
+      transition: 'fade',
+    },
+  },
+  events: {
+    indexChange: {
+      label: 'Selection change',
+      eventType: 'carousel.indexChange',
+      description: 'Emitted when an arrow or indicator selects a zero-based slide index.',
+      payloadFields: [{ label: 'Index', path: 'value', type: 'number' }],
+    },
+  },
+  slots: {
+    children: {
+      label: 'Slides',
+      allowedChildren: [...CONTAINER_ALLOWED_CHILDREN],
+    },
+  },
+  props: {
+    index: { category: 'Selection', label: 'Selected index', type: 'number' },
+    defaultIndex: { category: 'Selection', label: 'Initial index', type: 'number' },
+    autoPlay: { category: 'Behavior', default: true, label: 'Autoplay', type: 'boolean' },
+    paused: { category: 'Behavior', label: 'Paused', type: 'boolean' },
+    loop: { category: 'Behavior', default: true, label: 'Loop', type: 'boolean' },
+    intervalMs: { category: 'Behavior', default: 6000, label: 'Interval (ms)', type: 'number' },
+    transition: {
+      category: 'Motion',
+      default: 'fade',
+      enum: ['fade', 'none', 'slide'],
+      label: 'Transition',
+      type: 'enum',
+    },
+    reducedMotion: { category: 'Accessibility', label: 'Reduced motion', type: 'boolean' },
+    showArrows: { category: 'Controls', default: true, label: 'Show arrows', type: 'boolean' },
+    showIndicators: {
+      category: 'Controls',
+      default: false,
+      label: 'Show indicators',
+      type: 'boolean',
+    },
+    showProgress: { category: 'Controls', default: true, label: 'Show progress', type: 'boolean' },
+    previousLabel: {
+      category: 'Accessibility',
+      default: 'Previous slide',
+      label: 'Previous control label',
+      type: 'string',
+    },
+    nextLabel: {
+      category: 'Accessibility',
+      default: 'Next slide',
+      label: 'Next control label',
+      type: 'string',
+    },
+  },
+} as const satisfies ZoraComponentMeta;

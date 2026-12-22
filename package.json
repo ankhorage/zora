@@ -1108,6 +1108,32 @@
         }
       },
       {
+        "id": "carousel.indexChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Selection change",
+        "description": "Emitted when an arrow or indicator selects a zero-based slide index.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "number",
+                "title": "Index"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "checkbox.checkedChange",
         "owner": "@ankhorage/zora",
         "access": [
@@ -4334,7 +4360,7 @@
     "@ankhorage/maps": "^0.3.0",
     "@ankhorage/navigator": "3.13.0",
     "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^6.5.0",
+    "@ankhorage/runtime": "^6.6.0",
     "@ankhorage/structure": "^0.4.3",
     "@ankhorage/surface": "^14.1.0",
     "@ankhorage/utility": "^1.14.0",

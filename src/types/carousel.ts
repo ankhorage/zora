@@ -7,6 +7,8 @@ import type {
   ViewStyle,
 } from 'react-native';
 
+import type { InteractionPolicyProps } from '@ankhorage/surface';
+
 export type CarouselTransition = 'fade' | 'none' | 'slide';
 
 /** One presentation frame: an image, arbitrary React content, or both. */
@@ -18,11 +20,12 @@ export interface CarouselSlide {
 }
 
 /** Configurable cross-platform carousel; the consumer owns slide content. */
-export interface CarouselProps {
-  slides: readonly CarouselSlide[];
+export interface CarouselProps extends InteractionPolicyProps {
   activeIndicatorColor?: string;
   animateOnMount?: boolean;
   autoPlay?: boolean;
+  /** Keyed slide nodes for the serializable manifest boundary. */
+  children?: ReactNode;
   controlBackgroundColor?: string;
   controlColor?: string;
   controlsStyle?: StyleProp<ViewStyle>;
@@ -51,6 +54,11 @@ export interface CarouselProps {
   showArrows?: boolean;
   showIndicators?: boolean;
   showProgress?: boolean;
+  /**
+   * React-consumer slide descriptors. Manifest renderers use keyed children instead so their
+   * serializable UiNodes remain the source of the content.
+   */
+  slides?: readonly CarouselSlide[];
   style?: StyleProp<ViewStyle>;
   testID?: string;
   transition?: CarouselTransition;
