@@ -4,6 +4,7 @@ import { Animated, Easing, Image, Pressable, StyleSheet, Text, View } from 'reac
 import type { CarouselProps, CarouselSlide, CarouselTransition } from '../../types/carousel';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
 
+import { CarouselSwipe } from './CarouselSwipe';
 import { useCarouselPlayback } from './useCarouselPlayback';
 
 /***
@@ -153,39 +154,45 @@ export function Carousel({
   const canNext = enabledLoop || activeIndex < slides.length - 1;
   const markerColor = activeIndicatorColor ?? theme.colors.primary;
   const idleMarkerColor = inactiveIndicatorColor ?? theme.semantics.neutral.divider;
-
   return (
     <View
       style={[{ position: 'relative', overflow: 'hidden', width: '100%', height: '100%' }, style]}
       testID={testID}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
-      {slides.flatMap((slide, slideIndex) =>
-        mountedKeys.has(slide.key)
-          ? [
-              <CarouselLayer
-                active={activeIndex === slideIndex}
-                animate={slides.length > 1}
-                animateOnMount={animateOnMount || activeIndex !== initialIndex}
-                direction={direction}
-                enterDurationMs={enterDurationMs}
-                exitDurationMs={exitDurationMs}
-                imageStyle={imageStyle}
-                initialScale={initialScale}
-                key={slide.key}
-                reducedMotion={shouldReduceMotion}
-                renderImage={renderImage}
-                resizeMode={resizeMode}
-                slide={slide}
-                slideIndex={slideIndex}
-                transition={transition}
-                width={width}
-                onImageLoad={() => markSlideLoaded(slide.key)}
-                onTransitionComplete={completeTransition}
-              />,
-            ]
-          : [],
-      )}
+      <CarouselSwipe
+        enabled={!controlledWithoutHandler && slides.length > 1}
+        onSwipe={(swipeDirection) => navigate(activeIndex + swipeDirection, swipeDirection)}
+      >
+        <View style={StyleSheet.absoluteFill}>
+          {slides.flatMap((slide, slideIndex) =>
+            mountedKeys.has(slide.key)
+              ? [
+                  <CarouselLayer
+                    active={activeIndex === slideIndex}
+                    animate={slides.length > 1}
+                    animateOnMount={animateOnMount || activeIndex !== initialIndex}
+                    direction={direction}
+                    enterDurationMs={enterDurationMs}
+                    exitDurationMs={exitDurationMs}
+                    imageStyle={imageStyle}
+                    initialScale={initialScale}
+                    key={slide.key}
+                    reducedMotion={shouldReduceMotion}
+                    renderImage={renderImage}
+                    resizeMode={resizeMode}
+                    slide={slide}
+                    slideIndex={slideIndex}
+                    transition={transition}
+                    width={width}
+                    onImageLoad={() => markSlideLoaded(slide.key)}
+                    onTransitionComplete={completeTransition}
+                  />,
+                ]
+              : [],
+          )}
+        </View>
+      </CarouselSwipe>
       <CarouselControls
         activeIndex={activeIndex}
         canNext={canNext}

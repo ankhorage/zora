@@ -1120,7 +1120,7 @@
           ]
         },
         "label": "Selection change",
-        "description": "Emitted when an arrow or indicator selects a zero-based slide index.",
+        "description": "Emitted when an arrow, indicator, or horizontal swipe selects a zero-based slide index.",
         "output": {
           "schema": {
             "type": "object",
