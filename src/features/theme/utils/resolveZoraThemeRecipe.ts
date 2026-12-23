@@ -8,7 +8,7 @@ import type {
 
 interface ZoraThemeRecipeRuntimeTheme {
   readonly colors: object;
-  readonly config: ThemeConfig;
+  readonly config: Pick<ThemeConfig, 'recipes'>;
   readonly radii: object;
   readonly shadows: object;
   readonly spacing: object;

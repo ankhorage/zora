@@ -479,6 +479,47 @@ describe('projectStructure theme color authoring', () => {
     expect(session.current()).toEqual(manual);
   });
 
+  test('authors the opaque root background from its descriptor alone', async () => {
+    // No alpha hint: the generic interpreter reads the only allowed value from the descriptor.
+    const session = createSession(manual, {
+      'colors/mapping/light/roles/background': { initialValue: { color: 'primary', step: 50 } },
+    });
+    const background = `${LIGHT}/roles/background`;
+    expect(await session.dispatch(`${background}:add`, 'press')).toEqual([]);
+    expect(await session.dispatch(`${background}/alpha:add`, 'press')).toEqual([]);
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { light: { roles: { background: { alpha: 1 } } } } },
+    });
+
+    const control = `${background}/alpha:control`;
+    const node = flatten(session.view().node).find((candidate) => candidate.id === control);
+    expect(node?.type).toBe('Select');
+    expect(node?.props?.options).toEqual([{ label: '1', value: '1' }]);
+    expect(session.shown(control)).toBe('1');
+    expect(await session.dispatch(control, 'valueChange', { value: '0.5' })).toEqual([]);
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { light: { roles: { background: { alpha: 1 } } } } },
+    });
+
+    expect(await session.dispatch(`${background}/alpha:remove`, 'press')).toEqual([]);
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { light: { roles: { background: { color: 'primary', step: 50 } } } } },
+    });
+  });
+
+  test('offers no add for a translucent root background initial value', () => {
+    const session = createSession(manual, {
+      'colors/mapping/light/roles/background': {
+        initialValue: { alpha: 0.5, color: 'primary', step: 50 },
+      },
+    });
+    const result = session.view();
+    expect(result.bindings[`${LIGHT}/roles/background:add`]).toBeUndefined();
+    expect(result.diagnostics.map((diagnostic) => diagnostic.path.join('/'))).toContain(
+      'colors/mapping/light/roles/background',
+    );
+  });
+
   test('projects read-only without events, drafts or Apply', () => {
     const result = createSession(manual).view('read');
     expect(Object.values(result.bindings).every((binding) => binding.events === undefined)).toBe(
