@@ -244,6 +244,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
 
   test('direct manifest node leaf/container rules', () => {
     const expectedLeafNodes = new Set([
+      'ColorPicker',
       ...['ActivityIndicator', 'AppBar'],
       'Map',
       ...[

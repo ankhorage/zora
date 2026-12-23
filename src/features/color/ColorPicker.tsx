@@ -6,6 +6,7 @@ import {
   type ColorHarmony,
   generateHarmonyRoleColors,
   type HexColor,
+  isHexColor,
 } from '@ankhorage/color-theory';
 import { Pressable } from '@ankhorage/surface/pressable';
 
@@ -45,7 +46,7 @@ function ColorPickerInner({
   infoLine,
   onInsufficientSpaceChange,
   activeTab,
-  onValueChange,
+  onValueChange = ignoreValueChange,
   onActiveTabChange,
   onDismiss,
   hideTabListWhenSingle = true,
@@ -122,7 +123,12 @@ function ColorPickerInner({
         })
       }
     >
-      {!geometry.insufficientSpace ? (
+      {!isHexColor(primaryColor) ? (
+        <View
+          accessibilityLabel="Color picker needs a hex color"
+          testID={testID ? `${testID}-invalid-color` : undefined}
+        />
+      ) : !geometry.insufficientSpace ? (
         <View
           alignSelf="center"
           borderColor={theme.semantics.action.primary.base}
@@ -232,6 +238,11 @@ function ColorPickerInner({
       )}
     </NativeView>
   );
+}
+
+/*** Keeps selection inert when no value binding supplies a change callback. */
+function ignoreValueChange() {
+  return undefined;
 }
 
 /*** Renders the ColorPicker's primary-accent tab choices without inheriting generic panel surfaces. */
