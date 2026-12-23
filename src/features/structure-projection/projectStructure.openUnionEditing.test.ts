@@ -49,7 +49,8 @@ function applyTextChange(
   value: StructureValue,
   text: string,
 ) {
-  const target = readOwnProperty<ComponentDataBinding>(result.bindings, controlId)?.events?.changeText?.[0]?.target;
+  const target = readOwnProperty<ComponentDataBinding>(result.bindings, controlId)?.events
+    ?.changeText?.[0]?.target;
   const mutation = resolveBindingInputMapSync(target?.input, {
     event: { type: 'textInput.changeText', sourceNodeId: controlId, payload: { value: text } },
   }) as unknown as StructureMutation;
@@ -77,7 +78,8 @@ describe('projectStructure open union editing', () => {
     const resolveReference = () => named;
     const result = project({ structure, value, resolveReference });
     const controlId = 'root/item/name:control';
-    const target = readOwnProperty<ComponentDataBinding>(result.bindings, controlId)?.events?.changeText?.[0]?.target;
+    const target = readOwnProperty<ComponentDataBinding>(result.bindings, controlId)?.events
+      ?.changeText?.[0]?.target;
     const mutation = resolveBindingInputMapSync(target?.input, {
       event: { type: 'textInput.changeText', sourceNodeId: controlId, payload: { value: 'b' } },
     }) as unknown as StructureMutation;
