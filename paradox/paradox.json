@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.10.0",
+      "value": "v33.10.1",
       "color": "cb3837"
     },
     {
@@ -1360,6 +1360,7 @@
       "dependencies": [
         "src/features/button/public.ts",
         "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
         "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
         "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
         "src/features/calendar/application/createCalendarAgenda.ts",
@@ -1391,6 +1392,14 @@
       ],
       "exports": [
         "CalendarAgenda"
+      ]
+    },
+    {
+      "path": "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CalendarDateSelectionContext"
       ]
     },
     {
@@ -2728,6 +2737,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/button/public.ts",
+        "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
         "src/features/calendar/public.ts",
         "src/features/layout/public.ts",
         "src/features/picker/composition/PickerHeader.tsx",
@@ -16639,7 +16649,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 51,
+        "line": 53,
         "column": 14
       },
       "exportPaths": [
@@ -24760,7 +24770,7 @@
       "modulePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 24,
+        "line": 26,
         "column": 14
       },
       "exportPaths": [
@@ -50844,10 +50854,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}: TileGridProps) => React.JSX.Element",
+          "label": "({\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportAlignment,\n  viewportConstraints,\n  viewportControls,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}: TileGridProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}",
+              "name": "{\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportAlignment,\n  viewportConstraints,\n  viewportControls,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}",
               "type": "TileGridProps",
               "required": true,
               "description": null
@@ -51040,9 +51050,23 @@
           "description": null
         },
         {
+          "name": "viewportAlignment",
+          "kind": "property",
+          "type": "Pick<GridViewportConstraints, \"alignmentX\" | \"alignmentY\"> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "viewportConstraints",
           "kind": "property",
           "type": "GridViewportConstraints | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportControls",
+          "kind": "property",
+          "type": "\"visible\" | \"hidden\" | undefined",
           "required": false,
           "description": null
         },
@@ -63430,7 +63454,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 51,
+        "line": 53,
         "column": 14
       },
       "exportPaths": [
@@ -67476,7 +67500,7 @@
       "modulePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 24,
+        "line": 26,
         "column": 14
       },
       "exportPaths": [
@@ -83493,8 +83517,20 @@
           "description": null
         },
         {
+          "name": "viewportAlignment",
+          "type": "Pick<GridViewportConstraints, 'alignmentX' | 'alignmentY'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "viewportConstraints",
           "type": "GridViewportConstraints | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportControls",
+          "type": "'hidden' | 'visible' | undefined",
           "required": false,
           "description": null
         },
@@ -86421,7 +86457,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 54,
+        "line": 56,
         "column": 1
       }
     },
@@ -86432,7 +86468,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 219,
+        "line": 224,
         "column": 1
       }
     },
@@ -86443,7 +86479,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 291,
+        "line": 296,
+        "column": 1
+      }
+    },
+    {
+      "name": "CalendarDayButton",
+      "description": "Renders one month date so that selected, today, and adjacent-month states stay distinct.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 412,
         "column": 1
       }
     },
@@ -86454,7 +86501,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 408,
+        "line": 457,
         "column": 1
       }
     },
@@ -86465,7 +86512,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 524,
+        "line": 573,
         "column": 1
       }
     },
@@ -86476,7 +86523,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 535,
+        "line": 584,
         "column": 1
       }
     },
@@ -86487,7 +86534,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 541,
+        "line": 590,
         "column": 1
       }
     },
@@ -86498,7 +86545,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 546,
+        "line": 595,
         "column": 1
       }
     },
@@ -86509,7 +86556,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 562,
+        "line": 611,
         "column": 1
       }
     },
@@ -86520,7 +86567,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 594,
+        "line": 643,
         "column": 1
       }
     },
@@ -86531,7 +86578,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 614,
+        "line": 663,
         "column": 1
       }
     },
@@ -86542,7 +86589,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 619,
+        "line": 668,
         "column": 1
       }
     },
@@ -86553,7 +86600,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 629,
+        "line": 678,
         "column": 1
       }
     },
@@ -86564,7 +86611,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 648,
+        "line": 697,
         "column": 1
       }
     },
@@ -86575,7 +86622,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 661,
+        "line": 710,
         "column": 1
       }
     },
@@ -86586,7 +86633,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 670,
+        "line": 719,
         "column": 1
       }
     },
@@ -86597,7 +86644,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 674,
+        "line": 723,
         "column": 1
       }
     },
@@ -86608,7 +86655,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 678,
+        "line": 727,
         "column": 1
       }
     },
@@ -86619,7 +86666,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 684,
+        "line": 733,
         "column": 1
       }
     },
@@ -86630,7 +86677,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 695,
+        "line": 744,
         "column": 1
       }
     },
@@ -86641,7 +86688,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 704,
+        "line": 753,
         "column": 1
       }
     },
@@ -89287,12 +89334,12 @@
     },
     {
       "name": "DatePickerContent",
-      "description": "Hosts the shared compact Calendar inside the existing DatePicker overlay surfaces.",
+      "description": "Hosts the shared compact Calendar as a month date selector inside the existing DatePicker overlay surfaces.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/date-picker/composition/DatePickerContent.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -89402,7 +89449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 27,
+        "line": 29,
         "column": 1
       }
     },
@@ -89413,7 +89460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 110,
+        "line": 112,
         "column": 9
       }
     },
@@ -89424,7 +89471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 138,
+        "line": 140,
         "column": 9
       }
     },
@@ -89435,7 +89482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 239,
+        "line": 243,
         "column": 1
       }
     },
@@ -89446,7 +89493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 255,
+        "line": 259,
         "column": 1
       }
     },
@@ -105323,6 +105370,11 @@
       },
       {
         "fromPath": "src/features/date-picker/composition/DatePickerContent.tsx",
+        "toPath": "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
+        "sourcePath": "src/features/date-picker/composition/DatePickerContent.tsx"
+      },
+      {
+        "fromPath": "src/features/date-picker/composition/DatePickerContent.tsx",
         "toPath": "src/features/calendar/public.ts",
         "sourcePath": "src/features/date-picker/composition/DatePickerContent.tsx"
       },
@@ -107329,6 +107381,11 @@
       {
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -117781,6 +117838,12 @@
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toSymbol": "createEventsByDate",
         "callExpression": "createEventsByDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarMonth",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -132584,7 +132647,7 @@
       {
         "fromComponent": "TileGrid",
         "toComponent": "GridView",
-        "jsxElement": "<GridView\n          contentHeight={layout.height}\n          contentWidth={Math.max(resolvedWidth / pixelsPerUnitX, layout.width)}\n          defaultViewport={defaultViewport}\n          focusedItemId={focusedItemId}\n          height={height}\n          interactionPolicy={interactionPolicy}\n          items={layout.items}\n          overscanPixels={overscanPixels}\n          renderItem={(item) => {\n            const source = itemLookup.get(item.id);\n            return source ? renderItem(source) : null;\n          }}\n          revealPaddingPixels={revealPaddingPixels}\n          viewport={viewport}\n          viewportConstraints={viewportConstraints}\n          width={resolvedWidth}\n          zoom={zoom}\n          zoomLimits={zoomLimits}\n          onViewportChange={handleViewportChange}\n          onVisibleItemIdsChange={onVisibleItemIdsChange}\n        />",
+        "jsxElement": "<GridView\n          contentHeight={layout.height}\n          contentWidth={contentWidth}\n          defaultViewport={defaultViewport}\n          focusedItemId={focusedItemId}\n          height={height}\n          interactionPolicy={interactionPolicy}\n          items={layout.items}\n          overscanPixels={overscanPixels}\n          renderItem={(item) => {\n            const source = itemLookup.get(item.id);\n            return source ? renderItem(source) : null;\n          }}\n          revealPaddingPixels={revealPaddingPixels}\n          viewport={viewport}\n          viewportConstraints={constraints}\n          viewportControls={viewportControls}\n          width={resolvedWidth}\n          zoom={zoom}\n          zoomLimits={zoomLimits}\n          onViewportChange={handleViewportChange}\n          onVisibleItemIdsChange={onVisibleItemIdsChange}\n        />",
         "sourcePath": "src/features/grid-view/adapters/inbound/TileGrid.tsx"
       },
       {

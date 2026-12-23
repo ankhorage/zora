@@ -1240,7 +1240,7 @@ Export paths: `src/index.ts`
 
 ## Calendar
 
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:51:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:53:14`
 
 Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
@@ -2118,7 +2118,7 @@ Export paths: `src/index.ts`
 
 ## Explorer
 
-Source: `src/features/explorer/adapters/inbound/Explorer.tsx:24:14`
+Source: `src/features/explorer/adapters/inbound/Explorer.tsx:26:14`
 
 Single canonical Explorer implementation for media and file catalogue presentation.
 
@@ -5617,7 +5617,9 @@ Export paths: `src/index.ts`
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
 | tileSize | `number \| undefined` | no | `120` |  |
 | viewport | `GridViewport \| undefined` | no | — |  |
+| viewportAlignment | `Pick<GridViewportConstraints, 'alignmentX' \| 'alignmentY'> \| undefined` | no | — |  |
 | viewportConstraints | `GridViewportConstraints \| undefined` | no | — |  |
+| viewportControls | `'hidden' \| 'visible' \| undefined` | no | — |  |
 | width | `number \| undefined` | no | — |  |
 | zoom | `number \| undefined` | no | `1` |  |
 | zoomLimits | `GridZoomLimits \| undefined` | no | — |  |
