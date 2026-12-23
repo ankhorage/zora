@@ -91025,29 +91025,30 @@ re-projects after each change while node ids stay derived from the value path.</
     <h3>projectUnion</h3>
     <p class="muted"><code>src/features/structure-projection/projectUnion.ts:39:1</code></p>
     <p>Project a union through its active variant; discriminated unions add a variant Select.</p>
-</article><article class="item" data-search="projectOpenUnion src/features/structure-projection/projectUnion.ts A union without a discriminator cannot be edited by structure mutations, so its matching member is read-only.">
+</article><article class="item" data-search="projectOpenUnion src/features/structure-projection/projectUnion.ts A union without a discriminator is edited through the only variant that validates the value, like&#10;Structure mutations; an ambiguous value shows its first match read-only.">
     <h3>projectOpenUnion</h3>
-    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:59:1</code></p>
-    <p>A union without a discriminator cannot be edited by structure mutations, so its matching member is read-only.</p>
+    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:62:1</code></p>
+    <p>A union without a discriminator is edited through the only variant that validates the value, like
+Structure mutations; an ambiguous value shows its first match read-only.</p>
 </article><article class="item" data-search="projectDiscriminatedUnion src/features/structure-projection/projectUnion.ts Variant Select plus the fields of the active variant, minus the discriminator it already shows.">
     <h3>projectDiscriminatedUnion</h3>
-    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:91:1</code></p>
+    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:96:1</code></p>
     <p>Variant Select plus the fields of the active variant, minus the discriminator it already shows.</p>
 </article><article class="item" data-search="createVariantSelector src/features/structure-projection/projectUnion.ts Select the variant; switching writes the value Structure builds for it, keeping identical shared fields.">
     <h3>createVariantSelector</h3>
-    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:129:1</code></p>
+    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:134:1</code></p>
     <p>Select the variant; switching writes the value Structure builds for it, keeping identical shared fields.</p>
 </article><article class="item" data-search="resolveVariants src/features/structure-projection/projectUnion.ts Resolve each variant to an object carrying one required string literal discriminator.">
     <h3>resolveVariants</h3>
-    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:206:1</code></p>
+    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:211:1</code></p>
     <p>Resolve each variant to an object carrying one required string literal discriminator.</p>
 </article><article class="item" data-search="resolveVariant src/features/structure-projection/projectUnion.ts Resolve one variant, failing closed instead of guessing.">
     <h3>resolveVariant</h3>
-    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:224:1</code></p>
+    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:229:1</code></p>
     <p>Resolve one variant, failing closed instead of guessing.</p>
 </article><article class="item" data-search="failure src/features/structure-projection/projectUnion.ts Build an error fragment; the projection fails as a whole.">
     <h3>failure</h3>
-    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:260:1</code></p>
+    <p class="muted"><code>src/features/structure-projection/projectUnion.ts:265:1</code></p>
     <p>Build an error fragment; the projection fails as a whole.</p>
 </article>
     </section>

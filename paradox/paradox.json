@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.10.4",
+      "value": "v33.11.0",
       "color": "cb3837"
     },
     {
@@ -96099,12 +96099,12 @@
     },
     {
       "name": "projectOpenUnion",
-      "description": "A union without a discriminator cannot be edited by structure mutations, so its matching member is read-only.",
+      "description": "A union without a discriminator is edited through the only variant that validates the value, like\nStructure mutations; an ambiguous value shows its first match read-only.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 59,
+        "line": 62,
         "column": 1
       }
     },
@@ -96115,7 +96115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 91,
+        "line": 96,
         "column": 1
       }
     },
@@ -96126,7 +96126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 129,
+        "line": 134,
         "column": 1
       }
     },
@@ -96137,7 +96137,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 206,
+        "line": 211,
         "column": 1
       }
     },
@@ -96148,7 +96148,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 224,
+        "line": 229,
         "column": 1
       }
     },
@@ -96159,7 +96159,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 260,
+        "line": 265,
         "column": 1
       }
     },
