@@ -117,7 +117,7 @@ function createOpenKeyControls(
     createMutationEvent(
       context,
       { kind: 'set', path: createPathExpression([...position.path, draft]), value },
-      { operator: 'notExists', source: keyed },
+      { when: { operator: 'notExists', source: keyed } },
     ),
   );
   return collectFragments([control, add]);

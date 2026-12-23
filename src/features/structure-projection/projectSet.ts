@@ -137,9 +137,9 @@ function createMemberSwitch(
               ...createMutationEvent(
                 context,
                 { kind: 'set', path, value: createLiteral(true) },
-                when(true),
+                { when: when(true) },
               ),
-              ...createMutationEvent(context, { kind: 'unset', path }, when(false)),
+              ...createMutationEvent(context, { kind: 'unset', path }, { when: when(false) }),
             ]
           : [],
       },

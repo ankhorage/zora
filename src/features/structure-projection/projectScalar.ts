@@ -1,3 +1,4 @@
+import { isHexColor } from '@ankhorage/color-theory';
 import type { BindingExpression, EventBinding, UiNode } from '@ankhorage/contracts';
 import type {
   StructureConstrainedStringDescriptor,
@@ -11,11 +12,13 @@ import type {
   StructureProjectionDiagnostic,
   StructureProjectionFragment,
   StructureProjectionPosition,
+  StructureScalarControl,
 } from '../../types/structure-projection';
 
 import { projectDraftScalar } from './projectDraftScalar';
 import { projectOptions } from './projectOptions';
 import { createBindingEntry } from './utils/createBindingEntry';
+import { createColorControl } from './utils/createColorControl';
 import { createEventValue } from './utils/createEventValue';
 import { createFieldNode } from './utils/createFieldNode';
 import { createMutationEvent } from './utils/createMutationEvent';
@@ -27,17 +30,6 @@ import { resolveEditor } from './utils/resolveEditor';
 import { resolveHint } from './utils/resolveHint';
 
 type StructureStringDescriptor = StructureConstrainedStringDescriptor | StructureScalarDescriptor;
-
-interface Control {
-  readonly eventName: string;
-  readonly node: UiNode;
-  readonly type: string;
-  readonly valueProp: string;
-  readonly written: BindingExpression;
-  /** Turns entered text into the owner value; only TextInput converts. */
-  readonly parse: (text: BindingExpression) => BindingExpression;
-  readonly read: (value: BindingExpression) => BindingExpression;
-}
 
 /*** Project a scalar or constrained string to one bound Field control. */
 export function projectScalar(
@@ -57,35 +49,53 @@ export function projectScalar(
   if (textual && hint.options !== undefined) {
     return projectOptions(context, descriptor, hint.options, position);
   }
-  const editors = resolveEditor(hint, textual ? ['date', 'multiline', 'password'] : [], position);
-  const control = createControl(
-    editors.editor === 'date' ? id : `${id}:control`,
-    descriptor,
-    editors.editor,
-    hint.placeholder,
-    editable,
+  const editors = resolveEditor(
+    hint,
+    textual ? ['color', 'date', 'multiline', 'password'] : [],
+    position,
   );
-  const unused = resolveUnusedHints(descriptor, hint, editors.editor, position);
-  const diagnostics = [...editors.diagnostics, ...unused];
-  if (editable && hint.commit === 'explicit' && control.type === 'TextInput') {
+  // The picker has no read-only contract and shows only #RRGGBB, so other cases stay readable text.
+  const unpickable =
+    editors.editor === 'color' && !(typeof value === 'string' && isHexColor(value));
+  const editor =
+    editors.editor === 'color' && (unpickable || !editable) ? undefined : editors.editor;
+  const controlId = editor === 'date' ? id : `${id}:control`;
+  const control =
+    editor === 'color'
+      ? createColorControl(context, controlId, position)
+      : createControl(controlId, descriptor, editor, hint.placeholder, editable);
+  const diagnostics = [
+    ...editors.diagnostics,
+    ...(unpickable ? [createNotHexDiagnostic(position)] : []),
+    ...resolveUnusedHints(descriptor, hint, editor, position),
+  ];
+  const draftable = control.type === 'TextInput' || control.type === 'ColorPicker';
+  if (editable && hint.commit === 'explicit' && draftable) {
     const fragment = projectDraftScalar(context, control, value, position);
     return { ...fragment, diagnostics };
   }
-  const press: readonly EventBinding[] = editable
-    ? createMutationEvent(context, {
-        kind: 'set',
-        path: createPathExpression(position.path),
-        value: control.written,
-      })
+  const write: readonly EventBinding[] = editable
+    ? createMutationEvent(
+        context,
+        {
+          kind: 'set',
+          path: createPathExpression(position.path),
+          value: control.parse(control.typed),
+        },
+        { when: control.when },
+      )
     : [];
   const bindings = createBindingEntry(
     control.node.id,
     control.node.type,
-    { [control.valueProp]: { value: control.read(createStateValue(context, position.path)) } },
-    { [control.eventName]: press },
+    {
+      [control.valueProp]: { value: control.read(createStateValue(context, position.path)) },
+      ...control.view?.props,
+    },
+    { [control.eventName]: [...(control.view?.events ?? []), ...write] },
   );
   const node =
-    editors.editor === 'date'
+    editor === 'date'
       ? withDatePickerText(control.node, hint.label ?? position.label, hint.description)
       : createFieldNode(id, position, hint, !editable, control.node);
   return { node, bindings, diagnostics };
@@ -101,6 +111,7 @@ function resolveUnusedHints(
   const boolean = descriptor.kind === 'scalar' && descriptor.type === 'boolean';
   const unused = [
     ...(hint.options === undefined ? [] : ['options']),
+    ...(hint.placeholder === undefined || editor !== 'color' ? [] : ['placeholder']),
     ...(hint.commit === undefined || (!boolean && editor !== 'date') ? [] : ['commit']),
   ];
   return unused.map((name) => ({
@@ -109,6 +120,18 @@ function resolveUnusedHints(
     path: position.path,
     severity: 'warning',
   }));
+}
+
+/*** Say why a designated color position shows text instead of the picker. */
+function createNotHexDiagnostic(
+  position: StructureProjectionPosition,
+): StructureProjectionDiagnostic {
+  return {
+    code: 'incompatible-presentation',
+    message: 'The color picker needs a #RRGGBB value; the default control is used.',
+    path: position.path,
+    severity: 'warning',
+  };
 }
 
 /*** Leave a bound owner value unchanged. */
@@ -123,7 +146,7 @@ function createControl(
   editor: string | undefined,
   placeholder: string | undefined,
   editable: boolean,
-): Control {
+): StructureScalarControl {
   if (descriptor.kind === 'scalar' && descriptor.type === 'boolean') {
     return {
       eventName: 'checkedChange',
@@ -131,8 +154,8 @@ function createControl(
       parse: identity,
       read: identity,
       type: 'Switch',
+      typed: createEventValue('switch.checkedChange', 'checked'),
       valueProp: 'checked',
-      written: createEventValue('switch.checkedChange', 'checked'),
     };
   }
   if (editor === 'date') {
@@ -146,8 +169,8 @@ function createControl(
       parse: identity,
       read: identity,
       type: 'DatePicker',
+      typed: createEventValue('datePicker.valueChange', 'value'),
       valueProp: 'value',
-      written: createEventValue('datePicker.valueChange', 'value'),
     };
   }
   const textual = descriptor.kind === 'constrained-string' || descriptor.type === 'string';
@@ -174,8 +197,8 @@ function createControl(
     // TextInput.value is a string: numeric owner values are read through the Runtime string transform.
     read: textual ? identity : (value) => ({ kind: 'transform', transforms: ['string'], value }),
     type: 'TextInput',
+    typed: createEventValue('textInput.changeText', 'value'),
     valueProp: 'value',
-    written: parse(createEventValue('textInput.changeText', 'value')),
   };
 }
 
