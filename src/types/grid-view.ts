@@ -79,7 +79,14 @@ export interface TileGridProps extends ZoraBaseProps {
   revealPaddingPixels?: number;
   tileSize?: number;
   viewport?: GridViewport;
+  /**
+   * Places content smaller than the viewport within the tile world. Explicit
+   * `viewportConstraints` take precedence because they own their alignment.
+   */
+  viewportAlignment?: Pick<GridViewportConstraints, 'alignmentX' | 'alignmentY'>;
   viewportConstraints?: GridViewportConstraints;
+  /** Forwarded to GridView; hiding the buttons keeps scroll and pinch interaction. */
+  viewportControls?: 'hidden' | 'visible';
   width?: number;
   zoom?: number;
   zoomLimits?: GridZoomLimits;

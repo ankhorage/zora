@@ -28,6 +28,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   card: ['Card', 'MediaCard', 'MetricCard', 'PostCard', 'ProductCard'],
   carousel: ['Carousel'],
   chip: ['Chip', 'ChipGroup'],
+  color: ['ColorPicker'],
   'data-table': ['DataTable'],
   'date-picker': ['DatePicker'],
   scheduler: ['Scheduler'],
@@ -80,6 +81,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   game: ['Game', 'GameField', 'GameEntity', 'GameInputZone', 'GameMeasurementProbe'],
   tabletop: ['GameTabletop', 'PokerTrainingTable'],
   tooltip: ['Tooltip'],
+  'tree-view': ['TreeView'],
 } as const;
 
 export const CONTAINER_ALLOWED_CHILDREN = [
@@ -101,6 +103,7 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'MetricCard',
   'Chip',
   'ChipGroup',
+  'ColorPicker',
   'DataTable',
   'DatePicker',
   'Scheduler',
@@ -155,6 +158,7 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'RichText',
   'TimePicker',
   'Timeline',
+  'TreeView',
   'DescriptionList',
   'Form',
   'Card',

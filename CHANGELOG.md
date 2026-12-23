@@ -1,5 +1,86 @@
 # Changelog
 
+## 34.0.0
+
+### Major Changes
+
+- 24d6cb0: **Breaking:** the public `ThemeConfig` accepted by ZORA now follows `@ankhorage/contracts@^30.0.0`, where the semantic theme `background` mapping must be opaque. To migrate, remove `alpha` from `colors.mapping.<mode>.roles.background` or set it to `1`.
+
+  Author the shared theme color configuration through `projectStructure`. Owners can supply
+  `initialValue`, contextual `options` and `commit: 'explicit'` (draft plus Apply) in
+  `StructurePresentationHint`, and `StructureProjectionLabels` gains `apply`. The `color` editor hint
+  now projects a `#RRGGBB` string to the bindable `ColorPicker`. When the mutation
+  capability succeeds, the submitted draft is cleared and input typed since is kept.
+
+## 33.12.0
+
+### Minor Changes
+
+- 286b29f: Register `ColorPicker` as a bindable manifest component with `colorPicker.valueChange`,
+  `colorPicker.activeTabChange`, `colorPicker.dismiss` and `colorPicker.insufficientSpaceChange`
+  events. A `ColorPicker` without `onValueChange` ignores selections instead of crashing, and an
+  invalid `primaryColor` renders a placeholder.
+
+  Requires `@ankhorage/runtime` 6.7.1 or newer for stable manifest event callbacks and portable payloads.
+
+- 0d2f999: Add `resolveZoraThemeRecipeTokenOptions` to list the selectable token references for `spacing` and `radii` theme recipe fields from a Surface-resolved theme. Other token families throw a `RangeError`.
+- 174a229: Register `TreeView` as a bindable manifest component with serializable tree node metadata and the
+  `treeView.selectionChange` and `treeView.expansionChange` events. `TreeView` gains the matching
+  `onSelectionChange` and `onExpansionChange` callbacks; `onSelect` and `onExpandedChange` are
+  unchanged.
+
+### Patch Changes
+
+- 2bcc587: Update dependencies: `@ankhorage/color-theory`.
+- 65f3ab0: Update dependencies: `@ankhorage/structure`.
+
+## 33.11.0
+
+### Minor Changes
+
+- ddd5585: Structure Projection now edits a union without a discriminator through the one variant that matches its current value. A value that matches more than one variant stays read-only with a diagnostic.
+
+## 33.10.4
+
+### Patch Changes
+
+- 816d779: Update dependencies: `@ankhorage/navigator`.
+
+## 33.10.3
+
+### Patch Changes
+
+- 36282da: Update dependencies: `@ankhorage/navigator`.
+- ba7d66d: Update dependencies: `@ankhorage/navigator`.
+- e7342e3: Update dependencies: `@ankhorage/structure`.
+
+## 33.10.2
+
+### Patch Changes
+
+- 207326b: Update dependencies: `@ankhorage/navigator`.
+
+## 33.10.1
+
+### Patch Changes
+
+- 1a8e38a: Show DatePicker as a month date selector without Calendar view switching, and distinguish today, the selected date, and adjacent-month days in Calendar month views.
+- 8c8794d: Update dependencies: `@ankhorage/navigator`.
+- e8e6cfd: Align Explorer catalogues (MediaExplorer, FileExplorer) at the top/leading edge and hide the generic pan and zoom buttons. TileGrid now forwards `viewportControls` and accepts `viewportAlignment`; its defaults are unchanged.
+
+## 33.10.0
+
+### Minor Changes
+
+- fbcc9c3: Add controlled horizontal swipe navigation to Carousel while preserving its existing index-change contract.
+- 96855ac: Add owner-supplied binding context to Structure Projection mutation requests.
+
+## 33.9.1
+
+### Patch Changes
+
+- 8a09f36: Validate manifest Carousel child keys before React normalizes positional keys.
+
 ## 33.9.0
 
 ### Minor Changes

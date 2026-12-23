@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { applySelectionIntent } from '@ankhorage/utility/selection';
+import { applySelectionIntent, type SelectionIntent } from '@ankhorage/utility/selection';
 
 import type { TreeViewProps } from '../../../../types/tree-view';
 import { View } from '../../../layout/public';
@@ -18,6 +18,8 @@ function TreeViewInner<TId extends string = string>({
   defaultExpandedIds,
   onSelect,
   onExpandedChange,
+  onExpansionChange,
+  onSelectionChange,
   renderItem,
   expansionIndicator = 'folder',
   testID,
@@ -36,7 +38,15 @@ function TreeViewInner<TId extends string = string>({
 
     if (!isControlled) setInternalExpandedIds(nextExpandedIds);
     onExpandedChange?.(nextExpandedIds);
+    onExpansionChange?.({ expandedIds: nextExpandedIds });
   };
+
+  /*** Report one row activation through both the intent and resulting-selection callbacks. */
+  const handleSelect = (id: TId, intent: SelectionIntent) => {
+    onSelect?.(id, intent);
+    onSelectionChange?.({ selectedIds: applySelectionIntent(selectedIds, id, intent) });
+  };
+  const isSelectable = onSelect !== undefined || onSelectionChange !== undefined;
 
   return (
     <View gap="none" testID={testID}>
@@ -50,7 +60,7 @@ function TreeViewInner<TId extends string = string>({
           node={node}
           renderItem={renderItem}
           selectedIds={selectedIds}
-          onSelect={onSelect}
+          onSelect={isSelectable ? handleSelect : undefined}
           onToggleExpand={handleToggleExpand}
         />
       ))}

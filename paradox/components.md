@@ -1240,7 +1240,7 @@ Export paths: `src/index.ts`
 
 ## Calendar
 
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:51:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:53:14`
 
 Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
@@ -1476,7 +1476,7 @@ Export paths: `src/index.ts`
 
 ## Carousel
 
-Source: `src/features/carousel/Carousel.tsx:13:1`
+Source: `src/features/carousel/Carousel.tsx:14:1`
 
 Present images, arbitrary React content, or both as a cross-platform slideshow.
 A published web artifact exposes the same API without consumer source imports.
@@ -1836,7 +1836,7 @@ Export paths: `src/index.ts`
 
 ## ColorPicker
 
-Source: `src/features/color/ColorPicker.tsx:31:14`
+Source: `src/features/color/ColorPicker.tsx:32:14`
 
 Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
@@ -2118,7 +2118,7 @@ Export paths: `src/index.ts`
 
 ## Explorer
 
-Source: `src/features/explorer/adapters/inbound/Explorer.tsx:24:14`
+Source: `src/features/explorer/adapters/inbound/Explorer.tsx:26:14`
 
 Single canonical Explorer implementation for media and file catalogue presentation.
 
@@ -5617,7 +5617,9 @@ Export paths: `src/index.ts`
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
 | tileSize | `number \| undefined` | no | `120` |  |
 | viewport | `GridViewport \| undefined` | no | — |  |
+| viewportAlignment | `Pick<GridViewportConstraints, 'alignmentX' \| 'alignmentY'> \| undefined` | no | — |  |
 | viewportConstraints | `GridViewportConstraints \| undefined` | no | — |  |
+| viewportControls | `'hidden' \| 'visible' \| undefined` | no | — |  |
 | width | `number \| undefined` | no | — |  |
 | zoom | `number \| undefined` | no | `1` |  |
 | zoomLimits | `GridZoomLimits \| undefined` | no | — |  |
@@ -5809,7 +5811,7 @@ Export paths: `src/index.ts`
 
 ## TreeView
 
-Source: `src/features/tree-view/adapters/inbound/TreeView.tsx:66:14`
+Source: `src/features/tree-view/adapters/inbound/TreeView.tsx:76:14`
 
 Tree view pattern for hierarchical navigation and expandable lists.
 expansionIndicator Select `folder` (default) or `chevron` for leading expansion controls.
@@ -5827,7 +5829,9 @@ Export paths: `src/index.ts`
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | nodes | `readonly TreeItemNode<TId>[]` | yes | — |  |
 | onExpandedChange | `((ids: readonly TId[]) => void) \| undefined` | no | — |  |
+| onExpansionChange | `((event: { readonly expandedIds: readonly TId[]; }) => void) \| undefined` | no | — |  |
 | onSelect | `((id: TId, intent: SelectionIntent) => void) \| undefined` | no | — |  |
+| onSelectionChange | `((event: { readonly selectedIds: readonly TId[]; }) => void) \| undefined` | no | — |  |
 | renderItem | `((props: TreeItemRenderProps<TId>) => ReactNode) \| undefined` | no | — |  |
 | selectedIds | `readonly TId[] \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |

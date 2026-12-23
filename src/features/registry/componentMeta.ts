@@ -38,6 +38,7 @@ import { chessboardMeta, chessOpeningBookMeta } from '../chess/meta';
 import { chipGroupMeta } from '../chip/chipGroupMeta';
 import { chipMeta } from '../chip/chipMeta';
 import { collectionEditorMeta } from '../collection-editor/meta';
+import { colorPickerMeta } from '../color/colorPickerMeta';
 import { contentRailMeta } from '../content-rail/contentRailMeta';
 import { dataTableMeta } from '../data-table/dataTableMeta';
 import { datePickerMeta } from '../date-picker/datePickerMeta';
@@ -256,6 +257,7 @@ export const ZORA_COMPONENT_META: ZoraComponentMetaRegistry = finalizeFeatureMet
   ChatListItem: chatListItemMeta,
   Chessboard: chessboardMeta,
   CollectionEditor: collectionEditorMeta,
+  ColorPicker: colorPickerMeta,
   ContentRail: contentRailMeta,
   EmptyState: emptyStateMeta,
   Explorer: explorerMeta,

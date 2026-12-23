@@ -29,15 +29,18 @@ type MutationSpec =
 export function createMutationEvent(
   context: StructureProjectionContext,
   mutation: MutationSpec,
-  when?: BindingCondition,
+  options: { readonly result?: string; readonly when?: BindingCondition } = {},
 ): readonly EventBinding[] {
+  const { result, when } = options;
   if (context.mutationCapability === undefined) return [];
   return [
     {
       ...(when === undefined ? {} : { when }),
       target: {
         capability: context.mutationCapability,
+        ...(result === undefined ? {} : { result }),
         input: {
+          ...context.mutationContext,
           kind: createLiteral(mutation.kind),
           path: mutation.path,
           ...(mutation.kind === 'move-ordered-list-item'

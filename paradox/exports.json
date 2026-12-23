@@ -4666,7 +4666,7 @@
     "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
     "sourceLocation": {
       "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-      "line": 51,
+      "line": 53,
       "column": 14
     },
     "exportPaths": [
@@ -6046,7 +6046,7 @@
     "modulePath": "src/features/carousel/Carousel.tsx",
     "sourceLocation": {
       "filePath": "src/features/carousel/Carousel.tsx",
-      "line": 13,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -9328,7 +9328,7 @@
     "modulePath": "src/features/color/ColorPicker.tsx",
     "sourceLocation": {
       "filePath": "src/features/color/ColorPicker.tsx",
-      "line": 31,
+      "line": 32,
       "column": 14
     },
     "exportPaths": [
@@ -12787,7 +12787,7 @@
     "modulePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
     "sourceLocation": {
       "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-      "line": 24,
+      "line": 26,
       "column": 14
     },
     "exportPaths": [
@@ -28709,6 +28709,50 @@
     "structuredRows": []
   },
   {
+    "name": "resolveZoraThemeRecipeTokenOptions",
+    "title": null,
+    "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+    "sourceLocation": {
+      "filePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZoraThemeRecipeTokenFieldMeta"
+    ],
+    "signatures": [
+      {
+        "label": "(theme: { readonly radii: object; readonly spacing: object; }, field: Pick<ZoraThemeRecipeTokenFieldMeta, \"tokenFamily\">) => readonly string[]",
+        "parameters": [
+          {
+            "name": "field",
+            "type": "Pick<ZoraThemeRecipeTokenFieldMeta, \"tokenFamily\">",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "theme",
+            "type": "{ readonly radii: object; readonly spacing: object; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "readonly string[]",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "RichText",
     "title": null,
     "description": null,
@@ -38871,10 +38915,10 @@
     ],
     "signatures": [
       {
-        "label": "({\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}: TileGridProps) => React.JSX.Element",
+        "label": "({\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportAlignment,\n  viewportConstraints,\n  viewportControls,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}: TileGridProps) => React.JSX.Element",
         "parameters": [
           {
-            "name": "{\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}",
+            "name": "{\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportAlignment,\n  viewportConstraints,\n  viewportControls,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}",
             "type": "TileGridProps",
             "required": true,
             "description": null
@@ -39067,9 +39111,23 @@
         "description": null
       },
       {
+        "name": "viewportAlignment",
+        "kind": "property",
+        "type": "Pick<GridViewportConstraints, \"alignmentX\" | \"alignmentY\"> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "viewportConstraints",
         "kind": "property",
         "type": "GridViewportConstraints | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "viewportControls",
+        "kind": "property",
+        "type": "\"visible\" | \"hidden\" | undefined",
         "required": false,
         "description": null
       },
@@ -40592,7 +40650,7 @@
     "modulePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
     "sourceLocation": {
       "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
-      "line": 66,
+      "line": 76,
       "column": 14
     },
     "exportPaths": [
@@ -40685,9 +40743,23 @@
         "description": null
       },
       {
+        "name": "onExpansionChange",
+        "kind": "property",
+        "type": "((event: { readonly expandedIds: readonly TId[]; }) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "onSelect",
         "kind": "property",
         "type": "((id: TId, intent: SelectionIntent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onSelectionChange",
+        "kind": "property",
+        "type": "((event: { readonly selectedIds: readonly TId[]; }) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -43100,7 +43172,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 12,
+      "line": 13,
       "column": 14
     },
     "exportPaths": [
@@ -43144,7 +43216,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 148,
+      "line": 149,
       "column": 14
     },
     "exportPaths": [
@@ -43166,7 +43238,7 @@
     "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-      "line": 288,
+      "line": 290,
       "column": 14
     },
     "exportPaths": [
@@ -43276,7 +43348,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 220,
+      "line": 224,
       "column": 14
     },
     "exportPaths": [
@@ -43358,7 +43430,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 446,
+      "line": 451,
       "column": 1
     },
     "exportPaths": [

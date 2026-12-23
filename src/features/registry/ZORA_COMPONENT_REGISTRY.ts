@@ -38,6 +38,7 @@ import { ChatListItem, ChatMessageBubble } from '../chat/public';
 import { Chessboard, ChessOpeningBook } from '../chess/public';
 import { Chip, ChipGroup } from '../chip/public';
 import { CollectionEditor } from '../collection-editor/public';
+import { ColorPicker } from '../color/public';
 import { ContentRail } from '../content-rail/public';
 import { DataTable } from '../data-table/public';
 import { DatePicker } from '../date-picker/public';
@@ -244,6 +245,7 @@ const _ZORA_COMPONENT_REGISTRY = {
   ChatListItem,
   Chessboard,
   CollectionEditor,
+  ColorPicker,
   ContentRail,
   EmptyState,
   Explorer,
