@@ -70,18 +70,23 @@ console.log(
   ),
 );
 
-// Without a discriminator the matching member is shown read-only.
-const open = projectStructure({
-  idPrefix: 'example',
-  mode: 'edit',
-  mutationCapability: 'owner.applyMutation',
-  structure: {
-    kind: 'union',
-    variants: [
-      { kind: 'scalar', type: 'string' },
-      { kind: 'scalar', type: 'null' },
-    ],
-  },
-  value: 'text',
-});
-console.log('open union:', JSON.stringify(open.ok ? open.diagnostics : open));
+// Without a discriminator, only a value matching exactly one variant is editable.
+const openStructure = {
+  kind: 'union',
+  variants: [
+    { kind: 'scalar', type: 'string' },
+    { kind: 'enum', values: ['auto'] },
+  ],
+} as const satisfies StructureDescriptor;
+for (const openValue of ['text', 'auto']) {
+  const open = projectStructure({
+    idPrefix: 'example',
+    mode: 'edit',
+    mutationCapability: 'owner.applyMutation',
+    structure: openStructure,
+    value: openValue,
+  });
+  if (!open.ok) throw new Error(JSON.stringify(open.diagnostics));
+  const events = Object.values(open.bindings).filter((binding) => binding.events !== undefined);
+  console.log(`open union "${openValue}":`, events.length, JSON.stringify(open.diagnostics));
+}

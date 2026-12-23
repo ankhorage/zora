@@ -1,6 +1,6 @@
 # Union projection
 
-A discriminated union projects a variant `Select` plus the active variant fields; switching writes the value Structure builds for the new variant. A union without a discriminator is shown read-only with an explicit diagnostic.
+A discriminated union projects a variant `Select` plus the active variant fields; switching writes the value Structure builds for the new variant. A union without a discriminator is edited through the one variant that matches the value; a value matching several variants is shown read-only with an explicit diagnostic.
 
 Run after `bun run build`:
 
@@ -18,5 +18,6 @@ mutation: {"kind":"set","path":[],"value":{"kind":"state","path":"","value":"hel
 applied: {"ok":true,"value":{"kind":"state","path":"","value":"hello"}}
 read-only events: 0
 invalid value: {"ok":false,"diagnostics":[{"code":"invalid-value","message":"Unknown union discriminator \"kind\".","path":["kind"],"severity":"error"}]}
-open union: [{"code":"unsupported-editing","message":"A union without a discriminator is displayed read-only.","path":[],"severity":"warning"}]
+open union "text": 1 []
+open union "auto": 0 [{"code":"unsupported-editing","message":"Value matches more than one union variant and is displayed read-only.","path":[],"severity":"warning"}]
 ```
