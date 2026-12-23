@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.9.0",
+      "value": "v34.0.0",
       "color": "cb3837"
     },
     {
@@ -1360,6 +1360,7 @@
       "dependencies": [
         "src/features/button/public.ts",
         "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
         "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
         "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
         "src/features/calendar/application/createCalendarAgenda.ts",
@@ -1391,6 +1392,14 @@
       ],
       "exports": [
         "CalendarAgenda"
+      ]
+    },
+    {
+      "path": "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CalendarDateSelectionContext"
       ]
     },
     {
@@ -1760,6 +1769,7 @@
       "path": "src/features/carousel/Carousel.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/carousel/CarouselSwipe.tsx",
         "src/features/carousel/useCarouselPlayback.ts",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/types/carousel.ts"
@@ -1780,6 +1790,36 @@
       ]
     },
     {
+      "path": "src/features/carousel/CarouselSwipe.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/carousel/CarouselSwipeProps.ts",
+        "src/features/carousel/resolveCarouselSwipeDirection.ts"
+      ],
+      "exports": [
+        "CarouselSwipe"
+      ]
+    },
+    {
+      "path": "src/features/carousel/CarouselSwipe.web.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/carousel/CarouselSwipeProps.ts",
+        "src/features/carousel/resolveCarouselSwipeDirection.ts"
+      ],
+      "exports": [
+        "CarouselSwipe"
+      ]
+    },
+    {
+      "path": "src/features/carousel/CarouselSwipeProps.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "CarouselSwipeProps"
+      ]
+    },
+    {
       "path": "src/features/carousel/public.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1788,6 +1828,14 @@
         "CarouselProps",
         "CarouselSlide",
         "CarouselTransition"
+      ]
+    },
+    {
+      "path": "src/features/carousel/resolveCarouselSwipeDirection.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveCarouselSwipeDirection"
       ]
     },
     {
@@ -2217,6 +2265,17 @@
       ],
       "exports": [
         "ColorPicker"
+      ]
+    },
+    {
+      "path": "src/features/color/colorPickerMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/zoraDefaultTheme.ts",
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "colorPickerMeta"
       ]
     },
     {
@@ -2689,6 +2748,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/button/public.ts",
+        "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
         "src/features/calendar/public.ts",
         "src/features/layout/public.ts",
         "src/features/picker/composition/PickerHeader.tsx",
@@ -6391,6 +6451,7 @@
       "dependencies": [
         "src/constants/authoring.ts",
         "src/constants/dataTable.ts",
+        "src/features/color/colorPickerMeta.ts",
         "src/features/form/select/createSelectBindingMeta.ts",
         "src/features/image/imageMeta.ts",
         "src/features/reader/meta.ts"
@@ -6443,6 +6504,7 @@
         "src/features/chip/chipGroupMeta.ts",
         "src/features/chip/chipMeta.ts",
         "src/features/collection-editor/meta.ts",
+        "src/features/color/colorPickerMeta.ts",
         "src/features/content-rail/contentRailMeta.ts",
         "src/features/data-table/dataTableMeta.ts",
         "src/features/date-picker/datePickerMeta.ts",
@@ -6597,6 +6659,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "resolveZoraThemeRecipeTokenOptions",
         "ZORA_BINDABLE_COMPONENT_META",
         "ZORA_COMPONENT_META",
         "ZORA_THEME_RECIPE_META",
@@ -6677,6 +6740,7 @@
         "src/features/chess/public.ts",
         "src/features/chip/public.ts",
         "src/features/collection-editor/public.ts",
+        "src/features/color/public.ts",
         "src/features/content-rail/public.ts",
         "src/features/data-table/public.ts",
         "src/features/date-picker/public.ts",
@@ -7390,6 +7454,25 @@
       ]
     },
     {
+      "path": "src/features/structure-projection/projectDraftScalar.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createApplyEvents.ts",
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createDraftPath.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectDraftScalar"
+      ]
+    },
+    {
       "path": "src/features/structure-projection/projectEnum.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -7416,6 +7499,7 @@
       "dependencies": [
         "src/features/structure-projection/utils/collectFragments.ts",
         "src/features/structure-projection/utils/combineCollected.ts",
+        "src/features/structure-projection/utils/createAddValue.ts",
         "src/features/structure-projection/utils/createContainerFragment.ts",
         "src/features/structure-projection/utils/createEntryNode.ts",
         "src/features/structure-projection/utils/createKeyAddControls.ts",
@@ -7468,6 +7552,7 @@
       "dependencies": [
         "src/features/structure-projection/utils/collectFragments.ts",
         "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createAddValue.ts",
         "src/features/structure-projection/utils/createLiteral.ts",
         "src/features/structure-projection/utils/createMutationEvent.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
@@ -7481,12 +7566,32 @@
       ]
     },
     {
+      "path": "src/features/structure-projection/projectOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/features/structure-projection/utils/resolveEditor.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectOptions"
+      ]
+    },
+    {
       "path": "src/features/structure-projection/projectOrderedList.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/structure-projection/utils/collectFragments.ts",
         "src/features/structure-projection/utils/combineCollected.ts",
         "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createAddValue.ts",
         "src/features/structure-projection/utils/createContainerFragment.ts",
         "src/features/structure-projection/utils/createEntryNode.ts",
         "src/features/structure-projection/utils/createListReorderButtons.ts",
@@ -7506,7 +7611,10 @@
       "path": "src/features/structure-projection/projectScalar.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/structure-projection/projectDraftScalar.ts",
+        "src/features/structure-projection/projectOptions.ts",
         "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createColorControl.ts",
         "src/features/structure-projection/utils/createEventValue.ts",
         "src/features/structure-projection/utils/createFieldNode.ts",
         "src/features/structure-projection/utils/createMutationEvent.ts",
@@ -7593,6 +7701,7 @@
         "StructureEditorHint",
         "StructurePresentation",
         "StructurePresentationHint",
+        "StructurePresentationOption",
         "StructureProjectionDiagnostic",
         "StructureProjectionDiagnosticCode",
         "StructureProjectionInput",
@@ -7634,11 +7743,50 @@
       ]
     },
     {
+      "path": "src/features/structure-projection/utils/createAddValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createAddValue"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createApplyEvents.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createApplyEvents"
+      ]
+    },
+    {
       "path": "src/features/structure-projection/utils/createBindingEntry.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
         "createBindingEntry"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createColorControl.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/structureProjection.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createColorControl"
       ]
     },
     {
@@ -8509,6 +8657,16 @@
       ],
       "exports": [
         "resolveZoraThemeRecipe"
+      ]
+    },
+    {
+      "path": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/theme-recipe.ts"
+      ],
+      "exports": [
+        "resolveZoraThemeRecipeTokenOptions"
       ]
     },
     {
@@ -9919,6 +10077,7 @@
         "resolveSelectionEventIntent",
         "resolveTimeGridNextFocusId",
         "resolveTimeGridVisibleIntervals",
+        "resolveZoraThemeRecipeTokenOptions",
         "RichText",
         "RichTextProps",
         "RuntimeAuthoringOverlay",
@@ -11571,6 +11730,7 @@
         "StructureEditorHint",
         "StructurePresentation",
         "StructurePresentationHint",
+        "StructurePresentationOption",
         "StructureProjectChild",
         "StructureProjectionCollected",
         "StructureProjectionContext",
@@ -11582,6 +11742,7 @@
         "StructureProjectionMode",
         "StructureProjectionPosition",
         "StructureProjectionResult",
+        "StructureScalarControl",
         "StructureUnmappedSemanticHint"
       ]
     },
@@ -16600,7 +16761,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 51,
+        "line": 53,
         "column": 14
       },
       "exportPaths": [
@@ -17980,7 +18141,7 @@
       "modulePath": "src/features/carousel/Carousel.tsx",
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -21262,7 +21423,7 @@
       "modulePath": "src/features/color/ColorPicker.tsx",
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 31,
+        "line": 32,
         "column": 14
       },
       "exportPaths": [
@@ -24721,7 +24882,7 @@
       "modulePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 24,
+        "line": 26,
         "column": 14
       },
       "exportPaths": [
@@ -40643,6 +40804,50 @@
       "structuredRows": []
     },
     {
+      "name": "resolveZoraThemeRecipeTokenOptions",
+      "title": null,
+      "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZoraThemeRecipeTokenFieldMeta"
+      ],
+      "signatures": [
+        {
+          "label": "(theme: { readonly radii: object; readonly spacing: object; }, field: Pick<ZoraThemeRecipeTokenFieldMeta, \"tokenFamily\">) => readonly string[]",
+          "parameters": [
+            {
+              "name": "field",
+              "type": "Pick<ZoraThemeRecipeTokenFieldMeta, \"tokenFamily\">",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "theme",
+              "type": "{ readonly radii: object; readonly spacing: object; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "readonly string[]",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "RichText",
       "title": null,
       "description": null,
@@ -50805,10 +51010,10 @@
       ],
       "signatures": [
         {
-          "label": "({\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}: TileGridProps) => React.JSX.Element",
+          "label": "({\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportAlignment,\n  viewportConstraints,\n  viewportControls,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}: TileGridProps) => React.JSX.Element",
           "parameters": [
             {
-              "name": "{\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportConstraints,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}",
+              "name": "{\n  items,\n  width,\n  height = 440,\n  tileSize = 120,\n  gap = 12,\n  zoom = 1,\n  viewport,\n  defaultViewport,\n  viewportAlignment,\n  viewportConstraints,\n  viewportControls,\n  zoomLimits,\n  overscanPixels,\n  focusedItemId,\n  revealPaddingPixels,\n  onColumnsChange,\n  onViewportChange,\n  onVisibleItemIdsChange,\n  renderItem,\n  interactionPolicy,\n  testID,\n}",
               "type": "TileGridProps",
               "required": true,
               "description": null
@@ -51001,9 +51206,23 @@
           "description": null
         },
         {
+          "name": "viewportAlignment",
+          "kind": "property",
+          "type": "Pick<GridViewportConstraints, \"alignmentX\" | \"alignmentY\"> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "viewportConstraints",
           "kind": "property",
           "type": "GridViewportConstraints | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportControls",
+          "kind": "property",
+          "type": "\"visible\" | \"hidden\" | undefined",
           "required": false,
           "description": null
         },
@@ -52526,7 +52745,7 @@
       "modulePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
       "sourceLocation": {
         "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
-        "line": 66,
+        "line": 76,
         "column": 14
       },
       "exportPaths": [
@@ -52619,9 +52838,23 @@
           "description": null
         },
         {
+          "name": "onExpansionChange",
+          "kind": "property",
+          "type": "((event: { readonly expandedIds: readonly TId[]; }) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onSelect",
           "kind": "property",
           "type": "((id: TId, intent: SelectionIntent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSelectionChange",
+          "kind": "property",
+          "type": "((event: { readonly selectedIds: readonly TId[]; }) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -55034,7 +55267,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 12,
+        "line": 13,
         "column": 14
       },
       "exportPaths": [
@@ -55078,7 +55311,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 148,
+        "line": 149,
         "column": 14
       },
       "exportPaths": [
@@ -55100,7 +55333,7 @@
       "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-        "line": 288,
+        "line": 290,
         "column": 14
       },
       "exportPaths": [
@@ -55210,7 +55443,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 220,
+        "line": 224,
         "column": 14
       },
       "exportPaths": [
@@ -55292,7 +55525,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 446,
+        "line": 451,
         "column": 1
       },
       "exportPaths": [
@@ -63391,7 +63624,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 51,
+        "line": 53,
         "column": 14
       },
       "exportPaths": [
@@ -64563,7 +64796,7 @@
       "modulePath": "src/features/carousel/Carousel.tsx",
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -66201,7 +66434,7 @@
       "modulePath": "src/features/color/ColorPicker.tsx",
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 31,
+        "line": 32,
         "column": 14
       },
       "exportPaths": [
@@ -67437,7 +67670,7 @@
       "modulePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 24,
+        "line": 26,
         "column": 14
       },
       "exportPaths": [
@@ -83454,8 +83687,20 @@
           "description": null
         },
         {
+          "name": "viewportAlignment",
+          "type": "Pick<GridViewportConstraints, 'alignmentX' | 'alignmentY'> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "viewportConstraints",
           "type": "GridViewportConstraints | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "viewportControls",
+          "type": "'hidden' | 'visible' | undefined",
           "required": false,
           "description": null
         },
@@ -84219,7 +84464,7 @@
       "modulePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
       "sourceLocation": {
         "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
-        "line": 66,
+        "line": 76,
         "column": 14
       },
       "exportPaths": [
@@ -84275,8 +84520,20 @@
           "description": null
         },
         {
+          "name": "onExpansionChange",
+          "type": "((event: { readonly expandedIds: readonly TId[]; }) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onSelect",
           "type": "((id: TId, intent: SelectionIntent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "((event: { readonly selectedIds: readonly TId[]; }) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -86382,7 +86639,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 54,
+        "line": 56,
         "column": 1
       }
     },
@@ -86393,7 +86650,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 219,
+        "line": 224,
         "column": 1
       }
     },
@@ -86404,7 +86661,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 291,
+        "line": 296,
+        "column": 1
+      }
+    },
+    {
+      "name": "CalendarDayButton",
+      "description": "Renders one month date so that selected, today, and adjacent-month states stay distinct.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "line": 412,
         "column": 1
       }
     },
@@ -86415,7 +86683,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 408,
+        "line": 457,
         "column": 1
       }
     },
@@ -86426,7 +86694,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 524,
+        "line": 573,
         "column": 1
       }
     },
@@ -86437,7 +86705,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 535,
+        "line": 584,
         "column": 1
       }
     },
@@ -86448,7 +86716,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 541,
+        "line": 590,
         "column": 1
       }
     },
@@ -86459,7 +86727,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 546,
+        "line": 595,
         "column": 1
       }
     },
@@ -86470,7 +86738,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 562,
+        "line": 611,
         "column": 1
       }
     },
@@ -86481,7 +86749,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 594,
+        "line": 643,
         "column": 1
       }
     },
@@ -86492,7 +86760,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 614,
+        "line": 663,
         "column": 1
       }
     },
@@ -86503,7 +86771,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 619,
+        "line": 668,
         "column": 1
       }
     },
@@ -86514,7 +86782,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 629,
+        "line": 678,
         "column": 1
       }
     },
@@ -86525,7 +86793,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 648,
+        "line": 697,
         "column": 1
       }
     },
@@ -86536,7 +86804,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 661,
+        "line": 710,
         "column": 1
       }
     },
@@ -86547,7 +86815,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 670,
+        "line": 719,
         "column": 1
       }
     },
@@ -86558,7 +86826,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 674,
+        "line": 723,
         "column": 1
       }
     },
@@ -86569,7 +86837,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 678,
+        "line": 727,
         "column": 1
       }
     },
@@ -86580,7 +86848,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 684,
+        "line": 733,
         "column": 1
       }
     },
@@ -86591,7 +86859,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 695,
+        "line": 744,
         "column": 1
       }
     },
@@ -86602,7 +86870,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 704,
+        "line": 753,
         "column": 1
       }
     },
@@ -87383,7 +87651,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -87394,18 +87662,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 229,
+        "line": 236,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateCarouselSlideChildren",
+      "description": "Validates original non-empty manifest children before React assigns positional keys.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 249,
         "column": 1
       }
     },
     {
       "name": "getCarouselSlideKey",
-      "description": "Requires a stable Runtime-rendered UiNode key instead of inventing an index identity.",
+      "description": "Gets a stable React key from a validated manifest slide child.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 241,
+        "line": 256,
         "column": 1
       }
     },
@@ -87416,7 +87695,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 267,
+        "line": 282,
         "column": 1
       }
     },
@@ -87427,7 +87706,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 410,
+        "line": 425,
         "column": 1
       }
     },
@@ -87438,7 +87717,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 422,
+        "line": 437,
         "column": 1
       }
     },
@@ -87449,7 +87728,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 428,
+        "line": 443,
         "column": 1
       }
     },
@@ -87460,7 +87739,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 438,
+        "line": 453,
         "column": 1
       }
     },
@@ -87471,7 +87750,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 444,
+        "line": 459,
         "column": 1
       }
     },
@@ -87482,7 +87761,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 468,
+        "line": 483,
         "column": 1
       }
     },
@@ -87493,7 +87772,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 520,
+        "line": 535,
         "column": 1
       }
     },
@@ -87504,7 +87783,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 568,
+        "line": 583,
+        "column": 1
+      }
+    },
+    {
+      "name": "CarouselSwipe",
+      "description": "Recognizes native horizontal carousel swipes while leaving vertical scrolling and child presses intact.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/CarouselSwipe.tsx",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "handleGestureStateChange",
+      "description": "Commits a completed native pan while ignoring active, failed, and cancelled state changes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/CarouselSwipe.tsx",
+        "line": 16,
+        "column": 9
+      }
+    },
+    {
+      "name": "CarouselSwipe",
+      "description": "Recognizes browser horizontal carousel swipes without claiming vertical nested scrolling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/CarouselSwipe.web.tsx",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCarouselSwipeDirection",
+      "description": "Classifies an intentional horizontal drag without consuming vertical nested scrolling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/resolveCarouselSwipeDirection.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -88142,7 +88465,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 34,
+        "line": 35,
         "column": 1
       }
     },
@@ -88153,7 +88476,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 79,
+        "line": 80,
         "column": 9
       }
     },
@@ -88164,8 +88487,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 89,
+        "line": 90,
         "column": 9
+      }
+    },
+    {
+      "name": "ignoreValueChange",
+      "description": "Keeps selection inert when no value binding supplies a change callback.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/ColorPicker.tsx",
+        "line": 244,
+        "column": 1
       }
     },
     {
@@ -88175,7 +88509,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 238,
+        "line": 249,
         "column": 1
       }
     },
@@ -88186,7 +88520,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 302,
+        "line": 313,
         "column": 1
       }
     },
@@ -88197,7 +88531,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 366,
+        "line": 377,
         "column": 1
       }
     },
@@ -88208,7 +88542,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 406,
+        "line": 417,
         "column": 1
       }
     },
@@ -88219,7 +88553,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 457,
+        "line": 468,
         "column": 1
       }
     },
@@ -88230,7 +88564,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 479,
+        "line": 490,
         "column": 1
       }
     },
@@ -88241,7 +88575,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 495,
+        "line": 506,
         "column": 1
       }
     },
@@ -88252,7 +88586,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 504,
+        "line": 515,
         "column": 1
       }
     },
@@ -88263,7 +88597,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 509,
+        "line": 520,
         "column": 1
       }
     },
@@ -88274,7 +88608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 517,
+        "line": 528,
         "column": 1
       }
     },
@@ -89193,12 +89527,12 @@
     },
     {
       "name": "DatePickerContent",
-      "description": "Hosts the shared compact Calendar inside the existing DatePicker overlay surfaces.",
+      "description": "Hosts the shared compact Calendar as a month date selector inside the existing DatePicker overlay surfaces.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/date-picker/composition/DatePickerContent.tsx",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -89308,7 +89642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 27,
+        "line": 29,
         "column": 1
       }
     },
@@ -89319,7 +89653,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 110,
+        "line": 112,
         "column": 9
       }
     },
@@ -89330,7 +89664,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 138,
+        "line": 140,
         "column": 9
       }
     },
@@ -89341,7 +89675,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 239,
+        "line": 243,
         "column": 1
       }
     },
@@ -89352,7 +89686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/explorer/adapters/inbound/Explorer.tsx",
-        "line": 255,
+        "line": 259,
         "column": 1
       }
     },
@@ -95748,6 +96082,28 @@
       }
     },
     {
+      "name": "projectDraftScalar",
+      "description": "Project a control whose entered value stays in a Runtime draft until Apply writes it. The draft is\nstored once per position together with the owner value it was typed over, and is shown only while\nthat value is current. An acknowledged write clears the submitted draft, keeps input typed since,\nand a rejected write keeps the draft.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectDraftScalar.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDraftText",
+      "description": "The draft text, missing unless the draft was typed over the current owner value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectDraftScalar.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
       "name": "projectEnum",
       "description": "Project an enum to a Select or RadioGroup whose options are its declared literals.",
       "see": [],
@@ -95765,7 +96121,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectKeyedCollection.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -95809,7 +96165,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectObjectFields.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -95820,7 +96176,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectObjectFields.ts",
-        "line": 50,
+        "line": 51,
         "column": 1
       }
     },
@@ -95831,7 +96187,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectObjectFields.ts",
-        "line": 82,
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectOptions",
+      "description": "Project a string position with owner-declared choices to a Select or RadioGroup.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectOptions.ts",
+        "line": 25,
         "column": 1
       }
     },
@@ -95842,7 +96209,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectOrderedList.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -95853,7 +96220,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectOrderedList.ts",
-        "line": 68,
+        "line": 69,
         "column": 1
       }
     },
@@ -95864,7 +96231,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 36,
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveUnusedHints",
+      "description": "Report owner hints that the chosen scalar control cannot honor instead of dropping them silently.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectScalar.ts",
+        "line": 105,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNotHexDiagnostic",
+      "description": "Say why a designated color position shows text instead of the picker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectScalar.ts",
+        "line": 126,
         "column": 1
       }
     },
@@ -95875,7 +96264,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 83,
+        "line": 138,
         "column": 1
       }
     },
@@ -95886,7 +96275,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 88,
+        "line": 143,
         "column": 1
       }
     },
@@ -95897,7 +96286,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 147,
+        "line": 206,
         "column": 1
       }
     },
@@ -95958,12 +96347,12 @@
     },
     {
       "name": "projectOpenUnion",
-      "description": "A union without a discriminator cannot be edited by structure mutations, so its matching member is read-only.",
+      "description": "A union without a discriminator is edited through the only variant that validates the value, like\nStructure mutations; an ambiguous value shows its first match read-only.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 59,
+        "line": 62,
         "column": 1
       }
     },
@@ -95974,7 +96363,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 91,
+        "line": 96,
         "column": 1
       }
     },
@@ -95985,7 +96374,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 129,
+        "line": 134,
         "column": 1
       }
     },
@@ -95996,7 +96385,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 206,
+        "line": 211,
         "column": 1
       }
     },
@@ -96007,7 +96396,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 224,
+        "line": 229,
         "column": 1
       }
     },
@@ -96018,7 +96407,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 260,
+        "line": 265,
         "column": 1
       }
     },
@@ -96056,6 +96445,61 @@
       }
     },
     {
+      "name": "createAddValue",
+      "description": "The value an add control writes: the owner-declared initial value of the position when present,\notherwise the structural one. An owner value the descriptor rejects fails closed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createAddValue.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "createApplyEvents",
+      "description": "Submit one draft to the owner. The submitted text is captured in a result slot first, so that an\nacknowledgement settles only that submission: a draft that still holds the submitted text is\ndeleted, while newer input is kept and moved onto the current owner value. A rejected write changes\nnothing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "compose",
+      "description": "Text that differs from the accepted text only when newer input exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "line": 50,
+        "column": 11
+      }
+    },
+    {
+      "name": "createStateResult",
+      "description": "Read the value that a `state.set` step stored in its result slot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSnapshot",
+      "description": "Capture one value for the rest of this event dispatch.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
       "name": "createBindingEntry",
       "description": "Register the data bindings of one node; empty events are omitted.",
       "see": [],
@@ -96063,6 +96507,17 @@
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createBindingEntry.ts",
         "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "createColorControl",
+      "description": "The canonical ColorPicker bound to one hex string. Harmony and tone are picker view state: they\nstay in Runtime state for this position and are never part of the owner value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createColorControl.ts",
+        "line": 16,
         "column": 1
       }
     },
@@ -96090,7 +96545,7 @@
     },
     {
       "name": "createDraftPath",
-      "description": "Runtime state path of one role-specific key draft for a complete collection position.",
+      "description": "Runtime state path of one role-specific draft for a complete value position.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -96139,7 +96594,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       }
     },
@@ -96150,7 +96605,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "line": 35,
+        "line": 36,
         "column": 9
       }
     },
@@ -96161,7 +96616,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "line": 75,
+        "line": 76,
         "column": 1
       }
     },
@@ -97255,6 +97710,17 @@
       }
     },
     {
+      "name": "resolveZoraThemeRecipeTokenOptions",
+      "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
       "name": "TimeGrid",
       "description": "Presents virtualized variable-height interval lanes through ZORA's shared GridView renderer.",
       "see": [],
@@ -97602,7 +98068,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
-        "line": 33,
+        "line": 35,
+        "column": 9
+      }
+    },
+    {
+      "name": "handleSelect",
+      "description": "Report one row activation through both the intent and resulting-selection callbacks.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
+        "line": 45,
         "column": 9
       }
     },
@@ -98776,6 +99253,14 @@
       "sourcePath": "src/features/time-grid/application/resolveTimeGridVisibleIntervals.ts",
       "symbolName": "resolveTimeGridVisibleIntervals",
       "description": "Resolves the ordered interval placements visible in both world-space axes.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveZoraThemeRecipeTokenOptions",
+      "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+      "symbolName": "resolveZoraThemeRecipeTokenOptions",
+      "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
       "isReadme": false
     },
     {
@@ -101014,6 +101499,11 @@
       },
       {
         "fromPath": "src/features/carousel/Carousel.tsx",
+        "toPath": "src/features/carousel/CarouselSwipe.tsx",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromPath": "src/features/carousel/Carousel.tsx",
         "toPath": "src/features/carousel/useCarouselPlayback.ts",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
@@ -101026,6 +101516,26 @@
         "fromPath": "src/features/carousel/carouselMeta.ts",
         "toPath": "src/types/authoring.ts",
         "sourcePath": "src/features/carousel/carouselMeta.ts"
+      },
+      {
+        "fromPath": "src/features/carousel/CarouselSwipe.tsx",
+        "toPath": "src/features/carousel/CarouselSwipeProps.ts",
+        "sourcePath": "src/features/carousel/CarouselSwipe.tsx"
+      },
+      {
+        "fromPath": "src/features/carousel/CarouselSwipe.tsx",
+        "toPath": "src/features/carousel/resolveCarouselSwipeDirection.ts",
+        "sourcePath": "src/features/carousel/CarouselSwipe.tsx"
+      },
+      {
+        "fromPath": "src/features/carousel/CarouselSwipe.web.tsx",
+        "toPath": "src/features/carousel/CarouselSwipeProps.ts",
+        "sourcePath": "src/features/carousel/CarouselSwipe.web.tsx"
+      },
+      {
+        "fromPath": "src/features/carousel/CarouselSwipe.web.tsx",
+        "toPath": "src/features/carousel/resolveCarouselSwipeDirection.ts",
+        "sourcePath": "src/features/carousel/CarouselSwipe.web.tsx"
       },
       {
         "fromPath": "src/features/carousel/public.ts",
@@ -101316,6 +101826,16 @@
         "fromPath": "src/features/color/ColorPicker.tsx",
         "toPath": "src/features/color/utils/resolveOklchColor.ts",
         "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromPath": "src/features/color/colorPickerMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/color/colorPickerMeta.ts"
+      },
+      {
+        "fromPath": "src/features/color/colorPickerMeta.ts",
+        "toPath": "src/features/theme/zoraDefaultTheme.ts",
+        "sourcePath": "src/features/color/colorPickerMeta.ts"
       },
       {
         "fromPath": "src/features/color/ColorSpectrumSlider.tsx",
@@ -102459,6 +102979,11 @@
       },
       {
         "fromPath": "src/features/registry/bindableComponentMeta.ts",
+        "toPath": "src/features/color/colorPickerMeta.ts",
+        "sourcePath": "src/features/registry/bindableComponentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/bindableComponentMeta.ts",
         "toPath": "src/features/form/select/createSelectBindingMeta.ts",
         "sourcePath": "src/features/registry/bindableComponentMeta.ts"
       },
@@ -102670,6 +103195,11 @@
       {
         "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/collection-editor/meta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/color/colorPickerMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
       {
@@ -103179,6 +103709,11 @@
       },
       {
         "fromPath": "src/features/registry/index.ts",
+        "toPath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+        "sourcePath": "src/features/registry/index.ts"
+      },
+      {
+        "fromPath": "src/features/registry/index.ts",
         "toPath": "src/features/registry/bindableComponentMeta.ts",
         "sourcePath": "src/features/registry/index.ts"
       },
@@ -103340,6 +103875,11 @@
       {
         "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/collection-editor/public.ts",
+        "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
+        "toPath": "src/features/color/public.ts",
         "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
       },
       {
@@ -103903,6 +104443,56 @@
         "sourcePath": "src/features/spectrum-analyzer/spectrumAnalyzerMeta.ts"
       },
       {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createDraftPath.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
         "fromPath": "src/features/structure-projection/projectEnum.ts",
         "toPath": "src/types/structure-projection.ts",
         "sourcePath": "src/features/structure-projection/projectEnum.ts"
@@ -103975,6 +104565,11 @@
       {
         "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
         "toPath": "src/features/structure-projection/utils/combineCollected.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/createAddValue.ts",
         "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
       },
       {
@@ -104104,6 +104699,11 @@
       },
       {
         "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/createAddValue.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
         "toPath": "src/features/structure-projection/utils/createLiteral.ts",
         "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
       },
@@ -104133,6 +104733,56 @@
         "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
       },
       {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/resolveEditor.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
         "fromPath": "src/features/structure-projection/projectOrderedList.ts",
         "toPath": "src/types/structure-projection.ts",
         "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
@@ -104150,6 +104800,11 @@
       {
         "fromPath": "src/features/structure-projection/projectOrderedList.ts",
         "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createAddValue.ts",
         "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
       },
       {
@@ -104204,7 +104859,22 @@
       },
       {
         "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/projectOptions.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
         "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createColorControl.ts",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
@@ -105204,6 +105874,11 @@
       },
       {
         "fromPath": "src/features/date-picker/composition/DatePickerContent.tsx",
+        "toPath": "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
+        "sourcePath": "src/features/date-picker/composition/DatePickerContent.tsx"
+      },
+      {
+        "fromPath": "src/features/date-picker/composition/DatePickerContent.tsx",
         "toPath": "src/features/calendar/public.ts",
         "sourcePath": "src/features/date-picker/composition/DatePickerContent.tsx"
       },
@@ -105848,6 +106523,66 @@
         "sourcePath": "src/features/structure-projection/utils/createActionButton.ts"
       },
       {
+        "fromPath": "src/features/structure-projection/utils/createAddValue.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createAddValue.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/constants/structureProjection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
         "fromPath": "src/features/structure-projection/utils/createContainerFragment.ts",
         "toPath": "src/types/structure-projection.ts",
         "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
@@ -106251,6 +106986,11 @@
         "fromPath": "src/features/theme/utils/resolveZoraThemeRecipe.ts",
         "toPath": "src/types/theme-recipe.ts",
         "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipe.ts"
+      },
+      {
+        "fromPath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+        "toPath": "src/types/theme-recipe.ts",
+        "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts"
       },
       {
         "fromPath": "src/features/time-grid/application/resolveTimeGridVisibleIntervals.ts",
@@ -107210,6 +107950,11 @@
       {
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -111912,8 +112657,20 @@
       },
       {
         "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "navigate",
+        "callExpression": "navigate",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
         "toSymbol": "markSlideLoaded",
         "callExpression": "markSlideLoaded",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "resolveCarouselSlides",
+        "toSymbol": "validateCarouselSlideChildren",
+        "callExpression": "validateCarouselSlideChildren",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
@@ -111953,10 +112710,28 @@
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
-        "fromSymbol": "src/features/carousel/Carousel.tsx",
-        "toSymbol": "navigate",
-        "callExpression": "navigate",
-        "sourcePath": "src/features/carousel/Carousel.tsx"
+        "fromSymbol": "handleGestureStateChange",
+        "toSymbol": "resolveCarouselSwipeDirection",
+        "callExpression": "resolveCarouselSwipeDirection",
+        "sourcePath": "src/features/carousel/CarouselSwipe.tsx"
+      },
+      {
+        "fromSymbol": "handleGestureStateChange",
+        "toSymbol": "onSwipe",
+        "callExpression": "onSwipe",
+        "sourcePath": "src/features/carousel/CarouselSwipe.tsx"
+      },
+      {
+        "fromSymbol": "onPanResponderRelease",
+        "toSymbol": "resolveCarouselSwipeDirection",
+        "callExpression": "resolveCarouselSwipeDirection",
+        "sourcePath": "src/features/carousel/CarouselSwipe.web.tsx"
+      },
+      {
+        "fromSymbol": "onPanResponderRelease",
+        "toSymbol": "onSwipe",
+        "callExpression": "onSwipe",
+        "sourcePath": "src/features/carousel/CarouselSwipe.web.tsx"
       },
       {
         "fromSymbol": "useCarouselPlayback",
@@ -112160,6 +112935,12 @@
         "fromSymbol": "src/features/color/ColorPicker.tsx",
         "toSymbol": "setHostBounds",
         "callExpression": "setHostBounds",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "ColorPickerInner",
+        "toSymbol": "isHexColor",
+        "callExpression": "isHexColor",
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
@@ -112679,6 +113460,78 @@
         "sourcePath": "src/features/registry/finalizeFeatureMetadata.ts"
       },
       {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createDraftPath",
+        "callExpression": "createDraftPath",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createDraftText",
+        "callExpression": "createDraftText",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createApplyEvents",
+        "callExpression": "createApplyEvents",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "read",
+        "callExpression": "control.read",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "createDraftText",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
         "fromSymbol": "projectEnum",
         "toSymbol": "createNodeId",
         "callExpression": "createNodeId",
@@ -112800,12 +113653,18 @@
       },
       {
         "fromSymbol": "createEntry",
+        "toSymbol": "createAddValue",
+        "callExpression": "createAddValue",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectKeyedCollection.ts",
         "toSymbol": "createInitialRegistryEntry",
         "callExpression": "createInitialRegistryEntry",
         "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
       },
       {
-        "fromSymbol": "createEntry",
+        "fromSymbol": "src/features/structure-projection/projectKeyedCollection.ts",
         "toSymbol": "createInitialValue",
         "callExpression": "createInitialValue",
         "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
@@ -113004,6 +113863,12 @@
       },
       {
         "fromSymbol": "projectAbsentField",
+        "toSymbol": "createAddValue",
+        "callExpression": "createAddValue",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectObjectFields.ts",
         "toSymbol": "createInitialValue",
         "callExpression": "createInitialValue",
         "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
@@ -113037,6 +113902,66 @@
         "toSymbol": "collectFragments",
         "callExpression": "collectFragments",
         "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "resolveEditor",
+        "callExpression": "resolveEditor",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectOptions.ts",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
       },
       {
         "fromSymbol": "projectOrderedList",
@@ -113106,6 +114031,12 @@
       },
       {
         "fromSymbol": "createAppendControl",
+        "toSymbol": "createAddValue",
+        "callExpression": "createAddValue",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectOrderedList.ts",
         "toSymbol": "createInitialValue",
         "callExpression": "createInitialValue",
         "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
@@ -113166,14 +114097,50 @@
       },
       {
         "fromSymbol": "projectScalar",
+        "toSymbol": "projectOptions",
+        "callExpression": "projectOptions",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
         "toSymbol": "resolveEditor",
         "callExpression": "resolveEditor",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
         "fromSymbol": "projectScalar",
+        "toSymbol": "isHexColor",
+        "callExpression": "isHexColor",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createColorControl",
+        "callExpression": "createColorControl",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
         "toSymbol": "createControl",
         "callExpression": "createControl",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createNotHexDiagnostic",
+        "callExpression": "createNotHexDiagnostic",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "resolveUnusedHints",
+        "callExpression": "resolveUnusedHints",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "projectDraftScalar",
+        "callExpression": "projectDraftScalar",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
@@ -113186,6 +114153,12 @@
         "fromSymbol": "projectScalar",
         "toSymbol": "createPathExpression",
         "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "parse",
+        "callExpression": "control.parse",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
@@ -115793,6 +116766,108 @@
         "sourcePath": "src/features/structure-projection/utils/createActionButton.ts"
       },
       {
+        "fromSymbol": "createAddValue",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromSymbol": "createAddValue",
+        "toSymbol": "createStructural",
+        "callExpression": "createStructural",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromSymbol": "createAddValue",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromSymbol": "createAddValue",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromSymbol": "createApplyEvents",
+        "toSymbol": "createStateResult",
+        "callExpression": "createStateResult",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createApplyEvents",
+        "toSymbol": "parse",
+        "callExpression": "parse",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createApplyEvents",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createApplyEvents",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toSymbol": "createSnapshot",
+        "callExpression": "createSnapshot",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toSymbol": "compose",
+        "callExpression": "compose",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createSnapshot",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createColorControl",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromSymbol": "createColorControl",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromSymbol": "createColorControl",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createColorControl.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
         "fromSymbol": "createContainerFragment",
         "toSymbol": "createNodeId",
         "callExpression": "createNodeId",
@@ -117632,6 +118707,12 @@
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toSymbol": "createEventsByDate",
         "callExpression": "createEventsByDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "CalendarMonth",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -122627,6 +123708,30 @@
         "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
       },
       {
+        "fromSymbol": "handleToggleExpand",
+        "toSymbol": "onExpansionChange",
+        "callExpression": "onExpansionChange",
+        "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
+      },
+      {
+        "fromSymbol": "handleSelect",
+        "toSymbol": "onSelect",
+        "callExpression": "onSelect",
+        "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
+      },
+      {
+        "fromSymbol": "handleSelect",
+        "toSymbol": "onSelectionChange",
+        "callExpression": "onSelectionChange",
+        "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
+      },
+      {
+        "fromSymbol": "handleSelect",
+        "toSymbol": "applySelectionIntent",
+        "callExpression": "applySelectionIntent",
+        "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
+      },
+      {
         "fromSymbol": "src/features/tree-view/adapters/inbound/TreeView.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
@@ -125777,6 +126882,16 @@
         "fromSymbol": "ZoraThemeRecipeTokenFieldMeta",
         "toType": "ZoraThemeTokenFamily",
         "sourcePath": "src/types/theme-recipe.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraThemeRecipeTokenOptions",
+        "toType": "Pick",
+        "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraThemeRecipeTokenOptions",
+        "toType": "ZoraThemeRecipeTokenFieldMeta",
+        "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts"
       },
       {
         "fromSymbol": "createZoraComponentRegistry",
@@ -132206,8 +133321,20 @@
       },
       {
         "fromComponent": "Carousel",
+        "toComponent": "CarouselSwipe",
+        "jsxElement": "<CarouselSwipe\n        enabled={!controlledWithoutHandler && slides.length > 1}\n        onSwipe={(swipeDirection) => navigate(activeIndex + swipeDirection, swipeDirection)}\n      >",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromComponent": "Carousel",
+        "toComponent": "View",
+        "jsxElement": "<View style={StyleSheet.absoluteFill}>",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromComponent": "Carousel",
         "toComponent": "CarouselLayer",
-        "jsxElement": "<CarouselLayer\n                active={activeIndex === slideIndex}\n                animate={slides.length > 1}\n                animateOnMount={animateOnMount || activeIndex !== initialIndex}\n                direction={direction}\n                enterDurationMs={enterDurationMs}\n                exitDurationMs={exitDurationMs}\n                imageStyle={imageStyle}\n                initialScale={initialScale}\n                key={slide.key}\n                reducedMotion={shouldReduceMotion}\n                renderImage={renderImage}\n                resizeMode={resizeMode}\n                slide={slide}\n                slideIndex={slideIndex}\n                transition={transition}\n                width={width}\n                onImageLoad={() => markSlideLoaded(slide.key)}\n                onTransitionComplete={completeTransition}\n              />",
+        "jsxElement": "<CarouselLayer\n                    active={activeIndex === slideIndex}\n                    animate={slides.length > 1}\n                    animateOnMount={animateOnMount || activeIndex !== initialIndex}\n                    direction={direction}\n                    enterDurationMs={enterDurationMs}\n                    exitDurationMs={exitDurationMs}\n                    imageStyle={imageStyle}\n                    initialScale={initialScale}\n                    key={slide.key}\n                    reducedMotion={shouldReduceMotion}\n                    renderImage={renderImage}\n                    resizeMode={resizeMode}\n                    slide={slide}\n                    slideIndex={slideIndex}\n                    transition={transition}\n                    width={width}\n                    onImageLoad={() => markSlideLoaded(slide.key)}\n                    onTransitionComplete={completeTransition}\n                  />",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
@@ -132423,7 +133550,7 @@
       {
         "fromComponent": "TileGrid",
         "toComponent": "GridView",
-        "jsxElement": "<GridView\n          contentHeight={layout.height}\n          contentWidth={Math.max(resolvedWidth / pixelsPerUnitX, layout.width)}\n          defaultViewport={defaultViewport}\n          focusedItemId={focusedItemId}\n          height={height}\n          interactionPolicy={interactionPolicy}\n          items={layout.items}\n          overscanPixels={overscanPixels}\n          renderItem={(item) => {\n            const source = itemLookup.get(item.id);\n            return source ? renderItem(source) : null;\n          }}\n          revealPaddingPixels={revealPaddingPixels}\n          viewport={viewport}\n          viewportConstraints={viewportConstraints}\n          width={resolvedWidth}\n          zoom={zoom}\n          zoomLimits={zoomLimits}\n          onViewportChange={handleViewportChange}\n          onVisibleItemIdsChange={onVisibleItemIdsChange}\n        />",
+        "jsxElement": "<GridView\n          contentHeight={layout.height}\n          contentWidth={contentWidth}\n          defaultViewport={defaultViewport}\n          focusedItemId={focusedItemId}\n          height={height}\n          interactionPolicy={interactionPolicy}\n          items={layout.items}\n          overscanPixels={overscanPixels}\n          renderItem={(item) => {\n            const source = itemLookup.get(item.id);\n            return source ? renderItem(source) : null;\n          }}\n          revealPaddingPixels={revealPaddingPixels}\n          viewport={viewport}\n          viewportConstraints={constraints}\n          viewportControls={viewportControls}\n          width={resolvedWidth}\n          zoom={zoom}\n          zoomLimits={zoomLimits}\n          onViewportChange={handleViewportChange}\n          onVisibleItemIdsChange={onVisibleItemIdsChange}\n        />",
         "sourcePath": "src/features/grid-view/adapters/inbound/TileGrid.tsx"
       },
       {

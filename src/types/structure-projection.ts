@@ -1,4 +1,12 @@
-import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
+import type {
+  BindingCondition,
+  BindingExpression,
+  BindingInputMap,
+  ComponentDataBindingRegistry,
+  EventBinding,
+  PropBinding,
+  UiNode,
+} from '@ankhorage/contracts';
 import type { Capability } from '@ankhorage/contracts/capability';
 import type {
   StructureDescriptor,
@@ -11,19 +19,37 @@ import type {
 export type StructureProjectionMode = 'edit' | 'read';
 
 /** Editor hints that map to an existing ZORA control for a compatible structure. */
-export type StructureEditorHint = 'date' | 'multiline' | 'password' | 'radio' | 'select';
+export type StructureEditorHint = 'color' | 'date' | 'multiline' | 'password' | 'radio' | 'select';
 
 /** Semantic hints recognized by the vocabulary that no ZORA manifest control can bind yet. */
-export type StructureUnmappedSemanticHint = 'color' | 'media' | 'url';
+export type StructureUnmappedSemanticHint = 'media' | 'url';
+
+/** One owner-declared choice for a string position. */
+export interface StructurePresentationOption {
+  readonly label: string;
+  readonly value: string;
+}
 
 /** Explicit owner-supplied presentation for one structure position; never inferred from names. */
 export interface StructurePresentationHint {
+  /**
+   * `explicit` keeps typed text in a Runtime draft and writes it only on Apply, for owner values
+   * whose partially typed forms are invalid.
+   */
+  readonly commit?: 'explicit';
   readonly description?: string;
   readonly editor?: StructureEditorHint | StructureUnmappedSemanticHint;
   readonly helperText?: string;
   /** Text shown for an absent optional value that is inherited or defaulted by its owner. */
   readonly inherited?: string;
+  /**
+   * Owner-valid value written when this position is added as an optional field, list item or keyed
+   * entry, replacing the structural initial value. It must satisfy the descriptor.
+   */
+  readonly initialValue?: StructureValue;
   readonly label?: string;
+  /** Owner-declared choices for a string position in its current context. */
+  readonly options?: readonly StructurePresentationOption[];
   readonly placeholder?: string;
   readonly readOnly?: boolean;
 }
@@ -37,6 +63,7 @@ export type StructurePresentation = ValueMap<string, StructurePresentationHint>;
 /** Generated control texts; defaults are English. */
 export interface StructureProjectionLabels {
   readonly add: string;
+  readonly apply: string;
   readonly empty: string;
   readonly moveDown: string;
   readonly moveUp: string;
@@ -70,6 +97,11 @@ export interface StructureProjectionInput {
   readonly labels?: Partial<StructureProjectionLabels>;
   /** Owner capability that authorizes and applies Structure mutations; required for edit. */
   readonly mutationCapability?: Capability['id'];
+  /**
+   * Serializable owner input expressions included with every editable mutation request. Canonical
+   * Structure mutation fields take precedence when a context key has the same name.
+   */
+  readonly mutationContext?: BindingInputMap;
   readonly presentation?: StructurePresentation;
   readonly resolveReference?: StructureReferenceResolver;
   /** Runtime state path under which the owner exposes the value. */
@@ -93,6 +125,7 @@ export interface StructureProjectionContext {
   readonly labels: StructureProjectionLabels;
   readonly mode: StructureProjectionMode;
   readonly mutationCapability: Capability['id'] | undefined;
+  readonly mutationContext: BindingInputMap | undefined;
   readonly presentation: StructurePresentation;
   readonly resolveReference: StructureReferenceResolver | undefined;
   readonly statePath: readonly string[];
@@ -128,4 +161,24 @@ export interface StructureProjectionCollected {
   readonly bindings: ComponentDataBindingRegistry;
   readonly diagnostics: readonly StructureProjectionDiagnostic[];
   readonly nodes: readonly UiNode[];
+}
+
+/** One bound control for a scalar position and how its event maps to the owner value. */
+export interface StructureScalarControl {
+  readonly eventName: string;
+  readonly node: UiNode;
+  readonly type: string;
+  /** The entered value as the control event carries it. */
+  readonly typed: BindingExpression;
+  readonly valueProp: string;
+  /** Control-only view state, bound and stored beside the owner value. */
+  readonly view?: {
+    readonly events: readonly EventBinding[];
+    readonly props: ValueMap<string, PropBinding>;
+  };
+  /** Guards an immediate owner write against events that do not change the value. */
+  readonly when?: BindingCondition;
+  /** Turns entered text into the owner value; only TextInput converts. */
+  readonly parse: (text: BindingExpression) => BindingExpression;
+  readonly read: (value: BindingExpression) => BindingExpression;
 }

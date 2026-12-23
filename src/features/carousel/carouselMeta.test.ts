@@ -12,7 +12,8 @@ test('Carousel exposes keyed UiNode slides and normalized scalar selection event
   expect(carousel.events?.indexChange).toEqual({
     label: 'Selection change',
     eventType: 'carousel.indexChange',
-    description: 'Emitted when an arrow or indicator selects a zero-based slide index.',
+    description:
+      'Emitted when an arrow, indicator, or horizontal swipe selects a zero-based slide index.',
     payloadFields: [{ label: 'Index', path: 'value', type: 'number' }],
   });
   expect(carousel.bindings?.events?.indexChange?.payload).toEqual({

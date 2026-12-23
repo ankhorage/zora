@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/zora",
-  "version": "33.9.0",
+  "version": "34.0.0",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "keywords": [
     "ankhorage",
@@ -1120,7 +1120,7 @@
           ]
         },
         "label": "Selection change",
-        "description": "Emitted when an arrow or indicator selects a zero-based slide index.",
+        "description": "Emitted when an arrow, indicator, or horizontal swipe selects a zero-based slide index.",
         "output": {
           "schema": {
             "type": "object",
@@ -1306,6 +1306,118 @@
             "type": "object",
             "properties": {
               "value": {}
+            }
+          }
+        }
+      },
+      {
+        "id": "colorPicker.activeTabChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Presentation change",
+        "description": "Emitted when the Grid or Wheel presentation is requested.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "title": "Presentation"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "colorPicker.dismiss",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Dismiss",
+        "description": "Emitted when dismissal is requested. Binding it shows the close button.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      {
+        "id": "colorPicker.insufficientSpaceChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Insufficient space change",
+        "description": "Emitted when the host starts or stops being too small for the picker.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "boolean",
+                "title": "Insufficient space"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "colorPicker.valueChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Color change",
+        "description": "Emitted when the color, harmony or tone selection changes.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "object",
+                "properties": {
+                  "primaryColor": {
+                    "type": "string",
+                    "title": "Primary color"
+                  },
+                  "harmony": {
+                    "type": "string",
+                    "title": "Harmony"
+                  },
+                  "tone": {
+                    "type": "string",
+                    "title": "Tone"
+                  }
+                }
+              }
             }
           }
         }
@@ -3261,6 +3373,56 @@
         }
       },
       {
+        "id": "treeView.expansionChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Expansion change",
+        "description": "Emitted with the expanded node IDs when a branch is expanded or collapsed.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "expandedIds": {
+                "title": "Expanded node IDs"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "treeView.selectionChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Selection change",
+        "description": "Emitted with the selected node IDs that result from a row activation.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "selectedIds": {
+                "title": "Selected node IDs"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "uploader.removeRequest",
         "owner": "@ankhorage/zora",
         "access": [
@@ -4352,16 +4514,16 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/color-theory": "^0.4.0",
-    "@ankhorage/contracts": "^29.21.0",
+    "@ankhorage/color-theory": "^0.5.0",
+    "@ankhorage/contracts": "^30.0.0",
     "@ankhorage/game": "^0.1.4",
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/maps": "^0.3.0",
-    "@ankhorage/navigator": "3.13.0",
+    "@ankhorage/navigator": "3.14.3",
     "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^6.6.0",
-    "@ankhorage/structure": "^0.4.3",
+    "@ankhorage/runtime": "^6.7.1",
+    "@ankhorage/structure": "^0.5.1",
     "@ankhorage/surface": "^14.1.0",
     "@ankhorage/utility": "^1.14.0",
     "@ankhorage/visualizations": "^0.5.0",
@@ -4391,7 +4553,7 @@
     "react-native-worklets": "0.10.1 || 0.13.0 || 0.14"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^3.4.7",
+    "@ankhorage/devtools": "^3.4.12",
     "@ankhorage/paradox": "^0.7.8",
     "@react-native-vector-icons/fontawesome": "^14.0.2",
     "@react-native-vector-icons/fontawesome5": "^14.0.2",
