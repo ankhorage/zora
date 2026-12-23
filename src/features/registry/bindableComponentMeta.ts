@@ -5,6 +5,7 @@ import {
   DATA_TABLE_ACTIVE_ROW_ID_BINDING,
   DATA_TABLE_SELECTION_EVENTS,
 } from '../../constants/dataTable';
+import { colorPickerMeta } from '../color/colorPickerMeta';
 import { createSelectBindingMeta } from '../form/select/createSelectBindingMeta';
 import { imageMeta } from '../image/imageMeta';
 import { READER_LOCATION_CHANGE_FIELDS, readerMeta } from '../reader/meta';
@@ -314,6 +315,10 @@ export const ZORA_BINDABLE_COMPONENT_META = {
         type: 'array',
       },
     },
+  },
+  ColorPicker: {
+    ...colorPickerMeta,
+    props: { ...colorPickerMeta.props, inverted: INVERTED_POLARITY_PROP },
   },
   DataTable: {
     name: 'DataTable',

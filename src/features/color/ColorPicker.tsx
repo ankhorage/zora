@@ -6,6 +6,7 @@ import {
   type ColorHarmony,
   generateHarmonyRoleColors,
   type HexColor,
+  isHexColor,
 } from '@ankhorage/color-theory';
 import { Pressable } from '@ankhorage/surface/pressable';
 
@@ -24,6 +25,7 @@ import { ColorHexField } from './ColorHexField';
 import { ColorWheel } from './ColorWheel';
 import { resolveColorPickerGeometry } from './resolveColorPickerGeometry';
 import { resolveOklchColor } from './utils/resolveOklchColor';
+import { useNotifyOnChange } from './utils/useNotifyOnChange';
 
 const DEFAULT_TABS: readonly ColorPickerTab[] = ['grid', 'wheel'];
 
@@ -45,7 +47,7 @@ function ColorPickerInner({
   infoLine,
   onInsufficientSpaceChange,
   activeTab,
-  onValueChange,
+  onValueChange = ignoreValueChange,
   onActiveTabChange,
   onDismiss,
   hideTabListWhenSingle = true,
@@ -80,12 +82,16 @@ function ColorPickerInner({
     readonly harmony?: ColorHarmony;
     readonly primaryColor?: HexColor;
     readonly tone?: string;
-  }) =>
+  }) => {
+    const nextHarmony = Object.hasOwn(next, 'harmony') ? next.harmony : harmony;
+    const nextTone = Object.hasOwn(next, 'tone') ? next.tone : tone;
+    // Cleared selections are omitted: Runtime rejects payloads that carry `undefined`.
     onValueChange({
       primaryColor: next.primaryColor ?? primaryColor,
-      ...(Object.hasOwn(next, 'harmony') ? { harmony: next.harmony } : harmony ? { harmony } : {}),
-      ...(Object.hasOwn(next, 'tone') ? { tone: next.tone } : tone ? { tone } : {}),
+      ...(nextHarmony ? { harmony: nextHarmony } : {}),
+      ...(nextTone ? { tone: nextTone } : {}),
     });
+  };
   const settings = (children: React.ReactNode) => (
     <PickerRow
       geometry={geometry}
@@ -99,12 +105,11 @@ function ColorPickerInner({
       {children}
     </PickerRow>
   );
-  React.useEffect(() => {
-    if (activeTab && activeTab !== resolvedTab) onActiveTabChange?.(resolvedTab);
-  }, [activeTab, onActiveTabChange, resolvedTab]);
-  React.useEffect(() => {
-    onInsufficientSpaceChange?.(geometry.insufficientSpace);
-  }, [geometry.insufficientSpace, onInsufficientSpaceChange]);
+  useNotifyOnChange(
+    activeTab && activeTab !== resolvedTab ? resolvedTab : undefined,
+    onActiveTabChange,
+  );
+  useNotifyOnChange(geometry.insufficientSpace, onInsufficientSpaceChange);
   return (
     <NativeView
       style={{
@@ -122,7 +127,12 @@ function ColorPickerInner({
         })
       }
     >
-      {!geometry.insufficientSpace ? (
+      {!isHexColor(primaryColor) ? (
+        <View
+          accessibilityLabel="Color picker needs a hex color"
+          testID={testID ? `${testID}-invalid-color` : undefined}
+        />
+      ) : !geometry.insufficientSpace ? (
         <View
           alignSelf="center"
           borderColor={theme.semantics.action.primary.base}
@@ -161,7 +171,11 @@ function ColorPickerInner({
                       width={52 * geometry.scale}
                     />
                     {onDismiss ? (
-                      <IconButton iconName="close" label="Close color picker" onPress={onDismiss} />
+                      <IconButton
+                        iconName="close"
+                        label="Close color picker"
+                        onPress={() => onDismiss()}
+                      />
                     ) : null}
                   </View>
                 </View>
@@ -232,6 +246,11 @@ function ColorPickerInner({
       )}
     </NativeView>
   );
+}
+
+/*** Keeps selection inert for manifest instances that have no value binding to own it. */
+function ignoreValueChange() {
+  return undefined;
 }
 
 /*** Renders the ColorPicker's primary-accent tab choices without inheriting generic panel surfaces. */
