@@ -1,3 +1,7 @@
+import { SURFACE_COLORS } from '@ankhorage/surface/color';
+
+import type { ZoraComponentPropSchema } from '../types/authoring';
+
 export const COMPONENT_THEME_AUTHORING = {
   allowInstanceOverride: true,
   authority: 'theme',
@@ -228,3 +232,11 @@ export const ZORA_THEME_TOKEN_FAMILIES = [
   'typography',
   'shadows',
 ] as const;
+
+/** A role color prop: a listed semantic role, or a swatch reference with per-paint alpha. */
+export const ROLE_COLOR_PROP = {
+  type: 'color',
+  category: 'Style',
+  label: 'Color',
+  enum: [...SURFACE_COLORS],
+} as const satisfies ZoraComponentPropSchema;

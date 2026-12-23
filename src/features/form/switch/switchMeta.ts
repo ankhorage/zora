@@ -1,5 +1,5 @@
+import { ROLE_COLOR_PROP } from '../../../constants/authoring';
 import type { ZoraComponentMeta } from '../../../types/authoring';
-import { ZORA_COLORS } from '../../theme/colorModel';
 
 export const switchMeta = {
   name: 'Switch',
@@ -19,11 +19,6 @@ export const switchMeta = {
     children: { category: 'Content', label: 'Label', type: 'string' },
     checked: { category: 'State', default: false, label: 'Checked', type: 'boolean' },
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
-    color: {
-      type: 'color',
-      category: 'Style',
-      label: 'Color',
-      enum: [...ZORA_COLORS],
-    },
+    color: ROLE_COLOR_PROP,
   },
 } as const satisfies ZoraComponentMeta;

@@ -1,5 +1,5 @@
+import { ROLE_COLOR_PROP } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 import { buttonGroupMeta } from './buttonGroupMeta';
 
@@ -15,11 +15,6 @@ export const actionGroupMeta = {
   },
   props: {
     ...buttonGroupMeta.props,
-    color: {
-      type: 'color',
-      category: 'Style',
-      label: 'Color',
-      enum: [...ZORA_COLORS],
-    },
+    color: ROLE_COLOR_PROP,
   },
 } as const satisfies ZoraComponentMeta;
