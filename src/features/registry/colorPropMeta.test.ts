@@ -4,6 +4,8 @@ import { ZORA_COLORS } from '../theme/colorModel';
 
 import { ZORA_COMPONENT_META } from './componentMeta';
 
+const COMPONENTS = new Map(Object.entries(ZORA_COMPONENT_META));
+
 describe('color prop metadata', () => {
   test('lists the complete canonical role palette on every role color prop', () => {
     const roleLists = Object.values(ZORA_COMPONENT_META).flatMap(({ name, props }) =>
@@ -28,7 +30,7 @@ describe('color prop metadata', () => {
     'Switch',
     'RadioButton',
   ] as const)('declares bindable box paint on %s', (name) => {
-    expect(ZORA_COMPONENT_META[name].props).toMatchObject({
+    expect(COMPONENTS.get(name)?.props).toMatchObject({
       bg: { type: 'color' },
       borderColor: { type: 'color' },
     });

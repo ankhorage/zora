@@ -23,6 +23,8 @@ Adopt the `@ankhorage/surface` 15 color model.
 - `Gradient.colors` and gradient background layers declare `elementSchema`. Structured values declare
   `fields`: `PostCard.author` (replacing its `itemSchema`), `ChatListItem.avatar`,
   `ChatMessageBubble.author`, and the `Hero` and `EmptyState` actions.
+- `PostCard.comments` declares its portable item fields (`id`, `text`, `meta`, `author`) with the
+  same author and avatar fields as `PostCard.author`.
 - `DataTable` cells are a discriminated `cell` definition. Row field names are
   `format: 'dataField'` strings, not color values.
 - `ZoraComponentPropSchema` extends the Contracts `UiComponentPropSchema` and its fields are

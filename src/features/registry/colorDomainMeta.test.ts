@@ -27,6 +27,8 @@ function listSchemas(
   ];
 }
 
+const COMPONENTS = new Map(Object.entries(ZORA_COMPONENT_META));
+
 const SCHEMAS = new Map(
   Object.values(ZORA_COMPONENT_META).flatMap(({ name, props }) =>
     Object.entries(props).flatMap(([key, schema]) => [
@@ -62,6 +64,7 @@ describe('color domain metadata', () => {
   test.each([
     'Text.color',
     'PostCard.author.avatar.color',
+    'PostCard.comments.author.avatar.color',
     'ChatListItem.avatar.color',
     'ChatMessageBubble.author.avatar.color',
     'AvatarGroup.items.color',
@@ -116,7 +119,7 @@ describe('color domain metadata', () => {
   test.each(['Button', 'Checkbox', 'Switch', 'RadioButton', 'Divider', 'PaletteIconButton'])(
     'declares the forwarded border width next to the border color on %s',
     (name) => {
-      expect(ZORA_COMPONENT_META[name]?.props.borderWidth).toMatchObject({ type: 'number' });
+      expect(COMPONENTS.get(name)?.props.borderWidth).toMatchObject({ type: 'number' });
     },
   );
 });
