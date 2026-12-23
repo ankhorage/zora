@@ -1,3 +1,4 @@
+import { BOX_COLOR_PROPS } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 import { LAYOUT_PROPS } from './constants';
@@ -27,6 +28,7 @@ export const dividerMeta = {
     left: { category: 'Layout', responsive: true, type: 'number' },
     orientation: { type: 'enum', category: 'Layout', enum: ['horizontal', 'vertical'] },
     color: { category: 'Style', type: 'color' },
+    borderColor: BOX_COLOR_PROPS.borderColor,
     thickness: { category: 'Layout', type: 'number' },
   },
 } as const satisfies ZoraComponentMeta;

@@ -1,3 +1,4 @@
+import { ROLE_COLOR_PROP } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const metricCardMeta = {
@@ -29,11 +30,7 @@ export const metricCardMeta = {
       category: 'Content',
       type: 'string',
     },
-    deltaColor: {
-      type: 'color',
-      category: 'Style',
-      enum: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
-    },
+    deltaColor: { ...ROLE_COLOR_PROP, label: 'Delta color' },
     tone: {
       type: 'enum',
       category: 'Style',

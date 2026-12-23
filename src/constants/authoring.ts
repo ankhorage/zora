@@ -233,6 +233,12 @@ export const ZORA_THEME_TOKEN_FAMILIES = [
   'shadows',
 ] as const;
 
+/** Box paint colors that Surface resolves from a theme token, color string, or swatch reference. */
+export const BOX_COLOR_PROPS = {
+  bg: { category: 'Style', type: 'color' },
+  borderColor: { category: 'Style', type: 'color' },
+} as const satisfies Readonly<Record<string, ZoraComponentPropSchema>>;
+
 /** A role color prop: a listed semantic role, or a swatch reference with per-paint alpha. */
 export const ROLE_COLOR_PROP = {
   type: 'color',

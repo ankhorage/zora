@@ -1,3 +1,4 @@
+import { ROLE_COLOR_PROP } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const avatarMeta = {
@@ -33,10 +34,6 @@ export const avatarMeta = {
       category: 'Style',
       enum: ['circle', 'rounded'],
     },
-    color: {
-      type: 'color',
-      category: 'Style',
-      enum: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
-    },
+    color: ROLE_COLOR_PROP,
   },
 } as const satisfies ZoraComponentMeta;

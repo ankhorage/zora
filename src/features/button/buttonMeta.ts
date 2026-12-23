@@ -1,4 +1,4 @@
-import { COMPONENT_THEME_AUTHORING } from '../../constants/authoring';
+import { BOX_COLOR_PROPS, COMPONENT_THEME_AUTHORING } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 import { ZORA_COLORS } from '../theme/colorModel';
 
@@ -47,6 +47,7 @@ export const buttonMeta = {
       enum: [...ZORA_COLORS],
       authoring: COMPONENT_THEME_AUTHORING,
     },
+    ...BOX_COLOR_PROPS,
     variant: {
       type: 'enum',
       category: 'Style',

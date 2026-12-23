@@ -1,4 +1,4 @@
-import { ROLE_COLOR_PROP } from '../../../constants/authoring';
+import { BOX_COLOR_PROPS, ROLE_COLOR_PROP } from '../../../constants/authoring';
 import type { ZoraComponentMeta } from '../../../types/authoring';
 
 export const switchMeta = {
@@ -20,5 +20,6 @@ export const switchMeta = {
     checked: { category: 'State', default: false, label: 'Checked', type: 'boolean' },
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
     color: ROLE_COLOR_PROP,
+    ...BOX_COLOR_PROPS,
   },
 } as const satisfies ZoraComponentMeta;

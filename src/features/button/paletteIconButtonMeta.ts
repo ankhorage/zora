@@ -26,6 +26,8 @@ export const paletteIconButtonMeta = {
     disabled: buttonMeta.props.disabled,
     loading: buttonMeta.props.loading,
     color,
+    bg: buttonMeta.props.bg,
+    borderColor: buttonMeta.props.borderColor,
     variant: { ...variant, default: 'soft' },
     size,
   },

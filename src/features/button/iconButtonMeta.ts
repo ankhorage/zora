@@ -1,3 +1,4 @@
+import { ROLE_COLOR_PROP } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const iconButtonMeta = {
@@ -29,11 +30,7 @@ export const iconButtonMeta = {
       category: 'State',
       type: 'boolean',
     },
-    color: {
-      type: 'color',
-      category: 'Style',
-      enum: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
-    },
+    color: ROLE_COLOR_PROP,
     size: {
       type: 'enum',
       category: 'Style',

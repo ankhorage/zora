@@ -1,3 +1,4 @@
+import { BOX_COLOR_PROPS } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const SAFE_AREA_EDGES = ['top', 'right', 'bottom', 'left'] as const;
@@ -22,8 +23,7 @@ export const LAYOUT_PROPS = {
 
 /** Box paint that Surface resolves from a theme token, color string, or swatch reference. */
 export const PAINT_PROPS = {
-  bg: { category: 'Style', type: 'color' },
-  borderColor: { category: 'Style', type: 'color' },
+  ...BOX_COLOR_PROPS,
   borderWidth: { category: 'Style', type: 'number' },
 } as const satisfies ZoraComponentMeta['props'];
 
