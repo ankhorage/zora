@@ -21,7 +21,8 @@ import { resolveHint } from './utils/resolveHint';
 
 /***
  * Project a TextInput whose typed text stays in a Runtime draft until Apply writes it. The draft is
- * keyed by the current owner value, so a changed value is never hidden by an older draft.
+ * keyed by the current owner value and cleared once the owner holds the applied value, so an applied
+ * draft never reappears when that value returns. A rejected draft is kept.
  */
 export function projectDraftScalar(
   context: StructureProjectionContext,
@@ -47,12 +48,22 @@ export function projectDraftScalar(
     createNodeId(context, position.path, 'apply'),
     context.labels.apply,
     `${context.labels.apply} ${hint.label ?? position.label}`,
-    createMutationEvent(
-      context,
-      { kind: 'set', path: createPathExpression(position.path), value: written },
-      // Untyped or unparsable text must never reach the owner as a value-less set.
-      { operator: 'exists', source: written },
-    ),
+    [
+      ...createMutationEvent(
+        context,
+        { kind: 'set', path: createPathExpression(position.path), value: written },
+        // Untyped or unparsable text must never reach the owner as a value-less set.
+        { operator: 'exists', source: written },
+      ),
+      {
+        when: {
+          operator: 'eq',
+          source: createStateValue(context, position.path),
+          value: written,
+        },
+        target: { capability: 'state.delete', input: { path: createLiteral(draftPath) } },
+      },
+    ],
   );
   const field = createFieldNode(id, position, hint, false, control.node);
   return {

@@ -199,6 +199,23 @@ describe('projectStructure theme color authoring', () => {
     expect(session.current()).toEqual(manual);
   });
 
+  test('does not revive an applied draft when an earlier value returns', async () => {
+    const session = createSession(manual);
+    const control = `${DEFINITIONS}/ink:control`;
+    for (const value of ['#222222', '#111111']) {
+      await session.dispatch(control, 'changeText', { value });
+      expect(await session.dispatch(`${DEFINITIONS}/ink:apply`, 'press')).toEqual([]);
+    }
+    expect(session.shown(control)).toBe('#111111');
+    expect(await session.dispatch(`${DEFINITIONS}/ink:apply`, 'press')).toEqual([]);
+    expect(session.current()).toEqual(manual);
+
+    // A rejected draft stays available for correction.
+    await session.dispatch(control, 'changeText', { value: 'blue' });
+    await session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    expect(session.shown(control)).toBe('blue');
+  });
+
   test('does not offer an add whose declared initial value the structure rejects', () => {
     const session = createSession(manual, {
       'colors/mapping/light/roles/action': { initialValue: { color: 'primary', step: 550 } },
