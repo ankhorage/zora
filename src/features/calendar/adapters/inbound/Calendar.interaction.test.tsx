@@ -113,9 +113,6 @@ test('selects adjacent days through the locked GridView in regular and compact c
       expect(
         compactGrid.querySelector('[data-testid="compact-calendar-day-2024-03-02"]'),
       ).not.toBeNull();
-      expect(regularAdjacent.style.borderWidth).not.toBe('0px');
-      expect(compactAdjacent.style.borderWidth).not.toBe('0px');
-
       await interactAsync(() => regularAdjacent.click());
       await interactAsync(() => compactAdjacent.click());
 
@@ -395,6 +392,66 @@ test('renders a Calendar manifest and reactively updates its controlled date and
     }
   });
 });
+
+test('distinguishes today, the selected date, and adjacent-month days', async () => {
+  const { Calendar, ZoraProvider } = await loadCalendar();
+
+  await withBrowserAsync(async (host) => {
+    const root = createRoot(host);
+    const today = new Date();
+    const month = new Date(today.getFullYear(), today.getMonth(), 1);
+    const selected = new Date(
+      month.getFullYear(),
+      month.getMonth(),
+      today.getDate() === 10 ? 11 : 10,
+    );
+    const plain = new Date(month.getFullYear(), month.getMonth(), today.getDate() === 12 ? 13 : 12);
+    const nextMonthDay = new Date(month.getFullYear(), month.getMonth() + 1, 1);
+    const render = (selectedDate: Date) =>
+      root.render(
+        <ZoraProvider mode="light">
+          <Calendar displayedMonth={month} selectedDate={selectedDate} testID="states" />
+        </ZoraProvider>,
+      );
+    const day = (date: Date) => {
+      const control = host.querySelector<HTMLElement>(
+        `[data-testid="states-day-${formatDate(date)}"]`,
+      );
+      if (!control) throw new Error(`Missing Calendar day ${formatDate(date)}`);
+      return control;
+    };
+    try {
+      await interactAsync(() => render(selected));
+
+      expect(day(today).innerHTML).toContain('underline');
+      expect(day(selected).innerHTML).not.toContain('underline');
+      expect(day(plain).innerHTML).not.toContain('underline');
+      expect(surfaceStyle(day(today))).not.toBe(surfaceStyle(day(plain)));
+      expect(surfaceStyle(day(today))).not.toBe(surfaceStyle(day(selected)));
+      expect(surfaceStyle(day(nextMonthDay))).toBe(surfaceStyle(day(plain)));
+      expect(wrapperStyle(day(nextMonthDay))).toContain('opacity: 0.6');
+      expect(wrapperStyle(day(plain))).not.toContain('opacity: 0.6');
+
+      await interactAsync(() => render(today));
+      expect(day(today).innerHTML).toContain('underline');
+      expect(surfaceStyle(day(today))).not.toBe(surfaceStyle(day(plain)));
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
+/*** Reads the themed Button container style that carries fill and outline. */
+function surfaceStyle(control: HTMLElement): string {
+  const surface = control.firstElementChild;
+  if (!surface) throw new Error('Missing Button surface');
+  return `${surface.getAttribute('class')} ${surface.getAttribute('style')}`;
+}
+
+/*** Reads the style of the cell wrapper that subdues adjacent-month days. */
+function wrapperStyle(control: HTMLElement): string {
+  return `${control.parentElement?.getAttribute('style')}`;
+}
 
 /*** Executes a React interaction after the renderer has a chance to flush effects. */
 function interactAsync(action: () => void): Promise<void> {

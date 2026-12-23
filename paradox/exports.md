@@ -1165,7 +1165,7 @@ Surface's accessible-name contract: empty children require an explicit `accessib
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:51:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:53:14`
 
 Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
@@ -3291,7 +3291,7 @@ Expands one temporal series within an explicit bounded range without involving a
 
 Kind: `value`
 Module: `src/features/explorer/adapters/inbound/Explorer.tsx`
-Source: `src/features/explorer/adapters/inbound/Explorer.tsx:24:14`
+Source: `src/features/explorer/adapters/inbound/Explorer.tsx:26:14`
 
 Single canonical Explorer implementation for media and file catalogue presentation.
 
@@ -9493,7 +9493,9 @@ Composes a responsive, virtualized tile presentation over the generic GridView r
   zoom = 1,
   viewport,
   defaultViewport,
+  viewportAlignment,
   viewportConstraints,
+  viewportControls,
   zoomLimits,
   overscanPixels,
   focusedItemId,
@@ -9514,7 +9516,9 @@ Composes a responsive, virtualized tile presentation over the generic GridView r
   zoom = 1,
   viewport,
   defaultViewport,
+  viewportAlignment,
   viewportConstraints,
+  viewportControls,
   zoomLimits,
   overscanPixels,
   focusedItemId,
@@ -9568,7 +9572,9 @@ Source: `src/types/grid-view.ts:70:1`
 | themeId | property | `string \| undefined` | no |  |
 | tileSize | property | `number \| undefined` | no |  |
 | viewport | property | `GridViewport \| undefined` | no |  |
+| viewportAlignment | property | `Pick<GridViewportConstraints, "alignmentX" \| "alignmentY"> \| undefined` | no |  |
 | viewportConstraints | property | `GridViewportConstraints \| undefined` | no |  |
+| viewportControls | property | `"visible" \| "hidden" \| undefined` | no |  |
 | width | property | `number \| undefined` | no |  |
 | zoom | property | `number \| undefined` | no |  |
 | zoomLimits | property | `GridZoomLimits \| undefined` | no |  |

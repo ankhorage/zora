@@ -31,6 +31,10 @@ export interface TreeViewProps<TId extends string = string> extends ZoraBaseProp
   expansionIndicator?: 'chevron' | 'folder';
   selectedIds?: readonly TId[];
   onExpandedChange?: (ids: readonly TId[]) => void;
+  /** Object-shaped, manifest-bindable form of `onExpandedChange`. */
+  onExpansionChange?: (event: { readonly expandedIds: readonly TId[] }) => void;
   onSelect?: (id: TId, intent: SelectionIntent) => void;
+  /** Object-shaped, manifest-bindable selection that results from applying the row intent. */
+  onSelectionChange?: (event: { readonly selectedIds: readonly TId[] }) => void;
   renderItem?: (props: TreeItemRenderProps<TId>) => ReactNode;
 }

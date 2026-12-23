@@ -1,5 +1,5 @@
 import React from 'react';
-import { View as NativeView, useWindowDimensions } from 'react-native';
+import { Text as NativeText, View as NativeView, useWindowDimensions } from 'react-native';
 
 import type { GridRectItem } from '@ankhorage/grid-view';
 import {
@@ -31,11 +31,13 @@ import { resolveCalendarDurationMilliseconds } from '../../application/resolveCa
 import { resolveCalendarVisibleTimeRange } from '../../application/resolveCalendarVisibleTimeRange';
 
 import { CalendarAgenda } from './CalendarAgenda';
+import { CalendarDateSelectionContext } from './CalendarDateSelectionContext';
 import { CalendarEventCard } from './CalendarEventCard';
 import { CalendarTimeGridGeometry } from './CalendarTimeGridGeometry';
 
 const GRID_COLUMNS = 7;
 const GRID_ROWS = 6;
+const ADJACENT_DAY_OPACITY = 0.6;
 const YEAR_GRID_COLUMNS = 3;
 const YEAR_GRID_ROWS = 4;
 const YEAR_MONTH_CELL_HEIGHT = 48;
@@ -79,7 +81,8 @@ function CalendarInner(props: CalendarProps) {
   const displayedDate =
     parseCalendarDate(controlledDisplayedDate) ??
     startOfLocalDay(controlledDisplayedMonth ?? uncontrolledDate);
-  const view = controlledView ?? uncontrolledView;
+  const dateSelectionOnly = React.useContext(CalendarDateSelectionContext);
+  const view = dateSelectionOnly ? 'month' : (controlledView ?? uncontrolledView);
   const setDisplayedDate = React.useCallback(
     (value: Date) => {
       const next = startOfLocalDay(value);
@@ -137,19 +140,21 @@ function CalendarInner(props: CalendarProps) {
           Next
         </Button>
       </View>
-      <View direction="row" justify="space-between">
-        {(['agenda', 'day', 'week', 'month', 'year'] as const).map((candidate) => (
-          <Button
-            interactionPolicy={props.interactionPolicy}
-            key={candidate}
-            size="s"
-            testID={withTestId(props.testID, `view-${candidate}`)}
-            variant={view === candidate ? 'solid' : 'ghost'}
-            onPress={() => setView(candidate)}
-          >
-            {candidate}
-          </Button>
-        ))}
+      <View direction="row" justify={dateSelectionOnly ? 'center' : 'space-between'}>
+        {(dateSelectionOnly ? [] : (['agenda', 'day', 'week', 'month', 'year'] as const)).map(
+          (candidate) => (
+            <Button
+              interactionPolicy={props.interactionPolicy}
+              key={candidate}
+              size="s"
+              testID={withTestId(props.testID, `view-${candidate}`)}
+              variant={view === candidate ? 'solid' : 'ghost'}
+              onPress={() => setView(candidate)}
+            >
+              {candidate}
+            </Button>
+          ),
+        )}
         <Button
           interactionPolicy={props.interactionPolicy}
           size="s"
@@ -185,7 +190,7 @@ function CalendarInner(props: CalendarProps) {
           onSelectDate={(date) => {
             setDisplayedDate(date);
             props.onSelectedDateChange?.(date);
-            setView('day');
+            if (!dateSelectionOnly) setView('day');
           }}
         />
       ) : view === 'agenda' ? (
@@ -335,6 +340,7 @@ function CalendarMonth({
       ),
     [cells, events, timeZone],
   );
+  const todayId = formatLocalDate(new Date());
   return (
     <>
       <View direction="row">
@@ -370,18 +376,16 @@ function CalendarMonth({
           const event = eventsByDate.get(cell.id)?.[0];
           return (
             <View gap="xxs">
-              <Button
-                accessibilityState={{ disabled, selected }}
-                color={selected ? 'primary' : 'neutral'}
+              <CalendarDayButton
+                day={cell.date.getDate()}
                 disabled={disabled}
+                inDisplayedMonth={cell.inDisplayedMonth}
                 interactionPolicy={props.interactionPolicy}
-                size="s"
+                selected={selected}
                 testID={withTestId(props.testID, `day-${cell.id}`)}
-                variant={selected ? 'solid' : cell.inDisplayedMonth ? 'ghost' : 'outline'}
+                today={cell.id === todayId}
                 onPress={() => onSelectDate(cell.date)}
-              >
-                {cell.date.getDate()}
-              </Button>
+              />
               {props.density !== 'compact' && event ? (
                 <Button
                   interactionPolicy={props.interactionPolicy}
@@ -401,6 +405,51 @@ function CalendarMonth({
         width={cellSize * GRID_COLUMNS}
       />
     </>
+  );
+}
+
+/*** Renders one month date so that selected, today, and adjacent-month states stay distinct. */
+function CalendarDayButton({
+  day,
+  disabled,
+  inDisplayedMonth,
+  interactionPolicy,
+  selected,
+  testID,
+  today,
+  onPress,
+}: {
+  readonly day: number;
+  readonly disabled: boolean;
+  readonly inDisplayedMonth: boolean;
+  readonly interactionPolicy: CalendarProps['interactionPolicy'];
+  readonly selected: boolean;
+  readonly testID: string | undefined;
+  readonly today: boolean;
+  readonly onPress: () => void;
+}) {
+  // Disabled dates keep the Button's own disabled presentation.
+  const subdued = !inDisplayedMonth && !selected && !today && !disabled;
+  return (
+    <View opacity={subdued ? ADJACENT_DAY_OPACITY : 1}>
+      <Button
+        accessibilityState={{ disabled, selected }}
+        color={selected || today ? 'primary' : 'neutral'}
+        disabled={disabled}
+        interactionPolicy={interactionPolicy}
+        size="s"
+        testID={testID}
+        variant={selected ? 'solid' : today ? 'outline' : 'ghost'}
+        onPress={onPress}
+      >
+        {today ? (
+          // A native Text inherits the Button content color, so the marker survives selection.
+          <NativeText style={{ textDecorationLine: 'underline' }}>{day}</NativeText>
+        ) : (
+          day
+        )}
+      </Button>
+    </View>
   );
 }
 

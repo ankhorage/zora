@@ -1,5 +1,39 @@
 # Changelog
 
+## 33.11.0
+
+### Minor Changes
+
+- ddd5585: Structure Projection now edits a union without a discriminator through the one variant that matches its current value. A value that matches more than one variant stays read-only with a diagnostic.
+
+## 33.10.4
+
+### Patch Changes
+
+- 816d779: Update dependencies: `@ankhorage/navigator`.
+
+## 33.10.3
+
+### Patch Changes
+
+- 36282da: Update dependencies: `@ankhorage/navigator`.
+- ba7d66d: Update dependencies: `@ankhorage/navigator`.
+- e7342e3: Update dependencies: `@ankhorage/structure`.
+
+## 33.10.2
+
+### Patch Changes
+
+- 207326b: Update dependencies: `@ankhorage/navigator`.
+
+## 33.10.1
+
+### Patch Changes
+
+- 1a8e38a: Show DatePicker as a month date selector without Calendar view switching, and distinguish today, the selected date, and adjacent-month days in Calendar month views.
+- 8c8794d: Update dependencies: `@ankhorage/navigator`.
+- e8e6cfd: Align Explorer catalogues (MediaExplorer, FileExplorer) at the top/leading edge and hide the generic pan and zoom buttons. TileGrid now forwards `viewportControls` and accepts `viewportAlignment`; its defaults are unchanged.
+
 ## 33.10.0
 
 ### Minor Changes

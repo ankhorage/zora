@@ -20,6 +20,8 @@ import { shouldRequestExplorerPage } from '../../application/shouldRequestExplor
 import { ExplorerKeyboardProxy } from './ExplorerKeyboardProxy';
 import { useExplorerKeyboardFocus } from './useExplorerKeyboardFocus';
 
+const CATALOGUE_VIEWPORT_ALIGNMENT = { alignmentX: 'start', alignmentY: 'start' } as const;
+
 /*** Single canonical Explorer implementation for media and file catalogue presentation. */
 export const Explorer = withZoraThemeScope(ExplorerInner);
 
@@ -225,6 +227,8 @@ function ExplorerInner({
         renderItem={renderTile}
         testID={testID}
         tileSize={tileSize}
+        viewportAlignment={CATALOGUE_VIEWPORT_ALIGNMENT}
+        viewportControls="hidden"
         width={width}
         zoom={zoom}
         onColumnsChange={setColumns}

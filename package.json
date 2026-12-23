@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/zora",
-  "version": "33.10.0",
+  "version": "33.11.0",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "keywords": [
     "ankhorage",
@@ -1306,6 +1306,118 @@
             "type": "object",
             "properties": {
               "value": {}
+            }
+          }
+        }
+      },
+      {
+        "id": "colorPicker.activeTabChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Presentation change",
+        "description": "Emitted when the Grid or Wheel presentation is requested.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string",
+                "title": "Presentation"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "colorPicker.dismiss",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Dismiss",
+        "description": "Emitted when dismissal is requested. Binding it shows the close button.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      {
+        "id": "colorPicker.insufficientSpaceChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Insufficient space change",
+        "description": "Emitted when the host starts or stops being too small for the picker.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "boolean",
+                "title": "Insufficient space"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "colorPicker.valueChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Color change",
+        "description": "Emitted when the color, harmony or tone selection changes.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "object",
+                "properties": {
+                  "primaryColor": {
+                    "type": "string",
+                    "title": "Primary color"
+                  },
+                  "harmony": {
+                    "type": "string",
+                    "title": "Harmony"
+                  },
+                  "tone": {
+                    "type": "string",
+                    "title": "Tone"
+                  }
+                }
+              }
             }
           }
         }
@@ -3261,6 +3373,56 @@
         }
       },
       {
+        "id": "treeView.expansionChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Expansion change",
+        "description": "Emitted with the expanded node IDs when a branch is expanded or collapsed.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "expandedIds": {
+                "title": "Expanded node IDs"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "treeView.selectionChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Selection change",
+        "description": "Emitted with the selected node IDs that result from a row activation.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "selectedIds": {
+                "title": "Selected node IDs"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "uploader.removeRequest",
         "owner": "@ankhorage/zora",
         "access": [
@@ -4358,10 +4520,10 @@
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/maps": "^0.3.0",
-    "@ankhorage/navigator": "3.13.0",
+    "@ankhorage/navigator": "3.14.3",
     "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^6.6.0",
-    "@ankhorage/structure": "^0.4.3",
+    "@ankhorage/runtime": "^6.7.1",
+    "@ankhorage/structure": "^0.5.0",
     "@ankhorage/surface": "^14.1.0",
     "@ankhorage/utility": "^1.14.0",
     "@ankhorage/visualizations": "^0.5.0",

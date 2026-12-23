@@ -159,6 +159,7 @@ export type {
   ZoraThemeTokenFamily,
 } from './features/registry';
 export {
+  resolveZoraThemeRecipeTokenOptions,
   ZORA_BINDABLE_COMPONENT_META,
   ZORA_COMPONENT_META,
   ZORA_THEME_RECIPE_META,

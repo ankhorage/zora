@@ -27,6 +27,7 @@ export type {
   ZoraThemeRecipeTokenFieldMeta,
   ZoraThemeTokenFamily,
 } from '../../types/theme-recipe';
+export { resolveZoraThemeRecipeTokenOptions } from '../theme/utils/resolveZoraThemeRecipeTokenOptions';
 export type { ZoraBindableComponentType } from './bindableComponentMeta';
 export { ZORA_BINDABLE_COMPONENT_META } from './bindableComponentMeta';
 export { ZORA_COMPONENT_META } from './componentMeta';
