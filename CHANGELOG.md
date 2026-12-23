@@ -1,5 +1,11 @@
 # Changelog
 
+## 33.10.2
+
+### Patch Changes
+
+- 207326b: Update dependencies: `@ankhorage/navigator`.
+
 ## 33.10.1
 
 ### Patch Changes
