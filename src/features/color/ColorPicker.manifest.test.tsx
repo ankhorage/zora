@@ -10,6 +10,7 @@ import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts'
 import type * as Runtime from '@ankhorage/runtime';
 
 import type { GradientRendererProvider } from '../gradient/public';
+import { ZORA_COMPONENT_META } from '../registry/componentMeta';
 import { createZoraComponentRegistry } from '../registry/createZoraComponentRegistry';
 import type { ZoraProvider } from '../theme/runtime';
 
@@ -47,15 +48,7 @@ test('round-trips a controlled selection through published Runtime bindings', as
   });
 
   await withMountedAsync(
-    <artifact.RuntimeRenderer
-      isRoot
-      dataBindings={bindings}
-      executeCapability={artifact.composeRuntimeCapabilityExecutor({ stateAdapter })}
-      node={node}
-      registry={createZoraComponentRegistry({ ColorPicker: artifact.ColorPicker })}
-      resolveEventCapability={({ eventName }) => `colorPicker.${eventName}`}
-      stateAdapter={stateAdapter}
-    />,
+    renderManifestPicker(artifact, { dataBindings: bindings, stateAdapter }),
     artifact,
     async () => {
       const selected = await selectOtherSwatchAsync();
@@ -68,9 +61,105 @@ test('round-trips a controlled selection through published Runtime bindings', as
   );
 });
 
-test.todo('clears harmony and tone through Runtime bindings (needs a manifest adapter)');
-test.todo('dispatches bound notifications once per change (needs a manifest adapter)');
-test.todo('emits an empty portable dismissal payload (needs a manifest adapter)');
+test('clears harmony and tone through the portable valueChange binding', async () => {
+  const artifact = await buildBrowserArtifact();
+  const stateAdapter = artifact.createRuntimeMemoryStateAdapter({
+    initialState: { picker: { primaryColor: PRIMARY, harmony: 'triadic', tone: 'calm' } },
+  });
+
+  await withMountedAsync(
+    renderManifestPicker(artifact, { dataBindings: bindings, stateAdapter }),
+    artifact,
+    async () => {
+      await clickAsync(queryLabels('Clear Harmony')[0]);
+
+      expect(stateAdapter.get('picker')).toStrictEqual({
+        data: { primaryColor: PRIMARY, tone: 'calm' },
+        ok: true,
+      });
+      expect(queryLabels('Clear Harmony')).toHaveLength(0);
+
+      await clickAsync(queryLabels('Clear Tone')[0]);
+
+      expect(stateAdapter.get('picker')).toStrictEqual({
+        data: { primaryColor: PRIMARY },
+        ok: true,
+      });
+      expect(queryLabels('Clear Tone')).toHaveLength(0);
+    },
+  );
+});
+
+test('emits an empty portable dismissal payload', async () => {
+  const artifact = await buildBrowserArtifact();
+  const stateAdapter = artifact.createRuntimeMemoryStateAdapter({
+    initialState: { picker: { primaryColor: PRIMARY } },
+  });
+  const dataBindings = {
+    picker: {
+      ...bindings.picker,
+      events: { dismiss: [setState('dismiss', 'picker.dismissal', 'payload')] },
+    },
+  } as const satisfies ComponentDataBindingRegistry;
+
+  await withMountedAsync(
+    renderManifestPicker(artifact, { dataBindings, stateAdapter }),
+    artifact,
+    async () => {
+      await clickAsync(queryLabels('Close color picker')[0]);
+
+      expect(stateAdapter.get('picker.dismissal')).toStrictEqual({ data: {}, ok: true });
+    },
+  );
+});
+
+test('dispatches bound insufficient-space notifications once per change', async () => {
+  const artifact = await buildBrowserArtifact();
+  const stateAdapter = artifact.createRuntimeMemoryStateAdapter({
+    initialState: { picker: { primaryColor: PRIMARY, height: 2000 } },
+  });
+  const execute = artifact.composeRuntimeCapabilityExecutor({ stateAdapter });
+  const notifications: unknown[] = [];
+  const dataBindings = {
+    picker: {
+      ...bindings.picker,
+      events: {
+        insufficientSpaceChange: [
+          setState('insufficientSpaceChange', 'picker.insufficientSpace', 'payload.value'),
+        ],
+      },
+      props: { ...bindings.picker.props, height: bindState('picker.height') },
+    },
+  } as const satisfies ComponentDataBindingRegistry;
+
+  await withMountedAsync(
+    renderManifestPicker(artifact, {
+      dataBindings,
+      stateAdapter,
+      executeCapability: (args) => {
+        notifications.push(stateAdapter.get('picker.height'));
+        return execute(args);
+      },
+    }),
+    artifact,
+    async () => {
+      for (const [height, insufficient, count] of [
+        [2000, false, 1],
+        [10, true, 2],
+        [2000, false, 3],
+      ] as const) {
+        await interactAsync(() => stateAdapter.set('picker.height', height));
+        for (let turn = 0; turn < 5; turn += 1) await interactAsync(() => undefined);
+
+        expect(notifications).toHaveLength(count);
+        expect(stateAdapter.get('picker.insufficientSpace')).toEqual({
+          data: insufficient,
+          ok: true,
+        });
+      }
+    },
+  );
+});
 
 test('preserves explicitly cleared selections for merge-based React state', async () => {
   const artifact = await buildBrowserArtifact();
@@ -270,6 +359,32 @@ test('keeps passive manifest instances inert', async () => {
     },
   );
 });
+
+/*** Renders the manifest node with the registered ZORA metadata and its event capabilities. */
+function renderManifestPicker(
+  artifact: BrowserArtifact,
+  props: Pick<
+    React.ComponentProps<typeof Runtime.RuntimeRenderer>,
+    'dataBindings' | 'executeCapability' | 'stateAdapter'
+  >,
+) {
+  return (
+    <artifact.RuntimeRenderer
+      isRoot
+      componentMeta={ZORA_COMPONENT_META}
+      executeCapability={artifact.composeRuntimeCapabilityExecutor({
+        stateAdapter: props.stateAdapter,
+      })}
+      node={node}
+      registry={createZoraComponentRegistry({ ColorPicker: artifact.ColorPicker })}
+      resolveEventCapability={({ eventName }) =>
+        new Map(Object.entries(ZORA_COMPONENT_META.ColorPicker?.events ?? {})).get(eventName)
+          ?.eventType
+      }
+      {...props}
+    />
+  );
+}
 
 /*** Creates an authored state write sourced from one event payload path. */
 function setState(eventName: string, path: string, payloadPath: string) {
