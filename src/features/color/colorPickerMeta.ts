@@ -110,8 +110,8 @@ export const colorPickerMeta = {
   props: {
     primaryColor: {
       category: 'Content',
-      label: 'Primary color',
-      type: 'color',
+      label: 'Primary color (#RRGGBB)',
+      type: 'string',
       authoring: INSTANCE_AUTHORING,
     },
     harmony: {

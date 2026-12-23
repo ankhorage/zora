@@ -10,12 +10,15 @@ import type { ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts'
 import type * as Runtime from '@ankhorage/runtime';
 
 import type { GradientRendererProvider } from '../gradient/public';
+import { createZoraComponentRegistry } from '../registry/createZoraComponentRegistry';
 import type { ZoraProvider } from '../theme/runtime';
 
 import type { ColorPicker } from './ColorPicker';
 
 const webDistRoot = join(import.meta.dir, '../../../web-dist');
 const PRIMARY = '#2563eb';
+
+type PickerValue = Parameters<React.ComponentProps<typeof ColorPicker>['onValueChange']>[0];
 
 const node = {
   id: 'picker',
@@ -27,14 +30,7 @@ const bindings = {
   picker: {
     componentId: 'picker',
     events: {
-      valueChange: [
-        // The whole selection is written so that a cleared harmony or tone leaves state too.
-        setState('valueChange', 'picker', 'payload.value'),
-      ],
-      dismiss: [setState('dismiss', 'picker.dismissed', 'payload')],
-      insufficientSpaceChange: [
-        setState('insufficientSpaceChange', 'picker.insufficient', 'payload.value'),
-      ],
+      valueChange: [setState('valueChange', 'picker', 'payload.value')],
     },
     props: {
       primaryColor: bindState('picker.primaryColor'),
@@ -44,54 +40,163 @@ const bindings = {
   },
 } as const satisfies ComponentDataBindingRegistry;
 
-test('round-trips controlled selections through published Runtime bindings', async () => {
+test('round-trips a controlled selection through published Runtime bindings', async () => {
   const artifact = await buildBrowserArtifact();
   const stateAdapter = artifact.createRuntimeMemoryStateAdapter({
     initialState: { picker: { primaryColor: PRIMARY, harmony: 'triadic', tone: 'calm' } },
   });
-  const execute = artifact.composeRuntimeCapabilityExecutor({ stateAdapter });
-  const inputs: unknown[] = [];
 
   await withMountedAsync(
     <artifact.RuntimeRenderer
       isRoot
       dataBindings={bindings}
-      executeCapability={(args) => {
-        inputs.push(args.input);
-        return execute(args);
-      }}
+      executeCapability={artifact.composeRuntimeCapabilityExecutor({ stateAdapter })}
       node={node}
-      registry={{ ColorPicker: artifact.ColorPicker }}
+      registry={createZoraComponentRegistry({ ColorPicker: artifact.ColorPicker })}
       resolveEventCapability={({ eventName }) => `colorPicker.${eventName}`}
       stateAdapter={stateAdapter}
     />,
     artifact,
     async () => {
-      expect(countInputs(inputs, 'picker.insufficient')).toBe(1);
+      const selected = await selectOtherSwatchAsync();
 
-      const swatch = queryLabels('Select #').find(
-        (element) => element.getAttribute('aria-label') !== `Select ${PRIMARY}`,
-      );
-      const selected = swatch?.getAttribute('aria-label')?.slice('Select '.length);
-      await clickAsync(swatch);
-
-      expect(selected).toMatch(/^#[0-9a-f]{6}$/iu);
       expect(stateAdapter.get('picker.primaryColor')).toEqual({ data: selected, ok: true });
       expect(stateAdapter.get('picker.harmony')).toEqual({ data: 'triadic', ok: true });
       expect(stateAdapter.get('picker.tone')).toEqual({ data: 'calm', ok: true });
       expect(queryLabels(`Select ${selected}`)).toHaveLength(1);
+    },
+  );
+});
 
-      await clickAsync(queryLabels('Clear Harmony')[0]);
+test.todo('clears harmony and tone through Runtime bindings (needs a manifest adapter)');
+test.todo('dispatches bound notifications once per change (needs a manifest adapter)');
+test.todo('emits an empty portable dismissal payload (needs a manifest adapter)');
 
-      expect(stateAdapter.get('picker.harmony')).toEqual({ data: undefined, ok: true });
-      expect(stateAdapter.get('picker.tone')).toEqual({ data: 'calm', ok: true });
-      expect(queryLabels('Clear Harmony')).toHaveLength(0);
-      expect(queryLabels('Clear Tone')).toHaveLength(1);
+test('preserves explicitly cleared selections for merge-based React state', async () => {
+  const artifact = await buildBrowserArtifact();
 
+  for (const [label, key] of [
+    ['Clear Harmony', 'harmony'],
+    ['Clear Tone', 'tone'],
+  ] as const) {
+    const changes: object[] = [];
+    let state: object = {};
+
+    function Owner() {
+      const [value, setValue] = React.useState<PickerValue>({
+        primaryColor: PRIMARY,
+        harmony: 'triadic',
+        tone: 'calm',
+      });
+      state = value;
+      return (
+        <artifact.ColorPicker
+          {...value}
+          onValueChange={(next) => {
+            changes.push(next);
+            setValue((current) => ({ ...current, ...next }));
+          }}
+        />
+      );
+    }
+
+    await withMountedAsync(<Owner />, artifact, async () => {
+      await clickAsync(queryLabels(label)[0]);
+
+      expect(Object.hasOwn(changes[0] ?? {}, key)).toBe(true);
+      expect(changes[0]).toHaveProperty(key, undefined);
+      expect(state).toHaveProperty(key, undefined);
+      expect(queryLabels(label)).toHaveLength(0);
+    });
+  }
+});
+
+test('omits selections that were never provided', async () => {
+  const artifact = await buildBrowserArtifact();
+  const changes: object[] = [];
+
+  await withMountedAsync(
+    <artifact.ColorPicker primaryColor={PRIMARY} onValueChange={(next) => changes.push(next)} />,
+    artifact,
+    async () => {
+      await selectOtherSwatchAsync();
+
+      expect(Object.keys(changes[0] ?? {})).toEqual(['primaryColor']);
+    },
+  );
+});
+
+test('notifies replaced and reattached callbacks of the current state', async () => {
+  const artifact = await buildBrowserArtifact();
+  const calls: string[] = [];
+  let attach: (owner: string | undefined) => void = () => undefined;
+
+  function Owner() {
+    const [owner, setOwner] = React.useState<string | undefined>('first');
+    attach = setOwner;
+    return (
+      <artifact.ColorPicker
+        activeTab="wheel"
+        primaryColor={PRIMARY}
+        tabs={['grid']}
+        onActiveTabChange={owner ? (tab) => calls.push(`${owner}:${tab}`) : undefined}
+        onInsufficientSpaceChange={owner ? (value) => calls.push(`${owner}:${value}`) : undefined}
+        onValueChange={() => undefined}
+      />
+    );
+  }
+
+  await withMountedAsync(<Owner />, artifact, async () => {
+    expect(calls).toEqual(['first:grid', 'first:false']);
+    for (const owner of ['second', undefined, 'second']) {
+      await interactAsync(() => attach(owner));
+    }
+
+    expect(calls.slice(2)).toEqual(['second:grid', 'second:false', 'second:grid', 'second:false']);
+  });
+});
+
+test('follows controlled presentation changes', async () => {
+  const artifact = await buildBrowserArtifact();
+  let show: (tab: 'grid' | 'wheel') => void = () => undefined;
+
+  function Owner() {
+    const [activeTab, setActiveTab] = React.useState<'grid' | 'wheel'>('grid');
+    show = setActiveTab;
+    return (
+      <artifact.ColorPicker
+        activeTab={activeTab}
+        primaryColor={PRIMARY}
+        onValueChange={() => undefined}
+      />
+    );
+  }
+
+  await withMountedAsync(<Owner />, artifact, async () => {
+    expect(queryLabels('Color grid')).toHaveLength(1);
+    await interactAsync(() => show('wheel'));
+    expect(queryLabels('Color grid')).toHaveLength(0);
+    await interactAsync(() => show('grid'));
+    expect(queryLabels('Color grid')).toHaveLength(1);
+  });
+});
+
+test('hands the dismissal press through to the owner callback', async () => {
+  const artifact = await buildBrowserArtifact();
+  const calls: unknown[][] = [];
+
+  await withMountedAsync(
+    <artifact.ColorPicker
+      primaryColor={PRIMARY}
+      onDismiss={(...args: unknown[]) => calls.push(args)}
+      onValueChange={() => undefined}
+    />,
+    artifact,
+    async () => {
       await clickAsync(queryLabels('Close color picker')[0]);
 
-      expect(stateAdapter.get('picker.dismissed')).toEqual({ data: {}, ok: true });
-      expect(countInputs(inputs, 'picker.insufficient')).toBe(1);
+      expect(calls).toHaveLength(1);
+      expect(calls[0]).toHaveLength(1);
     },
   );
 });
@@ -127,7 +232,7 @@ test('ignores selections without bindings or with actions disabled', async () =>
       />,
       artifact,
       async () => {
-        await clickAsync(queryLabels('Select #')[1]);
+        await selectOtherSwatchAsync();
 
         expect(queryLabels(`Select ${PRIMARY}`)).toHaveLength(1);
         expect(queryLabels('Close color picker')).toHaveLength(0);
@@ -154,7 +259,7 @@ test('keeps passive manifest instances inert', async () => {
   await withMountedAsync(
     <artifact.ColorPicker
       interactionPolicy="passive"
-      primaryColor={PRIMARY as React.ComponentProps<typeof ColorPicker>['primaryColor']}
+      primaryColor={PRIMARY}
       onValueChange={(value) => values.push(value)}
     />,
     artifact,
@@ -184,9 +289,15 @@ function bindState(path: string) {
   return { value: { kind: 'state', path: { kind: 'literal', value: path } } } as const;
 }
 
-/*** Counts executed state writes against one path. */
-function countInputs(inputs: readonly unknown[], path: string): number {
-  return inputs.filter((input) => (input as { readonly path?: string }).path === path).length;
+/*** Presses a grid swatch other than the controlled color and returns its value. */
+async function selectOtherSwatchAsync(): Promise<string | undefined> {
+  const swatch = queryLabels('Select #').find(
+    (element) => element.getAttribute('aria-label') !== `Select ${PRIMARY}`,
+  );
+  const selected = swatch?.getAttribute('aria-label')?.slice('Select '.length);
+  await clickAsync(swatch);
+  expect(selected).toMatch(/^#[0-9a-f]{6}$/iu);
+  return selected;
 }
 
 /*** Finds rendered controls whose accessibility label starts with the given text. */

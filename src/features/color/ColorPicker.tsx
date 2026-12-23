@@ -25,7 +25,6 @@ import { ColorHexField } from './ColorHexField';
 import { ColorWheel } from './ColorWheel';
 import { resolveColorPickerGeometry } from './resolveColorPickerGeometry';
 import { resolveOklchColor } from './utils/resolveOklchColor';
-import { useNotifyOnChange } from './utils/useNotifyOnChange';
 
 const DEFAULT_TABS: readonly ColorPickerTab[] = ['grid', 'wheel'];
 
@@ -82,16 +81,12 @@ function ColorPickerInner({
     readonly harmony?: ColorHarmony;
     readonly primaryColor?: HexColor;
     readonly tone?: string;
-  }) => {
-    const nextHarmony = Object.hasOwn(next, 'harmony') ? next.harmony : harmony;
-    const nextTone = Object.hasOwn(next, 'tone') ? next.tone : tone;
-    // Cleared selections are omitted: Runtime rejects payloads that carry `undefined`.
+  }) =>
     onValueChange({
       primaryColor: next.primaryColor ?? primaryColor,
-      ...(nextHarmony ? { harmony: nextHarmony } : {}),
-      ...(nextTone ? { tone: nextTone } : {}),
+      ...(Object.hasOwn(next, 'harmony') ? { harmony: next.harmony } : harmony ? { harmony } : {}),
+      ...(Object.hasOwn(next, 'tone') ? { tone: next.tone } : tone ? { tone } : {}),
     });
-  };
   const settings = (children: React.ReactNode) => (
     <PickerRow
       geometry={geometry}
@@ -105,11 +100,12 @@ function ColorPickerInner({
       {children}
     </PickerRow>
   );
-  useNotifyOnChange(
-    activeTab && activeTab !== resolvedTab ? resolvedTab : undefined,
-    onActiveTabChange,
-  );
-  useNotifyOnChange(geometry.insufficientSpace, onInsufficientSpaceChange);
+  React.useEffect(() => {
+    if (activeTab && activeTab !== resolvedTab) onActiveTabChange?.(resolvedTab);
+  }, [activeTab, onActiveTabChange, resolvedTab]);
+  React.useEffect(() => {
+    onInsufficientSpaceChange?.(geometry.insufficientSpace);
+  }, [geometry.insufficientSpace, onInsufficientSpaceChange]);
   return (
     <NativeView
       style={{
@@ -171,11 +167,7 @@ function ColorPickerInner({
                       width={52 * geometry.scale}
                     />
                     {onDismiss ? (
-                      <IconButton
-                        iconName="close"
-                        label="Close color picker"
-                        onPress={() => onDismiss()}
-                      />
+                      <IconButton iconName="close" label="Close color picker" onPress={onDismiss} />
                     ) : null}
                   </View>
                 </View>
@@ -248,7 +240,7 @@ function ColorPickerInner({
   );
 }
 
-/*** Keeps selection inert for manifest instances that have no value binding to own it. */
+/*** Keeps selection inert when no value binding supplies a change callback. */
 function ignoreValueChange() {
   return undefined;
 }

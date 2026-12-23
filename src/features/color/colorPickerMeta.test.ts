@@ -5,6 +5,7 @@ import { isHexColor } from '@ankhorage/color-theory';
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import { ZORA_BINDABLE_COMPONENT_META } from '../registry/bindableComponentMeta';
 import { ZORA_COMPONENT_META } from '../registry/componentMeta';
+import { createEventCapabilities } from '../registry/createEventCapabilities';
 
 import { colorPickerMeta } from './colorPickerMeta';
 
@@ -46,9 +47,20 @@ test('ColorPicker exposes serializable instance props and a hex blueprint only',
   for (const schema of Object.values(props)) {
     expect(schema.authoring).toEqual({ authority: 'instance' });
   }
-  expect(props.primaryColor.type).toBe('color');
+  expect(props.primaryColor.type).toBe('string');
+  expect(colorPickerMeta.bindings.props.primaryColor.value).toEqual({ type: 'string' });
   expect(isHexColor(blueprint.defaultProps.primaryColor)).toBe(true);
   expect(JSON.parse(JSON.stringify(blueprint))).toEqual(blueprint);
+});
+
+test('ColorPicker publishes one capability per declared event', () => {
+  const published = createEventCapabilities().filter(({ id }) => id.startsWith('colorPicker.'));
+
+  expect(published.map(({ id }) => id)).toEqual(
+    Object.values(colorPickerMeta.events)
+      .map(({ eventType }) => eventType)
+      .sort(),
+  );
 });
 
 test('ColorPicker declares nested value-change payload paths', () => {
