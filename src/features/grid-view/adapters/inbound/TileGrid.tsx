@@ -18,7 +18,9 @@ export function TileGrid({
   zoom = 1,
   viewport,
   defaultViewport,
+  viewportAlignment,
   viewportConstraints,
+  viewportControls,
   zoomLimits,
   overscanPixels,
   focusedItemId,
@@ -42,6 +44,17 @@ export function TileGrid({
   );
   const itemLookup = React.useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
 
+  const contentWidth = Math.max(resolvedWidth / pixelsPerUnitX, layout.width);
+  const constraints = React.useMemo(
+    () =>
+      viewportConstraints ??
+      (viewportAlignment && {
+        ...viewportAlignment,
+        world: { height: layout.height, width: contentWidth, x: 0, y: 0 },
+      }),
+    [contentWidth, layout.height, viewportAlignment, viewportConstraints],
+  );
+
   React.useEffect(() => {
     if (resolvedWidth > 0) onColumnsChange?.(layout.columns);
   }, [layout.columns, onColumnsChange, resolvedWidth]);
@@ -63,7 +76,7 @@ export function TileGrid({
       {resolvedWidth > 0 ? (
         <GridView
           contentHeight={layout.height}
-          contentWidth={Math.max(resolvedWidth / pixelsPerUnitX, layout.width)}
+          contentWidth={contentWidth}
           defaultViewport={defaultViewport}
           focusedItemId={focusedItemId}
           height={height}
@@ -76,7 +89,8 @@ export function TileGrid({
           }}
           revealPaddingPixels={revealPaddingPixels}
           viewport={viewport}
-          viewportConstraints={viewportConstraints}
+          viewportConstraints={constraints}
+          viewportControls={viewportControls}
           width={resolvedWidth}
           zoom={zoom}
           zoomLimits={zoomLimits}

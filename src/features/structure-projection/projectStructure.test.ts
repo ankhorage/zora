@@ -278,7 +278,7 @@ describe('projectStructure semantics', () => {
     expect(byId.get('root/mode:control')?.type).toBe('RadioGroup');
     expect(byId.get('root/color:control')?.type).toBe('TextInput');
     expect(result.diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.path])).toEqual([
-      ['unsupported-editor', ['color']],
+      ['incompatible-presentation', ['color']],
       ['incompatible-presentation', ['size']],
     ]);
   });
@@ -433,10 +433,10 @@ describe('projectStructure semantics', () => {
     });
   });
 
-  test('shows non-discriminated unions read-only with an explicit diagnostic', () => {
+  test('shows ambiguous non-discriminated unions read-only with an explicit diagnostic', () => {
     const structure = {
       kind: 'union',
-      variants: [string, { kind: 'scalar', type: 'null' }],
+      variants: [string, { kind: 'enum', values: ['x'] }],
     } as const satisfies StructureDescriptor;
     const result = project({ structure, value: 'x' });
     expect(result.diagnostics.map((diagnostic) => diagnostic.code)).toEqual([

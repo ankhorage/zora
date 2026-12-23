@@ -5,6 +5,7 @@ export const STRUCTURE_PROJECTION_DRAFT_ROOT = 'structureProjection';
 
 export const STRUCTURE_PROJECTION_DEFAULT_LABELS: StructureProjectionLabels = {
   add: 'Add',
+  apply: 'Apply',
   empty: 'Empty',
   moveDown: 'Move down',
   moveUp: 'Move up',
