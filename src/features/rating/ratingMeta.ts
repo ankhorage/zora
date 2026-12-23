@@ -22,7 +22,7 @@ export const ratingMeta = {
     value: { category: 'Data', label: 'Value', type: 'number' },
     max: { category: 'Data', default: 5, label: 'Maximum', type: 'number' },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: [

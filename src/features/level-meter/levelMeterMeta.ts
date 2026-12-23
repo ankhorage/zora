@@ -32,7 +32,7 @@ export const levelMeterMeta = {
     state: { type: 'object', category: 'Data', label: 'State', authoring: instanceAuthoring },
     scale: { type: 'object', category: 'Data', label: 'Scale', authoring: instanceAuthoring },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: [...ZORA_COLORS],
@@ -40,7 +40,7 @@ export const levelMeterMeta = {
       authoring: instanceAuthoring,
     },
     peakColor: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Peak color',
       enum: [...ZORA_COLORS],

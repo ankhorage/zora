@@ -22,7 +22,7 @@ export const iconMeta = {
       authoring: { authority: 'instance' },
     },
     color: {
-      type: 'string',
+      type: 'color',
       category: 'Appearance',
       label: 'Color',
       authoring: { authority: 'instance' },

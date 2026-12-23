@@ -1,7 +1,9 @@
 import React from 'react';
 import { View as ReactNativeView, StyleSheet } from 'react-native';
 
-import { type ProgressRingProps, resolveProgressRole } from '../../../../types/progress';
+import { resolveSurfaceColor } from '@ankhorage/surface/theme';
+
+import type { ProgressRingProps } from '../../../../types/progress';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -28,8 +30,8 @@ function ProgressRingInner({
   const { theme } = useZoraTheme();
   const fraction = resolveProgressFraction({ max, value });
   const geometry = resolveProgressRingGeometry({ fraction, size, thickness });
-  const progressRole = resolveProgressRole(theme, color);
-  const trackRole = resolveProgressRole(theme, trackColor);
+  const progressRole = resolveSurfaceColor(theme, color);
+  const trackRole = resolveSurfaceColor(theme, trackColor);
   const accessibilityMaximum = Number.isFinite(max) && max > 0 ? max : 1;
   const accessibilityValue = fraction * accessibilityMaximum;
   const valueText = accessibilityValueText ?? `${Math.round(fraction * 100)}%`;

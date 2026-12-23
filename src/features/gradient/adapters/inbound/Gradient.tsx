@@ -1,8 +1,10 @@
 import React from 'react';
 
-import type { GradientProps } from '../../../../types/gradient';
+import type { GradientColors, GradientProps } from '../../../../types/gradient';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
+import { resolvePaint } from '../../../theme/utils/resolvePaint';
 
 import { useGradientRenderer } from './GradientRendererContext';
 
@@ -23,6 +25,13 @@ function GradientInner({
   testID,
 }: GradientProps) {
   const gradientRenderer = useGradientRenderer();
+  const { theme } = useZoraTheme();
+  const [first, second, ...rest] = colors;
+  const paints: GradientColors = [
+    resolvePaint(theme, first),
+    resolvePaint(theme, second),
+    ...rest.map((color) => resolvePaint(theme, color)),
+  ];
 
   return (
     <View
@@ -36,7 +45,7 @@ function GradientInner({
       {React.createElement(
         gradientRenderer,
         {
-          colors,
+          colors: paints,
           end,
           locations,
           start,

@@ -59,6 +59,12 @@ export const carouselMeta = {
       type: 'boolean',
     },
     showProgress: { category: 'Controls', default: true, label: 'Show progress', type: 'boolean' },
+    activeIndicatorColor: { category: 'Style', label: 'Active indicator color', type: 'color' },
+    inactiveIndicatorColor: { category: 'Style', label: 'Inactive indicator color', type: 'color' },
+    controlColor: { category: 'Style', label: 'Control color', type: 'color' },
+    controlBackgroundColor: { category: 'Style', label: 'Control background color', type: 'color' },
+    progressIndicatorColor: { category: 'Style', label: 'Progress color', type: 'color' },
+    progressTrackColor: { category: 'Style', label: 'Progress track color', type: 'color' },
     previousLabel: {
       category: 'Accessibility',
       default: 'Previous slide',

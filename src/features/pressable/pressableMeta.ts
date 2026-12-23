@@ -1,5 +1,6 @@
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+import { PAINT_PROPS } from '../layout/constants';
 
 export const pressableMeta = {
   name: 'Pressable',
@@ -23,6 +24,7 @@ export const pressableMeta = {
     },
   },
   props: {
+    ...PAINT_PROPS,
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
     feedback: {
       type: 'enum',

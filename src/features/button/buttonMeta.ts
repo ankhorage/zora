@@ -41,7 +41,7 @@ export const buttonMeta = {
       default: 'horizontal',
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: [...ZORA_COLORS],

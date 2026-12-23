@@ -3,10 +3,10 @@ import type { ImageSourcePropType } from 'react-native';
 
 import type { AvatarShape, AvatarSize } from './avatar';
 import type { ZoraBaseProps } from './base';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export interface ChatListAvatar {
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   initials?: string;
   label?: string;
   name?: string;
@@ -37,7 +37,7 @@ export type ChatMessageBubbleStatus = 'delivered' | 'failed' | 'read' | 'sending
 type ChatMessageBubbleStatusContent = ChatMessageBubbleStatus | Exclude<React.ReactNode, string>;
 
 export interface ChatMessageBubbleAvatar {
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   initials?: string;
   label?: string;
   name?: string;

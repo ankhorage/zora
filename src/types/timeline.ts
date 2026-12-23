@@ -5,7 +5,7 @@ import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ImageProps } from './image';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 /** Portable Timeline item shape accepted by an AppManifest component node. */
 export interface TimelineManifestItem {
@@ -16,7 +16,7 @@ export interface TimelineManifestItem {
   readonly marker?: MediaAssetReference;
   readonly markerAlt?: string;
   readonly meta?: string;
-  readonly status?: ZoraColor;
+  readonly status?: ZoraColorValue;
 }
 
 /** Portable Timeline props accepted by an AppManifest component node. */
@@ -33,7 +33,7 @@ export interface TimelineItem {
   marker?: ImageProps['source'];
   markerAlt?: string;
   meta?: React.ReactNode;
-  status?: ZoraColor;
+  status?: ZoraColorValue;
   testID?: string;
 }
 

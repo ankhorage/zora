@@ -2,7 +2,7 @@ import { ZORA_COLORS, ZORA_EMPHASES } from '../../theme/colorModel';
 
 /*** Defines the common presentation fields used by Typography theme recipes. */
 export const typographyThemeRecipeFields = {
-  color: { type: 'choice', label: 'Color', options: ZORA_COLORS },
+  color: { type: 'color', label: 'Color', options: ZORA_COLORS },
   emphasis: {
     type: 'choice',
     label: 'Emphasis',

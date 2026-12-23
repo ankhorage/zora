@@ -6,10 +6,10 @@ import type { ButtonIconSpec } from '@ankhorage/surface';
 import type { AvatarShape, AvatarSize } from './avatar';
 import type { ZoraBaseProps } from './base';
 import type { ZoraCardTone } from './card';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export interface PostAuthorAvatar {
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   initials?: string;
   label?: string;
   name?: string;

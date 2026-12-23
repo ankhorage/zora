@@ -20,6 +20,13 @@ export const LAYOUT_PROPS = {
   accessibilityLabel: { category: 'Accessibility', type: 'string' },
 } as const satisfies ZoraComponentMeta['props'];
 
+/** Box paint that Surface resolves from a theme token, color string, or swatch reference. */
+export const PAINT_PROPS = {
+  bg: { category: 'Style', type: 'color' },
+  borderColor: { category: 'Style', type: 'color' },
+  borderWidth: { category: 'Style', type: 'number' },
+} as const satisfies ZoraComponentMeta['props'];
+
 /**
  * Supported breakpoints for the responsive props below are the Surface breakpoints, all min-width:
  * `base` 0, `sm` 480, `md` 768, `lg` 1024, `xl` 1280. A value applies from its breakpoint upwards.

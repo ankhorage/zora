@@ -2,11 +2,11 @@ import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraButtonLabel, ZoraButtonVariant } from './button';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export interface EmptyStateAction {
   label: ZoraButtonLabel;
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   variant?: ZoraButtonVariant;
   onPress: () => void;
 }

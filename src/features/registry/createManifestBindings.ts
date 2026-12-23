@@ -19,7 +19,10 @@ export function createManifestBindings(
             acceptsTransforms: true,
             value: {
               type:
-                schema.type === 'boolean' || schema.type === 'number' || schema.type === 'array'
+                schema.type === 'boolean' ||
+                schema.type === 'number' ||
+                schema.type === 'array' ||
+                schema.type === 'color'
                   ? schema.type
                   : schema.type === 'media' || schema.type === 'imageAsset'
                     ? 'imageAsset'

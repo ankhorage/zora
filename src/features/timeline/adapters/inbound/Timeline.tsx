@@ -1,8 +1,7 @@
 import React from 'react';
 
-import type { RoleSemantics, SurfaceTheme } from '@ankhorage/surface';
+import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 
-import type { ZoraColor } from '../../../../types/theme';
 import type { TimelineItem, TimelineProps } from '../../../../types/timeline';
 import { Icon } from '../../../icon/public';
 import { resolveIconSize } from '../../../icon/utils/resolveIconSize';
@@ -12,32 +11,6 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Heading } from '../../../typography/public';
 import { Text } from '../../../typography/public';
-
-function resolveRoleSemantics(theme: SurfaceTheme, color: ZoraColor): RoleSemantics {
-  switch (color) {
-    case 'secondary':
-      return theme.semantics.secondary;
-    case 'tertiary':
-      return theme.semantics.accent;
-    case 'quaternary':
-      return theme.semantics.highlight;
-    case 'error':
-      return theme.semantics.error;
-    case 'info':
-      return theme.semantics.info;
-    case 'primary':
-      return theme.semantics.action.primary;
-    case 'danger':
-      return theme.semantics.action.danger;
-    case 'success':
-      return theme.semantics.success;
-    case 'warning':
-      return theme.semantics.warning;
-    case 'neutral':
-    default:
-      return theme.semantics.action.neutral;
-  }
-}
 
 /***
  * Resolves one deterministic internal React key per item. Ids that occur once keep their identity;
@@ -81,7 +54,7 @@ function TimelineInner({
 
   const renderItem = (item: TimelineItem, index: number) => {
     const status = item.status ?? 'neutral';
-    const role = resolveRoleSemantics(theme, status);
+    const role = resolveSurfaceColor(theme, status);
     const showConnector = index < items.length - 1;
     const hasMarker = item.marker !== undefined && item.marker !== null;
     const iconSize = Math.max(12, resolveIconSize('s'));

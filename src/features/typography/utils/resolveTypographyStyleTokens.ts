@@ -1,6 +1,7 @@
-import type { FontWeight, RoleSemantics, SurfaceTheme } from '@ankhorage/surface';
+import type { FontWeight, SurfaceTheme } from '@ankhorage/surface';
+import { resolveSurfaceColor, resolveTextColor } from '@ankhorage/surface/theme';
 
-import type { ZoraColor, ZoraEmphasis } from '../../../types/theme';
+import type { ZoraColorValue, ZoraEmphasis } from '../../../types/theme';
 
 /*** Resolves the Surface-derived style tokens shared by Heading and Text. */
 export function resolveTypographyStyleTokens({
@@ -10,15 +11,10 @@ export function resolveTypographyStyleTokens({
   weight,
   italic,
 }: ResolveTypographyStyleTokensInput): ResolveTypographyStyleTokensOutput {
-  const role = color ? resolveRoleSemantics(theme, color) : undefined;
   const fontWeight = resolveWeight(theme, weight);
 
   return {
-    color: role
-      ? emphasis === 'inverse'
-        ? role.onSolidText
-        : role.base
-      : resolveEmphasisColor(theme, emphasis),
+    color: resolveTypographyColor(theme, emphasis, color),
     fontFamily: resolveFontFamily(theme, fontWeight, italic),
     fontWeight,
   };
@@ -38,48 +34,19 @@ interface ResolveTypographyStyleTokensOutput {
   readonly fontWeight: FontWeight;
 }
 
-type TypographyColor = ZoraColor;
+type TypographyColor = ZoraColorValue;
 type TypographyEmphasis = ZoraEmphasis;
 type TypographyWeight = 'bold' | 'medium' | 'regular' | 'semiBold';
 
-function resolveRoleSemantics(theme: SurfaceTheme, color: TypographyColor): RoleSemantics {
-  switch (color) {
-    case 'secondary':
-      return theme.semantics.secondary;
-    case 'tertiary':
-      return theme.semantics.accent;
-    case 'quaternary':
-      return theme.semantics.highlight;
-    case 'neutral':
-      return theme.semantics.action.neutral;
-    case 'error':
-      return theme.semantics.error;
-    case 'info':
-      return theme.semantics.info;
-    case 'danger':
-      return theme.semantics.action.danger;
-    case 'success':
-      return theme.semantics.success;
-    case 'warning':
-      return theme.semantics.warning;
-    case 'primary':
-    default:
-      return theme.semantics.action.primary;
-  }
-}
-
-function resolveEmphasisColor(theme: SurfaceTheme, emphasis: TypographyEmphasis): string {
-  switch (emphasis) {
-    case 'muted':
-      return theme.semantics.content.muted;
-    case 'subtle':
-      return theme.semantics.content.subtle;
-    case 'inverse':
-      return theme.semantics.content.inverse;
-    case 'default':
-    default:
-      return theme.semantics.content.default;
-  }
+/*** Paints ZORA role text with the role's base color; everything else is Surface's text paint. */
+function resolveTypographyColor(
+  theme: SurfaceTheme,
+  emphasis: TypographyEmphasis,
+  color: TypographyColor | undefined,
+): string {
+  if (typeof color !== 'string') return resolveTextColor(theme, emphasis, color);
+  const role = resolveSurfaceColor(theme, color);
+  return emphasis === 'inverse' ? role.onSolidText : role.base;
 }
 
 function resolveWeight(theme: SurfaceTheme, weight: TypographyWeight): FontWeight {

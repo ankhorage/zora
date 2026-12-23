@@ -1,5 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { LAYOUT_PROPS } from '../layout/constants';
+import { LAYOUT_PROPS, PAINT_PROPS } from '../layout/constants';
 
 export const tabsMeta = {
   name: 'Tabs',
@@ -37,6 +37,7 @@ export const tabsMeta = {
   },
   props: {
     ...LAYOUT_PROPS,
+    ...PAINT_PROPS,
     overflow: { type: 'enum', category: 'Layout', enum: ['visible', 'hidden'] },
     value: { category: 'State', label: 'Value', type: 'string' },
     defaultValue: { category: 'State', label: 'Default value', type: 'string' },

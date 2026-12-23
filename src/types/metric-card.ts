@@ -4,7 +4,7 @@ import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraCardTone } from './card';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export interface MetricCardProps extends ZoraBaseProps {
   label: React.ReactNode;
@@ -12,7 +12,7 @@ export interface MetricCardProps extends ZoraBaseProps {
   actions?: React.ReactNode;
   compact?: boolean;
   delta?: React.ReactNode;
-  deltaColor?: ZoraColor;
+  deltaColor?: ZoraColorValue;
   description?: React.ReactNode;
   icon?: ButtonIconSpec;
   tone?: ZoraCardTone;

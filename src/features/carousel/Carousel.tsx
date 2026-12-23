@@ -3,6 +3,7 @@ import { Animated, Easing, Image, Pressable, StyleSheet, Text, View } from 'reac
 
 import type { CarouselProps, CarouselSlide, CarouselTransition } from '../../types/carousel';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
+import { resolvePaint } from '../theme/utils/resolvePaint';
 
 import { CarouselSwipe } from './CarouselSwipe';
 import { useCarouselPlayback } from './useCarouselPlayback';
@@ -152,8 +153,9 @@ export function Carousel({
 
   const canPrevious = enabledLoop || activeIndex > 0;
   const canNext = enabledLoop || activeIndex < slides.length - 1;
-  const markerColor = activeIndicatorColor ?? theme.colors.primary;
-  const idleMarkerColor = inactiveIndicatorColor ?? theme.semantics.neutral.divider;
+  const markerColor = resolvePaint(theme, activeIndicatorColor) ?? theme.colors.primary;
+  const idleMarkerColor =
+    resolvePaint(theme, inactiveIndicatorColor) ?? theme.semantics.neutral.divider;
   return (
     <View
       style={[{ position: 'relative', overflow: 'hidden', width: '100%', height: '100%' }, style]}
@@ -197,8 +199,10 @@ export function Carousel({
         activeIndex={activeIndex}
         canNext={canNext}
         canPrevious={canPrevious}
-        controlBackgroundColor={controlBackgroundColor ?? theme.semantics.surface.raised}
-        controlColor={controlColor ?? theme.semantics.content.default}
+        controlBackgroundColor={
+          resolvePaint(theme, controlBackgroundColor) ?? theme.semantics.surface.raised
+        }
+        controlColor={resolvePaint(theme, controlColor) ?? theme.semantics.content.default}
         controlledWithoutHandler={controlledWithoutHandler}
         controlsStyle={controlsStyle}
         navigate={navigate}
@@ -220,12 +224,12 @@ export function Carousel({
       />
       <CarouselProgress
         height={progressHeight}
-        indicatorColor={progressIndicatorColor ?? theme.colors.primary}
+        indicatorColor={resolvePaint(theme, progressIndicatorColor) ?? theme.colors.primary}
         indicatorStyle={progressIndicatorStyle}
         progress={progress}
         show={showProgress && slides.length > 1}
         testID={testID}
-        trackColor={progressTrackColor ?? theme.semantics.neutral.divider}
+        trackColor={resolvePaint(theme, progressTrackColor) ?? theme.semantics.neutral.divider}
         trackStyle={progressTrackStyle}
       />
     </View>

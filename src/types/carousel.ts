@@ -7,6 +7,7 @@ import type {
   ViewStyle,
 } from 'react-native';
 
+import type { UiComponentColorValue } from '@ankhorage/contracts';
 import type { InteractionPolicyProps } from '@ankhorage/surface';
 
 export type CarouselTransition = 'fade' | 'none' | 'slide';
@@ -21,19 +22,19 @@ export interface CarouselSlide {
 
 /** Configurable cross-platform carousel; the consumer owns slide content. */
 export interface CarouselProps extends InteractionPolicyProps {
-  activeIndicatorColor?: string;
+  activeIndicatorColor?: UiComponentColorValue;
   animateOnMount?: boolean;
   autoPlay?: boolean;
   /** Keyed slide nodes for the serializable manifest boundary. */
   children?: ReactNode;
-  controlBackgroundColor?: string;
-  controlColor?: string;
+  controlBackgroundColor?: UiComponentColorValue;
+  controlColor?: UiComponentColorValue;
   controlsStyle?: StyleProp<ViewStyle>;
   defaultIndex?: number;
   enterDurationMs?: number;
   exitDurationMs?: number;
   imageStyle?: StyleProp<ImageStyle>;
-  inactiveIndicatorColor?: string;
+  inactiveIndicatorColor?: UiComponentColorValue;
   /** Controlled index. If omitted, Carousel manages its own position. */
   index?: number;
   indicatorsStyle?: StyleProp<ViewStyle>;
@@ -44,9 +45,9 @@ export interface CarouselProps extends InteractionPolicyProps {
   paused?: boolean;
   previousLabel?: string;
   progressHeight?: number;
-  progressIndicatorColor?: string;
+  progressIndicatorColor?: UiComponentColorValue;
   progressIndicatorStyle?: StyleProp<ViewStyle>;
-  progressTrackColor?: string;
+  progressTrackColor?: UiComponentColorValue;
   progressTrackStyle?: StyleProp<ViewStyle>;
   /** Overrides the host OS preference when explicitly supplied. */
   reducedMotion?: boolean;

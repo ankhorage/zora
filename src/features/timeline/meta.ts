@@ -25,7 +25,7 @@ export const timelineMeta = {
         {
           key: 'status',
           schema: {
-            type: 'enum',
+            type: 'color',
             category: 'State',
             label: 'Status',
             enum: ZORA_COLORS,

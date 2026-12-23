@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../../types/authoring';
+import { ZORA_COLORS } from '../../theme/colorModel';
 
 export const checkboxMeta = {
   name: 'Checkbox',
@@ -18,6 +19,12 @@ export const checkboxMeta = {
     label: { category: 'Content', label: 'Label', type: 'string' },
     checked: { category: 'State', default: false, label: 'Checked', type: 'boolean' },
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
+    color: {
+      type: 'color',
+      category: 'Style',
+      label: 'Color',
+      enum: [...ZORA_COLORS],
+    },
   },
 } as const satisfies ZoraComponentMeta;
 
@@ -34,5 +41,11 @@ export const checkboxGroupMeta = {
     value: { category: 'State', label: 'Value', type: 'array' },
     options: { category: 'Content', label: 'Options', type: 'array' },
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
+    color: {
+      type: 'color',
+      category: 'Style',
+      label: 'Color',
+      enum: [...ZORA_COLORS],
+    },
   },
 } as const satisfies ZoraComponentMeta;

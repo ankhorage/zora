@@ -7,7 +7,7 @@ import type { ZoraBaseProps } from './base';
 import type { ZoraButtonVariant } from './button';
 import type { PopoverMenuActionIntent } from './popover-menu';
 import type { TextVariant } from './text';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export type DataTableColumnAlign = 'center' | 'end' | 'start';
 export type DataTableDensity = 'comfortable' | 'compact';
@@ -22,7 +22,7 @@ export type DataTableCellSpec<TRow extends object> =
       readonly actionId: string;
       readonly kind: 'action';
       readonly label: DataTableRowField<TRow>;
-      readonly color?: ZoraColor;
+      readonly color?: ZoraColorValue;
       readonly variant?: ZoraButtonVariant;
     }
   | {

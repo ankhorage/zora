@@ -34,7 +34,7 @@ export const avatarMeta = {
       enum: ['circle', 'rounded'],
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       enum: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
     },

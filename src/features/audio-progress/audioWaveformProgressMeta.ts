@@ -54,7 +54,7 @@ export const audioWaveformProgressMeta = {
       authoring: instanceAuthoring,
     },
     playedColor: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Played color',
       enum: [...ZORA_COLORS],
@@ -62,7 +62,7 @@ export const audioWaveformProgressMeta = {
       authoring: instanceAuthoring,
     },
     unplayedColor: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Unplayed color',
       enum: [...ZORA_COLORS],

@@ -151,6 +151,7 @@ export type {
   ZoraComponentSlotMeta,
   ZoraThemeRecipeBooleanFieldMeta,
   ZoraThemeRecipeChoiceFieldMeta,
+  ZoraThemeRecipeColorFieldMeta,
   ZoraThemeRecipeFieldMeta,
   ZoraThemeRecipeKind,
   ZoraThemeRecipeMeta,
@@ -182,6 +183,7 @@ export * from './features/tabletop/public';
 export * from './features/tabs/public';
 export type {
   ZoraColor,
+  ZoraColorValue,
   ZoraEmphasis,
   ZoraPaletteColor,
   ZoraStatusColor,

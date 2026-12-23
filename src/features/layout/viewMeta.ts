@@ -7,6 +7,7 @@ import type { ZoraComponentMeta } from '../../types/authoring';
 
 import {
   LAYOUT_PROPS,
+  PAINT_PROPS,
   RELATIVE_WIDTH_PROPS,
   RESPONSIVE_FLEX_GAP_PROPS,
   RESPONSIVE_FLEX_ITEM_PROPS,
@@ -60,9 +61,7 @@ export const viewMeta = {
       responsive: true,
     },
     wrap: { type: 'enum', category: 'Layout', enum: ['nowrap', 'wrap'], responsive: true },
-    bg: { category: 'Style', type: 'color' },
-    borderColor: { category: 'Style', type: 'color' },
-    borderWidth: { category: 'Style', type: 'number' },
+    ...PAINT_PROPS,
     backgroundLayers: {
       type: 'array',
       category: 'Style',

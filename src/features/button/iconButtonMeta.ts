@@ -30,7 +30,7 @@ export const iconButtonMeta = {
       type: 'boolean',
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       enum: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
     },

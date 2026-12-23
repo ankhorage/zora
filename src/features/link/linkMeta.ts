@@ -66,7 +66,7 @@ export const linkMeta = {
       authoring: COMPONENT_THEME_AUTHORING,
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: ZORA_COLORS,

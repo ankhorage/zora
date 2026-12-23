@@ -30,7 +30,7 @@ export const metricCardMeta = {
       type: 'string',
     },
     deltaColor: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       enum: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
     },

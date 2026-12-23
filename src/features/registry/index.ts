@@ -20,6 +20,7 @@ export type {
 export type {
   ZoraThemeRecipeBooleanFieldMeta,
   ZoraThemeRecipeChoiceFieldMeta,
+  ZoraThemeRecipeColorFieldMeta,
   ZoraThemeRecipeFieldMeta,
   ZoraThemeRecipeKind,
   ZoraThemeRecipeMeta,

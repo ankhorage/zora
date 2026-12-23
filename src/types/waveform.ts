@@ -1,7 +1,7 @@
 import type { WaveformData, WaveformRange, WaveformStyle } from '@ankhorage/visualizations';
 
 import type { ZoraBaseProps } from './base';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 /** Portable Waveform props accepted by an AppManifest node. */
 export interface WaveformManifestProps {
@@ -9,11 +9,11 @@ export interface WaveformManifestProps {
   readonly data: WaveformData;
   readonly accessibilityLabel?: string;
   readonly barGap?: number;
-  readonly color?: ZoraColor;
+  readonly color?: ZoraColorValue;
   readonly height?: number;
   readonly maximumColumns?: number;
   readonly progress?: number;
-  readonly progressColor?: ZoraColor;
+  readonly progressColor?: ZoraColorValue;
   readonly range?: WaveformRange;
   readonly variant?: WaveformStyle;
   readonly width?: number;

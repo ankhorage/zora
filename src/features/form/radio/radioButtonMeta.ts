@@ -15,6 +15,12 @@ export const radioButtonMeta = {
   allowedChildren: [],
   blueprint: { label: 'RadioButton', defaultProps: { checked: false, label: 'Option' } },
   props: {
+    color: {
+      type: 'color',
+      category: 'Style',
+      label: 'Color',
+      enum: [...ZORA_COLORS],
+    },
     label: { category: 'Content', label: 'Label', type: 'string' },
     checked: { category: 'State', default: false, label: 'Checked', type: 'boolean' },
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
@@ -152,7 +158,7 @@ export const radioGroupMeta = {
       authoring: { authority: 'instance' },
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: [...ZORA_COLORS],

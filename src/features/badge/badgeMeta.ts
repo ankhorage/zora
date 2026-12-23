@@ -11,7 +11,7 @@ export const badgeMeta = {
       type: 'string',
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       enum: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
     },

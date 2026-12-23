@@ -38,7 +38,7 @@ export const segmentedControlMeta = {
       default: 'text',
     },
     disabled: { category: 'State', type: 'boolean' },
-    color: { type: 'enum', category: 'Style', label: 'Color', enum: [...ZORA_COLORS] },
+    color: { type: 'color', category: 'Style', label: 'Color', enum: [...ZORA_COLORS] },
     size: { type: 'enum', category: 'Style', enum: ['s', 'm', 'l'] },
   },
 } as const satisfies ZoraComponentMeta;

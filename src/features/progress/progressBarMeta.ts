@@ -30,7 +30,7 @@ export const progressBarMeta = {
       type: 'number',
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: [...ZORA_COLORS],
@@ -125,7 +125,7 @@ export const progressRingMeta = {
       authoring: instanceAuthoring,
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Progress color',
       enum: [...ZORA_COLORS],
@@ -133,7 +133,7 @@ export const progressRingMeta = {
       authoring: instanceAuthoring,
     },
     trackColor: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Track color',
       enum: [...ZORA_COLORS],

@@ -13,7 +13,7 @@ export const linkThemeRecipeMeta = {
       default: 'body',
     },
     color: {
-      type: 'choice',
+      type: 'color',
       label: 'Color',
       options: ZORA_COLORS,
       default: 'primary',

@@ -1,7 +1,7 @@
 import type { LevelMeterScale, LevelMeterState } from '@ankhorage/visualizations';
 
 import type { ZoraBaseProps } from './base';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 /** Portable LevelMeter props accepted by an AppManifest node. */
 export interface LevelMeterManifestProps {
@@ -9,9 +9,9 @@ export interface LevelMeterManifestProps {
   /** Processed meter state, normally supplied through a data-source binding. */
   readonly state: LevelMeterState;
   readonly accessibilityLabel?: string;
-  readonly color?: ZoraColor;
+  readonly color?: ZoraColorValue;
   readonly height?: number;
-  readonly peakColor?: ZoraColor;
+  readonly peakColor?: ZoraColorValue;
   readonly width?: number;
 }
 

@@ -64,7 +64,7 @@ export const waveformMeta = {
       authoring: instanceAuthoring,
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: [...ZORA_COLORS],
@@ -72,7 +72,7 @@ export const waveformMeta = {
       authoring: instanceAuthoring,
     },
     progressColor: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Progress color',
       enum: [...ZORA_COLORS],

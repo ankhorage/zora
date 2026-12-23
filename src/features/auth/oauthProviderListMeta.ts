@@ -54,7 +54,7 @@ export const oauthProviderListMeta = {
       enum: ['solid', 'outline', 'ghost', 'soft'],
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: [...ZORA_COLORS],

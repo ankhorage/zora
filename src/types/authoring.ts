@@ -3,6 +3,7 @@ import type {
   ComponentRequirements,
   MediaAssetKind,
   UiComponentBindingMeta,
+  UiComponentColorValue,
   UiComponentPropType,
 } from '@ankhorage/contracts';
 
@@ -16,7 +17,7 @@ export type ZoraComponentPropValue =
   | null
   | number
   | readonly ZoraComponentPropValue[]
-  | string
+  | UiComponentColorValue
   | { readonly [key: string]: ZoraComponentPropValue };
 
 export type ZoraComponentPropAuthoring =

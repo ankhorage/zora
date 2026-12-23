@@ -51,7 +51,7 @@ export const spectrumAnalyzerMeta = {
       authoring: instanceAuthoring,
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: [...ZORA_COLORS],

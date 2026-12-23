@@ -52,7 +52,7 @@ export const oauthProviderButtonMeta = {
       default: 'outline',
     },
     color: {
-      type: 'enum',
+      type: 'color',
       category: 'Style',
       label: 'Color',
       enum: [...ZORA_COLORS],
