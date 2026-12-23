@@ -1,4 +1,5 @@
 export { ZORA_THEME_TOKEN_FAMILIES } from '../../constants/authoring';
+export { resolveZoraThemeRecipeTokenOptions } from '../theme/utils/resolveZoraThemeRecipeTokenOptions';
 export type {
   ZoraComponentBlueprint,
   ZoraComponentCategory,
