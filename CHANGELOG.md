@@ -1,5 +1,13 @@
 # Changelog
 
+## 33.10.3
+
+### Patch Changes
+
+- 36282da: Update dependencies: `@ankhorage/navigator`.
+- ba7d66d: Update dependencies: `@ankhorage/navigator`.
+- e7342e3: Update dependencies: `@ankhorage/structure`.
+
 ## 33.10.2
 
 ### Patch Changes
