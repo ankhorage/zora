@@ -3991,7 +3991,7 @@ Export paths: `src/index.ts`
 
 ## ProgressBar
 
-Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:54:14`
+Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:74:14`
 
 ProgressBar indicator for determinate and indeterminate loading states.
 
@@ -4002,6 +4002,8 @@ Export paths: `src/index.ts`
 | color | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
+| label | `string \| undefined` | no | — |  |
+| labelPlacement | `"inside" \| undefined` | no | — |  |
 | max | `number \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | size | `ZoraControlSize \| undefined` | no | — |  |

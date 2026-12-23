@@ -26465,7 +26465,7 @@
     "modulePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
     "sourceLocation": {
       "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-      "line": 54,
+      "line": 74,
       "column": 14
     },
     "exportPaths": [
@@ -26516,6 +26516,20 @@
         "name": "inverted",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "label",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "labelPlacement",
+        "kind": "property",
+        "type": "\"inside\" | undefined",
         "required": false,
         "description": null
       },
@@ -26597,7 +26611,7 @@
     "modulePath": "src/types/progress.ts",
     "sourceLocation": {
       "filePath": "src/types/progress.ts",
-      "line": 14,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [

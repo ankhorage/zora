@@ -6629,7 +6629,7 @@ Source: `src/types/product-card.ts:3:1`
 
 Kind: `value`
 Module: `src/features/progress/adapters/inbound/ProgressBar.tsx`
-Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:54:14`
+Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:74:14`
 
 ProgressBar indicator for determinate and indeterminate loading states.
 
@@ -6646,6 +6646,8 @@ Source: `src/types/progress.ts:7:1`
 | color | property | `"error" \| "primary" \| "secondary" \| "tertiary" \| "quaternary" \| "neutral" \| "success" \| "warning" \| "info" \| "danger" \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
+| label | property | `string \| undefined` | no |  |
+| labelPlacement | property | `"inside" \| undefined` | no |  |
 | max | property | `number \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | size | property | `ZoraControlSize \| undefined` | no |  |
@@ -6665,7 +6667,7 @@ Circular determinate progress with optional serializable center value and label 
 
 Kind: `type`
 Module: `src/types/progress.ts`
-Source: `src/types/progress.ts:14:1`
+Source: `src/types/progress.ts:16:1`
 
 ### Members
 

@@ -4707,11 +4707,11 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/authoring.ts</code></p>
     <p><strong>Exports:</strong> <code>appShellMeta</code></p>
-  </article><article class="item" data-search="src/features/layout/constants.ts src/types/authoring.ts LAYOUT_PROPS RELATIVE_WIDTH_PROPS RESPONSIVE_FLEX_GAP_PROPS SAFE_AREA_EDGES">
+  </article><article class="item" data-search="src/features/layout/constants.ts src/types/authoring.ts LAYOUT_PROPS RELATIVE_WIDTH_PROPS RESPONSIVE_FLEX_GAP_PROPS RESPONSIVE_FLEX_ITEM_PROPS SAFE_AREA_EDGES">
     <h3>src/features/layout/constants.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/authoring.ts</code></p>
-    <p><strong>Exports:</strong> <code>LAYOUT_PROPS</code>, <code>RELATIVE_WIDTH_PROPS</code>, <code>RESPONSIVE_FLEX_GAP_PROPS</code>, <code>SAFE_AREA_EDGES</code></p>
+    <p><strong>Exports:</strong> <code>LAYOUT_PROPS</code>, <code>RELATIVE_WIDTH_PROPS</code>, <code>RESPONSIVE_FLEX_GAP_PROPS</code>, <code>RESPONSIVE_FLEX_ITEM_PROPS</code>, <code>SAFE_AREA_EDGES</code></p>
   </article><article class="item" data-search="src/features/layout/dividerMeta.ts src/features/layout/constants.ts src/types/authoring.ts dividerMeta">
     <h3>src/features/layout/dividerMeta.ts</h3>
     <p class="muted">Referenced module</p>
@@ -5142,10 +5142,10 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>Pressable</code>, <code>PressableProps</code></p>
-  </article><article class="item" data-search="src/features/progress/adapters/inbound/ProgressBar.tsx src/features/layout/public.ts src/features/progress/utils/resolveProgressFraction.ts src/features/theme/adapters/inbound/withZoraThemeScope.tsx src/features/theme/composition/useZoraTheme.ts src/types/progress.ts ProgressBar">
+  </article><article class="item" data-search="src/features/progress/adapters/inbound/ProgressBar.tsx src/features/layout/public.ts src/features/progress/utils/resolveProgressFraction.ts src/features/theme/adapters/inbound/withZoraThemeScope.tsx src/features/theme/composition/useZoraTheme.ts src/features/typography/public.ts src/types/progress.ts ProgressBar">
     <h3>src/features/progress/adapters/inbound/ProgressBar.tsx</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/layout/public.ts</code>, <code>src/features/progress/utils/resolveProgressFraction.ts</code>, <code>src/features/theme/adapters/inbound/withZoraThemeScope.tsx</code>, <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/types/progress.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/layout/public.ts</code>, <code>src/features/progress/utils/resolveProgressFraction.ts</code>, <code>src/features/theme/adapters/inbound/withZoraThemeScope.tsx</code>, <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/features/typography/public.ts</code>, <code>src/types/progress.ts</code></p>
     <p><strong>Exports:</strong> <code>ProgressBar</code></p>
   </article><article class="item" data-search="src/features/progress/adapters/inbound/ProgressRing.tsx src/features/layout/public.ts src/features/progress/utils/resolveProgressFraction.ts src/features/progress/utils/resolveProgressRingGeometry.ts src/features/theme/adapters/inbound/withZoraThemeScope.tsx src/features/theme/composition/useZoraTheme.ts src/features/typography/public.ts src/types/progress.ts ProgressRing">
     <h3>src/features/progress/adapters/inbound/ProgressRing.tsx</h3>
@@ -10148,7 +10148,7 @@ Replace it with a released semantic ZORA element before publishing a production 
               <article class="item" id="symbol-progressbar" data-search="ProgressBar  value src/features/progress/adapters/inbound/ProgressBar.tsx ProgressBar indicator for determinate and indeterminate loading states.">
     <h4>ProgressBar</h4>
     
-    <p class="muted">value • <code>src/features/progress/adapters/inbound/ProgressBar.tsx:54:14</code></p>
+    <p class="muted">value • <code>src/features/progress/adapters/inbound/ProgressBar.tsx:74:14</code></p>
     <p>ProgressBar indicator for determinate and indeterminate loading states.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -31848,6 +31848,18 @@ Requires React 19.3 or newer on web.</p>
             <td>no</td>
             <td></td>
           </tr><tr>
+            <td><code>label</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>labelPlacement</code></td>
+            <td>property</td>
+            <td><code>&quot;inside&quot; | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>max</code></td>
             <td>property</td>
             <td><code>number | undefined</code></td>
@@ -31889,7 +31901,7 @@ Requires React 19.3 or newer on web.</p>
   </article><article class="item" id="symbol-progressringprops" data-search="ProgressRingProps  type src/types/progress.ts  ZoraThemeMode">
     <h4>ProgressRingProps</h4>
     
-    <p class="muted">type • <code>src/types/progress.ts:14:1</code></p>
+    <p class="muted">type • <code>src/types/progress.ts:16:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -57159,9 +57171,9 @@ tile is the pressable target. Provide `accessibilityLabel` when no label is rend
             </tr>
       </tbody>
     </table>
-  </article><article class="item" id="component-progressbar" data-search="ProgressBar src/features/progress/adapters/inbound/ProgressBar.tsx ProgressBar indicator for determinate and indeterminate loading states. color &quot;error&quot; | &quot;primary&quot; | &quot;secondary&quot; | &quot;tertiary&quot; | &quot;quaternary&quot; | &quot;neutral&quot; | &quot;success&quot; | &quot;warning&quot; | &quot;info&quot; | &quot;danger&quot; | undefined interactionPolicy InteractionPolicy | undefined inverted boolean | undefined max number | undefined mode ZoraThemeMode | undefined size ZoraControlSize | undefined testID string | undefined themeId string | undefined value number">
+  </article><article class="item" id="component-progressbar" data-search="ProgressBar src/features/progress/adapters/inbound/ProgressBar.tsx ProgressBar indicator for determinate and indeterminate loading states. color &quot;error&quot; | &quot;primary&quot; | &quot;secondary&quot; | &quot;tertiary&quot; | &quot;quaternary&quot; | &quot;neutral&quot; | &quot;success&quot; | &quot;warning&quot; | &quot;info&quot; | &quot;danger&quot; | undefined interactionPolicy InteractionPolicy | undefined inverted boolean | undefined label string | undefined labelPlacement &quot;inside&quot; | undefined max number | undefined mode ZoraThemeMode | undefined size ZoraControlSize | undefined testID string | undefined themeId string | undefined value number">
     <h3>ProgressBar</h3>
-    <p class="muted"><code>src/features/progress/adapters/inbound/ProgressBar.tsx:54:14</code></p>
+    <p class="muted"><code>src/features/progress/adapters/inbound/ProgressBar.tsx:74:14</code></p>
     <p>ProgressBar indicator for determinate and indeterminate loading states.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -57181,6 +57193,16 @@ tile is the pressable target. Provide `accessibilityLabel` when no label is rend
             </tr><tr>
               <td><code>inverted</code></td>
               <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>label</code></td>
+              <td><code>string | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>labelPlacement</code></td>
+              <td><code>&quot;inside&quot; | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
@@ -67150,6 +67172,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_types_progress_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx[&quot;src/features/progress/adapters/inbound/ProgressRing.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_progress_adapters_inbound_ProgressRing_tsx
@@ -71076,6 +71099,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_types_progress_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx[&quot;src/features/progress/adapters/inbound/ProgressRing.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_progress_adapters_inbound_ProgressRing_tsx
@@ -74877,6 +74901,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_types_progress_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --&gt; module_src_features_progress_utils_resolveProgressFraction_ts
@@ -77933,6 +77958,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --&gt; module_src_types_progress_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --&gt; module_src_features_progress_utils_resolveProgressFraction_ts
@@ -90572,14 +90598,14 @@ A passive interaction policy disables provider interaction and suppresses marker
   </section><section id="view-src-features-progress-adapters-inbound-progressbar-tsx" class="view" data-view="src/features/progress/adapters/inbound/ProgressBar.tsx" hidden>
     <section class="panel">
       <h2>src/features/progress/adapters/inbound/ProgressBar.tsx</h2>
-      <article class="item" data-search="resolveProgressHeight src/features/progress/adapters/inbound/ProgressBar.tsx ">
+      <article class="item" data-search="resolveProgressHeight src/features/progress/adapters/inbound/ProgressBar.tsx Resolve the compact bar height for the selected control size.">
     <h3>resolveProgressHeight</h3>
-    <p class="muted"><code>src/features/progress/adapters/inbound/ProgressBar.tsx:9:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="ProgressBarInner src/features/progress/adapters/inbound/ProgressBar.tsx ">
+    <p class="muted"><code>src/features/progress/adapters/inbound/ProgressBar.tsx:11:1</code></p>
+    <p>Resolve the compact bar height for the selected control size.</p>
+</article><article class="item" data-search="ProgressBarInner src/features/progress/adapters/inbound/ProgressBar.tsx Render a determinate progress indicator and its optional fill-owned label.">
     <h3>ProgressBarInner</h3>
-    <p class="muted"><code>src/features/progress/adapters/inbound/ProgressBar.tsx:21:1</code></p>
-    <p class="empty">No description available.</p>
+    <p class="muted"><code>src/features/progress/adapters/inbound/ProgressBar.tsx:24:1</code></p>
+    <p>Render a determinate progress indicator and its optional fill-owned label.</p>
 </article>
     </section>
   </section><section id="view-src-features-progress-adapters-inbound-progressring-tsx" class="view" data-view="src/features/progress/adapters/inbound/ProgressRing.tsx" hidden>
@@ -92945,7 +92971,7 @@ Requires React 19.3 or newer on web.</p>
       <h2>src/types/progress.ts</h2>
       <article class="item" data-search="resolveProgressRole src/types/progress.ts ">
     <h3>resolveProgressRole</h3>
-    <p class="muted"><code>src/types/progress.ts:27:1</code></p>
+    <p class="muted"><code>src/types/progress.ts:29:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

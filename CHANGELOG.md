@@ -1,5 +1,16 @@
 # Changelog
 
+## 34.1.0
+
+### Minor Changes
+
+- b674836: Expose responsive foundational Grid layout metadata for manifest consumers.
+- 75c2130: Add the supported inside label contract to ProgressBar authoring and rendering.
+
+### Patch Changes
+
+- 5cb2831: Expose responsive flex-basis, grow, and shrink View metadata.
+
 ## 34.0.0
 
 ### Major Changes

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v34.0.0",
+      "value": "v34.1.0",
       "color": "cb3837"
     },
     {
@@ -5215,6 +5215,7 @@
         "LAYOUT_PROPS",
         "RELATIVE_WIDTH_PROPS",
         "RESPONSIVE_FLEX_GAP_PROPS",
+        "RESPONSIVE_FLEX_ITEM_PROPS",
         "SAFE_AREA_EDGES"
       ]
     },
@@ -6227,6 +6228,7 @@
         "src/features/progress/utils/resolveProgressFraction.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
+        "src/features/typography/public.ts",
         "src/types/progress.ts"
       ],
       "exports": [
@@ -38560,7 +38562,7 @@
       "modulePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 54,
+        "line": 74,
         "column": 14
       },
       "exportPaths": [
@@ -38611,6 +38613,20 @@
           "name": "inverted",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "labelPlacement",
+          "kind": "property",
+          "type": "\"inside\" | undefined",
           "required": false,
           "description": null
         },
@@ -38692,7 +38708,7 @@
       "modulePath": "src/types/progress.ts",
       "sourceLocation": {
         "filePath": "src/types/progress.ts",
-        "line": 14,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -75968,7 +75984,7 @@
       "modulePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 54,
+        "line": 74,
         "column": 14
       },
       "exportPaths": [
@@ -75990,6 +76006,18 @@
         {
           "name": "inverted",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "labelPlacement",
+          "type": "\"inside\" | undefined",
           "required": false,
           "description": null
         },
@@ -94818,23 +94846,23 @@
     },
     {
       "name": "resolveProgressHeight",
-      "description": null,
+      "description": "Resolve the compact bar height for the selected control size.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 9,
+        "line": 11,
         "column": 1
       }
     },
     {
       "name": "ProgressBarInner",
-      "description": null,
+      "description": "Render a determinate progress indicator and its optional fill-owned label.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 21,
+        "line": 24,
         "column": 1
       }
     },
@@ -98937,7 +98965,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/types/progress.ts",
-        "line": 27,
+        "line": 29,
         "column": 1
       }
     }
@@ -110490,6 +110518,11 @@
       {
         "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
         "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
+      },
+      {
+        "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
+        "toPath": "src/features/typography/public.ts",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
       },
       {
