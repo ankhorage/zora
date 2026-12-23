@@ -54,8 +54,8 @@ describe('PostCard', () => {
   });
 
   test('describes canonical media and avatar authoring', () => {
-    const [, , avatar] = postCardMeta.props.author.itemSchema;
-    const [source] = avatar.schema.itemSchema;
+    const [, , avatar] = postCardMeta.props.author.fields;
+    const [source] = avatar.schema.fields;
 
     expect(postCardMeta.slots.media.allowedChildren).toEqual(['Image', 'Video']);
     expect(postCardMeta.props.author.type).toBe('object');

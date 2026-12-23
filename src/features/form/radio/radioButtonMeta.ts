@@ -1,6 +1,5 @@
-import { BOX_COLOR_PROPS, ROLE_COLOR_PROP } from '../../../constants/authoring';
+import { BOX_PAINT_PROPS, ROLE_COLOR_PROP, ROLE_COLOR_VALUE } from '../../../constants/authoring';
 import type { ZoraComponentMeta } from '../../../types/authoring';
-import { ZORA_COLORS } from '../../theme/colorModel';
 import { createOptionItemSchema } from '../utils/createOptionItemSchema';
 
 const themeAuthoring = {
@@ -17,7 +16,7 @@ export const radioButtonMeta = {
   blueprint: { label: 'RadioButton', defaultProps: { checked: false, label: 'Option' } },
   props: {
     color: ROLE_COLOR_PROP,
-    ...BOX_COLOR_PROPS,
+    ...BOX_PAINT_PROPS,
     label: { category: 'Content', label: 'Label', type: 'string' },
     checked: { category: 'State', default: false, label: 'Checked', type: 'boolean' },
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
@@ -155,10 +154,9 @@ export const radioGroupMeta = {
       authoring: { authority: 'instance' },
     },
     color: {
-      type: 'color',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Color',
-      enum: [...ZORA_COLORS],
       authoring: themeAuthoring,
     },
     size: {

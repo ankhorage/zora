@@ -1,5 +1,5 @@
+import { ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 const instanceAuthoring = { authority: 'instance' } as const;
 
@@ -54,18 +54,16 @@ export const audioWaveformProgressMeta = {
       authoring: instanceAuthoring,
     },
     playedColor: {
-      type: 'color',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Played color',
-      enum: [...ZORA_COLORS],
       default: 'primary',
       authoring: instanceAuthoring,
     },
     unplayedColor: {
-      type: 'color',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Unplayed color',
-      enum: [...ZORA_COLORS],
       default: 'neutral',
       authoring: instanceAuthoring,
     },

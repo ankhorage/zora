@@ -1,6 +1,6 @@
-import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
+import { BOX_PAINT_PROPS, CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { LAYOUT_PROPS, PAINT_PROPS } from '../layout/constants';
+import { LAYOUT_PROPS } from '../layout/constants';
 
 export const tabPanelMeta = {
   name: 'TabPanel',
@@ -10,7 +10,7 @@ export const tabPanelMeta = {
   description: 'Content panel associated with one Tab value.',
   props: {
     ...LAYOUT_PROPS,
-    ...PAINT_PROPS,
+    ...BOX_PAINT_PROPS,
     value: { category: 'State', label: 'Value', type: 'string' },
   },
 } as const satisfies ZoraComponentMeta;

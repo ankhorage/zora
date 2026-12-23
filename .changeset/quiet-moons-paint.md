@@ -15,7 +15,18 @@ Adopt the `@ankhorage/surface` 15 color model.
 - `color` on `Avatar`, `Badge`, `Chip`, `IconButton` and `MetricCard.deltaColor` lists every
   `ZoraColor` role. `Rating.color` lists the same roles in canonical order.
 - `bg` and `borderColor` are declared for `Button`, `CallToActionButton`, `PaletteIconButton`,
-  `Checkbox`, `Switch`, and `RadioButton`, and `borderColor` for `Divider`.
+  `Checkbox`, `Switch`, and `RadioButton`, and `borderColor` for `Divider`. The already supported
+  `borderWidth` is declared next to them.
+- Component metadata follows the `@ankhorage/contracts` 30.2 prop contract. Every color declares its
+  `colorDomain`, also on derived bindings: roles with swatch references, paint values with swatch
+  references, or an opaque hex for `ColorPicker.primaryColor`, which is now `type: 'color'`.
+- `Gradient.colors` and gradient background layers declare `elementSchema`. Structured values declare
+  `fields`: `PostCard.author` (replacing its `itemSchema`), `ChatListItem.avatar`,
+  `ChatMessageBubble.author`, and the `Hero` and `EmptyState` actions.
+- `DataTable` cells are a discriminated `cell` definition. Row field names are
+  `format: 'dataField'` strings, not color values.
+- `ZoraComponentPropSchema` extends the Contracts `UiComponentPropSchema` and its fields are
+  `readonly`.
 
 Migration: code that reads a color prop as a role string must also handle a swatch reference, and
 authoring tools must render `color` props and recipe fields that list role choices.

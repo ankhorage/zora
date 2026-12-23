@@ -1,4 +1,4 @@
-import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
+import { CONTAINER_ALLOWED_CHILDREN, PAINT_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const carouselMeta = {
@@ -59,12 +59,24 @@ export const carouselMeta = {
       type: 'boolean',
     },
     showProgress: { category: 'Controls', default: true, label: 'Show progress', type: 'boolean' },
-    activeIndicatorColor: { category: 'Style', label: 'Active indicator color', type: 'color' },
-    inactiveIndicatorColor: { category: 'Style', label: 'Inactive indicator color', type: 'color' },
-    controlColor: { category: 'Style', label: 'Control color', type: 'color' },
-    controlBackgroundColor: { category: 'Style', label: 'Control background color', type: 'color' },
-    progressIndicatorColor: { category: 'Style', label: 'Progress color', type: 'color' },
-    progressTrackColor: { category: 'Style', label: 'Progress track color', type: 'color' },
+    activeIndicatorColor: {
+      category: 'Style',
+      label: 'Active indicator color',
+      ...PAINT_COLOR_VALUE,
+    },
+    inactiveIndicatorColor: {
+      category: 'Style',
+      label: 'Inactive indicator color',
+      ...PAINT_COLOR_VALUE,
+    },
+    controlColor: { category: 'Style', label: 'Control color', ...PAINT_COLOR_VALUE },
+    controlBackgroundColor: {
+      category: 'Style',
+      label: 'Control background color',
+      ...PAINT_COLOR_VALUE,
+    },
+    progressIndicatorColor: { category: 'Style', label: 'Progress color', ...PAINT_COLOR_VALUE },
+    progressTrackColor: { category: 'Style', label: 'Progress track color', ...PAINT_COLOR_VALUE },
     previousLabel: {
       category: 'Accessibility',
       default: 'Previous slide',

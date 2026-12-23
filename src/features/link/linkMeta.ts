@@ -1,6 +1,5 @@
-import { COMPONENT_THEME_AUTHORING } from '../../constants/authoring';
+import { COMPONENT_THEME_AUTHORING, ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 export const linkMeta = {
   name: 'Link',
@@ -66,10 +65,9 @@ export const linkMeta = {
       authoring: COMPONENT_THEME_AUTHORING,
     },
     color: {
-      type: 'color',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Color',
-      enum: ZORA_COLORS,
       authoring: COMPONENT_THEME_AUTHORING,
     },
     weight: {

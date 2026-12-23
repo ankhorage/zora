@@ -1,5 +1,5 @@
+import { ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 const instanceAuthoring = { authority: 'instance' } as const;
 
@@ -32,18 +32,16 @@ export const levelMeterMeta = {
     state: { type: 'object', category: 'Data', label: 'State', authoring: instanceAuthoring },
     scale: { type: 'object', category: 'Data', label: 'Scale', authoring: instanceAuthoring },
     color: {
-      type: 'color',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Color',
-      enum: [...ZORA_COLORS],
       default: 'primary',
       authoring: instanceAuthoring,
     },
     peakColor: {
-      type: 'color',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Peak color',
-      enum: [...ZORA_COLORS],
       default: 'warning',
       authoring: instanceAuthoring,
     },

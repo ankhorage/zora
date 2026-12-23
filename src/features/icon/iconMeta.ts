@@ -1,3 +1,4 @@
+import { PAINT_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const iconMeta = {
@@ -22,7 +23,7 @@ export const iconMeta = {
       authoring: { authority: 'instance' },
     },
     color: {
-      type: 'color',
+      ...PAINT_COLOR_VALUE,
       category: 'Appearance',
       label: 'Color',
       authoring: { authority: 'instance' },

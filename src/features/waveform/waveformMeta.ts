@@ -1,5 +1,5 @@
+import { ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 const instanceAuthoring = { authority: 'instance' } as const;
 
@@ -64,18 +64,16 @@ export const waveformMeta = {
       authoring: instanceAuthoring,
     },
     color: {
-      type: 'color',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Color',
-      enum: [...ZORA_COLORS],
       default: 'neutral',
       authoring: instanceAuthoring,
     },
     progressColor: {
-      type: 'color',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Progress color',
-      enum: [...ZORA_COLORS],
       default: 'primary',
       authoring: instanceAuthoring,
     },

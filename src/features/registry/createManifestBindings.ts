@@ -1,6 +1,6 @@
-import type { UiComponentBindingMeta } from '@ankhorage/contracts';
+import type { UiBindableValueMeta, UiComponentBindingMeta } from '@ankhorage/contracts';
 
-import type { ZoraComponentMeta } from '../../types/authoring';
+import type { ZoraComponentMeta, ZoraComponentPropSchema } from '../../types/authoring';
 
 /*** Derives scalar bindings and normalized events from explicit component authoring schemas. */
 export function createManifestBindings(
@@ -17,23 +17,7 @@ export function createManifestBindings(
             label: schema.label ?? key,
             acceptsFallback: true,
             acceptsTransforms: true,
-            value: {
-              type:
-                schema.type === 'boolean' ||
-                schema.type === 'number' ||
-                schema.type === 'array' ||
-                schema.type === 'color'
-                  ? schema.type
-                  : schema.type === 'media' || schema.type === 'imageAsset'
-                    ? 'imageAsset'
-                    : schema.type === 'spacing' || schema.type === 'radius'
-                      ? 'unknown'
-                      : schema.type === 'enum' &&
-                          schema.enum?.length &&
-                          schema.enum.every((value) => typeof value === 'number')
-                        ? 'number'
-                        : 'string',
-            },
+            value: createBindableValue(schema),
           },
         ]),
     ),
@@ -47,4 +31,24 @@ export function createManifestBindings(
       ]),
     ),
   };
+}
+
+/*** Maps one authoring schema to its bindable value, keeping the accepted color domain. */
+function createBindableValue(schema: ZoraComponentPropSchema): UiBindableValueMeta {
+  const { type, colorDomain, elementSchema } = schema;
+  if (type === 'color') return { type, colorDomain };
+  if (type === 'array') {
+    return elementSchema?.type === 'color'
+      ? { type, itemType: 'color', colorDomain: elementSchema.colorDomain }
+      : { type };
+  }
+  if (type === 'boolean' || type === 'number') return { type };
+  if (type === 'object' && schema.fields) return { type };
+  if (type === 'media' || type === 'imageAsset') return { type: 'imageAsset' };
+  if (type === 'spacing' || type === 'radius') return { type: 'unknown' };
+  const isNumericEnum =
+    type === 'enum' &&
+    Boolean(schema.enum?.length) &&
+    schema.enum?.every((value) => typeof value === 'number');
+  return { type: isNumericEnum ? 'number' : 'string' };
 }

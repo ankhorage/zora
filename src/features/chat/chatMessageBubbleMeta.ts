@@ -1,5 +1,6 @@
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+import { AVATAR_PROP_FIELDS } from '../avatar/constants/fields';
 
 export const chatMessageBubbleMeta = {
   name: 'ChatMessageBubble',
@@ -24,6 +25,15 @@ export const chatMessageBubbleMeta = {
       label: 'Direction',
       enum: ['incoming', 'outgoing', 'system'],
       default: 'incoming',
+    },
+    author: {
+      category: 'Content',
+      label: 'Author',
+      type: 'object',
+      fields: [
+        { key: 'name', schema: { label: 'Name', type: 'string' } },
+        { key: 'avatar', schema: { label: 'Avatar', type: 'object', fields: AVATAR_PROP_FIELDS } },
+      ],
     },
     text: {
       category: 'Content',

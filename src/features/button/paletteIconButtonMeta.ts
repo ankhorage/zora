@@ -28,6 +28,7 @@ export const paletteIconButtonMeta = {
     color,
     bg: buttonMeta.props.bg,
     borderColor: buttonMeta.props.borderColor,
+    borderWidth: buttonMeta.props.borderWidth,
     variant: { ...variant, default: 'soft' },
     size,
   },

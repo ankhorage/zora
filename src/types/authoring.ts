@@ -1,24 +1,18 @@
 import type {
   ComponentEventDtoKind,
   ComponentRequirements,
-  MediaAssetKind,
   UiComponentBindingMeta,
-  UiComponentColorValue,
+  UiComponentPropArrayItemSchema,
+  UiComponentPropSchema,
   UiComponentPropType,
+  UiComponentPropValue,
 } from '@ankhorage/contracts';
 
 export type ZoraComponentCategory = 'component' | 'foundation' | 'layout' | 'pattern';
 
-/** ZORA authoring additionally describes serializable object-shaped values. */
-export type ZoraComponentPropType = 'object' | UiComponentPropType;
+export type ZoraComponentPropType = UiComponentPropType;
 
-export type ZoraComponentPropValue =
-  | boolean
-  | null
-  | number
-  | readonly ZoraComponentPropValue[]
-  | UiComponentColorValue
-  | { readonly [key: string]: ZoraComponentPropValue };
+export type ZoraComponentPropValue = UiComponentPropValue;
 
 export type ZoraComponentPropAuthoring =
   | { readonly authority: 'instance' }
@@ -28,25 +22,19 @@ export type ZoraComponentPropAuthoring =
       readonly allowInstanceOverride?: boolean;
     };
 
-export interface ZoraComponentPropArrayItemSchema {
-  key: string;
-  schema: ZoraComponentPropSchema;
+export interface ZoraComponentPropArrayItemSchema extends UiComponentPropArrayItemSchema {
+  readonly schema: ZoraComponentPropSchema;
 }
 
-export interface ZoraComponentPropSchema {
-  category: string;
-  type: ZoraComponentPropType;
-  authoring?: ZoraComponentPropAuthoring;
-  default?: ZoraComponentPropValue;
-  enum?: readonly (number | string)[];
-  itemSchema?: readonly ZoraComponentPropArrayItemSchema[];
-  label?: string;
-  mediaKinds?: readonly MediaAssetKind[];
+/** The published Contracts prop schema plus ZORA's authoring-only additions. */
+export interface ZoraComponentPropSchema extends UiComponentPropSchema {
+  readonly authoring?: ZoraComponentPropAuthoring;
+  readonly itemSchema?: readonly ZoraComponentPropArrayItemSchema[];
   /**
    * Accepts a per-breakpoint object keyed by the Surface breakpoints (`base`, `sm`, `md`, `lg`, `xl`)
    * whose values follow this schema, in addition to a single unconditional value.
    */
-  responsive?: boolean;
+  readonly responsive?: boolean;
 }
 
 export interface ZoraComponentBlueprint {

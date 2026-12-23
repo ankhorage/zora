@@ -1,3 +1,4 @@
+import type { UiComponentPropValueSchema } from '@ankhorage/contracts';
 import { SURFACE_COLORS } from '@ankhorage/surface/color';
 
 import type { ZoraComponentPropSchema } from '../types/authoring';
@@ -233,16 +234,35 @@ export const ZORA_THEME_TOKEN_FAMILIES = [
   'shadows',
 ] as const;
 
-/** Box paint colors that Surface resolves from a theme token, color string, or swatch reference. */
-export const BOX_COLOR_PROPS = {
-  bg: { category: 'Style', type: 'color' },
-  borderColor: { category: 'Style', type: 'color' },
+/** Any scalar paint, theme color token, or swatch reference; role names are not listed. */
+export const PAINT_COLOR_VALUE = {
+  type: 'color',
+  colorDomain: { scalar: 'paint', swatchReference: true },
+} as const satisfies UiComponentPropValueSchema;
+
+/** A semantic role, or a swatch reference with per-paint alpha; free strings are not accepted. */
+export const ROLE_COLOR_VALUE = {
+  type: 'color',
+  colorDomain: { roles: SURFACE_COLORS, swatchReference: true },
+  enum: [...SURFACE_COLORS],
+} as const satisfies UiComponentPropValueSchema;
+
+/** An opaque `#RRGGBB` color definition, which never accepts roles or swatch references. */
+export const OPAQUE_HEX_COLOR_VALUE = {
+  type: 'color',
+  colorDomain: { scalar: 'opaqueHex' },
+} as const satisfies UiComponentPropValueSchema;
+
+/** Box paint that Surface resolves from a theme token, color string, or swatch reference. */
+export const BOX_PAINT_PROPS = {
+  bg: { category: 'Style', ...PAINT_COLOR_VALUE },
+  borderColor: { category: 'Style', ...PAINT_COLOR_VALUE },
+  borderWidth: { category: 'Style', type: 'number' },
 } as const satisfies Readonly<Record<string, ZoraComponentPropSchema>>;
 
-/** A role color prop: a listed semantic role, or a swatch reference with per-paint alpha. */
+/** The role color prop shared by components that paint one semantic color. */
 export const ROLE_COLOR_PROP = {
-  type: 'color',
+  ...ROLE_COLOR_VALUE,
   category: 'Style',
   label: 'Color',
-  enum: [...SURFACE_COLORS],
 } as const satisfies ZoraComponentPropSchema;

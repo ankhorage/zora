@@ -1,4 +1,5 @@
 import {
+  BOX_PAINT_PROPS,
   CHESS_ALLOWED_CHILDREN,
   CONTAINER_ALLOWED_CHILDREN,
   GAME_ALLOWED_CHILDREN,
@@ -6,7 +7,7 @@ import {
 } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
-import { LAYOUT_PROPS, PAINT_PROPS } from './constants';
+import { LAYOUT_PROPS } from './constants';
 
 export const gridMeta = {
   name: 'Grid',
@@ -20,7 +21,7 @@ export const gridMeta = {
   ],
   props: {
     ...LAYOUT_PROPS,
-    ...PAINT_PROPS,
+    ...BOX_PAINT_PROPS,
     cols: { category: 'Layout', default: 1, responsive: true, type: 'number' },
     gap: { category: 'Spacing', responsive: true, type: 'spacing' },
     rowGap: { category: 'Spacing', responsive: true, type: 'spacing' },

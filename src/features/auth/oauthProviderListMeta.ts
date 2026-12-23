@@ -1,5 +1,5 @@
+import { ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 import { AUTH_LOADING_DISABLED_PROPS, AUTH_PROVIDER_ITEM_SCHEMA } from './constants/formMeta';
 
@@ -54,10 +54,9 @@ export const oauthProviderListMeta = {
       enum: ['solid', 'outline', 'ghost', 'soft'],
     },
     color: {
-      type: 'color',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Color',
-      enum: [...ZORA_COLORS],
     },
   },
 } as const satisfies ZoraComponentMeta;
