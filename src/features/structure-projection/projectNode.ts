@@ -53,7 +53,7 @@ function projectKind(
   switch (descriptor.kind) {
     case 'scalar':
     case 'constrained-string':
-      return projectScalar(context, descriptor, position);
+      return projectScalar(context, descriptor, value, position);
     case 'opaque':
       return createTextFragment(createNodeId(context, position.path), `${position.label}: opaque`, {
         emphasis: 'muted',

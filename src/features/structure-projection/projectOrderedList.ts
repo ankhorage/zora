@@ -12,6 +12,7 @@ import type {
 import { collectFragments } from './utils/collectFragments';
 import { combineCollected } from './utils/combineCollected';
 import { createActionButton } from './utils/createActionButton';
+import { createAddValue } from './utils/createAddValue';
 import { createContainerFragment } from './utils/createContainerFragment';
 import { createEntryNode } from './utils/createEntryNode';
 import { createListReorderButtons } from './utils/createListReorderButtons';
@@ -71,9 +72,15 @@ function createAppendControl(
   position: StructureProjectionPosition,
   length: number,
 ): StructureProjectionCollected {
-  const initial = createInitialValue(descriptor.item, {
-    resolveReference: context.resolveReference,
-  });
+  const itemPosition: StructureProjectionPosition = {
+    framed: true,
+    label: String(length),
+    path: [...position.path, String(length)],
+    pattern: [...position.pattern, '*'],
+  };
+  const initial = createAddValue(context, descriptor.item, itemPosition, () =>
+    createInitialValue(descriptor.item, { resolveReference: context.resolveReference }),
+  );
   if (!initial.ok) {
     return {
       ...collectFragments([]),

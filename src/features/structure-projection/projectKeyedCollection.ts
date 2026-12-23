@@ -15,6 +15,7 @@ import type {
 
 import { collectFragments } from './utils/collectFragments';
 import { combineCollected } from './utils/combineCollected';
+import { createAddValue } from './utils/createAddValue';
 import { createContainerFragment } from './utils/createContainerFragment';
 import { createEntryNode } from './utils/createEntryNode';
 import { createKeyAddControls } from './utils/createKeyAddControls';
@@ -63,12 +64,26 @@ export function projectKeyedCollection(
       : [];
   const add = editable
     ? createKeyAddControls(context, position, {
-        createEntry: (key) =>
-          descriptor.kind === 'entity-registry'
-            ? createInitialRegistryEntry(descriptor, key, {
-                resolveReference: context.resolveReference,
-              })
-            : createInitialValue(descriptor.value, { resolveReference: context.resolveReference }),
+        createEntry: (key, hintKey) =>
+          createAddValue(
+            context,
+            descriptor.value,
+            {
+              framed: true,
+              label: hintKey,
+              path: [...position.path, hintKey],
+              pattern: [...position.pattern, '*'],
+            },
+            () =>
+              descriptor.kind === 'entity-registry'
+                ? createInitialRegistryEntry(descriptor, key, {
+                    resolveReference: context.resolveReference,
+                  })
+                : createInitialValue(descriptor.value, {
+                    resolveReference: context.resolveReference,
+                  }),
+            identityField === undefined ? {} : { [identityField]: key },
+          ),
         existing: Object.keys(record),
         key: descriptor.key,
         ...(identityField === undefined ? {} : { identityField }),

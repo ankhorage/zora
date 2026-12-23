@@ -278,7 +278,7 @@ describe('projectStructure semantics', () => {
     expect(byId.get('root/mode:control')?.type).toBe('RadioGroup');
     expect(byId.get('root/color:control')?.type).toBe('TextInput');
     expect(result.diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.path])).toEqual([
-      ['unsupported-editor', ['color']],
+      ['incompatible-presentation', ['color']],
       ['incompatible-presentation', ['size']],
     ]);
   });
