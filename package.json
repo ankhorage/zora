@@ -3261,6 +3261,56 @@
         }
       },
       {
+        "id": "treeView.expansionChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Expansion change",
+        "description": "Emitted with the expanded node IDs when a branch is expanded or collapsed.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "expandedIds": {
+                "title": "Expanded node IDs"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "treeView.selectionChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Selection change",
+        "description": "Emitted with the selected node IDs that result from a row activation.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "selectedIds": {
+                "title": "Selected node IDs"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "uploader.removeRequest",
         "owner": "@ankhorage/zora",
         "access": [

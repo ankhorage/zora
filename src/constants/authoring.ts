@@ -80,6 +80,7 @@ export const FEATURE_MANIFEST_ELEMENTS = {
   game: ['Game', 'GameField', 'GameEntity', 'GameInputZone', 'GameMeasurementProbe'],
   tabletop: ['GameTabletop', 'PokerTrainingTable'],
   tooltip: ['Tooltip'],
+  'tree-view': ['TreeView'],
 } as const;
 
 export const CONTAINER_ALLOWED_CHILDREN = [
@@ -155,6 +156,7 @@ export const CONTAINER_ALLOWED_CHILDREN = [
   'RichText',
   'TimePicker',
   'Timeline',
+  'TreeView',
   'DescriptionList',
   'Form',
   'Card',
