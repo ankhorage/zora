@@ -16,6 +16,7 @@ import type {
 } from '../../types/structure-projection';
 
 import { projectObjectFields } from './projectObjectFields';
+import { projectUnionReplacement } from './projectUnionReplacement';
 import { collectFragments } from './utils/collectFragments';
 import { createBindingEntry } from './utils/createBindingEntry';
 import { createContainerFragment } from './utils/createContainerFragment';
@@ -55,7 +56,10 @@ export function projectUnion(
       );
 }
 
-/*** A union without a discriminator cannot be edited by structure mutations, so its matching member is read-only. */
+/***
+ * A union without a discriminator has no structural variant switch, so its matching member is
+ * read-only; owner-declared choices can replace the whole value.
+ */
 function projectOpenUnion(
   context: StructureProjectionContext,
   descriptor: StructureUnionDescriptor,
@@ -68,6 +72,9 @@ function projectOpenUnion(
   );
   if (active === undefined) {
     return failure(context, position, 'Value matches none of the union variants.');
+  }
+  if (resolveHint(context, position).options !== undefined) {
+    return projectUnionReplacement(context, descriptor, active, value, position, project);
   }
   const readOnlyContext = { ...context, mutationCapability: undefined };
   const fragment = project(readOnlyContext, active, value, position);

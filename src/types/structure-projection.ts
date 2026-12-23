@@ -16,10 +16,10 @@ export type StructureEditorHint = 'date' | 'multiline' | 'password' | 'radio' | 
 /** Semantic hints recognized by the vocabulary that no ZORA manifest control can bind yet. */
 export type StructureUnmappedSemanticHint = 'color' | 'media' | 'url';
 
-/** One owner-declared choice for a string position. */
+/** One owner-declared choice: a string, or a complete replacement value of an open union. */
 export interface StructurePresentationOption {
   readonly label: string;
-  readonly value: string;
+  readonly value: StructureValue;
 }
 
 /** Explicit owner-supplied presentation for one structure position; never inferred from names. */
@@ -40,7 +40,10 @@ export interface StructurePresentationHint {
    */
   readonly initialValue?: StructureValue;
   readonly label?: string;
-  /** Owner-declared choices for a string position in its current context. */
+  /**
+   * Owner-declared choices for a string position or a union without a discriminator, in its current
+   * context. A union choice is a complete value that replaces the whole union value.
+   */
   readonly options?: readonly StructurePresentationOption[];
   readonly placeholder?: string;
   readonly readOnly?: boolean;
