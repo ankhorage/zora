@@ -9,6 +9,7 @@ import {
   LAYOUT_PROPS,
   RELATIVE_WIDTH_PROPS,
   RESPONSIVE_FLEX_GAP_PROPS,
+  RESPONSIVE_FLEX_ITEM_PROPS,
   SAFE_AREA_EDGES,
 } from './constants';
 
@@ -26,6 +27,7 @@ export const viewMeta = {
     ...LAYOUT_PROPS,
     ...RELATIVE_WIDTH_PROPS,
     ...RESPONSIVE_FLEX_GAP_PROPS,
+    ...RESPONSIVE_FLEX_ITEM_PROPS,
     when: {
       category: 'Layout',
       label: 'Visible when',
