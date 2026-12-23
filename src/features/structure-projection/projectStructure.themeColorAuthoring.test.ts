@@ -162,6 +162,22 @@ function createSession(
   return { current, dispatch, shown, view };
 }
 
+/*** Let pending dispatch steps reach the owner. */
+function settle(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+/*** A session whose owner publishes a lower-cased value only when each write is released. */
+function createPendingSession() {
+  const releases: (() => void)[] = [];
+  const session = createSession(manual, presentation, async (next, write) => {
+    await new Promise<void>((resolve) => releases.push(resolve));
+    const text = JSON.stringify(next).replace(/#[0-9A-F]{6}/gu, (hex) => hex.toLowerCase());
+    write(JSON.parse(text) as StructureValue);
+  });
+  return { releases, session };
+}
+
 const DEFINITIONS = 'theme/colors/definitions';
 const LIGHT = 'theme/colors/mapping/light';
 const ACTION = `${LIGHT}/roles/action`;
@@ -247,6 +263,82 @@ describe('projectStructure theme color authoring', () => {
     const restored = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
     await new Promise<void>((resolve) => setTimeout(resolve, 0));
     release();
+    await restored;
+    expect(session.shown(control)).toBe('#111111');
+  });
+
+  test('keeps newer input visible when an earlier asynchronous submission succeeds', async () => {
+    const { releases, session } = createPendingSession();
+    const control = `${DEFINITIONS}/ink:control`;
+    await session.dispatch(control, 'changeText', { value: '#222222' });
+    const applied = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await settle();
+    await session.dispatch(control, 'changeText', { value: '#333333' });
+    releases[0]?.();
+    expect(await applied).toEqual([]);
+    expect(session.current()).toMatchObject({ colors: { definitions: { ink: '#222222' } } });
+    expect(session.shown(control)).toBe('#333333');
+
+    const next = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await settle();
+    releases[1]?.();
+    expect(await next).toEqual([]);
+    expect(session.current()).toMatchObject({ colors: { definitions: { ink: '#333333' } } });
+    expect(session.shown(control)).toBe('#333333');
+  });
+
+  test('keeps newer input when an asynchronous submission is rejected', async () => {
+    const { releases, session } = createPendingSession();
+    const control = `${DEFINITIONS}/ink:control`;
+    await session.dispatch(control, 'changeText', { value: 'blue' });
+    const rejected = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await settle();
+    await session.dispatch(control, 'changeText', { value: '#333333' });
+    expect(await rejected).not.toEqual([]);
+    expect(releases).toHaveLength(0);
+    expect(session.current()).toEqual(manual);
+    expect(session.shown(control)).toBe('#333333');
+  });
+
+  test('keeps the latest input across overlapping asynchronous submissions', async () => {
+    const { releases, session } = createPendingSession();
+    const control = `${DEFINITIONS}/ink:control`;
+    const submissions = [];
+    for (const value of ['#AAAAAA', '#BBBBBB']) {
+      await session.dispatch(control, 'changeText', { value });
+      submissions.push(session.dispatch(`${DEFINITIONS}/ink:apply`, 'press'));
+      await settle();
+    }
+    await session.dispatch(control, 'changeText', { value: '#CCCCCC' });
+
+    for (const [index, committed] of ['#aaaaaa', '#bbbbbb'].entries()) {
+      releases.at(index)?.();
+      expect(await submissions.at(index)).toEqual([]);
+      expect(session.current()).toMatchObject({ colors: { definitions: { ink: committed } } });
+      expect(session.shown(control)).toBe('#CCCCCC');
+    }
+  });
+
+  test('clears the draft when the latest overlapping submission is acknowledged', async () => {
+    const { releases, session } = createPendingSession();
+    const control = `${DEFINITIONS}/ink:control`;
+    const submissions = [];
+    for (const value of ['#AAAAAA', '#BBBBBB']) {
+      await session.dispatch(control, 'changeText', { value });
+      submissions.push(session.dispatch(`${DEFINITIONS}/ink:apply`, 'press'));
+      await settle();
+    }
+    for (const [index, submission] of submissions.entries()) {
+      releases.at(index)?.();
+      expect(await submission).toEqual([]);
+    }
+    expect(session.shown(control)).toBe('#bbbbbb');
+
+    // Neither acknowledged draft returns with its earlier owner value.
+    await session.dispatch(control, 'changeText', { value: '#111111' });
+    const restored = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await settle();
+    releases[2]?.();
     await restored;
     expect(session.shown(control)).toBe('#111111');
   });

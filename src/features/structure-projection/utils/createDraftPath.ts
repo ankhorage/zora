@@ -8,7 +8,7 @@ import type {
 export function createDraftPath(
   context: StructureProjectionContext,
   position: StructureProjectionPosition,
-  role: 'new-key' | 'rename-key' | 'value',
+  role: 'new-key' | 'rename-key' | 'submitted' | 'value',
 ): readonly string[] {
   return [
     STRUCTURE_PROJECTION_DRAFT_ROOT,
