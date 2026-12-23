@@ -1836,7 +1836,7 @@ Export paths: `src/index.ts`
 
 ## ColorPicker
 
-Source: `src/features/color/ColorPicker.tsx:31:14`
+Source: `src/features/color/ColorPicker.tsx:32:14`
 
 Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
@@ -5811,7 +5811,7 @@ Export paths: `src/index.ts`
 
 ## TreeView
 
-Source: `src/features/tree-view/adapters/inbound/TreeView.tsx:66:14`
+Source: `src/features/tree-view/adapters/inbound/TreeView.tsx:76:14`
 
 Tree view pattern for hierarchical navigation and expandable lists.
 expansionIndicator Select `folder` (default) or `chevron` for leading expansion controls.
@@ -5829,7 +5829,9 @@ Export paths: `src/index.ts`
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | nodes | `readonly TreeItemNode<TId>[]` | yes | — |  |
 | onExpandedChange | `((ids: readonly TId[]) => void) \| undefined` | no | — |  |
+| onExpansionChange | `((event: { readonly expandedIds: readonly TId[]; }) => void) \| undefined` | no | — |  |
 | onSelect | `((id: TId, intent: SelectionIntent) => void) \| undefined` | no | — |  |
+| onSelectionChange | `((event: { readonly selectedIds: readonly TId[]; }) => void) \| undefined` | no | — |  |
 | renderItem | `((props: TreeItemRenderProps<TId>) => ReactNode) \| undefined` | no | — |  |
 | selectedIds | `readonly TId[] \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
