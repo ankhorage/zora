@@ -9328,7 +9328,7 @@
     "modulePath": "src/features/color/ColorPicker.tsx",
     "sourceLocation": {
       "filePath": "src/features/color/ColorPicker.tsx",
-      "line": 31,
+      "line": 32,
       "column": 14
     },
     "exportPaths": [
@@ -28709,6 +28709,50 @@
     "structuredRows": []
   },
   {
+    "name": "resolveZoraThemeRecipeTokenOptions",
+    "title": null,
+    "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+    "sourceLocation": {
+      "filePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZoraThemeRecipeTokenFieldMeta"
+    ],
+    "signatures": [
+      {
+        "label": "(theme: { readonly radii: object; readonly spacing: object; }, field: Pick<ZoraThemeRecipeTokenFieldMeta, \"tokenFamily\">) => readonly string[]",
+        "parameters": [
+          {
+            "name": "field",
+            "type": "Pick<ZoraThemeRecipeTokenFieldMeta, \"tokenFamily\">",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "theme",
+            "type": "{ readonly radii: object; readonly spacing: object; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "readonly string[]",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "RichText",
     "title": null,
     "description": null,
@@ -40606,7 +40650,7 @@
     "modulePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
     "sourceLocation": {
       "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
-      "line": 66,
+      "line": 76,
       "column": 14
     },
     "exportPaths": [
@@ -40699,9 +40743,23 @@
         "description": null
       },
       {
+        "name": "onExpansionChange",
+        "kind": "property",
+        "type": "((event: { readonly expandedIds: readonly TId[]; }) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "onSelect",
         "kind": "property",
         "type": "((id: TId, intent: SelectionIntent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onSelectionChange",
+        "kind": "property",
+        "type": "((event: { readonly selectedIds: readonly TId[]; }) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -43114,7 +43172,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 12,
+      "line": 13,
       "column": 14
     },
     "exportPaths": [
@@ -43158,7 +43216,7 @@
     "modulePath": "src/features/registry/componentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/componentMeta.ts",
-      "line": 148,
+      "line": 149,
       "column": 14
     },
     "exportPaths": [
@@ -43180,7 +43238,7 @@
     "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-      "line": 288,
+      "line": 290,
       "column": 14
     },
     "exportPaths": [
@@ -43290,7 +43348,7 @@
     "modulePath": "src/constants/authoring.ts",
     "sourceLocation": {
       "filePath": "src/constants/authoring.ts",
-      "line": 220,
+      "line": 224,
       "column": 14
     },
     "exportPaths": [
@@ -43372,7 +43430,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 446,
+      "line": 451,
       "column": 1
     },
     "exportPaths": [

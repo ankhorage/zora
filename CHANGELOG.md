@@ -1,5 +1,27 @@
 # Changelog
 
+## 33.12.0
+
+### Minor Changes
+
+- 286b29f: Register `ColorPicker` as a bindable manifest component with `colorPicker.valueChange`,
+  `colorPicker.activeTabChange`, `colorPicker.dismiss` and `colorPicker.insufficientSpaceChange`
+  events. A `ColorPicker` without `onValueChange` ignores selections instead of crashing, and an
+  invalid `primaryColor` renders a placeholder.
+
+  Requires `@ankhorage/runtime` 6.7.1 or newer for stable manifest event callbacks and portable payloads.
+
+- 0d2f999: Add `resolveZoraThemeRecipeTokenOptions` to list the selectable token references for `spacing` and `radii` theme recipe fields from a Surface-resolved theme. Other token families throw a `RangeError`.
+- 174a229: Register `TreeView` as a bindable manifest component with serializable tree node metadata and the
+  `treeView.selectionChange` and `treeView.expansionChange` events. `TreeView` gains the matching
+  `onSelectionChange` and `onExpansionChange` callbacks; `onSelect` and `onExpandedChange` are
+  unchanged.
+
+### Patch Changes
+
+- 2bcc587: Update dependencies: `@ankhorage/color-theory`.
+- 65f3ab0: Update dependencies: `@ankhorage/structure`.
+
 ## 33.11.0
 
 ### Minor Changes

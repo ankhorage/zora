@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.11.0",
+      "value": "v33.12.0",
       "color": "cb3837"
     },
     {
@@ -2265,6 +2265,17 @@
       ],
       "exports": [
         "ColorPicker"
+      ]
+    },
+    {
+      "path": "src/features/color/colorPickerMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/zoraDefaultTheme.ts",
+        "src/types/authoring.ts"
+      ],
+      "exports": [
+        "colorPickerMeta"
       ]
     },
     {
@@ -6440,6 +6451,7 @@
       "dependencies": [
         "src/constants/authoring.ts",
         "src/constants/dataTable.ts",
+        "src/features/color/colorPickerMeta.ts",
         "src/features/form/select/createSelectBindingMeta.ts",
         "src/features/image/imageMeta.ts",
         "src/features/reader/meta.ts"
@@ -6492,6 +6504,7 @@
         "src/features/chip/chipGroupMeta.ts",
         "src/features/chip/chipMeta.ts",
         "src/features/collection-editor/meta.ts",
+        "src/features/color/colorPickerMeta.ts",
         "src/features/content-rail/contentRailMeta.ts",
         "src/features/data-table/dataTableMeta.ts",
         "src/features/date-picker/datePickerMeta.ts",
@@ -6646,6 +6659,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "resolveZoraThemeRecipeTokenOptions",
         "ZORA_BINDABLE_COMPONENT_META",
         "ZORA_COMPONENT_META",
         "ZORA_THEME_RECIPE_META",
@@ -6726,6 +6740,7 @@
         "src/features/chess/public.ts",
         "src/features/chip/public.ts",
         "src/features/collection-editor/public.ts",
+        "src/features/color/public.ts",
         "src/features/content-rail/public.ts",
         "src/features/data-table/public.ts",
         "src/features/date-picker/public.ts",
@@ -8561,6 +8576,16 @@
       ]
     },
     {
+      "path": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/theme-recipe.ts"
+      ],
+      "exports": [
+        "resolveZoraThemeRecipeTokenOptions"
+      ]
+    },
+    {
       "path": "src/features/theme/zoraDefaultTheme.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -9968,6 +9993,7 @@
         "resolveSelectionEventIntent",
         "resolveTimeGridNextFocusId",
         "resolveTimeGridVisibleIntervals",
+        "resolveZoraThemeRecipeTokenOptions",
         "RichText",
         "RichTextProps",
         "RuntimeAuthoringOverlay",
@@ -21311,7 +21337,7 @@
       "modulePath": "src/features/color/ColorPicker.tsx",
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 31,
+        "line": 32,
         "column": 14
       },
       "exportPaths": [
@@ -40692,6 +40718,50 @@
       "structuredRows": []
     },
     {
+      "name": "resolveZoraThemeRecipeTokenOptions",
+      "title": null,
+      "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZoraThemeRecipeTokenFieldMeta"
+      ],
+      "signatures": [
+        {
+          "label": "(theme: { readonly radii: object; readonly spacing: object; }, field: Pick<ZoraThemeRecipeTokenFieldMeta, \"tokenFamily\">) => readonly string[]",
+          "parameters": [
+            {
+              "name": "field",
+              "type": "Pick<ZoraThemeRecipeTokenFieldMeta, \"tokenFamily\">",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "theme",
+              "type": "{ readonly radii: object; readonly spacing: object; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "readonly string[]",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "RichText",
       "title": null,
       "description": null,
@@ -52589,7 +52659,7 @@
       "modulePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
       "sourceLocation": {
         "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
-        "line": 66,
+        "line": 76,
         "column": 14
       },
       "exportPaths": [
@@ -52682,9 +52752,23 @@
           "description": null
         },
         {
+          "name": "onExpansionChange",
+          "kind": "property",
+          "type": "((event: { readonly expandedIds: readonly TId[]; }) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onSelect",
           "kind": "property",
           "type": "((id: TId, intent: SelectionIntent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSelectionChange",
+          "kind": "property",
+          "type": "((event: { readonly selectedIds: readonly TId[]; }) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -55097,7 +55181,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 12,
+        "line": 13,
         "column": 14
       },
       "exportPaths": [
@@ -55141,7 +55225,7 @@
       "modulePath": "src/features/registry/componentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/componentMeta.ts",
-        "line": 148,
+        "line": 149,
         "column": 14
       },
       "exportPaths": [
@@ -55163,7 +55247,7 @@
       "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-        "line": 288,
+        "line": 290,
         "column": 14
       },
       "exportPaths": [
@@ -55273,7 +55357,7 @@
       "modulePath": "src/constants/authoring.ts",
       "sourceLocation": {
         "filePath": "src/constants/authoring.ts",
-        "line": 220,
+        "line": 224,
         "column": 14
       },
       "exportPaths": [
@@ -55355,7 +55439,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 446,
+        "line": 451,
         "column": 1
       },
       "exportPaths": [
@@ -66264,7 +66348,7 @@
       "modulePath": "src/features/color/ColorPicker.tsx",
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 31,
+        "line": 32,
         "column": 14
       },
       "exportPaths": [
@@ -84294,7 +84378,7 @@
       "modulePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
       "sourceLocation": {
         "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
-        "line": 66,
+        "line": 76,
         "column": 14
       },
       "exportPaths": [
@@ -84350,8 +84434,20 @@
           "description": null
         },
         {
+          "name": "onExpansionChange",
+          "type": "((event: { readonly expandedIds: readonly TId[]; }) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onSelect",
           "type": "((id: TId, intent: SelectionIntent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "((event: { readonly selectedIds: readonly TId[]; }) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -88283,7 +88379,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 34,
+        "line": 35,
         "column": 1
       }
     },
@@ -88294,7 +88390,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 79,
+        "line": 80,
         "column": 9
       }
     },
@@ -88305,8 +88401,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 89,
+        "line": 90,
         "column": 9
+      }
+    },
+    {
+      "name": "ignoreValueChange",
+      "description": "Keeps selection inert when no value binding supplies a change callback.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/color/ColorPicker.tsx",
+        "line": 244,
+        "column": 1
       }
     },
     {
@@ -88316,7 +88423,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 238,
+        "line": 249,
         "column": 1
       }
     },
@@ -88327,7 +88434,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 302,
+        "line": 313,
         "column": 1
       }
     },
@@ -88338,7 +88445,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 366,
+        "line": 377,
         "column": 1
       }
     },
@@ -88349,7 +88456,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 406,
+        "line": 417,
         "column": 1
       }
     },
@@ -88360,7 +88467,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 457,
+        "line": 468,
         "column": 1
       }
     },
@@ -88371,7 +88478,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 479,
+        "line": 490,
         "column": 1
       }
     },
@@ -88382,7 +88489,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 495,
+        "line": 506,
         "column": 1
       }
     },
@@ -88393,7 +88500,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 504,
+        "line": 515,
         "column": 1
       }
     },
@@ -88404,7 +88511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 509,
+        "line": 520,
         "column": 1
       }
     },
@@ -88415,7 +88522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/color/ColorPicker.tsx",
-        "line": 517,
+        "line": 528,
         "column": 1
       }
     },
@@ -97396,6 +97503,17 @@
       }
     },
     {
+      "name": "resolveZoraThemeRecipeTokenOptions",
+      "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
       "name": "TimeGrid",
       "description": "Presents virtualized variable-height interval lanes through ZORA's shared GridView renderer.",
       "see": [],
@@ -97743,7 +97861,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
-        "line": 33,
+        "line": 35,
+        "column": 9
+      }
+    },
+    {
+      "name": "handleSelect",
+      "description": "Report one row activation through both the intent and resulting-selection callbacks.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/tree-view/adapters/inbound/TreeView.tsx",
+        "line": 45,
         "column": 9
       }
     },
@@ -98917,6 +99046,14 @@
       "sourcePath": "src/features/time-grid/application/resolveTimeGridVisibleIntervals.ts",
       "symbolName": "resolveTimeGridVisibleIntervals",
       "description": "Resolves the ordered interval placements visible in both world-space axes.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveZoraThemeRecipeTokenOptions",
+      "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+      "symbolName": "resolveZoraThemeRecipeTokenOptions",
+      "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
       "isReadme": false
     },
     {
@@ -101484,6 +101621,16 @@
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
+        "fromPath": "src/features/color/colorPickerMeta.ts",
+        "toPath": "src/types/authoring.ts",
+        "sourcePath": "src/features/color/colorPickerMeta.ts"
+      },
+      {
+        "fromPath": "src/features/color/colorPickerMeta.ts",
+        "toPath": "src/features/theme/zoraDefaultTheme.ts",
+        "sourcePath": "src/features/color/colorPickerMeta.ts"
+      },
+      {
         "fromPath": "src/features/color/ColorSpectrumSlider.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/color/ColorSpectrumSlider.tsx"
@@ -102625,6 +102772,11 @@
       },
       {
         "fromPath": "src/features/registry/bindableComponentMeta.ts",
+        "toPath": "src/features/color/colorPickerMeta.ts",
+        "sourcePath": "src/features/registry/bindableComponentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/bindableComponentMeta.ts",
         "toPath": "src/features/form/select/createSelectBindingMeta.ts",
         "sourcePath": "src/features/registry/bindableComponentMeta.ts"
       },
@@ -102836,6 +102988,11 @@
       {
         "fromPath": "src/features/registry/componentMeta.ts",
         "toPath": "src/features/collection-editor/meta.ts",
+        "sourcePath": "src/features/registry/componentMeta.ts"
+      },
+      {
+        "fromPath": "src/features/registry/componentMeta.ts",
+        "toPath": "src/features/color/colorPickerMeta.ts",
         "sourcePath": "src/features/registry/componentMeta.ts"
       },
       {
@@ -103345,6 +103502,11 @@
       },
       {
         "fromPath": "src/features/registry/index.ts",
+        "toPath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+        "sourcePath": "src/features/registry/index.ts"
+      },
+      {
+        "fromPath": "src/features/registry/index.ts",
         "toPath": "src/features/registry/bindableComponentMeta.ts",
         "sourcePath": "src/features/registry/index.ts"
       },
@@ -103506,6 +103668,11 @@
       {
         "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
         "toPath": "src/features/collection-editor/public.ts",
+        "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
+      },
+      {
+        "fromPath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
+        "toPath": "src/features/color/public.ts",
         "sourcePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts"
       },
       {
@@ -106422,6 +106589,11 @@
         "fromPath": "src/features/theme/utils/resolveZoraThemeRecipe.ts",
         "toPath": "src/types/theme-recipe.ts",
         "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipe.ts"
+      },
+      {
+        "fromPath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
+        "toPath": "src/types/theme-recipe.ts",
+        "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts"
       },
       {
         "fromPath": "src/features/time-grid/application/resolveTimeGridVisibleIntervals.ts",
@@ -112366,6 +112538,12 @@
         "fromSymbol": "src/features/color/ColorPicker.tsx",
         "toSymbol": "setHostBounds",
         "callExpression": "setHostBounds",
+        "sourcePath": "src/features/color/ColorPicker.tsx"
+      },
+      {
+        "fromSymbol": "ColorPickerInner",
+        "toSymbol": "isHexColor",
+        "callExpression": "isHexColor",
         "sourcePath": "src/features/color/ColorPicker.tsx"
       },
       {
@@ -122839,6 +123017,30 @@
         "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
       },
       {
+        "fromSymbol": "handleToggleExpand",
+        "toSymbol": "onExpansionChange",
+        "callExpression": "onExpansionChange",
+        "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
+      },
+      {
+        "fromSymbol": "handleSelect",
+        "toSymbol": "onSelect",
+        "callExpression": "onSelect",
+        "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
+      },
+      {
+        "fromSymbol": "handleSelect",
+        "toSymbol": "onSelectionChange",
+        "callExpression": "onSelectionChange",
+        "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
+      },
+      {
+        "fromSymbol": "handleSelect",
+        "toSymbol": "applySelectionIntent",
+        "callExpression": "applySelectionIntent",
+        "sourcePath": "src/features/tree-view/adapters/inbound/TreeView.tsx"
+      },
+      {
         "fromSymbol": "src/features/tree-view/adapters/inbound/TreeView.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
@@ -125989,6 +126191,16 @@
         "fromSymbol": "ZoraThemeRecipeTokenFieldMeta",
         "toType": "ZoraThemeTokenFamily",
         "sourcePath": "src/types/theme-recipe.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraThemeRecipeTokenOptions",
+        "toType": "Pick",
+        "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraThemeRecipeTokenOptions",
+        "toType": "ZoraThemeRecipeTokenFieldMeta",
+        "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts"
       },
       {
         "fromSymbol": "createZoraComponentRegistry",

@@ -733,6 +733,10 @@ graph TD
   module_src_features_color_ColorPicker_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_color_ColorPicker_tsx --> module_src_features_typography_public_ts
   module_src_features_color_ColorPicker_tsx --> module_src_types_color_ts
+  module_src_features_color_colorPickerMeta_ts["src/features/color/colorPickerMeta.ts"]
+  package__ankhorage_zora -.-> module_src_features_color_colorPickerMeta_ts
+  module_src_features_color_colorPickerMeta_ts --> module_src_features_theme_zoraDefaultTheme_ts
+  module_src_features_color_colorPickerMeta_ts --> module_src_types_authoring_ts
   module_src_features_color_ColorSpectrumSlider_tsx["src/features/color/ColorSpectrumSlider.tsx"]
   package__ankhorage_zora -.-> module_src_features_color_ColorSpectrumSlider_tsx
   module_src_features_color_ColorSpectrumSlider_tsx --> module_src_features_color_ColorHorizontalPointerProxy_tsx
@@ -2194,6 +2198,7 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_registry_bindableComponentMeta_ts
   module_src_features_registry_bindableComponentMeta_ts --> module_src_constants_authoring_ts
   module_src_features_registry_bindableComponentMeta_ts --> module_src_constants_dataTable_ts
+  module_src_features_registry_bindableComponentMeta_ts --> module_src_features_color_colorPickerMeta_ts
   module_src_features_registry_bindableComponentMeta_ts --> module_src_features_form_select_createSelectBindingMeta_ts
   module_src_features_registry_bindableComponentMeta_ts --> module_src_features_image_imageMeta_ts
   module_src_features_registry_bindableComponentMeta_ts --> module_src_features_reader_meta_ts
@@ -2238,6 +2243,7 @@ graph TD
   module_src_features_registry_componentMeta_ts --> module_src_features_chip_chipGroupMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_chip_chipMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_collection_editor_meta_ts
+  module_src_features_registry_componentMeta_ts --> module_src_features_color_colorPickerMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_content_rail_contentRailMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_data_table_dataTableMeta_ts
   module_src_features_registry_componentMeta_ts --> module_src_features_date_picker_datePickerMeta_ts
@@ -2382,6 +2388,7 @@ graph TD
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_chess_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_chip_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_collection_editor_public_ts
+  module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_color_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_content_rail_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_data_table_public_ts
   module_src_features_registry_ZORA_COMPONENT_REGISTRY_ts --> module_src_features_date_picker_public_ts
@@ -3103,6 +3110,9 @@ graph TD
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts["src/features/theme/utils/resolveZoraThemeRecipe.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_utils_resolveZoraThemeRecipe_ts
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts --> module_src_types_theme_recipe_ts
+  module_src_features_theme_utils_resolveZoraThemeRecipeTokenOptions_ts["src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts"]
+  package__ankhorage_zora -.-> module_src_features_theme_utils_resolveZoraThemeRecipeTokenOptions_ts
+  module_src_features_theme_utils_resolveZoraThemeRecipeTokenOptions_ts --> module_src_types_theme_recipe_ts
   module_src_features_theme_zoraDefaultTheme_ts["src/features/theme/zoraDefaultTheme.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_zoraDefaultTheme_ts
   module_src_features_theme_zoraDefaultTheme_ts --> module_src_types_themeNode_ts

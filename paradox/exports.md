@@ -2315,7 +2315,7 @@ Source: `src/types/color.ts:51:1`
 
 Kind: `value`
 Module: `src/features/color/ColorPicker.tsx`
-Source: `src/features/color/ColorPicker.tsx:31:14`
+Source: `src/features/color/ColorPicker.tsx:32:14`
 
 Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
@@ -7162,6 +7162,27 @@ Resolves the ordered interval placements visible in both world-space axes.
   - viewport: `GridViewport`
   - returns: `readonly import("@ankhorage/grid-view").GridLaneIntervalPlacement[]`
 
+## resolveZoraThemeRecipeTokenOptions
+
+Kind: `function`
+Module: `src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts`
+Source: `src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts:12:1`
+
+List the token references selectable for one theme recipe token field.
+
+Pass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled
+`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are
+included. Persist the returned token reference, not its resolved value.
+
+Only the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.
+
+### Signatures
+
+- `(theme: { readonly radii: object; readonly spacing: object; }, field: Pick<ZoraThemeRecipeTokenFieldMeta, "tokenFamily">) => readonly string[]`
+  - field: `Pick<ZoraThemeRecipeTokenFieldMeta, "tokenFamily">`
+  - theme: `{ readonly radii: object; readonly spacing: object; }`
+  - returns: `readonly string[]`
+
 ## RichText
 
 Kind: `value`
@@ -10002,7 +10023,7 @@ Source: `src/types/tree-view.ts:19:1`
 
 Kind: `value`
 Module: `src/features/tree-view/adapters/inbound/TreeView.tsx`
-Source: `src/features/tree-view/adapters/inbound/TreeView.tsx:66:14`
+Source: `src/features/tree-view/adapters/inbound/TreeView.tsx:76:14`
 
 Tree view pattern for hierarchical navigation and expandable lists.
 expansionIndicator Select `folder` (default) or `chevron` for leading expansion controls.
@@ -10026,7 +10047,9 @@ Source: `src/types/tree-view.ts:27:1`
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | nodes | property | `readonly TreeItemNode<TId>[]` | yes |  |
 | onExpandedChange | property | `((ids: readonly TId[]) => void) \| undefined` | no |  |
+| onExpansionChange | property | `((event: { readonly expandedIds: readonly TId[]; }) => void) \| undefined` | no |  |
 | onSelect | property | `((id: TId, intent: SelectionIntent) => void) \| undefined` | no |  |
+| onSelectionChange | property | `((event: { readonly selectedIds: readonly TId[]; }) => void) \| undefined` | no |  |
 | renderItem | property | `((props: TreeItemRenderProps<TId>) => ReactNode) \| undefined` | no |  |
 | selectedIds | property | `readonly TId[] \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
@@ -10669,7 +10692,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:12:14`
+Source: `src/features/registry/bindableComponentMeta.ts:13:14`
 
 ## ZORA_COLORS
 
@@ -10681,13 +10704,13 @@ Source: `src/features/theme/colorModel.ts:12:14`
 
 Kind: `value`
 Module: `src/features/registry/componentMeta.ts`
-Source: `src/features/registry/componentMeta.ts:148:14`
+Source: `src/features/registry/componentMeta.ts:149:14`
 
 ## ZORA_COMPONENT_REGISTRY
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:288:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:290:14`
 
 The complete ZORA runtime component registry for deliberate whole-library consumption.
 
@@ -10719,7 +10742,7 @@ Source: `src/features/registry/themeRecipeMeta.ts:9:14`
 
 Kind: `value`
 Module: `src/constants/authoring.ts`
-Source: `src/constants/authoring.ts:220:14`
+Source: `src/constants/authoring.ts:224:14`
 
 ## ZoraBaseProps
 
@@ -10741,7 +10764,7 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:446:1`
+Source: `src/features/registry/bindableComponentMeta.ts:451:1`
 
 ## ZoraColor
 
