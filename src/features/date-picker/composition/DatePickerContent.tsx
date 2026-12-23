@@ -4,11 +4,12 @@ import { parseLocalDate } from '@ankhorage/utility/date';
 
 import type { DatePickerProps } from '../../../types/date-picker';
 import { Button } from '../../button/public';
+import { CalendarDateSelectionContext } from '../../calendar/adapters/inbound/CalendarDateSelectionContext';
 import { Calendar } from '../../calendar/public';
 import { View } from '../../layout/public';
 import { PickerHeader } from '../../picker/composition/PickerHeader';
 
-/*** Hosts the shared compact Calendar inside the existing DatePicker overlay surfaces. */
+/*** Hosts the shared compact Calendar as a month date selector inside the existing DatePicker overlay surfaces. */
 export function DatePickerContent({
   description,
   interactionPolicy,
@@ -27,15 +28,17 @@ export function DatePickerContent({
   return (
     <View gap="m" p="m" testID={testID ? `${testID}-content` : undefined}>
       <PickerHeader description={description} title={label ?? 'Choose date'} />
-      <Calendar
-        density="compact"
-        interactionPolicy={interactionPolicy}
-        maxDate={resolvedMaxDate}
-        minDate={resolvedMinDate}
-        selectedDate={selectedDate ?? null}
-        testID={testID}
-        onSelectedDateChange={onSelect}
-      />
+      <CalendarDateSelectionContext.Provider value>
+        <Calendar
+          density="compact"
+          interactionPolicy={interactionPolicy}
+          maxDate={resolvedMaxDate}
+          minDate={resolvedMinDate}
+          selectedDate={selectedDate ?? null}
+          testID={testID}
+          onSelectedDateChange={onSelect}
+        />
+      </CalendarDateSelectionContext.Provider>
       <Button fullWidth interactionPolicy={interactionPolicy} variant="ghost" onPress={onDismiss}>
         Cancel
       </Button>
