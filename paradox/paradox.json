@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v33.12.0",
+      "value": "v34.0.0",
       "color": "cb3837"
     },
     {
@@ -7454,6 +7454,25 @@
       ]
     },
     {
+      "path": "src/features/structure-projection/projectDraftScalar.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createApplyEvents.ts",
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createDraftPath.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectDraftScalar"
+      ]
+    },
+    {
       "path": "src/features/structure-projection/projectEnum.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -7480,6 +7499,7 @@
       "dependencies": [
         "src/features/structure-projection/utils/collectFragments.ts",
         "src/features/structure-projection/utils/combineCollected.ts",
+        "src/features/structure-projection/utils/createAddValue.ts",
         "src/features/structure-projection/utils/createContainerFragment.ts",
         "src/features/structure-projection/utils/createEntryNode.ts",
         "src/features/structure-projection/utils/createKeyAddControls.ts",
@@ -7532,6 +7552,7 @@
       "dependencies": [
         "src/features/structure-projection/utils/collectFragments.ts",
         "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createAddValue.ts",
         "src/features/structure-projection/utils/createLiteral.ts",
         "src/features/structure-projection/utils/createMutationEvent.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
@@ -7545,12 +7566,32 @@
       ]
     },
     {
+      "path": "src/features/structure-projection/projectOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/features/structure-projection/utils/resolveEditor.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectOptions"
+      ]
+    },
+    {
       "path": "src/features/structure-projection/projectOrderedList.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/structure-projection/utils/collectFragments.ts",
         "src/features/structure-projection/utils/combineCollected.ts",
         "src/features/structure-projection/utils/createActionButton.ts",
+        "src/features/structure-projection/utils/createAddValue.ts",
         "src/features/structure-projection/utils/createContainerFragment.ts",
         "src/features/structure-projection/utils/createEntryNode.ts",
         "src/features/structure-projection/utils/createListReorderButtons.ts",
@@ -7570,7 +7611,10 @@
       "path": "src/features/structure-projection/projectScalar.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/structure-projection/projectDraftScalar.ts",
+        "src/features/structure-projection/projectOptions.ts",
         "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createColorControl.ts",
         "src/features/structure-projection/utils/createEventValue.ts",
         "src/features/structure-projection/utils/createFieldNode.ts",
         "src/features/structure-projection/utils/createMutationEvent.ts",
@@ -7657,6 +7701,7 @@
         "StructureEditorHint",
         "StructurePresentation",
         "StructurePresentationHint",
+        "StructurePresentationOption",
         "StructureProjectionDiagnostic",
         "StructureProjectionDiagnosticCode",
         "StructureProjectionInput",
@@ -7698,11 +7743,50 @@
       ]
     },
     {
+      "path": "src/features/structure-projection/utils/createAddValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createAddValue"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createApplyEvents.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createApplyEvents"
+      ]
+    },
+    {
       "path": "src/features/structure-projection/utils/createBindingEntry.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
         "createBindingEntry"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createColorControl.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/structureProjection.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createColorControl"
       ]
     },
     {
@@ -11646,6 +11730,7 @@
         "StructureEditorHint",
         "StructurePresentation",
         "StructurePresentationHint",
+        "StructurePresentationOption",
         "StructureProjectChild",
         "StructureProjectionCollected",
         "StructureProjectionContext",
@@ -11657,6 +11742,7 @@
         "StructureProjectionMode",
         "StructureProjectionPosition",
         "StructureProjectionResult",
+        "StructureScalarControl",
         "StructureUnmappedSemanticHint"
       ]
     },
@@ -95996,6 +96082,28 @@
       }
     },
     {
+      "name": "projectDraftScalar",
+      "description": "Project a control whose entered value stays in a Runtime draft until Apply writes it. The draft is\nstored once per position together with the owner value it was typed over, and is shown only while\nthat value is current. An acknowledged write clears the submitted draft, keeps input typed since,\nand a rejected write keeps the draft.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectDraftScalar.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDraftText",
+      "description": "The draft text, missing unless the draft was typed over the current owner value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectDraftScalar.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
       "name": "projectEnum",
       "description": "Project an enum to a Select or RadioGroup whose options are its declared literals.",
       "see": [],
@@ -96013,7 +96121,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectKeyedCollection.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -96057,7 +96165,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectObjectFields.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -96068,7 +96176,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectObjectFields.ts",
-        "line": 50,
+        "line": 51,
         "column": 1
       }
     },
@@ -96079,7 +96187,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectObjectFields.ts",
-        "line": 82,
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectOptions",
+      "description": "Project a string position with owner-declared choices to a Select or RadioGroup.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectOptions.ts",
+        "line": 25,
         "column": 1
       }
     },
@@ -96090,7 +96209,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectOrderedList.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -96101,7 +96220,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectOrderedList.ts",
-        "line": 68,
+        "line": 69,
         "column": 1
       }
     },
@@ -96112,7 +96231,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 36,
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveUnusedHints",
+      "description": "Report owner hints that the chosen scalar control cannot honor instead of dropping them silently.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectScalar.ts",
+        "line": 105,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNotHexDiagnostic",
+      "description": "Say why a designated color position shows text instead of the picker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectScalar.ts",
+        "line": 126,
         "column": 1
       }
     },
@@ -96123,7 +96264,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 83,
+        "line": 138,
         "column": 1
       }
     },
@@ -96134,7 +96275,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 88,
+        "line": 143,
         "column": 1
       }
     },
@@ -96145,7 +96286,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 147,
+        "line": 206,
         "column": 1
       }
     },
@@ -96304,6 +96445,61 @@
       }
     },
     {
+      "name": "createAddValue",
+      "description": "The value an add control writes: the owner-declared initial value of the position when present,\notherwise the structural one. An owner value the descriptor rejects fails closed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createAddValue.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "createApplyEvents",
+      "description": "Submit one draft to the owner. The submitted text is captured in a result slot first, so that an\nacknowledgement settles only that submission: a draft that still holds the submitted text is\ndeleted, while newer input is kept and moved onto the current owner value. A rejected write changes\nnothing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "compose",
+      "description": "Text that differs from the accepted text only when newer input exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "line": 50,
+        "column": 11
+      }
+    },
+    {
+      "name": "createStateResult",
+      "description": "Read the value that a `state.set` step stored in its result slot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSnapshot",
+      "description": "Capture one value for the rest of this event dispatch.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
       "name": "createBindingEntry",
       "description": "Register the data bindings of one node; empty events are omitted.",
       "see": [],
@@ -96311,6 +96507,17 @@
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createBindingEntry.ts",
         "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "createColorControl",
+      "description": "The canonical ColorPicker bound to one hex string. Harmony and tone are picker view state: they\nstay in Runtime state for this position and are never part of the owner value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createColorControl.ts",
+        "line": 16,
         "column": 1
       }
     },
@@ -96338,7 +96545,7 @@
     },
     {
       "name": "createDraftPath",
-      "description": "Runtime state path of one role-specific key draft for a complete collection position.",
+      "description": "Runtime state path of one role-specific draft for a complete value position.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -96387,7 +96594,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       }
     },
@@ -96398,7 +96605,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "line": 35,
+        "line": 36,
         "column": 9
       }
     },
@@ -96409,7 +96616,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createKeyAddControls.ts",
-        "line": 75,
+        "line": 76,
         "column": 1
       }
     },
@@ -104236,6 +104443,56 @@
         "sourcePath": "src/features/spectrum-analyzer/spectrumAnalyzerMeta.ts"
       },
       {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createDraftPath.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
         "fromPath": "src/features/structure-projection/projectEnum.ts",
         "toPath": "src/types/structure-projection.ts",
         "sourcePath": "src/features/structure-projection/projectEnum.ts"
@@ -104308,6 +104565,11 @@
       {
         "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
         "toPath": "src/features/structure-projection/utils/combineCollected.ts",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectKeyedCollection.ts",
+        "toPath": "src/features/structure-projection/utils/createAddValue.ts",
         "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
       },
       {
@@ -104437,6 +104699,11 @@
       },
       {
         "fromPath": "src/features/structure-projection/projectObjectFields.ts",
+        "toPath": "src/features/structure-projection/utils/createAddValue.ts",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectObjectFields.ts",
         "toPath": "src/features/structure-projection/utils/createLiteral.ts",
         "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
       },
@@ -104466,6 +104733,56 @@
         "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
       },
       {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/resolveEditor.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
         "fromPath": "src/features/structure-projection/projectOrderedList.ts",
         "toPath": "src/types/structure-projection.ts",
         "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
@@ -104483,6 +104800,11 @@
       {
         "fromPath": "src/features/structure-projection/projectOrderedList.ts",
         "toPath": "src/features/structure-projection/utils/createActionButton.ts",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOrderedList.ts",
+        "toPath": "src/features/structure-projection/utils/createAddValue.ts",
         "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
       },
       {
@@ -104537,7 +104859,22 @@
       },
       {
         "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/projectDraftScalar.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/projectOptions.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
         "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createColorControl.ts",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
@@ -106184,6 +106521,66 @@
         "fromPath": "src/features/structure-projection/utils/createActionButton.ts",
         "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
         "sourcePath": "src/features/structure-projection/utils/createActionButton.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createAddValue.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createAddValue.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/constants/structureProjection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createColorControl.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
       },
       {
         "fromPath": "src/features/structure-projection/utils/createContainerFragment.ts",
@@ -113063,6 +113460,78 @@
         "sourcePath": "src/features/registry/finalizeFeatureMetadata.ts"
       },
       {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createDraftPath",
+        "callExpression": "createDraftPath",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createDraftText",
+        "callExpression": "createDraftText",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createActionButton",
+        "callExpression": "createActionButton",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createApplyEvents",
+        "callExpression": "createApplyEvents",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "read",
+        "callExpression": "control.read",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "projectDraftScalar",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
+        "fromSymbol": "createDraftText",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectDraftScalar.ts"
+      },
+      {
         "fromSymbol": "projectEnum",
         "toSymbol": "createNodeId",
         "callExpression": "createNodeId",
@@ -113184,12 +113653,18 @@
       },
       {
         "fromSymbol": "createEntry",
+        "toSymbol": "createAddValue",
+        "callExpression": "createAddValue",
+        "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectKeyedCollection.ts",
         "toSymbol": "createInitialRegistryEntry",
         "callExpression": "createInitialRegistryEntry",
         "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
       },
       {
-        "fromSymbol": "createEntry",
+        "fromSymbol": "src/features/structure-projection/projectKeyedCollection.ts",
         "toSymbol": "createInitialValue",
         "callExpression": "createInitialValue",
         "sourcePath": "src/features/structure-projection/projectKeyedCollection.ts"
@@ -113388,6 +113863,12 @@
       },
       {
         "fromSymbol": "projectAbsentField",
+        "toSymbol": "createAddValue",
+        "callExpression": "createAddValue",
+        "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectObjectFields.ts",
         "toSymbol": "createInitialValue",
         "callExpression": "createInitialValue",
         "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
@@ -113421,6 +113902,66 @@
         "toSymbol": "collectFragments",
         "callExpression": "collectFragments",
         "sourcePath": "src/features/structure-projection/projectObjectFields.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "resolveEditor",
+        "callExpression": "resolveEditor",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectOptions.ts",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
       },
       {
         "fromSymbol": "projectOrderedList",
@@ -113490,6 +114031,12 @@
       },
       {
         "fromSymbol": "createAppendControl",
+        "toSymbol": "createAddValue",
+        "callExpression": "createAddValue",
+        "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectOrderedList.ts",
         "toSymbol": "createInitialValue",
         "callExpression": "createInitialValue",
         "sourcePath": "src/features/structure-projection/projectOrderedList.ts"
@@ -113550,14 +114097,50 @@
       },
       {
         "fromSymbol": "projectScalar",
+        "toSymbol": "projectOptions",
+        "callExpression": "projectOptions",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
         "toSymbol": "resolveEditor",
         "callExpression": "resolveEditor",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
         "fromSymbol": "projectScalar",
+        "toSymbol": "isHexColor",
+        "callExpression": "isHexColor",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createColorControl",
+        "callExpression": "createColorControl",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
         "toSymbol": "createControl",
         "callExpression": "createControl",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createNotHexDiagnostic",
+        "callExpression": "createNotHexDiagnostic",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "resolveUnusedHints",
+        "callExpression": "resolveUnusedHints",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "projectDraftScalar",
+        "callExpression": "projectDraftScalar",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
@@ -113570,6 +114153,12 @@
         "fromSymbol": "projectScalar",
         "toSymbol": "createPathExpression",
         "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "parse",
+        "callExpression": "control.parse",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
@@ -116175,6 +116764,108 @@
         "toSymbol": "createBindingEntry",
         "callExpression": "createBindingEntry",
         "sourcePath": "src/features/structure-projection/utils/createActionButton.ts"
+      },
+      {
+        "fromSymbol": "createAddValue",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromSymbol": "createAddValue",
+        "toSymbol": "createStructural",
+        "callExpression": "createStructural",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromSymbol": "createAddValue",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromSymbol": "createAddValue",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/structure-projection/utils/createAddValue.ts"
+      },
+      {
+        "fromSymbol": "createApplyEvents",
+        "toSymbol": "createStateResult",
+        "callExpression": "createStateResult",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createApplyEvents",
+        "toSymbol": "parse",
+        "callExpression": "parse",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createApplyEvents",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createApplyEvents",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toSymbol": "createSnapshot",
+        "callExpression": "createSnapshot",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createApplyEvents.ts",
+        "toSymbol": "compose",
+        "callExpression": "compose",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createSnapshot",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createApplyEvents.ts"
+      },
+      {
+        "fromSymbol": "createColorControl",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromSymbol": "createColorControl",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromSymbol": "createColorControl",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/utils/createColorControl.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/utils/createColorControl.ts"
       },
       {
         "fromSymbol": "createContainerFragment",
