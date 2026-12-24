@@ -2,7 +2,8 @@
 '@ankhorage/zora': major
 ---
 
-Adopt the `@ankhorage/surface` 15 color model.
+Adopt the `@ankhorage/surface` 16 color model. Requires `@ankhorage/surface` 16.0.0,
+`@ankhorage/contracts` 30.2.0 and `@ankhorage/runtime` 6.8.9 or later.
 
 - Role color props (`color`, `trackColor`, `peakColor`, `deltaColor`, ...) and `TextColor` /
   `HeadingColor` are now `ZoraColorValue`: a semantic role or a `ThemeColorSwatchReference` with
@@ -20,6 +21,9 @@ Adopt the `@ankhorage/surface` 15 color model.
 - Component metadata follows the `@ankhorage/contracts` 30.2 prop contract. Every color declares its
   `colorDomain`, also on derived bindings: roles with swatch references, paint values with swatch
   references, or an opaque hex for `ColorPicker.primaryColor`, which is now `type: 'color'`.
+- `Modal` is Surface's `Modal`, so `backdropColor` also accepts a swatch reference with per-paint
+  alpha. Its metadata and binding are `color` with the paint domain.
+- Untyped color values are recognized with Surface's public `isSwatchReference`.
 - `Gradient.colors` and gradient background layers declare `elementSchema`. Structured values declare
   `fields`: `PostCard.author` (replacing its `itemSchema`), `ChatListItem.avatar`,
   `ChatMessageBubble.author`, and the `Hero` and `EmptyState` actions.

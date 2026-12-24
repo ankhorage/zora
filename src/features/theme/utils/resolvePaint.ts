@@ -1,7 +1,5 @@
 import type { ThemeColorSwatchReference } from '@ankhorage/contracts';
-import { resolveTextColor, type SurfaceTheme } from '@ankhorage/surface/theme';
-
-import { isThemeColorSwatchReference } from './isThemeColorSwatchReference';
+import { isSwatchReference, resolveTextColor, type SurfaceTheme } from '@ankhorage/surface/theme';
 
 /***
  * Turns a swatch reference into its exact Surface paint before it reaches a React Native or DOM
@@ -11,5 +9,5 @@ export function resolvePaint<TPaint>(
   theme: SurfaceTheme,
   paint: ThemeColorSwatchReference | TPaint,
 ): string | TPaint {
-  return isThemeColorSwatchReference(paint) ? resolveTextColor(theme, 'default', paint) : paint;
+  return isSwatchReference(paint) ? resolveTextColor(theme, 'default', paint) : paint;
 }

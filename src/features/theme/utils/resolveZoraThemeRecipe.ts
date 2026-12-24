@@ -1,12 +1,11 @@
 import type { ThemeConfig, ThemeRecipeOverrideValue } from '@ankhorage/contracts';
+import { isSwatchReference } from '@ankhorage/surface/theme';
 
 import type {
   ZoraThemeRecipeFieldMeta,
   ZoraThemeRecipeMeta,
   ZoraThemeTokenFamily,
 } from '../../../types/theme-recipe';
-
-import { isThemeColorSwatchReference } from './isThemeColorSwatchReference';
 
 interface ZoraThemeRecipeRuntimeTheme {
   readonly colors: object;
@@ -60,7 +59,7 @@ function validateFieldValue(
     }
     return;
   }
-  if (meta.type === 'color' && isThemeColorSwatchReference(value)) return;
+  if (meta.type === 'color' && isSwatchReference(value)) return;
   if (typeof value !== 'string') {
     throw new TypeError(`Theme recipe ${recipeName}.${fieldName} must be a string.`);
   }
