@@ -8,6 +8,15 @@ export const DATA_TABLE_ACTIVE_ROW_ID_BINDING = {
   acceptsTransforms: true,
 } as const;
 
+/** Time-zone binding shared by the DataTable authoring and bindable registries. */
+export const DATA_TABLE_TIME_ZONE_BINDING = {
+  label: 'Time zone',
+  description: 'IANA time zone applied to date-time cells.',
+  value: { type: 'string' },
+  acceptsFallback: true,
+  acceptsTransforms: true,
+} as const;
+
 /** Selection, activation, and action events shared by the DataTable authoring and bindable registries. */
 export const DATA_TABLE_SELECTION_EVENTS = {
   action: {

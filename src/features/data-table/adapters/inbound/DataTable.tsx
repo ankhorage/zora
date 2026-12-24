@@ -133,10 +133,12 @@ function renderCell<TRow extends object>(
   rowId: string,
   onAction: DataTableProps<TRow>['onAction'],
   interactionPolicy: InteractionPolicy | undefined,
+  timeZone: string | undefined,
 ) {
   const context = createCellContext(column, row, rowIndex);
   if (column.renderCell) return column.renderCell(context);
-  if (column.cell) return renderDataTableCell(column.cell, row, rowId, onAction, interactionPolicy);
+  if (column.cell)
+    return renderDataTableCell(column.cell, row, rowId, onAction, interactionPolicy, timeZone);
   return renderDefaultCell(context.value);
 }
 
@@ -147,9 +149,10 @@ function renderTableCell<TRow extends object>(
   rowId: string,
   onAction: DataTableProps<TRow>['onAction'],
   interactionPolicy: InteractionPolicy | undefined,
+  timeZone: string | undefined,
 ) {
-  if (column.renderCell) return column.renderCell(createCellContext(column, row, rowIndex));
-  if (column.cell) return renderDataTableCell(column.cell, row, rowId, onAction, interactionPolicy);
+  if (column.renderCell || column.cell)
+    return renderCell(column, row, rowIndex, rowId, onAction, interactionPolicy, timeZone);
 
   return (
     <Text align={resolveTextAlign(column.align)} variant="bodySmall">
@@ -407,6 +410,7 @@ function DataTableDesktop<TRow extends object>({
   onSortChange,
   density,
   testID,
+  timeZone,
   interactionPolicy,
 }: DataTablePresentationProps<TRow>) {
   const padding = resolveRowPadding(density ?? 'comfortable');
@@ -463,7 +467,15 @@ function DataTableDesktop<TRow extends object>({
     const cells = columns.map((column) => {
       const cell = (
         <View px={padding.px} py={padding.py} style={resolveCellStyle(column, layout)}>
-          {renderTableCell(column, row, rowIndex, currentRowId, onAction, interactionPolicy)}
+          {renderTableCell(
+            column,
+            row,
+            rowIndex,
+            currentRowId,
+            onAction,
+            interactionPolicy,
+            timeZone,
+          )}
         </View>
       );
       const hasIndependentInteraction = column.cell && isInteractivePortableCell(column.cell);
@@ -566,6 +578,7 @@ function DataTableMobile<TRow extends object>({
   onRowActivate,
   onAction,
   testID,
+  timeZone,
   interactionPolicy,
 }: DataTablePresentationProps<TRow>) {
   const [primaryColumn, ...detailColumns] = columns;
@@ -624,7 +637,15 @@ function DataTableMobile<TRow extends object>({
     const title = primaryColumn
       ? renderMobileCell(
           primaryColumn,
-          renderCell(primaryColumn, row, rowIndex, currentRowId, onAction, interactionPolicy),
+          renderCell(
+            primaryColumn,
+            row,
+            rowIndex,
+            currentRowId,
+            onAction,
+            interactionPolicy,
+            timeZone,
+          ),
         )
       : `Row ${rowIndex + 1}`;
     const actions = renderRowActions({ row, rowActions, rowIndex, testID, interactionPolicy });
@@ -654,7 +675,15 @@ function DataTableMobile<TRow extends object>({
               {renderMobileCell(
                 column,
                 column.renderCell || column.cell ? (
-                  renderCell(column, row, rowIndex, currentRowId, onAction, interactionPolicy)
+                  renderCell(
+                    column,
+                    row,
+                    rowIndex,
+                    currentRowId,
+                    onAction,
+                    interactionPolicy,
+                    timeZone,
+                  )
                 ) : (
                   <Text variant="bodySmall">
                     {renderDefaultCell(resolveAccessorValue(row, column))}
