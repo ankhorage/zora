@@ -1,9 +1,10 @@
 import { describe, expect, mock, test } from 'bun:test';
 
-import type { StateAdapter, UiNode } from '@ankhorage/contracts';
+import type { ComponentDataBinding, StateAdapter, UiNode } from '@ankhorage/contracts';
 import { STRUCTURE_DESCRIPTOR } from '@ankhorage/contracts';
 import { applyMutation, createStructureReferenceResolver } from '@ankhorage/structure';
 import type { StructureDescriptor, StructureMutation, StructureValue } from '@ankhorage/structure';
+import { readOwnProperty } from '@ankhorage/utility/object';
 
 import { ZORA_COMPONENT_META } from '../registry/componentMeta';
 
@@ -88,6 +89,11 @@ function project(
   });
   if (!result.ok) throw new Error(JSON.stringify(result.diagnostics));
   return result;
+}
+
+/*** The data binding of one id. */
+function bindingOf(result: Projected, id: string): ComponentDataBinding | undefined {
+  return readOwnProperty<ComponentDataBinding>(result.bindings, id);
 }
 
 /*** The node of one id. */
@@ -244,19 +250,19 @@ describe('projectStructure open union choices', () => {
 
   test('selects no choice when the owner does not describe the current value', () => {
     const result = project('primary', { fill: { choices: [swatchChoice] } });
-    expect(result.bindings[SELECT].props?.value.value).toEqual({ kind: 'literal', value: '' });
-    expect(result.bindings[MEMBER].events).toBeDefined();
+    expect(bindingOf(result, SELECT)?.props?.value.value).toEqual({ kind: 'literal', value: '' });
+    expect(bindingOf(result, MEMBER)?.events).toBeDefined();
 
     const equal = project('#111111', {
       fill: { choices: [customChoice, { initialValue: '#222222', label: 'Other' }] },
     });
-    expect(equal.bindings[SELECT].props?.value.value).toEqual({ kind: 'literal', value: '' });
+    expect(bindingOf(equal, SELECT)?.props?.value.value).toEqual({ kind: 'literal', value: '' });
   });
 
   test('never edits an ambiguous value in place but still switches away from it', async () => {
     const union = { kind: 'union', variants: [string, roles, swatch] } as const;
     const session = createSession('primary', undefined, union);
-    expect(session.view().bindings[MEMBER].events).toBeUndefined();
+    expect(bindingOf(session.view(), MEMBER)?.events).toBeUndefined();
     expect(session.view().diagnostics.map((diagnostic) => diagnostic.code)).toEqual([
       'unsupported-editing',
     ]);
