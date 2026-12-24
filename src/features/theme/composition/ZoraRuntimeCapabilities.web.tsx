@@ -1,10 +1,19 @@
+import { BottomSheetProvider } from '@ankhorage/surface/bottom-sheet';
 import { ToastProvider as SurfaceToastProvider } from '@ankhorage/surface/toast-provider';
 
 import type { ZoraRuntimeCapabilitiesProps } from '../../../types/provider';
 
-/*** Installs only web-relevant optional runtime capabilities. */
-export function ZoraRuntimeCapabilities({ children, toast }: ZoraRuntimeCapabilitiesProps) {
-  if (!toast) return children;
+/*** Installs optional web runtime capabilities without forcing unused hosts. */
+export function ZoraRuntimeCapabilities({
+  bottomSheet,
+  children,
+  toast,
+}: ZoraRuntimeCapabilitiesProps) {
+  const toastContent = toast ? (
+    <SurfaceToastProvider {...(toast === true ? {} : toast)}>{children}</SurfaceToastProvider>
+  ) : (
+    children
+  );
 
-  return <SurfaceToastProvider {...(toast === true ? {} : toast)}>{children}</SurfaceToastProvider>;
+  return bottomSheet ? <BottomSheetProvider>{toastContent}</BottomSheetProvider> : toastContent;
 }
