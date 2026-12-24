@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v35.0.1",
+      "value": "v35.1.0",
       "color": "cb3837"
     },
     {
@@ -7772,6 +7772,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/structure-projection/projectObjectFields.ts",
+        "src/features/structure-projection/projectUnionChoices.ts",
         "src/features/structure-projection/utils/collectFragments.ts",
         "src/features/structure-projection/utils/createBindingEntry.ts",
         "src/features/structure-projection/utils/createContainerFragment.ts",
@@ -7792,6 +7793,26 @@
       ]
     },
     {
+      "path": "src/features/structure-projection/projectUnionChoices.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createEventValue.ts",
+        "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
+        "src/features/structure-projection/utils/createMutationEvent.ts",
+        "src/features/structure-projection/utils/createNodeId.ts",
+        "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createPresentationKey.ts",
+        "src/features/structure-projection/utils/createStateValue.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "projectUnionChoices"
+      ]
+    },
+    {
       "path": "src/features/structure-projection/public.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -7799,6 +7820,7 @@
         "projectStructure",
         "StructureEditorHint",
         "StructurePresentation",
+        "StructurePresentationChoice",
         "StructurePresentationHint",
         "StructurePresentationOption",
         "StructureProjectionDiagnostic",
@@ -8056,6 +8078,14 @@
       ]
     },
     {
+      "path": "src/features/structure-projection/utils/createPresentationKey.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createPresentationKey"
+      ]
+    },
+    {
       "path": "src/features/structure-projection/utils/createRemoveButton.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -8127,6 +8157,7 @@
       "path": "src/features/structure-projection/utils/resolveHint.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/structure-projection/utils/createPresentationKey.ts",
         "src/types/structure-projection.ts"
       ],
       "exports": [
@@ -11851,6 +11882,7 @@
       "exports": [
         "StructureEditorHint",
         "StructurePresentation",
+        "StructurePresentationChoice",
         "StructurePresentationHint",
         "StructurePresentationOption",
         "StructureProjectChild",
@@ -96678,12 +96710,12 @@
     },
     {
       "name": "projectUnion",
-      "description": "Project a union through its active variant; discriminated unions add a variant Select.",
+      "description": "Project a union through its active variant. Discriminated unions add a variant Select; open unions\nadd one over the owner-declared choices.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 39,
+        "line": 43,
         "column": 1
       }
     },
@@ -96694,7 +96726,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 62,
+        "line": 74,
         "column": 1
       }
     },
@@ -96705,7 +96737,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 96,
+        "line": 108,
         "column": 1
       }
     },
@@ -96716,7 +96748,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 134,
+        "line": 146,
         "column": 1
       }
     },
@@ -96727,7 +96759,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 211,
+        "line": 223,
         "column": 1
       }
     },
@@ -96738,7 +96770,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 229,
+        "line": 241,
         "column": 1
       }
     },
@@ -96749,7 +96781,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 265,
+        "line": 277,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectUnionChoices",
+      "description": "Add a Select over the owner-declared forms of an open union above the current value. A selection is\none Structure `set` of the whole union value, so the owner acknowledges or rejects it like any\nother write and nothing but the owner value records the active form.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnionChoices.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchVariants",
+      "description": "The union variants one value satisfies; empty when the union rejects it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnionChoices.ts",
+        "line": 38,
+        "column": 9
+      }
+    },
+    {
+      "name": "resolveActiveChoice",
+      "description": "The one choice that describes the current value; several equally good ones select nothing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnionChoices.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "createChoiceSelector",
+      "description": "Offer the choices under opaque keys, because controls select strings and values may be objects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/projectUnionChoices.ts",
+        "line": 104,
         "column": 1
       }
     },
@@ -97073,6 +97149,17 @@
       }
     },
     {
+      "name": "createPresentationKey",
+      "description": "The presentation key of a value or pattern path: URI-encoded segments, keeping `*` wildcards.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createPresentationKey.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "createRemoveButton",
       "description": "Create the Button that unsets one list item, collection entry or set member.",
       "see": [],
@@ -97145,19 +97232,8 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/resolveHint.ts",
-        "line": 10,
+        "line": 12,
         "column": 1
-      }
-    },
-    {
-      "name": "toKey",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/structure-projection/utils/resolveHint.ts",
-        "line": 14,
-        "column": 9
       }
     },
     {
@@ -105474,6 +105550,11 @@
       },
       {
         "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
         "toPath": "src/features/structure-projection/utils/collectFragments.ts",
         "sourcePath": "src/features/structure-projection/projectUnion.ts"
       },
@@ -105536,6 +105617,61 @@
         "fromPath": "src/features/structure-projection/projectUnion.ts",
         "toPath": "src/features/structure-projection/utils/resolveHint.ts",
         "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/createEventValue.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/createFieldNode.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/createNodeId.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/createPresentationKey.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/createStateValue.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnionChoices.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
       },
       {
         "fromPath": "src/features/structure-projection/public.ts",
@@ -107345,6 +107481,11 @@
       {
         "fromPath": "src/features/structure-projection/utils/resolveHint.ts",
         "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/resolveHint.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/resolveHint.ts",
+        "toPath": "src/features/structure-projection/utils/createPresentationKey.ts",
         "sourcePath": "src/features/structure-projection/utils/resolveHint.ts"
       },
       {
@@ -114918,14 +115059,32 @@
       },
       {
         "fromSymbol": "projectUnion",
+        "toSymbol": "projectDiscriminatedUnion",
+        "callExpression": "projectDiscriminatedUnion",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectUnion",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectUnion",
+        "toSymbol": "projectUnionChoices",
+        "callExpression": "projectUnionChoices",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectUnion.ts",
         "toSymbol": "projectOpenUnion",
         "callExpression": "projectOpenUnion",
         "sourcePath": "src/features/structure-projection/projectUnion.ts"
       },
       {
         "fromSymbol": "projectUnion",
-        "toSymbol": "projectDiscriminatedUnion",
-        "callExpression": "projectDiscriminatedUnion",
+        "toSymbol": "projectOpenUnion",
+        "callExpression": "projectOpenUnion",
         "sourcePath": "src/features/structure-projection/projectUnion.ts"
       },
       {
@@ -115083,6 +115242,120 @@
         "toSymbol": "createNodeId",
         "callExpression": "createNodeId",
         "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "projectUnionChoices",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectUnionChoices.ts",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectUnionChoices.ts",
+        "toSymbol": "matchVariants",
+        "callExpression": "matchVariants",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "projectUnionChoices",
+        "toSymbol": "resolveActiveChoice",
+        "callExpression": "resolveActiveChoice",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectUnionChoices.ts",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "projectUnionChoices",
+        "toSymbol": "projectMember",
+        "callExpression": "projectMember",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "projectUnionChoices",
+        "toSymbol": "createPresentationKey",
+        "callExpression": "createPresentationKey",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "projectUnionChoices",
+        "toSymbol": "createChoiceSelector",
+        "callExpression": "createChoiceSelector",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "projectUnionChoices",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "createChoiceSelector",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "createChoiceSelector",
+        "toSymbol": "createNodeId",
+        "callExpression": "createNodeId",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "createChoiceSelector",
+        "toSymbol": "createEventValue",
+        "callExpression": "createEventValue",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "createChoiceSelector",
+        "toSymbol": "createFieldNode",
+        "callExpression": "createFieldNode",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "createChoiceSelector",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "createChoiceSelector",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "createChoiceSelector",
+        "toSymbol": "createMutationEvent",
+        "callExpression": "createMutationEvent",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "createChoiceSelector",
+        "toSymbol": "createPathExpression",
+        "callExpression": "createPathExpression",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectUnionChoices.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "createChoiceSelector",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
       },
       {
         "fromSymbol": "src/features/time-picker/timePickerMeta.ts",
@@ -117792,8 +118065,8 @@
       },
       {
         "fromSymbol": "resolveHint",
-        "toSymbol": "toKey",
-        "callExpression": "toKey",
+        "toSymbol": "createPresentationKey",
+        "callExpression": "createPresentationKey",
         "sourcePath": "src/features/structure-projection/utils/resolveHint.ts"
       },
       {
