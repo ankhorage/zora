@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { type ProgressBarProps, resolveProgressRole } from '../../../../types/progress';
+import { resolveSurfaceColor } from '@ankhorage/surface/theme';
+
+import type { ProgressBarProps } from '../../../../types/progress';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -35,7 +37,7 @@ function ProgressBarInner({
   const { theme } = useZoraTheme();
   const fraction = resolveProgressFraction({ value, max });
   const height = resolveProgressHeight(size);
-  const role = resolveProgressRole(theme, color);
+  const role = resolveSurfaceColor(theme, color);
 
   return (
     <View

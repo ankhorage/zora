@@ -3,7 +3,7 @@ import type { ButtonIconSpec } from '@ankhorage/surface';
 import type { ZoraButtonVariant } from './button';
 import type { ButtonGroupProps } from './button-group';
 import type { ZoraControlSize } from './control';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export type ActionGroupPresentation = 'icon' | 'icon-text' | 'text';
 
@@ -24,7 +24,7 @@ export interface ActionGroupIconAction extends ActionGroupAction {
 }
 
 export interface ActionGroupBaseProps extends ButtonGroupProps {
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   size?: ZoraControlSize;
   variant?: ZoraButtonVariant;
 }

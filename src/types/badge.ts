@@ -4,7 +4,7 @@ import type { BadgeProps as SurfaceBadgeProps } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraControlSize } from './control';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export type ZoraBadgeVariant = NonNullable<SurfaceBadgeProps['variant']>;
 
@@ -13,7 +13,7 @@ export interface BadgeProps
     ZoraBaseProps,
     Omit<SurfaceBadgeProps, 'color' | 'content' | 'mode' | 'size' | 'themeId' | 'variant'> {
   children?: React.ReactNode;
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   size?: ZoraControlSize;
   variant?: ZoraBadgeVariant;
 }

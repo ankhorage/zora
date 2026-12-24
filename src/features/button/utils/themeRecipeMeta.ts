@@ -7,7 +7,7 @@ export const buttonThemeRecipeMeta = {
   description: 'Maps shared semantic choices into Button presentation defaults.',
   fields: {
     color: {
-      type: 'choice',
+      type: 'color',
       label: 'Color',
       options: ZORA_COLORS,
       default: 'primary',

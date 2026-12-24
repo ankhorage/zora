@@ -1,4 +1,5 @@
 import type { ZoraComponentMeta } from '../../types/authoring';
+import { AVATAR_PROP_FIELDS } from '../avatar/constants/fields';
 
 export const chatListItemMeta = {
   name: 'ChatListItem',
@@ -25,6 +26,12 @@ export const chatListItemMeta = {
       default: 'Ada Lovelace',
       label: 'Title',
       type: 'string',
+    },
+    avatar: {
+      category: 'Content',
+      label: 'Avatar',
+      type: 'object',
+      fields: AVATAR_PROP_FIELDS,
     },
     preview: {
       category: 'Content',

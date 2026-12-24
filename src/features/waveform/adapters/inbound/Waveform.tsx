@@ -1,8 +1,8 @@
 import React from 'react';
 
+import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 import { Waveform as VisualizationWaveform } from '@ankhorage/visualizations/react-native';
 
-import { resolveProgressRole } from '../../../../types/progress';
 import type { WaveformProps } from '../../../../types/waveform';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
@@ -44,9 +44,9 @@ function WaveformInner({
       <VisualizationWaveform
         {...rendererProps}
         accessibilityLabel={accessibilityLabel}
-        color={resolveProgressRole(theme, color).base}
+        color={resolveSurfaceColor(theme, color).base}
         height={height}
-        progressColor={resolveProgressRole(theme, progressColor).base}
+        progressColor={resolveSurfaceColor(theme, progressColor).base}
         width={width}
         onRangeChange={passive ? undefined : rendererProps.onRangeChange}
         onSeek={passive || !onSeek ? undefined : seek}

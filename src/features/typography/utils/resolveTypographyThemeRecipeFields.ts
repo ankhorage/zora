@@ -1,6 +1,7 @@
 import type { ThemeRecipeOverrideValue } from '@ankhorage/contracts';
 
-import { ZORA_COLORS, ZORA_EMPHASES } from '../../theme/colorModel';
+import { ZORA_EMPHASES } from '../../theme/colorModel';
+import { readZoraColorValue } from '../../theme/utils/readZoraColorValue';
 
 const ALIGNMENTS = ['auto', 'left', 'right', 'center', 'justify'] as const;
 const WEIGHTS = ['regular', 'medium', 'semiBold', 'bold'] as const;
@@ -10,7 +11,7 @@ export function resolveTypographyThemeRecipeFields(
   fields: Readonly<Record<string, ThemeRecipeOverrideValue>>,
 ) {
   return {
-    color: readChoice(fields.color, ZORA_COLORS),
+    color: readZoraColorValue(fields.color),
     emphasis: readChoice(fields.emphasis, ZORA_EMPHASES),
     align: readChoice(fields.align, ALIGNMENTS),
     weight: readChoice(fields.weight, WEIGHTS),

@@ -2,6 +2,7 @@ import {
   CHESS_ALLOWED_CHILDREN,
   CONTAINER_ALLOWED_CHILDREN,
   GAME_ALLOWED_CHILDREN,
+  PAINT_COLOR_VALUE,
   TABLETOP_ALLOWED_CHILDREN,
 } from '../../constants/authoring';
 import { COMPONENT_THEME_AUTHORING } from '../../constants/authoring';
@@ -44,7 +45,7 @@ export const cardMeta = {
     maxWidth: RELATIVE_WIDTH_PROPS.maxWidth,
     flex: RESPONSIVE_FLEX_GAP_PROPS.flex,
     bg: {
-      type: 'color',
+      ...PAINT_COLOR_VALUE,
       category: 'Style',
       label: 'Background',
       authoring: { authority: 'instance' },

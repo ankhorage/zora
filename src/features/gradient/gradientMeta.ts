@@ -1,4 +1,4 @@
-import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
+import { CONTAINER_ALLOWED_CHILDREN, PAINT_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const gradientMeta = {
@@ -15,6 +15,7 @@ export const gradientMeta = {
       category: 'Style',
       label: 'Colors',
       type: 'array',
+      elementSchema: PAINT_COLOR_VALUE,
     },
     locations: { category: 'Style', label: 'Locations', type: 'array' },
     width: { category: 'Layout', label: 'Width', type: 'number' },

@@ -562,9 +562,10 @@ describe('ZORA_COMPONENT_META invariants', () => {
       {
         key: 'status',
         schema: {
-          type: 'enum',
+          type: 'color',
           category: 'State',
           label: 'Status',
+          colorDomain: { roles: ZORA_COLORS, swatchReference: true },
           enum: ZORA_COLORS,
         },
       },
@@ -580,11 +581,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       },
       {
         key: 'markerAlt',
-        schema: {
-          category: 'Accessibility',
-          label: 'Marker alternative text',
-          type: 'string',
-        },
+        schema: { category: 'Accessibility', label: 'Marker alternative text', type: 'string' },
       },
     ]);
   });

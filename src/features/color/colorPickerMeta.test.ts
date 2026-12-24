@@ -47,8 +47,12 @@ test('ColorPicker exposes serializable instance props and a hex blueprint only',
   for (const schema of Object.values(props)) {
     expect(schema.authoring).toEqual({ authority: 'instance' });
   }
-  expect(props.primaryColor.type).toBe('string');
-  expect(colorPickerMeta.bindings.props.primaryColor.value).toEqual({ type: 'string' });
+  expect(props.primaryColor.type).toBe('color');
+  expect(props.primaryColor.colorDomain).toEqual({ scalar: 'opaqueHex' });
+  expect(colorPickerMeta.bindings.props.primaryColor.value).toEqual({
+    type: 'color',
+    colorDomain: { scalar: 'opaqueHex' },
+  });
   expect(isHexColor(blueprint.defaultProps.primaryColor)).toBe(true);
   expect(JSON.parse(JSON.stringify(blueprint))).toEqual(blueprint);
 });

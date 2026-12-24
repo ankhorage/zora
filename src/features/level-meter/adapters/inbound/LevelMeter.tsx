@@ -1,9 +1,9 @@
 import React from 'react';
 
+import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 import { LevelMeter as VisualizationLevelMeter } from '@ankhorage/visualizations/react-native';
 
 import type { LevelMeterProps } from '../../../../types/level-meter';
-import { resolveProgressRole } from '../../../../types/progress';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -32,9 +32,9 @@ function LevelMeterInner({
       <VisualizationLevelMeter
         accessibilityLabel={accessibilityLabel}
         backgroundColor={theme.semantics.neutral.surface}
-        color={resolveProgressRole(theme, color).base}
+        color={resolveSurfaceColor(theme, color).base}
         height={height}
-        peakColor={resolveProgressRole(theme, peakColor).base}
+        peakColor={resolveSurfaceColor(theme, peakColor).base}
         scale={scale}
         state={state}
         width={width}

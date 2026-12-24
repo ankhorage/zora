@@ -2,7 +2,7 @@ import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraControlSize } from './control';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export type SegmentedControlPresentation = 'icon' | 'icon-text' | 'text';
 
@@ -17,7 +17,7 @@ export interface SegmentedControlItem<TValue extends string = string> {
 
 export interface SegmentedControlProps<TValue extends string = string> extends ZoraBaseProps {
   items: readonly SegmentedControlItem<TValue>[];
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   disabled?: boolean;
   presentation?: SegmentedControlPresentation;
   size?: ZoraControlSize;

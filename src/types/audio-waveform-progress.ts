@@ -1,7 +1,7 @@
 import type { WaveformData } from '@ankhorage/visualizations';
 
 import type { ZoraBaseProps } from './base';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 /** Portable AudioWaveformProgress props accepted by an AppManifest node. */
 export interface AudioWaveformProgressManifestProps {
@@ -13,9 +13,9 @@ export interface AudioWaveformProgressManifestProps {
   /** Total duration in seconds. */
   readonly duration?: number;
   readonly height?: number;
-  readonly playedColor?: ZoraColor;
+  readonly playedColor?: ZoraColorValue;
   readonly showTime?: boolean;
-  readonly unplayedColor?: ZoraColor;
+  readonly unplayedColor?: ZoraColorValue;
   readonly width?: number;
 }
 

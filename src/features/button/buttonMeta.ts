@@ -1,6 +1,9 @@
-import { COMPONENT_THEME_AUTHORING } from '../../constants/authoring';
+import {
+  BOX_PAINT_PROPS,
+  COMPONENT_THEME_AUTHORING,
+  ROLE_COLOR_VALUE,
+} from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 export const buttonMeta = {
   name: 'Button',
@@ -41,12 +44,12 @@ export const buttonMeta = {
       default: 'horizontal',
     },
     color: {
-      type: 'enum',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Color',
-      enum: [...ZORA_COLORS],
       authoring: COMPONENT_THEME_AUTHORING,
     },
+    ...BOX_PAINT_PROPS,
     variant: {
       type: 'enum',
       category: 'Style',

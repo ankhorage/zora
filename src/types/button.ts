@@ -4,7 +4,7 @@ import type { ButtonIconSpec, ButtonProps as SurfaceButtonProps } from '@ankhora
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraControlSize } from './control';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export type ZoraButtonVariant = NonNullable<SurfaceButtonProps['variant']>;
 
@@ -14,7 +14,7 @@ export type ZoraButtonLabel = Exclude<ReactNode, boolean | null | undefined>;
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 interface ZoraButtonOwnProps extends ZoraBaseProps {
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   leadingIcon?: ButtonIconSpec;
   size?: ZoraControlSize;
   trailingIcon?: ButtonIconSpec;

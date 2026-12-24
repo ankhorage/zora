@@ -1,4 +1,5 @@
 import type { ThemeConfig, ThemeRecipeOverrideValue } from '@ankhorage/contracts';
+import { isSwatchReference } from '@ankhorage/surface/theme';
 
 import type {
   ZoraThemeRecipeFieldMeta,
@@ -58,10 +59,11 @@ function validateFieldValue(
     }
     return;
   }
+  if (meta.type === 'color' && isSwatchReference(value)) return;
   if (typeof value !== 'string') {
     throw new TypeError(`Theme recipe ${recipeName}.${fieldName} must be a string.`);
   }
-  if (meta.type === 'choice' && !meta.options.includes(value)) {
+  if ((meta.type === 'choice' || meta.type === 'color') && !hasOption(meta.options, value)) {
     throw new RangeError(`Invalid theme recipe choice for ${recipeName}.${fieldName}: ${value}.`);
   }
   if (meta.type === 'token' && !hasThemeToken(theme, meta.tokenFamily, value)) {
@@ -69,6 +71,11 @@ function validateFieldValue(
       `Unknown ${meta.tokenFamily} token for ${recipeName}.${fieldName}: ${value}.`,
     );
   }
+}
+
+/*** Check a persisted string against a field's declared options. */
+function hasOption(options: readonly string[], value: string): boolean {
+  return options.includes(value);
 }
 
 /*** Check whether one runtime theme exposes the referenced token. */

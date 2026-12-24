@@ -1,5 +1,6 @@
 import { COLOR_HARMONY_CATALOG } from '@ankhorage/color-theory';
 
+import { OPAQUE_HEX_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 import { zoraDefaultTheme } from '../theme/zoraDefaultTheme';
 
@@ -54,7 +55,7 @@ export const colorPickerMeta = {
       primaryColor: {
         label: 'Primary color',
         description: 'Controlled opaque six-digit hex color (#RRGGBB).',
-        value: { type: 'string' },
+        value: { type: 'color', colorDomain: OPAQUE_HEX_COLOR_VALUE.colorDomain },
         acceptsFallback: true,
         acceptsTransforms: true,
       },
@@ -111,7 +112,7 @@ export const colorPickerMeta = {
     primaryColor: {
       category: 'Content',
       label: 'Primary color (#RRGGBB)',
-      type: 'string',
+      ...OPAQUE_HEX_COLOR_VALUE,
       authoring: INSTANCE_AUTHORING,
     },
     harmony: {

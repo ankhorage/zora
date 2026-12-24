@@ -1,5 +1,5 @@
+import { ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 export const oauthProviderButtonMeta = {
   name: 'OAuthProviderButton',
@@ -52,10 +52,9 @@ export const oauthProviderButtonMeta = {
       default: 'outline',
     },
     color: {
-      type: 'enum',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Color',
-      enum: [...ZORA_COLORS],
       default: 'neutral',
     },
   },

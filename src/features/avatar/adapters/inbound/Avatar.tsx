@@ -1,10 +1,10 @@
 import React from 'react';
 import { Image } from 'react-native';
 
-import type { RoleSemantics, SurfaceTheme } from '@ankhorage/surface';
+import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 
 import type { AvatarProps, AvatarShape, AvatarSize } from '../../../../types/avatar';
-import type { ZoraColor } from '../../../../types/theme';
+import type { ZoraColorValue } from '../../../../types/theme';
 import { Icon } from '../../../icon/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
@@ -32,33 +32,7 @@ function resolveAvatarSize(size: AvatarSize): number {
   }
 }
 
-function resolveRoleSemantics(theme: SurfaceTheme, color: ZoraColor): RoleSemantics {
-  switch (color) {
-    case 'secondary':
-      return theme.semantics.secondary;
-    case 'tertiary':
-      return theme.semantics.accent;
-    case 'quaternary':
-      return theme.semantics.highlight;
-    case 'primary':
-      return theme.semantics.action.primary;
-    case 'error':
-      return theme.semantics.error;
-    case 'info':
-      return theme.semantics.info;
-    case 'danger':
-      return theme.semantics.action.danger;
-    case 'success':
-      return theme.semantics.success;
-    case 'warning':
-      return theme.semantics.warning;
-    case 'neutral':
-    default:
-      return theme.semantics.action.neutral;
-  }
-}
-
-function resolveTextColor(color: ZoraColor): undefined | ZoraColor {
+function resolveTextColor(color: ZoraColorValue): undefined | ZoraColorValue {
   return color === 'neutral' ? undefined : color;
 }
 
@@ -98,7 +72,7 @@ function AvatarInner({
   const { theme } = useZoraTheme();
   const resolvedSize = resolveAvatarSize(size);
   const resolvedInitials = initials ?? resolveAvatarInitials(name);
-  const role = resolveRoleSemantics(theme, color);
+  const role = resolveSurfaceColor(theme, color);
   const backgroundColor = color === 'neutral' ? theme.semantics.neutral.surface : role.softBg;
   const contentColor = color === 'neutral' ? theme.semantics.content.default : role.base;
   const radius = resolveRadius(shape);

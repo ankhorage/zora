@@ -1,3 +1,4 @@
+import { ROLE_COLOR_PROP } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const badgeMeta = {
@@ -10,11 +11,7 @@ export const badgeMeta = {
       category: 'Content',
       type: 'string',
     },
-    color: {
-      type: 'enum',
-      category: 'Style',
-      enum: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
-    },
+    color: ROLE_COLOR_PROP,
     variant: {
       type: 'enum',
       category: 'Style',

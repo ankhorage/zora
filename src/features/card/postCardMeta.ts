@@ -1,6 +1,12 @@
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { avatarMeta } from '../avatar/avatarMeta';
+import { AVATAR_PROP_FIELDS } from '../avatar/constants/fields';
+
+const AUTHOR_PROP_FIELDS = [
+  { key: 'name', schema: { label: 'Name', type: 'string' } },
+  { key: 'subtitle', schema: { label: 'Subtitle', type: 'string' } },
+  { key: 'avatar', schema: { label: 'Avatar', type: 'object', fields: AVATAR_PROP_FIELDS } },
+] as const;
 
 export const postCardMeta = {
   name: 'PostCard',
@@ -34,38 +40,31 @@ export const postCardMeta = {
       type: 'object',
       category: 'Content',
       label: 'Author',
-      itemSchema: [
-        {
-          key: 'name',
-          schema: {
-            category: 'Content',
-            label: 'Name',
-            type: 'string',
-          },
-        },
-        {
-          key: 'subtitle',
-          schema: {
-            category: 'Content',
-            label: 'Subtitle',
-            type: 'string',
-          },
-        },
-        {
-          key: 'avatar',
-          schema: {
-            type: 'object',
-            category: 'Content',
-            label: 'Avatar',
-            itemSchema: Object.entries(avatarMeta.props).map(([key, schema]) => ({ key, schema })),
-          },
-        },
-      ],
+      fields: AUTHOR_PROP_FIELDS,
     },
     text: {
       category: 'Content',
       label: 'Text',
       type: 'string',
+    },
+    comments: {
+      type: 'array',
+      category: 'Content',
+      label: 'Comments',
+      itemSchema: [
+        { key: 'id', schema: { category: 'Identity', label: 'Id', type: 'string' } },
+        { key: 'text', schema: { category: 'Content', label: 'Text', type: 'string' } },
+        { key: 'meta', schema: { category: 'Content', label: 'Meta', type: 'string' } },
+        {
+          key: 'author',
+          schema: {
+            category: 'Content',
+            label: 'Author',
+            type: 'object',
+            fields: AUTHOR_PROP_FIELDS,
+          },
+        },
+      ],
     },
     contentOrder: {
       type: 'enum',

@@ -1,4 +1,5 @@
 import {
+  BOX_PAINT_PROPS,
   CHESS_ALLOWED_CHILDREN,
   CONTAINER_ALLOWED_CHILDREN,
   GAME_ALLOWED_CHILDREN,
@@ -20,6 +21,7 @@ export const gridMeta = {
   ],
   props: {
     ...LAYOUT_PROPS,
+    ...BOX_PAINT_PROPS,
     cols: { category: 'Layout', default: 1, responsive: true, type: 'number' },
     gap: { category: 'Spacing', responsive: true, type: 'spacing' },
     rowGap: { category: 'Spacing', responsive: true, type: 'spacing' },

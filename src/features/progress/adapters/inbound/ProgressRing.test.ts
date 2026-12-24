@@ -22,7 +22,7 @@ describe('ProgressRing public contract', () => {
     expect(source).toContain('accessibilityRole="progressbar"');
     expect(source).toContain('accessibilityValue={{');
     expect(source).toContain('resolveProgressFraction({ max, value })');
-    expect(source).toContain('resolveProgressRole(theme, color)');
+    expect(source).toContain('resolveSurfaceColor(theme, color)');
     expect(source).not.toMatch(/#[0-9A-Fa-f]{3,8}|rgba?\(|hsla?\(/);
   });
 

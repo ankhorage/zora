@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test';
 
+import { ZORA_COMPONENT_META } from '../registry/componentMeta';
+
 import { modalMeta } from './modalMeta';
 
 test('Modal exposes the published React Native adapter and serializable manifest contract', async () => {
@@ -15,5 +17,15 @@ test('Modal exposes the published React Native adapter and serializable manifest
     label: 'Orientation change',
     eventType: 'modal.orientationChange',
     payloadFields: [{ label: 'Orientation', path: 'orientation', type: 'string' }],
+  });
+});
+
+test('Modal declares backdropColor as paint with swatch references, also for bindings', () => {
+  const colorDomain = { scalar: 'paint', swatchReference: true } as const;
+
+  expect(modalMeta.props.backdropColor).toMatchObject({ type: 'color', colorDomain });
+  expect(ZORA_COMPONENT_META.Modal?.bindings?.props?.backdropColor?.value).toEqual({
+    type: 'color',
+    colorDomain,
   });
 });

@@ -4,7 +4,7 @@ import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraControlSize } from './control';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export interface ChipGroupItem<TValue extends string = string> {
   label: React.ReactNode;
@@ -16,7 +16,7 @@ export interface ChipGroupItem<TValue extends string = string> {
 
 interface ChipGroupBaseProps<TValue extends string> extends ZoraBaseProps {
   items: readonly ChipGroupItem<TValue>[];
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   disabled?: boolean;
   size?: ZoraControlSize;
   wrap?: boolean;

@@ -5,6 +5,8 @@ import {
 } from '../../constants/dataTable';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+import { DATA_TABLE_CELL_DEFINITIONS } from './constants/cellDefinitions';
+
 export const dataTableMeta = {
   name: 'DataTable',
   category: 'component',
@@ -72,14 +74,19 @@ export const dataTableMeta = {
   },
   props: {
     rows: { category: 'Data', type: 'array' },
-    rowKey: { category: 'Identity', label: 'Row identity field', type: 'string' },
+    rowKey: {
+      category: 'Identity',
+      format: 'dataField',
+      label: 'Row identity field',
+      type: 'string',
+    },
     columns: {
       type: 'array',
       category: 'Data',
       itemSchema: [
         { key: 'id', schema: { category: 'Identity', type: 'string' } },
         { key: 'header', schema: { category: 'Content', type: 'string' } },
-        { key: 'accessor', schema: { category: 'Data', type: 'string' } },
+        { key: 'accessor', schema: { category: 'Data', format: 'dataField', type: 'string' } },
         {
           key: 'align',
           schema: { type: 'enum', category: 'Layout', enum: ['start', 'center', 'end'] },
@@ -92,10 +99,12 @@ export const dataTableMeta = {
           schema: {
             category: 'Content',
             label: 'Portable cell presentation',
+            ref: 'cell',
             type: 'object',
           },
         },
       ],
+      definitions: DATA_TABLE_CELL_DEFINITIONS,
     },
     selectedRowIds: { category: 'Selection', label: 'Selected row IDs', type: 'array' },
     activeRowId: { category: 'Selection', label: 'Active row ID', type: 'string' },
