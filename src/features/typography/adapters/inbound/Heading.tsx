@@ -77,9 +77,6 @@ function HeadingInner({
   const content = resolveHeadingContent({ children, text, i18nKey });
   const resolvedSize =
     resolveResponsive(size ?? themeRecipe.size, breakpoint) ?? resolveHeadingSizeFromLevel(level);
-  const resolvedColor = resolveResponsive(color ?? themeRecipe.color, breakpoint);
-  const resolvedEmphasis =
-    resolveResponsive(emphasis ?? themeRecipe.emphasis, breakpoint) ?? 'default';
   const resolvedAlign = resolveResponsive(align ?? themeRecipe.align, breakpoint);
   const resolvedWeight = resolveResponsive(weight ?? themeRecipe.weight, breakpoint);
 
@@ -101,8 +98,8 @@ function HeadingInner({
           italic: italic ?? themeRecipe.italic ?? false,
           level,
           size: resolvedSize,
-          color: resolvedColor,
-          emphasis: resolvedEmphasis,
+          color: color ?? themeRecipe.color,
+          emphasis: emphasis ?? themeRecipe.emphasis,
           weight: resolvedWeight,
         }),
         style,

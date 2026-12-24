@@ -361,13 +361,12 @@ describe('resolveTextStyle', () => {
     expect(style.fontFamily).toBe('ZoraMediumItalic');
   });
 
-  test('resolves responsive variant, color, emphasis, align, and weight values', () => {
+  test('resolves responsive variant, align, and weight values with a breakpoint-independent color', () => {
     const style = resolveTextStyle({
       theme,
       breakpoint: 'md',
       variant: { base: 'bodySmall', md: 'lead' },
-      emphasis: { base: 'muted', md: 'default' },
-      color: { base: 'neutral', md: 'primary' },
+      color: 'primary',
       align: { base: 'center', md: 'left' },
       weight: { base: 'regular', md: 'semiBold' },
     });

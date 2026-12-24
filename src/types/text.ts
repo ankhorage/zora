@@ -28,9 +28,9 @@ export interface TextProps extends ZoraBaseProps {
   accessibilityRole?: AccessibilityRole;
   align?: Responsive<TextAlign>;
   children?: React.ReactNode;
-  color?: Responsive<TextColor>;
+  color?: TextColor;
   ellipsizeMode?: 'clip' | 'head' | 'middle' | 'tail';
-  emphasis?: Responsive<TextEmphasis>;
+  emphasis?: TextEmphasis;
   i18nKey?: string;
   italic?: boolean;
   nativeID?: string;
