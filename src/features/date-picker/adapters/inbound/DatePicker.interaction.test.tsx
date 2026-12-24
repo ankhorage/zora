@@ -46,6 +46,13 @@ test('offers month date selection without Calendar view switching', async () => 
       expect(document.querySelector('[data-testid="picker-today"]')).not.toBeNull();
 
       await click('picker-next');
+      // The date-only grid stays at seven fixed compact cells and never measures its parent.
+      expect(document.querySelector('[data-testid="picker-month"]')).toBeNull();
+      const gridStyle = document
+        .querySelector('[data-testid="picker-grid"]')
+        ?.getAttribute('style');
+      expect(gridStyle).toContain('width: 294px');
+      expect(gridStyle).toContain('height: 252px');
       await click('picker-day-2024-03-20');
 
       expect(values).toEqual(['2024-03-20']);
