@@ -25,6 +25,11 @@ interface BrowserArtifact {
   readonly ZoraProvider: typeof ZoraProviderComponent;
 }
 
+/*** A host node carrying React Native Web's registered layout callback. */
+type LayoutElement = HTMLElement & {
+  __reactLayoutHandler?: (event: { nativeEvent: { layout: { width: number } } }) => void;
+};
+
 /*** Load the generated Calendar and provider through one browser-conditioned module graph. */
 async function loadCalendar() {
   browserArtifact ??= buildBrowserArtifact();
@@ -435,6 +440,148 @@ test('distinguishes today, the selected date, and adjacent-month days', async ()
       await interactAsync(() => render(today));
       expect(day(today).innerHTML).toContain('underline');
       expect(surfaceStyle(day(today))).not.toBe(surfaceStyle(day(plain)));
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
+test('lists and activates every event of a day in regular and compact month views', async () => {
+  const { Calendar, ZoraProvider } = await loadCalendar();
+
+  await withBrowserAsync(async (host) => {
+    const activations: string[] = [];
+    const selections: string[] = [];
+    const root = createRoot(host);
+    const events = ['first', 'second', 'third'].map((id) => ({
+      id,
+      metadata: { label: `Mapped ${id}` },
+      range: {
+        allDay: false as const,
+        duration: 'PT1M',
+        start: '2026-12-24T01:00:00Z',
+        timeZone: 'Europe/Zurich' as const,
+      },
+      title: `Provider ${id}`,
+    }));
+    try {
+      await interactAsync(() =>
+        root.render(
+          <ZoraProvider mode="light">
+            {(['compact', 'regular'] as const).map((density) => (
+              <Calendar
+                defaultDisplayedDate="2026-12-24"
+                density={density}
+                eventPresentation={{ title: 'metadata.label' }}
+                events={events}
+                key={density}
+                testID={density}
+                onEventActivate={({ eventId }) => activations.push(`${density}:${eventId}`)}
+                onSelectedDateChange={(date) => selections.push(formatDate(date))}
+              />
+            ))}
+          </ZoraProvider>,
+        ),
+      );
+
+      for (const density of ['compact', 'regular']) {
+        for (const { id } of events) {
+          const event = host.querySelector<HTMLElement>(`[data-testid="${density}-event-${id}"]`);
+          if (!event) throw new Error(`Missing ${density} month event ${id}`);
+          expect(event.textContent).toBe(`Mapped ${id}`);
+          await interactAsync(() => event.click());
+        }
+      }
+
+      expect(activations).toEqual(
+        ['compact', 'regular'].flatMap((density) => events.map(({ id }) => `${density}:${id}`)),
+      );
+      expect(selections).toEqual([]);
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
+test('aligns weekdays and dates to the measured month width while DatePicker stays fixed', async () => {
+  const { Calendar, ZoraProvider } = await loadCalendar();
+
+  await withBrowserAsync(async (host) => {
+    const root = createRoot(host);
+    const find = (testID: string) => {
+      const element = host.querySelector<LayoutElement>(`[data-testid="${testID}"]`);
+      if (!element) throw new Error(`Missing ${testID}`);
+      return element;
+    };
+    const cellStyle = (testID: string) =>
+      find(testID).closest('[style*="position: absolute"]')?.getAttribute('style');
+    try {
+      await interactAsync(() =>
+        root.render(
+          <ZoraProvider mode="light">
+            <Calendar defaultDisplayedDate="2026-12-24" density="compact" testID="sized" />
+          </ZoraProvider>,
+        ),
+      );
+
+      for (const width of [1120, 350]) {
+        await interactAsync(() =>
+          find('sized-month').__reactLayoutHandler?.({ nativeEvent: { layout: { width } } }),
+        );
+        const column = `width: ${width / 7}px`;
+        expect(find('sized-weekday-0').getAttribute('style')).toContain(column);
+        expect(find('sized-weekday-6').getAttribute('style')).toContain(column);
+        expect(cellStyle('sized-day-2026-12-24')).toContain(column);
+        expect(find('sized-grid').getAttribute('style')).toContain(`width: ${width}px`);
+      }
+    } finally {
+      await interactAsync(() => root.unmount());
+    }
+  });
+});
+
+test('gives a one-minute event a tappable extent without changing its time', async () => {
+  const { Calendar, ZoraProvider } = await loadCalendar();
+
+  await withBrowserAsync(async (host) => {
+    const activations: string[] = [];
+    const root = createRoot(host);
+    const range = {
+      allDay: false as const,
+      duration: 'PT1M',
+      start: '2026-12-24T01:00:00Z',
+      timeZone: 'Europe/Zurich' as const,
+    };
+    const events = [{ id: 'publication', range: { ...range }, title: 'Publication' }];
+    try {
+      for (const view of ['day', 'week'] as const) {
+        await interactAsync(() =>
+          root.render(
+            <ZoraProvider mode="light">
+              <Calendar
+                defaultDisplayedDate="2026-12-24"
+                events={events}
+                key={view}
+                testID="short"
+                view={view}
+                onEventActivate={({ eventId }) => activations.push(eventId)}
+              />
+            </ZoraProvider>,
+          ),
+        );
+        const interval = host.querySelector<HTMLElement>(
+          `[data-testid="short-${view}-grid-interval-2026-12-24:publication"]`,
+        );
+        if (!interval) throw new Error(`Missing short ${view} event`);
+        expect(interval.closest('[style*="position: absolute"]')?.getAttribute('style')).toContain(
+          'height: 36px',
+        );
+        expect(interval.textContent).toContain('Publication');
+        await interactAsync(() => interval.click());
+      }
+
+      expect(activations).toEqual(['publication', 'publication']);
+      expect(events[0]?.range).toEqual(range);
     } finally {
       await interactAsync(() => root.unmount());
     }

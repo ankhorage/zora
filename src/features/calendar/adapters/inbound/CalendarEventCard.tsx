@@ -8,12 +8,15 @@ import { resolveCalendarEventPresentation } from '../../application/resolveCalen
 
 /** Renders one Calendar event inside its TimeGrid-assigned interval without changing its geometry. */
 export function CalendarEventCard({
+  condensed,
   event,
   intervalId,
   presentation: configuredPresentation,
   testID,
   view,
 }: {
+  /** Short intervals show media beside the title so the title stays visible. */
+  readonly condensed: boolean;
   readonly event: TemporalEvent;
   readonly intervalId: string;
   readonly presentation: CalendarEventPresentation | undefined;
@@ -21,6 +24,10 @@ export function CalendarEventCard({
   readonly view: 'day' | 'week';
 }) {
   const presentation = resolveCalendarEventPresentation(event, configuredPresentation);
+  const leadingImage = condensed ? undefined : presentation.leadingImage;
+  const thumbnail = condensed
+    ? (presentation.thumbnail ?? presentation.leadingImage)
+    : presentation.thumbnail;
   return (
     <View
       bg="subtle"
@@ -31,21 +38,21 @@ export function CalendarEventCard({
       p="xs"
       radius="s"
     >
-      {presentation.leadingImage ? (
+      {leadingImage ? (
         <Image
           accessibilityLabel={presentation.title}
           aspectRatio={2}
-          source={presentation.leadingImage}
+          source={leadingImage}
           testID={withTestId(testID, `${view}-leading-image-${intervalId}`)}
           width="100%"
         />
       ) : null}
       <View align="center" direction="row" gap="xxs">
-        {presentation.thumbnail ? (
+        {thumbnail ? (
           <Image
             accessibilityLabel={presentation.title}
             aspectRatio={1}
-            source={presentation.thumbnail}
+            source={thumbnail}
             testID={withTestId(testID, `${view}-thumbnail-${intervalId}`)}
             width={24}
           />

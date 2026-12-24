@@ -542,3 +542,51 @@ test('navigates only valid HTTP and HTTPS portable links', async () => {
     mounted.host.remove();
   }
 });
+
+test('presents mapped labels and zoned date-times without changing rows or identity', async () => {
+  const rows = [{ at: '2026-12-24T01:00:00.000Z', id: 'a', provider: 'other', status: 'pending' }];
+  const snapshot = structuredClone(rows);
+  const container = browser.document.createElement('div');
+  const root = createRoot(container as unknown as Element);
+  const columns = [
+    {
+      header: 'Status',
+      id: 'status',
+      cell: { kind: 'badge', label: 'status', labels: { pending: 'Waiting' } },
+    },
+    {
+      header: 'Provider',
+      id: 'provider',
+      cell: { kind: 'text', value: 'provider', labels: { known: 'Known' } },
+    },
+    {
+      header: 'At',
+      id: 'at',
+      cell: {
+        kind: 'stack',
+        direction: 'column',
+        children: [{ kind: 'dateTime', locale: 'de-CH', value: 'at' }],
+      },
+    },
+  ] as const;
+
+  for (const mobile of [false, true]) {
+    mobilePresentation = mobile;
+    await act(() =>
+      Promise.resolve().then(() =>
+        root.render(
+          <DataTable columns={columns} rowKey="id" rows={rows} timeZone="Europe/Zurich" />,
+        ),
+      ),
+    );
+
+    expect(container.textContent).toContain('Waiting');
+    expect(container.textContent).toContain('other');
+    expect(container.textContent).toContain('02:00');
+    expect(container.textContent).not.toContain('2026-12-24T01:00');
+  }
+
+  expect(rows).toEqual(snapshot);
+  await act(() => Promise.resolve().then(() => root.unmount()));
+  mobilePresentation = false;
+});

@@ -40,3 +40,8 @@ test('describes serializable controlled selection and row activation manifest ev
     },
   });
 });
+
+test('describes the bindable table-level time zone', () => {
+  expect(dataTableMeta.props.timeZone.type).toBe('string');
+  expect(dataTableMeta.bindings.props.timeZone).toMatchObject({ value: { type: 'string' } });
+});
