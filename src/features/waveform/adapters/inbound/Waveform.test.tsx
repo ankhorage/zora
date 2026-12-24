@@ -28,11 +28,11 @@ await mock.module('../../../theme/adapters/inbound/withZoraThemeScope', () => ({
 }));
 
 await mock.module('../../../theme/composition/useZoraTheme', () => ({
-  useZoraTheme: () => ({ theme: {} }),
-}));
-
-await mock.module('../../../../types/progress', () => ({
-  resolveProgressRole: () => ({ base: '#000000' }),
+  useZoraTheme: () => ({
+    theme: {
+      semantics: { action: { neutral: { base: '#000000' }, primary: { base: '#000000' } } },
+    },
+  }),
 }));
 
 const { Waveform } = await import('./Waveform');

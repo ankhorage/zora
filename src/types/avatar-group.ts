@@ -4,10 +4,10 @@ import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { AvatarShape, AvatarSize } from './avatar';
 import type { ZoraBaseProps } from './base';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export interface AvatarGroupItem {
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   iconFallback?: ButtonIconSpec;
   id?: string;
   initials?: string;

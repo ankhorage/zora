@@ -4,7 +4,9 @@ import { INVERTED_POLARITY_PROP } from '../../constants/authoring';
 import {
   DATA_TABLE_ACTIVE_ROW_ID_BINDING,
   DATA_TABLE_SELECTION_EVENTS,
+  DATA_TABLE_TIME_ZONE_BINDING,
 } from '../../constants/dataTable';
+import { colorPickerMeta } from '../color/colorPickerMeta';
 import { createSelectBindingMeta } from '../form/select/createSelectBindingMeta';
 import { imageMeta } from '../image/imageMeta';
 import { READER_LOCATION_CHANGE_FIELDS, readerMeta } from '../reader/meta';
@@ -315,6 +317,10 @@ export const ZORA_BINDABLE_COMPONENT_META = {
       },
     },
   },
+  ColorPicker: {
+    ...colorPickerMeta,
+    props: { ...colorPickerMeta.props, inverted: INVERTED_POLARITY_PROP },
+  },
   DataTable: {
     name: 'DataTable',
     category: 'component',
@@ -338,6 +344,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           acceptsTransforms: true,
         },
         activeRowId: DATA_TABLE_ACTIVE_ROW_ID_BINDING,
+        timeZone: DATA_TABLE_TIME_ZONE_BINDING,
       },
       events: DATA_TABLE_SELECTION_EVENTS,
     },
@@ -346,6 +353,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
       rows: { category: 'Data', label: 'Rows', type: 'array' },
       selectedRowIds: { category: 'Selection', label: 'Selected row IDs', type: 'array' },
       activeRowId: { category: 'Selection', label: 'Active row ID', type: 'string' },
+      timeZone: { category: 'Content', label: 'Time zone', type: 'string' },
     },
   },
   Reader: {

@@ -1,5 +1,5 @@
+import { ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 export const timelineMeta = {
   name: 'Timeline',
@@ -25,10 +25,9 @@ export const timelineMeta = {
         {
           key: 'status',
           schema: {
-            type: 'enum',
+            ...ROLE_COLOR_VALUE,
             category: 'State',
             label: 'Status',
-            enum: ZORA_COLORS,
           },
         },
         {

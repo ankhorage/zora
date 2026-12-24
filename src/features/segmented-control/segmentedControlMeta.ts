@@ -1,5 +1,5 @@
+import { ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 export const segmentedControlMeta = {
   name: 'SegmentedControl',
@@ -38,7 +38,7 @@ export const segmentedControlMeta = {
       default: 'text',
     },
     disabled: { category: 'State', type: 'boolean' },
-    color: { type: 'enum', category: 'Style', label: 'Color', enum: [...ZORA_COLORS] },
+    color: { ...ROLE_COLOR_VALUE, category: 'Style', label: 'Color' },
     size: { type: 'enum', category: 'Style', enum: ['s', 'm', 'l'] },
   },
 } as const satisfies ZoraComponentMeta;

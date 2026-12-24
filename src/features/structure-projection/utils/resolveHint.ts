@@ -6,22 +6,16 @@ import type {
   StructureProjectionPosition,
 } from '../../../types/structure-projection';
 
-import { createPresentationKey } from './createPresentationKey';
-
 /*** Look up the explicit hint for a position: exact value path first, then its wildcard pattern. */
 export function resolveHint(
   context: StructureProjectionContext,
   position: StructureProjectionPosition,
 ): StructurePresentationHint {
+  const toKey = (path: readonly string[]) =>
+    path.map((segment) => (segment === '*' ? segment : encodeURIComponent(segment))).join('/');
   return (
-    readOwnProperty<StructurePresentationHint>(
-      context.presentation,
-      createPresentationKey(position.path),
-    ) ??
-    readOwnProperty<StructurePresentationHint>(
-      context.presentation,
-      createPresentationKey(position.pattern),
-    ) ??
+    readOwnProperty<StructurePresentationHint>(context.presentation, toKey(position.path)) ??
+    readOwnProperty<StructurePresentationHint>(context.presentation, toKey(position.pattern)) ??
     {}
   );
 }

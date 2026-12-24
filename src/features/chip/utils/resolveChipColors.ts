@@ -1,14 +1,15 @@
-import type { RoleSemantics, SurfaceTheme } from '@ankhorage/surface';
+import type { SurfaceTheme } from '@ankhorage/surface';
+import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 
 import type { ChipColors, ChipInteractionState } from '../../../types/chip';
-import type { ZoraColor } from '../../../types/theme';
+import type { ZoraColorValue } from '../../../types/theme';
 export function resolveChipColors({
   theme,
   color,
   selected,
   state,
 }: {
-  color: ZoraColor;
+  color: ZoraColorValue;
   selected: boolean;
   state: ChipInteractionState;
   theme: SurfaceTheme;
@@ -22,7 +23,7 @@ export function resolveChipColors({
     };
   }
 
-  const role = resolveChipRole(theme, color);
+  const role = resolveSurfaceColor(theme, color);
 
   if (selected) {
     return {
@@ -45,30 +46,4 @@ export function resolveChipColors({
     borderColor: theme.semantics.neutral.divider,
     contentColor: theme.semantics.content.default,
   };
-}
-
-function resolveChipRole(theme: SurfaceTheme, color: ZoraColor): RoleSemantics {
-  switch (color) {
-    case 'secondary':
-      return theme.semantics.secondary;
-    case 'tertiary':
-      return theme.semantics.accent;
-    case 'quaternary':
-      return theme.semantics.highlight;
-    case 'error':
-      return theme.semantics.error;
-    case 'info':
-      return theme.semantics.info;
-    case 'primary':
-      return theme.semantics.action.primary;
-    case 'danger':
-      return theme.semantics.action.danger;
-    case 'success':
-      return theme.semantics.success;
-    case 'warning':
-      return theme.semantics.warning;
-    case 'neutral':
-    default:
-      return theme.semantics.action.neutral;
-  }
 }

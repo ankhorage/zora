@@ -1,5 +1,6 @@
 import type {
   SurfaceColor,
+  SurfaceColorValue,
   SurfaceEmphasis,
   SurfacePaletteColor,
   SurfaceStatusColor,
@@ -40,4 +41,6 @@ export type {
 export type ZoraPaletteColor = SurfacePaletteColor;
 export type ZoraStatusColor = SurfaceStatusColor;
 export type ZoraColor = SurfaceColor;
+/** A semantic role name, or one exact palette or custom swatch paint with optional alpha. */
+export type ZoraColorValue = SurfaceColorValue;
 export type ZoraEmphasis = SurfaceEmphasis;

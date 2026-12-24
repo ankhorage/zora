@@ -1,7 +1,9 @@
 import {
+  BOX_PAINT_PROPS,
   CHESS_ALLOWED_CHILDREN,
   CONTAINER_ALLOWED_CHILDREN,
   GAME_ALLOWED_CHILDREN,
+  PAINT_COLOR_VALUE,
 } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
@@ -9,6 +11,7 @@ import {
   LAYOUT_PROPS,
   RELATIVE_WIDTH_PROPS,
   RESPONSIVE_FLEX_GAP_PROPS,
+  RESPONSIVE_FLEX_ITEM_PROPS,
   SAFE_AREA_EDGES,
 } from './constants';
 
@@ -26,6 +29,7 @@ export const viewMeta = {
     ...LAYOUT_PROPS,
     ...RELATIVE_WIDTH_PROPS,
     ...RESPONSIVE_FLEX_GAP_PROPS,
+    ...RESPONSIVE_FLEX_ITEM_PROPS,
     when: {
       category: 'Layout',
       label: 'Visible when',
@@ -58,9 +62,7 @@ export const viewMeta = {
       responsive: true,
     },
     wrap: { type: 'enum', category: 'Layout', enum: ['nowrap', 'wrap'], responsive: true },
-    bg: { category: 'Style', type: 'color' },
-    borderColor: { category: 'Style', type: 'color' },
-    borderWidth: { category: 'Style', type: 'number' },
+    ...BOX_PAINT_PROPS,
     backgroundLayers: {
       type: 'array',
       category: 'Style',
@@ -75,7 +77,7 @@ export const viewMeta = {
             enum: ['color', 'image', 'gradient'],
           },
         },
-        { key: 'color', schema: { category: 'Style', label: 'Color', type: 'color' } },
+        { key: 'color', schema: { category: 'Style', label: 'Color', ...PAINT_COLOR_VALUE } },
         {
           key: 'source',
           schema: { type: 'media', category: 'Style', label: 'Image', mediaKinds: ['image'] },
@@ -89,7 +91,15 @@ export const viewMeta = {
             enum: ['cover', 'contain', 'stretch', 'center'],
           },
         },
-        { key: 'colors', schema: { category: 'Style', label: 'Gradient colors', type: 'array' } },
+        {
+          key: 'colors',
+          schema: {
+            category: 'Style',
+            label: 'Gradient colors',
+            type: 'array',
+            elementSchema: PAINT_COLOR_VALUE,
+          },
+        },
         {
           key: 'locations',
           schema: { category: 'Style', label: 'Gradient locations', type: 'array' },

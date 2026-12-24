@@ -2,30 +2,22 @@ import type { ThemeRecipeOverrideValue } from '@ankhorage/contracts';
 
 import type { ZoraButtonVariant } from '../../../types/button';
 import type { ZoraControlSize } from '../../../types/control';
-import type { ZoraColor } from '../../../types/theme';
+import type { ZoraColorValue } from '../../../types/theme';
+import { readZoraColorValue } from '../../theme/utils/readZoraColorValue';
 
 import { resolveButtonRecipe } from './resolveButtonRecipe';
 
 export function resolveButtonThemeRecipe(input: {
   readonly themeFields: Readonly<Record<string, ThemeRecipeOverrideValue>>;
-  readonly color?: ZoraColor;
+  readonly color?: ZoraColorValue;
   readonly size?: ZoraControlSize;
   readonly variant?: ZoraButtonVariant;
 }) {
   return resolveButtonRecipe({
-    color: input.color ?? readColor(input.themeFields.color),
+    color: input.color ?? readZoraColorValue(input.themeFields.color),
     variant: input.variant ?? readVariant(input.themeFields.variant),
     size: input.size ?? readSize(input.themeFields.size),
   });
-}
-
-function readColor(value: ThemeRecipeOverrideValue | undefined): undefined | ZoraColor {
-  if (typeof value !== 'string') return undefined;
-  if (value === 'primary' || value === 'secondary' || value === 'tertiary') return value;
-  if (value === 'quaternary' || value === 'neutral' || value === 'danger') return value;
-  if (value === 'success' || value === 'warning' || value === 'error' || value === 'info')
-    return value;
-  return undefined;
 }
 
 function readVariant(value: ThemeRecipeOverrideValue | undefined): undefined | ZoraButtonVariant {

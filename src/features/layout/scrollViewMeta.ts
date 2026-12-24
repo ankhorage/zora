@@ -1,4 +1,4 @@
-import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
+import { BOX_PAINT_PROPS, CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 import { LAYOUT_PROPS } from './constants';
@@ -18,6 +18,7 @@ export const scrollViewMeta = {
   },
   props: {
     ...LAYOUT_PROPS,
+    ...BOX_PAINT_PROPS,
     horizontal: { category: 'Layout', default: false, type: 'boolean' },
     refreshing: { category: 'State', default: false, type: 'boolean' },
   },

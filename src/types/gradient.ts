@@ -1,12 +1,21 @@
 import type React from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 
+import type { UiComponentColorValue } from '@ankhorage/contracts';
+
 import type { ZoraBaseProps } from './base';
 import type { ViewProps } from './layout';
 
 export type GradientColor = string;
 export type GradientColors = readonly [GradientColor, GradientColor, ...GradientColor[]];
 export type GradientLocations = readonly [number, number, ...number[]];
+
+/** Authored gradient stops; swatch references are painted before they reach the host renderer. */
+type GradientPaints = readonly [
+  UiComponentColorValue,
+  UiComponentColorValue,
+  ...UiComponentColorValue[],
+];
 
 export interface GradientPoint {
   readonly x: number;
@@ -30,7 +39,7 @@ export interface GradientRendererProviderProps {
 }
 
 export interface GradientProps extends ZoraBaseProps {
-  colors: GradientColors;
+  colors: GradientPaints;
   children?: React.ReactNode;
   end?: GradientPoint;
   height?: ViewProps['height'];

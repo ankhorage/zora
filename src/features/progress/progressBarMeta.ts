@@ -1,5 +1,5 @@
+import { ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
-import { ZORA_COLORS } from '../theme/colorModel';
 
 export const progressBarMeta = {
   name: 'ProgressBar',
@@ -10,6 +10,7 @@ export const progressBarMeta = {
     label: 'ProgressBar',
     defaultProps: {
       color: 'primary',
+      labelPlacement: 'inside',
       max: 100,
       size: 'm',
       value: 50,
@@ -29,11 +30,22 @@ export const progressBarMeta = {
       type: 'number',
     },
     color: {
-      type: 'enum',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Color',
-      enum: [...ZORA_COLORS],
       default: 'primary',
+    },
+    label: {
+      category: 'Content',
+      label: 'Label',
+      type: 'string',
+    },
+    labelPlacement: {
+      type: 'enum',
+      category: 'Layout',
+      label: 'Label placement',
+      enum: ['inside'],
+      default: 'inside',
     },
     size: {
       type: 'enum',
@@ -112,18 +124,16 @@ export const progressRingMeta = {
       authoring: instanceAuthoring,
     },
     color: {
-      type: 'enum',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Progress color',
-      enum: [...ZORA_COLORS],
       default: 'primary',
       authoring: instanceAuthoring,
     },
     trackColor: {
-      type: 'enum',
+      ...ROLE_COLOR_VALUE,
       category: 'Style',
       label: 'Track color',
-      enum: [...ZORA_COLORS],
       default: 'neutral',
       authoring: instanceAuthoring,
     },

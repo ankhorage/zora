@@ -1,3 +1,4 @@
+import { ROLE_COLOR_PROP } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const ratingMeta = {
@@ -21,24 +22,7 @@ export const ratingMeta = {
   props: {
     value: { category: 'Data', label: 'Value', type: 'number' },
     max: { category: 'Data', default: 5, label: 'Maximum', type: 'number' },
-    color: {
-      type: 'enum',
-      category: 'Style',
-      label: 'Color',
-      enum: [
-        'neutral',
-        'primary',
-        'secondary',
-        'tertiary',
-        'quaternary',
-        'success',
-        'warning',
-        'danger',
-        'error',
-        'info',
-      ],
-      default: 'warning',
-    },
+    color: { ...ROLE_COLOR_PROP, default: 'warning' },
     size: { type: 'enum', category: 'Style', label: 'Size', enum: ['s', 'm', 'l'], default: 'm' },
   },
 } as const satisfies ZoraComponentMeta;

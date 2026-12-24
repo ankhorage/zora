@@ -10,7 +10,7 @@ interface ResolvedEditor {
   readonly editor: StructureEditorHint | undefined;
 }
 
-const UNMAPPED_HINTS: ReadonlySet<string> = new Set(['color', 'media', 'url']);
+const UNMAPPED_HINTS: ReadonlySet<string> = new Set(['media', 'url']);
 
 /*** Accept an editor hint only for compatible structures; report unmapped or incompatible hints explicitly. */
 export function resolveEditor(

@@ -1,7 +1,6 @@
 import React from 'react';
-import { View as NativeView, useWindowDimensions } from 'react-native';
+import { Text as NativeText, View as NativeView, useWindowDimensions } from 'react-native';
 
-import type { GridRectItem } from '@ankhorage/grid-view';
 import {
   addLocalDays,
   addLocalMonths,
@@ -21,29 +20,33 @@ import type {
 import { Button } from '../../../button/public';
 import { GridView } from '../../../grid-view/public';
 import { View } from '../../../layout/public';
+import { Pressable } from '../../../pressable/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { TimeGrid } from '../../../time-grid/public';
 import { Text } from '../../../typography/public';
 import { createCalendarAgenda } from '../../application/createCalendarAgenda';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
+import { createCalendarMonthGridItems } from '../../application/createCalendarMonthGridItems';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
 import { resolveCalendarDurationMilliseconds } from '../../application/resolveCalendarDurationMilliseconds';
+import { resolveCalendarEventPresentation } from '../../application/resolveCalendarEventPresentation';
 import { resolveCalendarVisibleTimeRange } from '../../application/resolveCalendarVisibleTimeRange';
 
 import { CalendarAgenda } from './CalendarAgenda';
+import { CalendarDateSelectionContext } from './CalendarDateSelectionContext';
 import { CalendarEventCard } from './CalendarEventCard';
 import { CalendarTimeGridGeometry } from './CalendarTimeGridGeometry';
+import { CalendarYear } from './CalendarYear';
 
 const GRID_COLUMNS = 7;
-const GRID_ROWS = 6;
-const YEAR_GRID_COLUMNS = 3;
-const YEAR_GRID_ROWS = 4;
-const YEAR_MONTH_CELL_HEIGHT = 48;
-const YEAR_MONTH_CELL_WIDTH = 112;
+const ADJACENT_DAY_OPACITY = 0.6;
 const MINUTES_PER_DAY = 24 * 60;
 const TIME_AXIS_WIDTH = 56;
 const TIME_GRID_HEADER_HEIGHT = 36;
 const MINIMUM_DAY_WIDTH = 96;
+const MONTH_EVENT_HEIGHT = 24;
+// Keeps very short events identifiable and tappable; a presentation extent, never an event duration.
+const MINIMUM_EVENT_EXTENT = 36;
 const MINIMUM_TIME_GRID_HEIGHT = 360;
 const MAXIMUM_TIME_GRID_HEIGHT = 720;
 
@@ -79,7 +82,8 @@ function CalendarInner(props: CalendarProps) {
   const displayedDate =
     parseCalendarDate(controlledDisplayedDate) ??
     startOfLocalDay(controlledDisplayedMonth ?? uncontrolledDate);
-  const view = controlledView ?? uncontrolledView;
+  const dateSelectionOnly = React.useContext(CalendarDateSelectionContext);
+  const view = dateSelectionOnly ? 'month' : (controlledView ?? uncontrolledView);
   const setDisplayedDate = React.useCallback(
     (value: Date) => {
       const next = startOfLocalDay(value);
@@ -137,19 +141,21 @@ function CalendarInner(props: CalendarProps) {
           Next
         </Button>
       </View>
-      <View direction="row" justify="space-between">
-        {(['agenda', 'day', 'week', 'month', 'year'] as const).map((candidate) => (
-          <Button
-            interactionPolicy={props.interactionPolicy}
-            key={candidate}
-            size="s"
-            testID={withTestId(props.testID, `view-${candidate}`)}
-            variant={view === candidate ? 'solid' : 'ghost'}
-            onPress={() => setView(candidate)}
-          >
-            {candidate}
-          </Button>
-        ))}
+      <View direction="row" justify={dateSelectionOnly ? 'center' : 'space-between'}>
+        {(dateSelectionOnly ? [] : (['agenda', 'day', 'week', 'month', 'year'] as const)).map(
+          (candidate) => (
+            <Button
+              interactionPolicy={props.interactionPolicy}
+              key={candidate}
+              size="s"
+              testID={withTestId(props.testID, `view-${candidate}`)}
+              variant={view === candidate ? 'solid' : 'ghost'}
+              onPress={() => setView(candidate)}
+            >
+              {candidate}
+            </Button>
+          ),
+        )}
         <Button
           interactionPolicy={props.interactionPolicy}
           size="s"
@@ -177,6 +183,7 @@ function CalendarInner(props: CalendarProps) {
           {...props}
           activateEvent={(id) => onEventActivate?.({ eventId: id })}
           cellSize={density === 'compact' ? 42 : 48}
+          dateSelectionOnly={dateSelectionOnly}
           displayedDate={displayedDate}
           eventPresentation={eventPresentation}
           events={events}
@@ -185,7 +192,7 @@ function CalendarInner(props: CalendarProps) {
           onSelectDate={(date) => {
             setDisplayedDate(date);
             props.onSelectedDateChange?.(date);
-            setView('day');
+            if (!dateSelectionOnly) setView('day');
           }}
         />
       ) : view === 'agenda' ? (
@@ -215,83 +222,13 @@ function CalendarInner(props: CalendarProps) {
   );
 }
 
-/*** Renders the twelve selectable local months of the displayed year through GridView. */
-function CalendarYear({
-  displayedDate,
-  interactionPolicy,
-  locale,
-  selectedDate,
-  testID,
-  onSelectMonth,
-}: {
-  readonly displayedDate: Date;
-  readonly interactionPolicy: CalendarProps['interactionPolicy'];
-  readonly locale: string | undefined;
-  readonly selectedDate: Date | null | undefined;
-  readonly testID: string | undefined;
-  readonly onSelectMonth: (month: Date) => void;
-}) {
-  const months = React.useMemo(() => createCalendarYear(displayedDate), [displayedDate]);
-  const items = React.useMemo<readonly GridRectItem[]>(
-    () =>
-      months.map((month, index) => ({
-        height: YEAR_MONTH_CELL_HEIGHT,
-        id: formatLocalDate(month),
-        width: YEAR_MONTH_CELL_WIDTH,
-        x: (index % YEAR_GRID_COLUMNS) * YEAR_MONTH_CELL_WIDTH,
-        y: Math.floor(index / YEAR_GRID_COLUMNS) * YEAR_MONTH_CELL_HEIGHT,
-      })),
-    [months],
-  );
-  const monthsById = React.useMemo(
-    () => new Map(months.map((month) => [formatLocalDate(month), month])),
-    [months],
-  );
-  const monthFormatter = React.useMemo(
-    () => new Intl.DateTimeFormat(locale, { month: 'long' }),
-    [locale],
-  );
-  return (
-    <GridView
-      contentHeight={YEAR_GRID_ROWS * YEAR_MONTH_CELL_HEIGHT}
-      contentWidth={YEAR_GRID_COLUMNS * YEAR_MONTH_CELL_WIDTH}
-      height={YEAR_GRID_ROWS * YEAR_MONTH_CELL_HEIGHT}
-      interactionPolicy={interactionPolicy}
-      items={items}
-      overscanPixels={0}
-      renderItem={(item) => {
-        const month = monthsById.get(item.id);
-        if (!month) return null;
-        const selected =
-          selectedDate !== null &&
-          selectedDate !== undefined &&
-          isSameLocalMonth(selectedDate, month);
-        return (
-          <Button
-            accessibilityState={{ selected }}
-            color={selected ? 'primary' : 'neutral'}
-            interactionPolicy={interactionPolicy}
-            size="s"
-            testID={withTestId(testID, `month-${formatLocalDate(month)}`)}
-            variant={selected ? 'solid' : 'ghost'}
-            onPress={() => onSelectMonth(month)}
-          >
-            {monthFormatter.format(month)}
-          </Button>
-        );
-      }}
-      testID={withTestId(testID, 'year-grid')}
-      viewportInteraction="locked"
-      width={YEAR_GRID_COLUMNS * YEAR_MONTH_CELL_WIDTH}
-    />
-  );
-}
-
 /*** Renders the canonical GridView month geometry with stable event activation. */
 function CalendarMonth({
   activateEvent,
   cellSize,
+  dateSelectionOnly,
   displayedDate,
+  eventPresentation,
   events,
   onSelectDate,
   timeZone,
@@ -299,6 +236,7 @@ function CalendarMonth({
   ...props
 }: Omit<CalendarProps, 'displayedDate'> & {
   readonly cellSize: number;
+  readonly dateSelectionOnly: boolean;
   readonly displayedDate: Date;
   readonly events: readonly TemporalEvent[];
   readonly timeZone: TemporalTimeZone | undefined;
@@ -309,17 +247,6 @@ function CalendarMonth({
   const cells = React.useMemo(
     () => createCalendarMonth(displayedDate, weekStartsOn),
     [displayedDate, weekStartsOn],
-  );
-  const gridItems = React.useMemo<readonly GridRectItem[]>(
-    () =>
-      cells.map((cell, index) => ({
-        height: cellSize,
-        id: cell.id,
-        width: cellSize,
-        x: (index % GRID_COLUMNS) * cellSize,
-        y: Math.floor(index / GRID_COLUMNS) * cellSize,
-      })),
-    [cellSize, cells],
   );
   const cellsById = React.useMemo(() => new Map(cells.map((cell) => [cell.id, cell])), [cells]);
   const disabledDateIds = React.useMemo(
@@ -335,11 +262,33 @@ function CalendarMonth({
       ),
     [cells, events, timeZone],
   );
-  return (
+  const [measuredWidth, setMeasuredWidth] = React.useState(0);
+  // The DatePicker host keeps its fixed date-only grid; every other month fills its parent.
+  const cellWidth = dateSelectionOnly || !measuredWidth ? cellSize : measuredWidth / GRID_COLUMNS;
+  const gridItems = React.useMemo(
+    () =>
+      createCalendarMonthGridItems({
+        cellHeight: cellSize,
+        cellWidth,
+        cells: cells.map((cell) => ({
+          eventCount: eventsByDate.get(cell.id)?.length ?? 0,
+          id: cell.id,
+        })),
+        eventHeight: MONTH_EVENT_HEIGHT,
+      }),
+    [cellSize, cellWidth, cells, eventsByDate],
+  );
+  const gridHeight = Math.max(...gridItems.map((item) => item.y + item.height));
+  const todayId = formatLocalDate(new Date());
+  const month = (
     <>
       <View direction="row">
         {createWeekdayLabels(props.locale, weekStartsOn).map((weekday) => (
-          <View key={weekday.id} width={cellSize}>
+          <View
+            key={weekday.id}
+            testID={withTestId(props.testID, `weekday-${weekday.id}`)}
+            width={cellWidth}
+          >
             <Text align="center" emphasis="muted" variant="caption" weight="semiBold">
               {weekday.label}
             </Text>
@@ -347,9 +296,9 @@ function CalendarMonth({
         ))}
       </View>
       <GridView
-        contentHeight={cellSize * GRID_ROWS}
-        contentWidth={cellSize * GRID_COLUMNS}
-        height={cellSize * GRID_ROWS}
+        contentHeight={gridHeight}
+        contentWidth={cellWidth * GRID_COLUMNS}
+        height={gridHeight}
         interactionPolicy={props.interactionPolicy}
         items={gridItems}
         overscanPixels={0}
@@ -367,40 +316,112 @@ function CalendarMonth({
             maxDate: props.maxDate,
             minDate: props.minDate,
           });
-          const event = eventsByDate.get(cell.id)?.[0];
+          const dayButton = (
+            <CalendarDayButton
+              day={cell.date.getDate()}
+              disabled={disabled}
+              inDisplayedMonth={cell.inDisplayedMonth}
+              interactionPolicy={props.interactionPolicy}
+              selected={selected}
+              testID={withTestId(props.testID, `day-${cell.id}`)}
+              today={cell.id === todayId}
+              onPress={() => onSelectDate(cell.date)}
+            />
+          );
+          if (dateSelectionOnly) return <View gap="xxs">{dayButton}</View>;
           return (
-            <View gap="xxs">
-              <Button
-                accessibilityState={{ disabled, selected }}
-                color={selected ? 'primary' : 'neutral'}
-                disabled={disabled}
-                interactionPolicy={props.interactionPolicy}
-                size="s"
-                testID={withTestId(props.testID, `day-${cell.id}`)}
-                variant={selected ? 'solid' : cell.inDisplayedMonth ? 'ghost' : 'outline'}
-                onPress={() => onSelectDate(cell.date)}
-              >
-                {cell.date.getDate()}
-              </Button>
-              {props.density !== 'compact' && event ? (
-                <Button
+            <View>
+              <View align="center" height={cellSize}>
+                {dayButton}
+              </View>
+              {eventsByDate.get(cell.id)?.map((event) => (
+                <Pressable
+                  accessibilityRole="button"
                   interactionPolicy={props.interactionPolicy}
-                  size="s"
+                  key={event.id}
                   testID={withTestId(props.testID, `event-${event.id}`)}
-                  variant="outline"
                   onPress={() => activateEvent(event.id)}
                 >
-                  {event.title}
-                </Button>
-              ) : null}
+                  <View
+                    bg="subtle"
+                    borderColor="primary"
+                    borderWidth={1}
+                    height={MONTH_EVENT_HEIGHT - 2}
+                    justify="center"
+                    m={1}
+                    overflow="hidden"
+                    px="xxs"
+                    radius="s"
+                  >
+                    <Text numberOfLines={1} variant="caption">
+                      {resolveCalendarEventPresentation(event, eventPresentation).title}
+                    </Text>
+                  </View>
+                </Pressable>
+              ))}
             </View>
           );
         }}
         testID={withTestId(props.testID, 'grid')}
         viewportInteraction="locked"
-        width={cellSize * GRID_COLUMNS}
+        width={cellWidth * GRID_COLUMNS}
       />
     </>
+  );
+  if (dateSelectionOnly) return month;
+  return (
+    <NativeView
+      style={{ alignSelf: 'stretch', minWidth: 0 }}
+      testID={withTestId(props.testID, 'month')}
+      onLayout={(event) => setMeasuredWidth(event.nativeEvent.layout.width)}
+    >
+      <View gap={props.density === 'compact' ? 's' : 'm'}>{month}</View>
+    </NativeView>
+  );
+}
+
+/*** Renders one month date so that selected, today, and adjacent-month states stay distinct. */
+function CalendarDayButton({
+  day,
+  disabled,
+  inDisplayedMonth,
+  interactionPolicy,
+  selected,
+  testID,
+  today,
+  onPress,
+}: {
+  readonly day: number;
+  readonly disabled: boolean;
+  readonly inDisplayedMonth: boolean;
+  readonly interactionPolicy: CalendarProps['interactionPolicy'];
+  readonly selected: boolean;
+  readonly testID: string | undefined;
+  readonly today: boolean;
+  readonly onPress: () => void;
+}) {
+  // Disabled dates keep the Button's own disabled presentation.
+  const subdued = !inDisplayedMonth && !selected && !today && !disabled;
+  return (
+    <View opacity={subdued ? ADJACENT_DAY_OPACITY : 1}>
+      <Button
+        accessibilityState={{ disabled, selected }}
+        color={selected || today ? 'primary' : 'neutral'}
+        disabled={disabled}
+        interactionPolicy={interactionPolicy}
+        size="s"
+        testID={testID}
+        variant={selected ? 'solid' : today ? 'outline' : 'ghost'}
+        onPress={onPress}
+      >
+        {today ? (
+          // A native Text inherits the Button content color, so the marker survives selection.
+          <NativeText style={{ textDecorationLine: 'underline' }}>{day}</NativeText>
+        ) : (
+          day
+        )}
+      </Button>
+    </View>
   );
 }
 
@@ -461,6 +482,13 @@ function CalendarTimeView({
       ),
     [events, intervals],
   );
+  // A boosted extent may reach past the end of the visible window; extend the world to keep it whole.
+  const contentHeight = Math.max(
+    TIME_GRID_HEADER_HEIGHT +
+      resolvedVisibleTimeRange.endMinute -
+      resolvedVisibleTimeRange.startMinute,
+    ...intervals.map((interval) => interval.start + interval.extent),
+  );
   return (
     <NativeView
       style={{ height, width: '100%' }}
@@ -469,11 +497,7 @@ function CalendarTimeView({
     >
       {width > 0 ? (
         <TimeGrid
-          contentHeight={
-            TIME_GRID_HEADER_HEIGHT +
-            resolvedVisibleTimeRange.endMinute -
-            resolvedVisibleTimeRange.startMinute
-          }
+          contentHeight={contentHeight}
           contentWidth={contentWidth}
           height={height}
           interactionPolicy={interactionPolicy}
@@ -488,6 +512,7 @@ function CalendarTimeView({
             const event = eventByIntervalId.get(interval.id);
             return event ? (
               <CalendarEventCard
+                condensed={interval.extent === MINIMUM_EVENT_EXTENT}
                 event={event}
                 intervalId={interval.id}
                 presentation={eventPresentation}
@@ -537,11 +562,6 @@ function createWeek(date: Date, weekStartsOn: number): readonly Date[] {
   return Array.from({ length: GRID_COLUMNS }, (_, index) => addLocalDays(first, index));
 }
 
-/*** Creates the twelve local calendar months that make up the displayed year. */
-function createCalendarYear(date: Date): readonly Date[] {
-  return Array.from({ length: 12 }, (_, month) => new Date(date.getFullYear(), month, 1));
-}
-
 /*** Indexes events by each displayed local date they intersect in the Calendar timezone. */
 function createEventsByDate(
   events: readonly TemporalEvent[],
@@ -565,22 +585,26 @@ function createTimeGridIntervals(
   timeZone: TemporalTimeZone | undefined,
   visibleTimeRange: { readonly endMinute: number; readonly startMinute: number },
 ) {
-  return dates.flatMap((date) =>
+  const intervals = dates.flatMap((date) =>
     events.flatMap((event) => {
       const dateId = formatLocalDate(date) as TemporalDate;
       if (!isTemporalTimedEvent(event)) return [];
       if (!eventIntersectsDate(event, dateId, timeZone)) return [];
       const zone = timeZone ?? event.range.timeZone;
       const start = getZonedDateTimeParts(event.range.start, zone);
-      const end = getZonedDateTimeParts(resolveTimedEnd(event), zone);
+      const resolvedEnd = resolveTimedEnd(event);
+      const end = getZonedDateTimeParts(resolvedEnd, zone);
+      // A started minute counts, so sub-minute events do not collapse to an empty interval.
+      const partialMinute = Date.parse(resolvedEnd) % 60_000 > 0 ? 1 : 0;
       const startMinute = start.date === dateId ? start.hour * 60 + start.minute : 0;
-      const endMinute = end.date === dateId ? end.hour * 60 + end.minute : MINUTES_PER_DAY;
+      const endMinute =
+        end.date === dateId ? end.hour * 60 + end.minute + partialMinute : MINUTES_PER_DAY;
       const visibleStart = Math.max(startMinute, visibleTimeRange.startMinute);
       const visibleEnd = Math.min(endMinute, visibleTimeRange.endMinute);
       if (visibleStart >= visibleEnd) return [];
       return [
         {
-          extent: Math.max(1, visibleEnd - visibleStart),
+          extent: Math.max(MINIMUM_EVENT_EXTENT, visibleEnd - visibleStart),
           id: `${dateId}:${event.id}`,
           laneId: dateId,
           start: TIME_GRID_HEADER_HEIGHT + visibleStart - visibleTimeRange.startMinute,
@@ -588,6 +612,8 @@ function createTimeGridIntervals(
       ];
     }),
   );
+  // Later starts paint above earlier ones, so a boosted extent never covers the next event's start.
+  return intervals.sort((left, right) => left.start - right.start || right.extent - left.extent);
 }
 
 /*** Reports whether an event overlaps one local Calendar date. */
@@ -669,10 +695,6 @@ function parseCalendarDate(value: string | undefined): Date | undefined {
 /*** Compares local calendar dates using their canonical date-only identifiers. */
 function isSameLocalDay(left: Date, right: Date): boolean {
   return formatLocalDate(left) === formatLocalDate(right);
-}
-/*** Compares local calendar months without introducing a timezone conversion. */
-function isSameLocalMonth(left: Date, right: Date): boolean {
-  return left.getFullYear() === right.getFullYear() && left.getMonth() === right.getMonth();
 }
 /*** Moves a local date by whole years while preserving its valid month day. */
 function addLocalYears(date: Date, count: number): Date {

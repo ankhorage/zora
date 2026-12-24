@@ -244,6 +244,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
 
   test('direct manifest node leaf/container rules', () => {
     const expectedLeafNodes = new Set([
+      'ColorPicker',
       ...['ActivityIndicator', 'AppBar'],
       'Map',
       ...[
@@ -312,6 +313,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'GameMeasurementProbe',
       'ChessOpeningBook',
       'ScannerOverlay',
+      'TreeView',
       'Scheduler',
       'ProductCard',
       'ProgressBar',
@@ -560,9 +562,10 @@ describe('ZORA_COMPONENT_META invariants', () => {
       {
         key: 'status',
         schema: {
-          type: 'enum',
+          type: 'color',
           category: 'State',
           label: 'Status',
+          colorDomain: { roles: ZORA_COLORS, swatchReference: true },
           enum: ZORA_COLORS,
         },
       },
@@ -578,11 +581,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       },
       {
         key: 'markerAlt',
-        schema: {
-          category: 'Accessibility',
-          label: 'Marker alternative text',
-          type: 'string',
-        },
+        schema: { category: 'Accessibility', label: 'Marker alternative text', type: 'string' },
       },
     ]);
   });
@@ -623,6 +622,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       value: 50,
       max: 100,
       color: 'primary',
+      labelPlacement: 'inside',
       size: 'm',
     });
   });

@@ -5,7 +5,9 @@ import { Card as SurfaceCard } from '@ankhorage/surface/card';
 import type { CardProps } from '../../../../types/card';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
+import { resolvePaint } from '../../../theme/utils/resolvePaint';
 import { Heading } from '../../../typography/public';
 import { Text } from '../../../typography/public';
 import { resolveCardStyle } from '../../utils/resolveCardStyle';
@@ -40,6 +42,7 @@ function CardInner({
   interactionPolicy,
   ...props
 }: CardProps) {
+  const { theme } = useZoraTheme();
   const themeFields = useZoraThemeRecipe(cardThemeRecipeMeta);
   const recipe = resolveCardThemeRecipe({ tone, compact, padding, radius, themeFields });
   const hasHeader = [eyebrow, title, description, actions].some((item) => item != null);
@@ -53,7 +56,7 @@ function CardInner({
       {...props}
       p={recipe.padding}
       radius={recipe.radius}
-      style={resolveCardStyle(style, bg)}
+      style={resolveCardStyle(style, resolvePaint(theme, bg))}
       variant={resolveCardVariant(recipe.tone)}
       onPress={isInteractive && !passive ? onPress : undefined}
     >

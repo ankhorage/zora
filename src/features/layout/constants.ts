@@ -47,3 +47,10 @@ export const RESPONSIVE_FLEX_GAP_PROPS = {
   rowGap: { category: 'Spacing', responsive: true, type: 'spacing' },
   columnGap: { category: 'Spacing', responsive: true, type: 'spacing' },
 } as const satisfies ZoraComponentMeta['props'];
+
+/** Responsive flex-item values already supported by the Surface View contract. */
+export const RESPONSIVE_FLEX_ITEM_PROPS = {
+  flexBasis: { category: 'Layout', responsive: true, type: 'spacing' },
+  flexGrow: { category: 'Layout', responsive: true, type: 'number' },
+  flexShrink: { category: 'Layout', responsive: true, type: 'number' },
+} as const satisfies ZoraComponentMeta['props'];

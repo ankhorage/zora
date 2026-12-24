@@ -8,8 +8,10 @@ import { Badge } from '../../../badge/public';
 import { Button } from '../../../button/public';
 import { Image } from '../../../image/public';
 import { View } from '../../../layout/public';
-import { ZORA_COLORS } from '../../../theme/colorModel';
+import { readZoraColorValue } from '../../../theme/utils/readZoraColorValue';
 import { Text } from '../../../typography/public';
+import { formatDataTableDateTime } from '../../utils/formatDataTableDateTime';
+import { resolveDataTableValueLabel } from '../../utils/resolveDataTableValueLabel';
 
 /** Renders one serializable manifest cell specification with canonical ZORA primitives. */
 export function renderDataTableCell<TRow extends object>(
@@ -18,6 +20,7 @@ export function renderDataTableCell<TRow extends object>(
   rowId: string,
   onAction: DataTableProps<TRow>['onAction'],
   interactionPolicy: InteractionPolicy | undefined,
+  timeZone: string | undefined,
 ): React.ReactNode {
   switch (cell.kind) {
     case 'action': {
@@ -38,10 +41,12 @@ export function renderDataTableCell<TRow extends object>(
       );
     }
     case 'badge': {
-      const label = resolveCellString(resolveCellField(row, cell.label)) ?? '—';
+      const value = resolveCellField(row, cell.label);
+      const label =
+        resolveDataTableValueLabel(value, cell.labels) ?? resolveCellString(value) ?? '—';
       return (
         <Badge
-          color={resolveCellColor(resolveCellField(row, cell.color ?? cell.label))}
+          color={readZoraColorValue(resolveCellField(row, cell.color ?? cell.label))}
           variant={cell.variant}
         >
           {label}
@@ -58,10 +63,22 @@ export function renderDataTableCell<TRow extends object>(
           width={32}
         />
       );
-    case 'text':
+    case 'text': {
+      const value = resolveCellField(row, cell.value);
       return (
         <Text variant={cell.variant ?? 'bodySmall'} weight={cell.weight}>
-          {renderDefaultCell(resolveCellField(row, cell.value))}
+          {resolveDataTableValueLabel(value, cell.labels) ?? renderDefaultCell(value)}
+        </Text>
+      );
+    }
+    case 'dateTime':
+      return (
+        <Text variant={cell.variant ?? 'bodySmall'} weight={cell.weight}>
+          {formatDataTableDateTime(resolveCellField(row, cell.value), cell.locale, {
+            dateStyle: cell.dateStyle ?? 'medium',
+            timeStyle: cell.timeStyle ?? 'short',
+            timeZone,
+          })}
         </Text>
       );
     case 'link':
@@ -71,7 +88,7 @@ export function renderDataTableCell<TRow extends object>(
         <View align={cell.align} direction={cell.direction} gap={cell.gap}>
           {cell.children.map((child, index) => (
             <React.Fragment key={`cell-${index}`}>
-              {renderDataTableCell(child, row, rowId, onAction, interactionPolicy)}
+              {renderDataTableCell(child, row, rowId, onAction, interactionPolicy, timeZone)}
             </React.Fragment>
           ))}
         </View>
@@ -86,10 +103,6 @@ function resolveCellField<TRow extends object>(row: TRow, field: keyof TRow): un
 /** Resolves a row value into a string suitable for portable text and URL presentation. */
 function resolveCellString(value: unknown): string | undefined {
   return typeof value === 'string' || typeof value === 'number' ? String(value) : undefined;
-}
-/** Resolves a row-provided semantic color only when it is a supported ZORA color. */
-function resolveCellColor(value: unknown): (typeof ZORA_COLORS)[number] | undefined {
-  return typeof value === 'string' ? ZORA_COLORS.find((color) => color === value) : undefined;
 }
 /** Renders a portable HTTP(S) link cell without allowing row activation. */
 function renderLinkCell<TRow extends object>(

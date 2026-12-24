@@ -1,7 +1,8 @@
 import type { ThemeRecipeOverrideValue } from '@ankhorage/contracts';
 
 import type { RadioGroupProps } from '../../../../types/radio';
-import type { ZoraColor } from '../../../theme/colorModel';
+import type { ZoraColorValue } from '../../../theme/colorModel';
+import { readZoraColorValue } from '../../../theme/utils/readZoraColorValue';
 
 type RadioGroupGap = NonNullable<RadioGroupProps<string>['gap']>;
 type RadioGroupSize = NonNullable<RadioGroupProps<string>['size']>;
@@ -11,13 +12,13 @@ type RadioGroupSize = NonNullable<RadioGroupProps<string>['size']>;
  */
 export function resolveRadioGroupThemeRecipe(input: {
   readonly themeFields: Readonly<Record<string, ThemeRecipeOverrideValue>>;
-  readonly color?: ZoraColor;
+  readonly color?: ZoraColorValue;
   readonly gap?: RadioGroupGap;
   readonly size?: RadioGroupSize;
 }) {
   return {
     gap: input.gap ?? readGap(input.themeFields.gap) ?? 's',
-    color: input.color ?? readColor(input.themeFields.color) ?? 'primary',
+    color: input.color ?? readZoraColorValue(input.themeFields.color) ?? 'primary',
     size: input.size ?? readSize(input.themeFields.size) ?? 'm',
   } as const;
 }
@@ -25,16 +26,6 @@ export function resolveRadioGroupThemeRecipe(input: {
 /*** Reads a valid RadioGroup gap from a theme recipe value. */
 function readGap(value: ThemeRecipeOverrideValue | undefined): RadioGroupGap | undefined {
   if (value === 'xs' || value === 's' || value === 'm' || value === 'l') return value;
-  return undefined;
-}
-
-/*** Reads a valid ZORA color from a theme recipe value. */
-function readColor(value: ThemeRecipeOverrideValue | undefined): undefined | ZoraColor {
-  if (value === 'primary' || value === 'secondary' || value === 'tertiary') return value;
-  if (value === 'quaternary' || value === 'neutral' || value === 'danger') return value;
-  if (value === 'success' || value === 'warning' || value === 'error' || value === 'info') {
-    return value;
-  }
   return undefined;
 }
 

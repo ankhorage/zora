@@ -1,7 +1,7 @@
 import type { SpectrumFrequencyBins, SpectrumScale } from '@ankhorage/visualizations';
 
 import type { ZoraBaseProps } from './base';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 /** Portable SpectrumAnalyzer props accepted by an AppManifest node. */
 export interface SpectrumAnalyzerManifestProps {
@@ -11,7 +11,7 @@ export interface SpectrumAnalyzerManifestProps {
   readonly magnitudeScale: SpectrumScale;
   readonly accessibilityLabel?: string;
   readonly barGap?: number;
-  readonly color?: ZoraColor;
+  readonly color?: ZoraColorValue;
   readonly height?: number;
   readonly width?: number;
 }

@@ -1,4 +1,4 @@
-import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
+import { CONTAINER_ALLOWED_CHILDREN, PAINT_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const modalMeta = {
@@ -110,6 +110,6 @@ export const modalMeta = {
       label: 'Navigation bar translucent',
       type: 'boolean',
     },
-    backdropColor: { category: 'Presentation', label: 'Backdrop color', type: 'string' },
+    backdropColor: { category: 'Presentation', label: 'Backdrop color', ...PAINT_COLOR_VALUE },
   },
 } as const satisfies ZoraComponentMeta;

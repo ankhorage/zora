@@ -2,7 +2,7 @@ import type React from 'react';
 
 import type { ZoraBaseProps } from './base';
 import type { ZoraButtonLabel, ZoraButtonVariant } from './button';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export type HeroAlign = 'center' | 'start';
 export type HeroLayout = 'mediaFirst' | 'split' | 'stack';
@@ -10,7 +10,7 @@ export type HeroTone = 'default' | 'outline' | 'subtle';
 
 export interface HeroAction {
   label: ZoraButtonLabel;
-  color?: ZoraColor;
+  color?: ZoraColorValue;
   disabled?: boolean;
   variant?: ZoraButtonVariant;
   onPress: () => void;

@@ -9,5 +9,6 @@ test('Gradient is a direct manifest container with serializable colors', () => {
     type: 'array',
     category: 'Style',
     label: 'Colors',
+    elementSchema: { type: 'color', colorDomain: { scalar: 'paint', swatchReference: true } },
   });
 });

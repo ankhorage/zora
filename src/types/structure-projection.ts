@@ -1,4 +1,12 @@
-import type { BindingInputMap, ComponentDataBindingRegistry, UiNode } from '@ankhorage/contracts';
+import type {
+  BindingCondition,
+  BindingExpression,
+  BindingInputMap,
+  ComponentDataBindingRegistry,
+  EventBinding,
+  PropBinding,
+  UiNode,
+} from '@ankhorage/contracts';
 import type { Capability } from '@ankhorage/contracts/capability';
 import type {
   StructureDescriptor,
@@ -11,15 +19,15 @@ import type {
 export type StructureProjectionMode = 'edit' | 'read';
 
 /** Editor hints that map to an existing ZORA control for a compatible structure. */
-export type StructureEditorHint = 'date' | 'multiline' | 'password' | 'radio' | 'select';
+export type StructureEditorHint = 'color' | 'date' | 'multiline' | 'password' | 'radio' | 'select';
 
 /** Semantic hints recognized by the vocabulary that no ZORA manifest control can bind yet. */
-export type StructureUnmappedSemanticHint = 'color' | 'media' | 'url';
+export type StructureUnmappedSemanticHint = 'media' | 'url';
 
-/** One owner-declared choice: a string, or a complete replacement value of an open union. */
+/** One owner-declared choice for a string position. */
 export interface StructurePresentationOption {
   readonly label: string;
-  readonly value: StructureValue;
+  readonly value: string;
 }
 
 /** Explicit owner-supplied presentation for one structure position; never inferred from names. */
@@ -40,10 +48,7 @@ export interface StructurePresentationHint {
    */
   readonly initialValue?: StructureValue;
   readonly label?: string;
-  /**
-   * Owner-declared choices for a string position or a union without a discriminator, in its current
-   * context. A union choice is a complete value that replaces the whole union value.
-   */
+  /** Owner-declared choices for a string position in its current context. */
   readonly options?: readonly StructurePresentationOption[];
   readonly placeholder?: string;
   readonly readOnly?: boolean;
@@ -156,4 +161,24 @@ export interface StructureProjectionCollected {
   readonly bindings: ComponentDataBindingRegistry;
   readonly diagnostics: readonly StructureProjectionDiagnostic[];
   readonly nodes: readonly UiNode[];
+}
+
+/** One bound control for a scalar position and how its event maps to the owner value. */
+export interface StructureScalarControl {
+  readonly eventName: string;
+  readonly node: UiNode;
+  readonly type: string;
+  /** The entered value as the control event carries it. */
+  readonly typed: BindingExpression;
+  readonly valueProp: string;
+  /** Control-only view state, bound and stored beside the owner value. */
+  readonly view?: {
+    readonly events: readonly EventBinding[];
+    readonly props: ValueMap<string, PropBinding>;
+  };
+  /** Guards an immediate owner write against events that do not change the value. */
+  readonly when?: BindingCondition;
+  /** Turns entered text into the owner value; only TextInput converts. */
+  readonly parse: (text: BindingExpression) => BindingExpression;
+  readonly read: (value: BindingExpression) => BindingExpression;
 }

@@ -1,8 +1,8 @@
 import React from 'react';
 
+import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 import { SpectrumAnalyzer as VisualizationSpectrumAnalyzer } from '@ankhorage/visualizations/react-native';
 
-import { resolveProgressRole } from '../../../../types/progress';
 import type { SpectrumAnalyzerProps } from '../../../../types/spectrum-analyzer';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
@@ -33,7 +33,7 @@ function SpectrumAnalyzerInner({
       <VisualizationSpectrumAnalyzer
         accessibilityLabel={accessibilityLabel}
         barGap={barGap}
-        color={resolveProgressRole(theme, color).base}
+        color={resolveSurfaceColor(theme, color).base}
         data={data}
         frequencyScale={frequencyScale}
         height={height}

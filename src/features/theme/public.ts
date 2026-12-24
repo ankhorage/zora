@@ -3,6 +3,7 @@ export { createZoraThemeConfig } from '#zora/theme/application/use-cases/createZ
 export { zoraDefaultTheme } from '#zora/theme/zoraDefaultTheme';
 export type {
   ZoraColor,
+  ZoraColorValue,
   ZoraComputedTheme,
   ZoraComputedThemeMode,
   ZoraEmphasis,

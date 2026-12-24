@@ -32,6 +32,16 @@ test('describes serializable controlled selection and row activation manifest ev
   });
   expect(dataTableMeta.props.columns.itemSchema.find(({ key }) => key === 'cell')).toEqual({
     key: 'cell',
-    schema: { category: 'Content', label: 'Portable cell presentation', type: 'object' },
+    schema: {
+      category: 'Content',
+      label: 'Portable cell presentation',
+      ref: 'cell',
+      type: 'object',
+    },
   });
+});
+
+test('describes the bindable table-level time zone', () => {
+  expect(dataTableMeta.props.timeZone.type).toBe('string');
+  expect(dataTableMeta.bindings.props.timeZone).toMatchObject({ value: { type: 'string' } });
 });

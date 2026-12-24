@@ -1,4 +1,5 @@
 import {
+  BOX_PAINT_PROPS,
   CHESS_ALLOWED_CHILDREN,
   CONTAINER_ALLOWED_CHILDREN,
   GAME_ALLOWED_CHILDREN,
@@ -20,10 +21,11 @@ export const gridMeta = {
   ],
   props: {
     ...LAYOUT_PROPS,
-    cols: { category: 'Layout', default: 1, type: 'number' },
-    gap: { category: 'Spacing', type: 'spacing' },
-    rowGap: { category: 'Spacing', type: 'spacing' },
-    colGap: { category: 'Spacing', type: 'spacing' },
-    minItemWidth: { category: 'Layout', type: 'number' },
+    ...BOX_PAINT_PROPS,
+    cols: { category: 'Layout', default: 1, responsive: true, type: 'number' },
+    gap: { category: 'Spacing', responsive: true, type: 'spacing' },
+    rowGap: { category: 'Spacing', responsive: true, type: 'spacing' },
+    colGap: { category: 'Spacing', responsive: true, type: 'spacing' },
+    minItemWidth: { category: 'Layout', responsive: true, type: 'number' },
   },
 } as const satisfies ZoraComponentMeta;

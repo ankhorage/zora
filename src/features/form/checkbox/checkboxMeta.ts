@@ -1,3 +1,4 @@
+import { BOX_PAINT_PROPS, ROLE_COLOR_PROP } from '../../../constants/authoring';
 import type { ZoraComponentMeta } from '../../../types/authoring';
 
 export const checkboxMeta = {
@@ -18,6 +19,8 @@ export const checkboxMeta = {
     label: { category: 'Content', label: 'Label', type: 'string' },
     checked: { category: 'State', default: false, label: 'Checked', type: 'boolean' },
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
+    color: ROLE_COLOR_PROP,
+    ...BOX_PAINT_PROPS,
   },
 } as const satisfies ZoraComponentMeta;
 
@@ -34,5 +37,6 @@ export const checkboxGroupMeta = {
     value: { category: 'State', label: 'Value', type: 'array' },
     options: { category: 'Content', label: 'Options', type: 'array' },
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
+    color: ROLE_COLOR_PROP,
   },
 } as const satisfies ZoraComponentMeta;

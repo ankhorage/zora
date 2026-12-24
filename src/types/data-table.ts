@@ -7,7 +7,7 @@ import type { ZoraBaseProps } from './base';
 import type { ZoraButtonVariant } from './button';
 import type { PopoverMenuActionIntent } from './popover-menu';
 import type { TextVariant } from './text';
-import type { ZoraColor } from './theme';
+import type { ZoraColorValue } from './theme';
 
 export type DataTableColumnAlign = 'center' | 'end' | 'start';
 export type DataTableDensity = 'comfortable' | 'compact';
@@ -16,13 +16,19 @@ export type DataTableSortDirection = 'asc' | 'desc';
 /** A portable reference to a string-valued row field used by a manifest cell. */
 export type DataTableRowField<TRow extends object> = Extract<keyof TRow, string>;
 
+/**
+ * Closed display labels keyed by the exact string form of a raw row value. Values without an own key
+ * keep their default presentation; the row itself is never changed.
+ */
+export type DataTableValueLabels = Readonly<Record<string, string>>;
+
 /** Serializable rich presentations for a DataTable column. */
 export type DataTableCellSpec<TRow extends object> =
   | {
       readonly actionId: string;
       readonly kind: 'action';
       readonly label: DataTableRowField<TRow>;
-      readonly color?: ZoraColor;
+      readonly color?: ZoraColorValue;
       readonly variant?: ZoraButtonVariant;
     }
   | {
@@ -42,7 +48,21 @@ export type DataTableCellSpec<TRow extends object> =
       readonly kind: 'badge';
       readonly label: DataTableRowField<TRow>;
       readonly color?: DataTableRowField<TRow>;
+      readonly labels?: DataTableValueLabels;
       readonly variant?: ZoraBadgeVariant;
+    }
+  | {
+      readonly kind: 'dateTime';
+      /** Field holding an ISO 8601 string with `Z` or a UTC offset, epoch milliseconds, or a `Date`. */
+      readonly value: DataTableRowField<TRow>;
+      /** Defaults to `medium`. */
+      readonly dateStyle?: Intl.DateTimeFormatOptions['dateStyle'];
+      /** BCP 47 locale; the device locale applies when omitted. */
+      readonly locale?: string;
+      /** Defaults to `short`. */
+      readonly timeStyle?: Intl.DateTimeFormatOptions['timeStyle'];
+      readonly variant?: TextVariant;
+      readonly weight?: 'bold' | 'medium' | 'regular' | 'semiBold';
     }
   | {
       readonly kind: 'image';
@@ -52,6 +72,7 @@ export type DataTableCellSpec<TRow extends object> =
   | {
       readonly kind: 'text';
       readonly value: DataTableRowField<TRow>;
+      readonly labels?: DataTableValueLabels;
       readonly variant?: TextVariant;
       readonly weight?: 'bold' | 'medium' | 'regular' | 'semiBold';
     };
@@ -119,6 +140,8 @@ export interface DataTableProps<TRow extends object> extends ZoraBaseProps {
   selectedRowIds?: readonly string[];
   sort?: DataTableSortState;
   testID?: string;
+  /** IANA time zone applied to every `dateTime` cell; the device zone applies when omitted. */
+  timeZone?: string;
   /** Emits the stable row and action identities from a portable action cell. */
   onAction?: (event: DataTableActionEvent) => void;
   /** Emits a row activation independently of checkbox selection. */

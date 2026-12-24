@@ -1,6 +1,6 @@
-import { COMPONENT_THEME_AUTHORING } from '../../../constants/authoring';
+import { COMPONENT_THEME_AUTHORING, ROLE_COLOR_VALUE } from '../../../constants/authoring';
 import type { ZoraComponentPropSchema } from '../../../types/authoring';
-import { ZORA_COLORS, ZORA_EMPHASES } from '../../theme/colorModel';
+import { ZORA_EMPHASES } from '../../theme/colorModel';
 
 export const TYPOGRAPHY_STYLE_PROPS = {
   align: {
@@ -11,10 +11,9 @@ export const TYPOGRAPHY_STYLE_PROPS = {
     authoring: COMPONENT_THEME_AUTHORING,
   },
   color: {
-    type: 'enum',
+    ...ROLE_COLOR_VALUE,
     category: 'Style',
     label: 'Color',
-    enum: ZORA_COLORS,
     authoring: COMPONENT_THEME_AUTHORING,
   },
   emphasis: {

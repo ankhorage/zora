@@ -84,24 +84,31 @@ function isValidTheme(candidate: unknown): boolean {
 }
 
 /*** An edit session whose owner commits only Structure mutations that Contracts also accepts. */
-function createSession(initial: ThemeConfig, hints: StructurePresentation = presentation) {
+function createSession(
+  initial: ThemeConfig,
+  hints: StructurePresentation = presentation,
+  store: (next: StructureValue, write: (value: StructureValue) => void) => Promise<void> = (
+    next,
+    write,
+  ) => Promise.resolve(write(next)),
+) {
   const stateAdapter: StateAdapter = createRuntimeMemoryStateAdapter({
     initialState: { data: initial as never },
   });
   const executeCapability = composeRuntimeCapabilityExecutor({
     stateAdapter,
-    capabilityExecutor: ({ input }) => {
+    capabilityExecutor: async ({ input }) => {
       const next = applyMutation(themeStructure, current(), input as unknown as StructureMutation, {
         resolveReference,
       });
       if (!next.ok || !isValidTheme(next.value)) {
-        return Promise.resolve({
+        return {
           diagnostics: [{ code: 'adapter-error', message: 'rejected', severity: 'error' }],
           ok: false,
-        } as const);
+        } as const;
       }
-      stateAdapter.set(['data'], next.value);
-      return Promise.resolve({ data: null, ok: true } as const);
+      await store(next.value, (value) => stateAdapter.set(['data'], value as never));
+      return { data: null, ok: true } as const;
     },
   });
 
@@ -153,6 +160,22 @@ function createSession(initial: ThemeConfig, hints: StructurePresentation = pres
   }
 
   return { current, dispatch, shown, view };
+}
+
+/*** Let pending dispatch steps reach the owner. */
+function settle(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+/*** A session whose owner publishes a lower-cased value only when each write is released. */
+function createPendingSession() {
+  const releases: (() => void)[] = [];
+  const session = createSession(manual, presentation, async (next, write) => {
+    await new Promise<void>((resolve) => releases.push(resolve));
+    const text = JSON.stringify(next).replace(/#[0-9A-F]{6}/gu, (hex) => hex.toLowerCase());
+    write(JSON.parse(text) as StructureValue);
+  });
+  return { releases, session };
 }
 
 const DEFINITIONS = 'theme/colors/definitions';
@@ -214,6 +237,169 @@ describe('projectStructure theme color authoring', () => {
     await session.dispatch(control, 'changeText', { value: 'blue' });
     await session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
     expect(session.shown(control)).toBe('blue');
+  });
+
+  test('clears an applied draft once an asynchronous, normalizing owner acknowledges it', async () => {
+    let release = (): void => undefined;
+    const session = createSession(manual, presentation, async (next, write) => {
+      await new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      const text = JSON.stringify(next).replace(/#[0-9A-F]{6}/gu, (hex) => hex.toLowerCase());
+      write(JSON.parse(text) as StructureValue);
+    });
+    const control = `${DEFINITIONS}/ink:control`;
+    await session.dispatch(control, 'changeText', { value: '#AABBCC' });
+    const applied = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    // The draft stays visible while the write is pending.
+    expect(session.shown(control)).toBe('#AABBCC');
+    release();
+    expect(await applied).toEqual([]);
+    expect(session.shown(control)).toBe('#aabbcc');
+
+    // The earlier value returning does not revive the applied draft.
+    await session.dispatch(control, 'changeText', { value: '#111111' });
+    const restored = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    release();
+    await restored;
+    expect(session.shown(control)).toBe('#111111');
+  });
+
+  test('keeps newer input visible when an earlier asynchronous submission succeeds', async () => {
+    const { releases, session } = createPendingSession();
+    const control = `${DEFINITIONS}/ink:control`;
+    await session.dispatch(control, 'changeText', { value: '#222222' });
+    const applied = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await settle();
+    await session.dispatch(control, 'changeText', { value: '#333333' });
+    releases[0]?.();
+    expect(await applied).toEqual([]);
+    expect(session.current()).toMatchObject({ colors: { definitions: { ink: '#222222' } } });
+    expect(session.shown(control)).toBe('#333333');
+
+    const next = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await settle();
+    releases[1]?.();
+    expect(await next).toEqual([]);
+    expect(session.current()).toMatchObject({ colors: { definitions: { ink: '#333333' } } });
+    expect(session.shown(control)).toBe('#333333');
+  });
+
+  test('keeps newer input when an asynchronous submission is rejected', async () => {
+    const { releases, session } = createPendingSession();
+    const control = `${DEFINITIONS}/ink:control`;
+    await session.dispatch(control, 'changeText', { value: 'blue' });
+    const rejected = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await settle();
+    await session.dispatch(control, 'changeText', { value: '#333333' });
+    expect(await rejected).not.toEqual([]);
+    expect(releases).toHaveLength(0);
+    expect(session.current()).toEqual(manual);
+    expect(session.shown(control)).toBe('#333333');
+  });
+
+  test('keeps the latest input across overlapping asynchronous submissions', async () => {
+    const { releases, session } = createPendingSession();
+    const control = `${DEFINITIONS}/ink:control`;
+    const submissions = [];
+    for (const value of ['#AAAAAA', '#BBBBBB']) {
+      await session.dispatch(control, 'changeText', { value });
+      submissions.push(session.dispatch(`${DEFINITIONS}/ink:apply`, 'press'));
+      await settle();
+    }
+    await session.dispatch(control, 'changeText', { value: '#CCCCCC' });
+
+    for (const [index, committed] of ['#aaaaaa', '#bbbbbb'].entries()) {
+      releases.at(index)?.();
+      expect(await submissions.at(index)).toEqual([]);
+      expect(session.current()).toMatchObject({ colors: { definitions: { ink: committed } } });
+      expect(session.shown(control)).toBe('#CCCCCC');
+    }
+  });
+
+  test('clears the draft when the latest overlapping submission is acknowledged', async () => {
+    const { releases, session } = createPendingSession();
+    const control = `${DEFINITIONS}/ink:control`;
+    const submissions = [];
+    for (const value of ['#AAAAAA', '#BBBBBB']) {
+      await session.dispatch(control, 'changeText', { value });
+      submissions.push(session.dispatch(`${DEFINITIONS}/ink:apply`, 'press'));
+      await settle();
+    }
+    for (const [index, submission] of submissions.entries()) {
+      releases.at(index)?.();
+      expect(await submission).toEqual([]);
+    }
+    expect(session.shown(control)).toBe('#bbbbbb');
+
+    // Neither acknowledged draft returns with its earlier owner value.
+    await session.dispatch(control, 'changeText', { value: '#111111' });
+    const restored = session.dispatch(`${DEFINITIONS}/ink:apply`, 'press');
+    await settle();
+    releases[2]?.();
+    await restored;
+    expect(session.shown(control)).toBe('#111111');
+  });
+
+  test('edits a designated color through the ColorPicker and its value binding', async () => {
+    const session = createSession(manual, {
+      'colors/definitions/*': { editor: 'color' },
+    });
+    const control = `${DEFINITIONS}/ink:control`;
+    expect(flatten(session.view().node).find((node) => node.id === control)?.type).toBe(
+      'ColorPicker',
+    );
+    expect(session.shown(control, 'primaryColor')).toBe('#111111');
+    await session.dispatch(control, 'valueChange', {
+      value: { harmony: 'triadic', primaryColor: '#111111' },
+    });
+    // A harmony change is picker view state, not an owner write.
+    expect(session.current()).toEqual(manual);
+    expect(session.shown(control, 'harmony')).toBe('triadic');
+    await session.dispatch(control, 'valueChange', {
+      value: { harmony: 'triadic', primaryColor: '#ff8800' },
+    });
+    expect(session.current()).toMatchObject({ colors: { definitions: { ink: '#ff8800' } } });
+    expect(session.shown(control, 'harmony')).toBe('triadic');
+  });
+
+  test('drafts a picked color until Apply when the owner asks for explicit commit', async () => {
+    const session = createSession(manual, {
+      'colors/definitions/*': { commit: 'explicit', editor: 'color' },
+    });
+    const control = `${DEFINITIONS}/ink:control`;
+    await session.dispatch(control, 'valueChange', { value: { primaryColor: '#ff8800' } });
+    expect(session.current()).toEqual(manual);
+    expect(session.shown(control, 'primaryColor')).toBe('#ff8800');
+    expect(await session.dispatch(`${DEFINITIONS}/ink:apply`, 'press')).toEqual([]);
+    expect(session.current()).toMatchObject({ colors: { definitions: { ink: '#ff8800' } } });
+    expect(session.shown(control, 'primaryColor')).toBe('#ff8800');
+  });
+
+  test('keeps the text control for read-only and non-hex color positions', () => {
+    const hints: StructurePresentation = { '': { editor: 'color' } };
+    const project = (value: string, projectionMode: 'edit' | 'read') => {
+      const result = projectStructure({
+        idPrefix: 'root',
+        mode: projectionMode,
+        mutationCapability: CAPABILITY,
+        presentation: hints,
+        structure: { kind: 'scalar', type: 'string' },
+        value,
+      });
+      if (!result.ok) throw new Error(JSON.stringify(result.diagnostics));
+      return {
+        types: flatten(result.node).map((node) => node.type),
+        codes: result.diagnostics.map((diagnostic) => diagnostic.code),
+      };
+    };
+    expect(project('#111111', 'read')).toEqual({ types: ['Field', 'TextInput'], codes: [] });
+    expect(project('blue', 'edit')).toEqual({
+      types: ['Field', 'TextInput'],
+      codes: ['incompatible-presentation'],
+    });
   });
 
   test('does not offer an add whose declared initial value the structure rejects', () => {
@@ -291,6 +477,47 @@ describe('projectStructure theme color authoring', () => {
     });
     await session.dispatch(`${ACTION}:remove`, 'press');
     expect(session.current()).toEqual(manual);
+  });
+
+  test('authors the opaque root background from its descriptor alone', async () => {
+    // No alpha hint: the generic interpreter reads the only allowed value from the descriptor.
+    const session = createSession(manual, {
+      'colors/mapping/light/roles/background': { initialValue: { color: 'primary', step: 50 } },
+    });
+    const background = `${LIGHT}/roles/background`;
+    expect(await session.dispatch(`${background}:add`, 'press')).toEqual([]);
+    expect(await session.dispatch(`${background}/alpha:add`, 'press')).toEqual([]);
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { light: { roles: { background: { alpha: 1 } } } } },
+    });
+
+    const control = `${background}/alpha:control`;
+    const node = flatten(session.view().node).find((candidate) => candidate.id === control);
+    expect(node?.type).toBe('Select');
+    expect(node?.props?.options).toEqual([{ label: '1', value: '1' }]);
+    expect(session.shown(control)).toBe('1');
+    expect(await session.dispatch(control, 'valueChange', { value: '0.5' })).toEqual([]);
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { light: { roles: { background: { alpha: 1 } } } } },
+    });
+
+    expect(await session.dispatch(`${background}/alpha:remove`, 'press')).toEqual([]);
+    expect(session.current()).toMatchObject({
+      colors: { mapping: { light: { roles: { background: { color: 'primary', step: 50 } } } } },
+    });
+  });
+
+  test('offers no add for a translucent root background initial value', () => {
+    const session = createSession(manual, {
+      'colors/mapping/light/roles/background': {
+        initialValue: { alpha: 0.5, color: 'primary', step: 50 },
+      },
+    });
+    const result = session.view();
+    expect(result.bindings[`${LIGHT}/roles/background:add`]).toBeUndefined();
+    expect(result.diagnostics.map((diagnostic) => diagnostic.path.join('/'))).toContain(
+      'colors/mapping/light/roles/background',
+    );
   });
 
   test('projects read-only without events, drafts or Apply', () => {

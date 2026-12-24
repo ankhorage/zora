@@ -1,4 +1,15 @@
+import { ROLE_COLOR_VALUE } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
+
+const HERO_ACTION_FIELDS = [
+  { key: 'label', required: true, schema: { label: 'Label', type: 'string' } },
+  { key: 'color', schema: { label: 'Color', ...ROLE_COLOR_VALUE } },
+  { key: 'disabled', schema: { label: 'Disabled', type: 'boolean' } },
+  {
+    key: 'variant',
+    schema: { label: 'Variant', type: 'enum', enum: ['solid', 'outline', 'ghost', 'soft'] },
+  },
+] as const;
 
 export const heroMeta = {
   name: 'Hero',
@@ -85,11 +96,13 @@ export const heroMeta = {
       category: 'Actions',
       label: 'Primary action',
       type: 'action',
+      fields: HERO_ACTION_FIELDS,
     },
     secondaryAction: {
       category: 'Actions',
       label: 'Secondary action',
       type: 'action',
+      fields: HERO_ACTION_FIELDS,
     },
   },
 } as const satisfies ZoraComponentMeta;

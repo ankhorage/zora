@@ -10,11 +10,11 @@ import type { Responsive } from '@ankhorage/surface';
 import type { ViewProps as SurfaceViewProps } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
-import type { ZoraColor, ZoraEmphasis } from './theme';
+import type { ZoraColorValue, ZoraEmphasis } from './theme';
 
 export type TextVariant = 'body' | 'bodySmall' | 'caption' | 'code' | 'eyebrow' | 'label' | 'lead';
 
-export type TextColor = ZoraColor;
+export type TextColor = ZoraColorValue;
 export type TextEmphasis = ZoraEmphasis;
 
 export type TextWeight = 'bold' | 'medium' | 'regular' | 'semiBold';

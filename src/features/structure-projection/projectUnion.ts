@@ -16,7 +16,6 @@ import type {
 } from '../../types/structure-projection';
 
 import { projectObjectFields } from './projectObjectFields';
-import { projectUnionReplacement } from './projectUnionReplacement';
 import { collectFragments } from './utils/collectFragments';
 import { createBindingEntry } from './utils/createBindingEntry';
 import { createContainerFragment } from './utils/createContainerFragment';
@@ -57,8 +56,8 @@ export function projectUnion(
 }
 
 /***
- * A union without a discriminator has no structural variant switch, so its matching member is
- * read-only; owner-declared choices can replace the whole value.
+ * A union without a discriminator is edited through the only variant that validates the value, like
+ * Structure mutations; an ambiguous value shows its first match read-only.
  */
 function projectOpenUnion(
   context: StructureProjectionContext,
@@ -67,15 +66,14 @@ function projectOpenUnion(
   position: StructureProjectionPosition,
   project: StructureProjectChild,
 ): StructureProjectionFragment {
-  const active = descriptor.variants.find(
+  const matches = descriptor.variants.filter(
     (variant) => validateValue(variant, value, { resolveReference: context.resolveReference }).ok,
   );
+  const [active] = matches;
   if (active === undefined) {
     return failure(context, position, 'Value matches none of the union variants.');
   }
-  if (resolveHint(context, position).options !== undefined) {
-    return projectUnionReplacement(context, descriptor, active, value, position, project);
-  }
+  if (matches.length === 1) return project(context, active, value, position);
   const readOnlyContext = { ...context, mutationCapability: undefined };
   const fragment = project(readOnlyContext, active, value, position);
   return context.mutationCapability === undefined
@@ -86,7 +84,7 @@ function projectOpenUnion(
           ...fragment.diagnostics,
           {
             code: 'unsupported-editing',
-            message: 'A union without a discriminator is displayed read-only.',
+            message: 'Value matches more than one union variant and is displayed read-only.',
             path: position.path,
             severity: 'warning',
           },

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { RELATIVE_WIDTH_PROPS, SAFE_AREA_EDGES } from './constants';
+import { RELATIVE_WIDTH_PROPS, RESPONSIVE_FLEX_ITEM_PROPS, SAFE_AREA_EDGES } from './constants';
 import { viewMeta } from './viewMeta';
 
 describe('View authoring metadata', () => {
@@ -55,6 +55,12 @@ describe('View authoring metadata', () => {
     expect(viewMeta.props.align.responsive).toBe(true);
     expect(viewMeta.props.justify.responsive).toBe(true);
     expect(viewMeta.props.wrap.responsive).toBe(true);
+  });
+
+  test('declares responsive flex-item values supported by Surface', () => {
+    expect(viewMeta.props.flexBasis).toEqual(RESPONSIVE_FLEX_ITEM_PROPS.flexBasis);
+    expect(viewMeta.props.flexGrow).toEqual(RESPONSIVE_FLEX_ITEM_PROPS.flexGrow);
+    expect(viewMeta.props.flexShrink).toEqual(RESPONSIVE_FLEX_ITEM_PROPS.flexShrink);
   });
 
   test('declares Surface Show visibility with the portable responsive boolean contract', () => {

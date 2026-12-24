@@ -1,7 +1,6 @@
-import type { RoleSemantics, SurfaceTheme } from '@ankhorage/surface';
+import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 
 import type { RatingProps } from '../../../../types/rating';
-import type { ZoraColor } from '../../../../types/theme';
 import { Icon } from '../../../icon/public';
 import { resolveIconSize } from '../../../icon/utils/resolveIconSize';
 import { View } from '../../../layout/public';
@@ -24,7 +23,7 @@ function RatingInner({
   size = 'm',
 }: RatingProps) {
   const { theme } = useZoraTheme();
-  const role = resolveRatingRole(theme, color);
+  const role = resolveSurfaceColor(theme, color);
   const segments = resolveRatingSegments({ value, max });
   const iconSize = resolveIconSize(size);
 
@@ -40,31 +39,4 @@ function RatingInner({
       })}
     </View>
   );
-}
-
-/*** Resolves the semantic theme role for a ZORA rating color. */
-function resolveRatingRole(theme: SurfaceTheme, color: ZoraColor): RoleSemantics {
-  switch (color) {
-    case 'secondary':
-      return theme.semantics.secondary;
-    case 'tertiary':
-      return theme.semantics.accent;
-    case 'quaternary':
-      return theme.semantics.highlight;
-    case 'error':
-      return theme.semantics.error;
-    case 'info':
-      return theme.semantics.info;
-    case 'primary':
-      return theme.semantics.action.primary;
-    case 'danger':
-      return theme.semantics.action.danger;
-    case 'success':
-      return theme.semantics.success;
-    case 'warning':
-      return theme.semantics.warning;
-    case 'neutral':
-    default:
-      return theme.semantics.action.neutral;
-  }
 }

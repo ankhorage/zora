@@ -1,7 +1,10 @@
 import React from 'react';
 
+import type { UiComponentColorValue } from '@ankhorage/contracts';
+
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../../theme/composition/useZoraTheme';
+import { resolvePaint } from '../../../../theme/utils/resolvePaint';
 
 const animationClassName = 'zora-activity-indicator-animation';
 const animationStyle = `.${animationClassName} { animation: zora-activity-indicator-spin 0.75s linear infinite; }
@@ -13,7 +16,7 @@ export interface ActivityIndicatorProps extends Omit<
   'color' | 'role' | 'style'
 > {
   readonly animating?: boolean;
-  readonly color?: string;
+  readonly color?: UiComponentColorValue;
   readonly hidesWhenStopped?: boolean;
   readonly inverted?: boolean;
   readonly mode?: 'dark' | 'light';
@@ -42,7 +45,7 @@ function ActivityIndicatorInner({
   const { theme } = useZoraTheme();
   const dimension = typeof size === 'number' ? size : size === 'large' ? 36 : 20;
   const visible = animating || !hidesWhenStopped;
-  const resolvedColor = typeof color === 'string' ? color : theme.semantics.content.muted;
+  const resolvedColor = resolvePaint(theme, color) ?? theme.semantics.content.muted;
 
   return (
     <>

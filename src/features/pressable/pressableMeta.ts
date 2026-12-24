@@ -1,4 +1,4 @@
-import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
+import { BOX_PAINT_PROPS, CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const pressableMeta = {
@@ -23,6 +23,7 @@ export const pressableMeta = {
     },
   },
   props: {
+    ...BOX_PAINT_PROPS,
     disabled: { category: 'State', default: false, label: 'Disabled', type: 'boolean' },
     feedback: {
       type: 'enum',

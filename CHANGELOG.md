@@ -1,5 +1,149 @@
 # Changelog
 
+## 35.0.1
+
+### Patch Changes
+
+- ae2394f: Update dependencies: `@ankhorage/navigator`.
+
+## 35.0.0
+
+### Major Changes
+
+- e6f2a2e: Adopt the `@ankhorage/surface` 16 color model. Requires `@ankhorage/surface` 16.0.0,
+  `@ankhorage/contracts` 30.2.0 and `@ankhorage/runtime` 6.8.9 or later.
+
+  - Role color props (`color`, `trackColor`, `peakColor`, `deltaColor`, ...) and `TextColor` /
+    `HeadingColor` are now `ZoraColorValue`: a semantic role or a `ThemeColorSwatchReference` with
+    optional per-paint alpha. `ZoraColor` stays the role vocabulary.
+  - `Card`, `Carousel`, `Gradient`, and `ActivityIndicator` paint props also accept swatch references,
+    as do Button, Link, RadioGroup, Text, and Heading theme recipe colors.
+  - Component metadata declares these props as `type: 'color'` with `color` bindings. Role props keep
+    their role choices in `enum`. Theme recipe color fields are now `type: 'color'` instead of
+    `choice`.
+  - `color` on `Avatar`, `Badge`, `Chip`, `IconButton` and `MetricCard.deltaColor` lists every
+    `ZoraColor` role. `Rating.color` lists the same roles in canonical order.
+  - `bg` and `borderColor` are declared for `Button`, `CallToActionButton`, `PaletteIconButton`,
+    `Checkbox`, `Switch`, and `RadioButton`, and `borderColor` for `Divider`. The already supported
+    `borderWidth` is declared next to them.
+  - Component metadata follows the `@ankhorage/contracts` 30.2 prop contract. Every color declares its
+    `colorDomain`, also on derived bindings: roles with swatch references, paint values with swatch
+    references, or an opaque hex for `ColorPicker.primaryColor`, which is now `type: 'color'`.
+  - `Modal` is Surface's `Modal`, so `backdropColor` also accepts a swatch reference with per-paint
+    alpha. Its metadata and binding are `color` with the paint domain.
+  - Untyped color values are recognized with Surface's public `isSwatchReference`.
+  - `Gradient.colors` and gradient background layers declare `elementSchema`. Structured values declare
+    `fields`: `PostCard.author` (replacing its `itemSchema`), `ChatListItem.avatar`,
+    `ChatMessageBubble.author`, and the `Hero` and `EmptyState` actions.
+  - `PostCard.comments` declares its portable item fields (`id`, `text`, `meta`, `author`) with the
+    same author and avatar fields as `PostCard.author`.
+  - `DataTable` cells are a discriminated `cell` definition. Row field names are
+    `format: 'dataField'` strings, not color values.
+  - `ZoraComponentPropSchema` extends the Contracts `UiComponentPropSchema` and its fields are
+    `readonly`.
+
+  Migration: code that reads a color prop as a role string must also handle a swatch reference, and
+  authoring tools must render `color` props and recipe fields that list role choices.
+
+### Minor Changes
+
+- 3e885d3: `DataTable` text and badge cells accept an optional exact value-to-label mapping (`labels`). A new
+  portable `dateTime` cell formats stored instants with a locale and date/time styles, in the IANA time zone
+  given by the new bindable `timeZone` table prop. Row values, sorting, selection and row identity are
+  unchanged.
+
+### Patch Changes
+
+- ae351e1: Fix the Calendar month view so its seven columns fill the available width and every event of a day is
+  shown and activatable in compact and regular density. Very short events in day and week views now
+  keep a visible, tappable height without changing their time range. DatePicker is unchanged.
+- ec4ee38: Update dependencies: `@ankhorage/navigator`.
+
+## 34.1.1
+
+### Patch Changes
+
+- c1ffc1a: Update dependencies: `@ankhorage/navigator`.
+
+## 34.1.0
+
+### Minor Changes
+
+- b674836: Expose responsive foundational Grid layout metadata for manifest consumers.
+- 75c2130: Add the supported inside label contract to ProgressBar authoring and rendering.
+
+### Patch Changes
+
+- 5cb2831: Expose responsive flex-basis, grow, and shrink View metadata.
+
+## 34.0.0
+
+### Major Changes
+
+- 24d6cb0: **Breaking:** the public `ThemeConfig` accepted by ZORA now follows `@ankhorage/contracts@^30.0.0`, where the semantic theme `background` mapping must be opaque. To migrate, remove `alpha` from `colors.mapping.<mode>.roles.background` or set it to `1`.
+
+  Author the shared theme color configuration through `projectStructure`. Owners can supply
+  `initialValue`, contextual `options` and `commit: 'explicit'` (draft plus Apply) in
+  `StructurePresentationHint`, and `StructureProjectionLabels` gains `apply`. The `color` editor hint
+  now projects a `#RRGGBB` string to the bindable `ColorPicker`. When the mutation
+  capability succeeds, the submitted draft is cleared and input typed since is kept.
+
+## 33.12.0
+
+### Minor Changes
+
+- 286b29f: Register `ColorPicker` as a bindable manifest component with `colorPicker.valueChange`,
+  `colorPicker.activeTabChange`, `colorPicker.dismiss` and `colorPicker.insufficientSpaceChange`
+  events. A `ColorPicker` without `onValueChange` ignores selections instead of crashing, and an
+  invalid `primaryColor` renders a placeholder.
+
+  Requires `@ankhorage/runtime` 6.7.1 or newer for stable manifest event callbacks and portable payloads.
+
+- 0d2f999: Add `resolveZoraThemeRecipeTokenOptions` to list the selectable token references for `spacing` and `radii` theme recipe fields from a Surface-resolved theme. Other token families throw a `RangeError`.
+- 174a229: Register `TreeView` as a bindable manifest component with serializable tree node metadata and the
+  `treeView.selectionChange` and `treeView.expansionChange` events. `TreeView` gains the matching
+  `onSelectionChange` and `onExpansionChange` callbacks; `onSelect` and `onExpandedChange` are
+  unchanged.
+
+### Patch Changes
+
+- 2bcc587: Update dependencies: `@ankhorage/color-theory`.
+- 65f3ab0: Update dependencies: `@ankhorage/structure`.
+
+## 33.11.0
+
+### Minor Changes
+
+- ddd5585: Structure Projection now edits a union without a discriminator through the one variant that matches its current value. A value that matches more than one variant stays read-only with a diagnostic.
+
+## 33.10.4
+
+### Patch Changes
+
+- 816d779: Update dependencies: `@ankhorage/navigator`.
+
+## 33.10.3
+
+### Patch Changes
+
+- 36282da: Update dependencies: `@ankhorage/navigator`.
+- ba7d66d: Update dependencies: `@ankhorage/navigator`.
+- e7342e3: Update dependencies: `@ankhorage/structure`.
+
+## 33.10.2
+
+### Patch Changes
+
+- 207326b: Update dependencies: `@ankhorage/navigator`.
+
+## 33.10.1
+
+### Patch Changes
+
+- 1a8e38a: Show DatePicker as a month date selector without Calendar view switching, and distinguish today, the selected date, and adjacent-month days in Calendar month views.
+- 8c8794d: Update dependencies: `@ankhorage/navigator`.
+- e8e6cfd: Align Explorer catalogues (MediaExplorer, FileExplorer) at the top/leading edge and hide the generic pan and zoom buttons. TileGrid now forwards `viewportControls` and accepts `viewportAlignment`; its defaults are unchanged.
+
 ## 33.10.0
 
 ### Minor Changes

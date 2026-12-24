@@ -151,6 +151,7 @@ export type {
   ZoraComponentSlotMeta,
   ZoraThemeRecipeBooleanFieldMeta,
   ZoraThemeRecipeChoiceFieldMeta,
+  ZoraThemeRecipeColorFieldMeta,
   ZoraThemeRecipeFieldMeta,
   ZoraThemeRecipeKind,
   ZoraThemeRecipeMeta,
@@ -159,6 +160,7 @@ export type {
   ZoraThemeTokenFamily,
 } from './features/registry';
 export {
+  resolveZoraThemeRecipeTokenOptions,
   ZORA_BINDABLE_COMPONENT_META,
   ZORA_COMPONENT_META,
   ZORA_THEME_RECIPE_META,
@@ -181,6 +183,7 @@ export * from './features/tabletop/public';
 export * from './features/tabs/public';
 export type {
   ZoraColor,
+  ZoraColorValue,
   ZoraEmphasis,
   ZoraPaletteColor,
   ZoraStatusColor,

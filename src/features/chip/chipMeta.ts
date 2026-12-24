@@ -1,3 +1,4 @@
+import { ROLE_COLOR_PROP } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 export const chipMeta = {
@@ -25,11 +26,7 @@ export const chipMeta = {
       category: 'State',
       type: 'boolean',
     },
-    color: {
-      type: 'enum',
-      category: 'Style',
-      enum: ['primary', 'secondary', 'neutral', 'success', 'warning', 'danger', 'info'],
-    },
+    color: ROLE_COLOR_PROP,
     size: {
       type: 'enum',
       category: 'Style',
