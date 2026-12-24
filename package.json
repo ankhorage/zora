@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/zora",
-  "version": "34.1.1",
+  "version": "35.0.0",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "keywords": [
     "ankhorage",

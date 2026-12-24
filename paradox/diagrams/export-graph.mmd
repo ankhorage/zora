@@ -60,6 +60,7 @@ graph LR
   module_src_features_avatar_adapters_inbound_AvatarGroup_tsx["src/features/avatar/adapters/inbound/AvatarGroup.tsx"]
   module_src_features_avatar_avatarGroupMeta_ts["src/features/avatar/avatarGroupMeta.ts"]
   module_src_features_avatar_avatarMeta_ts["src/features/avatar/avatarMeta.ts"]
+  module_src_features_avatar_constants_fields_ts["src/features/avatar/constants/fields.ts"]
   module_src_features_avatar_public_ts["src/features/avatar/public.ts"]
   module_src_features_avatar_utils_resolveAvatarInitials_ts["src/features/avatar/utils/resolveAvatarInitials.ts"]
   module_src_features_badge_adapters_inbound_Badge_tsx["src/features/badge/adapters/inbound/Badge.tsx"]
@@ -94,8 +95,10 @@ graph LR
   module_src_features_calendar_adapters_inbound_CalendarDateSelectionContext_ts["src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts"]
   module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx["src/features/calendar/adapters/inbound/CalendarEventCard.tsx"]
   module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx["src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx"]
+  module_src_features_calendar_adapters_inbound_CalendarYear_tsx["src/features/calendar/adapters/inbound/CalendarYear.tsx"]
   module_src_features_calendar_application_createCalendarAgenda_ts["src/features/calendar/application/createCalendarAgenda.ts"]
   module_src_features_calendar_application_createCalendarMonth_ts["src/features/calendar/application/createCalendarMonth.ts"]
+  module_src_features_calendar_application_createCalendarMonthGridItems_ts["src/features/calendar/application/createCalendarMonthGridItems.ts"]
   module_src_features_calendar_application_expandTemporalRecurrence_ts["src/features/calendar/application/expandTemporalRecurrence.ts"]
   module_src_features_calendar_application_isCalendarDateDisabled_ts["src/features/calendar/application/isCalendarDateDisabled.ts"]
   module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts["src/features/calendar/application/resolveCalendarDurationMilliseconds.ts"]
@@ -190,10 +193,13 @@ graph LR
   module_src_features_data_table_application_createDataTableRowItems_ts["src/features/data-table/application/createDataTableRowItems.ts"]
   module_src_features_data_table_application_resolveDataTableLayout_ts["src/features/data-table/application/resolveDataTableLayout.ts"]
   module_src_features_data_table_application_resolveDataTableRowHeight_ts["src/features/data-table/application/resolveDataTableRowHeight.ts"]
+  module_src_features_data_table_constants_cellDefinitions_ts["src/features/data-table/constants/cellDefinitions.ts"]
   module_src_features_data_table_constants_layout_ts["src/features/data-table/constants/layout.ts"]
   module_src_features_data_table_dataTableMeta_ts["src/features/data-table/dataTableMeta.ts"]
   module_src_features_data_table_public_ts["src/features/data-table/public.ts"]
+  module_src_features_data_table_utils_formatDataTableDateTime_ts["src/features/data-table/utils/formatDataTableDateTime.ts"]
   module_src_features_data_table_utils_resolveDataTableRowKey_ts["src/features/data-table/utils/resolveDataTableRowKey.ts"]
+  module_src_features_data_table_utils_resolveDataTableValueLabel_ts["src/features/data-table/utils/resolveDataTableValueLabel.ts"]
   module_src_features_date_picker_adapters_inbound_DatePicker_native_tsx["src/features/date-picker/adapters/inbound/DatePicker.native.tsx"]
   module_src_features_date_picker_adapters_inbound_DatePicker_tsx["src/features/date-picker/adapters/inbound/DatePicker.tsx"]
   module_src_features_date_picker_adapters_inbound_DatePicker_web_tsx["src/features/date-picker/adapters/inbound/DatePicker.web.tsx"]
@@ -662,6 +668,8 @@ graph LR
   module_src_features_theme_public_ts["src/features/theme/public.ts"]
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
   module_src_features_theme_ThemeModeToggle_meta_ts["src/features/theme/ThemeModeToggle.meta.ts"]
+  module_src_features_theme_utils_readZoraColorValue_ts["src/features/theme/utils/readZoraColorValue.ts"]
+  module_src_features_theme_utils_resolvePaint_ts["src/features/theme/utils/resolvePaint.ts"]
   module_src_features_theme_utils_resolveThemeModeToggleState_ts["src/features/theme/utils/resolveThemeModeToggleState.ts"]
   module_src_features_theme_utils_resolveZoraScopedThemeId_ts["src/features/theme/utils/resolveZoraScopedThemeId.ts"]
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts["src/features/theme/utils/resolveZoraThemeRecipe.ts"]
@@ -1419,6 +1427,8 @@ graph LR
   export_DataTableSortState["DataTableSortState"]
   module_src_types_data_table_ts --> export_DataTableSortState
   export_DataTableSortState -.-> export_DataTableSortDirection
+  export_DataTableValueLabels["DataTableValueLabels"]
+  module_src_types_data_table_ts --> export_DataTableValueLabels
   export_DatePicker["DatePicker"]
   module_src_features_date_picker_adapters_inbound_DatePicker_web_tsx --> export_DatePicker
   export_DatePickerProps["DatePickerProps"]
@@ -1645,7 +1655,6 @@ graph LR
   module_src_types_gradient_ts --> export_GradientPoint
   export_GradientProps["GradientProps"]
   module_src_types_gradient_ts --> export_GradientProps
-  export_GradientProps -.-> export_GradientColors
   export_GradientProps -.-> export_GradientLocations
   export_GradientProps -.-> export_GradientPoint
   export_GradientProps -.-> export_ZoraThemeMode
@@ -1921,8 +1930,10 @@ graph LR
   export_MissingElementProps -.-> export_ZoraThemeMode
   export_Modal["Modal"]
   module_node_modules__ankhorage_surface_dist_features_modal_adapters_inbound_Modal_d_ts --> export_Modal
+  export_Modal -.-> export_ModalProps
+  export_Modal -.-> export_ViewProps
   export_ModalProps["ModalProps"]
-  module_node_modules_react_native_types_generated_Libraries_Modal_Modal_d_ts --> export_ModalProps
+  module_node_modules__ankhorage_surface_dist_types_modal_d_ts --> export_ModalProps
   export_NavigatorView["NavigatorView"]
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> export_NavigatorView
   export_NavigatorViewProps["NavigatorViewProps"]
@@ -2816,9 +2827,10 @@ graph LR
   module_src_features_registry_bindableComponentMeta_ts --> export_ZoraBindableComponentType
   export_ZoraColor["ZoraColor"]
   module_src_types_theme_ts --> export_ZoraColor
+  export_ZoraColorValue["ZoraColorValue"]
+  module_src_types_theme_ts --> export_ZoraColorValue
   export_ZoraComponentBlueprint["ZoraComponentBlueprint"]
   module_src_types_authoring_ts --> export_ZoraComponentBlueprint
-  export_ZoraComponentBlueprint -.-> export_ZoraComponentPropValue
   export_ZoraComponentCategory["ZoraComponentCategory"]
   module_src_types_authoring_ts --> export_ZoraComponentCategory
   export_ZoraComponentEventMeta["ZoraComponentEventMeta"]
@@ -2856,8 +2868,6 @@ graph LR
   module_src_types_authoring_ts --> export_ZoraComponentPropSchema
   export_ZoraComponentPropSchema -.-> export_ZoraComponentPropArrayItemSchema
   export_ZoraComponentPropSchema -.-> export_ZoraComponentPropAuthoring
-  export_ZoraComponentPropSchema -.-> export_ZoraComponentPropType
-  export_ZoraComponentPropSchema -.-> export_ZoraComponentPropValue
   export_ZoraComponentPropType["ZoraComponentPropType"]
   module_src_types_authoring_ts --> export_ZoraComponentPropType
   export_ZoraComponentPropValue["ZoraComponentPropValue"]
@@ -2916,6 +2926,8 @@ graph LR
   module_src_types_theme_recipe_ts --> export_ZoraThemeRecipeBooleanFieldMeta
   export_ZoraThemeRecipeChoiceFieldMeta["ZoraThemeRecipeChoiceFieldMeta"]
   module_src_types_theme_recipe_ts --> export_ZoraThemeRecipeChoiceFieldMeta
+  export_ZoraThemeRecipeColorFieldMeta["ZoraThemeRecipeColorFieldMeta"]
+  module_src_types_theme_recipe_ts --> export_ZoraThemeRecipeColorFieldMeta
   export_ZoraThemeRecipeFieldMeta["ZoraThemeRecipeFieldMeta"]
   module_src_types_theme_recipe_ts --> export_ZoraThemeRecipeFieldMeta
   export_ZoraThemeRecipeKind["ZoraThemeRecipeKind"]

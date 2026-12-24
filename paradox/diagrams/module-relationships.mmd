@@ -60,6 +60,7 @@ graph LR
   module_src_features_avatar_adapters_inbound_AvatarGroup_tsx["src/features/avatar/adapters/inbound/AvatarGroup.tsx"]
   module_src_features_avatar_avatarGroupMeta_ts["src/features/avatar/avatarGroupMeta.ts"]
   module_src_features_avatar_avatarMeta_ts["src/features/avatar/avatarMeta.ts"]
+  module_src_features_avatar_constants_fields_ts["src/features/avatar/constants/fields.ts"]
   module_src_features_avatar_public_ts["src/features/avatar/public.ts"]
   module_src_features_avatar_utils_resolveAvatarInitials_ts["src/features/avatar/utils/resolveAvatarInitials.ts"]
   module_src_features_badge_adapters_inbound_Badge_tsx["src/features/badge/adapters/inbound/Badge.tsx"]
@@ -94,8 +95,10 @@ graph LR
   module_src_features_calendar_adapters_inbound_CalendarDateSelectionContext_ts["src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts"]
   module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx["src/features/calendar/adapters/inbound/CalendarEventCard.tsx"]
   module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx["src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx"]
+  module_src_features_calendar_adapters_inbound_CalendarYear_tsx["src/features/calendar/adapters/inbound/CalendarYear.tsx"]
   module_src_features_calendar_application_createCalendarAgenda_ts["src/features/calendar/application/createCalendarAgenda.ts"]
   module_src_features_calendar_application_createCalendarMonth_ts["src/features/calendar/application/createCalendarMonth.ts"]
+  module_src_features_calendar_application_createCalendarMonthGridItems_ts["src/features/calendar/application/createCalendarMonthGridItems.ts"]
   module_src_features_calendar_application_expandTemporalRecurrence_ts["src/features/calendar/application/expandTemporalRecurrence.ts"]
   module_src_features_calendar_application_isCalendarDateDisabled_ts["src/features/calendar/application/isCalendarDateDisabled.ts"]
   module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts["src/features/calendar/application/resolveCalendarDurationMilliseconds.ts"]
@@ -190,10 +193,13 @@ graph LR
   module_src_features_data_table_application_createDataTableRowItems_ts["src/features/data-table/application/createDataTableRowItems.ts"]
   module_src_features_data_table_application_resolveDataTableLayout_ts["src/features/data-table/application/resolveDataTableLayout.ts"]
   module_src_features_data_table_application_resolveDataTableRowHeight_ts["src/features/data-table/application/resolveDataTableRowHeight.ts"]
+  module_src_features_data_table_constants_cellDefinitions_ts["src/features/data-table/constants/cellDefinitions.ts"]
   module_src_features_data_table_constants_layout_ts["src/features/data-table/constants/layout.ts"]
   module_src_features_data_table_dataTableMeta_ts["src/features/data-table/dataTableMeta.ts"]
   module_src_features_data_table_public_ts["src/features/data-table/public.ts"]
+  module_src_features_data_table_utils_formatDataTableDateTime_ts["src/features/data-table/utils/formatDataTableDateTime.ts"]
   module_src_features_data_table_utils_resolveDataTableRowKey_ts["src/features/data-table/utils/resolveDataTableRowKey.ts"]
+  module_src_features_data_table_utils_resolveDataTableValueLabel_ts["src/features/data-table/utils/resolveDataTableValueLabel.ts"]
   module_src_features_date_picker_adapters_inbound_DatePicker_native_tsx["src/features/date-picker/adapters/inbound/DatePicker.native.tsx"]
   module_src_features_date_picker_adapters_inbound_DatePicker_tsx["src/features/date-picker/adapters/inbound/DatePicker.tsx"]
   module_src_features_date_picker_adapters_inbound_DatePicker_web_tsx["src/features/date-picker/adapters/inbound/DatePicker.web.tsx"]
@@ -662,6 +668,8 @@ graph LR
   module_src_features_theme_public_ts["src/features/theme/public.ts"]
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
   module_src_features_theme_ThemeModeToggle_meta_ts["src/features/theme/ThemeModeToggle.meta.ts"]
+  module_src_features_theme_utils_readZoraColorValue_ts["src/features/theme/utils/readZoraColorValue.ts"]
+  module_src_features_theme_utils_resolvePaint_ts["src/features/theme/utils/resolvePaint.ts"]
   module_src_features_theme_utils_resolveThemeModeToggleState_ts["src/features/theme/utils/resolveThemeModeToggleState.ts"]
   module_src_features_theme_utils_resolveZoraScopedThemeId_ts["src/features/theme/utils/resolveZoraScopedThemeId.ts"]
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts["src/features/theme/utils/resolveZoraThemeRecipe.ts"]
@@ -870,6 +878,7 @@ graph LR
   module_src_capabilities_createZoraCapabilities_ts --> module_src_features_registry_createEventCapabilities_ts
   module_src_capabilities_createZoraCapabilities_ts --> module_src_features_theme_capabilities_createThemeCapabilities_ts
   module_src_capabilities_index_ts --> module_src_capabilities_createZoraCapabilities_ts
+  module_src_constants_authoring_ts --> module_src_types_authoring_ts
   module_src_constants_structureProjection_ts --> module_src_types_structure_projection_ts
   module_src_features_accordion_accordionItemMeta_ts --> module_src_constants_authoring_ts
   module_src_features_accordion_accordionItemMeta_ts --> module_src_types_authoring_ts
@@ -884,12 +893,15 @@ graph LR
   module_src_features_accordion_adapters_inbound_AccordionItem_tsx --> module_src_features_typography_public_ts
   module_src_features_accordion_adapters_inbound_AccordionItem_tsx --> module_src_types_accordion_ts
   module_src_features_accordion_composition_AccordionPresentationContext_ts --> module_src_types_accordion_ts
+  module_src_features_activity_indicator_activityIndicatorMeta_ts --> module_src_constants_authoring_ts
   module_src_features_activity_indicator_activityIndicatorMeta_ts --> module_src_types_authoring_ts
   module_src_features_activity_indicator_adapters_inbound_ActivityIndicator_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_activity_indicator_adapters_inbound_ActivityIndicator_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_activity_indicator_adapters_inbound_ActivityIndicator_tsx --> module_src_features_theme_utils_resolvePaint_ts
   module_src_features_activity_indicator_adapters_inbound_ActivityIndicator_tsx --> module_src_types_activity_indicator_ts
   module_src_features_activity_indicator_adapters_inbound_web_artifact_ActivityIndicator_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_activity_indicator_adapters_inbound_web_artifact_ActivityIndicator_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_activity_indicator_adapters_inbound_web_artifact_ActivityIndicator_tsx --> module_src_features_theme_utils_resolvePaint_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_button_public_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_layout_public_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_popover_menu_public_ts
@@ -910,7 +922,7 @@ graph LR
   module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_features_typography_public_ts
   module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_features_waveform_public_ts
   module_src_features_audio_progress_adapters_inbound_AudioWaveformProgress_tsx --> module_src_types_audio_waveform_progress_ts
-  module_src_features_audio_progress_audioWaveformProgressMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_audio_progress_audioWaveformProgressMeta_ts --> module_src_constants_authoring_ts
   module_src_features_audio_progress_audioWaveformProgressMeta_ts --> module_src_types_authoring_ts
   module_src_features_audio_adapters_inbound_Audio_tsx --> module_src_features_audio_composition_useAudioController_ts
   module_src_features_audio_adapters_inbound_Audio_tsx --> module_src_features_button_public_ts
@@ -983,10 +995,10 @@ graph LR
   module_src_features_auth_constants_formMeta_ts --> module_src_types_authoring_ts
   module_src_features_auth_forgotPasswordFormMeta_ts --> module_src_features_auth_constants_formMeta_ts
   module_src_features_auth_forgotPasswordFormMeta_ts --> module_src_types_authoring_ts
-  module_src_features_auth_oauthProviderButtonMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_auth_oauthProviderButtonMeta_ts --> module_src_constants_authoring_ts
   module_src_features_auth_oauthProviderButtonMeta_ts --> module_src_types_authoring_ts
+  module_src_features_auth_oauthProviderListMeta_ts --> module_src_constants_authoring_ts
   module_src_features_auth_oauthProviderListMeta_ts --> module_src_features_auth_constants_formMeta_ts
-  module_src_features_auth_oauthProviderListMeta_ts --> module_src_features_theme_colorModel_ts
   module_src_features_auth_oauthProviderListMeta_ts --> module_src_types_authoring_ts
   module_src_features_auth_otpFormMeta_ts --> module_src_types_authoring_ts
   module_src_features_auth_signInFormMeta_ts --> module_src_features_auth_constants_formMeta_ts
@@ -1011,10 +1023,13 @@ graph LR
   module_src_features_avatar_adapters_inbound_AvatarGroup_tsx --> module_src_types_avatar_group_ts
   module_src_features_avatar_avatarGroupMeta_ts --> module_src_features_avatar_avatarMeta_ts
   module_src_features_avatar_avatarGroupMeta_ts --> module_src_types_authoring_ts
+  module_src_features_avatar_avatarMeta_ts --> module_src_constants_authoring_ts
   module_src_features_avatar_avatarMeta_ts --> module_src_types_authoring_ts
+  module_src_features_avatar_constants_fields_ts --> module_src_features_avatar_avatarMeta_ts
   module_src_features_badge_adapters_inbound_Badge_tsx --> module_src_features_badge_utils_resolveBadgeRecipe_ts
   module_src_features_badge_adapters_inbound_Badge_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_badge_adapters_inbound_Badge_tsx --> module_src_types_badge_ts
+  module_src_features_badge_badgeMeta_ts --> module_src_constants_authoring_ts
   module_src_features_badge_badgeMeta_ts --> module_src_types_authoring_ts
   module_src_features_badge_utils_resolveBadgeRecipe_ts --> module_src_types_badge_ts
   module_src_features_badge_utils_resolveBadgeRecipe_ts --> module_src_types_control_ts
@@ -1035,6 +1050,7 @@ graph LR
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_features_typography_public_ts
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_types_breadcrumbs_ts
   module_src_features_breadcrumbs_breadcrumbsMeta_ts --> module_src_types_authoring_ts
+  module_src_features_button_actionGroupMeta_ts --> module_src_constants_authoring_ts
   module_src_features_button_actionGroupMeta_ts --> module_src_features_button_buttonGroupMeta_ts
   module_src_features_button_actionGroupMeta_ts --> module_src_types_authoring_ts
   module_src_features_button_adapters_inbound_ActionGroup_tsx --> module_src_features_button_adapters_inbound_ActionGroupLayout_tsx
@@ -1062,10 +1078,10 @@ graph LR
   module_src_features_button_adapters_inbound_PaletteIconButton_tsx --> module_src_types_palette_icon_button_ts
   module_src_features_button_buttonGroupMeta_ts --> module_src_types_authoring_ts
   module_src_features_button_buttonMeta_ts --> module_src_constants_authoring_ts
-  module_src_features_button_buttonMeta_ts --> module_src_features_theme_colorModel_ts
   module_src_features_button_buttonMeta_ts --> module_src_types_authoring_ts
   module_src_features_button_callToActionButtonMeta_ts --> module_src_features_button_buttonMeta_ts
   module_src_features_button_callToActionButtonMeta_ts --> module_src_types_authoring_ts
+  module_src_features_button_iconButtonMeta_ts --> module_src_constants_authoring_ts
   module_src_features_button_iconButtonMeta_ts --> module_src_types_authoring_ts
   module_src_features_button_paletteIconButtonMeta_ts --> module_src_features_button_buttonMeta_ts
   module_src_features_button_paletteIconButtonMeta_ts --> module_src_types_authoring_ts
@@ -1073,6 +1089,7 @@ graph LR
   module_src_features_button_utils_resolveButtonRecipe_ts --> module_src_types_control_ts
   module_src_features_button_utils_resolveButtonRecipe_ts --> module_src_types_theme_ts
   module_src_features_button_utils_resolveButtonThemeRecipe_ts --> module_src_features_button_utils_resolveButtonRecipe_ts
+  module_src_features_button_utils_resolveButtonThemeRecipe_ts --> module_src_features_theme_utils_readZoraColorValue_ts
   module_src_features_button_utils_resolveButtonThemeRecipe_ts --> module_src_types_button_ts
   module_src_features_button_utils_resolveButtonThemeRecipe_ts --> module_src_types_control_ts
   module_src_features_button_utils_resolveButtonThemeRecipe_ts --> module_src_types_theme_ts
@@ -1083,13 +1100,17 @@ graph LR
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_adapters_inbound_CalendarDateSelectionContext_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx
+  module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_adapters_inbound_CalendarYear_tsx
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_createCalendarAgenda_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_createCalendarMonth_ts
+  module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_createCalendarMonthGridItems_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_isCalendarDateDisabled_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts
+  module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_resolveCalendarEventPresentation_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_calendar_application_resolveCalendarVisibleTimeRange_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_grid_view_public_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_layout_public_ts
+  module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_pressable_public_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_time_grid_public_ts
   module_src_features_calendar_adapters_inbound_Calendar_tsx --> module_src_features_typography_public_ts
@@ -1108,6 +1129,9 @@ graph LR
   module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_types_calendar_ts
   module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_types_temporal_ts
   module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx --> module_src_features_typography_public_ts
+  module_src_features_calendar_adapters_inbound_CalendarYear_tsx --> module_src_features_button_public_ts
+  module_src_features_calendar_adapters_inbound_CalendarYear_tsx --> module_src_features_grid_view_public_ts
+  module_src_features_calendar_adapters_inbound_CalendarYear_tsx --> module_src_types_calendar_ts
   module_src_features_calendar_application_createCalendarAgenda_ts --> module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts
   module_src_features_calendar_application_createCalendarAgenda_ts --> module_src_types_calendarAgenda_ts
   module_src_features_calendar_application_createCalendarAgenda_ts --> module_src_types_temporal_ts
@@ -1124,7 +1148,9 @@ graph LR
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_card_utils_themeRecipeMeta_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_layout_public_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_theme_composition_useZoraThemeRecipe_ts
+  module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_theme_utils_resolvePaint_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_typography_public_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_types_card_ts
   module_src_features_card_adapters_inbound_MediaCard_tsx --> module_src_features_card_public_ts
@@ -1165,9 +1191,10 @@ graph LR
   module_src_features_card_cardMeta_ts --> module_src_types_authoring_ts
   module_src_features_card_mediaCardMeta_ts --> module_src_constants_authoring_ts
   module_src_features_card_mediaCardMeta_ts --> module_src_types_authoring_ts
+  module_src_features_card_metricCardMeta_ts --> module_src_constants_authoring_ts
   module_src_features_card_metricCardMeta_ts --> module_src_types_authoring_ts
   module_src_features_card_postCardMeta_ts --> module_src_constants_authoring_ts
-  module_src_features_card_postCardMeta_ts --> module_src_features_avatar_avatarMeta_ts
+  module_src_features_card_postCardMeta_ts --> module_src_features_avatar_constants_fields_ts
   module_src_features_card_postCardMeta_ts --> module_src_types_authoring_ts
   module_src_features_card_productCardMeta_ts --> module_src_types_authoring_ts
   module_src_features_card_utils_resolveCardThemeRecipe_ts --> module_src_types_card_ts
@@ -1176,6 +1203,7 @@ graph LR
   module_src_features_carousel_Carousel_tsx --> module_src_features_carousel_CarouselSwipe_tsx
   module_src_features_carousel_Carousel_tsx --> module_src_features_carousel_useCarouselPlayback_ts
   module_src_features_carousel_Carousel_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_carousel_Carousel_tsx --> module_src_features_theme_utils_resolvePaint_ts
   module_src_features_carousel_Carousel_tsx --> module_src_types_carousel_ts
   module_src_features_carousel_carouselMeta_ts --> module_src_constants_authoring_ts
   module_src_features_carousel_carouselMeta_ts --> module_src_types_authoring_ts
@@ -1208,8 +1236,10 @@ graph LR
   module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx --> module_src_features_typography_public_ts
   module_src_features_chat_adapters_inbound_ChatMessageBubble_tsx --> module_src_types_chat_ts
+  module_src_features_chat_chatListItemMeta_ts --> module_src_features_avatar_constants_fields_ts
   module_src_features_chat_chatListItemMeta_ts --> module_src_types_authoring_ts
   module_src_features_chat_chatMessageBubbleMeta_ts --> module_src_constants_authoring_ts
+  module_src_features_chat_chatMessageBubbleMeta_ts --> module_src_features_avatar_constants_fields_ts
   module_src_features_chat_chatMessageBubbleMeta_ts --> module_src_types_authoring_ts
   module_src_features_chess_adapters_inbound_Chessboard_tsx --> module_src_features_chess_utils_createChessboardCellPressHandler_ts
   module_src_features_chess_adapters_inbound_Chessboard_tsx --> module_src_features_chess_utils_createChessboardCells_ts
@@ -1240,7 +1270,9 @@ graph LR
   module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_features_layout_public_ts
   module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_types_chip_group_ts
+  module_src_features_chip_chipGroupMeta_ts --> module_src_constants_authoring_ts
   module_src_features_chip_chipGroupMeta_ts --> module_src_types_authoring_ts
+  module_src_features_chip_chipMeta_ts --> module_src_constants_authoring_ts
   module_src_features_chip_chipMeta_ts --> module_src_types_authoring_ts
   module_src_features_chip_utils_resolveChipColors_ts --> module_src_types_chip_ts
   module_src_features_chip_utils_resolveChipColors_ts --> module_src_types_theme_ts
@@ -1280,6 +1312,7 @@ graph LR
   module_src_features_color_ColorPicker_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_color_ColorPicker_tsx --> module_src_features_typography_public_ts
   module_src_features_color_ColorPicker_tsx --> module_src_types_color_ts
+  module_src_features_color_colorPickerMeta_ts --> module_src_constants_authoring_ts
   module_src_features_color_colorPickerMeta_ts --> module_src_features_theme_zoraDefaultTheme_ts
   module_src_features_color_colorPickerMeta_ts --> module_src_types_authoring_ts
   module_src_features_color_ColorSpectrumSlider_tsx --> module_src_features_color_ColorHorizontalPointerProxy_tsx
@@ -1353,17 +1386,22 @@ graph LR
   module_src_features_data_table_adapters_inbound_DataTableGrid_tsx --> module_src_features_grid_view_public_ts
   module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_badge_public_ts
   module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_button_public_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_data_table_utils_formatDataTableDateTime_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_data_table_utils_resolveDataTableValueLabel_ts
   module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_image_public_ts
   module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_layout_public_ts
-  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_theme_colorModel_ts
+  module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_theme_utils_readZoraColorValue_ts
   module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_features_typography_public_ts
   module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx --> module_src_types_data_table_ts
   module_src_features_data_table_application_resolveDataTableLayout_ts --> module_src_features_data_table_constants_layout_ts
   module_src_features_data_table_application_resolveDataTableLayout_ts --> module_src_types_data_table_ts
   module_src_features_data_table_application_resolveDataTableRowHeight_ts --> module_src_features_data_table_constants_layout_ts
   module_src_features_data_table_application_resolveDataTableRowHeight_ts --> module_src_types_data_table_ts
+  module_src_features_data_table_constants_cellDefinitions_ts --> module_src_constants_authoring_ts
   module_src_features_data_table_dataTableMeta_ts --> module_src_constants_dataTable_ts
+  module_src_features_data_table_dataTableMeta_ts --> module_src_features_data_table_constants_cellDefinitions_ts
   module_src_features_data_table_dataTableMeta_ts --> module_src_types_authoring_ts
+  module_src_features_data_table_utils_resolveDataTableValueLabel_ts --> module_src_types_data_table_ts
   module_src_features_date_picker_adapters_inbound_DatePicker_native_tsx --> module_src_features_bottom_sheet_public_ts
   module_src_features_date_picker_adapters_inbound_DatePicker_native_tsx --> module_src_features_date_picker_composition_DatePickerContent_tsx
   module_src_features_date_picker_adapters_inbound_DatePicker_native_tsx --> module_src_features_date_picker_composition_DatePickerField_tsx
@@ -1399,6 +1437,7 @@ graph LR
   module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_features_layout_public_ts
   module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_types_empty_state_ts
+  module_src_features_empty_state_emptyStateMeta_ts --> module_src_constants_authoring_ts
   module_src_features_empty_state_emptyStateMeta_ts --> module_src_types_authoring_ts
   module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_explorer_adapters_inbound_ExplorerKeyboardProxy_tsx
   module_src_features_explorer_adapters_inbound_Explorer_tsx --> module_src_features_explorer_adapters_inbound_useExplorerKeyboardFocus_ts
@@ -1463,6 +1502,7 @@ graph LR
   module_src_features_form_checkbox_adapters_inbound_CheckboxGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_form_checkbox_adapters_inbound_CheckboxGroup_tsx --> module_src_features_typography_public_ts
   module_src_features_form_checkbox_adapters_inbound_CheckboxGroup_tsx --> module_src_types_checkbox_ts
+  module_src_features_form_checkbox_checkboxMeta_ts --> module_src_constants_authoring_ts
   module_src_features_form_checkbox_checkboxMeta_ts --> module_src_types_authoring_ts
   module_src_features_form_field_adapters_inbound_Field_tsx --> module_src_features_layout_public_ts
   module_src_features_form_field_adapters_inbound_Field_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -1489,13 +1529,14 @@ graph LR
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_typography_public_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_types_radio_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_types_react_native_ts
+  module_src_features_form_radio_radioButtonMeta_ts --> module_src_constants_authoring_ts
   module_src_features_form_radio_radioButtonMeta_ts --> module_src_features_form_utils_createOptionItemSchema_ts
-  module_src_features_form_radio_radioButtonMeta_ts --> module_src_features_theme_colorModel_ts
   module_src_features_form_radio_radioButtonMeta_ts --> module_src_types_authoring_ts
   module_src_features_form_radio_themeRecipeMeta_ts --> module_src_features_theme_colorModel_ts
   module_src_features_form_radio_themeRecipeMeta_ts --> module_src_types_theme_recipe_ts
   module_src_features_form_radio_utils_handleRadioOptionKeyDown_ts --> module_src_features_form_radio_constants_ts
   module_src_features_form_radio_utils_resolveRadioGroupThemeRecipe_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_form_radio_utils_resolveRadioGroupThemeRecipe_ts --> module_src_features_theme_utils_readZoraColorValue_ts
   module_src_features_form_radio_utils_resolveRadioGroupThemeRecipe_ts --> module_src_types_radio_ts
   module_src_features_form_radio_utils_resolveRadioOptionColors_ts --> module_src_types_radio_ts
   module_src_features_form_search_input_adapters_inbound_SearchInput_tsx --> module_src_features_form_text_input_public_ts
@@ -1548,6 +1589,7 @@ graph LR
   module_src_features_form_select_selectMeta_ts --> module_src_types_authoring_ts
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_types_switch_ts
+  module_src_features_form_switch_switchMeta_ts --> module_src_constants_authoring_ts
   module_src_features_form_switch_switchMeta_ts --> module_src_types_authoring_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_button_public_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_icon_utils_resolveIconSize_ts
@@ -1646,6 +1688,8 @@ graph LR
   module_src_features_gradient_adapters_inbound_Gradient_tsx --> module_src_features_gradient_adapters_inbound_GradientRendererContext_tsx
   module_src_features_gradient_adapters_inbound_Gradient_tsx --> module_src_features_layout_public_ts
   module_src_features_gradient_adapters_inbound_Gradient_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_gradient_adapters_inbound_Gradient_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_gradient_adapters_inbound_Gradient_tsx --> module_src_features_theme_utils_resolvePaint_ts
   module_src_features_gradient_adapters_inbound_Gradient_tsx --> module_src_types_gradient_ts
   module_src_features_gradient_adapters_inbound_GradientRendererContext_tsx --> module_src_types_gradient_ts
   module_src_features_gradient_gradientMeta_ts --> module_src_constants_authoring_ts
@@ -1764,9 +1808,11 @@ graph LR
   module_src_features_hero_adapters_inbound_Hero_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_hero_adapters_inbound_Hero_tsx --> module_src_features_typography_public_ts
   module_src_features_hero_adapters_inbound_Hero_tsx --> module_src_types_hero_ts
+  module_src_features_hero_heroMeta_ts --> module_src_constants_authoring_ts
   module_src_features_hero_heroMeta_ts --> module_src_types_authoring_ts
   module_src_features_icon_adapters_inbound_Icon_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_icon_adapters_inbound_Icon_tsx --> module_src_types_icon_ts
+  module_src_features_icon_iconMeta_ts --> module_src_constants_authoring_ts
   module_src_features_icon_iconMeta_ts --> module_src_types_authoring_ts
   module_src_features_icon_utils_resolveIconSize_ts --> module_src_types_control_ts
   module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_icon_public_ts
@@ -1811,6 +1857,7 @@ graph LR
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_types_layout_ts
   module_src_features_layout_appShellMeta_ts --> module_src_types_authoring_ts
   module_src_features_layout_constants_ts --> module_src_types_authoring_ts
+  module_src_features_layout_dividerMeta_ts --> module_src_constants_authoring_ts
   module_src_features_layout_dividerMeta_ts --> module_src_features_layout_constants_ts
   module_src_features_layout_dividerMeta_ts --> module_src_types_authoring_ts
   module_src_features_layout_gridMeta_ts --> module_src_constants_authoring_ts
@@ -1832,8 +1879,7 @@ graph LR
   module_src_features_level_meter_adapters_inbound_LevelMeter_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_level_meter_adapters_inbound_LevelMeter_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_level_meter_adapters_inbound_LevelMeter_tsx --> module_src_types_level_meter_ts
-  module_src_features_level_meter_adapters_inbound_LevelMeter_tsx --> module_src_types_progress_ts
-  module_src_features_level_meter_levelMeterMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_level_meter_levelMeterMeta_ts --> module_src_constants_authoring_ts
   module_src_features_level_meter_levelMeterMeta_ts --> module_src_types_authoring_ts
   module_src_features_link_adapters_inbound_Link_native_tsx --> module_src_features_link_adapters_inbound_LinkLabel_tsx
   module_src_features_link_adapters_inbound_Link_native_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -1847,7 +1893,6 @@ graph LR
   module_src_features_link_adapters_inbound_LinkLabel_tsx --> module_src_features_typography_utils_resolveTextThemeRecipe_ts
   module_src_features_link_adapters_inbound_LinkLabel_tsx --> module_src_types_link_ts
   module_src_features_link_linkMeta_ts --> module_src_constants_authoring_ts
-  module_src_features_link_linkMeta_ts --> module_src_features_theme_colorModel_ts
   module_src_features_link_linkMeta_ts --> module_src_types_authoring_ts
   module_src_features_link_utils_linkThemeRecipeMeta_ts --> module_src_features_theme_colorModel_ts
   module_src_features_link_utils_linkThemeRecipeMeta_ts --> module_src_types_theme_recipe_ts
@@ -2001,7 +2046,7 @@ graph LR
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_typography_public_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_types_progress_ts
-  module_src_features_progress_progressBarMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_progress_progressBarMeta_ts --> module_src_constants_authoring_ts
   module_src_features_progress_progressBarMeta_ts --> module_src_types_authoring_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_icon_public_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_icon_utils_resolveIconSize_ts
@@ -2010,7 +2055,7 @@ graph LR
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_types_rating_ts
-  module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_types_theme_ts
+  module_src_features_rating_ratingMeta_ts --> module_src_constants_authoring_ts
   module_src_features_rating_ratingMeta_ts --> module_src_types_authoring_ts
   module_src_features_reader_adapters_inbound_Reader_tsx --> module_src_features_app_bar_public_ts
   module_src_features_reader_adapters_inbound_Reader_tsx --> module_src_features_button_public_ts
@@ -2350,7 +2395,7 @@ graph LR
   module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_selection_utils_resolveSelectionNextIds_ts
   module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_segmented_control_adapters_inbound_SegmentedControl_tsx --> module_src_types_segmented_control_ts
-  module_src_features_segmented_control_segmentedControlMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_segmented_control_segmentedControlMeta_ts --> module_src_constants_authoring_ts
   module_src_features_segmented_control_segmentedControlMeta_ts --> module_src_types_authoring_ts
   module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx --> module_src_features_selection_adapters_inbound_SelectionProvider_tsx
   module_src_features_selection_adapters_inbound_RuntimeAuthoringOverlay_tsx --> module_src_types_selection_ts
@@ -2396,9 +2441,8 @@ graph LR
   module_src_features_spectrum_analyzer_adapters_inbound_SpectrumAnalyzer_tsx --> module_src_features_layout_public_ts
   module_src_features_spectrum_analyzer_adapters_inbound_SpectrumAnalyzer_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_spectrum_analyzer_adapters_inbound_SpectrumAnalyzer_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_spectrum_analyzer_adapters_inbound_SpectrumAnalyzer_tsx --> module_src_types_progress_ts
   module_src_features_spectrum_analyzer_adapters_inbound_SpectrumAnalyzer_tsx --> module_src_types_spectrum_analyzer_ts
-  module_src_features_spectrum_analyzer_spectrumAnalyzerMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_spectrum_analyzer_spectrumAnalyzerMeta_ts --> module_src_constants_authoring_ts
   module_src_features_spectrum_analyzer_spectrumAnalyzerMeta_ts --> module_src_types_authoring_ts
   module_src_features_structure_projection_projectDraftScalar_ts --> module_src_features_structure_projection_utils_createActionButton_ts
   module_src_features_structure_projection_projectDraftScalar_ts --> module_src_features_structure_projection_utils_createApplyEvents_ts
@@ -2658,6 +2702,7 @@ graph LR
   module_src_features_tabs_tabPanelMeta_ts --> module_src_constants_authoring_ts
   module_src_features_tabs_tabPanelMeta_ts --> module_src_features_layout_constants_ts
   module_src_features_tabs_tabPanelMeta_ts --> module_src_types_authoring_ts
+  module_src_features_tabs_tabsMeta_ts --> module_src_constants_authoring_ts
   module_src_features_tabs_tabsMeta_ts --> module_src_features_layout_constants_ts
   module_src_features_tabs_tabsMeta_ts --> module_src_types_authoring_ts
   module_src_features_theme_adapters_inbound_ThemeModeToggle_tsx --> module_src_features_button_public_ts
@@ -2689,6 +2734,7 @@ graph LR
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --> module_src_features_theme_zoraDefaultTheme_ts
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --> module_src_types_theme_ts
   module_src_features_theme_ThemeModeToggle_meta_ts --> module_src_types_authoring_ts
+  module_src_features_theme_utils_readZoraColorValue_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveThemeModeToggleState_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveZoraScopedThemeId_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts --> module_src_types_theme_recipe_ts
@@ -2729,9 +2775,8 @@ graph LR
   module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_features_typography_public_ts
-  module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_types_theme_ts
   module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_types_timeline_ts
-  module_src_features_timeline_meta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_timeline_meta_ts --> module_src_constants_authoring_ts
   module_src_features_timeline_meta_ts --> module_src_types_authoring_ts
   module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_toast_adapters_inbound_Toast_tsx --> module_src_types_toast_ts
@@ -2806,6 +2851,7 @@ graph LR
   module_src_features_typography_utils_resolveTextThemeRecipe_ts --> module_src_types_text_ts
   module_src_features_typography_utils_resolveTypographyStyleTokens_ts --> module_src_types_theme_ts
   module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts --> module_src_features_theme_utils_readZoraColorValue_ts
   module_src_features_typography_utils_textThemeRecipeMeta_ts --> module_src_features_typography_utils_typographyThemeRecipeFields_ts
   module_src_features_typography_utils_textThemeRecipeMeta_ts --> module_src_types_theme_recipe_ts
   module_src_features_typography_utils_typographyThemeRecipeFields_ts --> module_src_features_theme_colorModel_ts
@@ -2861,9 +2907,8 @@ graph LR
   module_src_features_waveform_adapters_inbound_Waveform_tsx --> module_src_features_layout_public_ts
   module_src_features_waveform_adapters_inbound_Waveform_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_waveform_adapters_inbound_Waveform_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_waveform_adapters_inbound_Waveform_tsx --> module_src_types_progress_ts
   module_src_features_waveform_adapters_inbound_Waveform_tsx --> module_src_types_waveform_ts
-  module_src_features_waveform_waveformMeta_ts --> module_src_features_theme_colorModel_ts
+  module_src_features_waveform_waveformMeta_ts --> module_src_constants_authoring_ts
   module_src_features_waveform_waveformMeta_ts --> module_src_types_authoring_ts
   module_src_types_accordion_ts --> module_src_types_base_ts
   module_src_types_action_group_ts --> module_src_types_button_group_ts
@@ -3031,6 +3076,7 @@ graph LR
   module_src_types_text_ts --> module_src_types_theme_ts
   module_src_types_theme_mode_toggle_ts --> module_src_types_base_ts
   module_src_types_theme_mode_toggle_ts --> module_src_types_icon_button_ts
+  module_src_types_theme_recipe_ts --> module_src_types_theme_ts
   module_src_types_theme_ts --> module_src_types_themeNode_ts
   module_src_types_time_grid_ts --> module_src_types_base_ts
   module_src_types_time_grid_ts --> module_src_types_grid_view_ts
