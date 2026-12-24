@@ -10,6 +10,10 @@ const TEXT_VARIANT = {
   enum: ['body', 'bodySmall', 'caption', 'code', 'eyebrow', 'label', 'lead'],
 } as const;
 
+const TEXT_WEIGHT = { type: 'enum', enum: ['regular', 'medium', 'semiBold', 'bold'] } as const;
+
+const DATE_TIME_STYLE_ENUM = ['full', 'long', 'medium', 'short'] as const;
+
 /** The portable cell presentations of a DataTable column, including nested stack cells. */
 export const DATA_TABLE_CELL_DEFINITIONS: NonNullable<UiComponentPropSchema['definitions']> = {
   cell: {
@@ -65,6 +69,24 @@ export const DATA_TABLE_CELL_DEFINITIONS: NonNullable<UiComponentPropSchema['def
         ],
       },
       {
+        value: 'dateTime',
+        label: 'Date and time',
+        fields: [
+          { key: 'value', required: true, schema: ROW_FIELD },
+          { key: 'locale', schema: { type: 'string' } },
+          {
+            key: 'dateStyle',
+            schema: { type: 'enum', default: 'medium', enum: DATE_TIME_STYLE_ENUM },
+          },
+          {
+            key: 'timeStyle',
+            schema: { type: 'enum', default: 'short', enum: DATE_TIME_STYLE_ENUM },
+          },
+          { key: 'variant', schema: TEXT_VARIANT },
+          { key: 'weight', schema: TEXT_WEIGHT },
+        ],
+      },
+      {
         value: 'image',
         label: 'Image',
         fields: [
@@ -78,10 +100,7 @@ export const DATA_TABLE_CELL_DEFINITIONS: NonNullable<UiComponentPropSchema['def
         fields: [
           { key: 'value', required: true, schema: ROW_FIELD },
           { key: 'variant', schema: TEXT_VARIANT },
-          {
-            key: 'weight',
-            schema: { type: 'enum', enum: ['regular', 'medium', 'semiBold', 'bold'] },
-          },
+          { key: 'weight', schema: TEXT_WEIGHT },
         ],
       },
     ],
