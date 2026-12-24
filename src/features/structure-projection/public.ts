@@ -1,6 +1,7 @@
 export type {
   StructureEditorHint,
   StructurePresentation,
+  StructurePresentationChoice,
   StructurePresentationHint,
   StructurePresentationOption,
   StructureProjectionDiagnostic,

@@ -1,6 +1,6 @@
 # Union projection
 
-A discriminated union projects a variant `Select` plus the active variant fields; switching writes the value Structure builds for the new variant. A union without a discriminator is edited through the one variant that matches the value; a value matching several variants is shown read-only with an explicit diagnostic.
+A discriminated union projects a variant `Select` plus the active variant fields; switching writes the value Structure builds for the new variant. A union without a discriminator is edited through the one variant that matches the value; a value matching several variants is shown read-only with an explicit diagnostic. In edit mode an owner can switch such a union between forms with the `choices` presentation hint: each choice carries a label, a valid `initialValue` and optionally the presentation of the value while it is active.
 
 Run after `bun run build`:
 

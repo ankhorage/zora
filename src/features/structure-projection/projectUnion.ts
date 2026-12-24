@@ -16,6 +16,7 @@ import type {
 } from '../../types/structure-projection';
 
 import { projectObjectFields } from './projectObjectFields';
+import { projectUnionChoices } from './projectUnionChoices';
 import { collectFragments } from './utils/collectFragments';
 import { createBindingEntry } from './utils/createBindingEntry';
 import { createContainerFragment } from './utils/createContainerFragment';
@@ -35,7 +36,10 @@ interface Variant {
   readonly literal: string;
 }
 
-/*** Project a union through its active variant; discriminated unions add a variant Select. */
+/***
+ * Project a union through its active variant. Discriminated unions add a variant Select; open unions
+ * add one over the owner-declared choices.
+ */
 export function projectUnion(
   context: StructureProjectionContext,
   descriptor: StructureUnionDescriptor,
@@ -43,16 +47,24 @@ export function projectUnion(
   position: StructureProjectionPosition,
   project: StructureProjectChild,
 ): StructureProjectionFragment {
-  return descriptor.discriminator === undefined
-    ? projectOpenUnion(context, descriptor, value, position, project)
-    : projectDiscriminatedUnion(
-        context,
-        descriptor,
-        descriptor.discriminator,
-        value,
-        position,
-        project,
-      );
+  if (descriptor.discriminator !== undefined) {
+    return projectDiscriminatedUnion(
+      context,
+      descriptor,
+      descriptor.discriminator,
+      value,
+      position,
+      project,
+    );
+  }
+  const offersChoices =
+    context.mutationCapability !== undefined &&
+    resolveHint(context, position).choices !== undefined;
+  return offersChoices
+    ? projectUnionChoices(context, descriptor, value, position, (memberContext) =>
+        projectOpenUnion(memberContext, descriptor, value, position, project),
+      )
+    : projectOpenUnion(context, descriptor, value, position, project);
 }
 
 /***
