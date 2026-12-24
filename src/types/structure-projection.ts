@@ -30,8 +30,31 @@ export interface StructurePresentationOption {
   readonly value: string;
 }
 
+/** One owner-declared form a union without a discriminator can be switched to. */
+export interface StructurePresentationChoice {
+  /**
+   * Owner-valid value written when the choice is selected. The union variants it satisfies are the
+   * ones the choice stands for.
+   */
+  readonly initialValue: StructureValue;
+  readonly label: string;
+  /**
+   * Presentation of the value while this choice is active. Choices that stand for the same variants
+   * are told apart by `options`: a choice listing the current value wins over one without options.
+   */
+  readonly presentation?: Pick<
+    StructurePresentationHint,
+    'commit' | 'editor' | 'options' | 'placeholder'
+  >;
+}
+
 /** Explicit owner-supplied presentation for one structure position; never inferred from names. */
 export interface StructurePresentationHint {
+  /**
+   * Forms offered for a union without a discriminator in edit mode. Selecting one replaces the whole
+   * union value with its `initialValue`; other positions ignore them.
+   */
+  readonly choices?: readonly StructurePresentationChoice[];
   /**
    * `explicit` keeps typed text in a Runtime draft and writes it only on Apply, for owner values
    * whose partially typed forms are invalid.
