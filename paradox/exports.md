@@ -6644,7 +6644,7 @@ Source: `src/types/product-card.ts:3:1`
 
 Kind: `value`
 Module: `src/features/progress/adapters/inbound/ProgressBar.tsx`
-Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:69:14`
+Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:91:14`
 
 ProgressBar indicator for determinate and indeterminate loading states.
 
@@ -6658,6 +6658,7 @@ Source: `src/types/progress.ts:5:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| animated | property | `boolean \| undefined` | no |  |
 | color | property | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
@@ -6668,6 +6669,7 @@ Source: `src/types/progress.ts:5:1`
 | size | property | `ZoraControlSize \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+| trackColor | property | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no |  |
 | value | property | `number` | yes |  |
 
 ## ProgressRing
@@ -6682,7 +6684,7 @@ Circular determinate progress with optional serializable center value and label 
 
 Kind: `type`
 Module: `src/types/progress.ts`
-Source: `src/types/progress.ts:14:1`
+Source: `src/types/progress.ts:22:1`
 
 ### Members
 

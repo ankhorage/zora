@@ -26510,7 +26510,7 @@
     "modulePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
     "sourceLocation": {
       "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-      "line": 69,
+      "line": 91,
       "column": 14
     },
     "exportPaths": [
@@ -26543,6 +26543,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "animated",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "color",
         "kind": "property",
@@ -26614,6 +26621,13 @@
         "description": null
       },
       {
+        "name": "trackColor",
+        "kind": "property",
+        "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "value",
         "kind": "property",
         "type": "number",
@@ -26656,7 +26670,7 @@
     "modulePath": "src/types/progress.ts",
     "sourceLocation": {
       "filePath": "src/types/progress.ts",
-      "line": 14,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [

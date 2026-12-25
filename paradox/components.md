@@ -3994,7 +3994,7 @@ Export paths: `src/index.ts`
 
 ## ProgressBar
 
-Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:69:14`
+Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:91:14`
 
 ProgressBar indicator for determinate and indeterminate loading states.
 
@@ -4002,6 +4002,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| animated | `boolean \| undefined` | no | — |  |
 | color | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
@@ -4012,6 +4013,7 @@ Export paths: `src/index.ts`
 | size | `ZoraControlSize \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
+| trackColor | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no | — |  |
 | value | `number` | yes | — |  |
 
 ## ProgressRing

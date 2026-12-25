@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.0.4",
+      "value": "v36.1.0",
       "color": "cb3837"
     },
     {
@@ -6319,15 +6319,29 @@
       ]
     },
     {
+      "path": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/accessibility/utils/useSystemReducedMotion.ts",
+        "src/features/progress/constants/progressBar.ts",
+        "src/features/progress/utils/useHasBecomeVisible.ts"
+      ],
+      "exports": [
+        "AnimatedProgressBarFill"
+      ]
+    },
+    {
       "path": "src/features/progress/adapters/inbound/ProgressBar.tsx",
       "isEntrypoint": false,
       "dependencies": [
         "src/features/layout/public.ts",
+        "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx",
         "src/features/progress/constants/progressBar.ts",
         "src/features/progress/utils/resolveProgressBarHeight.ts",
         "src/features/progress/utils/resolveProgressFraction.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
+        "src/features/theme/utils/resolvePaint.ts",
         "src/features/typography/public.ts",
         "src/types/progress.ts"
       ],
@@ -6357,7 +6371,9 @@
       "dependencies": [],
       "exports": [
         "PROGRESS_BAR_BORDER_WIDTH",
-        "PROGRESS_BAR_HEIGHTS"
+        "PROGRESS_BAR_HEIGHTS",
+        "PROGRESS_BAR_TRANSITION",
+        "PROGRESS_BAR_VISIBILITY_POLL_MS"
       ]
     },
     {
@@ -6408,6 +6424,16 @@
       "dependencies": [],
       "exports": [
         "resolveProgressRingGeometry"
+      ]
+    },
+    {
+      "path": "src/features/progress/utils/useHasBecomeVisible.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/progress/constants/progressBar.ts"
+      ],
+      "exports": [
+        "useHasBecomeVisible"
       ]
     },
     {
@@ -38782,7 +38808,7 @@
       "modulePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 69,
+        "line": 91,
         "column": 14
       },
       "exportPaths": [
@@ -38815,6 +38841,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "animated",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "color",
           "kind": "property",
@@ -38886,6 +38919,13 @@
           "description": null
         },
         {
+          "name": "trackColor",
+          "kind": "property",
+          "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "value",
           "kind": "property",
           "type": "number",
@@ -38928,7 +38968,7 @@
       "modulePath": "src/types/progress.ts",
       "sourceLocation": {
         "filePath": "src/types/progress.ts",
-        "line": 14,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -76385,13 +76425,19 @@
       "modulePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 69,
+        "line": 91,
         "column": 14
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "animated",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "color",
           "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
@@ -76449,6 +76495,12 @@
         {
           "name": "themeId",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trackColor",
+          "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -86029,12 +86081,12 @@
     },
     {
       "name": "useSystemReducedMotion",
-      "description": "Track the cross-platform system reduced-motion preference, starting from the given initial state.",
+      "description": "Track the cross-platform system reduced-motion preference, starting from the given initial state.\nAn `undefined` initial state lets a caller wait until the preference is known.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/accessibility/utils/useSystemReducedMotion.ts",
-        "line": 5,
+        "line": 8,
         "column": 1
       }
     },
@@ -95246,13 +95298,35 @@
       }
     },
     {
+      "name": "AnimatedProgressBarFill",
+      "description": "Size the ProgressBar fill: grow it from zero once it first becomes visible, then transition toward\neach new fraction. React Native and React Native Web share this path; reduced motion applies the\nwidth immediately.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
       "name": "ProgressBarInner",
       "description": "Render a determinate progress indicator and its optional fill-owned label.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 15,
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTrackPaint",
+      "description": "Paint an exact track swatch, or the soft background of a semantic role.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
+        "line": 76,
         "column": 1
       }
     },
@@ -95320,6 +95394,28 @@
         "filePath": "src/features/progress/utils/resolveProgressRingGeometry.ts",
         "line": 40,
         "column": 1
+      }
+    },
+    {
+      "name": "useHasBecomeVisible",
+      "description": "Report once whether the referenced view has appeared inside the window. The web observes\nintersections. Native hosts have no visibility event that covers every scroll container, so the\nview is measured periodically until it is first seen.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/progress/utils/useHasBecomeVisible.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "measure",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/progress/utils/useHasBecomeVisible.ts",
+        "line": 30,
+        "column": 11
       }
     },
     {
@@ -107132,6 +107228,11 @@
         "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
       },
       {
+        "fromPath": "src/features/progress/utils/useHasBecomeVisible.ts",
+        "toPath": "src/features/progress/constants/progressBar.ts",
+        "sourcePath": "src/features/progress/utils/useHasBecomeVisible.ts"
+      },
+      {
         "fromPath": "src/features/reader/composition/useReaderController.ts",
         "toPath": "src/types/reader.ts",
         "sourcePath": "src/features/reader/composition/useReaderController.ts"
@@ -111257,6 +111358,21 @@
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
+        "fromPath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx",
+        "toPath": "src/features/accessibility/utils/useSystemReducedMotion.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx"
+      },
+      {
+        "fromPath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx",
+        "toPath": "src/features/progress/constants/progressBar.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx"
+      },
+      {
+        "fromPath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx",
+        "toPath": "src/features/progress/utils/useHasBecomeVisible.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx"
+      },
+      {
         "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
         "toPath": "src/types/progress.ts",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
@@ -111278,6 +111394,11 @@
       },
       {
         "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
+        "toPath": "src/features/theme/utils/resolvePaint.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
+      },
+      {
+        "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
         "toPath": "src/features/typography/public.ts",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
       },
@@ -111294,6 +111415,11 @@
       {
         "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
         "toPath": "src/features/progress/utils/resolveProgressFraction.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
+      },
+      {
+        "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
+        "toPath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
       },
       {
@@ -117400,6 +117526,30 @@
         "sourcePath": "src/features/progress/utils/resolveProgressRingGeometry.ts"
       },
       {
+        "fromSymbol": "src/features/progress/utils/useHasBecomeVisible.ts",
+        "toSymbol": "setVisible",
+        "callExpression": "setVisible",
+        "sourcePath": "src/features/progress/utils/useHasBecomeVisible.ts"
+      },
+      {
+        "fromSymbol": "src/features/progress/utils/useHasBecomeVisible.ts",
+        "toSymbol": "observe",
+        "callExpression": "observer.observe",
+        "sourcePath": "src/features/progress/utils/useHasBecomeVisible.ts"
+      },
+      {
+        "fromSymbol": "src/features/progress/utils/useHasBecomeVisible.ts",
+        "toSymbol": "disconnect",
+        "callExpression": "observer.disconnect",
+        "sourcePath": "src/features/progress/utils/useHasBecomeVisible.ts"
+      },
+      {
+        "fromSymbol": "src/features/progress/utils/useHasBecomeVisible.ts",
+        "toSymbol": "measure",
+        "callExpression": "measure",
+        "sourcePath": "src/features/progress/utils/useHasBecomeVisible.ts"
+      },
+      {
         "fromSymbol": "resolveRatingSegments",
         "toSymbol": "clamp",
         "callExpression": "clamp",
@@ -123430,6 +123580,18 @@
         "sourcePath": "src/features/pressable/adapters/inbound/Pressable.tsx"
       },
       {
+        "fromSymbol": "AnimatedProgressBarFill",
+        "toSymbol": "useSystemReducedMotion",
+        "callExpression": "useSystemReducedMotion",
+        "sourcePath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx"
+      },
+      {
+        "fromSymbol": "AnimatedProgressBarFill",
+        "toSymbol": "useHasBecomeVisible",
+        "callExpression": "useHasBecomeVisible",
+        "sourcePath": "src/features/progress/adapters/inbound/AnimatedProgressBarFill.tsx"
+      },
+      {
         "fromSymbol": "ProgressBarInner",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
@@ -123451,6 +123613,24 @@
         "fromSymbol": "ProgressBarInner",
         "toSymbol": "resolveSurfaceColor",
         "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
+      },
+      {
+        "fromSymbol": "ProgressBarInner",
+        "toSymbol": "resolveTrackPaint",
+        "callExpression": "resolveTrackPaint",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
+      },
+      {
+        "fromSymbol": "resolveTrackPaint",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
+      },
+      {
+        "fromSymbol": "resolveTrackPaint",
+        "toSymbol": "resolvePaint",
+        "callExpression": "resolvePaint",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
       },
       {
