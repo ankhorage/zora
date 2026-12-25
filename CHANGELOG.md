@@ -1,5 +1,14 @@
 # Changelog
 
+## 35.1.1
+
+### Patch Changes
+
+- 3df20dd: Install the BottomSheet host on web when `ZoraProvider` enables `bottomSheet`, so `BottomSheet` and
+  `useBottomSheet` work there as they do on native.
+- be8a06b: Describe the already supported `dateTime` cell in the DataTable cell metadata, including inside `stack`
+  cells.
+
 ## 35.1.0
 
 ### Minor Changes
