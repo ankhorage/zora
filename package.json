@@ -4641,7 +4641,7 @@
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
     "@ankhorage/maps": "^0.3.0",
-    "@ankhorage/navigator": "3.16.1",
+    "@ankhorage/navigator": "3.16.2",
     "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^6.8.9",
     "@ankhorage/structure": "^0.5.1",
