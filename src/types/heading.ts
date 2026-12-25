@@ -24,9 +24,9 @@ export interface HeadingProps extends ZoraBaseProps {
   accessibilityRole?: AccessibilityRole;
   align?: Responsive<HeadingAlign>;
   children?: React.ReactNode;
-  color?: Responsive<HeadingColor>;
+  color?: HeadingColor;
   ellipsizeMode?: 'clip' | 'head' | 'middle' | 'tail';
-  emphasis?: Responsive<HeadingEmphasis>;
+  emphasis?: HeadingEmphasis;
   i18nKey?: string;
   italic?: boolean;
   level?: HeadingLevel;

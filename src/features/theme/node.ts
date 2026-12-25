@@ -16,4 +16,5 @@ export type {
   ZoraThemeSwatchRole,
   ZoraThemeValueOrigin,
 } from '#zora/types/themeNode';
+export { resolveProgressBarHeight } from '../progress/utils/resolveProgressBarHeight';
 export { createThemeCapabilityExecutor } from './capabilities/createThemeCapabilityExecutor';

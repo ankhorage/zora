@@ -17,7 +17,7 @@ export interface LinkProps extends ZoraBaseProps {
   href: string;
   accessibilityLabel?: string;
   children?: React.ReactNode;
-  color?: Responsive<TextColor>;
+  color?: TextColor;
   disabled?: boolean;
   download?: boolean;
   target?: LinkTarget;

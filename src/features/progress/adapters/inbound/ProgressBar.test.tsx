@@ -5,8 +5,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 
 import { progressBarMeta } from '../../progressBarMeta';
 
+const renderedStyles: object[] = [];
+
 await mock.module('../../../layout/public', () => ({
-  View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+  View: ({ children, style }: React.PropsWithChildren<{ style?: object }>) => {
+    if (style !== undefined) renderedStyles.push(style);
+    return <div>{children}</div>;
+  },
 }));
 await mock.module('../../../theme/adapters/inbound/withZoraThemeScope', () => ({
   withZoraThemeScope: <T,>(component: T) => component,
@@ -18,11 +23,15 @@ await mock.module('../../../theme/composition/useZoraTheme', () => ({
         action: { primary: { base: '#0066cc', onSolidText: '#ffffff' } },
         neutral: { divider: '#cccccc', surface: '#eeeeee' },
       },
+      typography: { sizes: { s: 14 } },
     },
   }),
 }));
 await mock.module('../../../typography/public', () => ({
-  Text: ({ children }: React.PropsWithChildren) => <span>{children}</span>,
+  Text: ({ children, style }: React.PropsWithChildren<{ style?: object }>) => {
+    if (style !== undefined) renderedStyles.push(style);
+    return <span>{children}</span>;
+  },
 }));
 
 const { ProgressBar } = await import('./ProgressBar');
@@ -50,5 +59,32 @@ describe('ProgressBar public contract', () => {
 
     expect(labeled).toContain('68%');
     expect(unlabeled).not.toContain('68%');
+  });
+
+  test('keeps the unlabeled bar heights and fill layout', () => {
+    for (const [size, height] of [
+      ['s', 4],
+      ['m', 6],
+      ['l', 8],
+    ] as const) {
+      renderedStyles.length = 0;
+      renderProgressBar({ size, value: 68 });
+
+      expect(renderedStyles).toEqual([
+        { height, overflow: 'hidden' },
+        { height: '100%', width: '68%' },
+      ]);
+    }
+  });
+
+  test('gives a labeled bar a minimum height and the on-solid label color', () => {
+    renderedStyles.length = 0;
+    renderProgressBar({ label: '68%', value: 68 });
+
+    expect(renderedStyles).toEqual([
+      { minHeight: 20, overflow: 'hidden' },
+      { flexGrow: 1, width: '68%' },
+      { color: '#ffffff' },
+    ]);
   });
 });
