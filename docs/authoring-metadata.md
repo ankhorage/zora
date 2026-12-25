@@ -70,6 +70,12 @@ Unknown persisted fields are ignored as stale metadata; invalid values for known
 
 `ZoraProvider` can receive a canonical `themeConfig`; nested scopes preserve that complete config so authored global tokens and recipes are not lost. The legacy `theme` seed remains supported for standalone consumers and is converted once at the provider boundary.
 
+## Pattern recipes
+
+No ZORA pattern currently has a theme recipe. Every `ZORA_THEME_RECIPE_META` entry is a component recipe, so persisted `ThemeConfig.recipes.patterns` values have no effect. The `pattern` recipe kind and namespace are supported by the types and the resolver.
+
+Which patterns and fields become theme-owned is an open product decision, tracked in [ankhorage/zora#1887](https://github.com/ankhorage/zora/issues/1887). Existing pattern prop defaults, such as the Hero `tone`, are not theme defaults.
+
 ## Reader authoring boundary
 
 `Reader` is the manifest-authorable presentation contract for EPUB and PDF readers. Its `source` metadata accepts the canonical `file` media kind, while `format`, opaque `location`, page state, progress, chrome labels, and appearance inputs remain serializable props. The blueprint deliberately selects `epub` without inventing a source.
