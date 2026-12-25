@@ -3,6 +3,7 @@ import { View as NativeView } from 'react-native';
 
 import { formatLocalDate } from '@ankhorage/utility/date';
 
+import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
 
 /** Draws Calendar-owned time labels and date-lane geometry inside the existing TimeGrid world. */
@@ -29,6 +30,8 @@ export function CalendarTimeGridGeometry({
   readonly timeGridHeaderHeight: number;
   readonly visibleTimeRange: { readonly endMinute: number; readonly startMinute: number };
 }) {
+  const { theme } = useZoraTheme();
+  const dividerColor = theme.semantics.neutral.divider;
   const hourFormatter = new Intl.DateTimeFormat(locale, { hour: 'numeric' });
   const timeFormatter = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' });
   return (
@@ -37,6 +40,7 @@ export function CalendarTimeGridGeometry({
         <React.Fragment key={formatLocalDate(date)}>
           <NativeView
             style={{
+              borderLeftColor: dividerColor,
               borderLeftWidth: 1,
               height: layer.height - layer.origin.y,
               left: layer.origin.x + (timeAxisWidth + index * dayWidth) * layer.pixelsPerUnitX,
@@ -52,6 +56,7 @@ export function CalendarTimeGridGeometry({
           {index === dates.length - 1 ? (
             <NativeView
               style={{
+                borderLeftColor: dividerColor,
                 borderLeftWidth: 1,
                 height: layer.height - layer.origin.y,
                 left:
@@ -71,6 +76,7 @@ export function CalendarTimeGridGeometry({
           <React.Fragment key={minute}>
             <NativeView
               style={{
+                borderTopColor: dividerColor,
                 borderTopWidth: 1,
                 left: layer.origin.x + timeAxisWidth * layer.pixelsPerUnitX,
                 position: 'absolute',
