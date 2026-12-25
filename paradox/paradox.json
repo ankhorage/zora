@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.1.0",
+      "value": "v36.2.0",
       "color": "cb3837"
     },
     {
@@ -94341,13 +94341,24 @@
       }
     },
     {
+      "name": "isRenderableImage",
+      "description": "Requires a source, and numeric coordinates when a position is present.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
       "name": "isRenderableGradient",
       "description": "Requires two or more colors, matching locations when present, and numeric start and end points.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
-        "line": 33,
+        "line": 38,
         "column": 1
       }
     },
@@ -94358,18 +94369,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
-        "line": 52,
+        "line": 57,
         "column": 1
       }
     },
     {
       "name": "isPoint",
-      "description": "Reports whether a value is a gradient point with finite numeric coordinates.",
+      "description": "Reports whether a value is a point with finite numeric coordinates.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
-        "line": 57,
+        "line": 62,
         "column": 1
       }
     },
@@ -94380,7 +94391,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/utils/resolveBackgroundLayers.ts",
-        "line": 62,
+        "line": 67,
         "column": 1
       }
     },
@@ -117377,8 +117388,20 @@
       },
       {
         "fromSymbol": "isRenderableLayer",
+        "toSymbol": "isRenderableImage",
+        "callExpression": "isRenderableImage",
+        "sourcePath": "src/features/layout/utils/resolveBackgroundLayers.ts"
+      },
+      {
+        "fromSymbol": "isRenderableLayer",
         "toSymbol": "isRenderableGradient",
         "callExpression": "isRenderableGradient",
+        "sourcePath": "src/features/layout/utils/resolveBackgroundLayers.ts"
+      },
+      {
+        "fromSymbol": "isRenderableImage",
+        "toSymbol": "isPoint",
+        "callExpression": "isPoint",
         "sourcePath": "src/features/layout/utils/resolveBackgroundLayers.ts"
       },
       {
