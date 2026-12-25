@@ -53,9 +53,9 @@ test('declares a jointly satisfiable Expo SDK 58 native peer contract with Surfa
   expect(typeof surfaceRange).toBe('string');
   expect(typeof contractsRange).toBe('string');
   expect(typeof runtimeRange).toBe('string');
-  expect(Bun.semver.satisfies('30.2.0', contractsRange as string)).toBe(true);
+  expect(Bun.semver.satisfies('31.0.0', contractsRange as string)).toBe(true);
   expect(Bun.semver.satisfies('6.8.9', runtimeRange as string)).toBe(true);
-  expect(Bun.semver.satisfies('16.0.0', surfaceRange as string)).toBe(true);
+  expect(Bun.semver.satisfies('17.0.0', surfaceRange as string)).toBe(true);
 
   const surfacePackageJson = JSON.parse(
     await readFile(

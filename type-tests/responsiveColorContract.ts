@@ -1,4 +1,5 @@
 import type { HeadingProps } from '../src/types/heading';
+import type { ViewProps } from '../src/types/layout';
 import type { LinkProps } from '../src/types/link';
 import type { TextProps } from '../src/types/text';
 
@@ -18,3 +19,7 @@ export const headingColor: HeadingProps = { color: { base: 'primary', md: 'dange
 export const headingEmphasis: HeadingProps = { emphasis: { base: 'muted', md: 'default' } };
 // @ts-expect-error Link color is breakpoint-independent.
 export const linkColor: LinkProps = { href: '/', color: { base: 'primary', md: 'danger' } };
+// @ts-expect-error View background is breakpoint-independent.
+export const viewBackground: ViewProps = { bg: { base: 'primary', md: 'danger' } };
+// @ts-expect-error View border color is breakpoint-independent.
+export const viewBorderColor: ViewProps = { borderColor: { base: 'primary', md: 'danger' } };
