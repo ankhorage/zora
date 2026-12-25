@@ -640,10 +640,16 @@ jobs:
           const { readFileSync } = require('node:fs');
           const reactNative = JSON.parse(readFileSync('./node_modules/react-native/package.json', 'utf8'));
           const match = /^0\.(\d+)\.\d+(?:[-+].*)?$/.exec(reactNative.version);
-          if (match === null || Number(match[1]) < 81 || Number(match[1]) > 88) {
-            throw new Error(`React Native-only platform verification supports resolved React Native 0.81 through 0.88; received ${String(reactNative.version)}.`);
+          const minor = match === null ? Number.NaN : Number(match[1]);
+          if (!(minor >= 81 && minor <= 89)) {
+            throw new Error(`React Native-only platform verification supports resolved React Native 0.81 through 0.89; received ${String(reactNative.version)}.`);
           }
-          process.stdout.write(`@react-native-community/cli@^20.0.0\n@react-native/metro-config@${reactNative.version}`);
+          // Since 0.89 the bundle command is registered by the community CLI plugin instead of react-native,
+          // and the community CLI only loads commands from direct dependencies.
+          const toolchain = minor >= 89
+            ? ['@react-native-community/cli@^21.1.2', `@react-native/community-cli-plugin@${reactNative.version}`]
+            : ['@react-native-community/cli@^20.0.0'];
+          process.stdout.write([...toolchain, `@react-native/metro-config@${reactNative.version}`].join('\n'));
           NODE
                   )" || exit 1
                   printf '%s\n' "$react_native_verification_dependencies" | tr '\n' '\0' | xargs -0 bun add --ignore-scripts || exit 1
@@ -681,7 +687,7 @@ jobs:
                   node -e 'const p=require("./package.json"); for (const name of ["expo", "react", "react-native", "@expo/metro-runtime"]) { const resolved=require(`./node_modules/${name}/package.json`).version; console.log(`Expo platform toolchain ${name}: declared ${p.dependencies[name]}, resolved ${resolved}`); }' || exit 1
                   TMPDIR="$platform_temporary_directory" "$platform_dir/node_modules/.bin/expo" export --platform ios --output-dir "$platform_output_dir" || exit 1
                 else
-                  node -e 'const p=require("./package.json"); for (const name of ["react", "react-native", "@react-native-community/cli", "@react-native/metro-config"]) { const resolved=require(`./node_modules/${name}/package.json`).version; console.log(`React Native platform toolchain ${name}: declared ${p.dependencies[name] ?? "temporary verification dependency"}, resolved ${resolved}`); }' || exit 1
+                  node -e 'const p=require("./package.json"); for (const name of ["react", "react-native", "@react-native-community/cli", "@react-native/community-cli-plugin", "@react-native/metro-config"].filter((name) => name !== "@react-native/community-cli-plugin" || p.dependencies[name])) { const resolved=require(`./node_modules/${name}/package.json`).version; console.log(`React Native platform toolchain ${name}: declared ${p.dependencies[name] ?? "temporary verification dependency"}, resolved ${resolved}`); }' || exit 1
                   TMPDIR="$platform_temporary_directory" "$platform_dir/node_modules/.bin/react-native" bundle --entry-file App.tsx --platform ios --bundle-output "$platform_output_dir/index.js" --dev false || exit 1
                 fi
               ) || return 1
