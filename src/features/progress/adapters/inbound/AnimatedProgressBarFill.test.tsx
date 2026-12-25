@@ -10,6 +10,8 @@ function noop() {
 }
 
 let reduceMotion = false;
+let visible = true;
+const observedEnabled: boolean[] = [];
 const timings: { duration: number; easing: unknown; toValue: number }[] = [];
 const immediate: number[] = [];
 const widths: unknown[] = [];
@@ -46,10 +48,19 @@ void mock.module('react-native', () => ({
   Easing: { bezier: (...points: number[]) => points },
 }));
 
+void mock.module('../../utils/useHasBecomeVisible', () => ({
+  useHasBecomeVisible: (_ref: unknown, enabled: boolean) => {
+    observedEnabled.push(enabled);
+    return enabled && visible;
+  },
+}));
+
 const { AnimatedProgressBarFill } = await import('./AnimatedProgressBarFill');
 
 beforeEach(() => {
   reduceMotion = false;
+  visible = true;
+  observedEnabled.length = 0;
   timings.length = 0;
   immediate.length = 0;
   widths.length = 0;
@@ -89,10 +100,22 @@ describe('AnimatedProgressBarFill', () => {
       easing: [0.42, 0, 0.58, 1],
     });
     expect(widths.at(-1)).toEqual({
-      from: 0.2,
+      from: 0,
       inputRange: [0, 1],
       outputRange: ['0%', '100%'],
     });
+  });
+
+  test('stays empty until the bar becomes visible, then grows from zero', async () => {
+    visible = false;
+    await renderFractions([0.68]);
+    expect(timings).toEqual([]);
+    expect(immediate).toEqual([]);
+
+    visible = true;
+    await renderFractions([0.68]);
+    expect(timings.at(-1)).toMatchObject({ toValue: 0.68, duration: 1000 });
+    expect(widths.at(-1)).toMatchObject({ from: 0 });
   });
 
   test('applies new fractions immediately under reduced motion', async () => {
@@ -101,5 +124,6 @@ describe('AnimatedProgressBarFill', () => {
 
     expect(timings).toEqual([]);
     expect(immediate.at(-1)).toBe(0.68);
+    expect(observedEnabled).not.toContain(true);
   });
 });

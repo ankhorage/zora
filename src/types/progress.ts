@@ -5,8 +5,9 @@ import type { ZoraColorValue } from './theme';
 export interface ProgressBarProps extends ZoraBaseProps {
   value: number;
   /**
-   * Transition the fill width over 1s with CSS `ease-in-out` timing when `value` or `max` changes.
-   * The first render is not animated, and reduced motion applies changes immediately.
+   * Grow the fill from zero when the bar first becomes visible, and transition it again when `value`
+   * or `max` changes, over 1s with CSS `ease-in-out` timing. Reduced motion shows the value
+   * immediately.
    */
   animated?: boolean;
   color?: ZoraColorValue;
