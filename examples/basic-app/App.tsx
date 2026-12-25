@@ -30,8 +30,8 @@ const basicTheme: ZoraTheme = {
  * ZORA app root with optional runtime capabilities and adaptive UI.
  *
  * Enable only the runtime capabilities the app uses. `toast` installs the host consumed by
- * `useToast()`. `bottomSheet` installs the native BottomSheet host; DatePicker and TimePicker use
- * that host on native and automatically use Popover on web.
+ * `useToast()`. `bottomSheet` installs the BottomSheet host on native and web. DatePicker and
+ * TimePicker use that host on native and automatically use Popover on web.
  *
  * @usage
  * @readme
@@ -91,10 +91,10 @@ function UsageContent() {
 /***
  * @title Native Bottom Sheet
  *
- * Direct native BottomSheet usage.
+ * Direct BottomSheet usage.
  *
- * Render this inside `<ZoraProvider bottomSheet>` on native. Web pickers do not need this host;
- * their platform adapters use Popover instead.
+ * Render this inside `<ZoraProvider bottomSheet>`. Web pickers do not need this host; their
+ * platform adapters use Popover instead.
  *
  * @usage
  */

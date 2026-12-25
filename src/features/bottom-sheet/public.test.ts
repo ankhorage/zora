@@ -33,20 +33,17 @@ describe('ZORA BottomSheet public contract', () => {
     expect(workletsPeer).toBeDefined();
   });
 
-  test('installs BottomSheet only in the enabled native runtime capability host', async () => {
-    const [provider, nativeCapabilities, webCapabilities, nativeDatePicker, nativeTimePicker] =
-      await Promise.all([
-        Bun.file('src/features/theme/adapters/inbound/ZoraProvider.tsx').text(),
-        Bun.file('src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx').text(),
-        Bun.file('src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx').text(),
-        Bun.file('src/features/date-picker/adapters/inbound/DatePicker.native.tsx').text(),
-        Bun.file('src/features/time-picker/adapters/inbound/TimePicker.native.tsx').text(),
-      ]);
+  test('installs BottomSheet only through the enabled runtime capability host', async () => {
+    const [provider, capabilities, nativeDatePicker, nativeTimePicker] = await Promise.all([
+      Bun.file('src/features/theme/adapters/inbound/ZoraProvider.tsx').text(),
+      Bun.file('src/features/theme/composition/ZoraRuntimeCapabilities.tsx').text(),
+      Bun.file('src/features/date-picker/adapters/inbound/DatePicker.native.tsx').text(),
+      Bun.file('src/features/time-picker/adapters/inbound/TimePicker.native.tsx').text(),
+    ]);
 
     expect(provider).toContain('<ZoraRuntimeCapabilities');
     expect(provider).not.toContain('BottomSheetProvider');
-    expect(nativeCapabilities).toContain('<BottomSheetProvider>');
-    expect(webCapabilities).not.toContain('BottomSheetProvider');
+    expect(capabilities).toContain('<BottomSheetProvider>');
     expect(nativeDatePicker).toContain('useBottomSheet()');
     expect(nativeTimePicker).toContain('useBottomSheet()');
   });
