@@ -3,7 +3,7 @@
 
 # ZORA
 
-![license: MIT](././paradox/badges/license.svg) ![npm: v35.1.0](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: configured](././paradox/badges/eslint.svg) ![prettier: configured](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: warnings](././paradox/badges/docs.svg)
+![license: MIT](././paradox/badges/license.svg) ![npm: v35.1.1](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: configured](././paradox/badges/eslint.svg) ![prettier: configured](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: warnings](././paradox/badges/docs.svg)
 
 Provides opinionated React Native and React Native Web UI components, theme primitives, registries, and reader surfaces built on @ankhorage/surface.
 
@@ -16,8 +16,8 @@ Give independently released applications a reusable, cross-platform presentation
 ZORA app root with optional runtime capabilities and adaptive UI.
 
 Enable only the runtime capabilities the app uses. `toast` installs the host consumed by
-`useToast()`. `bottomSheet` installs the native BottomSheet host; DatePicker and TimePicker use
-that host on native and automatically use Popover on web.
+`useToast()`. `bottomSheet` installs the BottomSheet host on native and web. DatePicker and
+TimePicker use that host on native and automatically use Popover on web.
 
 ```tsx
 export default function BasicApp() {

@@ -2243,13 +2243,8 @@
       <small>1 function</small>
     </button>
   </li><li>
-    <button class="nav-button" type="button" data-target="src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx">
-      src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx
-      <small>1 function</small>
-    </button>
-  </li><li>
-    <button class="nav-button" type="button" data-target="src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx">
-      src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx
+    <button class="nav-button" type="button" data-target="src/features/theme/composition/ZoraRuntimeCapabilities.tsx">
+      src/features/theme/composition/ZoraRuntimeCapabilities.tsx
       <small>1 function</small>
     </button>
   </li><li>
@@ -2524,7 +2519,7 @@
       <div class="summary">
         <div><strong>742</strong><span class="muted">public exports</span></div>
         <div><strong>164</strong><span class="muted">components</span></div>
-        <div><strong>878</strong><span class="muted">modules</span></div>
+        <div><strong>876</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -2533,17 +2528,17 @@
       </ul>
     </section>
 
-    <section class="panel" data-search="usage  Basic App ZORA app root with optional runtime capabilities and adaptive UI.&#10;&#10;Enable only the runtime capabilities the app uses. `toast` installs the host consumed by&#10;`useToast()`. `bottomSheet` installs the native BottomSheet host; DatePicker and TimePicker use&#10;that host on native and automatically use Popover on web. examples/basic-app/App.tsx Native Bottom Sheet Direct native BottomSheet usage.&#10;&#10;Render this inside `&lt;ZoraProvider bottomSheet&gt;` on native. Web pickers do not need this host;&#10;their platform adapters use Popover instead. examples/basic-app/App.tsx Game Presentation Exercise core ZORA Game presentation, input, motion, and measurement on Expo. examples/game-presentation/App.tsx">
+    <section class="panel" data-search="usage  Basic App ZORA app root with optional runtime capabilities and adaptive UI.&#10;&#10;Enable only the runtime capabilities the app uses. `toast` installs the host consumed by&#10;`useToast()`. `bottomSheet` installs the BottomSheet host on native and web. DatePicker and&#10;TimePicker use that host on native and automatically use Popover on web. examples/basic-app/App.tsx Native Bottom Sheet Direct BottomSheet usage.&#10;&#10;Render this inside `&lt;ZoraProvider bottomSheet&gt;`. Web pickers do not need this host; their&#10;platform adapters use Popover instead. examples/basic-app/App.tsx Game Presentation Exercise core ZORA Game presentation, input, motion, and measurement on Expo. examples/game-presentation/App.tsx">
     <h2>Usage</h2>
     
-    <article class="item" data-search="Basic App ZORA app root with optional runtime capabilities and adaptive UI.&#10;&#10;Enable only the runtime capabilities the app uses. `toast` installs the host consumed by&#10;`useToast()`. `bottomSheet` installs the native BottomSheet host; DatePicker and TimePicker use&#10;that host on native and automatically use Popover on web. examples/basic-app/App.tsx">
+    <article class="item" data-search="Basic App ZORA app root with optional runtime capabilities and adaptive UI.&#10;&#10;Enable only the runtime capabilities the app uses. `toast` installs the host consumed by&#10;`useToast()`. `bottomSheet` installs the BottomSheet host on native and web. DatePicker and&#10;TimePicker use that host on native and automatically use Popover on web. examples/basic-app/App.tsx">
     <h3>Basic App</h3>
     <p class="muted"><code>examples/basic-app/App.tsx</code></p>
     <p>ZORA app root with optional runtime capabilities and adaptive UI.
 
 Enable only the runtime capabilities the app uses. `toast` installs the host consumed by
-`useToast()`. `bottomSheet` installs the native BottomSheet host; DatePicker and TimePicker use
-that host on native and automatically use Popover on web.</p>
+`useToast()`. `bottomSheet` installs the BottomSheet host on native and web. DatePicker and
+TimePicker use that host on native and automatically use Popover on web.</p>
     
     <pre>export default function BasicApp() {
   return (
@@ -2565,13 +2560,13 @@ that host on native and automatically use Popover on web.</p>
     &lt;/GestureHandlerRootView&gt;
   );
 }</pre>
-  </article><article class="item" data-search="Native Bottom Sheet Direct native BottomSheet usage.&#10;&#10;Render this inside `&lt;ZoraProvider bottomSheet&gt;` on native. Web pickers do not need this host;&#10;their platform adapters use Popover instead. examples/basic-app/App.tsx">
+  </article><article class="item" data-search="Native Bottom Sheet Direct BottomSheet usage.&#10;&#10;Render this inside `&lt;ZoraProvider bottomSheet&gt;`. Web pickers do not need this host; their&#10;platform adapters use Popover instead. examples/basic-app/App.tsx">
     <h3>Native Bottom Sheet</h3>
     <p class="muted"><code>examples/basic-app/App.tsx</code></p>
-    <p>Direct native BottomSheet usage.
+    <p>Direct BottomSheet usage.
 
-Render this inside `&lt;ZoraProvider bottomSheet&gt;` on native. Web pickers do not need this host;
-their platform adapters use Popover instead.</p>
+Render this inside `&lt;ZoraProvider bottomSheet&gt;`. Web pickers do not need this host; their
+platform adapters use Popover instead.</p>
     
     <pre>export function NativeBottomSheetExample() {
   const [open, setOpen] = React.useState(false);
@@ -6012,18 +6007,8 @@ their platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/features/theme/utils/resolveZoraThemeRecipe.ts</code>, <code>src/types/theme-recipe.ts</code></p>
     <p><strong>Exports:</strong> <code>useZoraThemeRecipe</code></p>
-  </article><article class="item" data-search="src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx src/types/provider.ts ZoraRuntimeCapabilities">
-    <h3>src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx</h3>
-    <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types/provider.ts</code></p>
-    <p><strong>Exports:</strong> <code>ZoraRuntimeCapabilities</code></p>
-  </article><article class="item" data-search="src/features/theme/composition/ZoraRuntimeCapabilities.tsx ZoraRuntimeCapabilities">
+  </article><article class="item" data-search="src/features/theme/composition/ZoraRuntimeCapabilities.tsx src/types/provider.ts ZoraRuntimeCapabilities">
     <h3>src/features/theme/composition/ZoraRuntimeCapabilities.tsx</h3>
-    <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>ZoraRuntimeCapabilities</code></p>
-  </article><article class="item" data-search="src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx src/types/provider.ts ZoraRuntimeCapabilities">
-    <h3>src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/provider.ts</code></p>
     <p><strong>Exports:</strong> <code>ZoraRuntimeCapabilities</code></p>
@@ -68478,14 +68463,9 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_features_theme_utils_resolveZoraThemeRecipe_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_types_theme_recipe_ts
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx&quot;]
-  package__ankhorage_zora -.-&gt; module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx --&gt; module_src_types_provider_ts
   module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx&quot;]
-  package__ankhorage_zora -.-&gt; module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx --&gt; module_src_types_provider_ts
+  module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx --&gt; module_src_types_provider_ts
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx[&quot;src/features/theme/composition/ZoraThemeRuntimeContext.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --&gt; module_src_features_theme_zoraDefaultTheme_ts
@@ -72476,14 +72456,9 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_features_theme_utils_resolveZoraThemeRecipe_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_types_theme_recipe_ts
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx&quot;]
-  package__ankhorage_zora -.-&gt; module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx --&gt; module_src_types_provider_ts
   module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx&quot;]
-  package__ankhorage_zora -.-&gt; module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx --&gt; module_src_types_provider_ts
+  module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx --&gt; module_src_types_provider_ts
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx[&quot;src/features/theme/composition/ZoraThemeRuntimeContext.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --&gt; module_src_features_theme_zoraDefaultTheme_ts
@@ -73944,9 +73919,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_theme_colorModel_ts[&quot;src/features/theme/colorModel.ts&quot;]
   module_src_features_theme_composition_useZoraTheme_ts[&quot;src/features/theme/composition/useZoraTheme.ts&quot;]
   module_src_features_theme_composition_useZoraThemeRecipe_ts[&quot;src/features/theme/composition/useZoraThemeRecipe.ts&quot;]
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx&quot;]
   module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.tsx&quot;]
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx&quot;]
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx[&quot;src/features/theme/composition/ZoraThemeRuntimeContext.tsx&quot;]
   module_src_features_theme_mode_toggle_public_ts[&quot;src/features/theme/mode-toggle/public.ts&quot;]
   module_src_features_theme_node_ts[&quot;src/features/theme/node.ts&quot;]
@@ -76027,8 +76000,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_features_theme_utils_resolveZoraThemeRecipe_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_types_theme_recipe_ts
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx --&gt; module_src_types_provider_ts
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx --&gt; module_src_types_provider_ts
+  module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx --&gt; module_src_types_provider_ts
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --&gt; module_src_features_theme_zoraDefaultTheme_ts
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --&gt; module_src_types_theme_ts
   module_src_features_theme_ThemeModeToggle_meta_ts --&gt; module_src_types_authoring_ts
@@ -77062,9 +77034,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_theme_colorModel_ts[&quot;src/features/theme/colorModel.ts&quot;]
   module_src_features_theme_composition_useZoraTheme_ts[&quot;src/features/theme/composition/useZoraTheme.ts&quot;]
   module_src_features_theme_composition_useZoraThemeRecipe_ts[&quot;src/features/theme/composition/useZoraThemeRecipe.ts&quot;]
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx&quot;]
   module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.tsx&quot;]
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx&quot;]
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx[&quot;src/features/theme/composition/ZoraThemeRuntimeContext.tsx&quot;]
   module_src_features_theme_mode_toggle_public_ts[&quot;src/features/theme/mode-toggle/public.ts&quot;]
   module_src_features_theme_node_ts[&quot;src/features/theme/node.ts&quot;]
@@ -79145,8 +79115,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_features_theme_utils_resolveZoraThemeRecipe_ts
   module_src_features_theme_composition_useZoraThemeRecipe_ts --&gt; module_src_types_theme_recipe_ts
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx --&gt; module_src_types_provider_ts
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx --&gt; module_src_types_provider_ts
+  module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx --&gt; module_src_types_provider_ts
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --&gt; module_src_features_theme_zoraDefaultTheme_ts
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --&gt; module_src_types_theme_ts
   module_src_features_theme_ThemeModeToggle_meta_ts --&gt; module_src_types_authoring_ts
@@ -80182,9 +80151,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_theme_colorModel_ts[&quot;src/features/theme/colorModel.ts&quot;]
   module_src_features_theme_composition_useZoraTheme_ts[&quot;src/features/theme/composition/useZoraTheme.ts&quot;]
   module_src_features_theme_composition_useZoraThemeRecipe_ts[&quot;src/features/theme/composition/useZoraThemeRecipe.ts&quot;]
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx&quot;]
   module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.tsx&quot;]
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx&quot;]
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx[&quot;src/features/theme/composition/ZoraThemeRuntimeContext.tsx&quot;]
   module_src_features_theme_mode_toggle_public_ts[&quot;src/features/theme/mode-toggle/public.ts&quot;]
   module_src_features_theme_node_ts[&quot;src/features/theme/node.ts&quot;]
@@ -83151,9 +83118,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_theme_colorModel_ts[&quot;src/features/theme/colorModel.ts&quot;]
   module_src_features_theme_composition_useZoraTheme_ts[&quot;src/features/theme/composition/useZoraTheme.ts&quot;]
   module_src_features_theme_composition_useZoraThemeRecipe_ts[&quot;src/features/theme/composition/useZoraThemeRecipe.ts&quot;]
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_native_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx&quot;]
   module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.tsx&quot;]
-  module_src_features_theme_composition_ZoraRuntimeCapabilities_web_tsx[&quot;src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx&quot;]
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx[&quot;src/features/theme/composition/ZoraThemeRuntimeContext.tsx&quot;]
   module_src_features_theme_mode_toggle_public_ts[&quot;src/features/theme/mode-toggle/public.ts&quot;]
   module_src_features_theme_node_ts[&quot;src/features/theme/node.ts&quot;]
@@ -92784,22 +92749,13 @@ This function is pure and does not mount React or reproduce owner algorithms.</p
     <p>Resolve one feature-owned theme recipe against the active ZORA theme.</p>
 </article>
     </section>
-  </section><section id="view-src-features-theme-composition-zoraruntimecapabilities-native-tsx" class="view" data-view="src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx" hidden>
+  </section><section id="view-src-features-theme-composition-zoraruntimecapabilities-tsx" class="view" data-view="src/features/theme/composition/ZoraRuntimeCapabilities.tsx" hidden>
     <section class="panel">
-      <h2>src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx</h2>
-      <article class="item" data-search="ZoraRuntimeCapabilities src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx Installs optional native runtime capabilities without forcing unused hosts.">
+      <h2>src/features/theme/composition/ZoraRuntimeCapabilities.tsx</h2>
+      <article class="item" data-search="ZoraRuntimeCapabilities src/features/theme/composition/ZoraRuntimeCapabilities.tsx Installs optional runtime capabilities without forcing unused hosts; Surface selects each platform host.">
     <h3>ZoraRuntimeCapabilities</h3>
-    <p class="muted"><code>src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx:7:1</code></p>
-    <p>Installs optional native runtime capabilities without forcing unused hosts.</p>
-</article>
-    </section>
-  </section><section id="view-src-features-theme-composition-zoraruntimecapabilities-web-tsx" class="view" data-view="src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx" hidden>
-    <section class="panel">
-      <h2>src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx</h2>
-      <article class="item" data-search="ZoraRuntimeCapabilities src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx Installs only web-relevant optional runtime capabilities.">
-    <h3>ZoraRuntimeCapabilities</h3>
-    <p class="muted"><code>src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx:6:1</code></p>
-    <p>Installs only web-relevant optional runtime capabilities.</p>
+    <p class="muted"><code>src/features/theme/composition/ZoraRuntimeCapabilities.tsx:7:1</code></p>
+    <p>Installs optional runtime capabilities without forcing unused hosts; Surface selects each platform host.</p>
 </article>
     </section>
   </section><section id="view-src-features-theme-composition-zorathemeruntimecontext-tsx" class="view" data-view="src/features/theme/composition/ZoraThemeRuntimeContext.tsx" hidden>
