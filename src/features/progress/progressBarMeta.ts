@@ -40,6 +40,17 @@ export const progressBarMeta = {
       label: 'Label',
       type: 'string',
     },
+    trackColor: {
+      ...ROLE_COLOR_VALUE,
+      category: 'Style',
+      label: 'Track color',
+    },
+    animated: {
+      category: 'State',
+      default: false,
+      label: 'Animated',
+      type: 'boolean',
+    },
     labelPlacement: {
       type: 'enum',
       category: 'Layout',
