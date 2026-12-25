@@ -1059,6 +1059,7 @@ jobs:
       - name: Finalize Changesets v3 tag and GitHub release
         env:
           GH_TOKEN: ${{ steps.release-token.outputs.token }}
+          PUBLISHED_PACKAGE_NAME: ${{ needs.release.outputs.package_name }}
           PUBLISHED_PACKAGE_VERSION: ${{ needs.release.outputs.package_version }}
           RELEASE_SHA: ${{ needs.release.outputs.release_sha }}
         run: |
@@ -1106,13 +1107,45 @@ jobs:
             echo "Could not retrieve GitHub release $tag after finalization."
             exit 1
           fi
-          if ! release_target_sha="$(git rev-parse -q --verify "${release_target}^{commit}")"; then
-            echo "GitHub release $tag does not target a resolvable commit: $release_target."
-            exit 1
+
+          # Historical releases can name a branch, which moves and so cannot identify a release.
+          # Their identity needs the tag verified above and the immutable npm gitHead.
+          branch_lookup_status=2
+          if [[ ! "$release_target" =~ ^[0-9a-f]{40}$ ]] && git check-ref-format "refs/heads/$release_target"; then
+            if git ls-remote --exit-code --heads origin "refs/heads/$release_target" >/dev/null; then
+              branch_lookup_status=0
+            else
+              branch_lookup_status="$?"
+            fi
           fi
-          if [ "$release_target_sha" != "$RELEASE_SHA" ]; then
-            echo "GitHub release $tag targets $release_target_sha, expected $RELEASE_SHA."
-            exit 1
+          if [ "$branch_lookup_status" -eq 0 ]; then
+            release_branch_ref="refs/ankhorage/release-branches/$release_target"
+            git fetch --no-tags origin "refs/heads/$release_target:$release_branch_ref"
+            if ! git merge-base --is-ancestor "$RELEASE_SHA" "$release_branch_ref"; then
+              echo "GitHub release $tag targets branch $release_target, which does not contain $RELEASE_SHA."
+              exit 1
+            fi
+            package_spec="${PUBLISHED_PACKAGE_NAME}@${PUBLISHED_PACKAGE_VERSION}"
+            if ! published_sha="$(npm view "$package_spec" gitHead)"; then
+              echo "Could not read the npm gitHead of $package_spec."
+              exit 1
+            fi
+            if [ "$published_sha" != "$RELEASE_SHA" ]; then
+              echo "GitHub release $tag targets branch $release_target, but npm gitHead of $package_spec is '$published_sha', expected $RELEASE_SHA."
+              exit 1
+            fi
+          elif [ "$branch_lookup_status" -ne 2 ]; then
+            echo "Could not inspect release target $release_target on origin."
+            exit "$branch_lookup_status"
+          else
+            if ! release_target_sha="$(git rev-parse -q --verify "${release_target}^{commit}")"; then
+              echo "GitHub release $tag does not target a resolvable commit: $release_target."
+              exit 1
+            fi
+            if [ "$release_target_sha" != "$RELEASE_SHA" ]; then
+              echo "GitHub release $tag targets $release_target_sha, expected $RELEASE_SHA."
+              exit 1
+            fi
           fi
 
       - name: Create the scoped rollout token
