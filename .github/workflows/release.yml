@@ -958,7 +958,7 @@ jobs:
             if curl --fail --location --silent --show-error --retry 0 --connect-timeout 10 --max-time 30 --header 'Cache-Control: no-cache' --output "$registry_evidence" "$metadata_url" 2>"$registry_error"; then
               if ! node -e '
                 const metadata = require(process.argv[1]);
-                const fields = [metadata.name, metadata.version, metadata["dist.tarball"], metadata["dist.integrity"]];
+                const fields = [metadata.name, metadata.version, metadata.dist?.tarball, metadata.dist?.integrity];
                 if (fields.some((field) => typeof field !== "string" || field.length === 0)) process.exit(1);
                 for (const field of fields) console.log(field);
               ' "$registry_evidence" >"$metadata_values"; then
