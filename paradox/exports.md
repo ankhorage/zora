@@ -1855,8 +1855,8 @@ Source: `src/types/checkbox.ts:7:1`
 | align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| bg | property | `ColorValue \| undefined` | no |  |
+| borderColor | property | `ColorValue \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | checked | property | `boolean \| undefined` | no |  |
@@ -3177,7 +3177,7 @@ Source: `src/types/layout.ts:23:1`
 | align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| borderColor | property | `ColorValue \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
@@ -4532,8 +4532,8 @@ Source: `src/types/layout.ts:25:1`
 | align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| bg | property | `ColorValue \| undefined` | no |  |
+| borderColor | property | `ColorValue \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
@@ -4814,9 +4814,9 @@ Source: `src/types/heading.ts:21:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | align | property | `Responsive<HeadingAlign> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `Responsive<import("@ankhorage/surface").SurfaceColorValue> \| undefined` | no |  |
+| color | property | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no |  |
 | ellipsizeMode | property | `"head" \| "clip" \| "middle" \| "tail" \| undefined` | no |  |
-| emphasis | property | `Responsive<"default" \| "subtle" \| "muted" \| "inverse"> \| undefined` | no |  |
+| emphasis | property | `"default" \| "subtle" \| "muted" \| "inverse" \| undefined` | no |  |
 | i18nKey | property | `string \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
@@ -5315,7 +5315,7 @@ Source: `src/types/link.ts:16:1`
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `Responsive<import("@ankhorage/surface").SurfaceColorValue> \| undefined` | no |  |
+| color | property | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | download | property | `boolean \| undefined` | no |  |
 | href | property | `string` | yes |  |
@@ -5795,10 +5795,11 @@ Source: `src/types/missing-element.ts:3:1`
 
 Kind: `function`
 Module: `node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts`
-Source: `node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts:8:1`
+Source: `node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts:9:1`
 
 React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.
-Every other prop, including `ref`, reaches React Native unchanged.
+Every other prop, including `ref`, and every React Native color value reaches React Native
+unchanged. A breakpoint record is rejected with a `TypeError`.
 
 ### Signatures
 
@@ -6643,7 +6644,7 @@ Source: `src/types/product-card.ts:3:1`
 
 Kind: `value`
 Module: `src/features/progress/adapters/inbound/ProgressBar.tsx`
-Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:76:14`
+Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:69:14`
 
 ProgressBar indicator for determinate and indeterminate loading states.
 
@@ -6727,8 +6728,8 @@ Source: `src/types/radio.ts:8:1`
 | align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| bg | property | `ColorValue \| undefined` | no |  |
+| borderColor | property | `ColorValue \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | checked | property | `boolean \| undefined` | no |  |
@@ -7108,6 +7109,29 @@ Source: `src/features/auth/utils/oauthProviders.ts:56:1`
 - `(providerId: string) => string`
   - providerId: `string`
   - returns: `string`
+
+## resolveProgressBarHeight
+
+Kind: `function`
+Module: `src/features/progress/utils/resolveProgressBarHeight.ts`
+Source: `src/features/progress/utils/resolveProgressBarHeight.ts:11:1`
+
+Resolve the outer ProgressBar height in pixels without mounting React. An inside label raises the
+size height to the canonical label typography plus the track border.
+
+### Signatures
+
+- `({
+  theme,
+  size = 'm',
+  label,
+}: ResolveProgressBarHeightInput) => number`
+  - {
+  theme,
+  size = 'm',
+  label,
+}: `ResolveProgressBarHeightInput`
+  - returns: `number`
 
 ## resolveReaderProgress
 
@@ -7580,8 +7604,8 @@ Source: `src/types/layout.ts:21:1`
 | automaticallyAdjustContentInsets | property | `boolean \| undefined` | no |  |
 | automaticallyAdjustKeyboardInsets | property | `boolean \| undefined` | no |  |
 | automaticallyAdjustsScrollIndicatorInsets | property | `boolean \| undefined` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| bg | property | `ColorValue \| undefined` | no |  |
+| borderColor | property | `ColorValue \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | bounces | property | `boolean \| undefined` | no |  |
@@ -8629,8 +8653,8 @@ Source: `src/types/switch.ts:5:1`
 | align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| bg | property | `ColorValue \| undefined` | no |  |
+| borderColor | property | `ColorValue \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | checked | property | `boolean \| undefined` | no |  |
@@ -8852,8 +8876,8 @@ Source: `src/types/tabs.ts:19:1`
 | --- | --- | --- | --- | --- |
 | align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| bg | property | `ColorValue \| undefined` | no |  |
+| borderColor | property | `ColorValue \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
@@ -8943,8 +8967,8 @@ Source: `src/types/tabs.ts:10:1`
 | --- | --- | --- | --- | --- |
 | align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| bg | property | `ColorValue \| undefined` | no |  |
+| borderColor | property | `ColorValue \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
@@ -9396,9 +9420,9 @@ Source: `src/types/text.ts:24:1`
 | accessibilityRole | property | `string \| undefined` | no |  |
 | align | property | `Responsive<TextAlign> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |
-| color | property | `Responsive<import("@ankhorage/surface").SurfaceColorValue> \| undefined` | no |  |
+| color | property | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no |  |
 | ellipsizeMode | property | `"head" \| "clip" \| "middle" \| "tail" \| undefined` | no |  |
-| emphasis | property | `Responsive<"default" \| "subtle" \| "muted" \| "inverse"> \| undefined` | no |  |
+| emphasis | property | `"default" \| "subtle" \| "muted" \| "inverse" \| undefined` | no |  |
 | i18nKey | property | `string \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
@@ -10490,8 +10514,8 @@ Source: `src/types/layout.ts:17:1`
 | align | property | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no |  |
 | alignSelf | property | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no |  |
 | backgroundLayers | property | `readonly BackgroundLayer[] \| undefined` | no |  |
-| bg | property | `Responsive<ColorValue> \| undefined` | no |  |
-| borderColor | property | `Responsive<ColorValue> \| undefined` | no |  |
+| bg | property | `ColorValue \| undefined` | no |  |
+| borderColor | property | `ColorValue \| undefined` | no |  |
 | borderWidth | property | `Responsive<number> \| undefined` | no |  |
 | bottom | property | `Responsive<number> \| undefined` | no |  |
 | children | property | `React.ReactNode` | no |  |

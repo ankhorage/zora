@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v35.1.1",
+      "value": "v36.0.0",
       "color": "cb3837"
     },
     {
@@ -1451,6 +1451,7 @@
       "path": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/theme/composition/useZoraTheme.ts",
         "src/features/typography/public.ts"
       ],
       "exports": [
@@ -6322,6 +6323,8 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/layout/public.ts",
+        "src/features/progress/constants/progressBar.ts",
+        "src/features/progress/utils/resolveProgressBarHeight.ts",
         "src/features/progress/utils/resolveProgressFraction.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -6349,6 +6352,15 @@
       ]
     },
     {
+      "path": "src/features/progress/constants/progressBar.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "PROGRESS_BAR_BORDER_WIDTH",
+        "PROGRESS_BAR_HEIGHTS"
+      ]
+    },
+    {
       "path": "src/features/progress/progressBarMeta.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -6369,6 +6381,18 @@
         "ProgressBarProps",
         "ProgressRing",
         "ProgressRingProps"
+      ]
+    },
+    {
+      "path": "src/features/progress/utils/resolveProgressBarHeight.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/progress/constants/progressBar.ts",
+        "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "src/types/progress.ts"
+      ],
+      "exports": [
+        "resolveProgressBarHeight"
       ]
     },
     {
@@ -8664,6 +8688,7 @@
         "compileZoraTheme",
         "createThemeCapabilityExecutor",
         "createZoraThemeConfig",
+        "resolveProgressBarHeight",
         "ZoraComputedTheme",
         "ZoraComputedThemeMode",
         "zoraDefaultTheme",
@@ -8688,6 +8713,7 @@
         "compileZoraTheme",
         "createThemeCapabilityExecutor",
         "createZoraThemeConfig",
+        "resolveProgressBarHeight",
         "useZoraTheme",
         "withZoraThemeScope",
         "ZoraBaseProps",
@@ -9382,6 +9408,7 @@
       "path": "src/features/typography/utils/resolveTextStyle.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/typography/utils/resolveTextVariantRecipe.ts",
         "src/features/typography/utils/resolveTypographyStyleTokens.ts",
         "src/types/text.ts"
       ],
@@ -9398,6 +9425,16 @@
       ],
       "exports": [
         "resolveTextThemeRecipe"
+      ]
+    },
+    {
+      "path": "src/features/typography/utils/resolveTextVariantRecipe.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/text.ts"
+      ],
+      "exports": [
+        "resolveTextVariantRecipe"
       ]
     },
     {
@@ -10206,6 +10243,7 @@
         "resolveMatrixGridContentSize",
         "resolveOAuthProviderIcon",
         "resolveOAuthProviderLabel",
+        "resolveProgressBarHeight",
         "resolveReaderProgress",
         "resolveSelectionEventIntent",
         "resolveTimeGridNextFocusId",
@@ -19569,14 +19607,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -24448,7 +24486,7 @@
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -29929,14 +29967,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -31042,7 +31080,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "Responsive<import(\"@ankhorage/surface\").SurfaceColorValue> | undefined",
+          "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -31056,7 +31094,7 @@
         {
           "name": "emphasis",
           "kind": "property",
-          "type": "Responsive<\"default\" | \"subtle\" | \"muted\" | \"inverse\"> | undefined",
+          "type": "\"default\" | \"subtle\" | \"muted\" | \"inverse\" | undefined",
           "required": false,
           "description": null
         },
@@ -33434,7 +33472,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "Responsive<import(\"@ankhorage/surface\").SurfaceColorValue> | undefined",
+          "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -35389,7 +35427,7 @@
     {
       "name": "Modal",
       "title": null,
-      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -35397,7 +35435,7 @@
       "modulePath": "node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -38745,7 +38783,7 @@
       "modulePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 76,
+        "line": 69,
         "column": 14
       },
       "exportPaths": [
@@ -39099,14 +39137,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -40808,6 +40846,42 @@
             }
           ],
           "returnType": "string",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "resolveProgressBarHeight",
+      "title": null,
+      "description": "Resolve the outer ProgressBar height in pixels without mounting React. An inside label raises the\nsize height to the canonical label typography plus the track border.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+      "sourceLocation": {
+        "filePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "({\n  theme,\n  size = 'm',\n  label,\n}: ResolveProgressBarHeightInput) => number",
+          "parameters": [
+            {
+              "name": "{\n  theme,\n  size = 'm',\n  label,\n}",
+              "type": "ResolveProgressBarHeightInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "number",
           "returnDescription": null
         }
       ],
@@ -42584,14 +42658,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -47323,14 +47397,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -48368,14 +48442,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -48867,14 +48941,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -50772,7 +50846,7 @@
         {
           "name": "color",
           "kind": "property",
-          "type": "Responsive<import(\"@ankhorage/surface\").SurfaceColorValue> | undefined",
+          "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -50786,7 +50860,7 @@
         {
           "name": "emphasis",
           "kind": "property",
-          "type": "Responsive<\"default\" | \"subtle\" | \"muted\" | \"inverse\"> | undefined",
+          "type": "\"default\" | \"subtle\" | \"muted\" | \"inverse\" | undefined",
           "required": false,
           "description": null
         },
@@ -54561,14 +54635,14 @@
         {
           "name": "bg",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
           "kind": "property",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -63491,13 +63565,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -64205,13 +64279,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -65701,13 +65775,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -67603,7 +67677,7 @@
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -70081,13 +70155,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -70932,7 +71006,7 @@
         },
         {
           "name": "color",
-          "type": "Responsive<import(\"@ankhorage/surface\").SurfaceColorValue> | undefined",
+          "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -70944,7 +71018,7 @@
         },
         {
           "name": "emphasis",
-          "type": "Responsive<\"default\" | \"subtle\" | \"muted\" | \"inverse\"> | undefined",
+          "type": "\"default\" | \"subtle\" | \"muted\" | \"inverse\" | undefined",
           "required": false,
           "description": null
         },
@@ -72438,7 +72512,7 @@
         },
         {
           "name": "color",
-          "type": "Responsive<import(\"@ankhorage/surface\").SurfaceColorValue> | undefined",
+          "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -73598,14 +73672,14 @@
     },
     {
       "name": "Modal",
-      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -74964,13 +75038,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -76312,7 +76386,7 @@
       "modulePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 76,
+        "line": 69,
         "column": 14
       },
       "exportPaths": [
@@ -76549,13 +76623,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -78145,13 +78219,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -81291,13 +81365,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -81819,13 +81893,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -82149,13 +82223,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -82521,7 +82595,7 @@
         },
         {
           "name": "color",
-          "type": "Responsive<import(\"@ankhorage/surface\").SurfaceColorValue> | undefined",
+          "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -82533,7 +82607,7 @@
         },
         {
           "name": "emphasis",
-          "type": "Responsive<\"default\" | \"subtle\" | \"muted\" | \"inverse\"> | undefined",
+          "type": "\"default\" | \"subtle\" | \"muted\" | \"inverse\" | undefined",
           "required": false,
           "description": null
         },
@@ -85267,13 +85341,13 @@
         },
         {
           "name": "bg",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "borderColor",
-          "type": "Responsive<ColorValue> | undefined",
+          "type": "ColorValue | undefined",
           "required": false,
           "description": null
         },
@@ -87215,7 +87289,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -87226,7 +87300,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
-        "line": 105,
+        "line": 111,
         "column": 1
       }
     },
@@ -87237,7 +87311,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
-        "line": 118,
+        "line": 124,
         "column": 1
       }
     },
@@ -95173,24 +95247,13 @@
       }
     },
     {
-      "name": "resolveProgressHeight",
-      "description": "Resolve the compact bar height for the selected control size.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 13,
-        "column": 1
-      }
-    },
-    {
       "name": "ProgressBarInner",
       "description": "Render a determinate progress indicator and its optional fill-owned label.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-        "line": 26,
+        "line": 15,
         "column": 1
       }
     },
@@ -95202,6 +95265,28 @@
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
         "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveProgressBarHeight",
+      "description": "Resolve the outer ProgressBar height in pixels without mounting React. An inside label raises the\nsize height to the canonical label typography plus the track border.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSizeHeight",
+      "description": "Resolve the compact bar height for the selected control size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+        "line": 28,
         "column": 1
       }
     },
@@ -98743,29 +98828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/utils/resolveTextStyle.ts",
-        "line": 16,
-        "column": 1
-      }
-    },
-    {
-      "name": "isMediumBreakpointOrLarger",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/typography/utils/resolveTextStyle.ts",
-        "line": 72,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveVariantRecipe",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/typography/utils/resolveTextStyle.ts",
-        "line": 76,
+        "line": 17,
         "column": 1
       }
     },
@@ -98788,6 +98851,28 @@
       "sourceLocation": {
         "filePath": "src/features/typography/utils/resolveTextThemeRecipe.ts",
         "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTextVariantRecipe",
+      "description": "Resolves the canonical theme typography of a text variant without mounting React.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "isMediumBreakpointOrLarger",
+      "description": "Reports whether a breakpoint uses the larger lead typography.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "line": 73,
         "column": 1
       }
     },
@@ -99561,7 +99646,7 @@
       "name": "Modal",
       "sourcePath": "node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts",
       "symbolName": "Modal",
-      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+      "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
       "isReadme": false
     },
     {
@@ -99618,6 +99703,14 @@
       "sourcePath": "src/features/auth/utils/oauthProviders.ts",
       "symbolName": "resolveOAuthProviderLabel",
       "description": null,
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveProgressBarHeight",
+      "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+      "symbolName": "resolveProgressBarHeight",
+      "description": "Resolve the outer ProgressBar height in pixels without mounting React. An inside label raises the\nsize height to the canonical label typography plus the track border.",
       "isReadme": false
     },
     {
@@ -105826,6 +105919,11 @@
       },
       {
         "fromPath": "src/features/theme/node.ts",
+        "toPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+        "sourcePath": "src/features/theme/node.ts"
+      },
+      {
+        "fromPath": "src/features/theme/node.ts",
         "toPath": "src/features/theme/capabilities/createThemeCapabilityExecutor.ts",
         "sourcePath": "src/features/theme/node.ts"
       },
@@ -105847,6 +105945,11 @@
       {
         "fromPath": "src/features/theme/public.ts",
         "toPath": "src/types/theme.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
         "sourcePath": "src/features/theme/public.ts"
       },
       {
@@ -107020,6 +107123,21 @@
         "sourcePath": "src/features/planner/application/createPlannerScheduleProposal.ts"
       },
       {
+        "fromPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+        "toPath": "src/types/progress.ts",
+        "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
+      },
+      {
+        "fromPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+        "toPath": "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
+      },
+      {
+        "fromPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+        "toPath": "src/features/progress/constants/progressBar.ts",
+        "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
+      },
+      {
         "fromPath": "src/features/reader/composition/useReaderController.ts",
         "toPath": "src/types/reader.ts",
         "sourcePath": "src/features/reader/composition/useReaderController.ts"
@@ -107681,6 +107799,11 @@
       },
       {
         "fromPath": "src/features/typography/utils/resolveTextStyle.ts",
+        "toPath": "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "sourcePath": "src/features/typography/utils/resolveTextStyle.ts"
+      },
+      {
+        "fromPath": "src/features/typography/utils/resolveTextStyle.ts",
         "toPath": "src/features/typography/utils/resolveTypographyStyleTokens.ts",
         "sourcePath": "src/features/typography/utils/resolveTextStyle.ts"
       },
@@ -107693,6 +107816,11 @@
         "fromPath": "src/features/typography/utils/resolveTextThemeRecipe.ts",
         "toPath": "src/features/typography/utils/resolveTypographyThemeRecipeFields.ts",
         "sourcePath": "src/features/typography/utils/resolveTextThemeRecipe.ts"
+      },
+      {
+        "fromPath": "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "toPath": "src/types/text.ts",
+        "sourcePath": "src/features/typography/utils/resolveTextVariantRecipe.ts"
       },
       {
         "fromPath": "src/features/typography/utils/resolveTypographyStyleTokens.ts",
@@ -108638,6 +108766,11 @@
         "fromPath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
         "toPath": "src/features/calendar/application/resolveCalendarEventPresentation.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx"
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
@@ -111152,6 +111285,16 @@
       {
         "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
         "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
+      },
+      {
+        "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
+        "toPath": "src/features/progress/constants/progressBar.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
+      },
+      {
+        "fromPath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
+        "toPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
       },
       {
@@ -117239,6 +117382,18 @@
         "sourcePath": "src/features/planner/application/createPlannerPresentation.ts"
       },
       {
+        "fromSymbol": "resolveProgressBarHeight",
+        "toSymbol": "resolveSizeHeight",
+        "callExpression": "resolveSizeHeight",
+        "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
+      },
+      {
+        "fromSymbol": "resolveProgressBarHeight",
+        "toSymbol": "resolveTextVariantRecipe",
+        "callExpression": "resolveTextVariantRecipe",
+        "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
+      },
+      {
         "fromSymbol": "resolveProgressRingGeometry",
         "toSymbol": "normalizePositiveNumber",
         "callExpression": "normalizePositiveNumber",
@@ -118566,20 +118721,14 @@
       },
       {
         "fromSymbol": "resolveTextStyle",
-        "toSymbol": "resolveVariantRecipe",
-        "callExpression": "resolveVariantRecipe",
+        "toSymbol": "resolveTextVariantRecipe",
+        "callExpression": "resolveTextVariantRecipe",
         "sourcePath": "src/features/typography/utils/resolveTextStyle.ts"
       },
       {
         "fromSymbol": "resolveTextStyle",
         "toSymbol": "resolveTypographyStyleTokens",
         "callExpression": "resolveTypographyStyleTokens",
-        "sourcePath": "src/features/typography/utils/resolveTextStyle.ts"
-      },
-      {
-        "fromSymbol": "resolveVariantRecipe",
-        "toSymbol": "isMediumBreakpointOrLarger",
-        "callExpression": "isMediumBreakpointOrLarger",
         "sourcePath": "src/features/typography/utils/resolveTextStyle.ts"
       },
       {
@@ -118593,6 +118742,12 @@
         "toSymbol": "resolveTypographyThemeRecipeFields",
         "callExpression": "resolveTypographyThemeRecipeFields",
         "sourcePath": "src/features/typography/utils/resolveTextThemeRecipe.ts"
+      },
+      {
+        "fromSymbol": "resolveTextVariantRecipe",
+        "toSymbol": "isMediumBreakpointOrLarger",
+        "callExpression": "isMediumBreakpointOrLarger",
+        "sourcePath": "src/features/typography/utils/resolveTextVariantRecipe.ts"
       },
       {
         "fromSymbol": "resolveTypographyStyleTokens",
@@ -119745,6 +119900,12 @@
         "toSymbol": "withTestId",
         "callExpression": "withTestId",
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
+      },
+      {
+        "fromSymbol": "CalendarTimeGridGeometry",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx"
       },
       {
         "fromSymbol": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
@@ -123288,8 +123449,8 @@
       },
       {
         "fromSymbol": "ProgressBarInner",
-        "toSymbol": "resolveProgressHeight",
-        "callExpression": "resolveProgressHeight",
+        "toSymbol": "resolveProgressBarHeight",
+        "callExpression": "resolveProgressBarHeight",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressBar.tsx"
       },
       {
@@ -133694,6 +133855,11 @@
         "fromSymbol": "ZoraThemeSelectionTarget",
         "toType": "GeneratedThemeSwatches",
         "sourcePath": "src/types/themeNode.ts"
+      },
+      {
+        "fromSymbol": "resolveProgressBarHeight",
+        "toType": "ResolveProgressBarHeightInput",
+        "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
       },
       {
         "fromSymbol": "createThemeCapabilityExecutor",

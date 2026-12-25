@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_isMediumBreakpointOrLarger as isMediumBreakpointOrLarger
+  participant participant_resolveProgressBarHeight as resolveProgressBarHeight
+  participant participant_resolveSizeHeight as resolveSizeHeight
+  participant participant_resolveTextVariantRecipe as resolveTextVariantRecipe
+  participant_resolveProgressBarHeight->>participant_resolveSizeHeight: resolveSizeHeight()
+  participant_resolveSizeHeight-->>participant_resolveProgressBarHeight: return
+  participant_resolveProgressBarHeight->>participant_resolveTextVariantRecipe: resolveTextVariantRecipe()
+  participant_resolveTextVariantRecipe->>participant_isMediumBreakpointOrLarger: isMediumBreakpointOrLarger()
+  participant_isMediumBreakpointOrLarger-->>participant_resolveTextVariantRecipe: return
+  participant_resolveTextVariantRecipe-->>participant_resolveProgressBarHeight: return

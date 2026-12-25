@@ -1152,8 +1152,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `string \| number \| bigint \| boolean \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| React.ReactPortal \| Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined> \| (string & React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>) \| (string & Iterable<React.ReactNode>) \| (string & React.ReactPortal) \| (string & Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined>) \| (number & React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>) \| (number & Iterable<React.ReactNode>) \| (number & React.ReactPortal) \| (number & Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined>) \| (bigint & React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>) \| (bigint & Iterable<React.ReactNode>) \| (bigint & React.ReactPortal) \| (bigint & Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined>) \| (false & React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>) \| (false & Iterable<React.ReactNode>) \| (false & React.ReactPortal) \| (false & Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined>) \| (true & React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>) \| (true & Iterable<React.ReactNode>) \| (true & React.ReactPortal) \| (true & Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined>) \| (React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> & string) \| (React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> & number) \| (React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> & bigint) \| (React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> & Iterable<React.ReactNode>) \| (React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> & React.ReactPortal) \| (React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> & Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined>) \| (Iterable<React.ReactNode> & string) \| (Iterable<React.ReactNode> & number) \| (Iterable<React.ReactNode> & bigint) \| (Iterable<React.ReactNode> & React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>) \| (Iterable<React.ReactNode> & React.ReactPortal) \| (Iterable<React.ReactNode> & Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined>) \| (React.ReactPortal & string) \| (React.ReactPortal & number) \| (React.ReactPortal & bigint) \| (React.ReactPortal & React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>) \| (React.ReactPortal & Iterable<React.ReactNode>) \| (React.ReactPortal & Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined>) \| (Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined> & string) \| (Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined> & number) \| (Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined> & bigint) \| (Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined> & React.ReactElement<unknown, string \| React.JSXElementConstructor<any>>) \| (Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined> & Iterable<React.ReactNode>) \| (Promise<string \| number \| bigint \| boolean \| React.ReactPortal \| React.ReactElement<unknown, string \| React.JSXElementConstructor<any>> \| Iterable<React.ReactNode> \| null \| undefined> & React.ReactPortal) \| null \| undefined` | no | — |  |
@@ -1298,8 +1298,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
@@ -1600,8 +1600,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | checked | `boolean \| undefined` | no | — |  |
@@ -2038,7 +2038,7 @@ Export paths: `src/index.ts`
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
@@ -2621,8 +2621,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
@@ -2807,9 +2807,9 @@ Export paths: `src/index.ts`
 | accessibilityRole | `string \| undefined` | no | — |  |
 | align | `Responsive<HeadingAlign> \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
-| color | `Responsive<import("@ankhorage/surface").SurfaceColorValue> \| undefined` | no | — |  |
+| color | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no | — |  |
 | ellipsizeMode | `"head" \| "clip" \| "middle" \| "tail" \| undefined` | no | — |  |
-| emphasis | `Responsive<"default" \| "subtle" \| "muted" \| "inverse"> \| undefined` | no | — |  |
+| emphasis | `"default" \| "subtle" \| "muted" \| "inverse" \| undefined` | no | — |  |
 | i18nKey | `string \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
@@ -3122,7 +3122,7 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
-| color | `Responsive<import("@ankhorage/surface").SurfaceColorValue> \| undefined` | no | — |  |
+| color | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
 | download | `boolean \| undefined` | no | — |  |
 | href | `string` | yes | — |  |
@@ -3402,10 +3402,11 @@ Export paths: `src/index.ts`
 
 ## Modal
 
-Source: `node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts:8:1`
+Source: `node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts:9:1`
 
 React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.
-Every other prop, including `ref`, reaches React Native unchanged.
+Every other prop, including `ref`, and every React Native color value reaches React Native
+unchanged. A breakpoint record is rejected with a `TypeError`.
 
 Export paths: `src/index.ts`
 
@@ -3691,8 +3692,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<'baseline' \| 'center' \| 'flex-end' \| 'flex-start' \| 'stretch'> \| undefined` | no | — |  |
 | alignSelf | `Responsive<ViewStyle['alignSelf']> \| undefined` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
@@ -3993,7 +3994,7 @@ Export paths: `src/index.ts`
 
 ## ProgressBar
 
-Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:76:14`
+Source: `src/features/progress/adapters/inbound/ProgressBar.tsx:69:14`
 
 ProgressBar indicator for determinate and indeterminate loading states.
 
@@ -4055,8 +4056,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | checked | `boolean \| undefined` | no | — |  |
@@ -4404,8 +4405,8 @@ Export paths: `src/index.ts`
 | automaticallyAdjustContentInsets | `boolean \| undefined` | no | — |  |
 | automaticallyAdjustKeyboardInsets | `boolean \| undefined` | no | — |  |
 | automaticallyAdjustsScrollIndicatorInsets | `boolean \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | bounces | `boolean \| undefined` | no | — |  |
@@ -5075,8 +5076,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | checked | `boolean \| undefined` | no | — |  |
@@ -5187,8 +5188,8 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
@@ -5250,8 +5251,8 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
@@ -5323,9 +5324,9 @@ Export paths: `src/index.ts`
 | accessibilityRole | `string \| undefined` | no | — |  |
 | align | `Responsive<TextAlign> \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
-| color | `Responsive<import("@ankhorage/surface").SurfaceColorValue> \| undefined` | no | — |  |
+| color | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no | — |  |
 | ellipsizeMode | `"head" \| "clip" \| "middle" \| "tail" \| undefined` | no | — |  |
-| emphasis | `Responsive<"default" \| "subtle" \| "muted" \| "inverse"> \| undefined` | no | — |  |
+| emphasis | `"default" \| "subtle" \| "muted" \| "inverse" \| undefined` | no | — |  |
 | i18nKey | `string \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
@@ -5922,8 +5923,8 @@ Export paths: `src/index.ts`
 | align | `Responsive<"center" \| "stretch" \| "baseline" \| "flex-end" \| "flex-start"> \| undefined` | no | — |  |
 | alignSelf | `Responsive<"center" \| "stretch" \| "auto" \| "baseline" \| "flex-end" \| "flex-start" \| undefined>` | no | — |  |
 | backgroundLayers | `readonly BackgroundLayer[] \| undefined` | no | — |  |
-| bg | `Responsive<ColorValue> \| undefined` | no | — |  |
-| borderColor | `Responsive<ColorValue> \| undefined` | no | — |  |
+| bg | `ColorValue \| undefined` | no | — |  |
+| borderColor | `ColorValue \| undefined` | no | — |  |
 | borderWidth | `Responsive<number> \| undefined` | no | — |  |
 | bottom | `Responsive<number> \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |

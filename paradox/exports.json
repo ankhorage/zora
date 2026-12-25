@@ -7334,14 +7334,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -12213,7 +12213,7 @@
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -17694,14 +17694,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -18807,7 +18807,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "Responsive<import(\"@ankhorage/surface\").SurfaceColorValue> | undefined",
+        "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -18821,7 +18821,7 @@
       {
         "name": "emphasis",
         "kind": "property",
-        "type": "Responsive<\"default\" | \"subtle\" | \"muted\" | \"inverse\"> | undefined",
+        "type": "\"default\" | \"subtle\" | \"muted\" | \"inverse\" | undefined",
         "required": false,
         "description": null
       },
@@ -21199,7 +21199,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "Responsive<import(\"@ankhorage/surface\").SurfaceColorValue> | undefined",
+        "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -23154,7 +23154,7 @@
   {
     "name": "Modal",
     "title": null,
-    "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, reaches React Native unchanged.",
+    "description": "React Native `Modal` whose `backdropColor` also accepts a swatch reference from the active theme.\nEvery other prop, including `ref`, and every React Native color value reaches React Native\nunchanged. A breakpoint record is rejected with a `TypeError`.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -23162,7 +23162,7 @@
     "modulePath": "node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts",
     "sourceLocation": {
       "filePath": "node_modules/@ankhorage/surface/dist/features/modal/adapters/inbound/Modal.d.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -26510,7 +26510,7 @@
     "modulePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
     "sourceLocation": {
       "filePath": "src/features/progress/adapters/inbound/ProgressBar.tsx",
-      "line": 76,
+      "line": 69,
       "column": 14
     },
     "exportPaths": [
@@ -26864,14 +26864,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -28573,6 +28573,42 @@
           }
         ],
         "returnType": "string",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "resolveProgressBarHeight",
+    "title": null,
+    "description": "Resolve the outer ProgressBar height in pixels without mounting React. An inside label raises the\nsize height to the canonical label typography plus the track border.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+    "sourceLocation": {
+      "filePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "({\n  theme,\n  size = 'm',\n  label,\n}: ResolveProgressBarHeightInput) => number",
+        "parameters": [
+          {
+            "name": "{\n  theme,\n  size = 'm',\n  label,\n}",
+            "type": "ResolveProgressBarHeightInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "number",
         "returnDescription": null
       }
     ],
@@ -30349,14 +30385,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -35088,14 +35124,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -36133,14 +36169,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -36632,14 +36668,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -38537,7 +38573,7 @@
       {
         "name": "color",
         "kind": "property",
-        "type": "Responsive<import(\"@ankhorage/surface\").SurfaceColorValue> | undefined",
+        "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
         "required": false,
         "description": null
       },
@@ -38551,7 +38587,7 @@
       {
         "name": "emphasis",
         "kind": "property",
-        "type": "Responsive<\"default\" | \"subtle\" | \"muted\" | \"inverse\"> | undefined",
+        "type": "\"default\" | \"subtle\" | \"muted\" | \"inverse\" | undefined",
         "required": false,
         "description": null
       },
@@ -42326,14 +42362,14 @@
       {
         "name": "bg",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "borderColor",
         "kind": "property",
-        "type": "Responsive<ColorValue> | undefined",
+        "type": "ColorValue | undefined",
         "required": false,
         "description": null
       },

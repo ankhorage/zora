@@ -502,8 +502,10 @@ graph LR
   module_src_features_pressable_public_ts["src/features/pressable/public.ts"]
   module_src_features_progress_adapters_inbound_ProgressBar_tsx["src/features/progress/adapters/inbound/ProgressBar.tsx"]
   module_src_features_progress_adapters_inbound_ProgressRing_tsx["src/features/progress/adapters/inbound/ProgressRing.tsx"]
+  module_src_features_progress_constants_progressBar_ts["src/features/progress/constants/progressBar.ts"]
   module_src_features_progress_progressBarMeta_ts["src/features/progress/progressBarMeta.ts"]
   module_src_features_progress_public_ts["src/features/progress/public.ts"]
+  module_src_features_progress_utils_resolveProgressBarHeight_ts["src/features/progress/utils/resolveProgressBarHeight.ts"]
   module_src_features_progress_utils_resolveProgressFraction_ts["src/features/progress/utils/resolveProgressFraction.ts"]
   module_src_features_progress_utils_resolveProgressRingGeometry_ts["src/features/progress/utils/resolveProgressRingGeometry.ts"]
   module_src_features_rating_adapters_inbound_Rating_tsx["src/features/rating/adapters/inbound/Rating.tsx"]
@@ -725,6 +727,7 @@ graph LR
   module_src_features_typography_utils_resolveHeadingThemeRecipe_ts["src/features/typography/utils/resolveHeadingThemeRecipe.ts"]
   module_src_features_typography_utils_resolveTextStyle_ts["src/features/typography/utils/resolveTextStyle.ts"]
   module_src_features_typography_utils_resolveTextThemeRecipe_ts["src/features/typography/utils/resolveTextThemeRecipe.ts"]
+  module_src_features_typography_utils_resolveTextVariantRecipe_ts["src/features/typography/utils/resolveTextVariantRecipe.ts"]
   module_src_features_typography_utils_resolveTypographyStyleTokens_ts["src/features/typography/utils/resolveTypographyStyleTokens.ts"]
   module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts["src/features/typography/utils/resolveTypographyThemeRecipeFields.ts"]
   module_src_features_typography_utils_textThemeRecipeMeta_ts["src/features/typography/utils/textThemeRecipeMeta.ts"]
@@ -2198,6 +2201,8 @@ graph LR
   module_src_features_auth_utils_oauthProviders_ts --> export_resolveOAuthProviderIcon
   export_resolveOAuthProviderLabel["resolveOAuthProviderLabel"]
   module_src_features_auth_utils_oauthProviders_ts --> export_resolveOAuthProviderLabel
+  export_resolveProgressBarHeight["resolveProgressBarHeight"]
+  module_src_features_progress_utils_resolveProgressBarHeight_ts --> export_resolveProgressBarHeight
   export_resolveReaderProgress["resolveReaderProgress"]
   module_src_features_reader_utils_resolveReaderProgress_ts --> export_resolveReaderProgress
   export_resolveSelectionEventIntent["resolveSelectionEventIntent"]

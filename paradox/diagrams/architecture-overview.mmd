@@ -447,6 +447,7 @@ graph TD
   module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_types_temporal_ts
   module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx["src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx"]
   package__ankhorage_zora -.-> module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx
+  module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx --> module_src_features_typography_public_ts
   module_src_features_calendar_adapters_inbound_CalendarYear_tsx["src/features/calendar/adapters/inbound/CalendarYear.tsx"]
   package__ankhorage_zora -.-> module_src_features_calendar_adapters_inbound_CalendarYear_tsx
@@ -2165,6 +2166,8 @@ graph TD
   module_src_features_progress_adapters_inbound_ProgressBar_tsx["src/features/progress/adapters/inbound/ProgressBar.tsx"]
   package__ankhorage_zora -.-> module_src_features_progress_adapters_inbound_ProgressBar_tsx
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_layout_public_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_progress_constants_progressBar_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_progress_utils_resolveProgressBarHeight_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -2179,12 +2182,19 @@ graph TD
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_typography_public_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_types_progress_ts
+  module_src_features_progress_constants_progressBar_ts["src/features/progress/constants/progressBar.ts"]
+  package__ankhorage_zora -.-> module_src_features_progress_constants_progressBar_ts
   module_src_features_progress_progressBarMeta_ts["src/features/progress/progressBarMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_progress_progressBarMeta_ts
   module_src_features_progress_progressBarMeta_ts --> module_src_constants_authoring_ts
   module_src_features_progress_progressBarMeta_ts --> module_src_types_authoring_ts
   module_src_features_progress_public_ts["src/features/progress/public.ts"]
   package__ankhorage_zora -.-> module_src_features_progress_public_ts
+  module_src_features_progress_utils_resolveProgressBarHeight_ts["src/features/progress/utils/resolveProgressBarHeight.ts"]
+  package__ankhorage_zora -.-> module_src_features_progress_utils_resolveProgressBarHeight_ts
+  module_src_features_progress_utils_resolveProgressBarHeight_ts --> module_src_features_progress_constants_progressBar_ts
+  module_src_features_progress_utils_resolveProgressBarHeight_ts --> module_src_features_typography_utils_resolveTextVariantRecipe_ts
+  module_src_features_progress_utils_resolveProgressBarHeight_ts --> module_src_types_progress_ts
   module_src_features_progress_utils_resolveProgressFraction_ts["src/features/progress/utils/resolveProgressFraction.ts"]
   package__ankhorage_zora -.-> module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_utils_resolveProgressRingGeometry_ts["src/features/progress/utils/resolveProgressRingGeometry.ts"]
@@ -3434,12 +3444,16 @@ graph TD
   module_src_features_typography_utils_resolveHeadingThemeRecipe_ts --> module_src_types_heading_ts
   module_src_features_typography_utils_resolveTextStyle_ts["src/features/typography/utils/resolveTextStyle.ts"]
   package__ankhorage_zora -.-> module_src_features_typography_utils_resolveTextStyle_ts
+  module_src_features_typography_utils_resolveTextStyle_ts --> module_src_features_typography_utils_resolveTextVariantRecipe_ts
   module_src_features_typography_utils_resolveTextStyle_ts --> module_src_features_typography_utils_resolveTypographyStyleTokens_ts
   module_src_features_typography_utils_resolveTextStyle_ts --> module_src_types_text_ts
   module_src_features_typography_utils_resolveTextThemeRecipe_ts["src/features/typography/utils/resolveTextThemeRecipe.ts"]
   package__ankhorage_zora -.-> module_src_features_typography_utils_resolveTextThemeRecipe_ts
   module_src_features_typography_utils_resolveTextThemeRecipe_ts --> module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts
   module_src_features_typography_utils_resolveTextThemeRecipe_ts --> module_src_types_text_ts
+  module_src_features_typography_utils_resolveTextVariantRecipe_ts["src/features/typography/utils/resolveTextVariantRecipe.ts"]
+  package__ankhorage_zora -.-> module_src_features_typography_utils_resolveTextVariantRecipe_ts
+  module_src_features_typography_utils_resolveTextVariantRecipe_ts --> module_src_types_text_ts
   module_src_features_typography_utils_resolveTypographyStyleTokens_ts["src/features/typography/utils/resolveTypographyStyleTokens.ts"]
   package__ankhorage_zora -.-> module_src_features_typography_utils_resolveTypographyStyleTokens_ts
   module_src_features_typography_utils_resolveTypographyStyleTokens_ts --> module_src_types_theme_ts

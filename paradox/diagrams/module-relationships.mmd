@@ -502,8 +502,10 @@ graph LR
   module_src_features_pressable_public_ts["src/features/pressable/public.ts"]
   module_src_features_progress_adapters_inbound_ProgressBar_tsx["src/features/progress/adapters/inbound/ProgressBar.tsx"]
   module_src_features_progress_adapters_inbound_ProgressRing_tsx["src/features/progress/adapters/inbound/ProgressRing.tsx"]
+  module_src_features_progress_constants_progressBar_ts["src/features/progress/constants/progressBar.ts"]
   module_src_features_progress_progressBarMeta_ts["src/features/progress/progressBarMeta.ts"]
   module_src_features_progress_public_ts["src/features/progress/public.ts"]
+  module_src_features_progress_utils_resolveProgressBarHeight_ts["src/features/progress/utils/resolveProgressBarHeight.ts"]
   module_src_features_progress_utils_resolveProgressFraction_ts["src/features/progress/utils/resolveProgressFraction.ts"]
   module_src_features_progress_utils_resolveProgressRingGeometry_ts["src/features/progress/utils/resolveProgressRingGeometry.ts"]
   module_src_features_rating_adapters_inbound_Rating_tsx["src/features/rating/adapters/inbound/Rating.tsx"]
@@ -725,6 +727,7 @@ graph LR
   module_src_features_typography_utils_resolveHeadingThemeRecipe_ts["src/features/typography/utils/resolveHeadingThemeRecipe.ts"]
   module_src_features_typography_utils_resolveTextStyle_ts["src/features/typography/utils/resolveTextStyle.ts"]
   module_src_features_typography_utils_resolveTextThemeRecipe_ts["src/features/typography/utils/resolveTextThemeRecipe.ts"]
+  module_src_features_typography_utils_resolveTextVariantRecipe_ts["src/features/typography/utils/resolveTextVariantRecipe.ts"]
   module_src_features_typography_utils_resolveTypographyStyleTokens_ts["src/features/typography/utils/resolveTypographyStyleTokens.ts"]
   module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts["src/features/typography/utils/resolveTypographyThemeRecipeFields.ts"]
   module_src_features_typography_utils_textThemeRecipeMeta_ts["src/features/typography/utils/textThemeRecipeMeta.ts"]
@@ -1128,6 +1131,7 @@ graph LR
   module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_features_typography_public_ts
   module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_types_calendar_ts
   module_src_features_calendar_adapters_inbound_CalendarEventCard_tsx --> module_src_types_temporal_ts
+  module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_calendar_adapters_inbound_CalendarTimeGridGeometry_tsx --> module_src_features_typography_public_ts
   module_src_features_calendar_adapters_inbound_CalendarYear_tsx --> module_src_features_button_public_ts
   module_src_features_calendar_adapters_inbound_CalendarYear_tsx --> module_src_features_grid_view_public_ts
@@ -2034,6 +2038,8 @@ graph LR
   module_src_features_pressable_pressableMeta_ts --> module_src_constants_authoring_ts
   module_src_features_pressable_pressableMeta_ts --> module_src_types_authoring_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_layout_public_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_progress_constants_progressBar_ts
+  module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_progress_utils_resolveProgressBarHeight_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_progress_adapters_inbound_ProgressBar_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -2048,6 +2054,9 @@ graph LR
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_types_progress_ts
   module_src_features_progress_progressBarMeta_ts --> module_src_constants_authoring_ts
   module_src_features_progress_progressBarMeta_ts --> module_src_types_authoring_ts
+  module_src_features_progress_utils_resolveProgressBarHeight_ts --> module_src_features_progress_constants_progressBar_ts
+  module_src_features_progress_utils_resolveProgressBarHeight_ts --> module_src_features_typography_utils_resolveTextVariantRecipe_ts
+  module_src_features_progress_utils_resolveProgressBarHeight_ts --> module_src_types_progress_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_icon_public_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_layout_public_ts
@@ -2857,10 +2866,12 @@ graph LR
   module_src_features_typography_utils_resolveHeadingSizeFromLevel_ts --> module_src_types_heading_ts
   module_src_features_typography_utils_resolveHeadingThemeRecipe_ts --> module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts
   module_src_features_typography_utils_resolveHeadingThemeRecipe_ts --> module_src_types_heading_ts
+  module_src_features_typography_utils_resolveTextStyle_ts --> module_src_features_typography_utils_resolveTextVariantRecipe_ts
   module_src_features_typography_utils_resolveTextStyle_ts --> module_src_features_typography_utils_resolveTypographyStyleTokens_ts
   module_src_features_typography_utils_resolveTextStyle_ts --> module_src_types_text_ts
   module_src_features_typography_utils_resolveTextThemeRecipe_ts --> module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts
   module_src_features_typography_utils_resolveTextThemeRecipe_ts --> module_src_types_text_ts
+  module_src_features_typography_utils_resolveTextVariantRecipe_ts --> module_src_types_text_ts
   module_src_features_typography_utils_resolveTypographyStyleTokens_ts --> module_src_types_theme_ts
   module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts --> module_src_features_theme_colorModel_ts
   module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts --> module_src_features_theme_utils_readZoraColorValue_ts
