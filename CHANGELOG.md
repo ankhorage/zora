@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.0.3
+
+### Patch Changes
+
+- 2dccb9a: Update dependencies: `@ankhorage/surface`.
+
 ## 36.0.2
 
 ### Patch Changes
