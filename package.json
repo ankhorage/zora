@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/zora",
-  "version": "36.0.1",
+  "version": "36.0.3",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "keywords": [
     "ankhorage",
@@ -4557,7 +4557,7 @@
     "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^6.8.9",
     "@ankhorage/structure": "^0.5.1",
-    "@ankhorage/surface": "^17.0.0",
+    "@ankhorage/surface": "^17.0.1",
     "@ankhorage/utility": "^1.14.0",
     "@ankhorage/visualizations": "^0.5.0",
     "expo-asset": "~57.0.21 || ~58.0.21",

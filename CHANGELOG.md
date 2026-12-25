@@ -1,5 +1,17 @@
 # Changelog
 
+## 36.0.3
+
+### Patch Changes
+
+- 2dccb9a: Update dependencies: `@ankhorage/surface`.
+
+## 36.0.2
+
+### Patch Changes
+
+- 194c1d4: Keep the `resolveProgressBarHeight` declaration on the Node-compatible boundary of `@ankhorage/zora/theme`, so it no longer pulls in the React Native declarations of the Surface root barrel.
+
 ## 36.0.1
 
 ### Patch Changes
