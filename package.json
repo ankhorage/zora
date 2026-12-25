@@ -784,6 +784,37 @@
     "LICENSE"
   ],
   "ankh": {
+    "ciImpact": {
+      "complete": {
+        "smoke": true
+      },
+      "suites": [
+        {
+          "kind": "smoke",
+          "script": "test:packed-web-consumer:prebuilt",
+          "paths": [
+            "src/**"
+          ]
+        },
+        {
+          "kind": "smoke",
+          "script": "test:packed-authoring-consumer:prebuilt",
+          "paths": [
+            "src/**"
+          ]
+        }
+      ],
+      "unit": {
+        "roots": [
+          "src",
+          "examples/grid-workspaces/time",
+          "examples/grid-workspaces/plugins"
+        ],
+        "flags": [
+          "--isolate"
+        ]
+      }
+    },
     "category": "zora",
     "capabilities": [
       {
@@ -4507,9 +4538,11 @@
     "test:flow-canvas:native": "bun scripts/test-packed-flow-canvas-native.ts",
     "test:graph-view:chromium": "bun scripts/test-graph-view-chromium.ts",
     "test:packed-authoring-consumer": "bun scripts/verify-packed-web-consumer.ts --authoring",
+    "test:packed-authoring-consumer:prebuilt": "bun scripts/verify-packed-web-consumer.ts --authoring --skip-build",
     "test:packed-next-web-consumer": "bun scripts/verify-packed-next-web-consumer.ts",
     "test:packed-theme-consumer": "bun scripts/verify-packed-theme-consumer.ts",
     "test:packed-web-consumer": "bun scripts/verify-packed-web-consumer.ts",
+    "test:packed-web-consumer:prebuilt": "bun scripts/verify-packed-web-consumer.ts --skip-build",
     "typecheck": "bun x tsc -p tsconfig.native.json && bun x tsc -p tsconfig.web.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json"
   },
   "dependencies": {
