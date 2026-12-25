@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v35.1.0",
+      "value": "v35.1.1",
       "color": "cb3837"
     },
     {
@@ -72,7 +72,7 @@
     {
       "area": "examples",
       "title": "Basic App",
-      "description": "ZORA app root with optional runtime capabilities and adaptive UI.\n\nEnable only the runtime capabilities the app uses. `toast` installs the host consumed by\n`useToast()`. `bottomSheet` installs the native BottomSheet host; DatePicker and TimePicker use\nthat host on native and automatically use Popover on web.",
+      "description": "ZORA app root with optional runtime capabilities and adaptive UI.\n\nEnable only the runtime capabilities the app uses. `toast` installs the host consumed by\n`useToast()`. `bottomSheet` installs the BottomSheet host on native and web. DatePicker and\nTimePicker use that host on native and automatically use Popover on web.",
       "language": "tsx",
       "code": "export default function BasicApp() {\n  return (\n    <GestureHandlerRootView style={{ flex: 1 }}>\n      <ZoraProvider\n        bottomSheet\n        initialMode=\"light\"\n        theme={basicTheme}\n        toast={{ defaultDuration: 4000 }}\n      >\n        <AppShell header={<AppBar title=\"Dashboard\" subtitle=\"Welcome to ZORA\" />}>\n          <Screen>\n            <ScreenSection>\n              <UsageContent />\n            </ScreenSection>\n          </Screen>\n        </AppShell>\n      </ZoraProvider>\n    </GestureHandlerRootView>\n  );\n}",
       "sourcePath": "examples/basic-app/App.tsx",
@@ -83,7 +83,7 @@
     {
       "area": "examples",
       "title": "Native Bottom Sheet",
-      "description": "Direct native BottomSheet usage.\n\nRender this inside `<ZoraProvider bottomSheet>` on native. Web pickers do not need this host;\ntheir platform adapters use Popover instead.",
+      "description": "Direct BottomSheet usage.\n\nRender this inside `<ZoraProvider bottomSheet>`. Web pickers do not need this host; their\nplatform adapters use Popover instead.",
       "language": "tsx",
       "code": "export function NativeBottomSheetExample() {\n  const [open, setOpen] = React.useState(false);\n\n  return (\n    <View gap=\"m\">\n      <Button onPress={() => setOpen(true)}>Open native bottom sheet</Button>\n      <BottomSheet onDismiss={() => setOpen(false)} open={open}>\n        <View gap=\"s\" p=\"m\">\n          <Text variant=\"label\">Bottom sheet content</Text>\n          <Button onPress={() => setOpen(false)} variant=\"ghost\">\n            Close\n          </Button>\n        </View>\n      </BottomSheet>\n    </View>\n  );\n}",
       "sourcePath": "examples/basic-app/App.tsx",
@@ -8626,25 +8626,7 @@
       ]
     },
     {
-      "path": "src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx",
-      "isEntrypoint": false,
-      "dependencies": [
-        "src/types/provider.ts"
-      ],
-      "exports": [
-        "ZoraRuntimeCapabilities"
-      ]
-    },
-    {
       "path": "src/features/theme/composition/ZoraRuntimeCapabilities.tsx",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "ZoraRuntimeCapabilities"
-      ]
-    },
-    {
-      "path": "src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx",
       "isEntrypoint": false,
       "dependencies": [
         "src/types/provider.ts"
@@ -98030,23 +98012,12 @@
     },
     {
       "name": "ZoraRuntimeCapabilities",
-      "description": "Installs optional native runtime capabilities without forcing unused hosts.",
+      "description": "Installs optional runtime capabilities without forcing unused hosts; Surface selects each platform host.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx",
+        "filePath": "src/features/theme/composition/ZoraRuntimeCapabilities.tsx",
         "line": 7,
-        "column": 1
-      }
-    },
-    {
-      "name": "ZoraRuntimeCapabilities",
-      "description": "Installs only web-relevant optional runtime capabilities.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx",
-        "line": 6,
         "column": 1
       }
     },
@@ -107554,19 +107525,9 @@
         "sourcePath": "src/features/theme/composition/useZoraThemeRecipe.ts"
       },
       {
-        "fromPath": "src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx",
-        "toPath": "src/types/provider.ts",
-        "sourcePath": "src/features/theme/composition/ZoraRuntimeCapabilities.native.tsx"
-      },
-      {
         "fromPath": "src/features/theme/composition/ZoraRuntimeCapabilities.tsx",
-        "toPath": "src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx",
-        "sourcePath": "src/features/theme/composition/ZoraRuntimeCapabilities.tsx"
-      },
-      {
-        "fromPath": "src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx",
         "toPath": "src/types/provider.ts",
-        "sourcePath": "src/features/theme/composition/ZoraRuntimeCapabilities.web.tsx"
+        "sourcePath": "src/features/theme/composition/ZoraRuntimeCapabilities.tsx"
       },
       {
         "fromPath": "src/features/theme/composition/ZoraThemeRuntimeContext.tsx",
