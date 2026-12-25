@@ -784,6 +784,125 @@
     "LICENSE"
   ],
   "ankh": {
+    "ciImpact": {
+      "complete": {
+        "smoke": true
+      },
+      "suites": [
+        {
+          "kind": "smoke",
+          "script": "test:packed-web-consumer:prebuilt",
+          "paths": [
+            "src/**"
+          ]
+        },
+        {
+          "kind": "smoke",
+          "script": "test:packed-authoring-consumer:prebuilt",
+          "paths": [
+            "src/**"
+          ]
+        }
+      ],
+      "unit": {
+        "roots": [
+          "src",
+          "examples/grid-workspaces/time",
+          "examples/grid-workspaces/plugins"
+        ],
+        "flags": [
+          "--isolate"
+        ],
+        "always": [
+          "examples/grid-workspaces/time/gridWorkspaceAppRoot.test.tsx",
+          "src/audit.test.ts",
+          "src/capabilities/index.test.ts",
+          "src/expo57Migration.test.ts",
+          "src/features/accordion/adapters/inbound/AccordionItem.test.tsx",
+          "src/features/audio/public.test.ts",
+          "src/features/bottom-sheet/public.test.ts",
+          "src/features/breadcrumbs/public.test.ts",
+          "src/features/calendar/adapters/inbound/Calendar.interaction.test.tsx",
+          "src/features/calendar/adapters/inbound/CalendarAgenda.test.ts",
+          "src/features/calendar/public.test.ts",
+          "src/features/chart/public.test.ts",
+          "src/features/chess/public.test.tsx",
+          "src/features/chessTabletopOwnership.test.ts",
+          "src/features/color/ColorPicker.layout.test.tsx",
+          "src/features/color/ColorPicker.manifest.test.tsx",
+          "src/features/color/colorPickerMeta.test.ts",
+          "src/features/content-rail/adapters/inbound/ContentRail.test.ts",
+          "src/features/data-table/adapters/inbound/DataTable.ssr.test.tsx",
+          "src/features/data-table/adapters/inbound/DataTable.virtualization.test.tsx",
+          "src/features/date-picker/adapters/inbound/DatePicker.interaction.test.tsx",
+          "src/features/date-picker/public.test.ts",
+          "src/features/description-list/layout.test.tsx",
+          "src/features/description-list/manifest.test.tsx",
+          "src/features/explorer/adapters/inbound/MediaExplorer.test.tsx",
+          "src/features/flow-status/assets/flowStatusAssets.test.ts",
+          "src/features/flow/public.test.ts",
+          "src/features/form/select/public.test.ts",
+          "src/features/game/public.test.tsx",
+          "src/features/gantt/adapters/inbound/Gantt.test.tsx",
+          "src/features/gantt/public.test.ts",
+          "src/features/graph-node/adapters/inbound/GraphNode.test.tsx",
+          "src/features/graph-node/public.test.ts",
+          "src/features/graph-view/adapters/inbound/web-artifact/runDetachedGraphLayout.test.ts",
+          "src/features/grid-interactions/adapters/inbound/GridInteractions.test.tsx",
+          "src/features/grid-rulers/adapters/inbound/GridRulers.test.tsx",
+          "src/features/grid-view/adapters/inbound/GridView.interaction.test.tsx",
+          "src/features/grid-view/adapters/inbound/GridView.scrollSync.interaction.test.tsx",
+          "src/features/grid-view/adapters/inbound/GridView.test.tsx",
+          "src/features/layout/adapters/inbound/AppShell.test.ts",
+          "src/features/layout/public.test.ts",
+          "src/features/link/Link.test.tsx",
+          "src/features/map/public.test.ts",
+          "src/features/matrix-grid/adapters/inbound/MatrixGrid.protected-focus.test.tsx",
+          "src/features/matrix-grid/adapters/inbound/MatrixGrid.test.tsx",
+          "src/features/missing-element/MissingElement.test.ts",
+          "src/features/modal/public.test.ts",
+          "src/features/planner/public.test.ts",
+          "src/features/popover-menu/public.test.ts",
+          "src/features/popover/public.test.ts",
+          "src/features/pressable/pressable.test.ts",
+          "src/features/progress/adapters/inbound/ProgressRing.test.ts",
+          "src/features/progress/utils/resolveProgressBarHeight.test.ts",
+          "src/features/reader/adapters/inbound/Reader.test.ts",
+          "src/features/reader/utils/resolveReaderProgress.test.ts",
+          "src/features/registry/adapters/inbound/authoringAdapters.test.tsx",
+          "src/features/registry/componentMeta.test.ts",
+          "src/features/registry/featureManifest.test.ts",
+          "src/features/registry/registry.test.ts",
+          "src/features/registry/visualizationMeta.test.ts",
+          "src/features/rich-text/richTextMeta.test.ts",
+          "src/features/scheduler/adapters/inbound/Scheduler.test.tsx",
+          "src/features/selection/adapters/inbound/RuntimeAuthoringOverlay.test.tsx",
+          "src/features/skeleton/public.test.ts",
+          "src/features/spatial-grid/adapters/inbound/SpatialGrid.test.tsx",
+          "src/features/tabletop/public.test.tsx",
+          "src/features/tabs/adapters/inbound/Tabs.layout.test.tsx",
+          "src/features/theme/application/use-cases/compileZoraTheme.test.ts",
+          "src/features/theme/themeConfigScope.test.ts",
+          "src/features/theme/themeModuleResolution.test.ts",
+          "src/features/theme/themeScopeStructure.test.ts",
+          "src/features/time-grid/adapters/inbound/TimeGrid.test.tsx",
+          "src/features/time-picker/public.test.ts",
+          "src/features/timeline/adapters/inbound/Timeline.test.tsx",
+          "src/features/timeline/manifest.test.tsx",
+          "src/features/toast/public.test.ts",
+          "src/features/typography/contentFallback.test.ts",
+          "src/features/uploader/public.test.ts",
+          "src/interactionPolicy.test.ts",
+          "src/invertedThemeAcceptance.test.tsx",
+          "src/nativePeerContract.test.ts",
+          "src/platformAcceptance.test.ts",
+          "src/showcaseCoverage.test.ts",
+          "src/structureOwnership.test.ts",
+          "src/webPackageExports.test.ts",
+          "src/webPeerContract.test.ts"
+        ]
+      }
+    },
     "category": "zora",
     "capabilities": [
       {
@@ -4507,9 +4626,11 @@
     "test:flow-canvas:native": "bun scripts/test-packed-flow-canvas-native.ts",
     "test:graph-view:chromium": "bun scripts/test-graph-view-chromium.ts",
     "test:packed-authoring-consumer": "bun scripts/verify-packed-web-consumer.ts --authoring",
+    "test:packed-authoring-consumer:prebuilt": "bun scripts/verify-packed-web-consumer.ts --authoring --skip-build",
     "test:packed-next-web-consumer": "bun scripts/verify-packed-next-web-consumer.ts",
     "test:packed-theme-consumer": "bun scripts/verify-packed-theme-consumer.ts",
     "test:packed-web-consumer": "bun scripts/verify-packed-web-consumer.ts",
+    "test:packed-web-consumer:prebuilt": "bun scripts/verify-packed-web-consumer.ts --skip-build",
     "typecheck": "bun x tsc -p tsconfig.native.json && bun x tsc -p tsconfig.web.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json"
   },
   "dependencies": {
@@ -4553,7 +4674,7 @@
     "react-native-worklets": "0.10.1 || 0.13.0 || 0.14"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^3.4.41",
+    "@ankhorage/devtools": "^3.4.44",
     "@ankhorage/paradox": "^0.7.8",
     "@react-native-vector-icons/fontawesome": "^14.0.2",
     "@react-native-vector-icons/fontawesome5": "^14.0.2",
