@@ -1,0 +1,53 @@
+import { expect, mock, test } from 'bun:test';
+
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+await mock.module('../../../badge/public', () => ({ Badge: () => null }));
+await mock.module('../../../image/public', () => ({
+  Image: ({ width }: { readonly width?: number | string }) => <img width={width} />,
+}));
+await mock.module('../../../layout/public', () => ({
+  View: ({
+    children,
+    direction,
+    gap,
+  }: React.PropsWithChildren<{ readonly direction?: string; readonly gap?: string }>) => (
+    <div data-direction={direction} data-gap={gap}>
+      {children}
+    </div>
+  ),
+}));
+await mock.module('../../../typography/public', () => ({
+  Text: ({ children, numberOfLines }: React.PropsWithChildren<{ numberOfLines?: number }>) => (
+    <span data-lines={numberOfLines}>{children}</span>
+  ),
+}));
+
+const { CalendarEventCard } = await import('./CalendarEventCard');
+
+test('separates the compact thumbnail from its single-line title with a spacing token', () => {
+  const markup = renderToStaticMarkup(
+    <CalendarEventCard
+      condensed
+      event={{
+        id: 'publication',
+        metadata: { thumbnail: 'https://example.test/thumbnail.png' },
+        range: {
+          allDay: false,
+          duration: 'PT1M',
+          start: '2026-12-24T01:00:00Z',
+          timeZone: 'Europe/Zurich',
+        },
+        title: 'Publication',
+      }}
+      intervalId="publication"
+      presentation={{ thumbnail: 'metadata.thumbnail' }}
+      testID={undefined}
+      view="week"
+    />,
+  );
+
+  expect(markup).toContain('<span data-lines="1">Publication</span>');
+  expect(markup).toContain('data-direction="row" data-gap="xs"><img width="24"/>');
+});

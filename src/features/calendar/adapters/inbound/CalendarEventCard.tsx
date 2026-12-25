@@ -47,7 +47,7 @@ export function CalendarEventCard({
           width="100%"
         />
       ) : null}
-      <View align="center" direction="row" gap="xxs">
+      <View align="center" direction="row" gap="xs">
         {thumbnail ? (
           <Image
             accessibilityLabel={presentation.title}
