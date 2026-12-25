@@ -7114,7 +7114,7 @@ Source: `src/features/auth/utils/oauthProviders.ts:56:1`
 
 Kind: `function`
 Module: `src/features/progress/utils/resolveProgressBarHeight.ts`
-Source: `src/features/progress/utils/resolveProgressBarHeight.ts:11:1`
+Source: `src/features/progress/utils/resolveProgressBarHeight.ts:12:1`
 
 Resolve the outer ProgressBar height in pixels without mounting React. An inside label raises the
 size height to the canonical label typography plus the track border.

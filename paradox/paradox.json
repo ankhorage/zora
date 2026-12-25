@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.0.1",
+      "value": "v36.0.2",
       "color": "cb3837"
     },
     {
@@ -6388,8 +6388,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/progress/constants/progressBar.ts",
-        "src/features/typography/utils/resolveTextVariantRecipe.ts",
-        "src/types/progress.ts"
+        "src/features/typography/utils/resolveTextVariantRecipe.ts"
       ],
       "exports": [
         "resolveProgressBarHeight"
@@ -40863,7 +40862,7 @@
       "modulePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
       "sourceLocation": {
         "filePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -95275,7 +95274,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -95286,7 +95285,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/progress/utils/resolveProgressBarHeight.ts",
-        "line": 28,
+        "line": 31,
         "column": 1
       }
     },
@@ -107121,11 +107120,6 @@
         "fromPath": "src/features/planner/application/createPlannerScheduleProposal.ts",
         "toPath": "src/types/scheduler.ts",
         "sourcePath": "src/features/planner/application/createPlannerScheduleProposal.ts"
-      },
-      {
-        "fromPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
-        "toPath": "src/types/progress.ts",
-        "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
       },
       {
         "fromPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
