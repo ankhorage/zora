@@ -48,6 +48,17 @@ describe('View authoring metadata', () => {
     expect(fit?.schema.enum).toEqual(['cover', 'contain', 'stretch', 'center', 'none']);
   });
 
+  test('declares both numeric coordinates of an image position', () => {
+    const position = viewMeta.props.backgroundLayers.itemSchema.find(
+      (item) => item.key === 'position',
+    );
+
+    expect(position?.schema.fields.map((field) => [field.key, field.required])).toEqual([
+      ['x', true],
+      ['y', true],
+    ]);
+  });
+
   test('declares width, minWidth, and maxWidth with the portable spacing size type', () => {
     expect(viewMeta.props.width).toEqual(RELATIVE_WIDTH_PROPS.width);
     expect(viewMeta.props.minWidth).toEqual(RELATIVE_WIDTH_PROPS.minWidth);

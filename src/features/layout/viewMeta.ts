@@ -93,7 +93,23 @@ export const viewMeta = {
         },
         {
           key: 'position',
-          schema: { category: 'Style', label: 'Image position (fit none)', type: 'object' },
+          schema: {
+            type: 'object',
+            category: 'Style',
+            label: 'Image position (fit none)',
+            fields: [
+              {
+                key: 'x',
+                required: true,
+                schema: { type: 'number' },
+              },
+              {
+                key: 'y',
+                required: true,
+                schema: { type: 'number' },
+              },
+            ],
+          },
         },
         {
           key: 'colors',
