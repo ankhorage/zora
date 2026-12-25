@@ -1,8 +1,9 @@
-import type { SurfaceTheme } from '@ankhorage/surface';
+import type { SurfaceTheme } from '@ankhorage/surface/theme';
 
-import type { ProgressBarProps } from '../../../types/progress';
 import { resolveTextVariantRecipe } from '../../typography/utils/resolveTextVariantRecipe';
 import { PROGRESS_BAR_BORDER_WIDTH, PROGRESS_BAR_HEIGHTS } from '../constants/progressBar';
+
+type ProgressBarSize = keyof typeof PROGRESS_BAR_HEIGHTS;
 
 /***
  * Resolve the outer ProgressBar height in pixels without mounting React. An inside label raises the
@@ -20,12 +21,14 @@ export function resolveProgressBarHeight({
   return Math.max(height, Math.max(fontSize, lineHeight) + 2 * PROGRESS_BAR_BORDER_WIDTH);
 }
 
-interface ResolveProgressBarHeightInput extends Pick<ProgressBarProps, 'label' | 'size'> {
+interface ResolveProgressBarHeightInput {
   readonly theme: SurfaceTheme;
+  label?: string;
+  size?: ProgressBarSize;
 }
 
 /*** Resolve the compact bar height for the selected control size. */
-function resolveSizeHeight(size: NonNullable<ProgressBarProps['size']>): number {
+function resolveSizeHeight(size: ProgressBarSize): number {
   switch (size) {
     case 's':
       return PROGRESS_BAR_HEIGHTS.s;

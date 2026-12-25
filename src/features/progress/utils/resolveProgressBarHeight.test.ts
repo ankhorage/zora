@@ -10,6 +10,13 @@ import {
 const theme = compileZoraTheme(createZoraThemeConfig(zoraDefaultTheme)).light.surfaceTheme;
 
 describe('resolveProgressBarHeight', () => {
+  test('keeps its public declaration imports free of the React Native barrel', async () => {
+    const source = await Bun.file(`${import.meta.dir}/resolveProgressBarHeight.ts`).text();
+
+    expect(source).not.toMatch(/from '@ankhorage\/surface'/u);
+    expect(source).not.toContain('types/');
+  });
+
   test('keeps the size heights without a label', () => {
     expect(resolveProgressBarHeight({ theme, size: 's' })).toBe(4);
     expect(resolveProgressBarHeight({ theme })).toBe(6);
