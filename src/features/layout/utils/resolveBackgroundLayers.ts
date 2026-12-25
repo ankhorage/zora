@@ -21,12 +21,17 @@ function isRenderableLayer(layer: unknown): layer is BackgroundLayer {
     case 'color':
       return isColor(layer.color);
     case 'image':
-      return layer.source !== undefined && layer.source !== null;
+      return isRenderableImage(layer);
     case 'gradient':
       return isRenderableGradient(layer);
     default:
       return false;
   }
+}
+
+/*** Requires a source, and numeric coordinates when a position is present. */
+function isRenderableImage({ source, position }: Record<string, unknown>): boolean {
+  return source !== undefined && source !== null && (position === undefined || isPoint(position));
 }
 
 /*** Requires two or more colors, matching locations when present, and numeric start and end points. */
@@ -53,7 +58,7 @@ function isColor(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0;
 }
 
-/*** Reports whether a value is a gradient point with finite numeric coordinates. */
+/*** Reports whether a value is a point with finite numeric coordinates. */
 function isPoint(value: unknown): boolean {
   return isRecord(value) && Number.isFinite(value.x) && Number.isFinite(value.y);
 }

@@ -23,6 +23,7 @@ describe('View authoring metadata', () => {
       'color',
       'source',
       'fit',
+      'position',
       'colors',
       'locations',
       'start',
@@ -39,6 +40,12 @@ describe('View authoring metadata', () => {
     const source = viewMeta.props.backgroundLayers.itemSchema.find((item) => item.key === 'source');
 
     expect(source?.schema).toMatchObject({ type: 'media', mediaKinds: ['image'] });
+  });
+
+  test('offers the intrinsic image size as an image layer fit', () => {
+    const fit = viewMeta.props.backgroundLayers.itemSchema.find((item) => item.key === 'fit');
+
+    expect(fit?.schema.enum).toEqual(['cover', 'contain', 'stretch', 'center', 'none']);
   });
 
   test('declares width, minWidth, and maxWidth with the portable spacing size type', () => {

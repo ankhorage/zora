@@ -88,8 +88,12 @@ export const viewMeta = {
             type: 'enum',
             category: 'Style',
             label: 'Image fit',
-            enum: ['cover', 'contain', 'stretch', 'center'],
+            enum: ['cover', 'contain', 'stretch', 'center', 'none'],
           },
+        },
+        {
+          key: 'position',
+          schema: { category: 'Style', label: 'Image position (fit none)', type: 'object' },
         },
         {
           key: 'colors',

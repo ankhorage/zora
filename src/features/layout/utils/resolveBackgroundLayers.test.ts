@@ -16,6 +16,19 @@ describe('resolveBackgroundLayers', () => {
     expect(resolveBackgroundLayers(undefined)).toBeUndefined();
   });
 
+  test('keeps an intrinsically sized, positioned image layer unchanged', () => {
+    const layers = [
+      {
+        fit: 'none',
+        position: { x: 1, y: 0 },
+        source: 'https://example.test/a.png',
+        type: 'image',
+      },
+    ] as const;
+
+    expect(resolveBackgroundLayers(layers)).toEqual(layers);
+  });
+
   test.each([
     ['missing colors', { type: 'gradient' }],
     ['a single color', { type: 'gradient', colors: ['#111111'] }],
@@ -28,6 +41,7 @@ describe('resolveBackgroundLayers', () => {
     ['a non-object entry', 'gradient'],
     ['a color layer without color', { type: 'color' }],
     ['an image layer without source', { type: 'image' }],
+    ['a malformed image position', { type: 'image', source: 'a.png', position: { x: 1 } }],
   ])('drops a layer with %s and keeps valid siblings', (_name, layer) => {
     const valid = { color: '#fff', type: 'color' } as const;
 
