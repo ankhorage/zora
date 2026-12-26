@@ -3206,7 +3206,7 @@ Export paths: `src/index.ts`
 
 ## Map
 
-Source: `src/features/map/adapters/inbound/Map.tsx:17:14`
+Source: `src/features/map/adapters/inbound/Map.tsx:19:14`
 
 Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
 

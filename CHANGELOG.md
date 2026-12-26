@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.7.0
+
+### Minor Changes
+
+- ae4a42e: Allow Map marker artwork to use registered media references.
+
 ## 36.6.0
 
 ### Minor Changes
