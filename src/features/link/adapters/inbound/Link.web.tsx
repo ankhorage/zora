@@ -3,7 +3,7 @@ import React from 'react';
 import type { LinkProps } from '../../../../types/link';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 
-import { LinkLabel } from './LinkLabel';
+import { LinkContent } from './LinkContent';
 
 /*** Renders a semantic browser anchor for internal navigation, external URLs, and downloads. */
 export const Link = withZoraThemeScope(LinkInner);
@@ -19,6 +19,8 @@ function LinkInner(props: LinkProps) {
     interactionPolicy,
     accessibilityLabel,
     onPress,
+    leading,
+    trailing,
   } = props;
   const inactive = disabled || interactionPolicy === 'passive';
   const handleClick = React.useCallback(
@@ -45,8 +47,14 @@ function LinkInner(props: LinkProps) {
       tabIndex: inactive ? -1 : undefined,
       target,
     },
-    <LinkLabel color={props.color} variant={props.variant} weight={props.weight}>
+    <LinkContent
+      color={props.color}
+      leading={leading}
+      trailing={trailing}
+      variant={props.variant}
+      weight={props.weight}
+    >
       {children}
-    </LinkLabel>,
+    </LinkContent>,
   );
 }
