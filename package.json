@@ -4704,7 +4704,7 @@
   "dependencies": {
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/color-theory": "^0.5.0",
-    "@ankhorage/contracts": "^31.0.0",
+    "@ankhorage/contracts": "^31.4.0",
     "@ankhorage/game": "^0.1.4",
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
