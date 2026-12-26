@@ -132,6 +132,18 @@ export const barcodeScannerViewMeta = {
       allowedChildren: [...CONTAINER_ALLOWED_CHILDREN],
     },
   },
+  events: {
+    barcodeScanned: {
+      label: 'Barcode scanned',
+      description:
+        'Emitted by a scanner adapter through `onBarcodeScanned` after it decodes a barcode or QR code.',
+      eventType: 'barcodeScanner.barcodeScanned',
+      payloadFields: [
+        { label: 'Decoded text', path: 'data', type: 'string' },
+        { label: 'Barcode type', path: 'type', type: 'string' },
+      ],
+    },
+  },
   props: {
     permissionStatus: {
       type: 'enum',

@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { CONTAINER_ALLOWED_CHILDREN } from '../../constants/authoring';
 import { ZORA_COLORS } from '../theme/colorModel';
 
-import type { BarcodeScannerViewProps, ZoraComponentEventPayloadKind } from '.';
+import type { ZoraComponentEventPayloadKind } from '.';
 import { ZORA_COMPONENT_META } from '.';
 const componentMetaByName = new Map(Object.entries(ZORA_COMPONENT_META));
 describe('ZORA_COMPONENT_META public API', () => {
@@ -165,16 +165,6 @@ describe('ZORA_COMPONENT_META event metadata', () => {
       eventType: 'switch.checkedChange',
       fields: [{ label: 'Checked', path: 'checked', type: 'boolean' }],
     });
-  });
-
-  test('does not declare a scanner event without a ZORA-owned emitter', () => {
-    type HasBarcodeScanCallback = 'onBarcodeScanned' extends keyof BarcodeScannerViewProps
-      ? true
-      : false;
-    const hasBarcodeScanCallback: HasBarcodeScanCallback = false;
-
-    expect(ZORA_COMPONENT_META.BarcodeScannerView.events).toBeUndefined();
-    expect(hasBarcodeScanCallback).toBe(false);
   });
 });
 

@@ -6,7 +6,7 @@ import type { ButtonProps, ZoraButtonLabel } from './button';
 export type CameraPermissionStatus = 'denied' | 'granted' | 'requesting' | 'unknown';
 
 export interface BarcodeScanResult {
-  value: string;
+  data: string;
   type?: string;
 }
 
@@ -41,6 +41,7 @@ export interface BarcodeScannerViewProps extends ZoraBaseProps {
   overlayTitle?: React.ReactNode;
   requestPermissionLabel?: ZoraButtonLabel;
   title?: React.ReactNode;
+  onBarcodeScanned?: (result: BarcodeScanResult) => void;
   onManualEntry?: () => Promise<void> | void;
   onRequestPermission?: () => Promise<void> | void;
 }
