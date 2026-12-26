@@ -4634,7 +4634,7 @@
     "typecheck": "bun x tsc -p tsconfig.native.json && bun x tsc -p tsconfig.web.json && bun x tsc --noEmit -p tsconfig.scripts.json && bun x tsc -p tsconfig.typecheck.json"
   },
   "dependencies": {
-    "@ankhorage/capability": "^0.2.3",
+    "@ankhorage/capability": "^0.2.4",
     "@ankhorage/color-theory": "^0.5.0",
     "@ankhorage/contracts": "^31.0.0",
     "@ankhorage/game": "^0.1.4",
