@@ -26,6 +26,7 @@ import { createLiteral } from './utils/createLiteral';
 import { createMutationEvent } from './utils/createMutationEvent';
 import { createNodeId } from './utils/createNodeId';
 import { createPathExpression } from './utils/createPathExpression';
+import { createReadOnlyValue } from './utils/createReadOnlyValue';
 import { createStateValue } from './utils/createStateValue';
 import { dereferenceDescriptor } from './utils/dereferenceDescriptor';
 import { isEditable } from './utils/isEditable';
@@ -142,7 +143,7 @@ function projectDiscriminatedUnion(
   });
 }
 
-/*** Select the variant; switching writes the value Structure builds for it, keeping identical shared fields. */
+/*** Name a read-only variant, or select it; switching writes the value Structure builds for it, keeping identical shared fields. */
 function createVariantSelector(
   context: StructureProjectionContext,
   descriptor: StructureUnionDescriptor,
@@ -174,41 +175,39 @@ function createVariantSelector(
             severity: 'warning',
           },
         ];
+  const fieldPosition = { ...position, label: discriminator };
+  const fieldHint = hint.helperText === undefined ? {} : { helperText: hint.helperText };
+  const current = createStateValue(context, [...position.path, discriminator]);
+  if (!editable) {
+    return { ...createReadOnlyValue(id, fieldPosition, fieldHint, current), diagnostics };
+  }
   const path = createPathExpression(position.path);
   const selectable = new Set(cases.map((entry) => entry.key));
   const options = variants
     .filter((variant) => selectable.has(variant.literal) || variant.literal === active)
     .map((variant) => ({ label: variant.literal, value: variant.literal }));
   return {
-    node: createFieldNode(
-      id,
-      { ...position, label: discriminator },
-      { ...(hint.helperText === undefined ? {} : { helperText: hint.helperText }) },
-      !editable,
-      {
-        id: controlId,
-        type: 'Select',
-        props: { options, readOnly: !editable },
-      },
-    ),
+    node: createFieldNode(id, fieldPosition, fieldHint, false, {
+      id: controlId,
+      type: 'Select',
+      props: { options, readOnly: false },
+    }),
     bindings: createBindingEntry(
       controlId,
       'Select',
-      { value: { value: createStateValue(context, [...position.path, discriminator]) } },
+      { value: { value: current } },
       {
-        valueChange: editable
-          ? createMutationEvent(context, {
-              kind: 'set',
-              path,
-              value: {
-                kind: 'lookup',
-                source: createEventValue('select.valueChange', 'value'),
-                cases,
-                // An unknown option keeps the current owner value.
-                fallback: createStateValue(context, position.path),
-              },
-            })
-          : [],
+        valueChange: createMutationEvent(context, {
+          kind: 'set',
+          path,
+          value: {
+            kind: 'lookup',
+            source: createEventValue('select.valueChange', 'value'),
+            cases,
+            // An unknown option keeps the current owner value.
+            fallback: createStateValue(context, position.path),
+          },
+        }),
       },
     ),
     diagnostics,
