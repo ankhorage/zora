@@ -4704,7 +4704,7 @@
     "@ankhorage/game": "^0.1.4",
     "@ankhorage/graph": "^0.5.0",
     "@ankhorage/grid-view": "^0.5.0",
-    "@ankhorage/maps": "^0.5.0",
+    "@ankhorage/maps": "^0.6.0",
     "@ankhorage/navigator": "3.16.4",
     "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^6.8.9",
