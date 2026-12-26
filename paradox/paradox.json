@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.6.0",
+      "value": "v36.7.2",
       "color": "cb3837"
     },
     {
@@ -5813,6 +5813,7 @@
         "MapCoordinate",
         "MapMarker",
         "MapMarkerAppearance",
+        "MapMarkerImageSource",
         "MapMarkerPressEvent",
         "MapProps"
       ]
@@ -11556,6 +11557,8 @@
         "MapCameraChangeEvent",
         "MapCoordinate",
         "MapMarker",
+        "MapMarkerAppearance",
+        "MapMarkerImageSource",
         "MapMarkerPressEvent",
         "MapProps"
       ]
@@ -34441,7 +34444,7 @@
       "modulePath": "src/features/map/adapters/inbound/Map.tsx",
       "sourceLocation": {
         "filePath": "src/features/map/adapters/inbound/Map.tsx",
-        "line": 17,
+        "line": 19,
         "column": 14
       },
       "exportPaths": [
@@ -34463,7 +34466,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 15,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -34516,7 +34519,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 36,
+        "line": 48,
         "column": 1
       },
       "exportPaths": [
@@ -34560,7 +34563,7 @@
       "modulePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
       "sourceLocation": {
         "filePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
-        "line": 41,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -34606,7 +34609,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 10,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -34643,7 +34646,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 22,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -34707,10 +34710,10 @@
       "see": [],
       "security": [],
       "kind": "type",
-      "modulePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
+      "modulePath": "src/types/map.ts",
       "sourceLocation": {
-        "filePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
-        "line": 25,
+        "filePath": "src/types/map.ts",
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -34722,21 +34725,21 @@
         {
           "name": "anchor",
           "kind": "property",
-          "type": "MapMarkerAnchor | undefined",
+          "type": "import(\"@ankhorage/maps\").MapMarkerAnchor | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "imageUri",
           "kind": "property",
-          "type": "string",
+          "type": "MapMarkerImageSource",
           "required": true,
           "description": null
         },
         {
           "name": "selectedImageUri",
           "kind": "property",
-          "type": "string",
+          "type": "MapMarkerImageSource",
           "required": true,
           "description": null
         }
@@ -34754,7 +34757,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 32,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -34784,7 +34787,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 42,
+        "line": 54,
         "column": 1
       },
       "exportPaths": [
@@ -73172,7 +73175,7 @@
       "modulePath": "src/features/map/adapters/inbound/Map.tsx",
       "sourceLocation": {
         "filePath": "src/features/map/adapters/inbound/Map.tsx",
-        "line": 17,
+        "line": 19,
         "column": 14
       },
       "exportPaths": [
@@ -95012,7 +95015,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map/adapters/inbound/Map.tsx",
-        "line": 22,
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMapMarkerAppearance",
+      "description": "Map ZORA's portable marker artwork input onto the released Maps string-only contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map/adapters/inbound/Map.tsx",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMapMarkerImageUri",
+      "description": "Normalize an already-resolved Runtime image payload to the platform-specific Maps image key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/map/adapters/inbound/Map.tsx",
+        "line": 113,
         "column": 1
       }
     },
@@ -123713,6 +123738,12 @@
       },
       {
         "fromSymbol": "src/features/map/adapters/inbound/Map.tsx",
+        "toSymbol": "resolveMapMarkerAppearance",
+        "callExpression": "resolveMapMarkerAppearance",
+        "sourcePath": "src/features/map/adapters/inbound/Map.tsx"
+      },
+      {
+        "fromSymbol": "src/features/map/adapters/inbound/Map.tsx",
         "toSymbol": "onCameraChange",
         "callExpression": "onCameraChange",
         "sourcePath": "src/features/map/adapters/inbound/Map.tsx"
@@ -123727,6 +123758,18 @@
         "fromSymbol": "src/features/map/adapters/inbound/Map.tsx",
         "toSymbol": "onMarkerPress",
         "callExpression": "onMarkerPress",
+        "sourcePath": "src/features/map/adapters/inbound/Map.tsx"
+      },
+      {
+        "fromSymbol": "resolveMapMarkerAppearance",
+        "toSymbol": "resolveMapMarkerImageUri",
+        "callExpression": "resolveMapMarkerImageUri",
+        "sourcePath": "src/features/map/adapters/inbound/Map.tsx"
+      },
+      {
+        "fromSymbol": "resolveMapMarkerImageUri",
+        "toSymbol": "isMediaAssetReference",
+        "callExpression": "isMediaAssetReference",
         "sourcePath": "src/features/map/adapters/inbound/Map.tsx"
       },
       {
@@ -128487,7 +128530,12 @@
       {
         "fromSymbol": "MapMarkerAppearance",
         "toType": "MapMarkerAnchor",
-        "sourcePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts"
+        "sourcePath": "src/types/map.ts"
+      },
+      {
+        "fromSymbol": "MapMarkerAppearance",
+        "toType": "MapMarkerImageSource",
+        "sourcePath": "src/types/map.ts"
       },
       {
         "fromSymbol": "MapProps",

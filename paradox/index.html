@@ -1545,7 +1545,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/map/adapters/inbound/Map.tsx">
       src/features/map/adapters/inbound/Map.tsx
-      <small>1 function</small>
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/master-detail/adapters/inbound/MasterDetail.tsx">
@@ -5012,11 +5012,11 @@ platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/authoring.ts</code></p>
     <p><strong>Exports:</strong> <code>mapMeta</code></p>
-  </article><article class="item" data-search="src/features/map/public.ts Map MapCamera MapCameraChangeEvent MapCameraTarget MapCoordinate MapMarker MapMarkerAppearance MapMarkerPressEvent MapProps">
+  </article><article class="item" data-search="src/features/map/public.ts Map MapCamera MapCameraChangeEvent MapCameraTarget MapCoordinate MapMarker MapMarkerAppearance MapMarkerImageSource MapMarkerPressEvent MapProps">
     <h3>src/features/map/public.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>Map</code>, <code>MapCamera</code>, <code>MapCameraChangeEvent</code>, <code>MapCameraTarget</code>, <code>MapCoordinate</code>, <code>MapMarker</code>, <code>MapMarkerAppearance</code>, <code>MapMarkerPressEvent</code>, <code>MapProps</code></p>
+    <p><strong>Exports:</strong> <code>Map</code>, <code>MapCamera</code>, <code>MapCameraChangeEvent</code>, <code>MapCameraTarget</code>, <code>MapCoordinate</code>, <code>MapMarker</code>, <code>MapMarkerAppearance</code>, <code>MapMarkerImageSource</code>, <code>MapMarkerPressEvent</code>, <code>MapProps</code></p>
   </article><article class="item" data-search="src/features/master-detail/adapters/inbound/MasterDetail.tsx src/features/layout/public.ts src/features/master-detail/application/resolveMasterDetailPresentation.ts src/features/theme/adapters/inbound/withZoraThemeScope.tsx src/types/master-detail.ts MasterDetail">
     <h3>src/features/master-detail/adapters/inbound/MasterDetail.tsx</h3>
     <p class="muted">Referenced module</p>
@@ -6877,11 +6877,11 @@ platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/base.ts</code></p>
     <p><strong>Exports:</strong> <code>ManifestListProps</code>, <code>ManifestListSection</code>, <code>ManifestSectionListProps</code></p>
-  </article><article class="item" data-search="src/types/map.ts src/types/base.ts MapCamera MapCameraChangeEvent MapCoordinate MapMarker MapMarkerPressEvent MapProps">
+  </article><article class="item" data-search="src/types/map.ts src/types/base.ts MapCamera MapCameraChangeEvent MapCoordinate MapMarker MapMarkerAppearance MapMarkerImageSource MapMarkerPressEvent MapProps">
     <h3>src/types/map.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/base.ts</code></p>
-    <p><strong>Exports:</strong> <code>MapCamera</code>, <code>MapCameraChangeEvent</code>, <code>MapCoordinate</code>, <code>MapMarker</code>, <code>MapMarkerPressEvent</code>, <code>MapProps</code></p>
+    <p><strong>Exports:</strong> <code>MapCamera</code>, <code>MapCameraChangeEvent</code>, <code>MapCoordinate</code>, <code>MapMarker</code>, <code>MapMarkerAppearance</code>, <code>MapMarkerImageSource</code>, <code>MapMarkerPressEvent</code>, <code>MapProps</code></p>
   </article><article class="item" data-search="src/types/master-detail.ts src/types/base.ts MasterDetailActivePane MasterDetailDesktopMode MasterDetailMasterWidth MasterDetailProps">
     <h3>src/types/master-detail.ts</h3>
     <p class="muted">Referenced module</p>
@@ -7177,7 +7177,7 @@ platform adapters use Popover instead.</p>
               <article class="item" id="symbol-mapcameratarget" data-search="MapCameraTarget  type node_modules/@ankhorage/maps/dist/types/maps.d.ts  MapCoordinate">
     <h4>MapCameraTarget</h4>
     
-    <p class="muted">type • <code>node_modules/@ankhorage/maps/dist/types/maps.d.ts:41:1</code></p>
+    <p class="muted">type • <code>node_modules/@ankhorage/maps/dist/types/maps.d.ts:65:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -7202,39 +7202,6 @@ platform adapters use Popover instead.</p>
             <td><code>zoom</code></td>
             <td>property</td>
             <td><code>number</code></td>
-            <td>yes</td>
-            <td></td>
-          </tr>
-    </tbody>
-  </table>
-  </article><article class="item" id="symbol-mapmarkerappearance" data-search="MapMarkerAppearance  type node_modules/@ankhorage/maps/dist/types/maps.d.ts ">
-    <h4>MapMarkerAppearance</h4>
-    
-    <p class="muted">type • <code>node_modules/@ankhorage/maps/dist/types/maps.d.ts:25:1</code></p>
-    
-    
-    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
-    
-    <table>
-    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
-    <tbody>
-      <tr>
-            <td><code>anchor</code></td>
-            <td>property</td>
-            <td><code>MapMarkerAnchor | undefined</code></td>
-            <td>no</td>
-            <td></td>
-          </tr><tr>
-            <td><code>imageUri</code></td>
-            <td>property</td>
-            <td><code>string</code></td>
-            <td>yes</td>
-            <td></td>
-          </tr><tr>
-            <td><code>selectedImageUri</code></td>
-            <td>property</td>
-            <td><code>string</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -10187,7 +10154,7 @@ forwarded to the Surface foundation so there is a single gradient painter.</p>
               <article class="item" id="symbol-map" data-search="Map  value src/features/map/adapters/inbound/Map.tsx Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.&#10;&#10;Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and&#10;the loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`&#10;host boundary; neither is read from the manifest.">
     <h4>Map</h4>
     
-    <p class="muted">value • <code>src/features/map/adapters/inbound/Map.tsx:17:14</code></p>
+    <p class="muted">value • <code>src/features/map/adapters/inbound/Map.tsx:19:14</code></p>
     <p>Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
 
 Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and
@@ -30208,7 +30175,7 @@ Requires React 19.3 or newer on web.</p>
               <article class="item" id="symbol-mapcamera" data-search="MapCamera  type src/types/map.ts  MapCoordinate">
     <h4>MapCamera</h4>
     
-    <p class="muted">type • <code>src/types/map.ts:15:1</code></p>
+    <p class="muted">type • <code>src/types/map.ts:17:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -30247,7 +30214,7 @@ Requires React 19.3 or newer on web.</p>
   </article><article class="item" id="symbol-mapcamerachangeevent" data-search="MapCameraChangeEvent  type src/types/map.ts ">
     <h4>MapCameraChangeEvent</h4>
     
-    <p class="muted">type • <code>src/types/map.ts:36:1</code></p>
+    <p class="muted">type • <code>src/types/map.ts:48:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -30280,7 +30247,7 @@ Requires React 19.3 or newer on web.</p>
   </article><article class="item" id="symbol-mapcoordinate" data-search="MapCoordinate  type src/types/map.ts ">
     <h4>MapCoordinate</h4>
     
-    <p class="muted">type • <code>src/types/map.ts:10:1</code></p>
+    <p class="muted">type • <code>src/types/map.ts:12:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -30307,7 +30274,7 @@ Requires React 19.3 or newer on web.</p>
   </article><article class="item" id="symbol-mapmarker" data-search="MapMarker  type src/types/map.ts  MapMarkerAppearance">
     <h4>MapMarker</h4>
     
-    <p class="muted">type • <code>src/types/map.ts:22:1</code></p>
+    <p class="muted">type • <code>src/types/map.ts:34:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -30355,10 +30322,43 @@ Requires React 19.3 or newer on web.</p>
           </tr>
     </tbody>
   </table>
+  </article><article class="item" id="symbol-mapmarkerappearance" data-search="MapMarkerAppearance  type src/types/map.ts ">
+    <h4>MapMarkerAppearance</h4>
+    
+    <p class="muted">type • <code>src/types/map.ts:28:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>anchor</code></td>
+            <td>property</td>
+            <td><code>import(&quot;@ankhorage/maps&quot;).MapMarkerAnchor | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>imageUri</code></td>
+            <td>property</td>
+            <td><code>MapMarkerImageSource</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>selectedImageUri</code></td>
+            <td>property</td>
+            <td><code>MapMarkerImageSource</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
   </article><article class="item" id="symbol-mapmarkerpressevent" data-search="MapMarkerPressEvent  type src/types/map.ts ">
     <h4>MapMarkerPressEvent</h4>
     
-    <p class="muted">type • <code>src/types/map.ts:32:1</code></p>
+    <p class="muted">type • <code>src/types/map.ts:44:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -30379,7 +30379,7 @@ Requires React 19.3 or newer on web.</p>
   </article><article class="item" id="symbol-mapprops" data-search="MapProps  type src/types/map.ts  MapCamera MapCameraChangeEvent MapCameraTarget MapMarker MapMarkerPressEvent ZoraThemeMode">
     <h4>MapProps</h4>
     
-    <p class="muted">type • <code>src/types/map.ts:42:1</code></p>
+    <p class="muted">type • <code>src/types/map.ts:54:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -54809,7 +54809,7 @@ override only what they set. Line breaks in the content are kept.</p>
     </table>
   </article><article class="item" id="component-map" data-search="Map src/features/map/adapters/inbound/Map.tsx Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.&#10;&#10;Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and&#10;the loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`&#10;host boundary; neither is read from the manifest. accessibilityLabel string | undefined camera MapCamera | undefined cameraTarget MapCameraTarget | undefined height number | undefined interactionPolicy InteractionPolicy | undefined inverted boolean | undefined markers readonly MapMarker[] | undefined mode ZoraThemeMode | undefined native MapNativeConfiguration | undefined onCameraChange ((event: MapCameraChangeEvent) =&gt; void) | undefined onMarkerPress ((event: MapMarkerPressEvent) =&gt; void) | undefined selectedMarkerId string | undefined showSelectedSummary boolean | undefined testID string | undefined themeId string | undefined web MapWebConfiguration | undefined">
     <h3>Map</h3>
-    <p class="muted"><code>src/features/map/adapters/inbound/Map.tsx:17:14</code></p>
+    <p class="muted"><code>src/features/map/adapters/inbound/Map.tsx:19:14</code></p>
     <p>Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
 
 Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and
@@ -81916,7 +81916,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_types_map_ts --&gt; export_MapMarker
   export_MapMarker -.-&gt; export_MapMarkerAppearance
   export_MapMarkerAppearance[&quot;MapMarkerAppearance&quot;]
-  module_node_modules__ankhorage_maps_dist_types_maps_d_ts --&gt; export_MapMarkerAppearance
+  module_src_types_map_ts --&gt; export_MapMarkerAppearance
   export_MapMarkerPressEvent[&quot;MapMarkerPressEvent&quot;]
   module_src_types_map_ts --&gt; export_MapMarkerPressEvent
   export_MapProps[&quot;MapProps&quot;]
@@ -84909,7 +84909,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_types_map_ts --&gt; export_MapMarker
   export_MapMarker -.-&gt; export_MapMarkerAppearance
   export_MapMarkerAppearance[&quot;MapMarkerAppearance&quot;]
-  module_node_modules__ankhorage_maps_dist_types_maps_d_ts --&gt; export_MapMarkerAppearance
+  module_src_types_map_ts --&gt; export_MapMarkerAppearance
   export_MapMarkerPressEvent[&quot;MapMarkerPressEvent&quot;]
   module_src_types_map_ts --&gt; export_MapMarkerPressEvent
   export_MapProps[&quot;MapProps&quot;]
@@ -91370,10 +91370,18 @@ per-element selector scans would add avoidable work. Runtime tests cover hover/s
       <h2>src/features/map/adapters/inbound/Map.tsx</h2>
       <article class="item" data-search="MapInner src/features/map/adapters/inbound/Map.tsx Connects manifest marker data to the maps public API and tracks the selected marker.&#10;&#10;A passive interaction policy disables provider interaction and suppresses marker and camera events.">
     <h3>MapInner</h3>
-    <p class="muted"><code>src/features/map/adapters/inbound/Map.tsx:22:1</code></p>
+    <p class="muted"><code>src/features/map/adapters/inbound/Map.tsx:24:1</code></p>
     <p>Connects manifest marker data to the maps public API and tracks the selected marker.
 
 A passive interaction policy disables provider interaction and suppresses marker and camera events.</p>
+</article><article class="item" data-search="resolveMapMarkerAppearance src/features/map/adapters/inbound/Map.tsx Map ZORA&#39;s portable marker artwork input onto the released Maps string-only contract.">
+    <h3>resolveMapMarkerAppearance</h3>
+    <p class="muted"><code>src/features/map/adapters/inbound/Map.tsx:98:1</code></p>
+    <p>Map ZORA&#39;s portable marker artwork input onto the released Maps string-only contract.</p>
+</article><article class="item" data-search="resolveMapMarkerImageUri src/features/map/adapters/inbound/Map.tsx Normalize an already-resolved Runtime image payload to the platform-specific Maps image key.">
+    <h3>resolveMapMarkerImageUri</h3>
+    <p class="muted"><code>src/features/map/adapters/inbound/Map.tsx:113:1</code></p>
+    <p>Normalize an already-resolved Runtime image payload to the platform-specific Maps image key.</p>
 </article>
     </section>
   </section><section id="view-src-features-master-detail-adapters-inbound-masterdetail-tsx" class="view" data-view="src/features/master-detail/adapters/inbound/MasterDetail.tsx" hidden>

@@ -1,6 +1,14 @@
 import { INVERTED_POLARITY_PROP } from '../../constants/authoring';
 import type { ZoraComponentMeta } from '../../types/authoring';
 
+const APP_BAR_ACTIONABLE_CHILDREN = [
+  'ActionGroup',
+  'Button',
+  'CallToActionButton',
+  'IconButton',
+  'PaletteIconButton',
+] as const;
+
 export const appBarMeta = {
   name: 'AppBar',
   category: 'component',
@@ -10,18 +18,13 @@ export const appBarMeta = {
     'Application header chrome with declarative branding, workspace, search, and action regions.',
   blueprint: { label: 'Application header' },
   slots: {
+    leading: { label: 'Leading action', allowedChildren: APP_BAR_ACTIONABLE_CHILDREN },
     branding: { label: 'Branding', allowedChildren: ['Heading', 'Icon', 'Image', 'Text'] },
     workspace: { label: 'Workspace selection', allowedChildren: ['Select'] },
     search: { label: 'Search', allowedChildren: ['SearchInput'] },
     actions: {
       label: 'Actions',
-      allowedChildren: [
-        'ActionGroup',
-        'Button',
-        'CallToActionButton',
-        'IconButton',
-        'PaletteIconButton',
-      ],
+      allowedChildren: APP_BAR_ACTIONABLE_CHILDREN,
     },
   },
   props: {

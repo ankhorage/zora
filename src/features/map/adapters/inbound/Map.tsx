@@ -1,8 +1,10 @@
 import React from 'react';
+import { Image, Platform } from 'react-native';
 
-import { MapView } from '@ankhorage/maps';
+import { isMediaAssetReference } from '@ankhorage/contracts';
+import { type MapMarkerAppearance as MapsMapMarkerAppearance, MapView } from '@ankhorage/maps';
 
-import type { MapProps } from '../../../../types/map';
+import type { MapMarkerAppearance, MapMarkerImageSource, MapProps } from '../../../../types/map';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Text } from '../../../typography/public';
@@ -52,13 +54,16 @@ function MapInner({
           {...(native === undefined ? {} : { native })}
           {...(web === undefined ? {} : { web })}
           interactive={interactionPolicy !== 'passive'}
-          markers={markers.map(({ id, latitude, longitude, title, description, appearance }) => ({
-            id,
-            coordinate: { latitude, longitude },
-            ...(title === undefined ? {} : { title }),
-            ...(description === undefined ? {} : { description }),
-            ...(appearance === undefined ? {} : { appearance }),
-          }))}
+          markers={markers.map(({ id, latitude, longitude, title, description, appearance }) => {
+            const resolvedAppearance = resolveMapMarkerAppearance(appearance);
+            return {
+              id,
+              coordinate: { latitude, longitude },
+              ...(title === undefined ? {} : { title }),
+              ...(description === undefined ? {} : { description }),
+              ...(resolvedAppearance === undefined ? {} : { appearance: resolvedAppearance }),
+            };
+          })}
           style={{ width: '100%', height: '100%' }}
           onCameraChange={({ camera: next }) => {
             if (interactionPolicy === 'passive') return;
@@ -87,4 +92,29 @@ function MapInner({
       )}
     </View>
   );
+}
+
+/*** Map ZORA's portable marker artwork input onto the released Maps string-only contract. */
+function resolveMapMarkerAppearance(
+  appearance: MapMarkerAppearance | undefined,
+): MapsMapMarkerAppearance | undefined {
+  if (appearance === undefined) return undefined;
+  const imageUri = resolveMapMarkerImageUri(appearance.imageUri);
+  const selectedImageUri = resolveMapMarkerImageUri(appearance.selectedImageUri);
+  if (imageUri === undefined || selectedImageUri === undefined) return undefined;
+  return {
+    imageUri,
+    selectedImageUri,
+    ...(appearance.anchor === undefined ? {} : { anchor: appearance.anchor }),
+  };
+}
+
+/*** Normalize an already-resolved Runtime image payload to the platform-specific Maps image key. */
+function resolveMapMarkerImageUri(source: MapMarkerImageSource): string | undefined {
+  if (typeof source === 'string') return source;
+  if (typeof source === 'number') {
+    return Platform.OS === 'web' ? Image.resolveAssetSource(source)?.uri : String(source);
+  }
+  if (isMediaAssetReference(source) || Platform.OS !== 'web') return undefined;
+  return Image.resolveAssetSource(source)?.uri;
 }

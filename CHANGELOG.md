@@ -1,5 +1,25 @@
 # Changelog
 
+## 36.7.2
+
+### Patch Changes
+
+- 7fd2ba2: Update dependencies: `@ankhorage/navigator`.
+- d4c9eb6: Expose AppBar's existing leading region through declarative authoring metadata for canonical action components.
+- f467a30: Keep `DataTable` headers aligned with virtualized GridView rows when the table is narrower than its viewport.
+
+## 36.7.1
+
+### Patch Changes
+
+- 1aefa66: Update dependencies: `@ankhorage/maps`.
+
+## 36.7.0
+
+### Minor Changes
+
+- ae4a42e: Allow Map marker artwork to use registered media references.
+
 ## 36.6.0
 
 ### Minor Changes

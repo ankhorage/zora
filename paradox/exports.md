@@ -5516,7 +5516,7 @@ Source: `src/types/manifest-list.ts:30:1`
 
 Kind: `value`
 Module: `src/features/map/adapters/inbound/Map.tsx`
-Source: `src/features/map/adapters/inbound/Map.tsx:17:14`
+Source: `src/features/map/adapters/inbound/Map.tsx:19:14`
 
 Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
 
@@ -5528,7 +5528,7 @@ host boundary; neither is read from the manifest.
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:15:1`
+Source: `src/types/map.ts:17:1`
 
 ### Members
 
@@ -5543,7 +5543,7 @@ Source: `src/types/map.ts:15:1`
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:36:1`
+Source: `src/types/map.ts:48:1`
 
 ### Members
 
@@ -5557,7 +5557,7 @@ Source: `src/types/map.ts:36:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/maps/dist/types/maps.d.ts`
-Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:41:1`
+Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:65:1`
 
 ### Members
 
@@ -5571,7 +5571,7 @@ Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:41:1`
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:10:1`
+Source: `src/types/map.ts:12:1`
 
 ### Members
 
@@ -5584,7 +5584,7 @@ Source: `src/types/map.ts:10:1`
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:22:1`
+Source: `src/types/map.ts:34:1`
 
 ### Members
 
@@ -5600,22 +5600,22 @@ Source: `src/types/map.ts:22:1`
 ## MapMarkerAppearance
 
 Kind: `type`
-Module: `node_modules/@ankhorage/maps/dist/types/maps.d.ts`
-Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:25:1`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:28:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| anchor | property | `MapMarkerAnchor \| undefined` | no |  |
-| imageUri | property | `string` | yes |  |
-| selectedImageUri | property | `string` | yes |  |
+| anchor | property | `import("@ankhorage/maps").MapMarkerAnchor \| undefined` | no |  |
+| imageUri | property | `MapMarkerImageSource` | yes |  |
+| selectedImageUri | property | `MapMarkerImageSource` | yes |  |
 
 ## MapMarkerPressEvent
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:32:1`
+Source: `src/types/map.ts:44:1`
 
 ### Members
 
@@ -5627,7 +5627,7 @@ Source: `src/types/map.ts:32:1`
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:42:1`
+Source: `src/types/map.ts:54:1`
 
 ### Members
 

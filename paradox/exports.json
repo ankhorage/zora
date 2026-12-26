@@ -22074,7 +22074,7 @@
     "modulePath": "src/features/map/adapters/inbound/Map.tsx",
     "sourceLocation": {
       "filePath": "src/features/map/adapters/inbound/Map.tsx",
-      "line": 17,
+      "line": 19,
       "column": 14
     },
     "exportPaths": [
@@ -22096,7 +22096,7 @@
     "modulePath": "src/types/map.ts",
     "sourceLocation": {
       "filePath": "src/types/map.ts",
-      "line": 15,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -22149,7 +22149,7 @@
     "modulePath": "src/types/map.ts",
     "sourceLocation": {
       "filePath": "src/types/map.ts",
-      "line": 36,
+      "line": 48,
       "column": 1
     },
     "exportPaths": [
@@ -22193,7 +22193,7 @@
     "modulePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
     "sourceLocation": {
       "filePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
-      "line": 41,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -22239,7 +22239,7 @@
     "modulePath": "src/types/map.ts",
     "sourceLocation": {
       "filePath": "src/types/map.ts",
-      "line": 10,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -22276,7 +22276,7 @@
     "modulePath": "src/types/map.ts",
     "sourceLocation": {
       "filePath": "src/types/map.ts",
-      "line": 22,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -22340,10 +22340,10 @@
     "see": [],
     "security": [],
     "kind": "type",
-    "modulePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
+    "modulePath": "src/types/map.ts",
     "sourceLocation": {
-      "filePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
-      "line": 25,
+      "filePath": "src/types/map.ts",
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -22355,21 +22355,21 @@
       {
         "name": "anchor",
         "kind": "property",
-        "type": "MapMarkerAnchor | undefined",
+        "type": "import(\"@ankhorage/maps\").MapMarkerAnchor | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "imageUri",
         "kind": "property",
-        "type": "string",
+        "type": "MapMarkerImageSource",
         "required": true,
         "description": null
       },
       {
         "name": "selectedImageUri",
         "kind": "property",
-        "type": "string",
+        "type": "MapMarkerImageSource",
         "required": true,
         "description": null
       }
@@ -22387,7 +22387,7 @@
     "modulePath": "src/types/map.ts",
     "sourceLocation": {
       "filePath": "src/types/map.ts",
-      "line": 32,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -22417,7 +22417,7 @@
     "modulePath": "src/types/map.ts",
     "sourceLocation": {
       "filePath": "src/types/map.ts",
-      "line": 42,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [

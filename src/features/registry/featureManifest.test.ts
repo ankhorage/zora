@@ -115,6 +115,13 @@ test('AppBar exposes the composed application header regions through existing in
   const appBar = ZORA_COMPONENT_META.AppBar;
 
   expect(appBar?.directManifestNode).toBe(true);
+  expect(appBar?.slots?.leading?.allowedChildren).toEqual([
+    'ActionGroup',
+    'Button',
+    'CallToActionButton',
+    'IconButton',
+    'PaletteIconButton',
+  ]);
   expect(appBar?.slots?.branding?.allowedChildren).toEqual(['Heading', 'Icon', 'Image', 'Text']);
   expect(appBar?.slots?.workspace?.allowedChildren).toEqual(['Select']);
   expect(appBar?.slots?.search?.allowedChildren).toEqual(['SearchInput']);
