@@ -33,6 +33,14 @@ export type DataTableValueIcons = Readonly<
 /** Serializable rich presentations for a DataTable column. */
 export type DataTableCellSpec<TRow extends object> =
   | {
+      /** Icon shown per value of the `value` field; an unmapped value renders as text. */
+      readonly icons: DataTableValueIcons;
+      readonly kind: 'icon';
+      readonly value: DataTableRowField<TRow>;
+      /** Accessible icon names; the raw value names an icon without one. */
+      readonly labels?: DataTableValueLabels;
+    }
+  | {
       readonly actionId: string;
       readonly kind: 'action';
       readonly label: DataTableRowField<TRow>;
@@ -51,14 +59,6 @@ export type DataTableCellSpec<TRow extends object> =
       readonly kind: 'link';
       readonly label?: DataTableRowField<TRow>;
       readonly variant?: TextVariant;
-    }
-  | {
-      /** Icon shown per value of the `value` field; an unmapped value renders as text. */
-      readonly icons: DataTableValueIcons;
-      readonly kind: 'icon';
-      readonly value: DataTableRowField<TRow>;
-      /** Accessible icon names; the raw value names an icon without one. */
-      readonly labels?: DataTableValueLabels;
     }
   | {
       readonly kind: 'badge';
