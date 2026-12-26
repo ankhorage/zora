@@ -4674,7 +4674,7 @@
     "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
     "sourceLocation": {
       "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-      "line": 54,
+      "line": 55,
       "column": 14
     },
     "exportPaths": [
@@ -4696,7 +4696,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 26,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -4748,7 +4748,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 36,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -4853,7 +4853,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 41,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -4864,6 +4864,7 @@
       "CalendarEventPresentation",
       "CalendarView",
       "CalendarVisibleTimeRange",
+      "CalendarWeekLayout",
       "CalendarWeekStart",
       "TemporalEvent"
     ],
@@ -4933,6 +4934,13 @@
         "description": null
       },
       {
+        "name": "weekLayout",
+        "kind": "property",
+        "type": "CalendarWeekLayout | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "weekStartsOn",
         "kind": "property",
         "type": "CalendarWeekStart | undefined",
@@ -4953,7 +4961,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 55,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
@@ -4967,6 +4975,7 @@
       "CalendarView",
       "CalendarViewChangeEvent",
       "CalendarVisibleTimeRange",
+      "CalendarWeekLayout",
       "CalendarWeekStart",
       "TemporalEvent",
       "ZoraThemeMode"
@@ -5163,6 +5172,13 @@
         "description": null
       },
       {
+        "name": "weekLayout",
+        "kind": "property",
+        "type": "CalendarWeekLayout | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "weekStartsOn",
         "kind": "property",
         "type": "CalendarWeekStart | undefined",
@@ -5205,7 +5221,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 31,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -5261,6 +5277,28 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "CalendarWeekLayout",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/calendar.ts",
+    "sourceLocation": {
+      "filePath": "src/types/calendar.ts",
+      "line": 25,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -5875,7 +5913,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -7645,7 +7683,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -10987,7 +11025,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 113,
+      "line": 134,
       "column": 1
     },
     "exportPaths": [
@@ -11024,7 +11062,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 85,
+      "line": 106,
       "column": 1
     },
     "exportPaths": [
@@ -11077,7 +11115,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 26,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -11099,7 +11137,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 92,
+      "line": 113,
       "column": 1
     },
     "exportPaths": [
@@ -11233,7 +11271,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 128,
+      "line": 149,
       "column": 1
     },
     "exportPaths": [
@@ -11433,7 +11471,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 118,
+      "line": 139,
       "column": 1
     },
     "exportPaths": [
@@ -11507,7 +11545,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 109,
+      "line": 130,
       "column": 1
     },
     "exportPaths": [
@@ -11559,7 +11597,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 105,
+      "line": 126,
       "column": 1
     },
     "exportPaths": [
@@ -11611,7 +11649,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 80,
+      "line": 101,
       "column": 1
     },
     "exportPaths": [
@@ -11637,6 +11675,50 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "DataTableValueColors",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/data-table.ts",
+    "sourceLocation": {
+      "filePath": "src/types/data-table.ts",
+      "line": 26,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DataTableValueIcons",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/data-table.ts",
+    "sourceLocation": {
+      "filePath": "src/types/data-table.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -12468,7 +12550,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -17970,7 +18052,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -27578,7 +27660,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -31806,7 +31888,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -35293,7 +35375,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -35838,7 +35920,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -36820,7 +36902,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -37333,7 +37415,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },
@@ -43020,7 +43102,7 @@
       {
         "name": "overflow",
         "kind": "property",
-        "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+        "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
         "required": false,
         "description": null
       },

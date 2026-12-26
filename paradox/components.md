@@ -1194,7 +1194,7 @@ Export paths: `src/index.ts`
 | onPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | orientation | `ButtonOrientation \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -1241,7 +1241,7 @@ Export paths: `src/index.ts`
 
 ## Calendar
 
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:54:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:55:14`
 
 Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
@@ -1276,6 +1276,7 @@ Export paths: `src/index.ts`
 | timeZone | `string \| undefined` | no | — |  |
 | view | `CalendarView \| undefined` | no | — |  |
 | visibleTimeRange | `CalendarVisibleTimeRange \| undefined` | no | — |  |
+| weekLayout | `CalendarWeekLayout \| undefined` | no | — |  |
 | weekStartsOn | `CalendarWeekStart \| undefined` | no | — |  |
 
 ## CallToActionButton
@@ -1450,7 +1451,7 @@ Export paths: `src/index.ts`
 | nativeID | `string \| undefined` | no | — |  |
 | onPress | `(() => void) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | padding | `string \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -1641,7 +1642,7 @@ Export paths: `src/index.ts`
 | onCheckedChange | `((checked: boolean) => void) \| undefined` | no | — |  |
 | onLongPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -2071,7 +2072,7 @@ Export paths: `src/index.ts`
 | nativeID | `string \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | orientation | `"horizontal" \| "vertical" \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -2657,7 +2658,7 @@ Export paths: `src/index.ts`
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `string \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -4111,7 +4112,7 @@ Export paths: `src/index.ts`
 | onCheckedChange | `((checked: boolean) => void) \| undefined` | no | — |  |
 | onLongPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -4561,7 +4562,7 @@ Export paths: `src/index.ts`
 | onTouchStart | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
 | onTouchStartCapture | `((e: GestureResponderEvent) => void) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | overScrollMode | `"auto" \| "never" \| "always" \| undefined` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pagingEnabled | `boolean \| undefined` | no | — |  |
@@ -5052,7 +5053,7 @@ Export paths: `src/index.ts`
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `string \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -5131,7 +5132,7 @@ Export paths: `src/index.ts`
 | onCheckedChange | `((checked: boolean) => void) \| undefined` | no | — |  |
 | onLongPress | `((event: GestureResponderEvent) => void) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -5234,7 +5235,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -5299,7 +5300,7 @@ Export paths: `src/index.ts`
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | onValueChange | `((value: string) => void) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -5972,7 +5973,7 @@ Export paths: `src/index.ts`
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `string \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
-| overflow | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no | — |  |
+| overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pb | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | pl | `Responsive<SpaceValue> \| undefined` | no | — |  |

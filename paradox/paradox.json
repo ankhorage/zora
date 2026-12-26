@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.9.2",
+      "value": "v36.10.0",
       "color": "cb3837"
     },
     {
@@ -1393,6 +1393,7 @@
         "src/features/calendar/application/createCalendarMonth.ts",
         "src/features/calendar/application/createCalendarMonthGridItems.ts",
         "src/features/calendar/application/isCalendarDateDisabled.ts",
+        "src/features/calendar/application/resolveCalendarDayLanes.ts",
         "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
         "src/features/calendar/application/resolveCalendarEventPresentation.ts",
         "src/features/calendar/application/resolveCalendarVisibleTimeRange.ts",
@@ -1523,6 +1524,16 @@
       ]
     },
     {
+      "path": "src/features/calendar/application/resolveCalendarDayLanes.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/calendar.ts"
+      ],
+      "exports": [
+        "resolveCalendarDayLanes"
+      ]
+    },
+    {
       "path": "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1579,6 +1590,7 @@
         "CalendarView",
         "CalendarViewChangeEvent",
         "CalendarVisibleTimeRange",
+        "CalendarWeekLayout",
         "CalendarWeekStart",
         "expandTemporalRecurrence",
         "TemporalAllDayEvent",
@@ -2667,7 +2679,9 @@
         "src/features/badge/public.ts",
         "src/features/button/public.ts",
         "src/features/data-table/utils/formatDataTableDateTime.ts",
+        "src/features/data-table/utils/resolveDataTableValueEntry.ts",
         "src/features/data-table/utils/resolveDataTableValueLabel.ts",
+        "src/features/icon/public.ts",
         "src/features/image/public.ts",
         "src/features/layout/public.ts",
         "src/features/theme/utils/readZoraColorValue.ts",
@@ -2768,6 +2782,8 @@
         "DataTableSelectionChangeEvent",
         "DataTableSortDirection",
         "DataTableSortState",
+        "DataTableValueColors",
+        "DataTableValueIcons",
         "DataTableValueLabels"
       ]
     },
@@ -2788,9 +2804,18 @@
       ]
     },
     {
+      "path": "src/features/data-table/utils/resolveDataTableValueEntry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveDataTableValueEntry"
+      ]
+    },
+    {
       "path": "src/features/data-table/utils/resolveDataTableValueLabel.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/data-table/utils/resolveDataTableValueEntry.ts",
         "src/types/data-table.ts"
       ],
       "exports": [
@@ -9971,6 +9996,7 @@
         "CalendarView",
         "CalendarViewChangeEvent",
         "CalendarVisibleTimeRange",
+        "CalendarWeekLayout",
         "CalendarWeekStart",
         "CallToActionButton",
         "CallToActionButtonProps",
@@ -10077,6 +10103,8 @@
         "DataTableSelectionChangeEvent",
         "DataTableSortDirection",
         "DataTableSortState",
+        "DataTableValueColors",
+        "DataTableValueIcons",
         "DataTableValueLabels",
         "DatePicker",
         "DatePickerProps",
@@ -10903,6 +10931,7 @@
         "CalendarView",
         "CalendarViewChangeEvent",
         "CalendarVisibleTimeRange",
+        "CalendarWeekLayout",
         "CalendarWeekStart"
       ]
     },
@@ -11108,6 +11137,8 @@
         "DataTableSelectionChangeEvent",
         "DataTableSortDirection",
         "DataTableSortState",
+        "DataTableValueColors",
+        "DataTableValueIcons",
         "DataTableValueLabels"
       ]
     },
@@ -17071,7 +17102,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 54,
+        "line": 55,
         "column": 14
       },
       "exportPaths": [
@@ -17093,7 +17124,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 26,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -17145,7 +17176,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 36,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -17250,7 +17281,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 41,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -17261,6 +17292,7 @@
         "CalendarEventPresentation",
         "CalendarView",
         "CalendarVisibleTimeRange",
+        "CalendarWeekLayout",
         "CalendarWeekStart",
         "TemporalEvent"
       ],
@@ -17330,6 +17362,13 @@
           "description": null
         },
         {
+          "name": "weekLayout",
+          "kind": "property",
+          "type": "CalendarWeekLayout | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "weekStartsOn",
           "kind": "property",
           "type": "CalendarWeekStart | undefined",
@@ -17350,7 +17389,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 55,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -17364,6 +17403,7 @@
         "CalendarView",
         "CalendarViewChangeEvent",
         "CalendarVisibleTimeRange",
+        "CalendarWeekLayout",
         "CalendarWeekStart",
         "TemporalEvent",
         "ZoraThemeMode"
@@ -17560,6 +17600,13 @@
           "description": null
         },
         {
+          "name": "weekLayout",
+          "kind": "property",
+          "type": "CalendarWeekLayout | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "weekStartsOn",
           "kind": "property",
           "type": "CalendarWeekStart | undefined",
@@ -17602,7 +17649,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 31,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -17658,6 +17705,28 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "CalendarWeekLayout",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/calendar.ts",
+      "sourceLocation": {
+        "filePath": "src/types/calendar.ts",
+        "line": 25,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -18272,7 +18341,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -20042,7 +20111,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -23384,7 +23453,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 113,
+        "line": 134,
         "column": 1
       },
       "exportPaths": [
@@ -23421,7 +23490,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 85,
+        "line": 106,
         "column": 1
       },
       "exportPaths": [
@@ -23474,7 +23543,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 26,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -23496,7 +23565,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 92,
+        "line": 113,
         "column": 1
       },
       "exportPaths": [
@@ -23630,7 +23699,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 128,
+        "line": 149,
         "column": 1
       },
       "exportPaths": [
@@ -23830,7 +23899,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 118,
+        "line": 139,
         "column": 1
       },
       "exportPaths": [
@@ -23904,7 +23973,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 109,
+        "line": 130,
         "column": 1
       },
       "exportPaths": [
@@ -23956,7 +24025,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 105,
+        "line": 126,
         "column": 1
       },
       "exportPaths": [
@@ -24008,7 +24077,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 80,
+        "line": 101,
         "column": 1
       },
       "exportPaths": [
@@ -24034,6 +24103,50 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataTableValueColors",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/data-table.ts",
+      "sourceLocation": {
+        "filePath": "src/types/data-table.ts",
+        "line": 26,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "DataTableValueIcons",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/data-table.ts",
+      "sourceLocation": {
+        "filePath": "src/types/data-table.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -24865,7 +24978,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -30367,7 +30480,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -39975,7 +40088,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -44203,7 +44316,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -47690,7 +47803,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -48235,7 +48348,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -49217,7 +49330,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -49730,7 +49843,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -55417,7 +55530,7 @@
         {
           "name": "overflow",
           "kind": "property",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -64382,7 +64495,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -64607,7 +64720,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 54,
+        "line": 55,
         "column": 14
       },
       "exportPaths": [
@@ -64773,6 +64886,12 @@
         {
           "name": "visibleTimeRange",
           "type": "CalendarVisibleTimeRange | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "weekLayout",
+          "type": "CalendarWeekLayout | undefined",
           "required": false,
           "description": null
         },
@@ -65626,7 +65745,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -66587,7 +66706,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -68441,7 +68560,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -70937,7 +71056,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -77495,7 +77614,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -79697,7 +79816,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -81811,7 +81930,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -82237,7 +82356,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -82711,7 +82830,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -83053,7 +83172,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -86165,7 +86284,7 @@
         },
         {
           "name": "overflow",
-          "type": "Responsive<\"visible\" | \"hidden\" | \"scroll\" | undefined>",
+          "type": "Responsive<\"scroll\" | \"visible\" | \"hidden\" | undefined>",
           "required": false,
           "description": null
         },
@@ -87685,7 +87804,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 57,
+        "line": 58,
         "column": 1
       }
     },
@@ -87696,7 +87815,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 226,
+        "line": 228,
         "column": 1
       }
     },
@@ -87707,7 +87826,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 384,
+        "line": 386,
         "column": 1
       }
     },
@@ -87718,7 +87837,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 429,
+        "line": 431,
         "column": 1
       }
     },
@@ -87729,7 +87848,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 549,
+        "line": 561,
         "column": 1
       }
     },
@@ -87740,7 +87859,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 560,
+        "line": 572,
         "column": 1
       }
     },
@@ -87751,7 +87870,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 566,
+        "line": 578,
         "column": 1
       }
     },
@@ -87762,7 +87881,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 582,
+        "line": 594,
         "column": 1
       }
     },
@@ -87773,7 +87892,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 620,
+        "line": 632,
         "column": 1
       }
     },
@@ -87784,7 +87903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 640,
+        "line": 652,
         "column": 1
       }
     },
@@ -87795,7 +87914,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 645,
+        "line": 657,
         "column": 1
       }
     },
@@ -87806,7 +87925,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 655,
+        "line": 667,
         "column": 1
       }
     },
@@ -87817,7 +87936,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 674,
+        "line": 686,
         "column": 1
       }
     },
@@ -87828,7 +87947,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 687,
+        "line": 699,
         "column": 1
       }
     },
@@ -87839,7 +87958,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 696,
+        "line": 708,
         "column": 1
       }
     },
@@ -87850,7 +87969,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 700,
+        "line": 712,
         "column": 1
       }
     },
@@ -87861,7 +87980,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 706,
+        "line": 718,
         "column": 1
       }
     },
@@ -87872,7 +87991,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 717,
+        "line": 729,
         "column": 1
       }
     },
@@ -87883,7 +88002,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 726,
+        "line": 738,
         "column": 1
       }
     },
@@ -87916,7 +88035,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
-        "line": 72,
+        "line": 83,
         "column": 1
       }
     },
@@ -87938,7 +88057,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
-        "line": 111,
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatStackedDayLabel",
+      "description": "Formats the weekday and day number of a narrow lane as separate lines.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
+        "line": 132,
         "column": 1
       }
     },
@@ -87949,7 +88079,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
-        "line": 124,
+        "line": 140,
         "column": 1
       }
     },
@@ -88379,6 +88509,17 @@
       "sourceLocation": {
         "filePath": "src/features/calendar/application/isCalendarDateDisabled.ts",
         "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCalendarDayLanes",
+      "description": "Sizes the equal day lanes beside the time axis. Lanes keep their minimum width and overflow the\nviewport, unless a fitted layout shares the viewport between them; `narrow` marks fitted lanes\nbelow that minimum, which need a reduced presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/resolveCalendarDayLanes.ts",
+        "line": 8,
         "column": 1
       }
     },
@@ -90446,7 +90587,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
-        "line": 17,
+        "line": 19,
         "column": 1
       }
     },
@@ -90457,7 +90598,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
-        "line": 100,
+        "line": 107,
         "column": 1
       }
     },
@@ -90468,7 +90609,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
-        "line": 104,
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderIconCell",
+      "description": "Renders the icon mapped to a row value as a named image, or the value as text when unmapped.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "line": 115,
         "column": 1
       }
     },
@@ -90479,7 +90631,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
-        "line": 108,
+        "line": 131,
         "column": 1
       }
     },
@@ -90490,7 +90642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
-        "line": 132,
+        "line": 155,
         "column": 1
       }
     },
@@ -90501,7 +90653,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
-        "line": 140,
+        "line": 163,
         "column": 1
       }
     },
@@ -90594,13 +90746,24 @@
       }
     },
     {
+      "name": "resolveDataTableValueEntry",
+      "description": "Looks up the entry declared under a scalar row value's exact own key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/utils/resolveDataTableValueEntry.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveDataTableValueLabel",
       "description": "Looks up the display label declared under a scalar row value's exact own key.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/utils/resolveDataTableValueLabel.ts",
-        "line": 4,
+        "line": 6,
         "column": 1
       }
     },
@@ -107243,6 +107406,11 @@
         "sourcePath": "src/features/calendar/application/isCalendarDateDisabled.ts"
       },
       {
+        "fromPath": "src/features/calendar/application/resolveCalendarDayLanes.ts",
+        "toPath": "src/types/calendar.ts",
+        "sourcePath": "src/features/calendar/application/resolveCalendarDayLanes.ts"
+      },
+      {
         "fromPath": "src/features/calendar/application/resolveCalendarEventPresentation.ts",
         "toPath": "src/types/calendar.ts",
         "sourcePath": "src/features/calendar/application/resolveCalendarEventPresentation.ts"
@@ -107365,6 +107533,11 @@
       {
         "fromPath": "src/features/data-table/utils/resolveDataTableValueLabel.ts",
         "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/utils/resolveDataTableValueLabel.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/utils/resolveDataTableValueLabel.ts",
+        "toPath": "src/features/data-table/utils/resolveDataTableValueEntry.ts",
         "sourcePath": "src/features/data-table/utils/resolveDataTableValueLabel.ts"
       },
       {
@@ -109534,6 +109707,11 @@
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/calendar/application/resolveCalendarDayLanes.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toPath": "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
@@ -110314,6 +110492,11 @@
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toPath": "src/features/icon/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
         "toPath": "src/features/image/public.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
       },
@@ -110335,6 +110518,11 @@
       {
         "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
         "toPath": "src/features/data-table/utils/formatDataTableDateTime.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "toPath": "src/features/data-table/utils/resolveDataTableValueEntry.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
       },
       {
@@ -117164,6 +117352,12 @@
         "sourcePath": "src/features/data-table/utils/resolveDataTableRowKey.ts"
       },
       {
+        "fromSymbol": "resolveDataTableValueLabel",
+        "toSymbol": "resolveDataTableValueEntry",
+        "callExpression": "resolveDataTableValueEntry",
+        "sourcePath": "src/features/data-table/utils/resolveDataTableValueLabel.ts"
+      },
+      {
         "fromSymbol": "src/features/date-picker/composition/DatePickerContent.tsx",
         "toSymbol": "parseLocalDate",
         "callExpression": "parseLocalDate",
@@ -120824,6 +121018,12 @@
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
+        "fromSymbol": "CalendarTimeView",
+        "toSymbol": "resolveCalendarDayLanes",
+        "callExpression": "resolveCalendarDayLanes",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toSymbol": "resolveCalendarVisibleTimeRange",
         "callExpression": "resolveCalendarVisibleTimeRange",
@@ -120965,6 +121165,12 @@
         "fromSymbol": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
         "toSymbol": "formatLocalDate",
         "callExpression": "formatLocalDate",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
+        "toSymbol": "formatStackedDayLabel",
+        "callExpression": "formatStackedDayLabel",
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx"
       },
       {
@@ -122037,6 +122243,18 @@
       },
       {
         "fromSymbol": "renderDataTableCell",
+        "toSymbol": "resolveDataTableValueEntry",
+        "callExpression": "resolveDataTableValueEntry",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderDataTableCell",
+        "toSymbol": "renderIconCell",
+        "callExpression": "renderIconCell",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderDataTableCell",
         "toSymbol": "renderDefaultCell",
         "callExpression": "renderDefaultCell",
         "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
@@ -122057,6 +122275,30 @@
         "fromSymbol": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
         "toSymbol": "renderDataTableCell",
         "callExpression": "renderDataTableCell",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderIconCell",
+        "toSymbol": "resolveCellField",
+        "callExpression": "resolveCellField",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderIconCell",
+        "toSymbol": "resolveDataTableValueEntry",
+        "callExpression": "resolveDataTableValueEntry",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderIconCell",
+        "toSymbol": "resolveDataTableValueLabel",
+        "callExpression": "resolveDataTableValueLabel",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderIconCell",
+        "toSymbol": "renderDefaultCell",
+        "callExpression": "renderDefaultCell",
         "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
       },
       {
@@ -130061,6 +130303,11 @@
       },
       {
         "fromSymbol": "CalendarManifestProps",
+        "toType": "CalendarWeekLayout",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarManifestProps",
         "toType": "CalendarWeekStart",
         "sourcePath": "src/types/calendar.ts"
       },
@@ -130102,6 +130349,11 @@
       {
         "fromSymbol": "CalendarProps",
         "toType": "CalendarVisibleTimeRange",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarProps",
+        "toType": "CalendarWeekLayout",
         "sourcePath": "src/types/calendar.ts"
       },
       {

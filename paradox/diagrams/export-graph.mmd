@@ -101,6 +101,7 @@ graph LR
   module_src_features_calendar_application_createCalendarMonthGridItems_ts["src/features/calendar/application/createCalendarMonthGridItems.ts"]
   module_src_features_calendar_application_expandTemporalRecurrence_ts["src/features/calendar/application/expandTemporalRecurrence.ts"]
   module_src_features_calendar_application_isCalendarDateDisabled_ts["src/features/calendar/application/isCalendarDateDisabled.ts"]
+  module_src_features_calendar_application_resolveCalendarDayLanes_ts["src/features/calendar/application/resolveCalendarDayLanes.ts"]
   module_src_features_calendar_application_resolveCalendarDurationMilliseconds_ts["src/features/calendar/application/resolveCalendarDurationMilliseconds.ts"]
   module_src_features_calendar_application_resolveCalendarEventPresentation_ts["src/features/calendar/application/resolveCalendarEventPresentation.ts"]
   module_src_features_calendar_application_resolveCalendarVisibleTimeRange_ts["src/features/calendar/application/resolveCalendarVisibleTimeRange.ts"]
@@ -199,6 +200,7 @@ graph LR
   module_src_features_data_table_public_ts["src/features/data-table/public.ts"]
   module_src_features_data_table_utils_formatDataTableDateTime_ts["src/features/data-table/utils/formatDataTableDateTime.ts"]
   module_src_features_data_table_utils_resolveDataTableRowKey_ts["src/features/data-table/utils/resolveDataTableRowKey.ts"]
+  module_src_features_data_table_utils_resolveDataTableValueEntry_ts["src/features/data-table/utils/resolveDataTableValueEntry.ts"]
   module_src_features_data_table_utils_resolveDataTableValueLabel_ts["src/features/data-table/utils/resolveDataTableValueLabel.ts"]
   module_src_features_date_picker_adapters_inbound_DatePicker_native_tsx["src/features/date-picker/adapters/inbound/DatePicker.native.tsx"]
   module_src_features_date_picker_adapters_inbound_DatePicker_tsx["src/features/date-picker/adapters/inbound/DatePicker.tsx"]
@@ -1115,6 +1117,7 @@ graph LR
   export_CalendarManifestProps -.-> export_CalendarEventPresentation
   export_CalendarManifestProps -.-> export_CalendarView
   export_CalendarManifestProps -.-> export_CalendarVisibleTimeRange
+  export_CalendarManifestProps -.-> export_CalendarWeekLayout
   export_CalendarManifestProps -.-> export_CalendarWeekStart
   export_CalendarManifestProps -.-> export_TemporalEvent
   export_CalendarProps["CalendarProps"]
@@ -1126,6 +1129,7 @@ graph LR
   export_CalendarProps -.-> export_CalendarView
   export_CalendarProps -.-> export_CalendarViewChangeEvent
   export_CalendarProps -.-> export_CalendarVisibleTimeRange
+  export_CalendarProps -.-> export_CalendarWeekLayout
   export_CalendarProps -.-> export_CalendarWeekStart
   export_CalendarProps -.-> export_TemporalEvent
   export_CalendarProps -.-> export_ZoraThemeMode
@@ -1136,6 +1140,8 @@ graph LR
   export_CalendarViewChangeEvent -.-> export_CalendarView
   export_CalendarVisibleTimeRange["CalendarVisibleTimeRange"]
   module_src_types_calendar_ts --> export_CalendarVisibleTimeRange
+  export_CalendarWeekLayout["CalendarWeekLayout"]
+  module_src_types_calendar_ts --> export_CalendarWeekLayout
   export_CalendarWeekStart["CalendarWeekStart"]
   module_src_types_calendar_ts --> export_CalendarWeekStart
   export_CallToActionButton["CallToActionButton"]
@@ -1442,6 +1448,10 @@ graph LR
   export_DataTableSortState["DataTableSortState"]
   module_src_types_data_table_ts --> export_DataTableSortState
   export_DataTableSortState -.-> export_DataTableSortDirection
+  export_DataTableValueColors["DataTableValueColors"]
+  module_src_types_data_table_ts --> export_DataTableValueColors
+  export_DataTableValueIcons["DataTableValueIcons"]
+  module_src_types_data_table_ts --> export_DataTableValueIcons
   export_DataTableValueLabels["DataTableValueLabels"]
   module_src_types_data_table_ts --> export_DataTableValueLabels
   export_DatePicker["DatePicker"]

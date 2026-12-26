@@ -1166,7 +1166,7 @@ Surface's accessible-name contract: empty children require an explicit `accessib
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:54:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:55:14`
 
 Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
@@ -1174,7 +1174,7 @@ Renders controlled year, month, week, day, and agenda Calendar views through Gri
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:26:1`
+Source: `src/types/calendar.ts:28:1`
 
 ### Members
 
@@ -1192,7 +1192,7 @@ Source: `src/types/calendar.ts:4:1`
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:36:1`
+Source: `src/types/calendar.ts:38:1`
 
 ### Members
 
@@ -1225,7 +1225,7 @@ Source: `src/types/calendar.ts:9:1`
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:41:1`
+Source: `src/types/calendar.ts:43:1`
 
 ### Members
 
@@ -1240,13 +1240,14 @@ Source: `src/types/calendar.ts:41:1`
 | timeZone | property | `string \| undefined` | no |  |
 | view | property | `CalendarView \| undefined` | no |  |
 | visibleTimeRange | property | `CalendarVisibleTimeRange \| undefined` | no |  |
+| weekLayout | property | `CalendarWeekLayout \| undefined` | no |  |
 | weekStartsOn | property | `CalendarWeekStart \| undefined` | no |  |
 
 ## CalendarProps
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:55:1`
+Source: `src/types/calendar.ts:59:1`
 
 ### Members
 
@@ -1279,6 +1280,7 @@ Source: `src/types/calendar.ts:55:1`
 | timeZone | property | `string \| undefined` | no |  |
 | view | property | `CalendarView \| undefined` | no |  |
 | visibleTimeRange | property | `CalendarVisibleTimeRange \| undefined` | no |  |
+| weekLayout | property | `CalendarWeekLayout \| undefined` | no |  |
 | weekStartsOn | property | `CalendarWeekStart \| undefined` | no |  |
 
 ## CalendarView
@@ -1291,7 +1293,7 @@ Source: `src/types/calendar.ts:22:1`
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:31:1`
+Source: `src/types/calendar.ts:33:1`
 
 ### Members
 
@@ -1311,6 +1313,12 @@ Source: `src/types/calendar.ts:17:1`
 | --- | --- | --- | --- | --- |
 | end | property | ``${number}:${number}`` | yes |  |
 | start | property | ``${number}:${number}`` | yes |  |
+
+## CalendarWeekLayout
+
+Kind: `unknown`
+Module: `src/types/calendar.ts`
+Source: `src/types/calendar.ts:25:1`
 
 ## CalendarWeekStart
 
@@ -1459,7 +1467,7 @@ Source: `src/types/card.ts:10:1`
 | nativeID | property | `string \| undefined` | no |  |
 | onPress | property | `(() => void) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | padding | property | `string \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -1904,7 +1912,7 @@ Source: `src/types/checkbox.ts:7:1`
 | onCheckedChange | property | `((checked: boolean) => void) \| undefined` | no |  |
 | onLongPress | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -2863,7 +2871,7 @@ Displays structured tabular data with responsive columns and optional controlled
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:113:1`
+Source: `src/types/data-table.ts:134:1`
 
 ### Members
 
@@ -2876,7 +2884,7 @@ Source: `src/types/data-table.ts:113:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:85:1`
+Source: `src/types/data-table.ts:106:1`
 
 ### Members
 
@@ -2891,13 +2899,13 @@ Source: `src/types/data-table.ts:85:1`
 
 Kind: `unknown`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:26:1`
+Source: `src/types/data-table.ts:34:1`
 
 ## DataTableColumn
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:92:1`
+Source: `src/types/data-table.ts:113:1`
 
 ### Members
 
@@ -2929,7 +2937,7 @@ Source: `src/types/data-table.ts:13:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:128:1`
+Source: `src/types/data-table.ts:149:1`
 
 ### Members
 
@@ -2964,7 +2972,7 @@ Source: `src/types/data-table.ts:128:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:118:1`
+Source: `src/types/data-table.ts:139:1`
 
 ### Members
 
@@ -2982,7 +2990,7 @@ Source: `src/types/data-table.ts:118:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:109:1`
+Source: `src/types/data-table.ts:130:1`
 
 ### Members
 
@@ -3000,7 +3008,7 @@ Source: `src/types/data-table.ts:17:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:105:1`
+Source: `src/types/data-table.ts:126:1`
 
 ### Members
 
@@ -3018,7 +3026,7 @@ Source: `src/types/data-table.ts:14:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:80:1`
+Source: `src/types/data-table.ts:101:1`
 
 ### Members
 
@@ -3026,6 +3034,18 @@ Source: `src/types/data-table.ts:80:1`
 | --- | --- | --- | --- | --- |
 | columnId | property | `string` | yes |  |
 | direction | property | `DataTableSortDirection` | yes |  |
+
+## DataTableValueColors
+
+Kind: `unknown`
+Module: `src/types/data-table.ts`
+Source: `src/types/data-table.ts:26:1`
+
+## DataTableValueIcons
+
+Kind: `unknown`
+Module: `src/types/data-table.ts`
+Source: `src/types/data-table.ts:29:1`
 
 ## DataTableValueLabels
 
@@ -3218,7 +3238,7 @@ Source: `src/types/layout.ts:23:1`
 | nativeID | property | `string \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | orientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -4576,7 +4596,7 @@ Source: `src/types/layout.ts:25:1`
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -6893,7 +6913,7 @@ Source: `src/types/radio.ts:8:1`
 | onCheckedChange | property | `((checked: boolean) => void) \| undefined` | no |  |
 | onLongPress | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -7870,7 +7890,7 @@ Source: `src/types/layout.ts:21:1`
 | onTouchStart | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
 | onTouchStartCapture | property | `((e: GestureResponderEvent) => void) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | overScrollMode | property | `"auto" \| "never" \| "always" \| undefined` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pagingEnabled | property | `boolean \| undefined` | no |  |
@@ -8725,7 +8745,7 @@ Source: `src/types/surface.ts:6:1`
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -8818,7 +8838,7 @@ Source: `src/types/switch.ts:5:1`
 | onCheckedChange | property | `((checked: boolean) => void) \| undefined` | no |  |
 | onLongPress | property | `((event: GestureResponderEvent) => void) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -9032,7 +9052,7 @@ Source: `src/types/tabs.ts:19:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -9125,7 +9145,7 @@ Source: `src/types/tabs.ts:10:1`
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | onValueChange | property | `((value: string) => void) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -10673,7 +10693,7 @@ Source: `src/types/layout.ts:17:1`
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
-| overflow | property | `Responsive<"visible" \| "hidden" \| "scroll" \| undefined>` | no |  |
+| overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pb | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | pl | property | `Responsive<SpaceValue> \| undefined` | no |  |
