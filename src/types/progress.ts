@@ -1,5 +1,6 @@
 import type { ZoraBaseProps } from './base';
 import type { ZoraControlSize } from './control';
+import type { GradientLocations } from './gradient';
 import type { ZoraColorValue } from './theme';
 
 export interface ProgressBarProps extends ZoraBaseProps {
@@ -19,6 +20,16 @@ export interface ProgressBarProps extends ZoraBaseProps {
   trackColor?: ZoraColorValue;
 }
 
+/** A serializable multi-tone fill whose stops run clockwise along the filled arc of the ring. */
+export interface ProgressRingGradient {
+  readonly colors: readonly [ZoraColorValue, ZoraColorValue, ...ZoraColorValue[]];
+  /**
+   * The position of each color along the filled arc, ascending from 0 to 1, one per color. Omit for
+   * even spacing.
+   */
+  readonly locations?: GradientLocations;
+}
+
 export interface ProgressRingProps extends ZoraBaseProps {
   value: number;
   accessibilityLabel?: string;
@@ -26,6 +37,8 @@ export interface ProgressRingProps extends ZoraBaseProps {
   centerLabel?: string;
   centerValue?: string;
   color?: ZoraColorValue;
+  /** Paints the filled arc with these stops instead of `color`. */
+  gradient?: ProgressRingGradient;
   max?: number;
   size?: number;
   thickness?: number;

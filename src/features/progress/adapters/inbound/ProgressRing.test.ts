@@ -41,8 +41,9 @@ describe('ProgressRing public contract', () => {
       accessibilityLabel: 'Progress',
       accessibilityValueText: '68% complete',
     });
+    // The gradient is opt-in: a default would replace the solid color of new and existing rings.
     expect(Object.keys(progressRingMeta.props).sort()).toEqual(
-      Object.keys(progressRingMeta.blueprint.defaultProps).sort(),
+      [...Object.keys(progressRingMeta.blueprint.defaultProps), 'gradient'].sort(),
     );
     expect(JSON.parse(JSON.stringify(progressRingMeta))).toEqual(progressRingMeta);
   });
