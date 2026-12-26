@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.8.1
+
+### Patch Changes
+
+- 9316166: Update dependencies: `@ankhorage/utility`.
+
 ## 36.8.0
 
 ### Minor Changes
