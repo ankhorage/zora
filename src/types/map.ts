@@ -1,9 +1,11 @@
+import type { MediaAssetReference } from '@ankhorage/contracts';
 import type {
   MapCameraTarget,
-  MapMarkerAppearance,
   MapNativeConfiguration,
+  MapMarkerAppearance as MapsMapMarkerAppearance,
   MapWebConfiguration,
 } from '@ankhorage/maps';
+import type { RuntimeResolvedMediaValue } from '@ankhorage/runtime';
 
 import type { ZoraBaseProps } from './base';
 
@@ -17,6 +19,16 @@ export interface MapCamera {
   bearing?: number;
   pitch?: number;
   zoom?: number;
+}
+
+/** Portable image reference authored in a manifest or supplied by Runtime media resolution. */
+export type MapMarkerImageSource = MediaAssetReference | RuntimeResolvedMediaValue;
+
+/** Custom marker artwork authored with registered media or direct image sources. */
+export interface MapMarkerAppearance {
+  imageUri: MapMarkerImageSource;
+  selectedImageUri: MapMarkerImageSource;
+  anchor?: MapsMapMarkerAppearance['anchor'];
 }
 
 export interface MapMarker {
