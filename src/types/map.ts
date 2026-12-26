@@ -42,8 +42,8 @@ export interface MapMarker {
 }
 
 /**
- * A theme role, a swatch reference or an opaque `#RRGGBB` color. Overlays are solid, so the
- * `alpha` of a swatch reference is not applied.
+ * A theme role, a swatch reference or an opaque `#RRGGBB` color. The `alpha` of a swatch reference
+ * sets the opacity of the fill or line that uses it.
  */
 export type MapOverlayColor = UiComponentColorValue;
 
