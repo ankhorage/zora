@@ -21,6 +21,7 @@ export function Carousel({
   onIndexChange,
   autoPlay,
   paused,
+  presentation = 'slide',
   loop,
   intervalMs,
   transition = 'fade',
@@ -149,90 +150,193 @@ export function Carousel({
     completeTransition(activeSlideKey, false);
   }, [activeSlideKey, completedSlideKeys, completeTransition, readySlideKeys]);
 
-  if (slides.length === 0) return null;
-
   const canPrevious = enabledLoop || activeIndex > 0;
   const canNext = enabledLoop || activeIndex < slides.length - 1;
   const markerColor = resolvePaint(theme, activeIndicatorColor) ?? theme.colors.primary;
   const idleMarkerColor =
     resolvePaint(theme, inactiveIndicatorColor) ?? theme.semantics.neutral.divider;
-  return (
-    <View
-      style={[{ position: 'relative', overflow: 'hidden', width: '100%', height: '100%' }, style]}
-      testID={testID}
-      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
-    >
-      <CarouselSwipe
-        enabled={!controlledWithoutHandler && slides.length > 1}
-        onSwipe={(swipeDirection) => navigate(activeIndex + swipeDirection, swipeDirection)}
-      >
-        <View style={StyleSheet.absoluteFill}>
-          {slides.flatMap((slide, slideIndex) =>
-            mountedKeys.has(slide.key)
-              ? [
-                  <CarouselLayer
-                    active={activeIndex === slideIndex}
-                    animate={slides.length > 1}
-                    animateOnMount={animateOnMount || activeIndex !== initialIndex}
-                    direction={direction}
-                    enterDurationMs={enterDurationMs}
-                    exitDurationMs={exitDurationMs}
-                    imageStyle={imageStyle}
-                    initialScale={initialScale}
-                    key={slide.key}
-                    reducedMotion={shouldReduceMotion}
-                    renderImage={renderImage}
-                    resizeMode={resizeMode}
-                    slide={slide}
-                    slideIndex={slideIndex}
-                    transition={transition}
-                    width={width}
-                    onImageLoad={() => markSlideLoaded(slide.key)}
-                    onTransitionComplete={completeTransition}
-                  />,
-                ]
-              : [],
-          )}
-        </View>
-      </CarouselSwipe>
-      <CarouselControls
-        activeIndex={activeIndex}
-        canNext={canNext}
-        canPrevious={canPrevious}
-        controlBackgroundColor={
-          resolvePaint(theme, controlBackgroundColor) ?? theme.semantics.surface.raised
-        }
-        controlColor={resolvePaint(theme, controlColor) ?? theme.semantics.content.default}
-        controlledWithoutHandler={controlledWithoutHandler}
-        controlsStyle={controlsStyle}
-        navigate={navigate}
-        nextLabel={nextLabel}
-        previousLabel={previousLabel}
-        show={showArrows && slides.length > 1}
-        testID={testID}
-      />
-      <CarouselIndicators
-        activeColor={markerColor}
+  return renderCarouselPresentation({
+    cardPile: (
+      <CarouselCardPile
         activeIndex={activeIndex}
         controlledWithoutHandler={controlledWithoutHandler}
-        idleColor={idleMarkerColor}
-        indicatorsStyle={indicatorsStyle}
+        imageStyle={imageStyle}
         navigate={navigate}
-        show={showIndicators && slides.length > 1}
+        renderImage={renderImage}
+        resizeMode={resizeMode}
         slides={slides}
         testID={testID}
       />
-      <CarouselProgress
-        height={progressHeight}
-        indicatorColor={resolvePaint(theme, progressIndicatorColor) ?? theme.colors.primary}
-        indicatorStyle={progressIndicatorStyle}
-        progress={progress}
-        show={showProgress && slides.length > 1}
+    ),
+    presentation,
+    slidePresentation: (
+      <View
+        style={[{ height: '100%', overflow: 'hidden', position: 'relative', width: '100%' }, style]}
         testID={testID}
-        trackColor={resolvePaint(theme, progressTrackColor) ?? theme.semantics.neutral.divider}
-        trackStyle={progressTrackStyle}
-      />
-    </View>
+        onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+      >
+        <CarouselSwipe
+          enabled={!controlledWithoutHandler && slides.length > 1}
+          onSwipe={(swipeDirection) => navigate(activeIndex + swipeDirection, swipeDirection)}
+        >
+          <View style={StyleSheet.absoluteFill}>
+            {slides.flatMap((slide, slideIndex) =>
+              mountedKeys.has(slide.key)
+                ? [
+                    <CarouselLayer
+                      active={activeIndex === slideIndex}
+                      animate={slides.length > 1}
+                      animateOnMount={animateOnMount || activeIndex !== initialIndex}
+                      direction={direction}
+                      enterDurationMs={enterDurationMs}
+                      exitDurationMs={exitDurationMs}
+                      imageStyle={imageStyle}
+                      initialScale={initialScale}
+                      key={slide.key}
+                      reducedMotion={shouldReduceMotion}
+                      renderImage={renderImage}
+                      resizeMode={resizeMode}
+                      slide={slide}
+                      slideIndex={slideIndex}
+                      transition={transition}
+                      width={width}
+                      onImageLoad={() => markSlideLoaded(slide.key)}
+                      onTransitionComplete={completeTransition}
+                    />,
+                  ]
+                : [],
+            )}
+          </View>
+        </CarouselSwipe>
+        <CarouselControls
+          activeIndex={activeIndex}
+          canNext={canNext}
+          canPrevious={canPrevious}
+          controlBackgroundColor={
+            resolvePaint(theme, controlBackgroundColor) ?? theme.semantics.surface.raised
+          }
+          controlColor={resolvePaint(theme, controlColor) ?? theme.semantics.content.default}
+          controlledWithoutHandler={controlledWithoutHandler}
+          controlsStyle={controlsStyle}
+          navigate={navigate}
+          nextLabel={nextLabel}
+          previousLabel={previousLabel}
+          show={showArrows && slides.length > 1}
+          testID={testID}
+        />
+        <CarouselIndicators
+          activeColor={markerColor}
+          activeIndex={activeIndex}
+          controlledWithoutHandler={controlledWithoutHandler}
+          idleColor={idleMarkerColor}
+          indicatorsStyle={indicatorsStyle}
+          navigate={navigate}
+          show={showIndicators && slides.length > 1}
+          slides={slides}
+          testID={testID}
+        />
+        <CarouselProgress
+          height={progressHeight}
+          indicatorColor={resolvePaint(theme, progressIndicatorColor) ?? theme.colors.primary}
+          indicatorStyle={progressIndicatorStyle}
+          progress={progress}
+          show={showProgress && slides.length > 1}
+          testID={testID}
+          trackColor={resolvePaint(theme, progressTrackColor) ?? theme.semantics.neutral.divider}
+          trackStyle={progressTrackStyle}
+        />
+      </View>
+    ),
+    slides,
+  });
+}
+
+interface RenderCarouselPresentationInput {
+  readonly cardPile: React.ReactNode;
+  readonly presentation: CarouselProps['presentation'];
+  readonly slidePresentation: React.ReactNode;
+  readonly slides: readonly CarouselSlide[];
+}
+
+/*** Select the requested presentation without changing Carousel selection state or slide order. */
+function renderCarouselPresentation({
+  cardPile,
+  presentation,
+  slidePresentation,
+  slides,
+}: RenderCarouselPresentationInput): React.ReactNode {
+  if (slides.length === 0) return null;
+  return presentation === 'card-pile' ? cardPile : slidePresentation;
+}
+
+interface CarouselCardPileProps {
+  readonly activeIndex: number;
+  readonly controlledWithoutHandler: boolean;
+  readonly imageStyle: CarouselProps['imageStyle'];
+  readonly renderImage: CarouselProps['renderImage'];
+  readonly resizeMode: CarouselProps['resizeMode'];
+  readonly slides: readonly CarouselSlide[];
+  readonly testID: CarouselProps['testID'];
+  readonly navigate: (index: number, direction: -1 | 1) => void;
+}
+
+/*** Present the selected card above its following cards while delegating selection to Carousel. */
+function CarouselCardPile({
+  activeIndex,
+  controlledWithoutHandler,
+  imageStyle,
+  renderImage,
+  resizeMode,
+  slides,
+  testID,
+  navigate,
+}: CarouselCardPileProps) {
+  const pileSlides = slides.slice(activeIndex, activeIndex + 3);
+
+  return (
+    <CarouselSwipe
+      enabled={!controlledWithoutHandler && slides.length > 1}
+      style={pileStyles.swipe}
+      onSwipe={(swipeDirection) => navigate(activeIndex + swipeDirection, swipeDirection)}
+    >
+      <View style={pileStyles.container} testID={testID}>
+        {pileSlides.map((slide, pileIndex) => {
+          const slideIndex = activeIndex + pileIndex;
+          const offset = pileIndex * 12;
+          return (
+            <View
+              accessibilityElementsHidden={pileIndex !== 0}
+              importantForAccessibility={pileIndex === 0 ? 'auto' : 'no-hide-descendants'}
+              key={slide.key}
+              pointerEvents={pileIndex === 0 ? 'auto' : 'none'}
+              style={[
+                pileIndex === 0 ? pileStyles.activeCard : pileStyles.followingCard,
+                {
+                  transform: [{ translateY: offset }, { scale: 1 - pileIndex * 0.02 }],
+                  zIndex: pileSlides.length - pileIndex,
+                },
+              ]}
+              testID={testID ? `${testID}-pile-card-${slide.key}` : undefined}
+            >
+              {slide.source !== undefined ? (
+                renderImage ? (
+                  renderImage(slide, slideIndex)
+                ) : (
+                  <Image
+                    accessibilityLabel={slide.alt}
+                    accessible={Boolean(slide.alt)}
+                    resizeMode={resizeMode}
+                    source={typeof slide.source === 'string' ? { uri: slide.source } : slide.source}
+                    style={imageStyle}
+                  />
+                )
+              ) : null}
+              {slide.content}
+            </View>
+          );
+        })}
+      </View>
+    </CarouselSwipe>
   );
 }
 
@@ -647,4 +751,11 @@ const styles = StyleSheet.create({
   },
   indicator: { borderRadius: 8, height: 8 },
   progress: { bottom: 0, left: 0, overflow: 'hidden', position: 'absolute', right: 0 },
+});
+
+const pileStyles = StyleSheet.create({
+  activeCard: { position: 'relative' },
+  container: { overflow: 'visible', paddingBottom: 24, position: 'relative', width: '100%' },
+  followingCard: { left: 0, position: 'absolute', right: 0, top: 0 },
+  swipe: { position: 'relative' },
 });

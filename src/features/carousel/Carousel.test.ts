@@ -99,6 +99,25 @@ test('renders the controlled initial content slide without mounting deferred con
   expect(html).not.toContain('Create what matters');
 });
 
+test('presents the controlled selection and following stable cards as a card pile', () => {
+  const html = renderCarousel({
+    index: 1,
+    presentation: 'card-pile',
+    slides: [
+      { content: React.createElement('span', undefined, 'First card'), key: 'first' },
+      { content: React.createElement('span', undefined, 'Selected card'), key: 'selected' },
+      { content: React.createElement('span', undefined, 'Following card'), key: 'following' },
+    ],
+    testID: 'cards',
+  });
+
+  expect(html).not.toContain('First card');
+  expect(html).toContain('Selected card');
+  expect(html).toContain('Following card');
+  expect(html).toContain('cards-pile-card-selected');
+  expect(html).toContain('cards-pile-card-following');
+});
+
 test('renders explicitly keyed manifest children as stable Carousel slides', () => {
   const html = renderToStaticMarkup(
     React.createElement(
