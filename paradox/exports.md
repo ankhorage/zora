@@ -5503,18 +5503,19 @@ Source: `src/types/manifest-list.ts:30:1`
 
 Kind: `value`
 Module: `src/features/map/adapters/inbound/Map.tsx`
-Source: `src/features/map/adapters/inbound/Map.tsx:16:14`
+Source: `src/features/map/adapters/inbound/Map.tsx:17:14`
 
 Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
 
-Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`)
-through the Runtime `resolveNodeProps` host boundary; it is never read from the manifest.
+Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and
+the loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`
+host boundary; neither is read from the manifest.
 
 ## MapCamera
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:10:1`
+Source: `src/types/map.ts:15:1`
 
 ### Members
 
@@ -5529,7 +5530,7 @@ Source: `src/types/map.ts:10:1`
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:29:1`
+Source: `src/types/map.ts:36:1`
 
 ### Members
 
@@ -5539,11 +5540,25 @@ Source: `src/types/map.ts:29:1`
 | longitude | property | `number` | yes |  |
 | zoom | property | `number \| undefined` | no |  |
 
+## MapCameraTarget
+
+Kind: `type`
+Module: `node_modules/@ankhorage/maps/dist/types/maps.d.ts`
+Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| center | property | `MapCoordinate` | yes |  |
+| requestId | property | `string \| number` | yes |  |
+| zoom | property | `number` | yes |  |
+
 ## MapCoordinate
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:5:1`
+Source: `src/types/map.ts:10:1`
 
 ### Members
 
@@ -5556,23 +5571,38 @@ Source: `src/types/map.ts:5:1`
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:17:1`
+Source: `src/types/map.ts:22:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| appearance | property | `MapMarkerAppearance \| undefined` | no |  |
 | description | property | `string \| undefined` | no |  |
 | id | property | `string` | yes |  |
 | latitude | property | `number` | yes |  |
 | longitude | property | `number` | yes |  |
 | title | property | `string \| undefined` | no |  |
 
+## MapMarkerAppearance
+
+Kind: `type`
+Module: `node_modules/@ankhorage/maps/dist/types/maps.d.ts`
+Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:25:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| anchor | property | `MapMarkerAnchor \| undefined` | no |  |
+| imageUri | property | `string` | yes |  |
+| selectedImageUri | property | `string` | yes |  |
+
 ## MapMarkerPressEvent
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:25:1`
+Source: `src/types/map.ts:32:1`
 
 ### Members
 
@@ -5584,7 +5614,7 @@ Source: `src/types/map.ts:25:1`
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:35:1`
+Source: `src/types/map.ts:42:1`
 
 ### Members
 
@@ -5592,14 +5622,17 @@ Source: `src/types/map.ts:35:1`
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | property | `string \| undefined` | no |  |
 | camera | property | `MapCamera \| undefined` | no |  |
+| cameraTarget | property | `MapCameraTarget \| undefined` | no |  |
 | height | property | `number \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | markers | property | `readonly MapMarker[] \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| native | property | `MapNativeConfiguration \| undefined` | no |  |
 | onCameraChange | property | `((event: MapCameraChangeEvent) => void) \| undefined` | no |  |
 | onMarkerPress | property | `((event: MapMarkerPressEvent) => void) \| undefined` | no |  |
 | selectedMarkerId | property | `string \| undefined` | no |  |
+| showSelectedSummary | property | `boolean \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | web | property | `MapWebConfiguration \| undefined` | no |  |

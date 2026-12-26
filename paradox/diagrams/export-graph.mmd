@@ -1883,16 +1883,23 @@ graph LR
   export_MapCamera -.-> export_MapCoordinate
   export_MapCameraChangeEvent["MapCameraChangeEvent"]
   module_src_types_map_ts --> export_MapCameraChangeEvent
+  export_MapCameraTarget["MapCameraTarget"]
+  module_node_modules__ankhorage_maps_dist_types_maps_d_ts --> export_MapCameraTarget
+  export_MapCameraTarget -.-> export_MapCoordinate
   export_MapCoordinate["MapCoordinate"]
   module_src_types_map_ts --> export_MapCoordinate
   export_MapMarker["MapMarker"]
   module_src_types_map_ts --> export_MapMarker
+  export_MapMarker -.-> export_MapMarkerAppearance
+  export_MapMarkerAppearance["MapMarkerAppearance"]
+  module_node_modules__ankhorage_maps_dist_types_maps_d_ts --> export_MapMarkerAppearance
   export_MapMarkerPressEvent["MapMarkerPressEvent"]
   module_src_types_map_ts --> export_MapMarkerPressEvent
   export_MapProps["MapProps"]
   module_src_types_map_ts --> export_MapProps
   export_MapProps -.-> export_MapCamera
   export_MapProps -.-> export_MapCameraChangeEvent
+  export_MapProps -.-> export_MapCameraTarget
   export_MapProps -.-> export_MapMarker
   export_MapProps -.-> export_MapMarkerPressEvent
   export_MapProps -.-> export_ZoraThemeMode

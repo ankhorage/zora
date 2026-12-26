@@ -3201,12 +3201,13 @@ Export paths: `src/index.ts`
 
 ## Map
 
-Source: `src/features/map/adapters/inbound/Map.tsx:16:14`
+Source: `src/features/map/adapters/inbound/Map.tsx:17:14`
 
 Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
 
-Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`)
-through the Runtime `resolveNodeProps` host boundary; it is never read from the manifest.
+Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and
+the loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`
+host boundary; neither is read from the manifest.
 
 Export paths: `src/index.ts`
 
@@ -3214,14 +3215,17 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | accessibilityLabel | `string \| undefined` | no | — |  |
 | camera | `MapCamera \| undefined` | no | — |  |
+| cameraTarget | `MapCameraTarget \| undefined` | no | — |  |
 | height | `number \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
 | markers | `readonly MapMarker[] \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| native | `MapNativeConfiguration \| undefined` | no | — |  |
 | onCameraChange | `((event: MapCameraChangeEvent) => void) \| undefined` | no | — |  |
 | onMarkerPress | `((event: MapMarkerPressEvent) => void) \| undefined` | no | — |  |
 | selectedMarkerId | `string \| undefined` | no | — |  |
+| showSelectedSummary | `boolean \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 | web | `MapWebConfiguration \| undefined` | no | — |  |

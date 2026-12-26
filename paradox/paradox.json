@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.3.1",
+      "value": "v36.4.0",
       "color": "cb3837"
     },
     {
@@ -5796,8 +5796,10 @@
         "Map",
         "MapCamera",
         "MapCameraChangeEvent",
+        "MapCameraTarget",
         "MapCoordinate",
         "MapMarker",
+        "MapMarkerAppearance",
         "MapMarkerPressEvent",
         "MapProps"
       ]
@@ -10182,8 +10184,10 @@
         "Map",
         "MapCamera",
         "MapCameraChangeEvent",
+        "MapCameraTarget",
         "MapCoordinate",
         "MapMarker",
+        "MapMarkerAppearance",
         "MapMarkerPressEvent",
         "MapProps",
         "MasterDetail",
@@ -34347,7 +34351,7 @@
     {
       "name": "Map",
       "title": null,
-      "description": "Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.\n\nManifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`)\nthrough the Runtime `resolveNodeProps` host boundary; it is never read from the manifest.",
+      "description": "Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.\n\nManifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and\nthe loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`\nhost boundary; neither is read from the manifest.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -34355,7 +34359,7 @@
       "modulePath": "src/features/map/adapters/inbound/Map.tsx",
       "sourceLocation": {
         "filePath": "src/features/map/adapters/inbound/Map.tsx",
-        "line": 16,
+        "line": 17,
         "column": 14
       },
       "exportPaths": [
@@ -34377,7 +34381,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 10,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -34430,7 +34434,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 29,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -34464,6 +34468,52 @@
       "structuredRows": []
     },
     {
+      "name": "MapCameraTarget",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
+      "sourceLocation": {
+        "filePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
+        "line": 41,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MapCoordinate"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "center",
+          "kind": "property",
+          "type": "MapCoordinate",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "requestId",
+          "kind": "property",
+          "type": "string | number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "zoom",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "MapCoordinate",
       "title": null,
       "description": null,
@@ -34474,7 +34524,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 5,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -34511,15 +34561,24 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 17,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "MapMarkerAppearance"
+      ],
       "signatures": [],
       "members": [
+        {
+          "name": "appearance",
+          "kind": "property",
+          "type": "MapMarkerAppearance | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "description",
           "kind": "property",
@@ -34559,6 +34618,50 @@
       "structuredRows": []
     },
     {
+      "name": "MapMarkerAppearance",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
+      "sourceLocation": {
+        "filePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
+        "line": 25,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "anchor",
+          "kind": "property",
+          "type": "MapMarkerAnchor | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "imageUri",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "selectedImageUri",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "MapMarkerPressEvent",
       "title": null,
       "description": null,
@@ -34569,7 +34672,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 25,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -34599,7 +34702,7 @@
       "modulePath": "src/types/map.ts",
       "sourceLocation": {
         "filePath": "src/types/map.ts",
-        "line": 35,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -34608,6 +34711,7 @@
       "relatedSymbols": [
         "MapCamera",
         "MapCameraChangeEvent",
+        "MapCameraTarget",
         "MapMarker",
         "MapMarkerPressEvent",
         "ZoraThemeMode"
@@ -34625,6 +34729,13 @@
           "name": "camera",
           "kind": "property",
           "type": "MapCamera | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "cameraTarget",
+          "kind": "property",
+          "type": "MapCameraTarget | undefined",
           "required": false,
           "description": null
         },
@@ -34664,6 +34775,13 @@
           "description": null
         },
         {
+          "name": "native",
+          "kind": "property",
+          "type": "MapNativeConfiguration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onCameraChange",
           "kind": "property",
           "type": "((event: MapCameraChangeEvent) => void) | undefined",
@@ -34681,6 +34799,13 @@
           "name": "selectedMarkerId",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showSelectedSummary",
+          "kind": "property",
+          "type": "boolean | undefined",
           "required": false,
           "description": null
         },
@@ -72939,14 +73064,14 @@
     },
     {
       "name": "Map",
-      "description": "Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.\n\nManifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`)\nthrough the Runtime `resolveNodeProps` host boundary; it is never read from the manifest.",
+      "description": "Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.\n\nManifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and\nthe loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`\nhost boundary; neither is read from the manifest.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/map/adapters/inbound/Map.tsx",
       "sourceLocation": {
         "filePath": "src/features/map/adapters/inbound/Map.tsx",
-        "line": 16,
+        "line": 17,
         "column": 14
       },
       "exportPaths": [
@@ -72962,6 +73087,12 @@
         {
           "name": "camera",
           "type": "MapCamera | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "cameraTarget",
+          "type": "MapCameraTarget | undefined",
           "required": false,
           "description": null
         },
@@ -72996,6 +73127,12 @@
           "description": null
         },
         {
+          "name": "native",
+          "type": "MapNativeConfiguration | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onCameraChange",
           "type": "((event: MapCameraChangeEvent) => void) | undefined",
           "required": false,
@@ -73010,6 +73147,12 @@
         {
           "name": "selectedMarkerId",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showSelectedSummary",
+          "type": "boolean | undefined",
           "required": false,
           "description": null
         },
@@ -94735,7 +94878,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/map/adapters/inbound/Map.tsx",
-        "line": 21,
+        "line": 22,
         "column": 1
       }
     },
@@ -128079,6 +128222,21 @@
         "sourcePath": "src/types/map.ts"
       },
       {
+        "fromSymbol": "MapCameraTarget",
+        "toType": "MapCoordinate",
+        "sourcePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts"
+      },
+      {
+        "fromSymbol": "MapMarker",
+        "toType": "MapMarkerAppearance",
+        "sourcePath": "src/types/map.ts"
+      },
+      {
+        "fromSymbol": "MapMarkerAppearance",
+        "toType": "MapMarkerAnchor",
+        "sourcePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts"
+      },
+      {
         "fromSymbol": "MapProps",
         "toType": "InteractionPolicy",
         "sourcePath": "src/types/map.ts"
@@ -128095,12 +128253,22 @@
       },
       {
         "fromSymbol": "MapProps",
+        "toType": "MapCameraTarget",
+        "sourcePath": "src/types/map.ts"
+      },
+      {
+        "fromSymbol": "MapProps",
         "toType": "MapMarker",
         "sourcePath": "src/types/map.ts"
       },
       {
         "fromSymbol": "MapProps",
         "toType": "MapMarkerPressEvent",
+        "sourcePath": "src/types/map.ts"
+      },
+      {
+        "fromSymbol": "MapProps",
+        "toType": "MapNativeConfiguration",
         "sourcePath": "src/types/map.ts"
       },
       {
