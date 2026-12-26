@@ -3130,6 +3130,7 @@ Export paths: `src/index.ts`
 | color | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
 | download | `boolean \| undefined` | no | — |  |
+| downloadFilename | `string \| undefined` | no | — |  |
 | href | `string` | yes | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |

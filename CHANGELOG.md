@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.10.1
+
+### Patch Changes
+
+- 5d6dcf0: Add authorable and bindable download filenames to Link.
+
 ## 36.10.0
 
 ### Minor Changes

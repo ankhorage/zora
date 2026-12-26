@@ -5332,6 +5332,7 @@ Source: `src/types/link.ts:10:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | download | property | `boolean` | yes |  |
+| downloadFilename | property | `string \| undefined` | no |  |
 | href | property | `string` | yes |  |
 | target | property | `LinkTarget \| undefined` | no |  |
 
@@ -5339,7 +5340,7 @@ Source: `src/types/link.ts:10:1`
 
 Kind: `type`
 Module: `src/types/link.ts`
-Source: `src/types/link.ts:16:1`
+Source: `src/types/link.ts:17:1`
 
 ### Members
 
@@ -5350,6 +5351,7 @@ Source: `src/types/link.ts:16:1`
 | color | property | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no |  |
 | disabled | property | `boolean \| undefined` | no |  |
 | download | property | `boolean \| undefined` | no |  |
+| downloadFilename | property | `string \| undefined` | no |  |
 | href | property | `string` | yes |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |

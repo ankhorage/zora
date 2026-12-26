@@ -21260,6 +21260,13 @@
         "description": null
       },
       {
+        "name": "downloadFilename",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "href",
         "kind": "property",
         "type": "string",
@@ -21287,7 +21294,7 @@
     "modulePath": "src/types/link.ts",
     "sourceLocation": {
       "filePath": "src/types/link.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -21334,6 +21341,13 @@
         "name": "download",
         "kind": "property",
         "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "downloadFilename",
+        "kind": "property",
+        "type": "string | undefined",
         "required": false,
         "description": null
       },
