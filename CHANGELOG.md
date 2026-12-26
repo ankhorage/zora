@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.7.1
+
+### Patch Changes
+
+- 1aefa66: Update dependencies: `@ankhorage/maps`.
+
 ## 36.7.0
 
 ### Minor Changes

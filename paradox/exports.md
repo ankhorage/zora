@@ -5557,7 +5557,7 @@ Source: `src/types/map.ts:48:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/maps/dist/types/maps.d.ts`
-Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:41:1`
+Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:65:1`
 
 ### Members
 

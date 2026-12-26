@@ -22193,7 +22193,7 @@
     "modulePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
     "sourceLocation": {
       "filePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
-      "line": 41,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
