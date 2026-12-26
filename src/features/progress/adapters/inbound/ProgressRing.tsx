@@ -8,8 +8,10 @@ import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
+import { readProgressRingGradient } from '../../utils/readProgressRingGradient';
 import { resolveProgressFraction } from '../../utils/resolveProgressFraction';
 import { resolveProgressRingGeometry } from '../../utils/resolveProgressRingGeometry';
+import { resolveProgressRingSegmentPaints } from '../../utils/resolveProgressRingSegmentPaints';
 
 function ProgressRingInner({
   themeId: _themeId,
@@ -20,6 +22,7 @@ function ProgressRingInner({
   centerLabel,
   centerValue,
   color = 'primary',
+  gradient,
   max = 100,
   size = 120,
   testID,
@@ -35,7 +38,14 @@ function ProgressRingInner({
   const accessibilityMaximum = Number.isFinite(max) && max > 0 ? max : 1;
   const accessibilityValue = fraction * accessibilityMaximum;
   const valueText = accessibilityValueText ?? `${Math.round(fraction * 100)}%`;
-  const segments = Array.from({ length: geometry.filledSegmentCount });
+  const fill = readProgressRingGradient(gradient);
+  const segmentPaints = fill
+    ? resolveProgressRingSegmentPaints({
+        locations: fill.locations,
+        paints: fill.colors.map((stop) => resolveSurfaceColor(theme, stop).base),
+        segmentCount: geometry.filledSegmentCount,
+      })
+    : Array.from({ length: geometry.filledSegmentCount }, () => progressRole.base);
 
   return (
     <ReactNativeView
@@ -67,7 +77,7 @@ function ProgressRingInner({
           ]}
         />
 
-        {segments.map((_, index) => (
+        {segmentPaints.map((paint, index) => (
           <View
             key={index}
             style={[
@@ -77,7 +87,7 @@ function ProgressRingInner({
           >
             <View
               style={{
-                backgroundColor: progressRole.base,
+                backgroundColor: paint,
                 borderRadius: geometry.strokeWidth / 2,
                 height: geometry.strokeWidth,
                 left: (geometry.diameter - geometry.segmentWidth) / 2,
@@ -148,6 +158,7 @@ const styles = StyleSheet.create({
 });
 
 /***
- * Circular determinate progress with optional serializable center value and label content.
+ * Circular determinate progress with a solid or theme-aware gradient fill and optional serializable
+ * center value and label content.
  */
 export const ProgressRing = withZoraThemeScope(ProgressRingInner);

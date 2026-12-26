@@ -141,6 +141,23 @@ export const progressRingMeta = {
       default: 'primary',
       authoring: instanceAuthoring,
     },
+    gradient: {
+      type: 'object',
+      category: 'Style',
+      label: 'Progress gradient',
+      fields: [
+        {
+          key: 'colors',
+          required: true,
+          schema: { type: 'array', label: 'Colors', elementSchema: ROLE_COLOR_VALUE },
+        },
+        {
+          key: 'locations',
+          schema: { type: 'array', label: 'Locations', elementSchema: { type: 'number' } },
+        },
+      ],
+      authoring: instanceAuthoring,
+    },
     trackColor: {
       ...ROLE_COLOR_VALUE,
       category: 'Style',
