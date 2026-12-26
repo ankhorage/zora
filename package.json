@@ -2176,6 +2176,10 @@
               "download": {
                 "type": "boolean",
                 "title": "Download"
+              },
+              "downloadFilename": {
+                "type": "string",
+                "title": "Download filename"
               }
             }
           }

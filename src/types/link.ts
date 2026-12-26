@@ -10,6 +10,7 @@ export type LinkTarget = '_blank' | '_parent' | '_self';
 export interface LinkPressEvent {
   download: boolean;
   href: string;
+  downloadFilename?: string;
   target?: LinkTarget;
 }
 
@@ -20,6 +21,7 @@ export interface LinkProps extends ZoraBaseProps {
   color?: TextColor;
   disabled?: boolean;
   download?: boolean;
+  downloadFilename?: string;
   /** Non-interactive visual content before the label, inside the same link. */
   leading?: React.ReactNode;
   target?: LinkTarget;

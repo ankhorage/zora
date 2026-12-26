@@ -23,25 +23,41 @@ async function loadLink() {
   return { Link: linkModule.Link, ZoraProvider: themeModule.ZoraProvider };
 }
 
-test('renders a semantic web anchor that retains navigation, download, and secure new-tab semantics', async () => {
+test('renders named and unnamed semantic downloads without changing navigation semantics', async () => {
   const { Link, ZoraProvider } = await loadLink();
   const browser = new Window();
 
   try {
     browser.document.body.innerHTML = renderToStaticMarkup(
       <ZoraProvider mode="light">
-        <Link download href="/documents/guide.pdf" target="_blank">
-          Download guide
-        </Link>
+        <>
+          <Link
+            download
+            downloadFilename="be-individual-guide.pdf"
+            href="/documents/guide.pdf"
+            target="_blank"
+          >
+            Download guide
+          </Link>
+          <Link download href="/documents/untitled.pdf">
+            Download untitled document
+          </Link>
+          <Link href="/journal">Read journal</Link>
+        </>
       </ZoraProvider>,
     );
-    const link = browser.document.querySelector('a');
+    const [namedDownload, unnamedDownload, navigation] = browser.document.querySelectorAll('a');
 
-    expect(link?.getAttribute('href')).toBe('/documents/guide.pdf');
-    expect(link?.hasAttribute('download')).toBe(true);
-    expect(link?.getAttribute('target')).toBe('_blank');
-    expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
-    expect(link?.textContent).toBe('Download guide');
+    expect(namedDownload?.getAttribute('href')).toBe('/documents/guide.pdf');
+    expect(namedDownload?.getAttribute('download')).toBe('be-individual-guide.pdf');
+    expect(namedDownload?.getAttribute('target')).toBe('_blank');
+    expect(namedDownload?.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(namedDownload?.textContent).toBe('Download guide');
+    expect(unnamedDownload?.hasAttribute('download')).toBe(true);
+    expect(unnamedDownload?.getAttribute('download')).toBe('');
+    expect(unnamedDownload?.getAttribute('href')).toBe('/documents/untitled.pdf');
+    expect(navigation?.hasAttribute('download')).toBe(false);
+    expect(navigation?.getAttribute('href')).toBe('/journal');
   } finally {
     browser.close();
   }
