@@ -18666,7 +18666,7 @@
   {
     "name": "Heading",
     "title": null,
-    "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.",
+    "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` children format parts of one heading; they inherit its typography and\noverride only what they set. Line breaks in the content are kept.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -18674,7 +18674,7 @@
     "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
     "sourceLocation": {
       "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-      "line": 23,
+      "line": 28,
       "column": 14
     },
     "exportPaths": [
@@ -21269,6 +21269,13 @@
         "description": null
       },
       {
+        "name": "leading",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "mode",
         "kind": "property",
         "type": "ZoraThemeMode | undefined",
@@ -21300,6 +21307,13 @@
         "name": "themeId",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "trailing",
+        "kind": "property",
+        "type": "React.ReactNode",
         "required": false,
         "description": null
       },
@@ -38540,7 +38554,7 @@
   {
     "name": "Text",
     "title": null,
-    "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.",
+    "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.\nInside a `Heading` it is an inline segment which inherits the heading typography\nand overrides only the typography props set on it.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -38548,7 +38562,7 @@
     "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
     "sourceLocation": {
       "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-      "line": 22,
+      "line": 27,
       "column": 14
     },
     "exportPaths": [

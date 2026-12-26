@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.5.0",
+      "value": "v36.6.0",
       "color": "cb3837"
     },
     {
@@ -5472,7 +5472,7 @@
       "path": "src/features/link/adapters/inbound/Link.native.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "src/features/link/adapters/inbound/LinkContent.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/link.ts"
       ],
@@ -5492,12 +5492,24 @@
       "path": "src/features/link/adapters/inbound/Link.web.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "src/features/link/adapters/inbound/LinkContent.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/link.ts"
       ],
       "exports": [
         "Link"
+      ]
+    },
+    {
+      "path": "src/features/link/adapters/inbound/LinkContent.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/adapters/inbound/View.tsx",
+        "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "src/types/link.ts"
+      ],
+      "exports": [
+        "LinkContent"
       ]
     },
     {
@@ -9327,6 +9339,7 @@
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
         "src/features/typography/utils/headingThemeRecipeMeta.ts",
         "src/features/typography/utils/resolveHeadingRecipe.ts",
         "src/features/typography/utils/resolveHeadingSizeFromLevel.ts",
@@ -9338,6 +9351,14 @@
       ]
     },
     {
+      "path": "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "HeadingSegmentContext"
+      ]
+    },
+    {
       "path": "src/features/typography/adapters/inbound/Text.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -9345,6 +9366,8 @@
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
+        "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
         "src/features/typography/utils/resolveTextStyle.ts",
         "src/features/typography/utils/resolveTextThemeRecipe.ts",
         "src/features/typography/utils/textThemeRecipeMeta.ts",
@@ -9433,6 +9456,18 @@
       ],
       "exports": [
         "resolveHeadingRecipe"
+      ]
+    },
+    {
+      "path": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "src/features/typography/utils/resolveTypographyStyleTokens.ts",
+        "src/types/text.ts"
+      ],
+      "exports": [
+        "resolveHeadingSegmentStyle"
       ]
     },
     {
@@ -30998,7 +31033,7 @@
     {
       "name": "Heading",
       "title": null,
-      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.",
+      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` children format parts of one heading; they inherit its typography and\noverride only what they set. Line breaks in the content are kept.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -31006,7 +31041,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 23,
+        "line": 28,
         "column": 14
       },
       "exportPaths": [
@@ -33601,6 +33636,13 @@
           "description": null
         },
         {
+          "name": "leading",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "mode",
           "kind": "property",
           "type": "ZoraThemeMode | undefined",
@@ -33632,6 +33674,13 @@
           "name": "themeId",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailing",
+          "kind": "property",
+          "type": "React.ReactNode",
           "required": false,
           "description": null
         },
@@ -50872,7 +50921,7 @@
     {
       "name": "Text",
       "title": null,
-      "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.",
+      "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.\nInside a `Heading` it is an inline segment which inherits the heading typography\nand overrides only the typography props set on it.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -50880,7 +50929,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 22,
+        "line": 27,
         "column": 14
       },
       "exportPaths": [
@@ -71238,14 +71287,14 @@
     },
     {
       "name": "Heading",
-      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.",
+      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` children format parts of one heading; they inherit its typography and\noverride only what they set. Line breaks in the content are kept.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 23,
+        "line": 28,
         "column": 14
       },
       "exportPaths": [
@@ -72825,6 +72874,12 @@
           "description": null
         },
         {
+          "name": "leading",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "mode",
           "type": "ZoraThemeMode | undefined",
           "required": false,
@@ -72851,6 +72906,12 @@
         {
           "name": "themeId",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailing",
+          "type": "React.ReactNode",
           "required": false,
           "description": null
         },
@@ -82857,14 +82918,14 @@
     },
     {
       "name": "Text",
-      "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.",
+      "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.\nInside a `Heading` it is an inline segment which inherits the heading typography\nand overrides only the typography props set on it.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 22,
+        "line": 27,
         "column": 14
       },
       "exportPaths": [
@@ -94725,6 +94786,17 @@
       }
     },
     {
+      "name": "LinkContent",
+      "description": "Lays out the link label together with its optional leading and trailing visuals.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/link/adapters/inbound/LinkContent.tsx",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
       "name": "LinkLabel",
       "description": "Renders the underlined link label shared by the native and web link adapters.",
       "see": [],
@@ -99142,7 +99214,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 38,
+        "line": 43,
         "column": 1
       }
     },
@@ -99153,7 +99225,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 49,
+        "line": 54,
         "column": 1
       }
     },
@@ -99164,7 +99236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 37,
+        "line": 42,
         "column": 1
       }
     },
@@ -99175,7 +99247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 52,
+        "line": 57,
         "column": 1
       }
     },
@@ -99209,6 +99281,28 @@
       "sourceLocation": {
         "filePath": "src/features/typography/utils/resolveHeadingRecipe.ts",
         "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveHeadingSegmentStyle",
+      "description": "Resolves only the typography a Text segment states explicitly, so that everything else is\ninherited from the enclosing heading. Alignment belongs to the heading and is not resolved.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveWeightName",
+      "description": "Maps a resolved theme font weight back to its semantic weight name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "line": 72,
         "column": 1
       }
     },
@@ -108222,6 +108316,21 @@
         "sourcePath": "src/features/typography/utils/resolveHeadingRecipe.ts"
       },
       {
+        "fromPath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "toPath": "src/types/text.ts",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromPath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "toPath": "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromPath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "toPath": "src/features/typography/utils/resolveTypographyStyleTokens.ts",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
         "fromPath": "src/features/typography/utils/resolveHeadingSizeFromLevel.ts",
         "toPath": "src/types/heading.ts",
         "sourcePath": "src/features/typography/utils/resolveHeadingSizeFromLevel.ts"
@@ -111138,7 +111247,7 @@
       },
       {
         "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
-        "toPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "toPath": "src/features/link/adapters/inbound/LinkContent.tsx",
         "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
       },
       {
@@ -111158,8 +111267,23 @@
       },
       {
         "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
-        "toPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "toPath": "src/features/link/adapters/inbound/LinkContent.tsx",
         "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkContent.tsx",
+        "toPath": "src/types/link.ts",
+        "sourcePath": "src/features/link/adapters/inbound/LinkContent.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkContent.tsx",
+        "toPath": "src/features/layout/adapters/inbound/View.tsx",
+        "sourcePath": "src/features/link/adapters/inbound/LinkContent.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkContent.tsx",
+        "toPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "sourcePath": "src/features/link/adapters/inbound/LinkContent.tsx"
       },
       {
         "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
@@ -112992,6 +113116,11 @@
         "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
       },
       {
+        "fromPath": "src/features/typography/adapters/inbound/Heading.tsx",
+        "toPath": "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
+        "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
+      },
+      {
         "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
         "toPath": "src/types/text.ts",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
@@ -113018,6 +113147,11 @@
       },
       {
         "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
+        "toPath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
+      },
+      {
+        "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
         "toPath": "src/features/typography/utils/resolveTextStyle.ts",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
       },
@@ -113029,6 +113163,11 @@
       {
         "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
         "toPath": "src/features/typography/utils/textThemeRecipeMeta.ts",
+        "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
+      },
+      {
+        "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
+        "toPath": "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
       },
       {
@@ -119251,6 +119390,30 @@
         "toSymbol": "resolveHeadingLevelFromSize",
         "callExpression": "resolveHeadingLevelFromSize",
         "sourcePath": "src/features/typography/utils/resolveHeadingRecipe.ts"
+      },
+      {
+        "fromSymbol": "resolveHeadingSegmentStyle",
+        "toSymbol": "resolveResponsive",
+        "callExpression": "resolveResponsive",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromSymbol": "resolveHeadingSegmentStyle",
+        "toSymbol": "resolveTextVariantRecipe",
+        "callExpression": "resolveTextVariantRecipe",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromSymbol": "resolveHeadingSegmentStyle",
+        "toSymbol": "resolveTypographyStyleTokens",
+        "callExpression": "resolveTypographyStyleTokens",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromSymbol": "resolveHeadingSegmentStyle",
+        "toSymbol": "resolveWeightName",
+        "callExpression": "resolveWeightName",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
       },
       {
         "fromSymbol": "resolveHeadingThemeRecipe",
@@ -125508,6 +125671,12 @@
         "fromSymbol": "TextInner",
         "toSymbol": "resolveTextStyle",
         "callExpression": "resolveTextStyle",
+        "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
+      },
+      {
+        "fromSymbol": "TextInner",
+        "toSymbol": "resolveHeadingSegmentStyle",
+        "callExpression": "resolveHeadingSegmentStyle",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
       },
       {

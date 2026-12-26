@@ -4777,12 +4777,14 @@ Source: `src/features/form/utils/validation.ts:11:1`
 
 Kind: `value`
 Module: `src/features/typography/adapters/inbound/Heading.tsx`
-Source: `src/features/typography/adapters/inbound/Heading.tsx:23:14`
+Source: `src/features/typography/adapters/inbound/Heading.tsx:28:14`
 
 Structured title primitive for accessible page, section, and card headings.
 
 `Heading` gives consumers a ZORA-owned title API with semantic levels,
 responsive sizes, and theme-aware emphasis while preserving header semantics.
+`Text` children format parts of one heading; they inherit its typography and
+override only what they set. Line breaks in the content are kept.
 
 ## HeadingAlign
 
@@ -5330,11 +5332,13 @@ Source: `src/types/link.ts:16:1`
 | href | property | `string` | yes |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
+| leading | property | `React.ReactNode` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onPress | property | `((event: LinkPressEvent) => void) \| undefined` | no |  |
 | target | property | `LinkTarget \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
+| trailing | property | `React.ReactNode` | no |  |
 | variant | property | `Responsive<TextVariant> \| undefined` | no |  |
 | weight | property | `Responsive<TextWeight> \| undefined` | no |  |
 
@@ -9408,12 +9412,14 @@ Source: `src/types/temporal.ts:75:1`
 
 Kind: `value`
 Module: `src/features/typography/adapters/inbound/Text.tsx`
-Source: `src/features/typography/adapters/inbound/Text.tsx:22:14`
+Source: `src/features/typography/adapters/inbound/Text.tsx:27:14`
 
 Structured copy primitive for theme-aware app text.
 
 `Text` owns normal body, caption, label, code, and supporting-copy variants so
 consumers do not need to import lower-level Surface typography directly.
+Inside a `Heading` it is an inline segment which inherits the heading typography
+and overrides only the typography props set on it.
 
 ## TextAlign
 

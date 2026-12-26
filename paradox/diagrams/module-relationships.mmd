@@ -429,6 +429,7 @@ graph LR
   module_src_features_link_adapters_inbound_Link_native_tsx["src/features/link/adapters/inbound/Link.native.tsx"]
   module_src_features_link_adapters_inbound_Link_tsx["src/features/link/adapters/inbound/Link.tsx"]
   module_src_features_link_adapters_inbound_Link_web_tsx["src/features/link/adapters/inbound/Link.web.tsx"]
+  module_src_features_link_adapters_inbound_LinkContent_tsx["src/features/link/adapters/inbound/LinkContent.tsx"]
   module_src_features_link_adapters_inbound_LinkLabel_tsx["src/features/link/adapters/inbound/LinkLabel.tsx"]
   module_src_features_link_linkMeta_ts["src/features/link/linkMeta.ts"]
   module_src_features_link_public_ts["src/features/link/public.ts"]
@@ -720,6 +721,7 @@ graph LR
   module_src_features_tree_view_meta_ts["src/features/tree-view/meta.ts"]
   module_src_features_tree_view_public_ts["src/features/tree-view/public.ts"]
   module_src_features_typography_adapters_inbound_Heading_tsx["src/features/typography/adapters/inbound/Heading.tsx"]
+  module_src_features_typography_adapters_inbound_HeadingSegmentContext_ts["src/features/typography/adapters/inbound/HeadingSegmentContext.ts"]
   module_src_features_typography_adapters_inbound_Text_tsx["src/features/typography/adapters/inbound/Text.tsx"]
   module_src_features_typography_constants_styleProps_ts["src/features/typography/constants/styleProps.ts"]
   module_src_features_typography_headingMeta_ts["src/features/typography/headingMeta.ts"]
@@ -727,6 +729,7 @@ graph LR
   module_src_features_typography_textMeta_ts["src/features/typography/textMeta.ts"]
   module_src_features_typography_utils_headingThemeRecipeMeta_ts["src/features/typography/utils/headingThemeRecipeMeta.ts"]
   module_src_features_typography_utils_resolveHeadingRecipe_ts["src/features/typography/utils/resolveHeadingRecipe.ts"]
+  module_src_features_typography_utils_resolveHeadingSegmentStyle_ts["src/features/typography/utils/resolveHeadingSegmentStyle.ts"]
   module_src_features_typography_utils_resolveHeadingSizeFromLevel_ts["src/features/typography/utils/resolveHeadingSizeFromLevel.ts"]
   module_src_features_typography_utils_resolveHeadingThemeRecipe_ts["src/features/typography/utils/resolveHeadingThemeRecipe.ts"]
   module_src_features_typography_utils_resolveTextStyle_ts["src/features/typography/utils/resolveTextStyle.ts"]
@@ -1889,12 +1892,15 @@ graph LR
   module_src_features_level_meter_adapters_inbound_LevelMeter_tsx --> module_src_types_level_meter_ts
   module_src_features_level_meter_levelMeterMeta_ts --> module_src_constants_authoring_ts
   module_src_features_level_meter_levelMeterMeta_ts --> module_src_types_authoring_ts
-  module_src_features_link_adapters_inbound_Link_native_tsx --> module_src_features_link_adapters_inbound_LinkLabel_tsx
+  module_src_features_link_adapters_inbound_Link_native_tsx --> module_src_features_link_adapters_inbound_LinkContent_tsx
   module_src_features_link_adapters_inbound_Link_native_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_link_adapters_inbound_Link_native_tsx --> module_src_types_link_ts
-  module_src_features_link_adapters_inbound_Link_web_tsx --> module_src_features_link_adapters_inbound_LinkLabel_tsx
+  module_src_features_link_adapters_inbound_Link_web_tsx --> module_src_features_link_adapters_inbound_LinkContent_tsx
   module_src_features_link_adapters_inbound_Link_web_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_link_adapters_inbound_Link_web_tsx --> module_src_types_link_ts
+  module_src_features_link_adapters_inbound_LinkContent_tsx --> module_src_features_layout_adapters_inbound_View_tsx
+  module_src_features_link_adapters_inbound_LinkContent_tsx --> module_src_features_link_adapters_inbound_LinkLabel_tsx
+  module_src_features_link_adapters_inbound_LinkContent_tsx --> module_src_types_link_ts
   module_src_features_link_adapters_inbound_LinkLabel_tsx --> module_src_features_link_utils_linkThemeRecipeMeta_ts
   module_src_features_link_adapters_inbound_LinkLabel_tsx --> module_src_features_theme_composition_useZoraThemeRecipe_ts
   module_src_features_link_adapters_inbound_LinkLabel_tsx --> module_src_features_typography_public_ts
@@ -2850,6 +2856,7 @@ graph LR
   module_src_features_typography_adapters_inbound_Heading_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_typography_adapters_inbound_Heading_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_typography_adapters_inbound_Heading_tsx --> module_src_features_theme_composition_useZoraThemeRecipe_ts
+  module_src_features_typography_adapters_inbound_Heading_tsx --> module_src_features_typography_adapters_inbound_HeadingSegmentContext_ts
   module_src_features_typography_adapters_inbound_Heading_tsx --> module_src_features_typography_utils_headingThemeRecipeMeta_ts
   module_src_features_typography_adapters_inbound_Heading_tsx --> module_src_features_typography_utils_resolveHeadingRecipe_ts
   module_src_features_typography_adapters_inbound_Heading_tsx --> module_src_features_typography_utils_resolveHeadingSizeFromLevel_ts
@@ -2859,6 +2866,8 @@ graph LR
   module_src_features_typography_adapters_inbound_Text_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_typography_adapters_inbound_Text_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_typography_adapters_inbound_Text_tsx --> module_src_features_theme_composition_useZoraThemeRecipe_ts
+  module_src_features_typography_adapters_inbound_Text_tsx --> module_src_features_typography_adapters_inbound_HeadingSegmentContext_ts
+  module_src_features_typography_adapters_inbound_Text_tsx --> module_src_features_typography_utils_resolveHeadingSegmentStyle_ts
   module_src_features_typography_adapters_inbound_Text_tsx --> module_src_features_typography_utils_resolveTextStyle_ts
   module_src_features_typography_adapters_inbound_Text_tsx --> module_src_features_typography_utils_resolveTextThemeRecipe_ts
   module_src_features_typography_adapters_inbound_Text_tsx --> module_src_features_typography_utils_textThemeRecipeMeta_ts
@@ -2877,6 +2886,9 @@ graph LR
   module_src_features_typography_utils_resolveHeadingRecipe_ts --> module_src_features_typography_utils_resolveHeadingSizeFromLevel_ts
   module_src_features_typography_utils_resolveHeadingRecipe_ts --> module_src_features_typography_utils_resolveTypographyStyleTokens_ts
   module_src_features_typography_utils_resolveHeadingRecipe_ts --> module_src_types_heading_ts
+  module_src_features_typography_utils_resolveHeadingSegmentStyle_ts --> module_src_features_typography_utils_resolveTextVariantRecipe_ts
+  module_src_features_typography_utils_resolveHeadingSegmentStyle_ts --> module_src_features_typography_utils_resolveTypographyStyleTokens_ts
+  module_src_features_typography_utils_resolveHeadingSegmentStyle_ts --> module_src_types_text_ts
   module_src_features_typography_utils_resolveHeadingSizeFromLevel_ts --> module_src_types_heading_ts
   module_src_features_typography_utils_resolveHeadingThemeRecipe_ts --> module_src_features_typography_utils_resolveTypographyThemeRecipeFields_ts
   module_src_features_typography_utils_resolveHeadingThemeRecipe_ts --> module_src_types_heading_ts
