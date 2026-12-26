@@ -2183,8 +2183,10 @@ graph TD
   module_src_features_progress_adapters_inbound_ProgressRing_tsx["src/features/progress/adapters/inbound/ProgressRing.tsx"]
   package__ankhorage_zora -.-> module_src_features_progress_adapters_inbound_ProgressRing_tsx
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_layout_public_ts
+  module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_progress_utils_readProgressRingGradient_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_progress_utils_resolveProgressRingGeometry_ts
+  module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_progress_utils_resolveProgressRingSegmentPaints_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> module_src_features_typography_public_ts
@@ -2197,6 +2199,10 @@ graph TD
   module_src_features_progress_progressBarMeta_ts --> module_src_types_authoring_ts
   module_src_features_progress_public_ts["src/features/progress/public.ts"]
   package__ankhorage_zora -.-> module_src_features_progress_public_ts
+  module_src_features_progress_utils_readProgressRingGradient_ts["src/features/progress/utils/readProgressRingGradient.ts"]
+  package__ankhorage_zora -.-> module_src_features_progress_utils_readProgressRingGradient_ts
+  module_src_features_progress_utils_readProgressRingGradient_ts --> module_src_features_theme_utils_readZoraColorValue_ts
+  module_src_features_progress_utils_readProgressRingGradient_ts --> module_src_types_progress_ts
   module_src_features_progress_utils_resolveProgressBarHeight_ts["src/features/progress/utils/resolveProgressBarHeight.ts"]
   package__ankhorage_zora -.-> module_src_features_progress_utils_resolveProgressBarHeight_ts
   module_src_features_progress_utils_resolveProgressBarHeight_ts --> module_src_features_progress_constants_progressBar_ts
@@ -2205,6 +2211,9 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_progress_utils_resolveProgressFraction_ts
   module_src_features_progress_utils_resolveProgressRingGeometry_ts["src/features/progress/utils/resolveProgressRingGeometry.ts"]
   package__ankhorage_zora -.-> module_src_features_progress_utils_resolveProgressRingGeometry_ts
+  module_src_features_progress_utils_resolveProgressRingSegmentPaints_ts["src/features/progress/utils/resolveProgressRingSegmentPaints.ts"]
+  package__ankhorage_zora -.-> module_src_features_progress_utils_resolveProgressRingSegmentPaints_ts
+  module_src_features_progress_utils_resolveProgressRingSegmentPaints_ts --> module_src_types_gradient_ts
   module_src_features_progress_utils_useHasBecomeVisible_ts["src/features/progress/utils/useHasBecomeVisible.ts"]
   package__ankhorage_zora -.-> module_src_features_progress_utils_useHasBecomeVisible_ts
   module_src_features_progress_utils_useHasBecomeVisible_ts --> module_src_features_progress_constants_progressBar_ts
@@ -3868,6 +3877,7 @@ graph TD
   package__ankhorage_zora -.-> module_src_types_progress_ts
   module_src_types_progress_ts --> module_src_types_base_ts
   module_src_types_progress_ts --> module_src_types_control_ts
+  module_src_types_progress_ts --> module_src_types_gradient_ts
   module_src_types_progress_ts --> module_src_types_theme_ts
   module_src_types_provider_ts["src/types/provider.ts"]
   package__ankhorage_zora -.-> module_src_types_provider_ts

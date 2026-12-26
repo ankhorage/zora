@@ -506,9 +506,11 @@ graph LR
   module_src_features_progress_constants_progressBar_ts["src/features/progress/constants/progressBar.ts"]
   module_src_features_progress_progressBarMeta_ts["src/features/progress/progressBarMeta.ts"]
   module_src_features_progress_public_ts["src/features/progress/public.ts"]
+  module_src_features_progress_utils_readProgressRingGradient_ts["src/features/progress/utils/readProgressRingGradient.ts"]
   module_src_features_progress_utils_resolveProgressBarHeight_ts["src/features/progress/utils/resolveProgressBarHeight.ts"]
   module_src_features_progress_utils_resolveProgressFraction_ts["src/features/progress/utils/resolveProgressFraction.ts"]
   module_src_features_progress_utils_resolveProgressRingGeometry_ts["src/features/progress/utils/resolveProgressRingGeometry.ts"]
+  module_src_features_progress_utils_resolveProgressRingSegmentPaints_ts["src/features/progress/utils/resolveProgressRingSegmentPaints.ts"]
   module_src_features_progress_utils_useHasBecomeVisible_ts["src/features/progress/utils/useHasBecomeVisible.ts"]
   module_src_features_rating_adapters_inbound_Rating_tsx["src/features/rating/adapters/inbound/Rating.tsx"]
   module_src_features_rating_public_ts["src/features/rating/public.ts"]
@@ -2129,8 +2131,12 @@ graph LR
   export_ProgressBarProps -.-> export_ZoraThemeMode
   export_ProgressRing["ProgressRing"]
   module_src_features_progress_adapters_inbound_ProgressRing_tsx --> export_ProgressRing
+  export_ProgressRingGradient["ProgressRingGradient"]
+  module_src_types_progress_ts --> export_ProgressRingGradient
+  export_ProgressRingGradient -.-> export_GradientLocations
   export_ProgressRingProps["ProgressRingProps"]
   module_src_types_progress_ts --> export_ProgressRingProps
+  export_ProgressRingProps -.-> export_ProgressRingGradient
   export_ProgressRingProps -.-> export_ZoraThemeMode
   export_RadioButton["RadioButton"]
   module_src_features_form_radio_adapters_inbound_RadioButton_tsx --> export_RadioButton

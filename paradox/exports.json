@@ -26532,7 +26532,7 @@
     "modulePath": "src/types/progress.ts",
     "sourceLocation": {
       "filePath": "src/types/progress.ts",
-      "line": 5,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -26640,7 +26640,7 @@
   {
     "name": "ProgressRing",
     "title": null,
-    "description": "Circular determinate progress with optional serializable center value and label content.",
+    "description": "Circular determinate progress with a solid or theme-aware gradient fill and optional serializable\ncenter value and label content.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -26648,7 +26648,7 @@
     "modulePath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
     "sourceLocation": {
       "filePath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
-      "line": 153,
+      "line": 164,
       "column": 14
     },
     "exportPaths": [
@@ -26657,6 +26657,45 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ProgressRingGradient",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/progress.ts",
+    "sourceLocation": {
+      "filePath": "src/types/progress.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "GradientLocations"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "colors",
+        "kind": "property",
+        "type": "readonly [import(\"@ankhorage/surface\").SurfaceColorValue, import(\"@ankhorage/surface\").SurfaceColorValue, ...import(\"@ankhorage/surface\").SurfaceColorValue[]]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "locations",
+        "kind": "property",
+        "type": "GradientLocations | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -26670,13 +26709,14 @@
     "modulePath": "src/types/progress.ts",
     "sourceLocation": {
       "filePath": "src/types/progress.ts",
-      "line": 22,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "ProgressRingGradient",
       "ZoraThemeMode"
     ],
     "signatures": [],
@@ -26713,6 +26753,13 @@
         "name": "color",
         "kind": "property",
         "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "gradient",
+        "kind": "property",
+        "type": "ProgressRingGradient | undefined",
         "required": false,
         "description": null
       },

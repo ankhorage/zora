@@ -6652,7 +6652,7 @@ ProgressBar indicator for determinate and indeterminate loading states.
 
 Kind: `type`
 Module: `src/types/progress.ts`
-Source: `src/types/progress.ts:5:1`
+Source: `src/types/progress.ts:6:1`
 
 ### Members
 
@@ -6676,15 +6676,29 @@ Source: `src/types/progress.ts:5:1`
 
 Kind: `value`
 Module: `src/features/progress/adapters/inbound/ProgressRing.tsx`
-Source: `src/features/progress/adapters/inbound/ProgressRing.tsx:153:14`
+Source: `src/features/progress/adapters/inbound/ProgressRing.tsx:164:14`
 
-Circular determinate progress with optional serializable center value and label content.
+Circular determinate progress with a solid or theme-aware gradient fill and optional serializable
+center value and label content.
+
+## ProgressRingGradient
+
+Kind: `type`
+Module: `src/types/progress.ts`
+Source: `src/types/progress.ts:24:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| colors | property | `readonly [import("@ankhorage/surface").SurfaceColorValue, import("@ankhorage/surface").SurfaceColorValue, ...import("@ankhorage/surface").SurfaceColorValue[]]` | yes |  |
+| locations | property | `GradientLocations \| undefined` | no |  |
 
 ## ProgressRingProps
 
 Kind: `type`
 Module: `src/types/progress.ts`
-Source: `src/types/progress.ts:22:1`
+Source: `src/types/progress.ts:33:1`
 
 ### Members
 
@@ -6695,6 +6709,7 @@ Source: `src/types/progress.ts:22:1`
 | centerLabel | property | `string \| undefined` | no |  |
 | centerValue | property | `string \| undefined` | no |  |
 | color | property | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no |  |
+| gradient | property | `ProgressRingGradient \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | max | property | `number \| undefined` | no |  |

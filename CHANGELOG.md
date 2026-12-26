@@ -1,5 +1,12 @@
 # Changelog
 
+## 36.3.0
+
+### Minor Changes
+
+- f9f61e7: Add a theme-aware, manifest-authorable `gradient` fill to `ProgressRing`. Its color stops and
+  optional locations run along the filled arc; rings without a gradient keep their solid `color`.
+
 ## 36.2.4
 
 ### Patch Changes

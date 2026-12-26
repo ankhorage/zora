@@ -4018,9 +4018,10 @@ Export paths: `src/index.ts`
 
 ## ProgressRing
 
-Source: `src/features/progress/adapters/inbound/ProgressRing.tsx:153:14`
+Source: `src/features/progress/adapters/inbound/ProgressRing.tsx:164:14`
 
-Circular determinate progress with optional serializable center value and label content.
+Circular determinate progress with a solid or theme-aware gradient fill and optional serializable
+center value and label content.
 
 Export paths: `src/index.ts`
 
@@ -4031,6 +4032,7 @@ Export paths: `src/index.ts`
 | centerLabel | `string \| undefined` | no | — |  |
 | centerValue | `string \| undefined` | no | — |  |
 | color | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no | — |  |
+| gradient | `ProgressRingGradient \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
 | max | `number \| undefined` | no | — |  |

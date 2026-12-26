@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.2.4",
+      "value": "v36.3.0",
       "color": "cb3837"
     },
     {
@@ -6354,8 +6354,10 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/layout/public.ts",
+        "src/features/progress/utils/readProgressRingGradient.ts",
         "src/features/progress/utils/resolveProgressFraction.ts",
         "src/features/progress/utils/resolveProgressRingGeometry.ts",
+        "src/features/progress/utils/resolveProgressRingSegmentPaints.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/typography/public.ts",
@@ -6396,7 +6398,19 @@
         "ProgressBar",
         "ProgressBarProps",
         "ProgressRing",
+        "ProgressRingGradient",
         "ProgressRingProps"
+      ]
+    },
+    {
+      "path": "src/features/progress/utils/readProgressRingGradient.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/utils/readZoraColorValue.ts",
+        "src/types/progress.ts"
+      ],
+      "exports": [
+        "readProgressRingGradient"
       ]
     },
     {
@@ -6424,6 +6438,16 @@
       "dependencies": [],
       "exports": [
         "resolveProgressRingGeometry"
+      ]
+    },
+    {
+      "path": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/gradient.ts"
+      ],
+      "exports": [
+        "resolveProgressRingSegmentPaints"
       ]
     },
     {
@@ -10242,6 +10266,7 @@
         "ProgressBar",
         "ProgressBarProps",
         "ProgressRing",
+        "ProgressRingGradient",
         "ProgressRingProps",
         "RadioButton",
         "RadioButtonProps",
@@ -11678,10 +11703,12 @@
       "dependencies": [
         "src/types/base.ts",
         "src/types/control.ts",
+        "src/types/gradient.ts",
         "src/types/theme.ts"
       ],
       "exports": [
         "ProgressBarProps",
+        "ProgressRingGradient",
         "ProgressRingProps"
       ]
     },
@@ -38830,7 +38857,7 @@
       "modulePath": "src/types/progress.ts",
       "sourceLocation": {
         "filePath": "src/types/progress.ts",
-        "line": 5,
+        "line": 6,
         "column": 1
       },
       "exportPaths": [
@@ -38938,7 +38965,7 @@
     {
       "name": "ProgressRing",
       "title": null,
-      "description": "Circular determinate progress with optional serializable center value and label content.",
+      "description": "Circular determinate progress with a solid or theme-aware gradient fill and optional serializable\ncenter value and label content.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -38946,7 +38973,7 @@
       "modulePath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
-        "line": 153,
+        "line": 164,
         "column": 14
       },
       "exportPaths": [
@@ -38955,6 +38982,45 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ProgressRingGradient",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/progress.ts",
+      "sourceLocation": {
+        "filePath": "src/types/progress.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "GradientLocations"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "colors",
+          "kind": "property",
+          "type": "readonly [import(\"@ankhorage/surface\").SurfaceColorValue, import(\"@ankhorage/surface\").SurfaceColorValue, ...import(\"@ankhorage/surface\").SurfaceColorValue[]]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "locations",
+          "kind": "property",
+          "type": "GradientLocations | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -38968,13 +39034,14 @@
       "modulePath": "src/types/progress.ts",
       "sourceLocation": {
         "filePath": "src/types/progress.ts",
-        "line": 22,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "ProgressRingGradient",
         "ZoraThemeMode"
       ],
       "signatures": [],
@@ -39011,6 +39078,13 @@
           "name": "color",
           "kind": "property",
           "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "gradient",
+          "kind": "property",
+          "type": "ProgressRingGradient | undefined",
           "required": false,
           "description": null
         },
@@ -76514,14 +76588,14 @@
     },
     {
       "name": "ProgressRing",
-      "description": "Circular determinate progress with optional serializable center value and label content.",
+      "description": "Circular determinate progress with a solid or theme-aware gradient fill and optional serializable\ncenter value and label content.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
-        "line": 153,
+        "line": 164,
         "column": 14
       },
       "exportPaths": [
@@ -76555,6 +76629,12 @@
         {
           "name": "color",
           "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "gradient",
+          "type": "ProgressRingGradient | undefined",
           "required": false,
           "description": null
         },
@@ -95348,7 +95428,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
-        "line": 14,
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "readProgressRingGradient",
+      "description": "Reads an untyped manifest value as a renderable ring gradient, or nothing so the ring keeps its\nsolid color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/progress/utils/readProgressRingGradient.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "isLocations",
+      "description": "Requires one finite position per color, ascending within the zero-to-one range.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/progress/utils/readProgressRingGradient.ts",
+        "line": 26,
         "column": 1
       }
     },
@@ -95404,6 +95506,17 @@
       "sourceLocation": {
         "filePath": "src/features/progress/utils/resolveProgressRingGeometry.ts",
         "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveProgressRingSegmentPaints",
+      "description": "Samples one paint per filled ring segment, so the first and last segments carry the outer stops of\nthe gradient at any value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts",
+        "line": 9,
         "column": 1
       }
     },
@@ -101226,6 +101339,11 @@
       {
         "fromPath": "src/types/progress.ts",
         "toPath": "src/types/control.ts",
+        "sourcePath": "src/types/progress.ts"
+      },
+      {
+        "fromPath": "src/types/progress.ts",
+        "toPath": "src/types/gradient.ts",
         "sourcePath": "src/types/progress.ts"
       },
       {
@@ -107229,6 +107347,16 @@
         "sourcePath": "src/features/planner/application/createPlannerScheduleProposal.ts"
       },
       {
+        "fromPath": "src/features/progress/utils/readProgressRingGradient.ts",
+        "toPath": "src/types/progress.ts",
+        "sourcePath": "src/features/progress/utils/readProgressRingGradient.ts"
+      },
+      {
+        "fromPath": "src/features/progress/utils/readProgressRingGradient.ts",
+        "toPath": "src/features/theme/utils/readZoraColorValue.ts",
+        "sourcePath": "src/features/progress/utils/readProgressRingGradient.ts"
+      },
+      {
         "fromPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
         "toPath": "src/features/typography/utils/resolveTextVariantRecipe.ts",
         "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
@@ -107237,6 +107365,11 @@
         "fromPath": "src/features/progress/utils/resolveProgressBarHeight.ts",
         "toPath": "src/features/progress/constants/progressBar.ts",
         "sourcePath": "src/features/progress/utils/resolveProgressBarHeight.ts"
+      },
+      {
+        "fromPath": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts",
+        "toPath": "src/types/gradient.ts",
+        "sourcePath": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts"
       },
       {
         "fromPath": "src/features/progress/utils/useHasBecomeVisible.ts",
@@ -111460,12 +111593,22 @@
       },
       {
         "fromPath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
+        "toPath": "src/features/progress/utils/readProgressRingGradient.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressRing.tsx"
+      },
+      {
+        "fromPath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
         "toPath": "src/features/progress/utils/resolveProgressFraction.ts",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressRing.tsx"
       },
       {
         "fromPath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
         "toPath": "src/features/progress/utils/resolveProgressRingGeometry.ts",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressRing.tsx"
+      },
+      {
+        "fromPath": "src/features/progress/adapters/inbound/ProgressRing.tsx",
+        "toPath": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressRing.tsx"
       },
       {
@@ -117525,6 +117668,12 @@
         "sourcePath": "src/features/planner/application/createPlannerPresentation.ts"
       },
       {
+        "fromSymbol": "readProgressRingGradient",
+        "toSymbol": "isLocations",
+        "callExpression": "isLocations",
+        "sourcePath": "src/features/progress/utils/readProgressRingGradient.ts"
+      },
+      {
         "fromSymbol": "resolveProgressBarHeight",
         "toSymbol": "resolveSizeHeight",
         "callExpression": "resolveSizeHeight",
@@ -117547,6 +117696,24 @@
         "toSymbol": "clamp",
         "callExpression": "clamp",
         "sourcePath": "src/features/progress/utils/resolveProgressRingGeometry.ts"
+      },
+      {
+        "fromSymbol": "resolveProgressRingSegmentPaints",
+        "toSymbol": "interpolate",
+        "callExpression": "interpolate",
+        "sourcePath": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts"
+      },
+      {
+        "fromSymbol": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts",
+        "toSymbol": "formatRgb",
+        "callExpression": "formatRgb",
+        "sourcePath": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts"
+      },
+      {
+        "fromSymbol": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts",
+        "toSymbol": "sample",
+        "callExpression": "sample",
+        "sourcePath": "src/features/progress/utils/resolveProgressRingSegmentPaints.ts"
       },
       {
         "fromSymbol": "src/features/progress/utils/useHasBecomeVisible.ts",
@@ -123682,6 +123849,24 @@
       },
       {
         "fromSymbol": "ProgressRingInner",
+        "toSymbol": "resolveSurfaceColor",
+        "callExpression": "resolveSurfaceColor",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressRing.tsx"
+      },
+      {
+        "fromSymbol": "ProgressRingInner",
+        "toSymbol": "readProgressRingGradient",
+        "callExpression": "readProgressRingGradient",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressRing.tsx"
+      },
+      {
+        "fromSymbol": "ProgressRingInner",
+        "toSymbol": "resolveProgressRingSegmentPaints",
+        "callExpression": "resolveProgressRingSegmentPaints",
+        "sourcePath": "src/features/progress/adapters/inbound/ProgressRing.tsx"
+      },
+      {
+        "fromSymbol": "src/features/progress/adapters/inbound/ProgressRing.tsx",
         "toSymbol": "resolveSurfaceColor",
         "callExpression": "resolveSurfaceColor",
         "sourcePath": "src/features/progress/adapters/inbound/ProgressRing.tsx"
@@ -132764,8 +132949,23 @@
         "sourcePath": "src/types/progress.ts"
       },
       {
+        "fromSymbol": "ProgressRingGradient",
+        "toType": "GradientLocations",
+        "sourcePath": "src/types/progress.ts"
+      },
+      {
+        "fromSymbol": "ProgressRingGradient",
+        "toType": "SurfaceColorValue",
+        "sourcePath": "src/types/progress.ts"
+      },
+      {
         "fromSymbol": "ProgressRingProps",
         "toType": "InteractionPolicy",
+        "sourcePath": "src/types/progress.ts"
+      },
+      {
+        "fromSymbol": "ProgressRingProps",
+        "toType": "ProgressRingGradient",
         "sourcePath": "src/types/progress.ts"
       },
       {
