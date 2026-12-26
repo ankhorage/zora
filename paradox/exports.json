@@ -3631,6 +3631,7 @@
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "BarcodeScanResult",
       "CameraPermissionStatus",
       "ZoraThemeMode"
     ],
@@ -3696,6 +3697,13 @@
         "name": "mode",
         "kind": "property",
         "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onBarcodeScanned",
+        "kind": "property",
+        "type": "((result: BarcodeScanResult) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -3786,17 +3794,17 @@
     "signatures": [],
     "members": [
       {
+        "name": "data",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
         "name": "type",
         "kind": "property",
         "type": "string | undefined",
         "required": false,
-        "description": null
-      },
-      {
-        "name": "value",
-        "kind": "property",
-        "type": "string",
-        "required": true,
         "description": null
       }
     ],

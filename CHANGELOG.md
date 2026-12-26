@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.8.0
+
+### Minor Changes
+
+- 5a29a85: Expose decoded barcode and QR scan payloads to manifest bindings.
+
 ## 36.7.2
 
 ### Patch Changes

@@ -904,6 +904,7 @@ Source: `src/types/scanner.ts:32:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | manualEntryLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onBarcodeScanned | property | `((result: BarcodeScanResult) => void) \| undefined` | no |  |
 | onManualEntry | property | `(() => Promise<void> \| void) \| undefined` | no |  |
 | onRequestPermission | property | `(() => Promise<void> \| void) \| undefined` | no |  |
 | overlayDescription | property | `React.ReactNode` | no |  |
@@ -924,8 +925,8 @@ Source: `src/types/scanner.ts:8:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| data | property | `string` | yes |  |
 | type | property | `string \| undefined` | no |  |
-| value | property | `string` | yes |  |
 
 ## BottomSheet
 

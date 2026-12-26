@@ -756,6 +756,7 @@ Export paths: `src/index.ts`
 | inverted | `boolean \| undefined` | no | — |  |
 | manualEntryLabel | `ZoraButtonLabel \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onBarcodeScanned | `((result: BarcodeScanResult) => void) \| undefined` | no | — |  |
 | onManualEntry | `(() => Promise<void> \| void) \| undefined` | no | — |  |
 | onRequestPermission | `(() => Promise<void> \| void) \| undefined` | no | — |  |
 | overlayDescription | `React.ReactNode` | no | — |  |
