@@ -118,6 +118,43 @@ test('presents the controlled selection and following stable cards as a card pil
   expect(html).toContain('cards-pile-card-following');
 });
 
+test('covers following cards with an opaque surface clipped to the selected card', async () => {
+  await withBrowserAsync(async (host) => {
+    const root = createRoot(host);
+    try {
+      await renderCarouselAsync(
+        root,
+        React.createElement(
+          ZoraProvider,
+          undefined,
+          React.createElement(Carousel, {
+            autoPlay: false,
+            presentation: 'card-pile',
+            slides: [
+              { content: React.createElement('span', undefined, 'Short'), key: 'front' },
+              { content: React.createElement('span', undefined, 'Much longer'), key: 'back' },
+            ],
+            testID: 'cards',
+          }),
+        ),
+      );
+      const front = pileCard(host, 'front').style;
+      const back = pileCard(host, 'back').style;
+
+      expect(isOpaque(front.backgroundColor)).toBe(true);
+      expect(back.backgroundColor).toBe(front.backgroundColor);
+      const backClasses = pileCard(host, 'back').className;
+      for (const clipping of ['r-position-', 'r-top-', 'r-bottom-', 'r-overflow-']) {
+        expect(backClasses).toContain(clipping);
+      }
+      expect(pileCard(host, 'front').className).not.toContain('r-overflow-');
+      expect(Number(front.zIndex)).toBeGreaterThan(Number(back.zIndex));
+    } finally {
+      await renderCarouselAsync(root, null);
+    }
+  });
+});
+
 test('renders explicitly keyed manifest children as stable Carousel slides', () => {
   const html = renderToStaticMarkup(
     React.createElement(
@@ -376,6 +413,18 @@ test('keeps a running fade progressing when an image reports readiness', async (
     }
   });
 });
+
+/*** Find one card in the pile by its stable slide key. */
+function pileCard(host: HTMLElement, key: string): HTMLElement {
+  const card = host.querySelector<HTMLElement>(`[data-testid="cards-pile-card-${key}"]`);
+  if (!card) throw new Error(`Missing Carousel pile card ${key}`);
+  return card;
+}
+
+/*** Recognize a painted background that hides whatever lies behind it. */
+function isOpaque(color: string): boolean {
+  return color !== '' && color !== 'transparent' && !/^rgba\(.*,\s*0(\.\d+)?\)$/.test(color);
+}
 
 /*** Read the animated opacity of the layer that owns a consumer image. */
 function layerOpacity(host: HTMLElement, index: string): number {
