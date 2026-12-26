@@ -60,9 +60,9 @@ export interface MapLineStyle {
 /** A filled, closed geographic boundary. Coordinates repeat the first point at the end. */
 export interface MapPolygon {
   coordinates: readonly MapCoordinate[];
+  fill: MapFillStyle;
   /** Stable and unique among all map overlays. */
   id: string;
-  fill: MapFillStyle;
   line?: MapLineStyle;
 }
 
