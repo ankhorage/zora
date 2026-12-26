@@ -5,6 +5,12 @@ const coordinateItemSchema = [
   { key: 'longitude', schema: { category: 'Content', label: 'Longitude', type: 'number' } },
 ] as const;
 
+const cameraChangePayloadFields = [
+  { label: 'Latitude', path: 'latitude', type: 'number' },
+  { label: 'Longitude', path: 'longitude', type: 'number' },
+  { label: 'Zoom', path: 'zoom', type: 'number' },
+] as const;
+
 export const mapMeta = {
   name: 'Map',
   category: 'component',
@@ -14,7 +20,27 @@ export const mapMeta = {
   allowedChildren: [],
   blueprint: { label: 'Map' },
   bindings: {
+    props: {
+      cameraTarget: {
+        label: 'Camera target',
+        description: 'Recenters the mounted map once each time the request id changes.',
+        value: {
+          type: 'object',
+          fields: [
+            { label: 'Request id', path: 'requestId', required: true, type: 'string' },
+            { label: 'Latitude', path: 'center.latitude', required: true, type: 'number' },
+            { label: 'Longitude', path: 'center.longitude', required: true, type: 'number' },
+            { label: 'Zoom', path: 'zoom', required: true, type: 'number' },
+          ],
+        },
+      },
+    },
     events: {
+      cameraChange: {
+        label: 'Camera change',
+        description: 'Runs when the map camera moves.',
+        payload: { eventType: 'map.cameraChange', fields: cameraChangePayloadFields },
+      },
       markerPress: {
         label: 'Marker press',
         description: 'Runs when a map marker is pressed.',
@@ -26,6 +52,12 @@ export const mapMeta = {
     },
   },
   events: {
+    cameraChange: {
+      label: 'Camera change',
+      eventType: 'map.cameraChange',
+      description: 'Emitted when the map camera moves.',
+      payloadFields: cameraChangePayloadFields,
+    },
     markerPress: {
       label: 'Marker press',
       eventType: 'map.markerPress',
@@ -54,6 +86,25 @@ export const mapMeta = {
       ],
       authoring: { authority: 'instance' },
     },
+    cameraTarget: {
+      type: 'object',
+      category: 'Content',
+      label: 'Camera target',
+      itemSchema: [
+        { key: 'requestId', schema: { category: 'Content', label: 'Request id', type: 'string' } },
+        {
+          key: 'center',
+          schema: {
+            type: 'object',
+            category: 'Content',
+            label: 'Center',
+            itemSchema: coordinateItemSchema,
+          },
+        },
+        { key: 'zoom', schema: { category: 'Content', label: 'Zoom', type: 'number' } },
+      ],
+      authoring: { authority: 'instance' },
+    },
     markers: {
       type: 'array',
       category: 'Content',
@@ -66,6 +117,46 @@ export const mapMeta = {
           key: 'description',
           schema: { category: 'Content', label: 'Description', type: 'string' },
         },
+        {
+          key: 'appearance',
+          schema: {
+            type: 'object',
+            category: 'Style',
+            label: 'Appearance',
+            itemSchema: [
+              {
+                key: 'imageUri',
+                schema: {
+                  category: 'Content',
+                  label: 'Image',
+                  type: 'media',
+                  mediaKinds: ['image'],
+                },
+              },
+              {
+                key: 'selectedImageUri',
+                schema: {
+                  category: 'Content',
+                  label: 'Selected image',
+                  type: 'media',
+                  mediaKinds: ['image'],
+                },
+              },
+              {
+                key: 'anchor',
+                schema: {
+                  type: 'object',
+                  category: 'Layout',
+                  label: 'Anchor',
+                  itemSchema: [
+                    { key: 'x', schema: { category: 'Layout', label: 'X', type: 'number' } },
+                    { key: 'y', schema: { category: 'Layout', label: 'Y', type: 'number' } },
+                  ],
+                },
+              },
+            ],
+          },
+        },
       ],
       authoring: { authority: 'instance' },
     },
@@ -73,6 +164,12 @@ export const mapMeta = {
       type: 'string',
       category: 'Selection',
       label: 'Selected marker id',
+      authoring: { authority: 'instance' },
+    },
+    showSelectedSummary: {
+      type: 'boolean',
+      category: 'Selection',
+      label: 'Show selected summary',
       authoring: { authority: 'instance' },
     },
     accessibilityLabel: {

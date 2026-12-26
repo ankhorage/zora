@@ -11,8 +11,9 @@ const DEFAULT_HEIGHT = 320;
 
 /*** Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
  *
- * Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`)
- * through the Runtime `resolveNodeProps` host boundary; it is never read from the manifest. */
+ * Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and
+ * the loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`
+ * host boundary; neither is read from the manifest. */
 export const Map = withZoraThemeScope(MapInner);
 
 /*** Connects manifest marker data to the maps public API and tracks the selected marker.
@@ -23,8 +24,11 @@ function MapInner({
   mode: _mode,
   interactionPolicy,
   camera,
+  cameraTarget,
   markers = [],
+  native,
   selectedMarkerId,
+  showSelectedSummary = true,
   accessibilityLabel,
   height = DEFAULT_HEIGHT,
   web,
@@ -34,20 +38,26 @@ function MapInner({
 }: MapProps) {
   const [pressedMarkerId, setPressedMarkerId] = React.useState<string | undefined>(undefined);
   const activeMarkerId = selectedMarkerId ?? pressedMarkerId;
-  const selectedMarker = markers.find((marker) => marker.id === activeMarkerId);
+  const selectedMarker = showSelectedSummary
+    ? markers.find((marker) => marker.id === activeMarkerId)
+    : undefined;
 
   return (
     <View gap="s" testID={testID}>
       <View accessibilityLabel={accessibilityLabel} accessibilityRole="image" style={{ height }}>
         <MapView
           {...(camera === undefined ? {} : { initialCamera: camera })}
+          {...(cameraTarget === undefined ? {} : { cameraTarget })}
+          {...(activeMarkerId === undefined ? {} : { selectedMarkerId: activeMarkerId })}
+          {...(native === undefined ? {} : { native })}
           {...(web === undefined ? {} : { web })}
           interactive={interactionPolicy !== 'passive'}
-          markers={markers.map(({ id, latitude, longitude, title, description }) => ({
+          markers={markers.map(({ id, latitude, longitude, title, description, appearance }) => ({
             id,
             coordinate: { latitude, longitude },
             ...(title === undefined ? {} : { title }),
             ...(description === undefined ? {} : { description }),
+            ...(appearance === undefined ? {} : { appearance }),
           }))}
           style={{ width: '100%', height: '100%' }}
           onCameraChange={({ camera: next }) => {

@@ -7,9 +7,16 @@ import { createRoot } from 'react-dom/client';
 import type { MapProps } from '../../../../types/map';
 
 interface CapturedMapViewProps {
-  markers: readonly { coordinate: { latitude: number; longitude: number }; id: string }[];
+  markers: readonly {
+    coordinate: { latitude: number; longitude: number };
+    id: string;
+    appearance?: unknown;
+  }[];
+  cameraTarget?: unknown;
   initialCamera?: unknown;
   interactive?: boolean;
+  native?: unknown;
+  selectedMarkerId?: string;
   onCameraChange: (event: { camera: { center: { latitude: number; longitude: number } } }) => void;
   onMarkerPress: (event: { marker: { id: string } }) => void;
 }
@@ -136,5 +143,47 @@ test('passive interactionPolicy does not emit camera changes', () => {
   view.moveCamera();
 
   expect(events).toEqual([]);
+  view.unmount();
+});
+
+test('passes marker appearance and native images through and presents the pressed marker', () => {
+  const appearance = { imageUri: 'pin.png', selectedImageUri: 'pin-selected.png' };
+  const native = { markerImages: {} };
+  const view = renderMap({
+    markers: [{ appearance, id: 'a', latitude: 1, longitude: 2 }],
+    native,
+  });
+
+  expect(captured.current?.markers[0]?.appearance).toBe(appearance);
+  expect(captured.current?.native).toBe(native);
+  expect(captured.current?.selectedMarkerId).toBeUndefined();
+
+  view.press('a');
+
+  expect(captured.current?.selectedMarkerId).toBe('a');
+  view.unmount();
+});
+
+test('passes the camera target to the provider, also on passive maps', () => {
+  const cameraTarget = { center: { latitude: 1, longitude: 2 }, requestId: 'r1', zoom: 12 };
+  const view = renderMap({ cameraTarget, interactionPolicy: 'passive' });
+
+  expect(captured.current?.cameraTarget).toBe(cameraTarget);
+  view.unmount();
+});
+
+test('showSelectedSummary false suppresses the summary but keeps the selected presentation', () => {
+  const events: unknown[] = [];
+  const view = renderMap({
+    markers,
+    showSelectedSummary: false,
+    onMarkerPress: (event) => events.push(event),
+  });
+
+  view.press('a');
+
+  expect(events).toEqual([{ id: 'a' }]);
+  expect(captured.current?.selectedMarkerId).toBe('a');
+  expect(view.host.textContent).not.toContain('Alpha');
   view.unmount();
 });
