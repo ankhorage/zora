@@ -11,6 +11,7 @@ export function CalendarEventCard({
   condensed,
   event,
   intervalId,
+  narrow = false,
   presentation: configuredPresentation,
   testID,
   view,
@@ -22,12 +23,22 @@ export function CalendarEventCard({
   readonly presentation: CalendarEventPresentation | undefined;
   readonly testID: string | undefined;
   readonly view: 'day' | 'week';
+  /** Narrow lanes show the title alone, without media or status. */
+  readonly narrow?: boolean;
 }) {
   const presentation = resolveCalendarEventPresentation(event, configuredPresentation);
   const leadingImage = condensed ? undefined : presentation.leadingImage;
   const thumbnail = condensed
     ? (presentation.thumbnail ?? presentation.leadingImage)
     : presentation.thumbnail;
+  if (narrow)
+    return (
+      <View bg="subtle" borderColor="primary" borderWidth={1} overflow="hidden" p="xxs" radius="s">
+        <Text numberOfLines={condensed ? 1 : 2} variant="caption" weight="semiBold">
+          {presentation.title}
+        </Text>
+      </View>
+    );
   return (
     <View
       bg="subtle"

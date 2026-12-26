@@ -12,6 +12,8 @@ export type {
   DataTableSelectionChangeEvent,
   DataTableSortDirection,
   DataTableSortState,
+  DataTableValueColors,
+  DataTableValueIcons,
   DataTableValueLabels,
 } from '../../types/data-table';
 export { DataTable } from './adapters/inbound/DataTable';

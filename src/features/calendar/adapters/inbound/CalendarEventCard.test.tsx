@@ -51,3 +51,30 @@ test('separates the compact thumbnail from its single-line title with a spacing 
   expect(markup).toContain('<span data-lines="1">Publication</span>');
   expect(markup).toContain('data-direction="row" data-gap="xs"><img width="24"/>');
 });
+
+test('shows only the title of an event in a narrow lane', () => {
+  const markup = renderToStaticMarkup(
+    <CalendarEventCard
+      narrow
+      condensed={false}
+      event={{
+        id: 'publication',
+        metadata: { thumbnail: 'https://example.test/thumbnail.png' },
+        range: {
+          allDay: false,
+          duration: 'PT1H',
+          start: '2026-12-24T01:00:00Z',
+          timeZone: 'Europe/Zurich',
+        },
+        title: 'Publication',
+      }}
+      intervalId="publication"
+      presentation={{ thumbnail: 'metadata.thumbnail' }}
+      testID={undefined}
+      view="week"
+    />,
+  );
+
+  expect(markup).toContain('<span data-lines="2">Publication</span>');
+  expect(markup).not.toContain('<img');
+});

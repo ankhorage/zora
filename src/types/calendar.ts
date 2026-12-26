@@ -21,6 +21,8 @@ export interface CalendarVisibleTimeRange {
 
 export type CalendarView = 'agenda' | 'day' | 'month' | 'week' | 'year';
 export type CalendarWeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+/** `scroll` pans a week that is too narrow for its days; `fit` shares the width between all seven. */
+export type CalendarWeekLayout = 'fit' | 'scroll';
 
 /** Serializable payload for a controlled Calendar date. */
 export interface CalendarDateChangeEvent {
@@ -48,6 +50,8 @@ export interface CalendarManifestProps {
   readonly timeZone?: TemporalTimeZone;
   readonly view?: CalendarView;
   readonly visibleTimeRange?: CalendarVisibleTimeRange;
+  /** Week view width behavior; defaults to `scroll`. */
+  readonly weekLayout?: CalendarWeekLayout;
   readonly weekStartsOn?: CalendarWeekStart;
 }
 

@@ -22,8 +22,24 @@ export type DataTableRowField<TRow extends object> = Extract<keyof TRow, string>
  */
 export type DataTableValueLabels = Readonly<Record<string, string>>;
 
+/** Closed semantic colors keyed by the exact string form of a raw row value. */
+export type DataTableValueColors = Readonly<Record<string, ZoraColorValue>>;
+
+/** Closed named icons keyed by the exact string form of a raw row value. */
+export type DataTableValueIcons = Readonly<
+  Record<string, Exclude<ButtonIconSpec, { readonly source: unknown }>>
+>;
+
 /** Serializable rich presentations for a DataTable column. */
 export type DataTableCellSpec<TRow extends object> =
+  | {
+      /** Icon shown per value of the `value` field; an unmapped value renders as text. */
+      readonly icons: DataTableValueIcons;
+      readonly kind: 'icon';
+      readonly value: DataTableRowField<TRow>;
+      /** Accessible icon names; the raw value names an icon without one. */
+      readonly labels?: DataTableValueLabels;
+    }
   | {
       readonly actionId: string;
       readonly kind: 'action';
@@ -48,6 +64,11 @@ export type DataTableCellSpec<TRow extends object> =
       readonly kind: 'badge';
       readonly label: DataTableRowField<TRow>;
       readonly color?: DataTableRowField<TRow>;
+      /**
+       * Colors keyed by the value of the `color` field, or of the `label` field when `color` is
+       * omitted. A value without its own key is read as a color itself.
+       */
+      readonly colors?: DataTableValueColors;
       readonly labels?: DataTableValueLabels;
       readonly variant?: ZoraBadgeVariant;
     }

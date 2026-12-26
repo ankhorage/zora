@@ -12,6 +12,7 @@ export function CalendarTimeGridGeometry({
   dayWidth,
   layer,
   locale,
+  stackedDayLabels = false,
   timeGridHeaderHeight,
   timeAxisWidth,
   visibleTimeRange,
@@ -29,6 +30,8 @@ export function CalendarTimeGridGeometry({
   readonly timeAxisWidth: number;
   readonly timeGridHeaderHeight: number;
   readonly visibleTimeRange: { readonly endMinute: number; readonly startMinute: number };
+  /** Splits weekday and day number onto two lines for narrow lanes. */
+  readonly stackedDayLabels?: boolean;
 }) {
   const { theme } = useZoraTheme();
   const dividerColor = theme.semantics.neutral.divider;
@@ -49,9 +52,14 @@ export function CalendarTimeGridGeometry({
               width: dayWidth * layer.pixelsPerUnitX,
             }}
           >
-            <Text align="center" variant="caption" weight="semiBold">
-              {formatDayLabel(date, locale)}
-            </Text>
+            {(stackedDayLabels
+              ? formatStackedDayLabel(date, locale)
+              : [formatDayLabel(date, locale)]
+            ).map((line) => (
+              <Text align="center" key={line} numberOfLines={1} variant="caption" weight="semiBold">
+                {line}
+              </Text>
+            ))}
           </NativeView>
           {index === dates.length - 1 ? (
             <NativeView
@@ -118,6 +126,14 @@ function createVisibleHourMarks(visibleTimeRange: {
     (_, index) => firstHour + index * 60,
   );
   return [...new Set([visibleTimeRange.startMinute, ...hourly, visibleTimeRange.endMinute])];
+}
+
+/*** Formats the weekday and day number of a narrow lane as separate lines. */
+function formatStackedDayLabel(value: Date, locale: string | undefined): readonly string[] {
+  return [
+    new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(value),
+    new Intl.DateTimeFormat(locale, { day: 'numeric' }).format(value),
+  ];
 }
 
 /** Formats a compact lane label for day and week views. */

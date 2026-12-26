@@ -54,6 +54,13 @@ export const calendarMeta = {
     },
     locale: { category: 'Content', label: 'Locale', type: 'string' },
     weekStartsOn: { category: 'Layout', label: 'Week starts on', type: 'number' },
+    weekLayout: {
+      category: 'Layout',
+      label: 'Week layout',
+      type: 'enum',
+      enum: ['scroll', 'fit'],
+      default: 'scroll',
+    },
     density: { type: 'enum', category: 'Layout', enum: ['regular', 'compact'] },
     visibleTimeRange: { category: 'Layout', label: 'Visible time range', type: 'object' },
   },
