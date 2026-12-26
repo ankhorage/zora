@@ -870,7 +870,7 @@ jobs:
           fi
 
       - name: Require successful external acceptance
-        if: hashFiles('.changeset/config.json') != ''
+        if: hashFiles('.changeset/config.json') != '' && steps.published-release-recovery.outputs.recovery != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           HIGHEST_PUBLISHED_VERSION: ${{ steps.release-baseline.outputs.highest_published_version }}
