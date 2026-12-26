@@ -39,6 +39,7 @@ await mock.module('react-native-svg', () => ({ SvgUri: () => null }));
 const { ThemeProvider } = await import('@ankhorage/surface');
 const { View } = await import('../layout/adapters/inbound/View');
 const { Card } = await import('../card/adapters/inbound/Card');
+const { Grid } = await import('../layout/adapters/inbound/Grid');
 const { Image } = await import('../image/adapters/inbound/Image');
 
 afterAll(() => {
@@ -119,5 +120,17 @@ test('Image applies maxWidth to the rendered image and the placeholder', () => {
   expect(read('percent')).toBe('100%');
   expect(read('numeric')).toBe('200px');
   expect(read('placeholder')).toBe('50%');
+  unmount();
+});
+
+test('Grid applies the width bounds of the active breakpoint', () => {
+  const { container, unmount } = renderInTheme(
+    <Grid maxWidth={{ base: 767, md: 1024, lg: 1200 }} minWidth="10%" testID="grid" />,
+  );
+
+  const grid = container.querySelector('[data-testid="grid"]') as HTMLElement;
+  // The private window reports no width, so the base bound applies.
+  expect(grid.style.maxWidth).toBe('767px');
+  expect(grid.style.minWidth).toBe('10%');
   unmount();
 });
