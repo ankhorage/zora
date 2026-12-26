@@ -13,11 +13,16 @@ import { headingThemeRecipeMeta } from '../../utils/headingThemeRecipeMeta';
 import { resolveHeadingRecipe } from '../../utils/resolveHeadingRecipe';
 import { resolveHeadingSizeFromLevel } from '../../utils/resolveHeadingSizeFromLevel';
 import { resolveHeadingThemeRecipe } from '../../utils/resolveHeadingThemeRecipe';
+
+import { HeadingSegmentContext } from './HeadingSegmentContext';
+
 /***
  * Structured title primitive for accessible page, section, and card headings.
  *
  * `Heading` gives consumers a ZORA-owned title API with semantic levels,
  * responsive sizes, and theme-aware emphasis while preserving header semantics.
+ * `Text` children format parts of one heading; they inherit its typography and
+ * override only what they set. Line breaks in the content are kept.
  *
  */
 export const Heading = withZoraThemeScope(HeadingInner);
@@ -29,7 +34,7 @@ const headingLayoutStyle: TextStyle = {
   ...(Platform.OS === 'web'
     ? {
         overflowWrap: 'break-word',
-        whiteSpace: 'normal',
+        whiteSpace: 'pre-line',
         wordBreak: 'normal',
       }
     : null),
@@ -82,6 +87,16 @@ function HeadingInner({
 
   if (content === null) return null;
 
+  const headingStyle = resolveHeadingRecipe(theme, {
+    align: resolvedAlign,
+    italic: italic ?? themeRecipe.italic ?? false,
+    level,
+    size: resolvedSize,
+    color: color ?? themeRecipe.color,
+    emphasis: emphasis ?? themeRecipe.emphasis,
+    weight: resolvedWeight,
+  });
+
   const rendered = (
     <ReactNativeText
       accessibilityHint={accessibilityHint}
@@ -91,22 +106,12 @@ function HeadingInner({
       nativeID={nativeID}
       numberOfLines={numberOfLines}
       selectable={selectable}
-      style={[
-        headingLayoutStyle,
-        resolveHeadingRecipe(theme, {
-          align: resolvedAlign,
-          italic: italic ?? themeRecipe.italic ?? false,
-          level,
-          size: resolvedSize,
-          color: color ?? themeRecipe.color,
-          emphasis: emphasis ?? themeRecipe.emphasis,
-          weight: resolvedWeight,
-        }),
-        style,
-      ]}
+      style={[headingLayoutStyle, headingStyle, style]}
       testID={testID}
     >
-      {content}
+      <HeadingSegmentContext.Provider value={headingStyle}>
+        {content}
+      </HeadingSegmentContext.Provider>
     </ReactNativeText>
   );
 

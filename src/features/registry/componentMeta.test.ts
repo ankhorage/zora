@@ -301,7 +301,6 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'Switch',
       'TextInput',
       'Text',
-      'Heading',
       'FontGlyph',
       'Icon',
       'Image',
@@ -333,6 +332,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
 
     const expectedContainerNodes = new Set([
       'Accordion',
+      'Heading',
       'ViewTransition',
       'AccordionItem',
       'Modal',
