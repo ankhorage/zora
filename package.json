@@ -2152,6 +2152,40 @@
         }
       },
       {
+        "id": "map.cameraChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Camera change",
+        "description": "Emitted when the map camera moves.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "latitude": {
+                "type": "number",
+                "title": "Latitude"
+              },
+              "longitude": {
+                "type": "number",
+                "title": "Longitude"
+              },
+              "zoom": {
+                "type": "number",
+                "title": "Zoom"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "map.markerPress",
         "owner": "@ankhorage/zora",
         "access": [

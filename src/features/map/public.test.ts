@@ -12,10 +12,12 @@ test('Map is a direct manifest leaf exposing only serializable props', () => {
   expect(Object.keys(ZORA_COMPONENT_META.Map.props).sort()).toEqual([
     'accessibilityLabel',
     'camera',
+    'cameraTarget',
     'height',
     'inverted',
     'markers',
     'selectedMarkerId',
+    'showSelectedSummary',
   ]);
   expect(mapMeta.props.markers.itemSchema.map((item) => item.key)).toEqual([
     'id',
@@ -23,11 +25,19 @@ test('Map is a direct manifest leaf exposing only serializable props', () => {
     'longitude',
     'title',
     'description',
+    'appearance',
   ]);
 });
 
-test('Map exposes only the marker press event with an id payload', () => {
-  expect(Object.keys(mapMeta.events)).toEqual(['markerPress']);
+test('Map exposes marker press and camera change events', () => {
+  expect(Object.keys(mapMeta.events)).toEqual(['cameraChange', 'markerPress']);
+  expect(Object.keys(mapMeta.bindings.events)).toEqual(['cameraChange', 'markerPress']);
+  expect(mapMeta.events.cameraChange.eventType).toBe('map.cameraChange');
+  expect(mapMeta.events.cameraChange.payloadFields.map((field) => field.path)).toEqual([
+    'latitude',
+    'longitude',
+    'zoom',
+  ]);
   expect(mapMeta.events.markerPress.eventType).toBe('map.markerPress');
   expect(mapMeta.events.markerPress.payloadFields).toEqual([
     { path: 'id', type: 'string', label: 'Marker id' },
@@ -35,11 +45,27 @@ test('Map exposes only the marker press event with an id payload', () => {
   expect(ZORA_BINDABLE_COMPONENT_META.Map).toBeUndefined();
 });
 
+test('Map binds the camera target and authors marker artwork as image media', () => {
+  expect(Object.keys(mapMeta.bindings.props)).toEqual(['cameraTarget']);
+
+  const appearance = mapMeta.props.markers.itemSchema.find((item) => item.key === 'appearance');
+  const imageKeys =
+    appearance !== undefined && 'itemSchema' in appearance.schema
+      ? appearance.schema.itemSchema
+          .filter((item) => item.schema.type === 'media')
+          .map((item) => item.key)
+      : [];
+
+  expect(imageKeys).toEqual(['imageUri', 'selectedImageUri']);
+});
+
 test('Map keeps provider configuration and callbacks out of manifest metadata', async () => {
   const types = await Bun.file('src/types/map.ts').text();
 
   expect(Object.keys(mapMeta.props)).not.toContain('web');
   expect(types).toContain('web?: MapWebConfiguration;');
+  expect(Object.keys(mapMeta.props)).not.toContain('native');
+  expect(types).toContain('native?: MapNativeConfiguration;');
 });
 
 test('Map is authorable inside containers and screens', () => {

@@ -87,8 +87,10 @@ export * from './features/list/public';
 export type {
   MapCamera,
   MapCameraChangeEvent,
+  MapCameraTarget,
   MapCoordinate,
   MapMarker,
+  MapMarkerAppearance,
   MapMarkerPressEvent,
   MapProps,
 } from './features/map/public';
