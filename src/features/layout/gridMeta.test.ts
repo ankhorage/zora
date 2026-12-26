@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import { gridMeta } from './gridMeta';
+import { viewMeta } from './viewMeta';
 
 test('declares the responsive foundational Grid contract that Surface already renders', () => {
   expect(gridMeta.props.cols).toEqual({
@@ -16,5 +17,14 @@ test('declares the responsive foundational Grid contract that Surface already re
     category: 'Layout',
     responsive: true,
     type: 'number',
+  });
+});
+
+test('publishes the responsive width bounds View publishes', () => {
+  const { width, minWidth, maxWidth } = gridMeta.props;
+  expect({ width, minWidth, maxWidth }).toEqual({
+    width: viewMeta.props.width,
+    minWidth: viewMeta.props.minWidth,
+    maxWidth: viewMeta.props.maxWidth,
   });
 });

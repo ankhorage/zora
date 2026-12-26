@@ -6,7 +6,7 @@ import { Pressable } from '@ankhorage/surface/pressable';
 import type { LinkProps } from '../../../../types/link';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 
-import { LinkLabel } from './LinkLabel';
+import { LinkContent } from './LinkContent';
 
 /*** Renders a platform link and delegates internal navigation to the host press handler. */
 export const Link = withZoraThemeScope(LinkInner);
@@ -22,6 +22,8 @@ function LinkInner(props: LinkProps) {
     interactionPolicy,
     accessibilityLabel,
     onPress,
+    leading,
+    trailing,
   } = props;
   const handlePress = React.useCallback(() => {
     const event = { download, href, target };
@@ -41,9 +43,15 @@ function LinkInner(props: LinkProps) {
       interactionPolicy={interactionPolicy}
       onPress={handlePress}
     >
-      <LinkLabel color={props.color} variant={props.variant} weight={props.weight}>
+      <LinkContent
+        color={props.color}
+        leading={leading}
+        trailing={trailing}
+        variant={props.variant}
+        weight={props.weight}
+      >
         {children}
-      </LinkLabel>
+      </LinkContent>
     </Pressable>
   );
 }
