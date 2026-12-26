@@ -18,6 +18,7 @@ function LinkInner(props: LinkProps) {
     href,
     target,
     download = false,
+    downloadFilename,
     disabled = false,
     interactionPolicy,
     accessibilityLabel,
@@ -26,14 +27,14 @@ function LinkInner(props: LinkProps) {
     trailing,
   } = props;
   const handlePress = React.useCallback(() => {
-    const event = { download, href, target };
+    const event = { download, downloadFilename, href, target };
     if (onPress !== undefined) {
       onPress(event);
       return;
     }
 
     void Linking.openURL(href);
-  }, [download, href, onPress, target]);
+  }, [download, downloadFilename, href, onPress, target]);
 
   return (
     <Pressable

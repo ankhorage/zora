@@ -21,7 +21,19 @@ export const linkMeta = {
         { label: 'URL', path: 'href', type: 'string' },
         { label: 'Target', path: 'target', type: 'string' },
         { label: 'Download', path: 'download', type: 'boolean' },
+        { label: 'Download filename', path: 'downloadFilename', type: 'string' },
       ],
+    },
+  },
+  bindings: {
+    props: {
+      downloadFilename: {
+        label: 'Download filename',
+        description: 'Optional filename suggested to the browser for a download.',
+        value: { type: 'string' },
+        acceptsFallback: true,
+        acceptsTransforms: true,
+      },
     },
   },
   props: {
@@ -52,6 +64,12 @@ export const linkMeta = {
       category: 'Navigation',
       label: 'Download',
       default: false,
+      authoring: { authority: 'instance' },
+    },
+    downloadFilename: {
+      type: 'string',
+      category: 'Navigation',
+      label: 'Download filename',
       authoring: { authority: 'instance' },
     },
     disabled: {

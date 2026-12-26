@@ -101,11 +101,18 @@ describe('ZORA_COMPONENT_META event metadata', () => {
     expect(link.props.href).toMatchObject({ type: 'string', category: 'Navigation' });
     expect(link.props.target?.enum).toEqual(['_self', '_blank', '_parent']);
     expect(link.props.download).toMatchObject({ type: 'boolean', default: false });
+    expect(link.props.downloadFilename).toMatchObject({ type: 'string', category: 'Navigation' });
+    expect(link.bindings?.props?.downloadFilename).toMatchObject({
+      acceptsFallback: true,
+      acceptsTransforms: true,
+      value: { type: 'string' },
+    });
     expect(link.events?.press).toMatchObject({ eventType: 'link.press' });
     expect(link.events?.press.payloadFields).toEqual([
       { path: 'href', type: 'string', label: 'URL' },
       { path: 'target', type: 'string', label: 'Target' },
       { path: 'download', type: 'boolean', label: 'Download' },
+      { path: 'downloadFilename', type: 'string', label: 'Download filename' },
     ]);
   });
 

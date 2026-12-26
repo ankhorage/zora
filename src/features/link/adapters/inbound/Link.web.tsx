@@ -15,6 +15,7 @@ function LinkInner(props: LinkProps) {
     href,
     target,
     download = false,
+    downloadFilename,
     disabled = false,
     interactionPolicy,
     accessibilityLabel,
@@ -30,9 +31,9 @@ function LinkInner(props: LinkProps) {
         return;
       }
 
-      onPress?.({ download, href, target });
+      onPress?.({ download, downloadFilename, href, target });
     },
-    [download, href, inactive, onPress, target],
+    [download, downloadFilename, href, inactive, onPress, target],
   );
 
   return React.createElement(
@@ -40,7 +41,7 @@ function LinkInner(props: LinkProps) {
     {
       'aria-disabled': inactive || undefined,
       'aria-label': accessibilityLabel,
-      download: download || undefined,
+      download: download ? (downloadFilename ?? true) : undefined,
       href,
       onClick: handleClick,
       rel: target === '_blank' ? 'noopener noreferrer' : undefined,
