@@ -110,6 +110,11 @@ export function DataTableGrid({
                 </NativeView>
               )}
               testID={testID ? `${testID}-grid` : undefined}
+              viewportConstraints={{
+                alignmentX: 'start',
+                alignmentY: 'start',
+                world: { height: contentHeight, width: contentWidth, x: 0, y: 0 },
+              }}
               viewportControls="hidden"
               width={viewportWidth}
               zoomLimits={FIXED_ZOOM}

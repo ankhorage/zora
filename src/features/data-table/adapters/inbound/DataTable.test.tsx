@@ -4,7 +4,10 @@ import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import type { GridViewportConstraints } from '@ankhorage/grid-view';
+
 let mobilePresentation = false;
+let latestGridViewportConstraints: GridViewportConstraints | undefined;
 
 const browser = new Window();
 const globals = [
@@ -81,16 +84,21 @@ await mock.module('../../../grid-view/public', () => ({
   GridView: ({
     items,
     renderItem,
+    viewportConstraints,
   }: {
     items: readonly { id: string }[];
+    viewportConstraints?: GridViewportConstraints;
     renderItem: (item: { id: string }) => React.ReactNode;
-  }) => (
-    <div>
-      {items.map((item) => (
-        <div key={item.id}>{renderItem(item)}</div>
-      ))}
-    </div>
-  ),
+  }) => {
+    latestGridViewportConstraints = viewportConstraints;
+    return (
+      <div>
+        {items.map((item) => (
+          <div key={item.id}>{renderItem(item)}</div>
+        ))}
+      </div>
+    );
+  },
 }));
 await mock.module('../../../button/public', () => ({
   Button: ({
@@ -273,6 +281,30 @@ test('uses stable row identities for controlled checkbox and all-visible selecti
     expect(mounted.host.textContent).not.toContain('Actions');
     expect(mounted.host.innerHTML).not.toContain('min-width: 720px');
     expect(mounted.host.innerHTML).not.toContain('min-width: 140px');
+  } finally {
+    await mounted.unmount();
+    mounted.host.remove();
+  }
+});
+
+test('starts the GridView world at the header origin when the viewport is wider than the table', async () => {
+  const mounted = mount();
+  latestGridViewportConstraints = undefined;
+
+  try {
+    await mounted.render(
+      <DataTable
+        columns={[{ accessor: 'name', header: 'Company', id: 'company', width: 120 }]}
+        rowKey="id"
+        rows={[{ id: 'acme', name: 'Acme' }]}
+      />,
+    );
+
+    expect(latestGridViewportConstraints).toMatchObject({
+      alignmentX: 'start',
+      alignmentY: 'start',
+      world: { width: 120, x: 0, y: 0 },
+    });
   } finally {
     await mounted.unmount();
     mounted.host.remove();
