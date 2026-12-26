@@ -1506,6 +1506,7 @@ Export paths: `src/index.ts`
 | nextLabel | `string \| undefined` | no | `'Next slide'` |  |
 | onIndexChange | `(index: number) => void \| undefined` | no | — |  |
 | paused | `boolean \| undefined` | no | — |  |
+| presentation | `CarouselPresentation \| undefined` | no | `'slide'` |  |
 | previousLabel | `string \| undefined` | no | `'Previous slide'` |  |
 | progressHeight | `number \| undefined` | no | `4` |  |
 | progressIndicatorColor | `UiComponentColorValue \| undefined` | no | — |  |

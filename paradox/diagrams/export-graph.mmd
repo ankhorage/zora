@@ -1154,8 +1154,11 @@ graph LR
   export_Carousel["Carousel"]
   module_src_features_carousel_Carousel_tsx --> export_Carousel
   export_Carousel -.-> export_CarouselProps
+  export_CarouselPresentation["CarouselPresentation"]
+  module_src_types_carousel_ts --> export_CarouselPresentation
   export_CarouselProps["CarouselProps"]
   module_src_types_carousel_ts --> export_CarouselProps
+  export_CarouselProps -.-> export_CarouselPresentation
   export_CarouselProps -.-> export_CarouselSlide
   export_CarouselProps -.-> export_CarouselTransition
   export_CarouselSlide["CarouselSlide"]
