@@ -6,6 +6,7 @@ on:
       - main
 
 permissions:
+  actions: read
   contents: write
   id-token: write
 
@@ -216,12 +217,10 @@ jobs:
         run: |
           if node -e "const p=require('./package.json'); process.exit(p.ankh === undefined ? 1 : 0)"; then
             if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
-              bun ./dist/cli/bin/repository.js package sync .
-              bun ./dist/cli/bin/repository.js package sync .
+              bun ./dist/cli/bin/repository.js package sync . --skip-dependencies
               bun ./dist/cli/bin/repository.js package status .
             else
-              bun ./node_modules/.bin/ankhorage-repository package sync .
-              bun ./node_modules/.bin/ankhorage-repository package sync .
+              bun ./node_modules/.bin/ankhorage-repository package sync . --skip-dependencies
               bun ./node_modules/.bin/ankhorage-repository package status .
             fi
           else
@@ -860,6 +859,29 @@ jobs:
               echo "Declared binary $binary_path started without a missing-runtime-dependency failure (exit $binary_status)."
             done < binary-paths.txt
           )
+
+      - name: Enforce release candidate managed skill integrity
+        if: hashFiles('.changeset/config.json') != '' && steps.published-release-recovery.outputs.recovery != 'true'
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+            bun ./dist/cli/bin/repository.js skills status .
+          else
+            bun ./node_modules/.bin/ankhorage-repository skills status .
+          fi
+
+      - name: Require successful external acceptance
+        if: hashFiles('.changeset/config.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HIGHEST_PUBLISHED_VERSION: ${{ steps.release-baseline.outputs.highest_published_version }}
+        run: |
+          if ! node -e "const s=require('./package.json').ankh?.ciImpact?.suites; process.exit(Array.isArray(s) && s.some((x) => x?.execution !== undefined && x.execution !== 'managed') ? 0 : 1)"; then
+            echo "No external suites declared; skipping."
+          elif node -e "const p=require('./package.json'); process.exit(p.name === '@ankhorage/devtools' ? 0 : 1)"; then
+            bun ./dist/cli/bin/ci-impact.js verify-release
+          else
+            bun ./node_modules/.bin/ankhorage-ci-impact verify-release
+          fi
 
       - name: Commit verified release candidate
         id: commit-release
