@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.5.0
+
+### Minor Changes
+
+- 91c521d: Add the Carousel card-pile presentation.
+
 ## 36.4.0
 
 ### Minor Changes

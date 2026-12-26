@@ -39,6 +39,13 @@ export const carouselMeta = {
   props: {
     index: { category: 'Selection', label: 'Selected index', type: 'number' },
     defaultIndex: { category: 'Selection', label: 'Initial index', type: 'number' },
+    presentation: {
+      category: 'Layout',
+      default: 'slide',
+      enum: ['slide', 'card-pile'],
+      label: 'Presentation',
+      type: 'enum',
+    },
     autoPlay: { category: 'Behavior', default: true, label: 'Autoplay', type: 'boolean' },
     paused: { category: 'Behavior', label: 'Paused', type: 'boolean' },
     loop: { category: 'Behavior', default: true, label: 'Loop', type: 'boolean' },

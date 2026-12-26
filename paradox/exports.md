@@ -1503,6 +1503,7 @@ A published web artifact exposes the same API without consumer source imports.
   onIndexChange,
   autoPlay,
   paused,
+  presentation = 'slide',
   loop,
   intervalMs,
   transition = 'fade',
@@ -1532,7 +1533,7 @@ A published web artifact exposes the same API without consumer source imports.
   style,
   renderImage,
   testID,
-}: CarouselProps) => React.JSX.Element | null`
+}: CarouselProps) => React.ReactNode`
   - {
   slides: providedSlides,
   children,
@@ -1542,6 +1543,7 @@ A published web artifact exposes the same API without consumer source imports.
   onIndexChange,
   autoPlay,
   paused,
+  presentation = 'slide',
   loop,
   intervalMs,
   transition = 'fade',
@@ -1572,13 +1574,19 @@ A published web artifact exposes the same API without consumer source imports.
   renderImage,
   testID,
 }: `CarouselProps`
-  - returns: `React.JSX.Element | null`
+  - returns: `React.ReactNode`
+
+## CarouselPresentation
+
+Kind: `unknown`
+Module: `src/types/carousel.ts`
+Source: `src/types/carousel.ts:14:1`
 
 ## CarouselProps
 
 Kind: `type`
 Module: `src/types/carousel.ts`
-Source: `src/types/carousel.ts:24:1`
+Source: `src/types/carousel.ts:25:1`
 
 ### Members
 
@@ -1605,6 +1613,7 @@ Source: `src/types/carousel.ts:24:1`
 | nextLabel | property | `string \| undefined` | no |  |
 | onIndexChange | property | `((index: number) => void) \| undefined` | no |  |
 | paused | property | `boolean \| undefined` | no |  |
+| presentation | property | `CarouselPresentation \| undefined` | no |  |
 | previousLabel | property | `string \| undefined` | no |  |
 | progressHeight | property | `number \| undefined` | no |  |
 | progressIndicatorColor | property | `UiComponentColorValue \| undefined` | no |  |
@@ -1626,7 +1635,7 @@ Source: `src/types/carousel.ts:24:1`
 
 Kind: `type`
 Module: `src/types/carousel.ts`
-Source: `src/types/carousel.ts:16:1`
+Source: `src/types/carousel.ts:17:1`
 
 ### Members
 

@@ -30,7 +30,12 @@ export * from './features/breadcrumbs/public';
 export * from './features/button/public';
 export * from './features/calendar/public';
 export * from './features/card/public';
-export type { CarouselProps, CarouselSlide, CarouselTransition } from './features/carousel/public';
+export type {
+  CarouselPresentation,
+  CarouselProps,
+  CarouselSlide,
+  CarouselTransition,
+} from './features/carousel/public';
 export { Carousel } from './features/carousel/public';
 export * from './features/chart/public';
 export * from './features/chat/public';

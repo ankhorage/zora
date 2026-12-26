@@ -6057,19 +6057,41 @@
     ],
     "signatures": [
       {
-        "label": "({\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}: CarouselProps) => React.JSX.Element | null",
+        "label": "({\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  presentation = 'slide',\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}: CarouselProps) => React.ReactNode",
         "parameters": [
           {
-            "name": "{\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}",
+            "name": "{\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  presentation = 'slide',\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}",
             "type": "CarouselProps",
             "required": true,
             "description": null
           }
         ],
-        "returnType": "React.JSX.Element | null",
+        "returnType": "React.ReactNode",
         "returnDescription": null
       }
     ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CarouselPresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/carousel.ts",
+    "sourceLocation": {
+      "filePath": "src/types/carousel.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
     "members": [],
     "structuredRows": []
   },
@@ -6084,13 +6106,14 @@
     "modulePath": "src/types/carousel.ts",
     "sourceLocation": {
       "filePath": "src/types/carousel.ts",
-      "line": 24,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "CarouselPresentation",
       "CarouselSlide",
       "CarouselTransition"
     ],
@@ -6244,6 +6267,13 @@
         "description": null
       },
       {
+        "name": "presentation",
+        "kind": "property",
+        "type": "CarouselPresentation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "previousLabel",
         "kind": "property",
         "type": "string | undefined",
@@ -6369,7 +6399,7 @@
     "modulePath": "src/types/carousel.ts",
     "sourceLocation": {
       "filePath": "src/types/carousel.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
