@@ -30,6 +30,13 @@ await mock.module('@ankhorage/maps', () => ({
   },
 }));
 
+await mock.module('react-native', () => ({
+  Image: {
+    resolveAssetSource: (_source: number | { uri?: string }) => ({ uri: 'web-marker.png' }),
+  },
+  Platform: { OS: 'native' },
+}));
+
 await mock.module('../../../layout/public', () => ({
   View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
 }));
@@ -146,7 +153,7 @@ test('passive interactionPolicy does not emit camera changes', () => {
   view.unmount();
 });
 
-test('passes marker appearance and native images through and presents the pressed marker', () => {
+test('maps direct and resolved marker artwork to the Maps contract and presents the pressed marker', () => {
   const appearance = { imageUri: 'pin.png', selectedImageUri: 'pin-selected.png' };
   const native = { markerImages: {} };
   const view = renderMap({
@@ -154,13 +161,48 @@ test('passes marker appearance and native images through and presents the presse
     native,
   });
 
-  expect(captured.current?.markers[0]?.appearance).toBe(appearance);
+  expect(captured.current?.markers[0]?.appearance).toEqual(appearance);
   expect(captured.current?.native).toBe(native);
   expect(captured.current?.selectedMarkerId).toBeUndefined();
 
   view.press('a');
 
   expect(captured.current?.selectedMarkerId).toBe('a');
+  view.unmount();
+});
+
+test('uses the Runtime bundled-media key expected by the native marker-image host', () => {
+  const view = renderMap({
+    markers: [
+      {
+        appearance: { imageUri: 41, selectedImageUri: 42 },
+        id: 'a',
+        latitude: 1,
+        longitude: 2,
+      },
+    ],
+  });
+
+  expect(captured.current?.markers[0]?.appearance).toEqual({
+    imageUri: '41',
+    selectedImageUri: '42',
+  });
+  view.unmount();
+});
+
+test('keeps a default pin when a registered media reference has not resolved yet', () => {
+  const view = renderMap({
+    markers: [
+      {
+        appearance: { imageUri: { mediaId: 'marker' }, selectedImageUri: { mediaId: 'selected' } },
+        id: 'a',
+        latitude: 1,
+        longitude: 2,
+      },
+    ],
+  });
+
+  expect(captured.current?.markers[0]?.appearance).toBeUndefined();
   view.unmount();
 });
 
