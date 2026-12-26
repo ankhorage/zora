@@ -56,3 +56,9 @@ test('composes declarative branding, workspace, search, and action regions', () 
     '<div data-region="trailing"><div><button>New company</button></div></div>',
   );
 });
+
+test('renders the leading action when branding is absent', () => {
+  const markup = renderToStaticMarkup(<AppBar leading={<button>Back</button>} />);
+
+  expect(markup).toContain('<div data-region="leading"><button>Back</button></div>');
+});
