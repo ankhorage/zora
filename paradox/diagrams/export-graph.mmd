@@ -455,6 +455,7 @@ graph LR
   module_src_features_map_adapters_inbound_Map_tsx["src/features/map/adapters/inbound/Map.tsx"]
   module_src_features_map_mapMeta_ts["src/features/map/mapMeta.ts"]
   module_src_features_map_public_ts["src/features/map/public.ts"]
+  module_src_features_map_utils_toMapViewOverlays_ts["src/features/map/utils/toMapViewOverlays.ts"]
   module_src_features_master_detail_adapters_inbound_MasterDetail_tsx["src/features/master-detail/adapters/inbound/MasterDetail.tsx"]
   module_src_features_master_detail_application_resolveMasterDetailPresentation_ts["src/features/master-detail/application/resolveMasterDetailPresentation.ts"]
   module_src_features_master_detail_masterDetailMeta_ts["src/features/master-detail/masterDetailMeta.ts"]
@@ -1895,6 +1896,10 @@ graph LR
   export_MapCameraTarget -.-> export_MapCoordinate
   export_MapCoordinate["MapCoordinate"]
   module_src_types_map_ts --> export_MapCoordinate
+  export_MapFillStyle["MapFillStyle"]
+  module_src_types_map_ts --> export_MapFillStyle
+  export_MapLineStyle["MapLineStyle"]
+  module_src_types_map_ts --> export_MapLineStyle
   export_MapMarker["MapMarker"]
   module_src_types_map_ts --> export_MapMarker
   export_MapMarker -.-> export_MapMarkerAppearance
@@ -1902,6 +1907,17 @@ graph LR
   module_src_types_map_ts --> export_MapMarkerAppearance
   export_MapMarkerPressEvent["MapMarkerPressEvent"]
   module_src_types_map_ts --> export_MapMarkerPressEvent
+  export_MapOverlayColor["MapOverlayColor"]
+  module_src_types_map_ts --> export_MapOverlayColor
+  export_MapPolygon["MapPolygon"]
+  module_src_types_map_ts --> export_MapPolygon
+  export_MapPolygon -.-> export_MapCoordinate
+  export_MapPolygon -.-> export_MapFillStyle
+  export_MapPolygon -.-> export_MapLineStyle
+  export_MapPolyline["MapPolyline"]
+  module_src_types_map_ts --> export_MapPolyline
+  export_MapPolyline -.-> export_MapCoordinate
+  export_MapPolyline -.-> export_MapLineStyle
   export_MapProps["MapProps"]
   module_src_types_map_ts --> export_MapProps
   export_MapProps -.-> export_MapCamera
@@ -1909,6 +1925,8 @@ graph LR
   export_MapProps -.-> export_MapCameraTarget
   export_MapProps -.-> export_MapMarker
   export_MapProps -.-> export_MapMarkerPressEvent
+  export_MapProps -.-> export_MapPolygon
+  export_MapProps -.-> export_MapPolyline
   export_MapProps -.-> export_ZoraThemeMode
   export_MasterDetail["MasterDetail"]
   module_src_features_master_detail_adapters_inbound_MasterDetail_tsx --> export_MasterDetail

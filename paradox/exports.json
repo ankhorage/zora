@@ -22074,7 +22074,7 @@
   {
     "name": "Map",
     "title": null,
-    "description": "Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.\n\nManifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and\nthe loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`\nhost boundary; neither is read from the manifest.",
+    "description": "Renders serializable markers, polygons and polylines on the released Ankhorage maps provider for iOS, Android and web.\n\nManifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and\nthe loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`\nhost boundary; neither is read from the manifest.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -22082,7 +22082,7 @@
     "modulePath": "src/features/map/adapters/inbound/Map.tsx",
     "sourceLocation": {
       "filePath": "src/features/map/adapters/inbound/Map.tsx",
-      "line": 19,
+      "line": 21,
       "column": 14
     },
     "exportPaths": [
@@ -22157,7 +22157,7 @@
     "modulePath": "src/types/map.ts",
     "sourceLocation": {
       "filePath": "src/types/map.ts",
-      "line": 48,
+      "line": 81,
       "column": 1
     },
     "exportPaths": [
@@ -22201,7 +22201,7 @@
     "modulePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
     "sourceLocation": {
       "filePath": "node_modules/@ankhorage/maps/dist/types/maps.d.ts",
-      "line": 65,
+      "line": 73,
       "column": 1
     },
     "exportPaths": [
@@ -22268,6 +22268,73 @@
         "kind": "property",
         "type": "number",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MapFillStyle",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/map.ts",
+    "sourceLocation": {
+      "filePath": "src/types/map.ts",
+      "line": 50,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "UiComponentColorValue",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MapLineStyle",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/map.ts",
+    "sourceLocation": {
+      "filePath": "src/types/map.ts",
+      "line": 54,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "UiComponentColorValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "width",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
         "description": null
       }
     ],
@@ -22395,7 +22462,7 @@
     "modulePath": "src/types/map.ts",
     "sourceLocation": {
       "filePath": "src/types/map.ts",
-      "line": 44,
+      "line": 77,
       "column": 1
     },
     "exportPaths": [
@@ -22415,6 +22482,130 @@
     "structuredRows": []
   },
   {
+    "name": "MapOverlayColor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/map.ts",
+    "sourceLocation": {
+      "filePath": "src/types/map.ts",
+      "line": 48,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "MapPolygon",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/map.ts",
+    "sourceLocation": {
+      "filePath": "src/types/map.ts",
+      "line": 61,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MapCoordinate",
+      "MapFillStyle",
+      "MapLineStyle"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "coordinates",
+        "kind": "property",
+        "type": "readonly MapCoordinate[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fill",
+        "kind": "property",
+        "type": "MapFillStyle",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "line",
+        "kind": "property",
+        "type": "MapLineStyle | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MapPolyline",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/map.ts",
+    "sourceLocation": {
+      "filePath": "src/types/map.ts",
+      "line": 70,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MapCoordinate",
+      "MapLineStyle"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "coordinates",
+        "kind": "property",
+        "type": "readonly MapCoordinate[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "line",
+        "kind": "property",
+        "type": "MapLineStyle",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "MapProps",
     "title": null,
     "description": null,
@@ -22425,7 +22616,7 @@
     "modulePath": "src/types/map.ts",
     "sourceLocation": {
       "filePath": "src/types/map.ts",
-      "line": 54,
+      "line": 87,
       "column": 1
     },
     "exportPaths": [
@@ -22437,6 +22628,8 @@
       "MapCameraTarget",
       "MapMarker",
       "MapMarkerPressEvent",
+      "MapPolygon",
+      "MapPolyline",
       "ZoraThemeMode"
     ],
     "signatures": [],
@@ -22515,6 +22708,20 @@
         "name": "onMarkerPress",
         "kind": "property",
         "type": "((event: MapMarkerPressEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "polygons",
+        "kind": "property",
+        "type": "readonly MapPolygon[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "polylines",
+        "kind": "property",
+        "type": "readonly MapPolyline[] | undefined",
         "required": false,
         "description": null
       },

@@ -455,6 +455,7 @@ graph LR
   module_src_features_map_adapters_inbound_Map_tsx["src/features/map/adapters/inbound/Map.tsx"]
   module_src_features_map_mapMeta_ts["src/features/map/mapMeta.ts"]
   module_src_features_map_public_ts["src/features/map/public.ts"]
+  module_src_features_map_utils_toMapViewOverlays_ts["src/features/map/utils/toMapViewOverlays.ts"]
   module_src_features_master_detail_adapters_inbound_MasterDetail_tsx["src/features/master-detail/adapters/inbound/MasterDetail.tsx"]
   module_src_features_master_detail_application_resolveMasterDetailPresentation_ts["src/features/master-detail/application/resolveMasterDetailPresentation.ts"]
   module_src_features_master_detail_masterDetailMeta_ts["src/features/master-detail/masterDetailMeta.ts"]
@@ -1956,10 +1957,13 @@ graph LR
   module_src_features_list_sectionListMeta_ts --> module_src_types_authoring_ts
   module_src_features_list_utils_resolveListSeparator_ts --> module_src_types_list_ts
   module_src_features_map_adapters_inbound_Map_tsx --> module_src_features_layout_public_ts
+  module_src_features_map_adapters_inbound_Map_tsx --> module_src_features_map_utils_toMapViewOverlays_ts
   module_src_features_map_adapters_inbound_Map_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_map_adapters_inbound_Map_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_map_adapters_inbound_Map_tsx --> module_src_features_typography_public_ts
   module_src_features_map_adapters_inbound_Map_tsx --> module_src_types_map_ts
   module_src_features_map_mapMeta_ts --> module_src_types_authoring_ts
+  module_src_features_map_utils_toMapViewOverlays_ts --> module_src_types_map_ts
   module_src_features_master_detail_adapters_inbound_MasterDetail_tsx --> module_src_features_layout_public_ts
   module_src_features_master_detail_adapters_inbound_MasterDetail_tsx --> module_src_features_master_detail_application_resolveMasterDetailPresentation_ts
   module_src_features_master_detail_adapters_inbound_MasterDetail_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx

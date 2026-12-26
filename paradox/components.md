@@ -3207,9 +3207,9 @@ Export paths: `src/index.ts`
 
 ## Map
 
-Source: `src/features/map/adapters/inbound/Map.tsx:19:14`
+Source: `src/features/map/adapters/inbound/Map.tsx:21:14`
 
-Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
+Renders serializable markers, polygons and polylines on the released Ankhorage maps provider for iOS, Android and web.
 
 Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and
 the loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`
@@ -3230,6 +3230,8 @@ Export paths: `src/index.ts`
 | native | `MapNativeConfiguration \| undefined` | no | — |  |
 | onCameraChange | `((event: MapCameraChangeEvent) => void) \| undefined` | no | — |  |
 | onMarkerPress | `((event: MapMarkerPressEvent) => void) \| undefined` | no | — |  |
+| polygons | `readonly MapPolygon[] \| undefined` | no | — |  |
+| polylines | `readonly MapPolyline[] \| undefined` | no | — |  |
 | selectedMarkerId | `string \| undefined` | no | — |  |
 | showSelectedSummary | `boolean \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |

@@ -5517,9 +5517,9 @@ Source: `src/types/manifest-list.ts:30:1`
 
 Kind: `value`
 Module: `src/features/map/adapters/inbound/Map.tsx`
-Source: `src/features/map/adapters/inbound/Map.tsx:19:14`
+Source: `src/features/map/adapters/inbound/Map.tsx:21:14`
 
-Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
+Renders serializable markers, polygons and polylines on the released Ankhorage maps provider for iOS, Android and web.
 
 Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and
 the loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`
@@ -5544,7 +5544,7 @@ Source: `src/types/map.ts:17:1`
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:48:1`
+Source: `src/types/map.ts:81:1`
 
 ### Members
 
@@ -5558,7 +5558,7 @@ Source: `src/types/map.ts:48:1`
 
 Kind: `type`
 Module: `node_modules/@ankhorage/maps/dist/types/maps.d.ts`
-Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:65:1`
+Source: `node_modules/@ankhorage/maps/dist/types/maps.d.ts:73:1`
 
 ### Members
 
@@ -5580,6 +5580,31 @@ Source: `src/types/map.ts:12:1`
 | --- | --- | --- | --- | --- |
 | latitude | property | `number` | yes |  |
 | longitude | property | `number` | yes |  |
+
+## MapFillStyle
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:50:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `UiComponentColorValue` | yes |  |
+
+## MapLineStyle
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:54:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| color | property | `UiComponentColorValue` | yes |  |
+| width | property | `number \| undefined` | no |  |
 
 ## MapMarker
 
@@ -5616,7 +5641,7 @@ Source: `src/types/map.ts:28:1`
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:44:1`
+Source: `src/types/map.ts:77:1`
 
 ### Members
 
@@ -5624,11 +5649,46 @@ Source: `src/types/map.ts:44:1`
 | --- | --- | --- | --- | --- |
 | id | property | `string` | yes |  |
 
+## MapOverlayColor
+
+Kind: `unknown`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:48:1`
+
+## MapPolygon
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:61:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| coordinates | property | `readonly MapCoordinate[]` | yes |  |
+| fill | property | `MapFillStyle` | yes |  |
+| id | property | `string` | yes |  |
+| line | property | `MapLineStyle \| undefined` | no |  |
+
+## MapPolyline
+
+Kind: `type`
+Module: `src/types/map.ts`
+Source: `src/types/map.ts:70:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| coordinates | property | `readonly MapCoordinate[]` | yes |  |
+| id | property | `string` | yes |  |
+| line | property | `MapLineStyle` | yes |  |
+
 ## MapProps
 
 Kind: `type`
 Module: `src/types/map.ts`
-Source: `src/types/map.ts:54:1`
+Source: `src/types/map.ts:87:1`
 
 ### Members
 
@@ -5645,6 +5705,8 @@ Source: `src/types/map.ts:54:1`
 | native | property | `MapNativeConfiguration \| undefined` | no |  |
 | onCameraChange | property | `((event: MapCameraChangeEvent) => void) \| undefined` | no |  |
 | onMarkerPress | property | `((event: MapMarkerPressEvent) => void) \| undefined` | no |  |
+| polygons | property | `readonly MapPolygon[] \| undefined` | no |  |
+| polylines | property | `readonly MapPolyline[] \| undefined` | no |  |
 | selectedMarkerId | property | `string \| undefined` | no |  |
 | showSelectedSummary | property | `boolean \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
