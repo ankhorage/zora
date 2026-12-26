@@ -65,6 +65,7 @@ export const DATA_TABLE_CELL_DEFINITIONS: NonNullable<UiComponentPropSchema['def
         fields: [
           { key: 'label', required: true, schema: ROW_FIELD },
           { key: 'color', schema: ROW_FIELD },
+          { key: 'colors', schema: { type: 'object' } },
           { key: 'variant', schema: { type: 'enum', enum: ['solid', 'soft', 'outline'] } },
         ],
       },
@@ -84,6 +85,15 @@ export const DATA_TABLE_CELL_DEFINITIONS: NonNullable<UiComponentPropSchema['def
           },
           { key: 'variant', schema: TEXT_VARIANT },
           { key: 'weight', schema: TEXT_WEIGHT },
+        ],
+      },
+      {
+        value: 'icon',
+        label: 'Icon',
+        fields: [
+          { key: 'value', required: true, schema: ROW_FIELD },
+          { key: 'icons', required: true, schema: { type: 'object' } },
+          { key: 'labels', schema: { type: 'object' } },
         ],
       },
       {

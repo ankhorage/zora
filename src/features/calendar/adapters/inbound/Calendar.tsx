@@ -28,6 +28,7 @@ import { createCalendarAgenda } from '../../application/createCalendarAgenda';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
 import { createCalendarMonthGridItems } from '../../application/createCalendarMonthGridItems';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
+import { resolveCalendarDayLanes } from '../../application/resolveCalendarDayLanes';
 import { resolveCalendarDurationMilliseconds } from '../../application/resolveCalendarDurationMilliseconds';
 import { resolveCalendarEventPresentation } from '../../application/resolveCalendarEventPresentation';
 import { resolveCalendarVisibleTimeRange } from '../../application/resolveCalendarVisibleTimeRange';
@@ -215,6 +216,7 @@ function CalendarInner(props: CalendarProps) {
           timeZone={timeZone}
           view={view}
           visibleTimeRange={props.visibleTimeRange}
+          weekLayout={props.weekLayout}
           weekStartsOn={weekStartsOn}
         />
       )}
@@ -437,6 +439,7 @@ function CalendarTimeView({
   timeZone,
   view,
   visibleTimeRange,
+  weekLayout = 'scroll',
   weekStartsOn,
 }: {
   readonly displayedDate: Date;
@@ -448,6 +451,7 @@ function CalendarTimeView({
   readonly timeZone: TemporalTimeZone | undefined;
   readonly view: Exclude<CalendarView, 'agenda' | 'month' | 'year'>;
   readonly visibleTimeRange: CalendarProps['visibleTimeRange'];
+  readonly weekLayout: CalendarProps['weekLayout'];
   readonly weekStartsOn: number;
   readonly activateEvent: (eventId: string) => void;
 }) {
@@ -458,8 +462,14 @@ function CalendarTimeView({
     [displayedDate, view, weekStartsOn],
   );
   const width = measuredWidth || windowWidth || getBrowserViewportWidth();
-  const contentWidth = Math.max(width, TIME_AXIS_WIDTH + dates.length * MINIMUM_DAY_WIDTH);
-  const dayWidth = (contentWidth - TIME_AXIS_WIDTH) / dates.length;
+  const fitted = view === 'week' && weekLayout === 'fit';
+  const { contentWidth, dayWidth, narrow } = resolveCalendarDayLanes({
+    dayCount: dates.length,
+    layout: fitted ? 'fit' : 'scroll',
+    minimumDayWidth: MINIMUM_DAY_WIDTH,
+    timeAxisWidth: TIME_AXIS_WIDTH,
+    width,
+  });
   const height = Math.max(
     MINIMUM_TIME_GRID_HEIGHT,
     Math.min(MAXIMUM_TIME_GRID_HEIGHT, windowHeight - 180),
@@ -491,7 +501,7 @@ function CalendarTimeView({
   );
   return (
     <NativeView
-      style={{ height, width: '100%' }}
+      style={{ height, width: '100%', ...(fitted ? { minWidth: 0 } : undefined) }}
       testID={withTestId(testID, view)}
       onLayout={(event) => setMeasuredWidth(event.nativeEvent.layout.width)}
     >
@@ -515,6 +525,7 @@ function CalendarTimeView({
                 condensed={interval.extent === MINIMUM_EVENT_EXTENT}
                 event={event}
                 intervalId={interval.id}
+                narrow={narrow}
                 presentation={eventPresentation}
                 testID={testID}
                 view={view}
@@ -527,6 +538,7 @@ function CalendarTimeView({
               dayWidth={dayWidth}
               layer={layer}
               locale={locale}
+              stackedDayLabels={narrow}
               timeAxisWidth={TIME_AXIS_WIDTH}
               timeGridHeaderHeight={TIME_GRID_HEADER_HEIGHT}
               visibleTimeRange={resolvedVisibleTimeRange}

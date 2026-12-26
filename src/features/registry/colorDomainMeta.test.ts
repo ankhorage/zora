@@ -100,9 +100,11 @@ describe('color domain metadata', () => {
     });
     expect(ZORA_COMPONENT_META.DataTable?.props.columns?.definitions?.cell).toMatchObject({
       discriminator: 'kind',
-      variants: ['action', 'stack', 'link', 'badge', 'dateTime', 'image', 'text'].map((value) => ({
-        value,
-      })),
+      variants: ['action', 'stack', 'link', 'badge', 'dateTime', 'icon', 'image', 'text'].map(
+        (value) => ({
+          value,
+        }),
+      ),
     });
   });
 

@@ -9,6 +9,7 @@ export type {
   CalendarView,
   CalendarViewChangeEvent,
   CalendarVisibleTimeRange,
+  CalendarWeekLayout,
   CalendarWeekStart,
 } from '../../types/calendar';
 export type {
