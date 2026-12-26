@@ -1041,6 +1041,36 @@
         }
       },
       {
+        "id": "barcodeScanner.barcodeScanned",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Barcode scanned",
+        "description": "Emitted by a scanner adapter through `onBarcodeScanned` after it decodes a barcode or QR code.",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "string",
+                "title": "Decoded text"
+              },
+              "type": {
+                "type": "string",
+                "title": "Barcode type"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "bottomSheet.dismiss",
         "owner": "@ankhorage/zora",
         "access": [
