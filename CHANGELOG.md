@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.2.3
+
+### Patch Changes
+
+- df70910: Update dependencies: `@ankhorage/capability`.
+
 ## 36.2.2
 
 ### Patch Changes
