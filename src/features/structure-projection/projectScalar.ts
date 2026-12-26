@@ -24,6 +24,7 @@ import { createFieldNode } from './utils/createFieldNode';
 import { createMutationEvent } from './utils/createMutationEvent';
 import { createNodeId } from './utils/createNodeId';
 import { createPathExpression } from './utils/createPathExpression';
+import { createReadOnlyValue } from './utils/createReadOnlyValue';
 import { createStateValue } from './utils/createStateValue';
 import { createTextFragment } from './utils/createTextFragment';
 import { resolveEditor } from './utils/resolveEditor';
@@ -31,7 +32,9 @@ import { resolveHint } from './utils/resolveHint';
 
 type StructureStringDescriptor = StructureConstrainedStringDescriptor | StructureScalarDescriptor;
 
-/*** Project a scalar or constrained string to one bound Field control. */
+const PASSWORD_MASK = '••••••••';
+
+/*** Project a scalar or constrained string to one bound Field control or read-only value. */
 export function projectScalar(
   context: StructureProjectionContext,
   descriptor: StructureStringDescriptor,
@@ -69,6 +72,14 @@ export function projectScalar(
     ...(unpickable ? [createNotHexDiagnostic(position)] : []),
     ...resolveUnusedHints(descriptor, hint, editor, position),
   ];
+  if (!editable && control.type === 'TextInput') {
+    // A password stays masked: the owner value never reaches the node.
+    const shown =
+      editor === 'password'
+        ? PASSWORD_MASK
+        : control.read(createStateValue(context, position.path));
+    return { ...createReadOnlyValue(id, position, hint, shown), diagnostics };
+  }
   const draftable = control.type === 'TextInput' || control.type === 'ColorPicker';
   if (editable && hint.commit === 'explicit' && draftable) {
     const fragment = projectDraftScalar(context, control, value, position);
@@ -187,7 +198,7 @@ function createControl(
       id,
       type: 'TextInput',
       props: {
-        readOnly: !editable,
+        readOnly: false,
         ...(placeholder === undefined ? {} : { placeholder }),
         ...(editor === 'multiline' ? { multiline: true } : {}),
         ...(editor === 'password' ? { secureTextEntry: true } : {}),

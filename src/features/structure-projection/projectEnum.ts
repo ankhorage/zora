@@ -15,11 +15,12 @@ import { createLiteralOption } from './utils/createLiteralOption';
 import { createMutationEvent } from './utils/createMutationEvent';
 import { createNodeId } from './utils/createNodeId';
 import { createPathExpression } from './utils/createPathExpression';
+import { createReadOnlyValue } from './utils/createReadOnlyValue';
 import { createStateValue } from './utils/createStateValue';
 import { resolveEditor } from './utils/resolveEditor';
 import { resolveHint } from './utils/resolveHint';
 
-/*** Project an enum to a Select or RadioGroup whose options are its declared literals. */
+/*** Project an enum to a Select or RadioGroup of its declared literals, or to its read-only value. */
 export function projectEnum(
   context: StructureProjectionContext,
   descriptor: StructureEnumDescriptor,
@@ -79,13 +80,20 @@ export function projectEnum(
         fallback: createLiteral(''),
       };
 
+  if (!editable) {
+    return {
+      ...createReadOnlyValue(id, position, hint, read),
+      diagnostics: editors.diagnostics,
+    };
+  }
+
   return {
-    node: createFieldNode(id, position, hint, !editable, {
+    node: createFieldNode(id, position, hint, false, {
       id: controlId,
       type: controlType,
       props: {
         options,
-        readOnly: !editable,
+        readOnly: false,
         ...(hint.placeholder === undefined || controlType === 'RadioGroup'
           ? {}
           : { placeholder: hint.placeholder }),
@@ -96,13 +104,11 @@ export function projectEnum(
       controlType,
       { value: { value: read } },
       {
-        valueChange: editable
-          ? createMutationEvent(context, {
-              kind: 'set',
-              path: createPathExpression(position.path),
-              value: written,
-            })
-          : [],
+        valueChange: createMutationEvent(context, {
+          kind: 'set',
+          path: createPathExpression(position.path),
+          value: written,
+        }),
       },
     ),
     diagnostics: editors.diagnostics,
