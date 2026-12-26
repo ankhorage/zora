@@ -6057,19 +6057,41 @@
     ],
     "signatures": [
       {
-        "label": "({\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}: CarouselProps) => React.JSX.Element | null",
+        "label": "({\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  presentation = 'slide',\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}: CarouselProps) => React.ReactNode",
         "parameters": [
           {
-            "name": "{\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}",
+            "name": "{\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  presentation = 'slide',\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}",
             "type": "CarouselProps",
             "required": true,
             "description": null
           }
         ],
-        "returnType": "React.JSX.Element | null",
+        "returnType": "React.ReactNode",
         "returnDescription": null
       }
     ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "CarouselPresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/carousel.ts",
+    "sourceLocation": {
+      "filePath": "src/types/carousel.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
     "members": [],
     "structuredRows": []
   },
@@ -6084,13 +6106,14 @@
     "modulePath": "src/types/carousel.ts",
     "sourceLocation": {
       "filePath": "src/types/carousel.ts",
-      "line": 24,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "CarouselPresentation",
       "CarouselSlide",
       "CarouselTransition"
     ],
@@ -6244,6 +6267,13 @@
         "description": null
       },
       {
+        "name": "presentation",
+        "kind": "property",
+        "type": "CarouselPresentation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "previousLabel",
         "kind": "property",
         "type": "string | undefined",
@@ -6369,7 +6399,7 @@
     "modulePath": "src/types/carousel.ts",
     "sourceLocation": {
       "filePath": "src/types/carousel.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -18636,7 +18666,7 @@
   {
     "name": "Heading",
     "title": null,
-    "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.",
+    "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` children format parts of one heading; they inherit its typography and\noverride only what they set. Line breaks in the content are kept.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -18644,7 +18674,7 @@
     "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
     "sourceLocation": {
       "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-      "line": 23,
+      "line": 28,
       "column": 14
     },
     "exportPaths": [
@@ -21239,6 +21269,13 @@
         "description": null
       },
       {
+        "name": "leading",
+        "kind": "property",
+        "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "mode",
         "kind": "property",
         "type": "ZoraThemeMode | undefined",
@@ -21270,6 +21307,13 @@
         "name": "themeId",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "trailing",
+        "kind": "property",
+        "type": "React.ReactNode",
         "required": false,
         "description": null
       },
@@ -38510,7 +38554,7 @@
   {
     "name": "Text",
     "title": null,
-    "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.",
+    "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.\nInside a `Heading` it is an inline segment which inherits the heading typography\nand overrides only the typography props set on it.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -38518,7 +38562,7 @@
     "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
     "sourceLocation": {
       "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-      "line": 22,
+      "line": 27,
       "column": 14
     },
     "exportPaths": [

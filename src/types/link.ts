@@ -20,7 +20,11 @@ export interface LinkProps extends ZoraBaseProps {
   color?: TextColor;
   disabled?: boolean;
   download?: boolean;
+  /** Non-interactive visual content before the label, inside the same link. */
+  leading?: React.ReactNode;
   target?: LinkTarget;
+  /** Non-interactive visual content after the label, inside the same link. */
+  trailing?: React.ReactNode;
   variant?: Responsive<TextVariant>;
   weight?: Responsive<TextWeight>;
   onPress?: (event: LinkPressEvent) => void;

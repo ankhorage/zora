@@ -7,6 +7,10 @@ export const linkMeta = {
   description: 'A semantic link for app-owned routes, external URLs, and downloads.',
   directManifestNode: true,
   allowedChildren: [],
+  slots: {
+    leading: { label: 'Leading visual', allowedChildren: ['FontGlyph', 'Icon', 'Image'] },
+    trailing: { label: 'Trailing visual', allowedChildren: ['FontGlyph', 'Icon', 'Image'] },
+  },
   blueprint: { label: 'Link', defaultProps: { children: 'Link', href: '/' } },
   events: {
     press: {

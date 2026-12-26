@@ -9,14 +9,19 @@ import { View } from '../../../layout/adapters/inbound/View';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
+import { resolveHeadingSegmentStyle } from '../../utils/resolveHeadingSegmentStyle';
 import { resolveTextStyle } from '../../utils/resolveTextStyle';
 import { resolveTextThemeRecipe } from '../../utils/resolveTextThemeRecipe';
 import { textThemeRecipeMeta } from '../../utils/textThemeRecipeMeta';
+
+import { HeadingSegmentContext } from './HeadingSegmentContext';
 /***
  * Structured copy primitive for theme-aware app text.
  *
  * `Text` owns normal body, caption, label, code, and supporting-copy variants so
  * consumers do not need to import lower-level Surface typography directly.
+ * Inside a `Heading` it is an inline segment which inherits the heading typography
+ * and overrides only the typography props set on it.
  *
  */
 export const Text = withZoraThemeScope(TextInner);
@@ -78,6 +83,7 @@ function TextInner({
   const { breakpoint } = useResponsiveRuntime();
   const themeRecipe = resolveTextThemeRecipe(useZoraThemeRecipe(textThemeRecipeMeta));
   const content = resolveTextContent({ children, text, i18nKey });
+  const headingStyle = React.useContext(HeadingSegmentContext);
   const resolvedVariant = resolveResponsive(variant ?? themeRecipe.variant, breakpoint) ?? 'body';
   const resolvedStyle = resolveTextStyle({
     theme,
@@ -92,6 +98,21 @@ function TextInner({
 
   if (content === null || content === undefined) return null;
 
+  // A heading segment is inline text: block layout and the View-based decoration do not apply.
+  const segmentStyle =
+    headingStyle === null
+      ? null
+      : resolveHeadingSegmentStyle({
+          theme,
+          breakpoint,
+          headingStyle,
+          variant,
+          color,
+          emphasis,
+          weight,
+          italic,
+        });
+
   const rendered = (
     <ReactNativeText
       accessibilityHint={accessibilityHint}
@@ -102,14 +123,16 @@ function TextInner({
       nativeID={nativeID}
       numberOfLines={numberOfLines}
       selectable={selectable}
-      style={[textLayoutStyle, resolvedStyle, style]}
+      style={
+        segmentStyle === null ? [textLayoutStyle, resolvedStyle, style] : [segmentStyle, style]
+      }
       testID={testID}
     >
       {content}
     </ReactNativeText>
   );
 
-  return selectionDecoration === undefined ? (
+  return selectionDecoration === undefined || headingStyle !== null ? (
     rendered
   ) : (
     <View selectionDecoration={selectionDecoration}>{rendered}</View>

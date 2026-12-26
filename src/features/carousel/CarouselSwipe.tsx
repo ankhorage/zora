@@ -11,7 +11,7 @@ import type { CarouselSwipeProps } from './CarouselSwipeProps';
 import { resolveCarouselSwipeDirection } from './resolveCarouselSwipeDirection';
 
 /*** Recognizes native horizontal carousel swipes while leaving vertical scrolling and child presses intact. */
-export function CarouselSwipe({ children, enabled, onSwipe }: CarouselSwipeProps) {
+export function CarouselSwipe({ children, enabled, onSwipe, style }: CarouselSwipeProps) {
   /*** Commits a completed native pan while ignoring active, failed, and cancelled state changes. */
   const handleGestureStateChange = (
     event: HandlerStateChangeEvent<PanGestureHandlerEventPayload>,
@@ -32,7 +32,9 @@ export function CarouselSwipe({ children, enabled, onSwipe }: CarouselSwipeProps
       failOffsetY={[-10, 10]}
       onHandlerStateChange={handleGestureStateChange}
     >
-      <View style={{ bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 }}>{children}</View>
+      <View style={[{ bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 }, style]}>
+        {children}
+      </View>
     </PanGestureHandler>
   );
 }

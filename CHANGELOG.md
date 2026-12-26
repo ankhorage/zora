@@ -1,5 +1,23 @@
 # Changelog
 
+## 36.6.0
+
+### Minor Changes
+
+- c2ec834: Close three manifest contract gaps used by website migration:
+
+  - `Grid` publishes the responsive `width`, `minWidth` and `maxWidth` bounds `View` publishes.
+  - `Link` accepts non-interactive visuals (`FontGlyph`, `Icon`, `Image`) in the new `leading` and
+    `trailing` slots, inside the same link.
+  - `Heading` accepts `Text` children which inherit the heading typography and override only what they
+    set. On web, explicit line breaks in heading content are now kept, as they already are on native.
+
+## 36.5.0
+
+### Minor Changes
+
+- 91c521d: Add the Carousel card-pile presentation.
+
 ## 36.4.0
 
 ### Minor Changes

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.4.0",
+      "value": "v36.6.0",
       "color": "cb3837"
     },
     {
@@ -1879,6 +1879,7 @@
       "dependencies": [],
       "exports": [
         "Carousel",
+        "CarouselPresentation",
         "CarouselProps",
         "CarouselSlide",
         "CarouselTransition"
@@ -5471,7 +5472,7 @@
       "path": "src/features/link/adapters/inbound/Link.native.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "src/features/link/adapters/inbound/LinkContent.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/link.ts"
       ],
@@ -5491,12 +5492,24 @@
       "path": "src/features/link/adapters/inbound/Link.web.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "src/features/link/adapters/inbound/LinkContent.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/link.ts"
       ],
       "exports": [
         "Link"
+      ]
+    },
+    {
+      "path": "src/features/link/adapters/inbound/LinkContent.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/adapters/inbound/View.tsx",
+        "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "src/types/link.ts"
+      ],
+      "exports": [
+        "LinkContent"
       ]
     },
     {
@@ -9326,6 +9339,7 @@
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
         "src/features/typography/utils/headingThemeRecipeMeta.ts",
         "src/features/typography/utils/resolveHeadingRecipe.ts",
         "src/features/typography/utils/resolveHeadingSizeFromLevel.ts",
@@ -9337,6 +9351,14 @@
       ]
     },
     {
+      "path": "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "HeadingSegmentContext"
+      ]
+    },
+    {
       "path": "src/features/typography/adapters/inbound/Text.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -9344,6 +9366,8 @@
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
+        "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
         "src/features/typography/utils/resolveTextStyle.ts",
         "src/features/typography/utils/resolveTextThemeRecipe.ts",
         "src/features/typography/utils/textThemeRecipeMeta.ts",
@@ -9432,6 +9456,18 @@
       ],
       "exports": [
         "resolveHeadingRecipe"
+      ]
+    },
+    {
+      "path": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "src/features/typography/utils/resolveTypographyStyleTokens.ts",
+        "src/types/text.ts"
+      ],
+      "exports": [
+        "resolveHeadingSegmentStyle"
       ]
     },
     {
@@ -9926,6 +9962,7 @@
         "Card",
         "CardProps",
         "Carousel",
+        "CarouselPresentation",
         "CarouselProps",
         "CarouselSlide",
         "CarouselTransition",
@@ -10870,6 +10907,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "CarouselPresentation",
         "CarouselProps",
         "CarouselSlide",
         "CarouselTransition"
@@ -18386,19 +18424,41 @@
       ],
       "signatures": [
         {
-          "label": "({\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}: CarouselProps) => React.JSX.Element | null",
+          "label": "({\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  presentation = 'slide',\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}: CarouselProps) => React.ReactNode",
           "parameters": [
             {
-              "name": "{\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}",
+              "name": "{\n  slides: providedSlides,\n  children,\n  interactionPolicy,\n  index,\n  defaultIndex,\n  onIndexChange,\n  autoPlay,\n  paused,\n  presentation = 'slide',\n  loop,\n  intervalMs,\n  transition = 'fade',\n  enterDurationMs = 1200,\n  exitDurationMs = 800,\n  initialScale = 1.06,\n  animateOnMount = false,\n  reducedMotion,\n  showProgress = true,\n  progressHeight = 4,\n  progressTrackColor,\n  progressIndicatorColor,\n  progressTrackStyle,\n  progressIndicatorStyle,\n  showArrows = false,\n  showIndicators = false,\n  previousLabel = 'Previous slide',\n  nextLabel = 'Next slide',\n  controlColor,\n  controlBackgroundColor,\n  controlsStyle,\n  activeIndicatorColor,\n  inactiveIndicatorColor,\n  indicatorsStyle,\n  resizeMode = 'cover',\n  imageStyle,\n  style,\n  renderImage,\n  testID,\n}",
               "type": "CarouselProps",
               "required": true,
               "description": null
             }
           ],
-          "returnType": "React.JSX.Element | null",
+          "returnType": "React.ReactNode",
           "returnDescription": null
         }
       ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "CarouselPresentation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/carousel.ts",
+      "sourceLocation": {
+        "filePath": "src/types/carousel.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
       "members": [],
       "structuredRows": []
     },
@@ -18413,13 +18473,14 @@
       "modulePath": "src/types/carousel.ts",
       "sourceLocation": {
         "filePath": "src/types/carousel.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "CarouselPresentation",
         "CarouselSlide",
         "CarouselTransition"
       ],
@@ -18573,6 +18634,13 @@
           "description": null
         },
         {
+          "name": "presentation",
+          "kind": "property",
+          "type": "CarouselPresentation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "previousLabel",
           "kind": "property",
           "type": "string | undefined",
@@ -18698,7 +18766,7 @@
       "modulePath": "src/types/carousel.ts",
       "sourceLocation": {
         "filePath": "src/types/carousel.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -30965,7 +31033,7 @@
     {
       "name": "Heading",
       "title": null,
-      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.",
+      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` children format parts of one heading; they inherit its typography and\noverride only what they set. Line breaks in the content are kept.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -30973,7 +31041,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 23,
+        "line": 28,
         "column": 14
       },
       "exportPaths": [
@@ -33568,6 +33636,13 @@
           "description": null
         },
         {
+          "name": "leading",
+          "kind": "property",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "mode",
           "kind": "property",
           "type": "ZoraThemeMode | undefined",
@@ -33599,6 +33674,13 @@
           "name": "themeId",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailing",
+          "kind": "property",
+          "type": "React.ReactNode",
           "required": false,
           "description": null
         },
@@ -50839,7 +50921,7 @@
     {
       "name": "Text",
       "title": null,
-      "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.",
+      "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.\nInside a `Heading` it is an inline segment which inherits the heading typography\nand overrides only the typography props set on it.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -50847,7 +50929,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 22,
+        "line": 27,
         "column": 14
       },
       "exportPaths": [
@@ -65585,6 +65667,13 @@
           "description": null
         },
         {
+          "name": "presentation",
+          "type": "CarouselPresentation | undefined",
+          "required": false,
+          "defaultValue": "'slide'",
+          "description": null
+        },
+        {
           "name": "previousLabel",
           "type": "string | undefined",
           "required": false,
@@ -71198,14 +71287,14 @@
     },
     {
       "name": "Heading",
-      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.",
+      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` children format parts of one heading; they inherit its typography and\noverride only what they set. Line breaks in the content are kept.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 23,
+        "line": 28,
         "column": 14
       },
       "exportPaths": [
@@ -72785,6 +72874,12 @@
           "description": null
         },
         {
+          "name": "leading",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "mode",
           "type": "ZoraThemeMode | undefined",
           "required": false,
@@ -72811,6 +72906,12 @@
         {
           "name": "themeId",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "trailing",
+          "type": "React.ReactNode",
           "required": false,
           "description": null
         },
@@ -82817,14 +82918,14 @@
     },
     {
       "name": "Text",
-      "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.",
+      "description": "Structured copy primitive for theme-aware app text.\n\n`Text` owns normal body, caption, label, code, and supporting-copy variants so\nconsumers do not need to import lower-level Surface typography directly.\nInside a `Heading` it is an inline segment which inherits the heading typography\nand overrides only the typography props set on it.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 22,
+        "line": 27,
         "column": 14
       },
       "exportPaths": [
@@ -88360,13 +88461,35 @@
       }
     },
     {
+      "name": "renderCarouselPresentation",
+      "description": "Select the requested presentation without changing Carousel selection state or slide order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 262,
+        "column": 1
+      }
+    },
+    {
+      "name": "CarouselCardPile",
+      "description": "Present the selected card above its following cards while delegating selection to Carousel.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/carousel/Carousel.tsx",
+        "line": 284,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveCarouselSlides",
       "description": "Preserves explicit React slides while deriving stable slide identities from keyed manifest nodes.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 240,
+        "line": 344,
         "column": 1
       }
     },
@@ -88377,7 +88500,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 253,
+        "line": 357,
         "column": 1
       }
     },
@@ -88388,7 +88511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 260,
+        "line": 364,
         "column": 1
       }
     },
@@ -88399,7 +88522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 286,
+        "line": 390,
         "column": 1
       }
     },
@@ -88410,7 +88533,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 429,
+        "line": 533,
         "column": 1
       }
     },
@@ -88421,7 +88544,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 441,
+        "line": 545,
         "column": 1
       }
     },
@@ -88432,7 +88555,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 447,
+        "line": 551,
         "column": 1
       }
     },
@@ -88443,7 +88566,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 457,
+        "line": 561,
         "column": 1
       }
     },
@@ -88454,7 +88577,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 463,
+        "line": 567,
         "column": 1
       }
     },
@@ -88465,7 +88588,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 487,
+        "line": 591,
         "column": 1
       }
     },
@@ -88476,7 +88599,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 539,
+        "line": 643,
         "column": 1
       }
     },
@@ -88487,7 +88610,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 587,
+        "line": 691,
         "column": 1
       }
     },
@@ -94663,6 +94786,17 @@
       }
     },
     {
+      "name": "LinkContent",
+      "description": "Lays out the link label together with its optional leading and trailing visuals.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/link/adapters/inbound/LinkContent.tsx",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
       "name": "LinkLabel",
       "description": "Renders the underlined link label shared by the native and web link adapters.",
       "see": [],
@@ -99080,7 +99214,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 38,
+        "line": 43,
         "column": 1
       }
     },
@@ -99091,7 +99225,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 49,
+        "line": 54,
         "column": 1
       }
     },
@@ -99102,7 +99236,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 37,
+        "line": 42,
         "column": 1
       }
     },
@@ -99113,7 +99247,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 52,
+        "line": 57,
         "column": 1
       }
     },
@@ -99147,6 +99281,28 @@
       "sourceLocation": {
         "filePath": "src/features/typography/utils/resolveHeadingRecipe.ts",
         "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveHeadingSegmentStyle",
+      "description": "Resolves only the typography a Text segment states explicitly, so that everything else is\ninherited from the enclosing heading. Alignment belongs to the heading and is not resolved.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveWeightName",
+      "description": "Maps a resolved theme font weight back to its semantic weight name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "line": 72,
         "column": 1
       }
     },
@@ -108160,6 +108316,21 @@
         "sourcePath": "src/features/typography/utils/resolveHeadingRecipe.ts"
       },
       {
+        "fromPath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "toPath": "src/types/text.ts",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromPath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "toPath": "src/features/typography/utils/resolveTextVariantRecipe.ts",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromPath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "toPath": "src/features/typography/utils/resolveTypographyStyleTokens.ts",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
         "fromPath": "src/features/typography/utils/resolveHeadingSizeFromLevel.ts",
         "toPath": "src/types/heading.ts",
         "sourcePath": "src/features/typography/utils/resolveHeadingSizeFromLevel.ts"
@@ -111076,7 +111247,7 @@
       },
       {
         "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
-        "toPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "toPath": "src/features/link/adapters/inbound/LinkContent.tsx",
         "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
       },
       {
@@ -111096,8 +111267,23 @@
       },
       {
         "fromPath": "src/features/link/adapters/inbound/Link.web.tsx",
-        "toPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "toPath": "src/features/link/adapters/inbound/LinkContent.tsx",
         "sourcePath": "src/features/link/adapters/inbound/Link.web.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkContent.tsx",
+        "toPath": "src/types/link.ts",
+        "sourcePath": "src/features/link/adapters/inbound/LinkContent.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkContent.tsx",
+        "toPath": "src/features/layout/adapters/inbound/View.tsx",
+        "sourcePath": "src/features/link/adapters/inbound/LinkContent.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkContent.tsx",
+        "toPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "sourcePath": "src/features/link/adapters/inbound/LinkContent.tsx"
       },
       {
         "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
@@ -112930,6 +113116,11 @@
         "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
       },
       {
+        "fromPath": "src/features/typography/adapters/inbound/Heading.tsx",
+        "toPath": "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
+        "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
+      },
+      {
         "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
         "toPath": "src/types/text.ts",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
@@ -112956,6 +113147,11 @@
       },
       {
         "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
+        "toPath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
+      },
+      {
+        "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
         "toPath": "src/features/typography/utils/resolveTextStyle.ts",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
       },
@@ -112967,6 +113163,11 @@
       {
         "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
         "toPath": "src/features/typography/utils/textThemeRecipeMeta.ts",
+        "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
+      },
+      {
+        "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
+        "toPath": "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
       },
       {
@@ -113863,6 +114064,12 @@
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
+        "fromSymbol": "Carousel",
+        "toSymbol": "renderCarouselPresentation",
+        "callExpression": "renderCarouselPresentation",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
         "fromSymbol": "src/features/carousel/Carousel.tsx",
         "toSymbol": "setWidth",
         "callExpression": "setWidth",
@@ -113878,6 +114085,12 @@
         "fromSymbol": "src/features/carousel/Carousel.tsx",
         "toSymbol": "markSlideLoaded",
         "callExpression": "markSlideLoaded",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "src/features/carousel/Carousel.tsx",
+        "toSymbol": "renderImage",
+        "callExpression": "renderImage",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
@@ -119177,6 +119390,30 @@
         "toSymbol": "resolveHeadingLevelFromSize",
         "callExpression": "resolveHeadingLevelFromSize",
         "sourcePath": "src/features/typography/utils/resolveHeadingRecipe.ts"
+      },
+      {
+        "fromSymbol": "resolveHeadingSegmentStyle",
+        "toSymbol": "resolveResponsive",
+        "callExpression": "resolveResponsive",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromSymbol": "resolveHeadingSegmentStyle",
+        "toSymbol": "resolveTextVariantRecipe",
+        "callExpression": "resolveTextVariantRecipe",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromSymbol": "resolveHeadingSegmentStyle",
+        "toSymbol": "resolveTypographyStyleTokens",
+        "callExpression": "resolveTypographyStyleTokens",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
+      },
+      {
+        "fromSymbol": "resolveHeadingSegmentStyle",
+        "toSymbol": "resolveWeightName",
+        "callExpression": "resolveWeightName",
+        "sourcePath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts"
       },
       {
         "fromSymbol": "resolveHeadingThemeRecipe",
@@ -125437,6 +125674,12 @@
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
       },
       {
+        "fromSymbol": "TextInner",
+        "toSymbol": "resolveHeadingSegmentStyle",
+        "callExpression": "resolveHeadingSegmentStyle",
+        "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
+      },
+      {
         "fromSymbol": "src/features/uploader/adapters/inbound/Uploader.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
@@ -127963,6 +128206,11 @@
       },
       {
         "fromSymbol": "CarouselProps",
+        "toType": "CarouselPresentation",
+        "sourcePath": "src/types/carousel.ts"
+      },
+      {
+        "fromSymbol": "CarouselProps",
         "toType": "CarouselSlide",
         "sourcePath": "src/types/carousel.ts"
       },
@@ -128024,6 +128272,11 @@
       {
         "fromSymbol": "Carousel",
         "toType": "React",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromSymbol": "Carousel",
+        "toType": "ReactNode",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
@@ -135243,14 +135496,20 @@
       },
       {
         "fromComponent": "Carousel",
+        "toComponent": "CarouselCardPile",
+        "jsxElement": "<CarouselCardPile\n        activeIndex={activeIndex}\n        controlledWithoutHandler={controlledWithoutHandler}\n        imageStyle={imageStyle}\n        navigate={navigate}\n        renderImage={renderImage}\n        resizeMode={resizeMode}\n        slides={slides}\n        testID={testID}\n      />",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
+        "fromComponent": "Carousel",
         "toComponent": "View",
-        "jsxElement": "<View\n      style={[{ position: 'relative', overflow: 'hidden', width: '100%', height: '100%' }, style]}\n      testID={testID}\n      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}\n    >",
+        "jsxElement": "<View\n        style={[{ height: '100%', overflow: 'hidden', position: 'relative', width: '100%' }, style]}\n        testID={testID}\n        onLayout={(event) => setWidth(event.nativeEvent.layout.width)}\n      >",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
         "fromComponent": "Carousel",
         "toComponent": "CarouselSwipe",
-        "jsxElement": "<CarouselSwipe\n        enabled={!controlledWithoutHandler && slides.length > 1}\n        onSwipe={(swipeDirection) => navigate(activeIndex + swipeDirection, swipeDirection)}\n      >",
+        "jsxElement": "<CarouselSwipe\n          enabled={!controlledWithoutHandler && slides.length > 1}\n          onSwipe={(swipeDirection) => navigate(activeIndex + swipeDirection, swipeDirection)}\n        >",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
@@ -135262,25 +135521,25 @@
       {
         "fromComponent": "Carousel",
         "toComponent": "CarouselLayer",
-        "jsxElement": "<CarouselLayer\n                    active={activeIndex === slideIndex}\n                    animate={slides.length > 1}\n                    animateOnMount={animateOnMount || activeIndex !== initialIndex}\n                    direction={direction}\n                    enterDurationMs={enterDurationMs}\n                    exitDurationMs={exitDurationMs}\n                    imageStyle={imageStyle}\n                    initialScale={initialScale}\n                    key={slide.key}\n                    reducedMotion={shouldReduceMotion}\n                    renderImage={renderImage}\n                    resizeMode={resizeMode}\n                    slide={slide}\n                    slideIndex={slideIndex}\n                    transition={transition}\n                    width={width}\n                    onImageLoad={() => markSlideLoaded(slide.key)}\n                    onTransitionComplete={completeTransition}\n                  />",
+        "jsxElement": "<CarouselLayer\n                      active={activeIndex === slideIndex}\n                      animate={slides.length > 1}\n                      animateOnMount={animateOnMount || activeIndex !== initialIndex}\n                      direction={direction}\n                      enterDurationMs={enterDurationMs}\n                      exitDurationMs={exitDurationMs}\n                      imageStyle={imageStyle}\n                      initialScale={initialScale}\n                      key={slide.key}\n                      reducedMotion={shouldReduceMotion}\n                      renderImage={renderImage}\n                      resizeMode={resizeMode}\n                      slide={slide}\n                      slideIndex={slideIndex}\n                      transition={transition}\n                      width={width}\n                      onImageLoad={() => markSlideLoaded(slide.key)}\n                      onTransitionComplete={completeTransition}\n                    />",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
         "fromComponent": "Carousel",
         "toComponent": "CarouselControls",
-        "jsxElement": "<CarouselControls\n        activeIndex={activeIndex}\n        canNext={canNext}\n        canPrevious={canPrevious}\n        controlBackgroundColor={\n          resolvePaint(theme, controlBackgroundColor) ?? theme.semantics.surface.raised\n        }\n        controlColor={resolvePaint(theme, controlColor) ?? theme.semantics.content.default}\n        controlledWithoutHandler={controlledWithoutHandler}\n        controlsStyle={controlsStyle}\n        navigate={navigate}\n        nextLabel={nextLabel}\n        previousLabel={previousLabel}\n        show={showArrows && slides.length > 1}\n        testID={testID}\n      />",
+        "jsxElement": "<CarouselControls\n          activeIndex={activeIndex}\n          canNext={canNext}\n          canPrevious={canPrevious}\n          controlBackgroundColor={\n            resolvePaint(theme, controlBackgroundColor) ?? theme.semantics.surface.raised\n          }\n          controlColor={resolvePaint(theme, controlColor) ?? theme.semantics.content.default}\n          controlledWithoutHandler={controlledWithoutHandler}\n          controlsStyle={controlsStyle}\n          navigate={navigate}\n          nextLabel={nextLabel}\n          previousLabel={previousLabel}\n          show={showArrows && slides.length > 1}\n          testID={testID}\n        />",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
         "fromComponent": "Carousel",
         "toComponent": "CarouselIndicators",
-        "jsxElement": "<CarouselIndicators\n        activeColor={markerColor}\n        activeIndex={activeIndex}\n        controlledWithoutHandler={controlledWithoutHandler}\n        idleColor={idleMarkerColor}\n        indicatorsStyle={indicatorsStyle}\n        navigate={navigate}\n        show={showIndicators && slides.length > 1}\n        slides={slides}\n        testID={testID}\n      />",
+        "jsxElement": "<CarouselIndicators\n          activeColor={markerColor}\n          activeIndex={activeIndex}\n          controlledWithoutHandler={controlledWithoutHandler}\n          idleColor={idleMarkerColor}\n          indicatorsStyle={indicatorsStyle}\n          navigate={navigate}\n          show={showIndicators && slides.length > 1}\n          slides={slides}\n          testID={testID}\n        />",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
         "fromComponent": "Carousel",
         "toComponent": "CarouselProgress",
-        "jsxElement": "<CarouselProgress\n        height={progressHeight}\n        indicatorColor={resolvePaint(theme, progressIndicatorColor) ?? theme.colors.primary}\n        indicatorStyle={progressIndicatorStyle}\n        progress={progress}\n        show={showProgress && slides.length > 1}\n        testID={testID}\n        trackColor={resolvePaint(theme, progressTrackColor) ?? theme.semantics.neutral.divider}\n        trackStyle={progressTrackStyle}\n      />",
+        "jsxElement": "<CarouselProgress\n          height={progressHeight}\n          indicatorColor={resolvePaint(theme, progressIndicatorColor) ?? theme.colors.primary}\n          indicatorStyle={progressIndicatorStyle}\n          progress={progress}\n          show={showProgress && slides.length > 1}\n          testID={testID}\n          trackColor={resolvePaint(theme, progressTrackColor) ?? theme.semantics.neutral.divider}\n          trackStyle={progressTrackStyle}\n        />",
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {

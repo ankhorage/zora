@@ -11,6 +11,7 @@ import type { UiComponentColorValue } from '@ankhorage/contracts';
 import type { InteractionPolicyProps } from '@ankhorage/surface';
 
 export type CarouselTransition = 'fade' | 'none' | 'slide';
+export type CarouselPresentation = 'card-pile' | 'slide';
 
 /** One presentation frame: an image, arbitrary React content, or both. */
 export interface CarouselSlide {
@@ -43,6 +44,8 @@ export interface CarouselProps extends InteractionPolicyProps {
   loop?: boolean;
   nextLabel?: string;
   paused?: boolean;
+  /** Changes only how the current and following slides are arranged. */
+  presentation?: CarouselPresentation;
   previousLabel?: string;
   progressHeight?: number;
   progressIndicatorColor?: UiComponentColorValue;

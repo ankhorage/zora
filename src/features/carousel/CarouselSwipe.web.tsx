@@ -5,7 +5,7 @@ import type { CarouselSwipeProps } from './CarouselSwipeProps';
 import { resolveCarouselSwipeDirection } from './resolveCarouselSwipeDirection';
 
 /*** Recognizes browser horizontal carousel swipes without claiming vertical nested scrolling. */
-export function CarouselSwipe({ children, enabled, onSwipe }: CarouselSwipeProps) {
+export function CarouselSwipe({ children, enabled, onSwipe, style }: CarouselSwipeProps) {
   const panResponder = React.useMemo(
     () =>
       PanResponder.create({
@@ -22,7 +22,7 @@ export function CarouselSwipe({ children, enabled, onSwipe }: CarouselSwipeProps
   return (
     <View
       {...(enabled ? panResponder.panHandlers : {})}
-      style={{ bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 }}
+      style={[{ bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 }, style]}
     >
       {children}
     </View>

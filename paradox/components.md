@@ -1506,6 +1506,7 @@ Export paths: `src/index.ts`
 | nextLabel | `string \| undefined` | no | `'Next slide'` |  |
 | onIndexChange | `(index: number) => void \| undefined` | no | — |  |
 | paused | `boolean \| undefined` | no | — |  |
+| presentation | `CarouselPresentation \| undefined` | no | `'slide'` |  |
 | previousLabel | `string \| undefined` | no | `'Previous slide'` |  |
 | progressHeight | `number \| undefined` | no | `4` |  |
 | progressIndicatorColor | `UiComponentColorValue \| undefined` | no | — |  |
@@ -2791,12 +2792,14 @@ Export paths: `src/index.ts`
 
 ## Heading
 
-Source: `src/features/typography/adapters/inbound/Heading.tsx:23:14`
+Source: `src/features/typography/adapters/inbound/Heading.tsx:28:14`
 
 Structured title primitive for accessible page, section, and card headings.
 
 `Heading` gives consumers a ZORA-owned title API with semantic levels,
 responsive sizes, and theme-aware emphasis while preserving header semantics.
+`Text` children format parts of one heading; they inherit its typography and
+override only what they set. Line breaks in the content are kept.
 
 Export paths: `src/index.ts`
 
@@ -3128,11 +3131,13 @@ Export paths: `src/index.ts`
 | href | `string` | yes | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
+| leading | `React.ReactNode` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | onPress | `((event: LinkPressEvent) => void) \| undefined` | no | — |  |
 | target | `LinkTarget \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
+| trailing | `React.ReactNode` | no | — |  |
 | variant | `Responsive<TextVariant> \| undefined` | no | — |  |
 | weight | `Responsive<TextWeight> \| undefined` | no | — |  |
 
@@ -5315,12 +5320,14 @@ Export paths: `src/index.ts`
 
 ## Text
 
-Source: `src/features/typography/adapters/inbound/Text.tsx:22:14`
+Source: `src/features/typography/adapters/inbound/Text.tsx:27:14`
 
 Structured copy primitive for theme-aware app text.
 
 `Text` owns normal body, caption, label, code, and supporting-copy variants so
 consumers do not need to import lower-level Surface typography directly.
+Inside a `Heading` it is an inline segment which inherits the heading typography
+and overrides only the typography props set on it.
 
 Export paths: `src/index.ts`
 

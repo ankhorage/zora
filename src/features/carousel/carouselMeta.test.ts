@@ -8,6 +8,11 @@ test('Carousel exposes keyed UiNode slides and normalized scalar selection event
   expect(carousel.directManifestNode).toBe(true);
   expect(carousel.allowedChildren).toEqual(carousel.slots?.children?.allowedChildren);
   expect(carousel.props.index).toMatchObject({ category: 'Selection', type: 'number' });
+  expect(carousel.props.presentation).toMatchObject({
+    default: 'slide',
+    enum: ['slide', 'card-pile'],
+    type: 'enum',
+  });
   expect(carousel.props.showArrows).toMatchObject({ default: true, type: 'boolean' });
   expect(carousel.events?.indexChange).toEqual({
     label: 'Selection change',
