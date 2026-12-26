@@ -1,4 +1,4 @@
-import type { MediaAssetReference } from '@ankhorage/contracts';
+import type { MediaAssetReference, UiComponentColorValue } from '@ankhorage/contracts';
 import type {
   MapCameraTarget,
   MapNativeConfiguration,
@@ -41,6 +41,39 @@ export interface MapMarker {
   title?: string;
 }
 
+/**
+ * A theme role, a swatch reference or an opaque `#RRGGBB` color. Overlays are solid, so the
+ * `alpha` of a swatch reference is not applied.
+ */
+export type MapOverlayColor = UiComponentColorValue;
+
+export interface MapFillStyle {
+  color: MapOverlayColor;
+}
+
+export interface MapLineStyle {
+  color: MapOverlayColor;
+  /** Width in display points. */
+  width?: number;
+}
+
+/** A filled, closed geographic boundary. Coordinates repeat the first point at the end. */
+export interface MapPolygon {
+  coordinates: readonly MapCoordinate[];
+  /** Stable and unique among all map overlays. */
+  id: string;
+  fill: MapFillStyle;
+  line?: MapLineStyle;
+}
+
+/** A geographic path rendered without a fill. */
+export interface MapPolyline {
+  coordinates: readonly MapCoordinate[];
+  /** Stable and unique among all map overlays. */
+  id: string;
+  line: MapLineStyle;
+}
+
 export interface MapMarkerPressEvent {
   id: string;
 }
@@ -62,6 +95,10 @@ export interface MapProps extends ZoraBaseProps {
   markers?: readonly MapMarker[];
   /** Native marker images loaded by the host application; never part of a manifest. Required on iOS and Android when a marker has an `appearance`; inject it like `web`. */
   native?: MapNativeConfiguration;
+  /** Filled geographic boundaries drawn on the map. */
+  polygons?: readonly MapPolygon[];
+  /** Geographic paths drawn on the map. */
+  polylines?: readonly MapPolyline[];
   /** Id of the highlighted marker. When omitted, selection follows marker presses. */
   selectedMarkerId?: string;
   /** Set to `false` when the caller composes its own selected-marker content. Defaults to `true`. */

@@ -16,6 +16,8 @@ test('Map is a direct manifest leaf exposing only serializable props', () => {
     'height',
     'inverted',
     'markers',
+    'polygons',
+    'polylines',
     'selectedMarkerId',
     'showSelectedSummary',
   ]);
@@ -45,8 +47,24 @@ test('Map exposes marker press and camera change events', () => {
   expect(ZORA_BINDABLE_COMPONENT_META.Map).toBeUndefined();
 });
 
+test('Map authors and binds polygon and polyline overlays', () => {
+  expect(mapMeta.props.polygons.itemSchema.map((item) => item.key)).toEqual([
+    'id',
+    'coordinates',
+    'fill',
+    'line',
+  ]);
+  expect(mapMeta.props.polylines.itemSchema.map((item) => item.key)).toEqual([
+    'id',
+    'coordinates',
+    'line',
+  ]);
+  expect(mapMeta.bindings.props.polygons.value).toEqual({ type: 'array' });
+  expect(mapMeta.bindings.props.polylines.value).toEqual({ type: 'array' });
+});
+
 test('Map binds the camera target and authors marker artwork as image media', () => {
-  expect(Object.keys(mapMeta.bindings.props)).toEqual(['cameraTarget']);
+  expect(Object.keys(mapMeta.bindings.props)).toEqual(['cameraTarget', 'polygons', 'polylines']);
 
   const appearance = mapMeta.props.markers.itemSchema.find((item) => item.key === 'appearance');
   const imageKeys =
