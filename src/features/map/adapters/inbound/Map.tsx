@@ -7,11 +7,13 @@ import { type MapMarkerAppearance as MapsMapMarkerAppearance, MapView } from '@a
 import type { MapMarkerAppearance, MapMarkerImageSource, MapProps } from '../../../../types/map';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
+import { toMapViewOverlays } from '../../utils/toMapViewOverlays';
 
 const DEFAULT_HEIGHT = 320;
 
-/*** Renders serializable markers on the released Ankhorage maps provider for iOS, Android and web.
+/*** Renders serializable markers, polygons and polylines on the released Ankhorage maps provider for iOS, Android and web.
  *
  * Manifest-based hosts supply the web provider configuration (`web.styleUrl`, `web.workerUrl`) and
  * the loaded native marker images (`native.markerImages`) through the Runtime `resolveNodeProps`
@@ -29,6 +31,8 @@ function MapInner({
   cameraTarget,
   markers = [],
   native,
+  polygons,
+  polylines,
   selectedMarkerId,
   showSelectedSummary = true,
   accessibilityLabel,
@@ -38,6 +42,7 @@ function MapInner({
   onCameraChange,
   testID,
 }: MapProps) {
+  const { theme } = useZoraTheme();
   const [pressedMarkerId, setPressedMarkerId] = React.useState<string | undefined>(undefined);
   const activeMarkerId = selectedMarkerId ?? pressedMarkerId;
   const selectedMarker = showSelectedSummary
@@ -53,6 +58,7 @@ function MapInner({
           {...(activeMarkerId === undefined ? {} : { selectedMarkerId: activeMarkerId })}
           {...(native === undefined ? {} : { native })}
           {...(web === undefined ? {} : { web })}
+          {...toMapViewOverlays({ theme, polygons, polylines })}
           interactive={interactionPolicy !== 'passive'}
           markers={markers.map(({ id, latitude, longitude, title, description, appearance }) => {
             const resolvedAppearance = resolveMapMarkerAppearance(appearance);

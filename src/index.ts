@@ -94,9 +94,14 @@ export type {
   MapCameraChangeEvent,
   MapCameraTarget,
   MapCoordinate,
+  MapFillStyle,
+  MapLineStyle,
   MapMarker,
   MapMarkerAppearance,
   MapMarkerPressEvent,
+  MapOverlayColor,
+  MapPolygon,
+  MapPolyline,
   MapProps,
 } from './features/map/public';
 export { Map } from './features/map/public';

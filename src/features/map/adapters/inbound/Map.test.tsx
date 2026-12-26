@@ -4,6 +4,8 @@ import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import { createTheme } from '@ankhorage/surface/theme';
+
 import type { MapProps } from '../../../../types/map';
 
 interface CapturedMapViewProps {
@@ -16,6 +18,8 @@ interface CapturedMapViewProps {
   initialCamera?: unknown;
   interactive?: boolean;
   native?: unknown;
+  polygons?: unknown;
+  polylines?: unknown;
   selectedMarkerId?: string;
   onCameraChange: (event: { camera: { center: { latitude: number; longitude: number } } }) => void;
   onMarkerPress: (event: { marker: { id: string } }) => void;
@@ -35,6 +39,13 @@ await mock.module('react-native', () => ({
     resolveAssetSource: (_source: number | { uri?: string }) => ({ uri: 'web-marker.png' }),
   },
   Platform: { OS: 'native' },
+}));
+
+const themeMode = { harmony: 'analogous', primaryColor: '#3366ff' } as const;
+const theme = createTheme({ id: 'map', name: 'Map', light: themeMode, dark: themeMode }, 'light');
+
+await mock.module('../../../theme/composition/useZoraTheme', () => ({
+  useZoraTheme: () => ({ theme }),
 }));
 
 await mock.module('../../../layout/public', () => ({
@@ -227,5 +238,34 @@ test('showSelectedSummary false suppresses the summary but keeps the selected pr
   expect(events).toEqual([{ id: 'a' }]);
   expect(captured.current?.selectedMarkerId).toBe('a');
   expect(view.host.textContent).not.toContain('Alpha');
+  view.unmount();
+});
+
+test('passes polygon and polyline overlays to the provider with concrete colors', () => {
+  const coordinates = [
+    { latitude: 1, longitude: 2 },
+    { latitude: 3, longitude: 4 },
+  ];
+  const view = renderMap({
+    markers,
+    polygons: [{ coordinates, fill: { color: 'primary' }, id: 'area' }],
+    polylines: [{ coordinates, id: 'path', line: { color: '#112233', width: 2 } }],
+  });
+
+  expect(captured.current?.polygons).toEqual([
+    { coordinates, fill: { color: theme.semantics.action.primary.base }, id: 'area' },
+  ]);
+  expect(captured.current?.polylines).toEqual([
+    { coordinates, id: 'path', line: { color: '#112233', width: 2 } },
+  ]);
+  expect(captured.current?.markers).toHaveLength(2);
+  view.unmount();
+});
+
+test('omits the overlay props when no overlays are authored', () => {
+  const view = renderMap({ markers });
+
+  expect(captured.current).not.toHaveProperty('polygons');
+  expect(captured.current).not.toHaveProperty('polylines');
   view.unmount();
 });

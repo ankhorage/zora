@@ -1,9 +1,39 @@
+import { SURFACE_COLORS } from '@ankhorage/surface/color';
+
 import type { ZoraComponentMeta } from '../../types/authoring';
 
 const coordinateItemSchema = [
   { key: 'latitude', schema: { category: 'Content', label: 'Latitude', type: 'number' } },
   { key: 'longitude', schema: { category: 'Content', label: 'Longitude', type: 'number' } },
 ] as const;
+
+const overlayColorSchema = {
+  category: 'Style',
+  label: 'Color',
+  type: 'color',
+  colorDomain: { roles: SURFACE_COLORS, scalar: 'opaqueHex', swatchReference: true },
+  enum: [...SURFACE_COLORS],
+} as const;
+
+const overlayCoordinatesSchema = {
+  key: 'coordinates',
+  schema: {
+    type: 'array',
+    category: 'Content',
+    label: 'Coordinates',
+    itemSchema: coordinateItemSchema,
+  },
+} as const;
+
+const lineStyleItemSchema = [
+  { key: 'color', schema: overlayColorSchema },
+  { key: 'width', schema: { category: 'Style', label: 'Width', type: 'number' } },
+] as const;
+
+const lineStyleSchema = {
+  key: 'line',
+  schema: { type: 'object', category: 'Style', label: 'Line', itemSchema: lineStyleItemSchema },
+} as const;
 
 const cameraChangePayloadFields = [
   { label: 'Latitude', path: 'latitude', type: 'number' },
@@ -33,6 +63,16 @@ export const mapMeta = {
             { label: 'Zoom', path: 'zoom', required: true, type: 'number' },
           ],
         },
+      },
+      polygons: {
+        label: 'Polygons',
+        description: 'Filled geographic boundaries drawn on the map.',
+        value: { type: 'array' },
+      },
+      polylines: {
+        label: 'Polylines',
+        description: 'Geographic paths drawn on the map.',
+        value: { type: 'array' },
       },
     },
     events: {
@@ -157,6 +197,37 @@ export const mapMeta = {
             ],
           },
         },
+      ],
+      authoring: { authority: 'instance' },
+    },
+    polygons: {
+      type: 'array',
+      category: 'Content',
+      label: 'Polygons',
+      itemSchema: [
+        { key: 'id', schema: { category: 'Content', label: 'Id', type: 'string' } },
+        overlayCoordinatesSchema,
+        {
+          key: 'fill',
+          schema: {
+            type: 'object',
+            category: 'Style',
+            label: 'Fill',
+            itemSchema: [{ key: 'color', schema: overlayColorSchema }],
+          },
+        },
+        lineStyleSchema,
+      ],
+      authoring: { authority: 'instance' },
+    },
+    polylines: {
+      type: 'array',
+      category: 'Content',
+      label: 'Polylines',
+      itemSchema: [
+        { key: 'id', schema: { category: 'Content', label: 'Id', type: 'string' } },
+        overlayCoordinatesSchema,
+        lineStyleSchema,
       ],
       authoring: { authority: 'instance' },
     },
