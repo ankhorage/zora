@@ -32,6 +32,7 @@ await mock.module('react-native', () => ({
   FlatList: NativeFlatList,
   Platform: { OS: 'web' },
   SectionList: NativeSectionList,
+  StyleSheet: { flatten: (style: object) => style },
   Text: () => null,
 }));
 await mock.module('@ankhorage/surface', () => ({
