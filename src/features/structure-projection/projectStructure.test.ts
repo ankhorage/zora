@@ -545,9 +545,8 @@ describe('projectStructure review contracts', () => {
     });
     expect(writableIds(result)).toEqual([]);
     expect(Object.keys(result.bindings).some((id) => /:(add|remove)/.test(id))).toBe(false);
-    const controls = flatten(result.node).filter((node) => node.type === 'TextInput');
-    expect(controls.length).toBeGreaterThan(0);
-    expect(controls.every((node) => node.props?.readOnly === true)).toBe(true);
+    const types = new Set(flatten(result.node).map((node) => node.type));
+    expect(types).toEqual(new Set(['Card', 'Text', 'View']));
   });
 
   test('keeps a read-only collection from adding, removing or editing its entries', () => {
@@ -694,7 +693,12 @@ describe('projectStructure through the Runtime action path', () => {
       resolveReference,
       mode: 'read',
     });
-    expect(flatten(readOnly.node).map((node) => node.id)).toEqual(
+    // Read-only values carry their own label text where a Field labelled the control.
+    expect(
+      flatten(readOnly.node)
+        .map((node) => node.id)
+        .filter((id) => !id.endsWith(':label')),
+    ).toEqual(
       flatten(edited.node)
         .map((node) => node.id)
         .filter((id) => !/:(add|entry|move-(?:up|down)|optional|remove)$/u.test(id)),

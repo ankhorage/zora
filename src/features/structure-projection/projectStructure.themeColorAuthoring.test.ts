@@ -378,7 +378,7 @@ describe('projectStructure theme color authoring', () => {
     expect(session.shown(control, 'primaryColor')).toBe('#ff8800');
   });
 
-  test('keeps the text control for read-only and non-hex color positions', () => {
+  test('shows read-only colors as values and keeps the text control for non-hex ones', () => {
     const hints: StructurePresentation = { '': { editor: 'color' } };
     const project = (value: string, projectionMode: 'edit' | 'read') => {
       const result = projectStructure({
@@ -395,7 +395,7 @@ describe('projectStructure theme color authoring', () => {
         codes: result.diagnostics.map((diagnostic) => diagnostic.code),
       };
     };
-    expect(project('#111111', 'read')).toEqual({ types: ['Field', 'TextInput'], codes: [] });
+    expect(project('#111111', 'read')).toEqual({ types: ['View', 'Text', 'Text'], codes: [] });
     expect(project('blue', 'edit')).toEqual({
       types: ['Field', 'TextInput'],
       codes: ['incompatible-presentation'],
