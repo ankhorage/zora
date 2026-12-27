@@ -2794,14 +2794,14 @@ Export paths: `src/index.ts`
 
 ## Heading
 
-Source: `src/features/typography/adapters/inbound/Heading.tsx:28:14`
+Source: `src/features/typography/adapters/inbound/Heading.tsx:29:14`
 
 Structured title primitive for accessible page, section, and card headings.
 
 `Heading` gives consumers a ZORA-owned title API with semantic levels,
 responsive sizes, and theme-aware emphasis while preserving header semantics.
-`Text` children format parts of one heading; they inherit its typography and
-override only what they set. Line breaks in the content are kept.
+`Text` and `Link` children format parts of one heading; they inherit its
+typography and override only what they set. Line breaks in the content are kept.
 
 Export paths: `src/index.ts`
 
@@ -5325,7 +5325,7 @@ Export paths: `src/index.ts`
 
 ## Text
 
-Source: `src/features/typography/adapters/inbound/Text.tsx:27:14`
+Source: `src/features/typography/adapters/inbound/Text.tsx:28:14`
 
 Structured copy primitive for theme-aware app text.
 

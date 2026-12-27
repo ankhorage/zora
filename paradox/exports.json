@@ -18756,7 +18756,7 @@
   {
     "name": "Heading",
     "title": null,
-    "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` children format parts of one heading; they inherit its typography and\noverride only what they set. Line breaks in the content are kept.",
+    "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` and `Link` children format parts of one heading; they inherit its\ntypography and override only what they set. Line breaks in the content are kept.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -18764,7 +18764,7 @@
     "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
     "sourceLocation": {
       "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-      "line": 28,
+      "line": 29,
       "column": 14
     },
     "exportPaths": [
@@ -38873,7 +38873,7 @@
     "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
     "sourceLocation": {
       "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-      "line": 27,
+      "line": 28,
       "column": 14
     },
     "exportPaths": [

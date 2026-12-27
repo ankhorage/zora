@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.10.4
+
+### Patch Changes
+
+- 9472ccf: Allow canonical Link segments within Heading content while preserving heading semantics, inherited typography, and native navigation.
+
 ## 36.10.3
 
 ### Patch Changes

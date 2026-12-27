@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.10.3",
+      "value": "v36.10.4",
       "color": "cb3837"
     },
     {
@@ -5499,6 +5499,7 @@
       "dependencies": [
         "src/features/link/adapters/inbound/LinkContent.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
         "src/types/link.ts"
       ],
       "exports": [
@@ -5542,9 +5543,13 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/link/utils/linkThemeRecipeMeta.ts",
+        "src/features/theme/composition/useZoraTheme.ts",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
         "src/features/typography/public.ts",
+        "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
         "src/features/typography/utils/resolveTextThemeRecipe.ts",
+        "src/features/typography/utils/resolveWebTextStyle.ts",
         "src/types/link.ts"
       ],
       "exports": [
@@ -9404,6 +9409,7 @@
         "src/features/typography/utils/resolveHeadingRecipe.ts",
         "src/features/typography/utils/resolveHeadingSizeFromLevel.ts",
         "src/features/typography/utils/resolveHeadingThemeRecipe.ts",
+        "src/features/typography/utils/resolveWebTextStyle.ts",
         "src/types/heading.ts"
       ],
       "exports": [
@@ -9430,6 +9436,7 @@
         "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
         "src/features/typography/utils/resolveTextStyle.ts",
         "src/features/typography/utils/resolveTextThemeRecipe.ts",
+        "src/features/typography/utils/resolveWebTextStyle.ts",
         "src/features/typography/utils/textThemeRecipeMeta.ts",
         "src/types/text.ts"
       ],
@@ -9603,6 +9610,14 @@
       ],
       "exports": [
         "resolveTypographyThemeRecipeFields"
+      ]
+    },
+    {
+      "path": "src/features/typography/utils/resolveWebTextStyle.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveWebTextStyle"
       ]
     },
     {
@@ -31201,7 +31216,7 @@
     {
       "name": "Heading",
       "title": null,
-      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` children format parts of one heading; they inherit its typography and\noverride only what they set. Line breaks in the content are kept.",
+      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` and `Link` children format parts of one heading; they inherit its\ntypography and override only what they set. Line breaks in the content are kept.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -31209,7 +31224,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 28,
+        "line": 29,
         "column": 14
       },
       "exportPaths": [
@@ -51318,7 +51333,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 27,
+        "line": 28,
         "column": 14
       },
       "exportPaths": [
@@ -71688,14 +71703,14 @@
     },
     {
       "name": "Heading",
-      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` children format parts of one heading; they inherit its typography and\noverride only what they set. Line breaks in the content are kept.",
+      "description": "Structured title primitive for accessible page, section, and card headings.\n\n`Heading` gives consumers a ZORA-owned title API with semantic levels,\nresponsive sizes, and theme-aware emphasis while preserving header semantics.\n`Text` and `Link` children format parts of one heading; they inherit its\ntypography and override only what they set. Line breaks in the content are kept.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/typography/adapters/inbound/Heading.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 28,
+        "line": 29,
         "column": 14
       },
       "exportPaths": [
@@ -83344,7 +83359,7 @@
       "modulePath": "src/features/typography/adapters/inbound/Text.tsx",
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 27,
+        "line": 28,
         "column": 14
       },
       "exportPaths": [
@@ -95233,7 +95248,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/link/adapters/inbound/Link.native.tsx",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -95266,7 +95281,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/link/adapters/inbound/LinkLabel.tsx",
-        "line": 13,
+        "line": 17,
         "column": 1
       }
     },
@@ -99743,7 +99758,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 43,
+        "line": 44,
         "column": 1
       }
     },
@@ -99754,7 +99769,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 54,
+        "line": 55,
         "column": 1
       }
     },
@@ -99765,7 +99780,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 42,
+        "line": 43,
         "column": 1
       }
     },
@@ -99776,7 +99791,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Text.tsx",
-        "line": 57,
+        "line": 58,
         "column": 1
       }
     },
@@ -99986,6 +100001,28 @@
       "sourceLocation": {
         "filePath": "src/features/typography/utils/resolveTypographyThemeRecipeFields.ts",
         "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveWebTextStyle",
+      "description": "Converts the portable text-style fields supported by semantic HTML text elements.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/utils/resolveWebTextStyle.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "isWebTextAlign",
+      "description": "Narrows React Native's text alignment vocabulary to browser-supported values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/typography/utils/resolveWebTextStyle.ts",
+        "line": 30,
         "column": 1
       }
     },
@@ -111846,6 +111883,11 @@
       },
       {
         "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
+        "toPath": "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
+        "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/Link.native.tsx",
         "toPath": "src/features/link/adapters/inbound/LinkContent.tsx",
         "sourcePath": "src/features/link/adapters/inbound/Link.native.tsx"
       },
@@ -111891,7 +111933,17 @@
       },
       {
         "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
         "toPath": "src/features/theme/composition/useZoraThemeRecipe.ts",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "toPath": "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
         "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
       },
       {
@@ -111901,7 +111953,17 @@
       },
       {
         "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "toPath": "src/features/typography/utils/resolveHeadingSegmentStyle.ts",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
         "toPath": "src/features/typography/utils/resolveTextThemeRecipe.ts",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromPath": "src/features/link/adapters/inbound/LinkLabel.tsx",
+        "toPath": "src/features/typography/utils/resolveWebTextStyle.ts",
         "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
       },
       {
@@ -113726,6 +113788,11 @@
       },
       {
         "fromPath": "src/features/typography/adapters/inbound/Heading.tsx",
+        "toPath": "src/features/typography/utils/resolveWebTextStyle.ts",
+        "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
+      },
+      {
+        "fromPath": "src/features/typography/adapters/inbound/Heading.tsx",
         "toPath": "src/features/typography/adapters/inbound/HeadingSegmentContext.ts",
         "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
       },
@@ -113767,6 +113834,11 @@
       {
         "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
         "toPath": "src/features/typography/utils/resolveTextThemeRecipe.ts",
+        "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
+      },
+      {
+        "fromPath": "src/features/typography/adapters/inbound/Text.tsx",
+        "toPath": "src/features/typography/utils/resolveWebTextStyle.ts",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
       },
       {
@@ -120193,6 +120265,12 @@
         "sourcePath": "src/features/typography/utils/resolveTypographyThemeRecipeFields.ts"
       },
       {
+        "fromSymbol": "resolveWebTextStyle",
+        "toSymbol": "isWebTextAlign",
+        "callExpression": "isWebTextAlign",
+        "sourcePath": "src/features/typography/utils/resolveWebTextStyle.ts"
+      },
+      {
         "fromSymbol": "pickAsync",
         "toSymbol": "pickUploadAssetAsync",
         "callExpression": "pickUploadAssetAsync",
@@ -124328,6 +124406,18 @@
       },
       {
         "fromSymbol": "LinkLabel",
+        "toSymbol": "useResponsiveRuntime",
+        "callExpression": "useResponsiveRuntime",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromSymbol": "LinkLabel",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromSymbol": "LinkLabel",
         "toSymbol": "resolveTextThemeRecipe",
         "callExpression": "resolveTextThemeRecipe",
         "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
@@ -124336,6 +124426,18 @@
         "fromSymbol": "LinkLabel",
         "toSymbol": "useZoraThemeRecipe",
         "callExpression": "useZoraThemeRecipe",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromSymbol": "LinkLabel",
+        "toSymbol": "resolveWebTextStyle",
+        "callExpression": "resolveWebTextStyle",
+        "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
+      },
+      {
+        "fromSymbol": "LinkLabel",
+        "toSymbol": "resolveHeadingSegmentStyle",
+        "callExpression": "resolveHeadingSegmentStyle",
         "sourcePath": "src/features/link/adapters/inbound/LinkLabel.tsx"
       },
       {
@@ -126391,6 +126493,12 @@
         "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
       },
       {
+        "fromSymbol": "HeadingInner",
+        "toSymbol": "resolveWebTextStyle",
+        "callExpression": "resolveWebTextStyle",
+        "sourcePath": "src/features/typography/adapters/inbound/Heading.tsx"
+      },
+      {
         "fromSymbol": "src/features/typography/adapters/inbound/Text.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
@@ -126442,6 +126550,12 @@
         "fromSymbol": "TextInner",
         "toSymbol": "resolveHeadingSegmentStyle",
         "callExpression": "resolveHeadingSegmentStyle",
+        "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
+      },
+      {
+        "fromSymbol": "TextInner",
+        "toSymbol": "resolveWebTextStyle",
+        "callExpression": "resolveWebTextStyle",
         "sourcePath": "src/features/typography/adapters/inbound/Text.tsx"
       },
       {
