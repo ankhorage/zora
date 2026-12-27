@@ -1,5 +1,13 @@
 # Changelog
 
+## 36.10.3
+
+### Patch Changes
+
+- 460e627: Keep the Carousel `card-pile` presentation readable: every card now has an opaque theme surface, and following cards are clipped to the selected card so their content no longer overlaps it.
+- 445892c: Structure projections show read-only strings, numbers, colors and choices as labelled text instead
+  of inputs and selects that accept nothing. Read-only passwords stay masked.
+
 ## 36.10.2
 
 ### Patch Changes

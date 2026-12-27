@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.10.2",
+      "value": "v36.10.3",
       "color": "cb3837"
     },
     {
@@ -7714,6 +7714,7 @@
         "src/features/structure-projection/utils/createMutationEvent.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
         "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createReadOnlyValue.ts",
         "src/features/structure-projection/utils/createStateValue.ts",
         "src/features/structure-projection/utils/resolveEditor.ts",
         "src/features/structure-projection/utils/resolveHint.ts",
@@ -7802,9 +7803,11 @@
         "src/features/structure-projection/utils/createBindingEntry.ts",
         "src/features/structure-projection/utils/createEventValue.ts",
         "src/features/structure-projection/utils/createFieldNode.ts",
+        "src/features/structure-projection/utils/createLiteral.ts",
         "src/features/structure-projection/utils/createMutationEvent.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
         "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createReadOnlyValue.ts",
         "src/features/structure-projection/utils/createStateValue.ts",
         "src/features/structure-projection/utils/resolveEditor.ts",
         "src/features/structure-projection/utils/resolveHint.ts",
@@ -7850,6 +7853,7 @@
         "src/features/structure-projection/utils/createMutationEvent.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
         "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createReadOnlyValue.ts",
         "src/features/structure-projection/utils/createStateValue.ts",
         "src/features/structure-projection/utils/createTextFragment.ts",
         "src/features/structure-projection/utils/resolveEditor.ts",
@@ -7913,6 +7917,7 @@
         "src/features/structure-projection/utils/createMutationEvent.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
         "src/features/structure-projection/utils/createPathExpression.ts",
+        "src/features/structure-projection/utils/createReadOnlyValue.ts",
         "src/features/structure-projection/utils/createStateValue.ts",
         "src/features/structure-projection/utils/dereferenceDescriptor.ts",
         "src/features/structure-projection/utils/isEditable.ts",
@@ -8214,6 +8219,18 @@
       "dependencies": [],
       "exports": [
         "createPresentationKey"
+      ]
+    },
+    {
+      "path": "src/features/structure-projection/utils/createReadOnlyValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/structure-projection/utils/createBindingEntry.ts",
+        "src/features/structure-projection/utils/createTextFragment.ts",
+        "src/types/structure-projection.ts"
+      ],
+      "exports": [
+        "createReadOnlyValue"
       ]
     },
     {
@@ -88897,12 +88914,12 @@
     },
     {
       "name": "CarouselCardPile",
-      "description": "Present the selected card above its following cards while delegating selection to Carousel.",
+      "description": "Present the selected card above its following cards while delegating selection to Carousel. Every\ncard has an opaque theme surface, so transparent slide content never shows the cards behind it, and\nfollowing cards are clipped to the selected card's size so only their lower edge peeks out.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 284,
+        "line": 288,
         "column": 1
       }
     },
@@ -88913,7 +88930,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 344,
+        "line": 357,
         "column": 1
       }
     },
@@ -88924,7 +88941,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 357,
+        "line": 370,
         "column": 1
       }
     },
@@ -88935,7 +88952,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 364,
+        "line": 377,
         "column": 1
       }
     },
@@ -88946,7 +88963,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 390,
+        "line": 403,
         "column": 1
       }
     },
@@ -88957,7 +88974,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 533,
+        "line": 546,
         "column": 1
       }
     },
@@ -88968,7 +88985,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 545,
+        "line": 558,
         "column": 1
       }
     },
@@ -88979,7 +88996,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 551,
+        "line": 564,
         "column": 1
       }
     },
@@ -88990,7 +89007,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 561,
+        "line": 574,
         "column": 1
       }
     },
@@ -89001,7 +89018,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 567,
+        "line": 580,
         "column": 1
       }
     },
@@ -89012,7 +89029,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 591,
+        "line": 604,
         "column": 1
       }
     },
@@ -89023,7 +89040,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 643,
+        "line": 656,
         "column": 1
       }
     },
@@ -89034,7 +89051,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/carousel/Carousel.tsx",
-        "line": 691,
+        "line": 704,
         "column": 1
       }
     },
@@ -97532,12 +97549,12 @@
     },
     {
       "name": "projectEnum",
-      "description": "Project an enum to a Select or RadioGroup whose options are its declared literals.",
+      "description": "Project an enum to a Select or RadioGroup of its declared literals, or to its read-only value.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectEnum.ts",
-        "line": 23,
+        "line": 24,
         "column": 1
       }
     },
@@ -97620,12 +97637,12 @@
     },
     {
       "name": "projectOptions",
-      "description": "Project a string position with owner-declared choices to a Select or RadioGroup.",
+      "description": "Project a string with owner-declared choices to a Select or RadioGroup, or its read-only label.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectOptions.ts",
-        "line": 25,
+        "line": 29,
         "column": 1
       }
     },
@@ -97653,12 +97670,12 @@
     },
     {
       "name": "projectScalar",
-      "description": "Project a scalar or constrained string to one bound Field control.",
+      "description": "Project a scalar or constrained string to one bound Field control or read-only value.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 35,
+        "line": 38,
         "column": 1
       }
     },
@@ -97669,7 +97686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 105,
+        "line": 116,
         "column": 1
       }
     },
@@ -97680,7 +97697,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 126,
+        "line": 137,
         "column": 1
       }
     },
@@ -97691,7 +97708,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 138,
+        "line": 149,
         "column": 1
       }
     },
@@ -97702,7 +97719,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 143,
+        "line": 154,
         "column": 1
       }
     },
@@ -97713,7 +97730,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectScalar.ts",
-        "line": 206,
+        "line": 217,
         "column": 1
       }
     },
@@ -97768,7 +97785,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       }
     },
@@ -97779,7 +97796,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 74,
+        "line": 75,
         "column": 1
       }
     },
@@ -97790,18 +97807,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 108,
+        "line": 109,
         "column": 1
       }
     },
     {
       "name": "createVariantSelector",
-      "description": "Select the variant; switching writes the value Structure builds for it, keeping identical shared fields.",
+      "description": "Name a read-only variant, or select it; switching writes the value Structure builds for it, keeping identical shared fields.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 146,
+        "line": 147,
         "column": 1
       }
     },
@@ -97812,7 +97829,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 223,
+        "line": 222,
         "column": 1
       }
     },
@@ -97823,7 +97840,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 241,
+        "line": 240,
         "column": 1
       }
     },
@@ -97834,7 +97851,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/projectUnion.ts",
-        "line": 277,
+        "line": 276,
         "column": 1
       }
     },
@@ -98210,6 +98227,28 @@
         "filePath": "src/features/structure-projection/utils/createPresentationKey.ts",
         "line": 2,
         "column": 1
+      }
+    },
+    {
+      "name": "createReadOnlyValue",
+      "description": "Show a position without mutation authority as a labelled value instead of a form control. An owner\nvalue is bound at Runtime; static text stands in where the value must not reach the node.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createReadOnlyValue.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "line",
+      "description": "One optional line of position copy around the value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/structure-projection/utils/createReadOnlyValue.ts",
+        "line": 29,
+        "column": 9
       }
     },
     {
@@ -106132,6 +106171,11 @@
       },
       {
         "fromPath": "src/features/structure-projection/projectEnum.ts",
+        "toPath": "src/features/structure-projection/utils/createReadOnlyValue.ts",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectEnum.ts",
         "toPath": "src/features/structure-projection/utils/createStateValue.ts",
         "sourcePath": "src/features/structure-projection/projectEnum.ts"
       },
@@ -106347,6 +106391,11 @@
       },
       {
         "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createLiteral.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
         "toPath": "src/features/structure-projection/utils/createMutationEvent.ts",
         "sourcePath": "src/features/structure-projection/projectOptions.ts"
       },
@@ -106358,6 +106407,11 @@
       {
         "fromPath": "src/features/structure-projection/projectOptions.ts",
         "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectOptions.ts",
+        "toPath": "src/features/structure-projection/utils/createReadOnlyValue.ts",
         "sourcePath": "src/features/structure-projection/projectOptions.ts"
       },
       {
@@ -106493,6 +106547,11 @@
       {
         "fromPath": "src/features/structure-projection/projectScalar.ts",
         "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectScalar.ts",
+        "toPath": "src/features/structure-projection/utils/createReadOnlyValue.ts",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
@@ -106673,6 +106732,11 @@
       {
         "fromPath": "src/features/structure-projection/projectUnion.ts",
         "toPath": "src/features/structure-projection/utils/createPathExpression.ts",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/projectUnion.ts",
+        "toPath": "src/features/structure-projection/utils/createReadOnlyValue.ts",
         "sourcePath": "src/features/structure-projection/projectUnion.ts"
       },
       {
@@ -108544,6 +108608,21 @@
         "fromPath": "src/features/structure-projection/utils/createPathExpression.ts",
         "toPath": "src/features/structure-projection/utils/createLiteral.ts",
         "sourcePath": "src/features/structure-projection/utils/createPathExpression.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createReadOnlyValue.ts",
+        "toPath": "src/types/structure-projection.ts",
+        "sourcePath": "src/features/structure-projection/utils/createReadOnlyValue.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createReadOnlyValue.ts",
+        "toPath": "src/features/structure-projection/utils/createBindingEntry.ts",
+        "sourcePath": "src/features/structure-projection/utils/createReadOnlyValue.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createReadOnlyValue.ts",
+        "toPath": "src/features/structure-projection/utils/createTextFragment.ts",
+        "sourcePath": "src/features/structure-projection/utils/createReadOnlyValue.ts"
       },
       {
         "fromPath": "src/features/structure-projection/utils/createRemoveButton.ts",
@@ -114618,6 +114697,12 @@
         "sourcePath": "src/features/carousel/Carousel.tsx"
       },
       {
+        "fromSymbol": "CarouselCardPile",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/carousel/Carousel.tsx"
+      },
+      {
         "fromSymbol": "src/features/carousel/Carousel.tsx",
         "toSymbol": "renderImage",
         "callExpression": "renderImage",
@@ -115537,6 +115622,12 @@
       },
       {
         "fromSymbol": "projectEnum",
+        "toSymbol": "createReadOnlyValue",
+        "callExpression": "createReadOnlyValue",
+        "sourcePath": "src/features/structure-projection/projectEnum.ts"
+      },
+      {
+        "fromSymbol": "projectEnum",
         "toSymbol": "createFieldNode",
         "callExpression": "createFieldNode",
         "sourcePath": "src/features/structure-projection/projectEnum.ts"
@@ -115897,6 +115988,24 @@
       },
       {
         "fromSymbol": "projectOptions",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/structure-projection/projectOptions.ts",
+        "toSymbol": "createLiteral",
+        "callExpression": "createLiteral",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
+        "toSymbol": "createReadOnlyValue",
+        "callExpression": "createReadOnlyValue",
+        "sourcePath": "src/features/structure-projection/projectOptions.ts"
+      },
+      {
+        "fromSymbol": "projectOptions",
         "toSymbol": "createFieldNode",
         "callExpression": "createFieldNode",
         "sourcePath": "src/features/structure-projection/projectOptions.ts"
@@ -115905,12 +116014,6 @@
         "fromSymbol": "projectOptions",
         "toSymbol": "createBindingEntry",
         "callExpression": "createBindingEntry",
-        "sourcePath": "src/features/structure-projection/projectOptions.ts"
-      },
-      {
-        "fromSymbol": "projectOptions",
-        "toSymbol": "createStateValue",
-        "callExpression": "createStateValue",
         "sourcePath": "src/features/structure-projection/projectOptions.ts"
       },
       {
@@ -116101,6 +116204,24 @@
       },
       {
         "fromSymbol": "projectScalar",
+        "toSymbol": "read",
+        "callExpression": "control.read",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
+        "toSymbol": "createReadOnlyValue",
+        "callExpression": "createReadOnlyValue",
+        "sourcePath": "src/features/structure-projection/projectScalar.ts"
+      },
+      {
+        "fromSymbol": "projectScalar",
         "toSymbol": "projectDraftScalar",
         "callExpression": "projectDraftScalar",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
@@ -116127,18 +116248,6 @@
         "fromSymbol": "projectScalar",
         "toSymbol": "createBindingEntry",
         "callExpression": "createBindingEntry",
-        "sourcePath": "src/features/structure-projection/projectScalar.ts"
-      },
-      {
-        "fromSymbol": "projectScalar",
-        "toSymbol": "read",
-        "callExpression": "control.read",
-        "sourcePath": "src/features/structure-projection/projectScalar.ts"
-      },
-      {
-        "fromSymbol": "projectScalar",
-        "toSymbol": "createStateValue",
-        "callExpression": "createStateValue",
         "sourcePath": "src/features/structure-projection/projectScalar.ts"
       },
       {
@@ -116449,6 +116558,18 @@
       },
       {
         "fromSymbol": "createVariantSelector",
+        "toSymbol": "createStateValue",
+        "callExpression": "createStateValue",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
+        "toSymbol": "createReadOnlyValue",
+        "callExpression": "createReadOnlyValue",
+        "sourcePath": "src/features/structure-projection/projectUnion.ts"
+      },
+      {
+        "fromSymbol": "createVariantSelector",
         "toSymbol": "createPathExpression",
         "callExpression": "createPathExpression",
         "sourcePath": "src/features/structure-projection/projectUnion.ts"
@@ -116463,12 +116584,6 @@
         "fromSymbol": "createVariantSelector",
         "toSymbol": "createBindingEntry",
         "callExpression": "createBindingEntry",
-        "sourcePath": "src/features/structure-projection/projectUnion.ts"
-      },
-      {
-        "fromSymbol": "createVariantSelector",
-        "toSymbol": "createStateValue",
-        "callExpression": "createStateValue",
         "sourcePath": "src/features/structure-projection/projectUnion.ts"
       },
       {
@@ -119362,6 +119477,24 @@
         "toSymbol": "createLiteral",
         "callExpression": "createLiteral",
         "sourcePath": "src/features/structure-projection/utils/createPathExpression.ts"
+      },
+      {
+        "fromSymbol": "line",
+        "toSymbol": "createTextFragment",
+        "callExpression": "createTextFragment",
+        "sourcePath": "src/features/structure-projection/utils/createReadOnlyValue.ts"
+      },
+      {
+        "fromSymbol": "createReadOnlyValue",
+        "toSymbol": "line",
+        "callExpression": "line",
+        "sourcePath": "src/features/structure-projection/utils/createReadOnlyValue.ts"
+      },
+      {
+        "fromSymbol": "createReadOnlyValue",
+        "toSymbol": "createBindingEntry",
+        "callExpression": "createBindingEntry",
+        "sourcePath": "src/features/structure-projection/utils/createReadOnlyValue.ts"
       },
       {
         "fromSymbol": "createRemoveButton",
