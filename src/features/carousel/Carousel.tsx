@@ -280,7 +280,11 @@ interface CarouselCardPileProps {
   readonly navigate: (index: number, direction: -1 | 1) => void;
 }
 
-/*** Present the selected card above its following cards while delegating selection to Carousel. */
+/***
+ * Present the selected card above its following cards while delegating selection to Carousel. Every
+ * card has an opaque theme surface, so transparent slide content never shows the cards behind it, and
+ * following cards are clipped to the selected card's size so only their lower edge peeks out.
+ */
 function CarouselCardPile({
   activeIndex,
   controlledWithoutHandler,
@@ -291,7 +295,13 @@ function CarouselCardPile({
   testID,
   navigate,
 }: CarouselCardPileProps) {
+  const { theme } = useZoraTheme();
   const pileSlides = slides.slice(activeIndex, activeIndex + 3);
+  const surfaceStyle = {
+    backgroundColor: theme.semantics.surface.default,
+    borderRadius: theme.radii.l,
+  };
+  const followingEdgeStyle = { borderColor: theme.semantics.neutral.divider, borderWidth: 1 };
 
   return (
     <CarouselSwipe
@@ -310,7 +320,10 @@ function CarouselCardPile({
               key={slide.key}
               pointerEvents={pileIndex === 0 ? 'auto' : 'none'}
               style={[
-                pileIndex === 0 ? pileStyles.activeCard : pileStyles.followingCard,
+                surfaceStyle,
+                pileIndex === 0
+                  ? pileStyles.activeCard
+                  : [pileStyles.followingCard, followingEdgeStyle],
                 {
                   transform: [{ translateY: offset }, { scale: 1 - pileIndex * 0.02 }],
                   zIndex: pileSlides.length - pileIndex,
@@ -756,6 +769,14 @@ const styles = StyleSheet.create({
 const pileStyles = StyleSheet.create({
   activeCard: { position: 'relative' },
   container: { overflow: 'visible', paddingBottom: 24, position: 'relative', width: '100%' },
-  followingCard: { left: 0, position: 'absolute', right: 0, top: 0 },
+  followingCard: {
+    bottom: 24,
+    left: 0,
+    overflow: 'hidden',
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    transformOrigin: 'center bottom',
+  },
   swipe: { position: 'relative' },
 });
