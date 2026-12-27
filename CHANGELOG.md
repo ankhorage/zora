@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.10.2
+
+### Patch Changes
+
+- d468e3b: Update dependencies: `@ankhorage/navigator`.
+
 ## 36.10.1
 
 ### Patch Changes
