@@ -38,6 +38,7 @@ await mock.module('react-native-svg', () => ({ SvgUri: () => null }));
 const { ThemeProvider } = await import('@ankhorage/surface');
 const { Heading } = await import('./adapters/inbound/Heading');
 const { Text } = await import('./adapters/inbound/Text');
+const { Link } = await import('../link/adapters/inbound/Link.web');
 
 afterAll(() => {
   browser.close();
@@ -96,5 +97,21 @@ test('Text outside a Heading keeps its own body typography', () => {
   const copy = container.querySelector('[data-testid="copy"]') as HTMLElement;
   expect(copy.style.fontSize).toBe('16px');
   expect(copy.style.color).not.toBe('');
+  unmount();
+});
+
+test('Heading keeps a navigating Link segment inside its semantic heading', () => {
+  const { container, unmount } = renderInTheme(
+    <Heading level={2}>
+      <Text text="Read " />
+      <Link href="/journal">the journal</Link>
+    </Heading>,
+  );
+
+  const heading = container.querySelector('h2') as HTMLElement;
+  const link = heading.querySelector('a') as HTMLAnchorElement;
+  expect(heading.textContent).toBe('Read the journal');
+  expect(link.getAttribute('href')).toBe('/journal');
+  expect(link.querySelector('div')).toBeNull();
   unmount();
 });

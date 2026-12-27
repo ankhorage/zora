@@ -1,10 +1,11 @@
 import React from 'react';
-import { Linking } from 'react-native';
+import { Linking, Text as ReactNativeText } from 'react-native';
 
 import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { LinkProps } from '../../../../types/link';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { HeadingSegmentContext } from '../../../typography/adapters/inbound/HeadingSegmentContext';
 
 import { LinkContent } from './LinkContent';
 
@@ -26,7 +27,10 @@ function LinkInner(props: LinkProps) {
     leading,
     trailing,
   } = props;
+  const headingStyle = React.useContext(HeadingSegmentContext);
+  const inactive = disabled || interactionPolicy === 'passive';
   const handlePress = React.useCallback(() => {
+    if (inactive) return;
     const event = { download, downloadFilename, href, target };
     if (onPress !== undefined) {
       onPress(event);
@@ -34,7 +38,30 @@ function LinkInner(props: LinkProps) {
     }
 
     void Linking.openURL(href);
-  }, [download, downloadFilename, href, onPress, target]);
+  }, [download, downloadFilename, href, inactive, onPress, target]);
+
+  const content = (
+    <LinkContent
+      color={props.color}
+      leading={leading}
+      trailing={trailing}
+      variant={props.variant}
+      weight={props.weight}
+    >
+      {children}
+    </LinkContent>
+  );
+
+  if (headingStyle !== null)
+    return (
+      <ReactNativeText
+        accessibilityLabel={accessibilityLabel}
+        accessibilityRole="link"
+        onPress={handlePress}
+      >
+        {content}
+      </ReactNativeText>
+    );
 
   return (
     <Pressable
@@ -44,15 +71,7 @@ function LinkInner(props: LinkProps) {
       interactionPolicy={interactionPolicy}
       onPress={handlePress}
     >
-      <LinkContent
-        color={props.color}
-        leading={leading}
-        trailing={trailing}
-        variant={props.variant}
-        weight={props.weight}
-      >
-        {children}
-      </LinkContent>
+      {content}
     </Pressable>
   );
 }

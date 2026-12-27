@@ -1,13 +1,17 @@
 import React from 'react';
-import type { TextStyle } from 'react-native';
+import { Platform } from 'react-native';
+
+import { useResponsiveRuntime } from '@ankhorage/surface/use-responsive-runtime';
 
 import type { LinkProps } from '../../../../types/link';
+import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecipe';
+import { HeadingSegmentContext } from '../../../typography/adapters/inbound/HeadingSegmentContext';
 import { Text } from '../../../typography/public';
+import { resolveHeadingSegmentStyle } from '../../../typography/utils/resolveHeadingSegmentStyle';
+import { resolveWebTextStyle } from '../../../typography/utils/resolveWebTextStyle';
 import { resolveTextThemeRecipe } from '../../../typography/utils/resolveTextThemeRecipe';
 import { linkThemeRecipeMeta } from '../../utils/linkThemeRecipeMeta';
-
-const linkTextStyle: TextStyle = { textDecorationLine: 'underline' };
 
 /*** Renders the underlined link label shared by the native and web link adapters. */
 export function LinkLabel({
@@ -16,14 +20,38 @@ export function LinkLabel({
   variant,
   weight,
 }: Pick<LinkProps, 'children' | 'color' | 'variant' | 'weight'>) {
+  const { breakpoint } = useResponsiveRuntime();
+  const { theme } = useZoraTheme();
   const themeRecipe = resolveTextThemeRecipe(useZoraThemeRecipe(linkThemeRecipeMeta));
+  const headingStyle = React.useContext(HeadingSegmentContext);
+
+  if (headingStyle !== null && Platform.OS === 'web')
+    return (
+      <span
+        style={{
+          ...resolveWebTextStyle(
+            resolveHeadingSegmentStyle({
+              breakpoint,
+              color,
+              headingStyle,
+              theme,
+              variant,
+              weight,
+            }),
+          ),
+          textDecorationLine: 'underline',
+        }}
+      >
+        {children}
+      </span>
+    );
 
   return (
     <Text
       color={color ?? themeRecipe.color ?? 'primary'}
-      style={linkTextStyle}
-      variant={variant ?? themeRecipe.variant}
-      weight={weight ?? themeRecipe.weight}
+      style={{ textDecorationLine: 'underline' }}
+      variant={variant ?? (headingStyle === null ? themeRecipe.variant : undefined)}
+      weight={weight ?? (headingStyle === null ? themeRecipe.weight : undefined)}
     >
       {children}
     </Text>
