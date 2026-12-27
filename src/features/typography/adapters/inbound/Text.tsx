@@ -12,6 +12,7 @@ import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecip
 import { resolveHeadingSegmentStyle } from '../../utils/resolveHeadingSegmentStyle';
 import { resolveTextStyle } from '../../utils/resolveTextStyle';
 import { resolveTextThemeRecipe } from '../../utils/resolveTextThemeRecipe';
+import { resolveWebTextStyle } from '../../utils/resolveWebTextStyle';
 import { textThemeRecipeMeta } from '../../utils/textThemeRecipeMeta';
 
 import { HeadingSegmentContext } from './HeadingSegmentContext';
@@ -112,6 +113,20 @@ function TextInner({
           weight,
           italic,
         });
+
+  if (headingStyle !== null && Platform.OS === 'web')
+    return (
+      <span
+        aria-label={accessibilityLabel}
+        data-testid={testID}
+        id={nativeID}
+        role={accessibilityRole}
+        style={resolveWebTextStyle([segmentStyle, style])}
+        title={accessibilityHint}
+      >
+        {content}
+      </span>
+    );
 
   const rendered = (
     <ReactNativeText

@@ -13,6 +13,7 @@ import { headingThemeRecipeMeta } from '../../utils/headingThemeRecipeMeta';
 import { resolveHeadingRecipe } from '../../utils/resolveHeadingRecipe';
 import { resolveHeadingSizeFromLevel } from '../../utils/resolveHeadingSizeFromLevel';
 import { resolveHeadingThemeRecipe } from '../../utils/resolveHeadingThemeRecipe';
+import { resolveWebTextStyle } from '../../utils/resolveWebTextStyle';
 
 import { HeadingSegmentContext } from './HeadingSegmentContext';
 
@@ -21,8 +22,8 @@ import { HeadingSegmentContext } from './HeadingSegmentContext';
  *
  * `Heading` gives consumers a ZORA-owned title API with semantic levels,
  * responsive sizes, and theme-aware emphasis while preserving header semantics.
- * `Text` children format parts of one heading; they inherit its typography and
- * override only what they set. Line breaks in the content are kept.
+ * `Text` and `Link` children format parts of one heading; they inherit its
+ * typography and override only what they set. Line breaks in the content are kept.
  *
  */
 export const Heading = withZoraThemeScope(HeadingInner);
@@ -97,23 +98,41 @@ function HeadingInner({
     weight: resolvedWeight,
   });
 
-  const rendered = (
-    <ReactNativeText
-      accessibilityHint={accessibilityHint}
-      accessibilityLabel={accessibilityLabel}
-      accessibilityRole={accessibilityRole ?? 'header'}
-      ellipsizeMode={ellipsizeMode}
-      nativeID={nativeID}
-      numberOfLines={numberOfLines}
-      selectable={selectable}
-      style={[headingLayoutStyle, headingStyle, style]}
-      testID={testID}
-    >
-      <HeadingSegmentContext.Provider value={headingStyle}>
-        {content}
-      </HeadingSegmentContext.Provider>
-    </ReactNativeText>
-  );
+  const rendered =
+    Platform.OS === 'web' ? (
+      React.createElement(
+        `h${level}`,
+        {
+          'aria-label': accessibilityLabel,
+          'data-testid': testID,
+          id: nativeID,
+          style: {
+            ...resolveWebTextStyle([headingLayoutStyle, headingStyle, style]),
+            whiteSpace: 'pre-line',
+          },
+          title: accessibilityHint,
+        },
+        <HeadingSegmentContext.Provider value={headingStyle}>
+          {content}
+        </HeadingSegmentContext.Provider>,
+      )
+    ) : (
+      <ReactNativeText
+        accessibilityHint={accessibilityHint}
+        accessibilityLabel={accessibilityLabel}
+        accessibilityRole={accessibilityRole ?? 'header'}
+        ellipsizeMode={ellipsizeMode}
+        nativeID={nativeID}
+        numberOfLines={numberOfLines}
+        selectable={selectable}
+        style={[headingLayoutStyle, headingStyle, style]}
+        testID={testID}
+      >
+        <HeadingSegmentContext.Provider value={headingStyle}>
+          {content}
+        </HeadingSegmentContext.Provider>
+      </ReactNativeText>
+    );
 
   return selectionDecoration === undefined ? (
     rendered

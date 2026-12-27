@@ -7,7 +7,10 @@ import type { LinkProps } from '../../../../types/link';
 
 let pressProps: Pick<LinkProps, 'onPress'> | undefined;
 
-await mock.module('react-native', () => ({ Linking: { openURL: () => undefined } }));
+await mock.module('react-native', () => ({
+  Linking: { openURL: () => undefined },
+  Text: ({ children }: React.PropsWithChildren) => <>{children}</>,
+}));
 await mock.module('@ankhorage/surface/pressable', () => ({
   Pressable: ({ children, onPress }: React.PropsWithChildren<Pick<LinkProps, 'onPress'>>) => {
     pressProps = { onPress };
