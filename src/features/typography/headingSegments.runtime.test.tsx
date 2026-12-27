@@ -109,7 +109,8 @@ test('Heading keeps a navigating Link segment inside its semantic heading', () =
   );
 
   const heading = container.querySelector('h2') as HTMLElement;
-  const link = heading.querySelector('a') as HTMLAnchorElement;
+  const link = heading.querySelector('a');
+  if (link === null) throw new Error('Expected the Heading Link segment to render an anchor.');
   expect(heading.textContent).toBe('Read the journal');
   expect(link.getAttribute('href')).toBe('/journal');
   expect(link.querySelector('div')).toBeNull();

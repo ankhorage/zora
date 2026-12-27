@@ -1,5 +1,5 @@
 import type React from 'react';
-import { StyleSheet, type StyleProp, type TextStyle } from 'react-native';
+import { type StyleProp, StyleSheet, type TextStyle } from 'react-native';
 
 /*** Converts the portable text-style fields supported by semantic HTML text elements. */
 export function resolveWebTextStyle(style: StyleProp<TextStyle>): React.CSSProperties {

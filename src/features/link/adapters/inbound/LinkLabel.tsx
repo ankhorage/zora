@@ -9,8 +9,8 @@ import { useZoraThemeRecipe } from '../../../theme/composition/useZoraThemeRecip
 import { HeadingSegmentContext } from '../../../typography/adapters/inbound/HeadingSegmentContext';
 import { Text } from '../../../typography/public';
 import { resolveHeadingSegmentStyle } from '../../../typography/utils/resolveHeadingSegmentStyle';
-import { resolveWebTextStyle } from '../../../typography/utils/resolveWebTextStyle';
 import { resolveTextThemeRecipe } from '../../../typography/utils/resolveTextThemeRecipe';
+import { resolveWebTextStyle } from '../../../typography/utils/resolveWebTextStyle';
 import { linkThemeRecipeMeta } from '../../utils/linkThemeRecipeMeta';
 
 /*** Renders the underlined link label shared by the native and web link adapters. */
