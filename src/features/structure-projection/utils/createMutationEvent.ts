@@ -1,4 +1,9 @@
-import type { BindingCondition, BindingExpression, EventBinding } from '@ankhorage/contracts';
+import type {
+  BindingCondition,
+  BindingExpression,
+  BindingInvocation,
+  EventBinding,
+} from '@ankhorage/contracts';
 
 import type { StructureProjectionContext } from '../../../types/structure-projection';
 
@@ -25,12 +30,16 @@ type MutationSpec =
     }
   | { readonly kind: 'unset'; readonly path: BindingExpression };
 
+type MutationEvent = EventBinding & {
+  readonly target: BindingInvocation;
+};
+
 /*** Dispatch one structure mutation to the owner capability; none exists for read projections. */
 export function createMutationEvent(
   context: StructureProjectionContext,
   mutation: MutationSpec,
   options: { readonly result?: string; readonly when?: BindingCondition } = {},
-): readonly EventBinding[] {
+): readonly MutationEvent[] {
   const { result, when } = options;
   if (context.mutationCapability === undefined) return [];
   return [
