@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.10.5",
+      "value": "v36.10.6",
       "color": "cb3837"
     },
     {
@@ -2864,7 +2864,6 @@
       "path": "src/features/date-picker/composition/DatePickerContent.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/button/public.ts",
         "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
         "src/features/calendar/public.ts",
         "src/features/layout/public.ts",
@@ -87867,7 +87866,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 228,
+        "line": 252,
         "column": 1
       }
     },
@@ -87878,7 +87877,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 386,
+        "line": 410,
         "column": 1
       }
     },
@@ -87889,7 +87888,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 431,
+        "line": 455,
         "column": 1
       }
     },
@@ -87900,7 +87899,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 561,
+        "line": 585,
         "column": 1
       }
     },
@@ -87911,7 +87910,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 572,
+        "line": 596,
         "column": 1
       }
     },
@@ -87922,7 +87921,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 578,
+        "line": 602,
         "column": 1
       }
     },
@@ -87933,7 +87932,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 594,
+        "line": 618,
         "column": 1
       }
     },
@@ -87944,7 +87943,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 632,
+        "line": 656,
         "column": 1
       }
     },
@@ -87955,7 +87954,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 652,
+        "line": 676,
         "column": 1
       }
     },
@@ -87966,7 +87965,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 657,
+        "line": 681,
         "column": 1
       }
     },
@@ -87977,7 +87976,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 667,
+        "line": 691,
         "column": 1
       }
     },
@@ -87988,7 +87987,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 686,
+        "line": 710,
         "column": 1
       }
     },
@@ -87999,7 +87998,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 699,
+        "line": 723,
         "column": 1
       }
     },
@@ -88010,7 +88009,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 708,
+        "line": 732,
         "column": 1
       }
     },
@@ -88021,7 +88020,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 712,
+        "line": 736,
         "column": 1
       }
     },
@@ -88032,7 +88031,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 718,
+        "line": 742,
         "column": 1
       }
     },
@@ -88043,7 +88042,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 729,
+        "line": 753,
         "column": 1
       }
     },
@@ -88054,7 +88053,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 738,
+        "line": 762,
         "column": 1
       }
     },
@@ -90848,7 +90847,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/date-picker/composition/DatePickerContent.tsx",
-        "line": 13,
+        "line": 12,
         "column": 1
       }
     },
@@ -107668,11 +107667,6 @@
       },
       {
         "fromPath": "src/features/date-picker/composition/DatePickerContent.tsx",
-        "toPath": "src/features/button/public.ts",
-        "sourcePath": "src/features/date-picker/composition/DatePickerContent.tsx"
-      },
-      {
-        "fromPath": "src/features/date-picker/composition/DatePickerContent.tsx",
         "toPath": "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
         "sourcePath": "src/features/date-picker/composition/DatePickerContent.tsx"
       },
@@ -122594,12 +122588,6 @@
       },
       {
         "fromSymbol": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx",
-        "toSymbol": "setOpen",
-        "callExpression": "setOpen",
-        "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx"
-      },
-      {
-        "fromSymbol": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx",
         "toSymbol": "onValueChange",
         "callExpression": "props.onValueChange",
         "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx"
@@ -122608,6 +122596,12 @@
         "fromSymbol": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx",
         "toSymbol": "formatLocalDate",
         "callExpression": "formatLocalDate",
+        "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx"
+      },
+      {
+        "fromSymbol": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx",
+        "toSymbol": "setOpen",
+        "callExpression": "setOpen",
         "sourcePath": "src/features/date-picker/adapters/inbound/DatePicker.web.tsx"
       },
       {

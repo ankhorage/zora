@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.10.6
+
+### Patch Changes
+
+- 64bcb06: Refine DatePicker's compact calendar presentation and commit a selected date without in-picker actions.
+
 ## 36.10.5
 
 ### Patch Changes
