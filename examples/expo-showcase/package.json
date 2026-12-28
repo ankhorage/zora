@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@ankhorage/zora": "^35.0.1",
-    "@react-native-picker/picker": "2.13.4",
+    "@react-native-picker/picker": "2.14.0",
     "@react-native-vector-icons/fontawesome": "^14.0.2",
     "@react-native-vector-icons/fontawesome5": "^14.0.2",
     "@react-native-vector-icons/fontawesome6": "^14.0.2",
