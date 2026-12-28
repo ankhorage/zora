@@ -41,6 +41,9 @@ const headingLayoutStyle: TextStyle = {
     : null),
 };
 
+const reactNativeWebDefaultFontFamily =
+  '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+
 function resolveHeadingContent({
   children,
   text,
@@ -107,6 +110,8 @@ function HeadingInner({
           'data-testid': testID,
           id: nativeID,
           style: {
+            fontFamily: reactNativeWebDefaultFontFamily,
+            margin: 0,
             ...resolveWebTextStyle([headingLayoutStyle, headingStyle, style]),
             whiteSpace: 'pre-line',
           },

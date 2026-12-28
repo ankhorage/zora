@@ -7,6 +7,8 @@ import { Window } from 'happy-dom';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 
+import type { ThemeConfig } from '@ankhorage/contracts';
+
 const browser = new Window();
 const globalKeys = [
   'window',
@@ -49,12 +51,12 @@ afterAll(() => {
 });
 
 /*** Renders one element in a ZORA theme and returns the DOM container for style assertions. */
-function renderInTheme(element: React.ReactElement) {
+function renderInTheme(element: React.ReactElement, initialConfig?: Partial<ThemeConfig>) {
   const container = browser.document.createElement('div');
   browser.document.body.appendChild(container);
   const root = createRoot(container as unknown as Element);
   act(() => {
-    root.render(<ThemeProvider>{element}</ThemeProvider>);
+    root.render(<ThemeProvider initialConfig={initialConfig}>{element}</ThemeProvider>);
   });
   return {
     container,
@@ -64,6 +66,36 @@ function renderInTheme(element: React.ReactElement) {
     },
   };
 }
+
+test('Heading preserves absolute web typography and React Native Web heading defaults', () => {
+  const { container, unmount } = renderInTheme(<Heading level={5} text="Heading" />);
+
+  const heading = container.querySelector('h5') as HTMLElement;
+  expect(heading.style.fontFamily).toBe(
+    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+  );
+  expect(heading.style.lineHeight).toBe('22px');
+  expect(heading.style.margin).toBe('0px');
+  unmount();
+});
+
+test('Heading preserves custom typography tokens as absolute web values', () => {
+  const { container, unmount } = renderInTheme(<Heading level={5} text="Heading" />, {
+    tokens: {
+      typography: {
+        headings: {
+          5: { lineHeight: 27, size: 19, weight: 'bold' },
+        },
+      },
+    },
+  });
+
+  const heading = container.querySelector('h5') as HTMLElement;
+  expect(heading.style.fontSize).toBe('19px');
+  expect(heading.style.fontWeight).toBe('700');
+  expect(heading.style.lineHeight).toBe('27px');
+  unmount();
+});
 
 test('Heading keeps one semantic header with inherited and overridden Text segments', () => {
   const { container, unmount } = renderInTheme(
@@ -83,6 +115,7 @@ test('Heading keeps one semantic header with inherited and overridden Text segme
   const plain = container.querySelector('[data-testid="plain"]') as HTMLElement;
   const detail = container.querySelector('[data-testid="detail"]') as HTMLElement;
   expect(plain.style.fontSize).toBe('');
+  expect(plain.style.fontFamily).toBe('');
   expect(plain.style.fontWeight).toBe('');
   expect(plain.style.color).toBe('');
   expect(detail.style.fontSize).toBe('16px');
@@ -114,5 +147,6 @@ test('Heading keeps a navigating Link segment inside its semantic heading', () =
   expect(heading.textContent).toBe('Read the journal');
   expect(link.getAttribute('href')).toBe('/journal');
   expect(link.querySelector('div')).toBeNull();
+  expect((link.querySelector('span') as HTMLElement).style.fontFamily).toBe('');
   unmount();
 });
