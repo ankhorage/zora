@@ -4,19 +4,13 @@ import { Text as NativeText, View as NativeView, useWindowDimensions } from 'rea
 import {
   addLocalDays,
   addLocalMonths,
-  formatDateInTimeZone,
   formatLocalDate,
   startOfLocalDay,
   startOfLocalMonth,
 } from '@ankhorage/utility/date';
 
 import type { CalendarProps, CalendarView } from '../../../../types/calendar';
-import type {
-  TemporalDate,
-  TemporalEvent,
-  TemporalTimedEvent,
-  TemporalTimeZone,
-} from '../../../../types/temporal';
+import type { TemporalDate, TemporalEvent, TemporalTimeZone } from '../../../../types/temporal';
 import { Button } from '../../../button/public';
 import { GridView } from '../../../grid-view/public';
 import { View } from '../../../layout/public';
@@ -466,7 +460,7 @@ function CalendarTimeView({
         timeZone,
         visibleTimeRange: resolvedVisibleTimeRange,
       }),
-    [dates, events, resolvedVisibleTimeRange, timeZone],
+    [dates, events, resolvedVisibleTimeRange, timeZone, zoom],
   );
   const eventByIntervalId = React.useMemo(
     () =>
@@ -584,7 +578,7 @@ function eventIntersectsDate(
 ): boolean {
   const timedEvent = resolveCalendarTimedEvent(event, timeZone);
   if (!timedEvent) {
-    const range = event.range;
+    const { range } = event;
     if (!range.allDay) return false;
     return range.start <= date && date < (range.end ?? addDaysToDate(range.start, range.duration));
   }

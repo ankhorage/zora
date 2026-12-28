@@ -1,7 +1,6 @@
 import { formatLocalDate } from '@ankhorage/utility/date';
 
 import type { TemporalEvent, TemporalTimeZone } from '../../../types/temporal';
-
 import { resolveCalendarTimedEvent } from '../utils/resolveCalendarTimedEvent';
 
 const MINUTES_PER_DAY = 24 * 60;
@@ -18,12 +17,12 @@ export function createCalendarTimeGridIntervals({
 }: {
   readonly dates: readonly Date[];
   readonly events: readonly TemporalEvent[];
+  /** Visual grid extent that keeps short events readable without changing their Temporal range. */
+  readonly minimumEventExtent: number;
   readonly timeGridHeaderHeight: number;
   readonly timeZone: TemporalTimeZone | undefined;
   readonly visibleTimeRange: { readonly endMinute: number; readonly startMinute: number };
   readonly intersectsDate: (event: TemporalEvent, date: string) => boolean;
-  /** Visual grid extent that keeps short events readable without changing their Temporal range. */
-  readonly minimumEventExtent: number;
 }) {
   const intervals = dates.flatMap((date) =>
     events.flatMap((event) => {

@@ -1,7 +1,6 @@
 import { formatDateInTimeZone } from '@ankhorage/utility/date';
 
 import type { TemporalEvent, TemporalTimedEvent, TemporalTimeZone } from '../../../types/temporal';
-
 import { resolveCalendarDurationMilliseconds } from '../application/resolveCalendarDurationMilliseconds';
 
 type CalendarZonedDateTimeParts = Readonly<{
