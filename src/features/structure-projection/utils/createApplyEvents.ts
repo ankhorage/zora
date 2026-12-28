@@ -51,7 +51,7 @@ export function createApplyEvents(
       kind: 'string',
       parts: [accepted, current, text],
     });
-    return [
+    const completionEvents: readonly EventBinding[] = [
       createSnapshot(submittedPath, draftText, `${slot}/submitted`, {
         operator: 'exists',
         source: draftText,
@@ -74,6 +74,7 @@ export function createApplyEvents(
         },
       },
     ];
+    return completionEvents;
   });
 }
 
