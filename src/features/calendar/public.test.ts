@@ -8,17 +8,23 @@ test('Calendar publishes serializable GridView and TimeGrid manifest presentatio
   const eventCardSource = await Bun.file(
     'src/features/calendar/adapters/inbound/CalendarEventCard.tsx',
   ).text();
+  const timedEventSource = await Bun.file(
+    'src/features/calendar/utils/resolveCalendarTimedEvent.ts',
+  ).text();
 
   expect(calendarMeta.directManifestNode).toBe(true);
   expect(calendarMeta.description).toContain('GridView');
   expect(calendarMeta.description).toContain('TimeGrid');
   expect(calendarMeta.bindings.props.displayedDate.value.type).toBe('string');
   expect(calendarMeta.bindings.props.eventPresentation.value.type).toBe('object');
+  expect(calendarMeta.bindings.props.availableViews.value.type).toBe('array');
+  expect(calendarMeta.props.navigation.enum).toEqual(['arrows', 'buttons']);
   expect(calendarMeta.bindings.props.visibleTimeRange.value.type).toBe('object');
   expect(calendarMeta.events.eventActivate.eventType).toBe('calendar.eventActivate');
   expect(source).toContain('<GridView');
   expect(source).toContain('<TimeGrid');
-  expect(source).toContain('getZonedDateTimeParts');
+  expect(source).toContain('resolveCalendarTimedEvent');
+  expect(timedEventSource).toContain('getZonedDateTimeParts');
   expect(eventCardSource).toContain('resolveCalendarEventPresentation');
   expect(source).toContain('resolveCalendarVisibleTimeRange');
   expect(source).toContain('onEventActivate?.({ eventId: id })');

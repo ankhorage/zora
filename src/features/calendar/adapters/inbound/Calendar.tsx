@@ -4,20 +4,14 @@ import { Text as NativeText, View as NativeView, useWindowDimensions } from 'rea
 import {
   addLocalDays,
   addLocalMonths,
-  formatDateInTimeZone,
   formatLocalDate,
   startOfLocalDay,
   startOfLocalMonth,
 } from '@ankhorage/utility/date';
 
 import type { CalendarProps, CalendarView } from '../../../../types/calendar';
-import type {
-  TemporalDate,
-  TemporalEvent,
-  TemporalTimedEvent,
-  TemporalTimeZone,
-} from '../../../../types/temporal';
-import { Button, IconButton } from '../../../button/public';
+import type { TemporalDate, TemporalEvent, TemporalTimeZone } from '../../../../types/temporal';
+import { Button } from '../../../button/public';
 import { GridView } from '../../../grid-view/public';
 import { View } from '../../../layout/public';
 import { Pressable } from '../../../pressable/public';
@@ -27,13 +21,16 @@ import { Text } from '../../../typography/public';
 import { createCalendarAgenda } from '../../application/createCalendarAgenda';
 import { createCalendarMonth } from '../../application/createCalendarMonth';
 import { createCalendarMonthGridItems } from '../../application/createCalendarMonthGridItems';
+import { createCalendarTimeGridIntervals } from '../../application/createCalendarTimeGridIntervals';
 import { isCalendarDateDisabled } from '../../application/isCalendarDateDisabled';
 import { resolveCalendarDayLanes } from '../../application/resolveCalendarDayLanes';
 import { resolveCalendarDurationMilliseconds } from '../../application/resolveCalendarDurationMilliseconds';
 import { resolveCalendarEventPresentation } from '../../application/resolveCalendarEventPresentation';
 import { resolveCalendarVisibleTimeRange } from '../../application/resolveCalendarVisibleTimeRange';
+import { resolveCalendarTimedEvent } from '../../utils/resolveCalendarTimedEvent';
 
 import { CalendarAgenda } from './CalendarAgenda';
+import { CalendarControls } from './CalendarControls';
 import { CalendarDateSelectionContext } from './CalendarDateSelectionContext';
 import { CalendarEventCard } from './CalendarEventCard';
 import { CalendarTimeGridGeometry } from './CalendarTimeGridGeometry';
@@ -46,10 +43,12 @@ const TIME_AXIS_WIDTH = 56;
 const TIME_GRID_HEADER_HEIGHT = 36;
 const MINIMUM_DAY_WIDTH = 96;
 const MONTH_EVENT_HEIGHT = 24;
-// Keeps very short events identifiable and tappable; a presentation extent, never an event duration.
-const MINIMUM_EVENT_EXTENT = 36;
+// Short timed events use condensed card content without altering their measured duration.
+const MINIMUM_EVENT_PRESENTATION_HEIGHT = 36;
 const MINIMUM_TIME_GRID_HEIGHT = 360;
 const MAXIMUM_TIME_GRID_HEIGHT = 720;
+const COMPACT_TIME_GRID_ZOOM = 0.75;
+const CALENDAR_VIEWS = ['agenda', 'day', 'week', 'month', 'year'] as const;
 
 /*** Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list. */
 export const Calendar = withZoraThemeScope(CalendarInner);
@@ -61,11 +60,13 @@ function CalendarInner(props: CalendarProps) {
     defaultDisplayedMonth,
     defaultView = 'month',
     density = 'regular',
+    availableViews = CALENDAR_VIEWS,
     displayedDate: controlledDisplayedDate,
     displayedMonth: controlledDisplayedMonth,
     eventPresentation,
     events = [],
     locale,
+    navigation = 'buttons',
     onDateChange,
     onDisplayedMonthChange,
     onEventActivate,
@@ -73,6 +74,7 @@ function CalendarInner(props: CalendarProps) {
     timeZone,
     view: controlledView,
     weekStartsOn = 0,
+    showToday = true,
   } = props;
   const [uncontrolledDate, setUncontrolledDate] = React.useState(
     () =>
@@ -119,78 +121,19 @@ function CalendarInner(props: CalendarProps) {
       gap={density === 'compact' ? 's' : 'm'}
       testID={props.testID}
     >
-      <View align="center" direction="row" justify="space-between">
-        {dateSelectionOnly ? (
-          <IconButton
-            icon={{ name: 'chevron-back' }}
-            interactionPolicy={props.interactionPolicy}
-            label="Previous month"
-            size="s"
-            testID={withTestId(props.testID, 'previous')}
-            variant="ghost"
-            onPress={() => navigate(-1)}
-          />
-        ) : (
-          <Button
-            interactionPolicy={props.interactionPolicy}
-            size="s"
-            testID={withTestId(props.testID, 'previous')}
-            variant="ghost"
-            onPress={() => navigate(-1)}
-          >
-            Previous
-          </Button>
-        )}
-        <Text accessibilityRole="header" align="center" variant="label" weight="semiBold">
-          {formatViewLabel(displayedDate, locale, view)}
-        </Text>
-        {dateSelectionOnly ? (
-          <IconButton
-            icon={{ name: 'chevron-forward' }}
-            interactionPolicy={props.interactionPolicy}
-            label="Next month"
-            size="s"
-            testID={withTestId(props.testID, 'next')}
-            variant="ghost"
-            onPress={() => navigate(1)}
-          />
-        ) : (
-          <Button
-            interactionPolicy={props.interactionPolicy}
-            size="s"
-            testID={withTestId(props.testID, 'next')}
-            variant="ghost"
-            onPress={() => navigate(1)}
-          >
-            Next
-          </Button>
-        )}
-      </View>
-      {!dateSelectionOnly ? (
-        <View direction="row" justify="space-between">
-          {(['agenda', 'day', 'week', 'month', 'year'] as const).map((candidate) => (
-            <Button
-              interactionPolicy={props.interactionPolicy}
-              key={candidate}
-              size="s"
-              testID={withTestId(props.testID, `view-${candidate}`)}
-              variant={view === candidate ? 'solid' : 'ghost'}
-              onPress={() => setView(candidate)}
-            >
-              {candidate}
-            </Button>
-          ))}
-          <Button
-            interactionPolicy={props.interactionPolicy}
-            size="s"
-            testID={withTestId(props.testID, 'today')}
-            variant="ghost"
-            onPress={() => setDisplayedDate(new Date())}
-          >
-            Today
-          </Button>
-        </View>
-      ) : null}
+      <CalendarControls
+        availableViews={availableViews}
+        dateSelectionOnly={dateSelectionOnly}
+        interactionPolicy={props.interactionPolicy}
+        navigation={navigation}
+        showToday={showToday}
+        testID={props.testID}
+        view={view}
+        viewLabel={formatViewLabel(displayedDate, locale, view)}
+        onNavigate={navigate}
+        onToday={() => setDisplayedDate(new Date())}
+        onViewChange={setView}
+      />
       {view === 'year' ? (
         <CalendarYear
           displayedDate={displayedDate}
@@ -231,6 +174,7 @@ function CalendarInner(props: CalendarProps) {
       ) : (
         <CalendarTimeView
           activateEvent={(id) => onEventActivate?.({ eventId: id })}
+          density={density}
           displayedDate={displayedDate}
           eventPresentation={eventPresentation}
           events={events}
@@ -454,6 +398,7 @@ function CalendarDayButton({
 /*** Renders day and week event lanes through the existing TimeGrid foundation. */
 function CalendarTimeView({
   activateEvent,
+  density,
   displayedDate,
   eventPresentation,
   events,
@@ -466,6 +411,7 @@ function CalendarTimeView({
   weekLayout = 'scroll',
   weekStartsOn,
 }: {
+  readonly density: CalendarProps['density'];
   readonly displayedDate: Date;
   readonly eventPresentation: CalendarProps['eventPresentation'];
   readonly events: readonly TemporalEvent[];
@@ -498,13 +444,23 @@ function CalendarTimeView({
     MINIMUM_TIME_GRID_HEIGHT,
     Math.min(MAXIMUM_TIME_GRID_HEIGHT, windowHeight - 180),
   );
+  const zoom = density === 'compact' ? COMPACT_TIME_GRID_ZOOM : 1;
   const resolvedVisibleTimeRange = React.useMemo(
     () => resolveCalendarVisibleTimeRange(visibleTimeRange),
     [visibleTimeRange],
   );
   const intervals = React.useMemo(
-    () => createTimeGridIntervals(events, dates, timeZone, resolvedVisibleTimeRange),
-    [dates, events, resolvedVisibleTimeRange, timeZone],
+    () =>
+      createCalendarTimeGridIntervals({
+        dates,
+        events,
+        intersectsDate: (event, date) => eventIntersectsDate(event, date as TemporalDate, timeZone),
+        minimumEventExtent: MINIMUM_EVENT_PRESENTATION_HEIGHT / zoom,
+        timeGridHeaderHeight: TIME_GRID_HEADER_HEIGHT,
+        timeZone,
+        visibleTimeRange: resolvedVisibleTimeRange,
+      }),
+    [dates, events, resolvedVisibleTimeRange, timeZone, zoom],
   );
   const eventByIntervalId = React.useMemo(
     () =>
@@ -516,7 +472,6 @@ function CalendarTimeView({
       ),
     [events, intervals],
   );
-  // A boosted extent may reach past the end of the visible window; extend the world to keep it whole.
   const contentHeight = Math.max(
     TIME_GRID_HEADER_HEIGHT +
       resolvedVisibleTimeRange.endMinute -
@@ -546,7 +501,7 @@ function CalendarTimeView({
             const event = eventByIntervalId.get(interval.id);
             return event ? (
               <CalendarEventCard
-                condensed={interval.extent === MINIMUM_EVENT_EXTENT}
+                condensed={interval.extent <= MINIMUM_EVENT_PRESENTATION_HEIGHT / zoom}
                 event={event}
                 intervalId={interval.id}
                 narrow={narrow}
@@ -571,6 +526,7 @@ function CalendarTimeView({
           testID={withTestId(testID, `${view}-grid`)}
           viewportControls="hidden"
           width={width}
+          zoom={zoom}
           onIntervalPress={(interval) => {
             const event = eventByIntervalId.get(interval.id);
             if (event) activateEvent(event.id);
@@ -614,96 +570,19 @@ function createEventsByDate(
   );
 }
 
-/*** Maps timed events into TimeGrid lane-local minute coordinates. */
-function createTimeGridIntervals(
-  events: readonly TemporalEvent[],
-  dates: readonly Date[],
-  timeZone: TemporalTimeZone | undefined,
-  visibleTimeRange: { readonly endMinute: number; readonly startMinute: number },
-) {
-  const intervals = dates.flatMap((date) =>
-    events.flatMap((event) => {
-      const dateId = formatLocalDate(date) as TemporalDate;
-      if (!isTemporalTimedEvent(event)) return [];
-      if (!eventIntersectsDate(event, dateId, timeZone)) return [];
-      const zone = timeZone ?? event.range.timeZone;
-      const start = getZonedDateTimeParts(event.range.start, zone);
-      const resolvedEnd = resolveTimedEnd(event);
-      const end = getZonedDateTimeParts(resolvedEnd, zone);
-      // A started minute counts, so sub-minute events do not collapse to an empty interval.
-      const partialMinute = Date.parse(resolvedEnd) % 60_000 > 0 ? 1 : 0;
-      const startMinute = start.date === dateId ? start.hour * 60 + start.minute : 0;
-      const endMinute =
-        end.date === dateId ? end.hour * 60 + end.minute + partialMinute : MINUTES_PER_DAY;
-      const visibleStart = Math.max(startMinute, visibleTimeRange.startMinute);
-      const visibleEnd = Math.min(endMinute, visibleTimeRange.endMinute);
-      if (visibleStart >= visibleEnd) return [];
-      return [
-        {
-          extent: Math.max(MINIMUM_EVENT_EXTENT, visibleEnd - visibleStart),
-          id: `${dateId}:${event.id}`,
-          laneId: dateId,
-          start: TIME_GRID_HEADER_HEIGHT + visibleStart - visibleTimeRange.startMinute,
-        },
-      ];
-    }),
-  );
-  // Later starts paint above earlier ones, so a boosted extent never covers the next event's start.
-  return intervals.sort((left, right) => left.start - right.start || right.extent - left.extent);
-}
-
 /*** Reports whether an event overlaps one local Calendar date. */
 function eventIntersectsDate(
   event: TemporalEvent,
   date: TemporalDate,
   timeZone: TemporalTimeZone | undefined,
 ): boolean {
-  if (!isTemporalTimedEvent(event))
-    return (
-      event.range.start <= date &&
-      date < (event.range.end ?? addDaysToDate(event.range.start, event.range.duration))
-    );
-  const zone = timeZone ?? event.range.timeZone;
-  return (
-    getZonedDateTimeParts(event.range.start, zone).date <= date &&
-    date <=
-      getZonedDateTimeParts(new Date(Date.parse(resolveTimedEnd(event)) - 1).toISOString(), zone)
-        .date
-  );
-}
-
-/*** Narrows a serializable Calendar event to the instant-based timed variant. */
-function isTemporalTimedEvent(event: TemporalEvent): event is TemporalTimedEvent {
-  return event.range.allDay === false;
-}
-
-/*** Resolves the exclusive timed end, including the existing duration alternative. */
-function resolveTimedEnd(event: TemporalTimedEvent): string {
-  return (
-    event.range.end ??
-    new Date(
-      Date.parse(event.range.start) + resolveCalendarDurationMilliseconds(event.range.duration),
-    ).toISOString()
-  );
-}
-
-/*** Reads a UTC instant as a local date and wall-clock time in an IANA timezone. */
-function getZonedDateTimeParts(
-  instant: string,
-  timeZone: TemporalTimeZone,
-): { date: TemporalDate; hour: number; minute: number } {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    hour: '2-digit',
-    hourCycle: 'h23',
-    minute: '2-digit',
-    timeZone,
-  }).formatToParts(new Date(instant));
-  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return {
-    date: formatDateInTimeZone(new Date(instant), timeZone) as TemporalDate,
-    hour: Number(values.hour),
-    minute: Number(values.minute),
-  };
+  const timedEvent = resolveCalendarTimedEvent(event, timeZone);
+  if (!timedEvent) {
+    const { range } = event;
+    if (!range.allDay) return false;
+    return range.start <= date && date < (range.end ?? addDaysToDate(range.start, range.duration));
+  }
+  return timedEvent.start.date <= date && date <= timedEvent.lastDate;
 }
 
 /*** Adds a date-only duration without introducing a timezone. */

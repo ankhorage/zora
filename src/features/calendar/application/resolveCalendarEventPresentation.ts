@@ -4,6 +4,7 @@ import type { TemporalDataValue, TemporalEvent } from '../../../types/temporal';
 /** Resolved serializable content for one Calendar time-grid event card. */
 export interface ResolvedCalendarEventPresentation {
   readonly leadingImage: string | undefined;
+  readonly provider: string | undefined;
   readonly status: string | undefined;
   readonly thumbnail: string | undefined;
   readonly title: string;
@@ -16,6 +17,7 @@ export function resolveCalendarEventPresentation(
 ): ResolvedCalendarEventPresentation {
   return {
     leadingImage: resolveEventField(event, presentation?.leadingImage),
+    provider: resolveEventField(event, presentation?.provider),
     status: resolveEventField(event, presentation?.status),
     thumbnail: resolveEventField(event, presentation?.thumbnail),
     title: resolveEventField(event, presentation?.title) ?? event.title,

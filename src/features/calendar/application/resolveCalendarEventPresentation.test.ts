@@ -8,6 +8,7 @@ const event: TemporalEvent = {
   id: 'planning',
   metadata: {
     media: { thumbnail: 'https://example.test/thumbnail.png' },
+    provider: { code: 'instagram' },
     visual: { leading: 'https://example.test/leading.png' },
     workflow: { label: 'Needs approval' },
   },
@@ -25,12 +26,14 @@ test('maps declared TemporalEvent metadata into rich Calendar event content', ()
   expect(
     resolveCalendarEventPresentation(event, {
       leadingImage: 'metadata.visual.leading',
+      provider: 'metadata.provider.code',
       status: 'metadata.workflow.label',
       thumbnail: 'metadata.media.thumbnail',
       title: 'metadata.workflow.label',
     }),
   ).toEqual({
     leadingImage: 'https://example.test/leading.png',
+    provider: 'instagram',
     status: 'Needs approval',
     thumbnail: 'https://example.test/thumbnail.png',
     title: 'Needs approval',
@@ -40,6 +43,7 @@ test('maps declared TemporalEvent metadata into rich Calendar event content', ()
 test('keeps a title-only event unchanged when no rich presentation is declared', () => {
   expect(resolveCalendarEventPresentation(event, undefined)).toEqual({
     leadingImage: undefined,
+    provider: undefined,
     status: undefined,
     thumbnail: undefined,
     title: 'Planning',

@@ -5,6 +5,7 @@ export type {
   CalendarEventField,
   CalendarEventPresentation,
   CalendarManifestProps,
+  CalendarNavigation,
   CalendarProps,
   CalendarView,
   CalendarViewChangeEvent,
