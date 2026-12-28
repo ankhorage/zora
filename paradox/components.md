@@ -1241,7 +1241,7 @@ Export paths: `src/index.ts`
 
 ## Calendar
 
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:55:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:54:14`
 
 Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
@@ -1249,6 +1249,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| availableViews | `readonly CalendarView[] \| undefined` | no | — |  |
 | defaultDisplayedDate | ``${number}-${number}-${number}` \| undefined` | no | — |  |
 | defaultDisplayedMonth | `Date \| undefined` | no | — |  |
 | defaultView | `CalendarView \| undefined` | no | — |  |
@@ -1265,12 +1266,14 @@ Export paths: `src/index.ts`
 | maxDate | `Date \| undefined` | no | — |  |
 | minDate | `Date \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| navigation | `CalendarNavigation \| undefined` | no | — |  |
 | onDateChange | `((event: CalendarDateChangeEvent) => void) \| undefined` | no | — |  |
 | onDisplayedMonthChange | `((month: Date) => void) \| undefined` | no | — |  |
 | onEventActivate | `((event: CalendarEventActivateEvent) => void) \| undefined` | no | — |  |
 | onSelectedDateChange | `((date: Date) => void) \| undefined` | no | — |  |
 | onViewChange | `((event: CalendarViewChangeEvent) => void) \| undefined` | no | — |  |
 | selectedDate | `Date \| null \| undefined` | no | — |  |
+| showToday | `boolean \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 | timeZone | `string \| undefined` | no | — |  |

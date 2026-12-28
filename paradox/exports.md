@@ -1166,7 +1166,7 @@ Surface's accessible-name contract: empty children require an explicit `accessib
 
 Kind: `value`
 Module: `src/features/calendar/adapters/inbound/Calendar.tsx`
-Source: `src/features/calendar/adapters/inbound/Calendar.tsx:55:14`
+Source: `src/features/calendar/adapters/inbound/Calendar.tsx:54:14`
 
 Renders controlled year, month, week, day, and agenda Calendar views through GridView, TimeGrid, and a list.
 
@@ -1174,7 +1174,7 @@ Renders controlled year, month, week, day, and agenda Calendar views through Gri
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:28:1`
+Source: `src/types/calendar.ts:41:1`
 
 ### Members
 
@@ -1186,13 +1186,13 @@ Source: `src/types/calendar.ts:28:1`
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:4:1`
+Source: `src/types/calendar.ts:5:1`
 
 ## CalendarEventActivateEvent
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:38:1`
+Source: `src/types/calendar.ts:51:1`
 
 ### Members
 
@@ -1204,20 +1204,25 @@ Source: `src/types/calendar.ts:38:1`
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:6:1`
+Source: `src/types/calendar.ts:9:1`
 
 ## CalendarEventPresentation
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:9:1`
+Source: `src/types/calendar.ts:12:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | leadingImage | property | `CalendarEventField \| undefined` | no |  |
+| provider | property | `CalendarEventField \| undefined` | no |  |
+| providerIcons | property | `Readonly<Record<string, import("@ankhorage/surface").FontIconSource>> \| undefined` | no |  |
+| providerLabels | property | `Readonly<Record<string, string>> \| undefined` | no |  |
 | status | property | `CalendarEventField \| undefined` | no |  |
+| statusColors | property | `Readonly<Record<string, import("@ankhorage/surface").SurfaceColorValue>> \| undefined` | no |  |
+| statusLabels | property | `Readonly<Record<string, string>> \| undefined` | no |  |
 | thumbnail | property | `CalendarEventField \| undefined` | no |  |
 | title | property | `CalendarEventField \| undefined` | no |  |
 
@@ -1225,34 +1230,44 @@ Source: `src/types/calendar.ts:9:1`
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:43:1`
+Source: `src/types/calendar.ts:56:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| availableViews | property | `readonly CalendarView[] \| undefined` | no |  |
 | defaultDisplayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | density | property | `CalendarDensity \| undefined` | no |  |
 | displayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | eventPresentation | property | `CalendarEventPresentation \| undefined` | no |  |
 | events | property | `readonly TemporalEvent[] \| undefined` | no |  |
 | locale | property | `string \| undefined` | no |  |
+| navigation | property | `CalendarNavigation \| undefined` | no |  |
+| showToday | property | `boolean \| undefined` | no |  |
 | timeZone | property | `string \| undefined` | no |  |
 | view | property | `CalendarView \| undefined` | no |  |
 | visibleTimeRange | property | `CalendarVisibleTimeRange \| undefined` | no |  |
 | weekLayout | property | `CalendarWeekLayout \| undefined` | no |  |
 | weekStartsOn | property | `CalendarWeekStart \| undefined` | no |  |
 
+## CalendarNavigation
+
+Kind: `unknown`
+Module: `src/types/calendar.ts`
+Source: `src/types/calendar.ts:7:1`
+
 ## CalendarProps
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:59:1`
+Source: `src/types/calendar.ts:78:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| availableViews | property | `readonly CalendarView[] \| undefined` | no |  |
 | defaultDisplayedDate | property | ``${number}-${number}-${number}` \| undefined` | no |  |
 | defaultDisplayedMonth | property | `Date \| undefined` | no |  |
 | defaultView | property | `CalendarView \| undefined` | no |  |
@@ -1269,12 +1284,14 @@ Source: `src/types/calendar.ts:59:1`
 | maxDate | property | `Date \| undefined` | no |  |
 | minDate | property | `Date \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| navigation | property | `CalendarNavigation \| undefined` | no |  |
 | onDateChange | property | `((event: CalendarDateChangeEvent) => void) \| undefined` | no |  |
 | onDisplayedMonthChange | property | `((month: Date) => void) \| undefined` | no |  |
 | onEventActivate | property | `((event: CalendarEventActivateEvent) => void) \| undefined` | no |  |
 | onSelectedDateChange | property | `((date: Date) => void) \| undefined` | no |  |
 | onViewChange | property | `((event: CalendarViewChangeEvent) => void) \| undefined` | no |  |
 | selectedDate | property | `Date \| null \| undefined` | no |  |
+| showToday | property | `boolean \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | timeZone | property | `string \| undefined` | no |  |
@@ -1287,13 +1304,13 @@ Source: `src/types/calendar.ts:59:1`
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:22:1`
+Source: `src/types/calendar.ts:35:1`
 
 ## CalendarViewChangeEvent
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:33:1`
+Source: `src/types/calendar.ts:46:1`
 
 ### Members
 
@@ -1305,7 +1322,7 @@ Source: `src/types/calendar.ts:33:1`
 
 Kind: `type`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:17:1`
+Source: `src/types/calendar.ts:30:1`
 
 ### Members
 
@@ -1318,13 +1335,13 @@ Source: `src/types/calendar.ts:17:1`
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:25:1`
+Source: `src/types/calendar.ts:38:1`
 
 ## CalendarWeekStart
 
 Kind: `unknown`
 Module: `src/types/calendar.ts`
-Source: `src/types/calendar.ts:23:1`
+Source: `src/types/calendar.ts:36:1`
 
 ## CallToActionButton
 

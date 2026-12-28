@@ -1,5 +1,13 @@
 # Changelog
 
+## 36.11.0
+
+### Minor Changes
+
+- 627f538: Add configurable Calendar view controls, arrow navigation, compact timed-grid density, and mapped provider and semantic-status event presentation.
+- 460edf4: Add serializable Structure projection presentation variants for compact inspector rows, sections,
+  property layouts, and responsive collections.
+
 ## 36.10.9
 
 ### Patch Changes

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.10.9",
+      "value": "v36.11.0",
       "color": "cb3837"
     },
     {
@@ -1385,6 +1385,7 @@
       "dependencies": [
         "src/features/button/public.ts",
         "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "src/features/calendar/adapters/inbound/CalendarControls.tsx",
         "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
         "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
         "src/features/calendar/adapters/inbound/CalendarTimeGridGeometry.tsx",
@@ -1392,11 +1393,13 @@
         "src/features/calendar/application/createCalendarAgenda.ts",
         "src/features/calendar/application/createCalendarMonth.ts",
         "src/features/calendar/application/createCalendarMonthGridItems.ts",
+        "src/features/calendar/application/createCalendarTimeGridIntervals.ts",
         "src/features/calendar/application/isCalendarDateDisabled.ts",
         "src/features/calendar/application/resolveCalendarDayLanes.ts",
         "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
         "src/features/calendar/application/resolveCalendarEventPresentation.ts",
         "src/features/calendar/application/resolveCalendarVisibleTimeRange.ts",
+        "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
         "src/features/grid-view/public.ts",
         "src/features/layout/public.ts",
         "src/features/pressable/public.ts",
@@ -1425,6 +1428,19 @@
       ]
     },
     {
+      "path": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/typography/public.ts",
+        "src/types/calendar.ts"
+      ],
+      "exports": [
+        "CalendarControls"
+      ]
+    },
+    {
       "path": "src/features/calendar/adapters/inbound/CalendarDateSelectionContext.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -1438,8 +1454,10 @@
       "dependencies": [
         "src/features/badge/public.ts",
         "src/features/calendar/application/resolveCalendarEventPresentation.ts",
+        "src/features/icon/public.ts",
         "src/features/image/public.ts",
         "src/features/layout/public.ts",
+        "src/features/theme/utils/readZoraColorValue.ts",
         "src/features/typography/public.ts",
         "src/types/calendar.ts",
         "src/types/temporal.ts"
@@ -1500,6 +1518,17 @@
       "dependencies": [],
       "exports": [
         "createCalendarMonthGridItems"
+      ]
+    },
+    {
+      "path": "src/features/calendar/application/createCalendarTimeGridIntervals.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "createCalendarTimeGridIntervals"
       ]
     },
     {
@@ -1586,6 +1615,7 @@
         "CalendarEventField",
         "CalendarEventPresentation",
         "CalendarManifestProps",
+        "CalendarNavigation",
         "CalendarProps",
         "CalendarView",
         "CalendarViewChangeEvent",
@@ -1622,6 +1652,17 @@
         "TemporalTimedRange",
         "TemporalTimeZone",
         "TemporalTone"
+      ]
+    },
+    {
+      "path": "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
+        "src/types/temporal.ts"
+      ],
+      "exports": [
+        "resolveCalendarTimedEvent"
       ]
     },
     {
@@ -7963,6 +8004,7 @@
         "StructurePresentationChoice",
         "StructurePresentationHint",
         "StructurePresentationOption",
+        "StructurePresentationVariant",
         "StructureProjectionDiagnostic",
         "StructureProjectionDiagnosticCode",
         "StructureProjectionInput",
@@ -8080,6 +8122,7 @@
         "src/features/structure-projection/utils/collectFragments.ts",
         "src/features/structure-projection/utils/createNodeId.ts",
         "src/features/structure-projection/utils/createRemoveButton.ts",
+        "src/features/structure-projection/utils/resolveHint.ts",
         "src/types/structure-projection.ts"
       ],
       "exports": [
@@ -10023,6 +10066,7 @@
         "CalendarEventField",
         "CalendarEventPresentation",
         "CalendarManifestProps",
+        "CalendarNavigation",
         "CalendarProps",
         "CalendarView",
         "CalendarViewChangeEvent",
@@ -10949,6 +10993,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/types/base.ts",
+        "src/types/data-table.ts",
         "src/types/temporal.ts"
       ],
       "exports": [
@@ -10958,6 +11003,7 @@
         "CalendarEventField",
         "CalendarEventPresentation",
         "CalendarManifestProps",
+        "CalendarNavigation",
         "CalendarProps",
         "CalendarView",
         "CalendarViewChangeEvent",
@@ -12091,6 +12137,7 @@
         "StructurePresentationChoice",
         "StructurePresentationHint",
         "StructurePresentationOption",
+        "StructurePresentationVariant",
         "StructureProjectChild",
         "StructureProjectionCollected",
         "StructureProjectionContext",
@@ -17133,7 +17180,7 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 55,
+        "line": 54,
         "column": 14
       },
       "exportPaths": [
@@ -17155,7 +17202,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 28,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -17185,7 +17232,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 4,
+        "line": 5,
         "column": 1
       },
       "exportPaths": [
@@ -17207,7 +17254,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 38,
+        "line": 51,
         "column": 1
       },
       "exportPaths": [
@@ -17237,7 +17284,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 6,
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -17259,7 +17306,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 9,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -17278,9 +17325,44 @@
           "description": null
         },
         {
+          "name": "provider",
+          "kind": "property",
+          "type": "CalendarEventField | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "providerIcons",
+          "kind": "property",
+          "type": "Readonly<Record<string, import(\"@ankhorage/surface\").FontIconSource>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "providerLabels",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "status",
           "kind": "property",
           "type": "CalendarEventField | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "statusColors",
+          "kind": "property",
+          "type": "Readonly<Record<string, import(\"@ankhorage/surface\").SurfaceColorValue>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "statusLabels",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>> | undefined",
           "required": false,
           "description": null
         },
@@ -17312,7 +17394,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 43,
+        "line": 56,
         "column": 1
       },
       "exportPaths": [
@@ -17321,6 +17403,7 @@
       "relatedSymbols": [
         "CalendarDensity",
         "CalendarEventPresentation",
+        "CalendarNavigation",
         "CalendarView",
         "CalendarVisibleTimeRange",
         "CalendarWeekLayout",
@@ -17329,6 +17412,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "availableViews",
+          "kind": "property",
+          "type": "readonly CalendarView[] | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "defaultDisplayedDate",
           "kind": "property",
@@ -17372,6 +17462,20 @@
           "description": null
         },
         {
+          "name": "navigation",
+          "kind": "property",
+          "type": "CalendarNavigation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showToday",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "timeZone",
           "kind": "property",
           "type": "string | undefined",
@@ -17410,6 +17514,28 @@
       "structuredRows": []
     },
     {
+      "name": "CalendarNavigation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/calendar.ts",
+      "sourceLocation": {
+        "filePath": "src/types/calendar.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "CalendarProps",
       "title": null,
       "description": null,
@@ -17420,7 +17546,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 59,
+        "line": 78,
         "column": 1
       },
       "exportPaths": [
@@ -17431,6 +17557,7 @@
         "CalendarDensity",
         "CalendarEventActivateEvent",
         "CalendarEventPresentation",
+        "CalendarNavigation",
         "CalendarView",
         "CalendarViewChangeEvent",
         "CalendarVisibleTimeRange",
@@ -17441,6 +17568,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "availableViews",
+          "kind": "property",
+          "type": "readonly CalendarView[] | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "defaultDisplayedDate",
           "kind": "property",
@@ -17554,6 +17688,13 @@
           "description": null
         },
         {
+          "name": "navigation",
+          "kind": "property",
+          "type": "CalendarNavigation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onDateChange",
           "kind": "property",
           "type": "((event: CalendarDateChangeEvent) => void) | undefined",
@@ -17592,6 +17733,13 @@
           "name": "selectedDate",
           "kind": "property",
           "type": "Date | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showToday",
+          "kind": "property",
+          "type": "boolean | undefined",
           "required": false,
           "description": null
         },
@@ -17658,7 +17806,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 22,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -17680,7 +17828,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 33,
+        "line": 46,
         "column": 1
       },
       "exportPaths": [
@@ -17712,7 +17860,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 17,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -17749,7 +17897,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 25,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -17771,7 +17919,7 @@
       "modulePath": "src/types/calendar.ts",
       "sourceLocation": {
         "filePath": "src/types/calendar.ts",
-        "line": 23,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -64765,13 +64913,19 @@
       "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 55,
+        "line": 54,
         "column": 14
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "props": [
+        {
+          "name": "availableViews",
+          "type": "readonly CalendarView[] | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "defaultDisplayedDate",
           "type": "`${number}-${number}-${number}` | undefined",
@@ -64869,6 +65023,12 @@
           "description": null
         },
         {
+          "name": "navigation",
+          "type": "CalendarNavigation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "onDateChange",
           "type": "((event: CalendarDateChangeEvent) => void) | undefined",
           "required": false,
@@ -64901,6 +65061,12 @@
         {
           "name": "selectedDate",
           "type": "Date | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showToday",
+          "type": "boolean | undefined",
           "required": false,
           "description": null
         },
@@ -87855,7 +88021,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 58,
+        "line": 57,
         "column": 1
       }
     },
@@ -87866,7 +88032,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 252,
+        "line": 196,
         "column": 1
       }
     },
@@ -87877,7 +88043,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 410,
+        "line": 354,
         "column": 1
       }
     },
@@ -87888,7 +88054,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 455,
+        "line": 399,
         "column": 1
       }
     },
@@ -87899,7 +88065,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 585,
+        "line": 541,
         "column": 1
       }
     },
@@ -87910,7 +88076,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 596,
+        "line": 552,
         "column": 1
       }
     },
@@ -87921,18 +88087,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 602,
-        "column": 1
-      }
-    },
-    {
-      "name": "createTimeGridIntervals",
-      "description": "Maps timed events into TimeGrid lane-local minute coordinates.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 618,
+        "line": 558,
         "column": 1
       }
     },
@@ -87943,40 +88098,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 656,
-        "column": 1
-      }
-    },
-    {
-      "name": "isTemporalTimedEvent",
-      "description": "Narrows a serializable Calendar event to the instant-based timed variant.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 676,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveTimedEnd",
-      "description": "Resolves the exclusive timed end, including the existing duration alternative.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 681,
-        "column": 1
-      }
-    },
-    {
-      "name": "getZonedDateTimeParts",
-      "description": "Reads a UTC instant as a local date and wall-clock time in an IANA timezone.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 691,
+        "line": 574,
         "column": 1
       }
     },
@@ -87987,7 +88109,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 710,
+        "line": 589,
         "column": 1
       }
     },
@@ -87998,7 +88120,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 723,
+        "line": 602,
         "column": 1
       }
     },
@@ -88009,7 +88131,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 732,
+        "line": 611,
         "column": 1
       }
     },
@@ -88020,7 +88142,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 736,
+        "line": 615,
         "column": 1
       }
     },
@@ -88031,7 +88153,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 742,
+        "line": 621,
         "column": 1
       }
     },
@@ -88042,7 +88164,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 753,
+        "line": 632,
         "column": 1
       }
     },
@@ -88053,7 +88175,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "line": 762,
+        "line": 641,
         "column": 1
       }
     },
@@ -88069,13 +88191,57 @@
       }
     },
     {
+      "name": "CalendarControls",
+      "description": "Renders Calendar-owned date navigation and the optional declared view controls.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "withTestId",
+      "description": "Resolves a test identifier suffix only when a test root is provided.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
       "name": "CalendarEventCard",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
-        "line": 10,
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePresentationValueEntry",
+      "description": "Reads a closed presentation map only for scalar event values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePresentationValueLabel",
+      "description": "Reads a string presentation label from a closed value map.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
+        "line": 122,
         "column": 1
       }
     },
@@ -88086,7 +88252,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
-        "line": 83,
+        "line": 131,
         "column": 1
       }
     },
@@ -88263,6 +88429,17 @@
       "sourceLocation": {
         "filePath": "src/features/calendar/application/createCalendarMonthGridItems.ts",
         "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCalendarTimeGridIntervals",
+      "description": "Maps timed Calendar events to exact TimeGrid minute coordinates within the requested wall-clock window.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/application/createCalendarTimeGridIntervals.ts",
+        "line": 9,
         "column": 1
       }
     },
@@ -88592,7 +88769,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/resolveCalendarEventPresentation.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -88603,7 +88780,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/resolveCalendarEventPresentation.ts",
-        "line": 26,
+        "line": 28,
         "column": 1
       }
     },
@@ -88614,7 +88791,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/resolveCalendarEventPresentation.ts",
-        "line": 45,
+        "line": 47,
         "column": 1
       }
     },
@@ -88625,7 +88802,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/application/resolveCalendarEventPresentation.ts",
-        "line": 52,
+        "line": 54,
         "column": 1
       }
     },
@@ -88648,6 +88825,50 @@
       "sourceLocation": {
         "filePath": "src/features/calendar/application/resolveCalendarVisibleTimeRange.ts",
         "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCalendarTimedEvent",
+      "description": "Resolves Calendar's timed-event wall-clock bounds without changing its Temporal duration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTimedEnd",
+      "description": "Resolves the exclusive timed end, including Calendar's duration alternative.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTemporalTimedEvent",
+      "description": "Narrows a serializable Calendar event to the instant-based timed variant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
+      "name": "getZonedDateTimeParts",
+      "description": "Reads a UTC instant as a local date and wall-clock time in an IANA timezone.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+        "line": 51,
         "column": 1
       }
     },
@@ -98041,7 +98262,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createContainerFragment.ts",
-        "line": 20,
+        "line": 21,
         "column": 9
       }
     },
@@ -98063,7 +98284,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/structure-projection/utils/createEntryNode.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -101733,6 +101954,11 @@
       {
         "fromPath": "src/types/calendar.ts",
         "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromPath": "src/types/calendar.ts",
+        "toPath": "src/types/data-table.ts",
         "sourcePath": "src/types/calendar.ts"
       },
       {
@@ -107516,6 +107742,16 @@
         "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
       },
       {
+        "fromPath": "src/features/calendar/application/createCalendarTimeGridIntervals.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/features/calendar/application/createCalendarTimeGridIntervals.ts"
+      },
+      {
+        "fromPath": "src/features/calendar/application/createCalendarTimeGridIntervals.ts",
+        "toPath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+        "sourcePath": "src/features/calendar/application/createCalendarTimeGridIntervals.ts"
+      },
+      {
         "fromPath": "src/features/calendar/application/expandTemporalRecurrence.ts",
         "toPath": "src/types/temporal.ts",
         "sourcePath": "src/features/calendar/application/expandTemporalRecurrence.ts"
@@ -107544,6 +107780,16 @@
         "fromPath": "src/features/calendar/application/resolveCalendarVisibleTimeRange.ts",
         "toPath": "src/types/calendar.ts",
         "sourcePath": "src/features/calendar/application/resolveCalendarVisibleTimeRange.ts"
+      },
+      {
+        "fromPath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+        "toPath": "src/types/temporal.ts",
+        "sourcePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts"
+      },
+      {
+        "fromPath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+        "toPath": "src/features/calendar/application/resolveCalendarDurationMilliseconds.ts",
+        "sourcePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts"
       },
       {
         "fromPath": "src/features/card/utils/resolveCardThemeRecipe.ts",
@@ -108463,6 +108709,11 @@
       {
         "fromPath": "src/features/structure-projection/utils/createEntryNode.ts",
         "toPath": "src/features/structure-projection/utils/createRemoveButton.ts",
+        "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
+      },
+      {
+        "fromPath": "src/features/structure-projection/utils/createEntryNode.ts",
+        "toPath": "src/features/structure-projection/utils/resolveHint.ts",
         "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
       },
       {
@@ -109832,6 +110083,11 @@
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/calendar/application/createCalendarTimeGridIntervals.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toPath": "src/features/calendar/application/isCalendarDateDisabled.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
@@ -109857,7 +110113,17 @@
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
         "toPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toPath": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -109906,6 +110172,26 @@
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
       },
       {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+        "toPath": "src/types/calendar.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx"
+      },
+      {
         "fromPath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
         "toPath": "src/types/calendar.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
@@ -109922,12 +110208,22 @@
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
+        "toPath": "src/features/icon/public.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
         "toPath": "src/features/image/public.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
         "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
+      },
+      {
+        "fromPath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
+        "toPath": "src/features/theme/utils/readZoraColorValue.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
       },
       {
@@ -117073,6 +117369,24 @@
         "sourcePath": "src/features/calendar/application/createCalendarMonth.ts"
       },
       {
+        "fromSymbol": "src/features/calendar/application/createCalendarTimeGridIntervals.ts",
+        "toSymbol": "formatLocalDate",
+        "callExpression": "formatLocalDate",
+        "sourcePath": "src/features/calendar/application/createCalendarTimeGridIntervals.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/createCalendarTimeGridIntervals.ts",
+        "toSymbol": "resolveCalendarTimedEvent",
+        "callExpression": "resolveCalendarTimedEvent",
+        "sourcePath": "src/features/calendar/application/createCalendarTimeGridIntervals.ts"
+      },
+      {
+        "fromSymbol": "src/features/calendar/application/createCalendarTimeGridIntervals.ts",
+        "toSymbol": "intersectsDate",
+        "callExpression": "intersectsDate",
+        "sourcePath": "src/features/calendar/application/createCalendarTimeGridIntervals.ts"
+      },
+      {
         "fromSymbol": "expandTemporalRecurrence",
         "toSymbol": "isAllDayEvent",
         "callExpression": "isAllDayEvent",
@@ -117389,6 +117703,36 @@
         "toSymbol": "parseTime",
         "callExpression": "parseTime",
         "sourcePath": "src/features/calendar/application/resolveCalendarVisibleTimeRange.ts"
+      },
+      {
+        "fromSymbol": "resolveCalendarTimedEvent",
+        "toSymbol": "isTemporalTimedEvent",
+        "callExpression": "isTemporalTimedEvent",
+        "sourcePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts"
+      },
+      {
+        "fromSymbol": "resolveCalendarTimedEvent",
+        "toSymbol": "resolveTimedEnd",
+        "callExpression": "resolveTimedEnd",
+        "sourcePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts"
+      },
+      {
+        "fromSymbol": "resolveCalendarTimedEvent",
+        "toSymbol": "getZonedDateTimeParts",
+        "callExpression": "getZonedDateTimeParts",
+        "sourcePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts"
+      },
+      {
+        "fromSymbol": "resolveTimedEnd",
+        "toSymbol": "resolveCalendarDurationMilliseconds",
+        "callExpression": "resolveCalendarDurationMilliseconds",
+        "sourcePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts"
+      },
+      {
+        "fromSymbol": "getZonedDateTimeParts",
+        "toSymbol": "formatDateInTimeZone",
+        "callExpression": "formatDateInTimeZone",
+        "sourcePath": "src/features/calendar/utils/resolveCalendarTimedEvent.ts"
       },
       {
         "fromSymbol": "resolveCardThemeRecipe",
@@ -119258,15 +119602,21 @@
       },
       {
         "fromSymbol": "createContainerFragment",
+        "toSymbol": "resolveHint",
+        "callExpression": "resolveHint",
+        "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
+      },
+      {
+        "fromSymbol": "createContainerFragment",
         "toSymbol": "stack",
         "callExpression": "stack",
         "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
       },
       {
-        "fromSymbol": "createContainerFragment",
+        "fromSymbol": "createEntryNode",
         "toSymbol": "resolveHint",
         "callExpression": "resolveHint",
-        "sourcePath": "src/features/structure-projection/utils/createContainerFragment.ts"
+        "sourcePath": "src/features/structure-projection/utils/createEntryNode.ts"
       },
       {
         "fromSymbol": "createEntryNode",
@@ -121106,26 +121456,8 @@
       },
       {
         "fromSymbol": "CalendarInner",
-        "toSymbol": "withTestId",
-        "callExpression": "withTestId",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "navigate",
-        "callExpression": "navigate",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "CalendarInner",
         "toSymbol": "formatViewLabel",
         "callExpression": "formatViewLabel",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "withTestId",
-        "callExpression": "withTestId",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -121180,6 +121512,12 @@
         "fromSymbol": "CalendarMonth",
         "toSymbol": "createWeekdayLabels",
         "callExpression": "createWeekdayLabels",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
+        "toSymbol": "withTestId",
+        "callExpression": "withTestId",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -121256,8 +121594,14 @@
       },
       {
         "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "createTimeGridIntervals",
-        "callExpression": "createTimeGridIntervals",
+        "toSymbol": "createCalendarTimeGridIntervals",
+        "callExpression": "createCalendarTimeGridIntervals",
+        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
+      },
+      {
+        "fromSymbol": "intersectsDate",
+        "toSymbol": "eventIntersectsDate",
+        "callExpression": "eventIntersectsDate",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -121279,57 +121623,15 @@
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
-        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "isTemporalTimedEvent",
-        "callExpression": "isTemporalTimedEvent",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "getZonedDateTimeParts",
-        "callExpression": "getZonedDateTimeParts",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "src/features/calendar/adapters/inbound/Calendar.tsx",
-        "toSymbol": "resolveTimedEnd",
-        "callExpression": "resolveTimedEnd",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
         "fromSymbol": "eventIntersectsDate",
-        "toSymbol": "isTemporalTimedEvent",
-        "callExpression": "isTemporalTimedEvent",
+        "toSymbol": "resolveCalendarTimedEvent",
+        "callExpression": "resolveCalendarTimedEvent",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
         "fromSymbol": "eventIntersectsDate",
         "toSymbol": "addDaysToDate",
         "callExpression": "addDaysToDate",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "eventIntersectsDate",
-        "toSymbol": "getZonedDateTimeParts",
-        "callExpression": "getZonedDateTimeParts",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "eventIntersectsDate",
-        "toSymbol": "resolveTimedEnd",
-        "callExpression": "resolveTimedEnd",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "resolveTimedEnd",
-        "toSymbol": "resolveCalendarDurationMilliseconds",
-        "callExpression": "resolveCalendarDurationMilliseconds",
-        "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
-      },
-      {
-        "fromSymbol": "getZonedDateTimeParts",
-        "toSymbol": "formatDateInTimeZone",
-        "callExpression": "formatDateInTimeZone",
         "sourcePath": "src/features/calendar/adapters/inbound/Calendar.tsx"
       },
       {
@@ -121369,6 +121671,30 @@
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
       },
       {
+        "fromSymbol": "CalendarControls",
+        "toSymbol": "withTestId",
+        "callExpression": "withTestId",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+        "toSymbol": "onNavigate",
+        "callExpression": "onNavigate",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+        "toSymbol": "withTestId",
+        "callExpression": "withTestId",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx"
+      },
+      {
+        "fromSymbol": "src/features/calendar/adapters/inbound/CalendarControls.tsx",
+        "toSymbol": "onViewChange",
+        "callExpression": "onViewChange",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarControls.tsx"
+      },
+      {
         "fromSymbol": "CalendarEventCard",
         "toSymbol": "resolveCalendarEventPresentation",
         "callExpression": "resolveCalendarEventPresentation",
@@ -121376,8 +121702,32 @@
       },
       {
         "fromSymbol": "CalendarEventCard",
+        "toSymbol": "resolvePresentationValueEntry",
+        "callExpression": "resolvePresentationValueEntry",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
+      },
+      {
+        "fromSymbol": "CalendarEventCard",
+        "toSymbol": "resolvePresentationValueLabel",
+        "callExpression": "resolvePresentationValueLabel",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
+      },
+      {
+        "fromSymbol": "CalendarEventCard",
+        "toSymbol": "readZoraColorValue",
+        "callExpression": "readZoraColorValue",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
+      },
+      {
+        "fromSymbol": "CalendarEventCard",
         "toSymbol": "withTestId",
         "callExpression": "withTestId",
+        "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
+      },
+      {
+        "fromSymbol": "resolvePresentationValueLabel",
+        "toSymbol": "resolvePresentationValueEntry",
+        "callExpression": "resolvePresentationValueEntry",
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx"
       },
       {
@@ -130543,6 +130893,21 @@
         "sourcePath": "src/types/calendar.ts"
       },
       {
+        "fromSymbol": "CalendarEventPresentation",
+        "toType": "FontIconSource",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarEventPresentation",
+        "toType": "Readonly",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarEventPresentation",
+        "toType": "SurfaceColorValue",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
         "fromSymbol": "CalendarManifestProps",
         "toType": "CalendarDensity",
         "sourcePath": "src/types/calendar.ts"
@@ -130550,6 +130915,11 @@
       {
         "fromSymbol": "CalendarManifestProps",
         "toType": "CalendarEventPresentation",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarManifestProps",
+        "toType": "CalendarNavigation",
         "sourcePath": "src/types/calendar.ts"
       },
       {
@@ -130595,6 +130965,11 @@
       {
         "fromSymbol": "CalendarProps",
         "toType": "CalendarEventPresentation",
+        "sourcePath": "src/types/calendar.ts"
+      },
+      {
+        "fromSymbol": "CalendarProps",
+        "toType": "CalendarNavigation",
         "sourcePath": "src/types/calendar.ts"
       },
       {

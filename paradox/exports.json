@@ -4674,7 +4674,7 @@
     "modulePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
     "sourceLocation": {
       "filePath": "src/features/calendar/adapters/inbound/Calendar.tsx",
-      "line": 55,
+      "line": 54,
       "column": 14
     },
     "exportPaths": [
@@ -4696,7 +4696,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 28,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -4726,7 +4726,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -4748,7 +4748,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 38,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -4778,7 +4778,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 6,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -4800,7 +4800,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 9,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -4819,9 +4819,44 @@
         "description": null
       },
       {
+        "name": "provider",
+        "kind": "property",
+        "type": "CalendarEventField | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "providerIcons",
+        "kind": "property",
+        "type": "Readonly<Record<string, import(\"@ankhorage/surface\").FontIconSource>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "providerLabels",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "status",
         "kind": "property",
         "type": "CalendarEventField | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "statusColors",
+        "kind": "property",
+        "type": "Readonly<Record<string, import(\"@ankhorage/surface\").SurfaceColorValue>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "statusLabels",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>> | undefined",
         "required": false,
         "description": null
       },
@@ -4853,7 +4888,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 43,
+      "line": 56,
       "column": 1
     },
     "exportPaths": [
@@ -4862,6 +4897,7 @@
     "relatedSymbols": [
       "CalendarDensity",
       "CalendarEventPresentation",
+      "CalendarNavigation",
       "CalendarView",
       "CalendarVisibleTimeRange",
       "CalendarWeekLayout",
@@ -4870,6 +4906,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "availableViews",
+        "kind": "property",
+        "type": "readonly CalendarView[] | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "defaultDisplayedDate",
         "kind": "property",
@@ -4913,6 +4956,20 @@
         "description": null
       },
       {
+        "name": "navigation",
+        "kind": "property",
+        "type": "CalendarNavigation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "showToday",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "timeZone",
         "kind": "property",
         "type": "string | undefined",
@@ -4951,6 +5008,28 @@
     "structuredRows": []
   },
   {
+    "name": "CalendarNavigation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/calendar.ts",
+    "sourceLocation": {
+      "filePath": "src/types/calendar.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "CalendarProps",
     "title": null,
     "description": null,
@@ -4961,7 +5040,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 59,
+      "line": 78,
       "column": 1
     },
     "exportPaths": [
@@ -4972,6 +5051,7 @@
       "CalendarDensity",
       "CalendarEventActivateEvent",
       "CalendarEventPresentation",
+      "CalendarNavigation",
       "CalendarView",
       "CalendarViewChangeEvent",
       "CalendarVisibleTimeRange",
@@ -4982,6 +5062,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "availableViews",
+        "kind": "property",
+        "type": "readonly CalendarView[] | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "defaultDisplayedDate",
         "kind": "property",
@@ -5095,6 +5182,13 @@
         "description": null
       },
       {
+        "name": "navigation",
+        "kind": "property",
+        "type": "CalendarNavigation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "onDateChange",
         "kind": "property",
         "type": "((event: CalendarDateChangeEvent) => void) | undefined",
@@ -5133,6 +5227,13 @@
         "name": "selectedDate",
         "kind": "property",
         "type": "Date | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "showToday",
+        "kind": "property",
+        "type": "boolean | undefined",
         "required": false,
         "description": null
       },
@@ -5199,7 +5300,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 22,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -5221,7 +5322,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 33,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [
@@ -5253,7 +5354,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 17,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -5290,7 +5391,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 25,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -5312,7 +5413,7 @@
     "modulePath": "src/types/calendar.ts",
     "sourceLocation": {
       "filePath": "src/types/calendar.ts",
-      "line": 23,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
