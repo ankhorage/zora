@@ -18,7 +18,9 @@ export function resolveWebTextStyle(style: StyleProp<TextStyle>): React.CSSPrope
     ...(typeof flattened.letterSpacing === 'number'
       ? { letterSpacing: flattened.letterSpacing }
       : {}),
-    ...(typeof flattened.lineHeight === 'number' ? { lineHeight: flattened.lineHeight } : {}),
+    ...(typeof flattened.lineHeight === 'number'
+      ? { lineHeight: `${flattened.lineHeight}px` }
+      : {}),
     ...(isWebTextAlign(flattened.textAlign) ? { textAlign: flattened.textAlign } : {}),
     ...(typeof flattened.textDecorationLine === 'string'
       ? { textDecorationLine: flattened.textDecorationLine }
