@@ -33,6 +33,7 @@ import { resolveCalendarDayLanes } from '../../application/resolveCalendarDayLan
 import { resolveCalendarDurationMilliseconds } from '../../application/resolveCalendarDurationMilliseconds';
 import { resolveCalendarEventPresentation } from '../../application/resolveCalendarEventPresentation';
 import { resolveCalendarVisibleTimeRange } from '../../application/resolveCalendarVisibleTimeRange';
+import { resolveCalendarTimedEvent } from '../../utils/resolveCalendarTimedEvent';
 
 import { CalendarAgenda } from './CalendarAgenda';
 import { CalendarControls } from './CalendarControls';
@@ -49,7 +50,7 @@ const TIME_GRID_HEADER_HEIGHT = 36;
 const MINIMUM_DAY_WIDTH = 96;
 const MONTH_EVENT_HEIGHT = 24;
 // Short timed events use condensed card content without altering their measured duration.
-const CONDENSED_EVENT_EXTENT = 36;
+const MINIMUM_EVENT_PRESENTATION_HEIGHT = 36;
 const MINIMUM_TIME_GRID_HEIGHT = 360;
 const MAXIMUM_TIME_GRID_HEIGHT = 720;
 const COMPACT_TIME_GRID_ZOOM = 0.75;
@@ -460,6 +461,7 @@ function CalendarTimeView({
         dates,
         events,
         intersectsDate: (event, date) => eventIntersectsDate(event, date as TemporalDate, timeZone),
+        minimumEventExtent: MINIMUM_EVENT_PRESENTATION_HEIGHT / zoom,
         timeGridHeaderHeight: TIME_GRID_HEADER_HEIGHT,
         timeZone,
         visibleTimeRange: resolvedVisibleTimeRange,
@@ -505,7 +507,7 @@ function CalendarTimeView({
             const event = eventByIntervalId.get(interval.id);
             return event ? (
               <CalendarEventCard
-                condensed={interval.extent <= CONDENSED_EVENT_EXTENT}
+                condensed={interval.extent <= MINIMUM_EVENT_PRESENTATION_HEIGHT / zoom}
                 event={event}
                 intervalId={interval.id}
                 narrow={narrow}
@@ -580,52 +582,13 @@ function eventIntersectsDate(
   date: TemporalDate,
   timeZone: TemporalTimeZone | undefined,
 ): boolean {
-  if (!isTemporalTimedEvent(event))
-    return (
-      event.range.start <= date &&
-      date < (event.range.end ?? addDaysToDate(event.range.start, event.range.duration))
-    );
-  const zone = timeZone ?? event.range.timeZone;
-  return (
-    getZonedDateTimeParts(event.range.start, zone).date <= date &&
-    date <=
-      getZonedDateTimeParts(new Date(Date.parse(resolveTimedEnd(event)) - 1).toISOString(), zone)
-        .date
-  );
-}
-
-/*** Narrows a serializable Calendar event to the instant-based timed variant. */
-function isTemporalTimedEvent(event: TemporalEvent): event is TemporalTimedEvent {
-  return event.range.allDay === false;
-}
-
-/*** Resolves the exclusive timed end, including the existing duration alternative. */
-function resolveTimedEnd(event: TemporalTimedEvent): string {
-  return (
-    event.range.end ??
-    new Date(
-      Date.parse(event.range.start) + resolveCalendarDurationMilliseconds(event.range.duration),
-    ).toISOString()
-  );
-}
-
-/*** Reads a UTC instant as a local date and wall-clock time in an IANA timezone. */
-function getZonedDateTimeParts(
-  instant: string,
-  timeZone: TemporalTimeZone,
-): { date: TemporalDate; hour: number; minute: number } {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    hour: '2-digit',
-    hourCycle: 'h23',
-    minute: '2-digit',
-    timeZone,
-  }).formatToParts(new Date(instant));
-  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return {
-    date: formatDateInTimeZone(new Date(instant), timeZone) as TemporalDate,
-    hour: Number(values.hour),
-    minute: Number(values.minute),
-  };
+  const timedEvent = resolveCalendarTimedEvent(event, timeZone);
+  if (!timedEvent) {
+    const range = event.range;
+    if (!range.allDay) return false;
+    return range.start <= date && date < (range.end ?? addDaysToDate(range.start, range.duration));
+  }
+  return timedEvent.start.date <= date && date <= timedEvent.lastDate;
 }
 
 /*** Adds a date-only duration without introducing a timezone. */
