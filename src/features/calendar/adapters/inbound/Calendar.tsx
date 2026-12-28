@@ -17,7 +17,7 @@ import type {
   TemporalTimedEvent,
   TemporalTimeZone,
 } from '../../../../types/temporal';
-import { Button } from '../../../button/public';
+import { Button, IconButton } from '../../../button/public';
 import { GridView } from '../../../grid-view/public';
 import { View } from '../../../layout/public';
 import { Pressable } from '../../../pressable/public';
@@ -120,31 +120,55 @@ function CalendarInner(props: CalendarProps) {
       testID={props.testID}
     >
       <View align="center" direction="row" justify="space-between">
-        <Button
-          interactionPolicy={props.interactionPolicy}
-          size="s"
-          testID={withTestId(props.testID, 'previous')}
-          variant="ghost"
-          onPress={() => navigate(-1)}
-        >
-          Previous
-        </Button>
+        {dateSelectionOnly ? (
+          <IconButton
+            icon={{ name: 'chevron-back' }}
+            interactionPolicy={props.interactionPolicy}
+            label="Previous month"
+            size="s"
+            testID={withTestId(props.testID, 'previous')}
+            variant="ghost"
+            onPress={() => navigate(-1)}
+          />
+        ) : (
+          <Button
+            interactionPolicy={props.interactionPolicy}
+            size="s"
+            testID={withTestId(props.testID, 'previous')}
+            variant="ghost"
+            onPress={() => navigate(-1)}
+          >
+            Previous
+          </Button>
+        )}
         <Text accessibilityRole="header" align="center" variant="label" weight="semiBold">
           {formatViewLabel(displayedDate, locale, view)}
         </Text>
-        <Button
-          interactionPolicy={props.interactionPolicy}
-          size="s"
-          testID={withTestId(props.testID, 'next')}
-          variant="ghost"
-          onPress={() => navigate(1)}
-        >
-          Next
-        </Button>
+        {dateSelectionOnly ? (
+          <IconButton
+            icon={{ name: 'chevron-forward' }}
+            interactionPolicy={props.interactionPolicy}
+            label="Next month"
+            size="s"
+            testID={withTestId(props.testID, 'next')}
+            variant="ghost"
+            onPress={() => navigate(1)}
+          />
+        ) : (
+          <Button
+            interactionPolicy={props.interactionPolicy}
+            size="s"
+            testID={withTestId(props.testID, 'next')}
+            variant="ghost"
+            onPress={() => navigate(1)}
+          >
+            Next
+          </Button>
+        )}
       </View>
-      <View direction="row" justify={dateSelectionOnly ? 'center' : 'space-between'}>
-        {(dateSelectionOnly ? [] : (['agenda', 'day', 'week', 'month', 'year'] as const)).map(
-          (candidate) => (
+      {!dateSelectionOnly ? (
+        <View direction="row" justify="space-between">
+          {(['agenda', 'day', 'week', 'month', 'year'] as const).map((candidate) => (
             <Button
               interactionPolicy={props.interactionPolicy}
               key={candidate}
@@ -155,18 +179,18 @@ function CalendarInner(props: CalendarProps) {
             >
               {candidate}
             </Button>
-          ),
-        )}
-        <Button
-          interactionPolicy={props.interactionPolicy}
-          size="s"
-          testID={withTestId(props.testID, 'today')}
-          variant="ghost"
-          onPress={() => setDisplayedDate(new Date())}
-        >
-          Today
-        </Button>
-      </View>
+          ))}
+          <Button
+            interactionPolicy={props.interactionPolicy}
+            size="s"
+            testID={withTestId(props.testID, 'today')}
+            variant="ghost"
+            onPress={() => setDisplayedDate(new Date())}
+          >
+            Today
+          </Button>
+        </View>
+      ) : null}
       {view === 'year' ? (
         <CalendarYear
           displayedDate={displayedDate}
