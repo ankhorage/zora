@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.10.9
+
+### Patch Changes
+
+- de9541e: Support ordinary structure-projection mutation events with Contracts 31.7 invocation variants.
+
 ## 36.10.8
 
 ### Patch Changes
