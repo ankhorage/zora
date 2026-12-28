@@ -29,7 +29,6 @@ function DatePickerInner({ themeId: _themeId, mode: _mode, ...props }: DatePicke
           minDate={props.minDate}
           testID={props.testID}
           value={props.value}
-          onDismiss={dismiss}
           onSelect={(date) => {
             props.onValueChange?.(formatLocalDate(date));
             dismiss();

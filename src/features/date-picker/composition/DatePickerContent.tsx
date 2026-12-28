@@ -3,7 +3,6 @@ import React from 'react';
 import { parseLocalDate } from '@ankhorage/utility/date';
 
 import type { DatePickerProps } from '../../../types/date-picker';
-import { Button } from '../../button/public';
 import { CalendarDateSelectionContext } from '../../calendar/adapters/inbound/CalendarDateSelectionContext';
 import { Calendar } from '../../calendar/public';
 import { View } from '../../layout/public';
@@ -16,7 +15,6 @@ export function DatePickerContent({
   label,
   maxDate,
   minDate,
-  onDismiss,
   onSelect,
   testID,
   value,
@@ -39,9 +37,6 @@ export function DatePickerContent({
           onSelectedDateChange={onSelect}
         />
       </CalendarDateSelectionContext.Provider>
-      <Button fullWidth interactionPolicy={interactionPolicy} variant="ghost" onPress={onDismiss}>
-        Cancel
-      </Button>
     </View>
   );
 }
@@ -50,6 +45,5 @@ interface DatePickerContentProps extends Pick<
   DatePickerProps,
   'description' | 'interactionPolicy' | 'label' | 'maxDate' | 'minDate' | 'testID' | 'value'
 > {
-  onDismiss: () => void;
   onSelect: (value: Date) => void;
 }

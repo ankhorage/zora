@@ -43,7 +43,10 @@ test('offers month date selection without Calendar view switching', async () => 
         expect(document.querySelector(`[data-testid="picker-view-${view}"]`)).toBeNull();
       }
       expect(document.querySelector('[data-testid="picker-previous"]')).not.toBeNull();
-      expect(document.querySelector('[data-testid="picker-today"]')).not.toBeNull();
+      expect(document.querySelector('[data-testid="picker-today"]')).toBeNull();
+      expect(document.querySelector('[data-testid="picker-content"]')?.textContent).not.toContain(
+        'Cancel',
+      );
 
       await click('picker-next');
       // The date-only grid stays at seven fixed compact cells and never measures its parent.
@@ -56,6 +59,7 @@ test('offers month date selection without Calendar view switching', async () => 
       await click('picker-day-2024-03-20');
 
       expect(values).toEqual(['2024-03-20']);
+      expect(document.querySelector('[data-testid="picker-popover"]')).toBeNull();
     } finally {
       await interactAsync(() => root.unmount());
     }

@@ -20,4 +20,11 @@ describe('createCalendarMonth', () => {
     expect(monday[0]?.id).toBe('2026-02-23');
     expect(monday.find((cell) => cell.id === '2026-03-01')?.inDisplayedMonth).toBe(true);
   });
+
+  test('places 14 April 2027 on Wednesday', () => {
+    const cells = createCalendarMonth(new Date(2027, 3, 1), 0);
+    const day = cells.find((cell) => cell.id === '2027-04-14');
+
+    expect(day?.date.getDay()).toBe(3);
+  });
 });
