@@ -24,6 +24,10 @@ export type StructureEditorHint = 'color' | 'date' | 'multiline' | 'password' | 
 /** Semantic hints recognized by the vocabulary that no ZORA manifest control can bind yet. */
 export type StructureUnmappedSemanticHint = 'media' | 'url';
 
+/** Explicit serializable arrangement for one projected position. */
+export type StructurePresentationVariant =
+  'collection' | 'compact' | 'property-source' | 'property-value' | 'section';
+
 /** One owner-declared choice for a string position. */
 export interface StructurePresentationOption {
   readonly label: string;
@@ -75,6 +79,11 @@ export interface StructurePresentationHint {
   readonly options?: readonly StructurePresentationOption[];
   readonly placeholder?: string;
   readonly readOnly?: boolean;
+  /**
+   * An owner-selected arrangement using existing canonical ZORA nodes. It changes presentation only;
+   * descriptor semantics, bindings, mutation authority and read-only handling remain unchanged.
+   */
+  readonly variant?: StructurePresentationVariant;
 }
 
 /**
