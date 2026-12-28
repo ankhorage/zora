@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.10.6",
+      "value": "v36.10.7",
       "color": "cb3837"
     },
     {
@@ -99757,7 +99757,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 44,
+        "line": 47,
         "column": 1
       }
     },
@@ -99768,7 +99768,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/adapters/inbound/Heading.tsx",
-        "line": 55,
+        "line": 58,
         "column": 1
       }
     },
@@ -100021,7 +100021,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/typography/utils/resolveWebTextStyle.ts",
-        "line": 30,
+        "line": 32,
         "column": 1
       }
     },

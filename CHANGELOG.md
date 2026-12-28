@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.10.7
+
+### Patch Changes
+
+- 864ffbf: Fix semantic web heading typography defaults and absolute line heights.
+
 ## 36.10.6
 
 ### Patch Changes
