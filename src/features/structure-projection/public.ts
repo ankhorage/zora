@@ -4,12 +4,12 @@ export type {
   StructurePresentationChoice,
   StructurePresentationHint,
   StructurePresentationOption,
+  StructurePresentationVariant,
   StructureProjectionDiagnostic,
   StructureProjectionDiagnosticCode,
   StructureProjectionInput,
   StructureProjectionLabels,
   StructureProjectionMode,
-  StructurePresentationVariant,
   StructureProjectionResult,
   StructureUnmappedSemanticHint,
 } from '../../types/structure-projection';
