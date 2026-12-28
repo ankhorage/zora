@@ -1,14 +1,27 @@
 import type { ZoraBaseProps } from './base';
+import type { DataTableValueColors, DataTableValueIcons, DataTableValueLabels } from './data-table';
 import type { TemporalDate, TemporalEvent, TemporalTimeZone } from './temporal';
 
 export type CalendarDensity = 'compact' | 'regular';
+/** Selects the presentation of Calendar's previous and next date controls. */
+export type CalendarNavigation = 'arrows' | 'buttons';
 /** A serializable event field available to Calendar's declarative event presentation. */
 export type CalendarEventField = 'status' | 'title' | `metadata.${string}`;
 
 /** Maps provider-neutral TemporalEvent fields into optional Calendar event content. */
 export interface CalendarEventPresentation {
   readonly leadingImage?: CalendarEventField;
+  /** Provider field whose value selects an optional named icon. */
+  readonly provider?: CalendarEventField;
+  /** Named ZORA icons keyed by the exact provider value. */
+  readonly providerIcons?: DataTableValueIcons;
+  /** Accessible labels keyed by the exact provider value. */
+  readonly providerLabels?: DataTableValueLabels;
   readonly status?: CalendarEventField;
+  /** Semantic Badge colors keyed by the exact status value. */
+  readonly statusColors?: DataTableValueColors;
+  /** Display labels keyed by the exact status value. */
+  readonly statusLabels?: DataTableValueLabels;
   readonly thumbnail?: CalendarEventField;
   readonly title?: CalendarEventField;
 }
@@ -41,12 +54,18 @@ export interface CalendarEventActivateEvent {
 
 /** Serializable props accepted by a direct Calendar manifest node. */
 export interface CalendarManifestProps {
+  /** View controls exposed to the user; all Calendar views remain available by default. */
+  readonly availableViews?: readonly CalendarView[];
   readonly defaultDisplayedDate?: TemporalDate;
   readonly density?: CalendarDensity;
   readonly displayedDate?: TemporalDate;
   readonly eventPresentation?: CalendarEventPresentation;
   readonly events?: readonly TemporalEvent[];
   readonly locale?: string;
+  /** Selects text buttons or compact labelled arrow buttons for date navigation. */
+  readonly navigation?: CalendarNavigation;
+  /** Whether the view-control row includes the Today action; defaults to true. */
+  readonly showToday?: boolean;
   readonly timeZone?: TemporalTimeZone;
   readonly view?: CalendarView;
   readonly visibleTimeRange?: CalendarVisibleTimeRange;

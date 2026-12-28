@@ -14,6 +14,8 @@ test('Calendar publishes serializable GridView and TimeGrid manifest presentatio
   expect(calendarMeta.description).toContain('TimeGrid');
   expect(calendarMeta.bindings.props.displayedDate.value.type).toBe('string');
   expect(calendarMeta.bindings.props.eventPresentation.value.type).toBe('object');
+  expect(calendarMeta.bindings.props.availableViews.value.type).toBe('array');
+  expect(calendarMeta.props.navigation.enum).toEqual(['arrows', 'buttons']);
   expect(calendarMeta.bindings.props.visibleTimeRange.value.type).toBe('object');
   expect(calendarMeta.events.eventActivate.eventType).toBe('calendar.eventActivate');
   expect(source).toContain('<GridView');

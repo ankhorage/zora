@@ -37,6 +37,9 @@ export const calendarMeta = {
         acceptsTransforms: true,
       },
       eventPresentation: { value: { type: 'object' }, acceptsFallback: true },
+      availableViews: { value: { itemType: 'string', type: 'array' }, acceptsFallback: true },
+      navigation: { value: { type: 'string' }, acceptsFallback: true },
+      showToday: { value: { type: 'boolean' }, acceptsFallback: true },
       view: { value: { type: 'string' }, acceptsFallback: true },
       visibleTimeRange: { value: { type: 'object' }, acceptsFallback: true },
     },
@@ -45,6 +48,28 @@ export const calendarMeta = {
     displayedDate: { category: 'State', label: 'Displayed date', type: 'string' },
     defaultDisplayedDate: { category: 'State', label: 'Initial displayed date', type: 'string' },
     view: { type: 'enum', category: 'State', enum: ['agenda', 'day', 'week', 'month', 'year'] },
+    availableViews: {
+      category: 'State',
+      label: 'Available view controls',
+      type: 'array',
+      itemSchema: [
+        {
+          key: 'view',
+          schema: {
+            category: 'State',
+            enum: ['agenda', 'day', 'week', 'month', 'year'],
+            type: 'enum',
+          },
+        },
+      ],
+    },
+    navigation: {
+      category: 'Layout',
+      label: 'Date navigation',
+      type: 'enum',
+      enum: ['arrows', 'buttons'],
+    },
+    showToday: { category: 'State', default: true, label: 'Show Today action', type: 'boolean' },
     timeZone: { category: 'State', label: 'Timezone', type: 'string' },
     events: { category: 'Data', label: 'Events', type: 'array' },
     eventPresentation: {
