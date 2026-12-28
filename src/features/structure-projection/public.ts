@@ -4,6 +4,7 @@ export type {
   StructurePresentationChoice,
   StructurePresentationHint,
   StructurePresentationOption,
+  StructurePresentationVariant,
   StructureProjectionDiagnostic,
   StructureProjectionDiagnosticCode,
   StructureProjectionInput,
