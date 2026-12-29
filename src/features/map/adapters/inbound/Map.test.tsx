@@ -36,11 +36,14 @@ await mock.module('@ankhorage/maps', () => ({
 }));
 
 await mock.module('react-native', () => ({
+  AssetRegistry: {
+    getAssetByID: (id: number) =>
+      id === 41
+        ? { httpServerLocation: '/assets', name: 'bundled', scales: [1, 2], type: 'png' }
+        : undefined,
+  },
+  PixelRatio: { get: () => 2 },
   Platform: platform,
-}));
-
-await mock.module('expo-asset', () => ({
-  Asset: { fromModule: (source: number) => ({ uri: `bundled-${source}.png` }) },
 }));
 
 const themeMode = { harmony: 'analogous', primaryColor: '#3366ff' } as const;
@@ -203,7 +206,7 @@ test('uses the Runtime bundled-media key expected by the native marker-image hos
   view.unmount();
 });
 
-test('resolves both web marker images without a React Native Image asset API', () => {
+test('resolves registered web marker images and direct selected artwork', () => {
   platform.OS = 'web';
   try {
     const view = renderMap({
@@ -221,7 +224,7 @@ test('resolves both web marker images without a React Native Image asset API', (
     });
 
     expect(captured.current?.markers[0]?.appearance).toEqual({
-      imageUri: 'bundled-41.png',
+      imageUri: '/assets/bundled@2x.png',
       selectedImageUri: 'selected-marker.png',
     });
     view.unmount();
