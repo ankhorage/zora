@@ -680,6 +680,7 @@ graph LR
   module_src_features_theme_mode_toggle_public_ts["src/features/theme/mode-toggle/public.ts"]
   module_src_features_theme_node_ts["src/features/theme/node.ts"]
   module_src_features_theme_public_ts["src/features/theme/public.ts"]
+  module_src_features_theme_resolveZoraThemeSwatchPaint_ts["src/features/theme/resolveZoraThemeSwatchPaint.ts"]
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
   module_src_features_theme_ThemeModeToggle_meta_ts["src/features/theme/ThemeModeToggle.meta.ts"]
   module_src_features_theme_utils_readZoraColorValue_ts["src/features/theme/utils/readZoraColorValue.ts"]
@@ -2816,6 +2817,8 @@ graph LR
   module_src_features_theme_composition_ZoraRuntimeCapabilities_tsx --> module_src_types_provider_ts
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --> module_src_features_theme_zoraDefaultTheme_ts
   module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx --> module_src_types_theme_ts
+  module_src_features_theme_resolveZoraThemeSwatchPaint_ts --> module_src_features_theme_utils_resolvePaint_ts
+  module_src_features_theme_resolveZoraThemeSwatchPaint_ts --> module_src_types_themeNode_ts
   module_src_features_theme_ThemeModeToggle_meta_ts --> module_src_types_authoring_ts
   module_src_features_theme_utils_readZoraColorValue_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveThemeModeToggleState_ts --> module_src_types_theme_ts

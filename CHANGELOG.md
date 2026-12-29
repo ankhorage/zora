@@ -1,5 +1,15 @@
 # Changelog
 
+## 36.12.0
+
+### Minor Changes
+
+- 4a44cef: Expose canonical theme swatch-to-paint resolution from the compiled ZORA theme through the public theme entrypoint.
+
+### Patch Changes
+
+- 959e250: Update dependencies: `@ankhorage/navigator`.
+
 ## 36.11.4
 
 ### Patch Changes

@@ -29486,6 +29486,57 @@
     "structuredRows": []
   },
   {
+    "name": "resolveZoraThemeSwatchPaint",
+    "title": null,
+    "description": "Resolve an authored swatch against the compiled theme's canonical Surface mode.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+    "sourceLocation": {
+      "filePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZoraComputedTheme",
+      "ZoraThemeMode"
+    ],
+    "signatures": [
+      {
+        "label": "(theme: ZoraComputedTheme, mode: ZoraThemeMode, reference: ThemeColorSwatchReference) => string",
+        "parameters": [
+          {
+            "name": "mode",
+            "type": "ZoraThemeMode",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "reference",
+            "type": "ThemeColorSwatchReference",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "theme",
+            "type": "ZoraComputedTheme",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "string",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "RichText",
     "title": null,
     "description": null,

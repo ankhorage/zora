@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.11.4",
+      "value": "v36.12.0",
       "color": "cb3837"
     },
     {
@@ -8860,6 +8860,7 @@
         "createThemeCapabilityExecutor",
         "createZoraThemeConfig",
         "resolveProgressBarHeight",
+        "resolveZoraThemeSwatchPaint",
         "ZoraComputedTheme",
         "ZoraComputedThemeMode",
         "zoraDefaultTheme",
@@ -8885,6 +8886,7 @@
         "createThemeCapabilityExecutor",
         "createZoraThemeConfig",
         "resolveProgressBarHeight",
+        "resolveZoraThemeSwatchPaint",
         "useZoraTheme",
         "withZoraThemeScope",
         "ZoraBaseProps",
@@ -8912,6 +8914,17 @@
         "ZoraThemeSwatchRole",
         "ZoraThemeValueOrigin",
         "ZoraToastCapability"
+      ]
+    },
+    {
+      "path": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/utils/resolvePaint.ts",
+        "src/types/themeNode.ts"
+      ],
+      "exports": [
+        "resolveZoraThemeSwatchPaint"
       ]
     },
     {
@@ -10466,6 +10479,7 @@
         "resolveTimeGridNextFocusId",
         "resolveTimeGridVisibleIntervals",
         "resolveZoraThemeRecipeTokenOptions",
+        "resolveZoraThemeSwatchPaint",
         "RichText",
         "RichTextProps",
         "RuntimeAuthoringOverlay",
@@ -41985,6 +41999,57 @@
             }
           ],
           "returnType": "readonly string[]",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "resolveZoraThemeSwatchPaint",
+      "title": null,
+      "description": "Resolve an authored swatch against the compiled theme's canonical Surface mode.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+      "sourceLocation": {
+        "filePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZoraComputedTheme",
+        "ZoraThemeMode"
+      ],
+      "signatures": [
+        {
+          "label": "(theme: ZoraComputedTheme, mode: ZoraThemeMode, reference: ThemeColorSwatchReference) => string",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "ZoraThemeMode",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "reference",
+              "type": "ThemeColorSwatchReference",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "theme",
+              "type": "ZoraComputedTheme",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "string",
           "returnDescription": null
         }
       ],
@@ -99378,6 +99443,17 @@
       }
     },
     {
+      "name": "resolveZoraThemeSwatchPaint",
+      "description": "Resolve an authored swatch against the compiled theme's canonical Surface mode.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
       "name": "readZoraColorValue",
       "description": "Reads an untyped value as a semantic role or swatch reference, or nothing.",
       "see": [],
@@ -101055,6 +101131,14 @@
       "sourcePath": "src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts",
       "symbolName": "resolveZoraThemeRecipeTokenOptions",
       "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveZoraThemeSwatchPaint",
+      "sourcePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+      "symbolName": "resolveZoraThemeSwatchPaint",
+      "description": "Resolve an authored swatch against the compiled theme's canonical Surface mode.",
       "isReadme": false
     },
     {
@@ -107248,6 +107332,11 @@
       },
       {
         "fromPath": "src/features/theme/node.ts",
+        "toPath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+        "sourcePath": "src/features/theme/node.ts"
+      },
+      {
+        "fromPath": "src/features/theme/node.ts",
         "toPath": "src/features/theme/zoraDefaultTheme.ts",
         "sourcePath": "src/features/theme/node.ts"
       },
@@ -107278,6 +107367,11 @@
       },
       {
         "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
         "toPath": "src/features/theme/zoraDefaultTheme.ts",
         "sourcePath": "src/features/theme/public.ts"
       },
@@ -107300,6 +107394,16 @@
         "fromPath": "src/features/theme/public.ts",
         "toPath": "src/features/theme/runtime.ts",
         "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+        "toPath": "src/types/themeNode.ts",
+        "sourcePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts"
+      },
+      {
+        "fromPath": "src/features/theme/resolveZoraThemeSwatchPaint.ts",
+        "toPath": "src/features/theme/utils/resolvePaint.ts",
+        "sourcePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts"
       },
       {
         "fromPath": "src/features/theme/runtime.ts",
@@ -117097,6 +117201,12 @@
         "toSymbol": "createStateValue",
         "callExpression": "createStateValue",
         "sourcePath": "src/features/structure-projection/projectUnionChoices.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraThemeSwatchPaint",
+        "toSymbol": "resolvePaint",
+        "callExpression": "resolvePaint",
+        "sourcePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts"
       },
       {
         "fromSymbol": "src/features/time-picker/timePickerMeta.ts",
@@ -135876,6 +135986,21 @@
         "fromSymbol": "createZoraThemeConfig",
         "toType": "ZoraTheme",
         "sourcePath": "src/features/theme/application/use-cases/createZoraThemeConfig.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraThemeSwatchPaint",
+        "toType": "ThemeColorSwatchReference",
+        "sourcePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraThemeSwatchPaint",
+        "toType": "ZoraComputedTheme",
+        "sourcePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraThemeSwatchPaint",
+        "toType": "ZoraThemeMode",
+        "sourcePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts"
       },
       {
         "fromSymbol": "ZoraComputedTheme",

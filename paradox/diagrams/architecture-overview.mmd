@@ -3287,6 +3287,10 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_theme_node_ts
   module_src_features_theme_public_ts["src/features/theme/public.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_public_ts
+  module_src_features_theme_resolveZoraThemeSwatchPaint_ts["src/features/theme/resolveZoraThemeSwatchPaint.ts"]
+  package__ankhorage_zora -.-> module_src_features_theme_resolveZoraThemeSwatchPaint_ts
+  module_src_features_theme_resolveZoraThemeSwatchPaint_ts --> module_src_features_theme_utils_resolvePaint_ts
+  module_src_features_theme_resolveZoraThemeSwatchPaint_ts --> module_src_types_themeNode_ts
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
   package__ankhorage_zora -.-> module_src_features_theme_runtime_ts
   module_src_features_theme_ThemeModeToggle_meta_ts["src/features/theme/ThemeModeToggle.meta.ts"]

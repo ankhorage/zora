@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_isSwatchReference as isSwatchReference
+  participant participant_resolvePaint as resolvePaint
+  participant participant_resolveTextColor as resolveTextColor
+  participant participant_resolveZoraThemeSwatchPaint as resolveZoraThemeSwatchPaint
+  participant_resolveZoraThemeSwatchPaint->>participant_resolvePaint: resolvePaint()
+  participant_resolvePaint->>participant_isSwatchReference: isSwatchReference()
+  participant_isSwatchReference-->>participant_resolvePaint: return
+  participant_resolvePaint->>participant_resolveTextColor: resolveTextColor()
+  participant_resolveTextColor-->>participant_resolvePaint: return
+  participant_resolvePaint-->>participant_resolveZoraThemeSwatchPaint: return

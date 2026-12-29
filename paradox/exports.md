@@ -7388,6 +7388,22 @@ Only the `spacing` and `radii` families are supported. Every other family throws
   - theme: `{ readonly radii: object; readonly spacing: object; }`
   - returns: `readonly string[]`
 
+## resolveZoraThemeSwatchPaint
+
+Kind: `function`
+Module: `src/features/theme/resolveZoraThemeSwatchPaint.ts`
+Source: `src/features/theme/resolveZoraThemeSwatchPaint.ts:8:1`
+
+Resolve an authored swatch against the compiled theme's canonical Surface mode.
+
+### Signatures
+
+- `(theme: ZoraComputedTheme, mode: ZoraThemeMode, reference: ThemeColorSwatchReference) => string`
+  - mode: `ZoraThemeMode`
+  - reference: `ThemeColorSwatchReference`
+  - theme: `ZoraComputedTheme`
+  - returns: `string`
+
 ## RichText
 
 Kind: `value`

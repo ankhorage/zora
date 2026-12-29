@@ -680,6 +680,7 @@ graph LR
   module_src_features_theme_mode_toggle_public_ts["src/features/theme/mode-toggle/public.ts"]
   module_src_features_theme_node_ts["src/features/theme/node.ts"]
   module_src_features_theme_public_ts["src/features/theme/public.ts"]
+  module_src_features_theme_resolveZoraThemeSwatchPaint_ts["src/features/theme/resolveZoraThemeSwatchPaint.ts"]
   module_src_features_theme_runtime_ts["src/features/theme/runtime.ts"]
   module_src_features_theme_ThemeModeToggle_meta_ts["src/features/theme/ThemeModeToggle.meta.ts"]
   module_src_features_theme_utils_readZoraColorValue_ts["src/features/theme/utils/readZoraColorValue.ts"]
@@ -2274,6 +2275,10 @@ graph LR
   export_resolveZoraThemeRecipeTokenOptions["resolveZoraThemeRecipeTokenOptions"]
   module_src_features_theme_utils_resolveZoraThemeRecipeTokenOptions_ts --> export_resolveZoraThemeRecipeTokenOptions
   export_resolveZoraThemeRecipeTokenOptions -.-> export_ZoraThemeRecipeTokenFieldMeta
+  export_resolveZoraThemeSwatchPaint["resolveZoraThemeSwatchPaint"]
+  module_src_features_theme_resolveZoraThemeSwatchPaint_ts --> export_resolveZoraThemeSwatchPaint
+  export_resolveZoraThemeSwatchPaint -.-> export_ZoraComputedTheme
+  export_resolveZoraThemeSwatchPaint -.-> export_ZoraThemeMode
   export_RichText["RichText"]
   module_src_features_rich_text_adapters_inbound_RichText_tsx --> export_RichText
   export_RichTextProps["RichTextProps"]
