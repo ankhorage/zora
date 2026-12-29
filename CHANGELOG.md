@@ -1,5 +1,12 @@
 # Changelog
 
+## 36.11.2
+
+### Patch Changes
+
+- 30c2a2a: Resolve Runtime marker image assets on web without relying on React Native's native Image asset API.
+- 06823db: Update dependencies: `@ankhorage/navigator`.
+
 ## 36.11.1
 
 ### Patch Changes
