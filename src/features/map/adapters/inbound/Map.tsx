@@ -116,7 +116,8 @@ function resolveMapMarkerAppearance(
 }
 
 /*** Normalize an already-resolved Runtime image payload to the platform-specific Maps image key. */
-function resolveMapMarkerImageUri(source: MapMarkerImageSource): string | undefined {
+function resolveMapMarkerImageUri(source: MapMarkerImageSource | undefined): string | undefined {
+  if (source === undefined) return undefined;
   if (typeof source === 'string') return source;
   if (typeof source === 'number') {
     if (Platform.OS !== 'web') return String(source);
