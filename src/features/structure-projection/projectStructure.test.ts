@@ -309,10 +309,8 @@ describe('projectStructure semantics', () => {
     });
 
     const present = project({ structure, value: { nothing: null, theme: 'dark' } });
-    expect(present.bindings['root/theme:remove'].events?.press[0].target.input?.kind).toEqual({
-      kind: 'literal',
-      value: 'unset',
-    });
+    const removeTarget = present.bindings['root/theme:remove'].events?.press[0].target;
+    expect(removeTarget).toHaveProperty('input.kind', { kind: 'literal', value: 'unset' });
     expect(
       Object.keys(project({ structure, value: { nothing: null }, mode: 'read' }).bindings),
     ).toEqual([]);
@@ -345,7 +343,7 @@ describe('projectStructure semantics', () => {
       path: { kind: 'literal', value: [] },
       sourceIndex: { kind: 'literal', value: 0 },
     });
-    expect(result.bindings['root:add'].events?.press[0].target.input?.path).toEqual({
+    expect(result.bindings['root:add'].events?.press[0].target).toHaveProperty('input.path', {
       kind: 'literal',
       value: ['2'],
     });
@@ -386,7 +384,7 @@ describe('projectStructure semantics', () => {
     expect(result.bindings['root/people/ada/id:control']).toBeUndefined();
     expect(result.bindings['root/people/ada:rename']).toBeUndefined();
     const addBob = result.bindings['root/people/bob:add'];
-    expect(addBob.events?.press[0].target.input?.value).toEqual({
+    expect(addBob.events?.press[0].target).toHaveProperty('input.value', {
       kind: 'literal',
       value: { id: 'bob', name: '' },
     });
@@ -419,18 +417,22 @@ describe('projectStructure semantics', () => {
 
     expect(result.bindings['root/value:control']).toBeDefined();
     expect(result.bindings['root/path:control']).toBeUndefined();
-    expect(
-      result.bindings['root:variant:control'].events?.valueChange[0].target.input?.value,
-    ).toMatchObject({
-      kind: 'lookup',
-      cases: [
-        { key: 'literal', value: { kind: 'literal', value: { kind: 'literal', value: 'hello' } } },
-        {
-          key: 'state',
-          value: { kind: 'literal', value: { kind: 'state', path: '', value: 'hello' } },
-        },
-      ],
-    });
+    expect(result.bindings['root:variant:control'].events?.valueChange[0].target).toHaveProperty(
+      'input.value',
+      expect.objectContaining({
+        kind: 'lookup',
+        cases: [
+          {
+            key: 'literal',
+            value: { kind: 'literal', value: { kind: 'literal', value: 'hello' } },
+          },
+          {
+            key: 'state',
+            value: { kind: 'literal', value: { kind: 'state', path: '', value: 'hello' } },
+          },
+        ],
+      }),
+    );
   });
 
   test('shows ambiguous non-discriminated unions read-only with an explicit diagnostic', () => {
@@ -615,15 +617,14 @@ describe('projectStructure review contracts', () => {
     const resolveReference = () => undefined;
     const result = project({ structure, value: { kind: 'plain', value: 'x' }, resolveReference });
     const select = flatten(result.node).find((node) => node.type === 'Select');
-    const input = result.bindings['root:variant:control'].events?.valueChange[0].target.input;
+    const target = result.bindings['root:variant:control'].events?.valueChange[0].target;
 
     expect(select?.props?.options).toEqual([
       { label: 'plain', value: 'plain' },
       { label: 'other', value: 'other' },
     ]);
-    expect(input?.value).toMatchObject({
-      kind: 'lookup',
-      cases: [{ key: 'plain' }, { key: 'other' }],
+    expect(target).toMatchObject({
+      input: { value: { kind: 'lookup', cases: [{ key: 'plain' }, { key: 'other' }] } },
     });
     expect(result.diagnostics.map((diagnostic) => diagnostic.code)).toContain(
       'unsupported-editing',
