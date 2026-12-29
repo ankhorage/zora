@@ -1,5 +1,6 @@
+import { Asset } from 'expo-asset';
 import React from 'react';
-import { Image, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
 import { isMediaAssetReference } from '@ankhorage/contracts';
 import { type MapMarkerAppearance as MapsMapMarkerAppearance, MapView } from '@ankhorage/maps';
@@ -119,8 +120,8 @@ function resolveMapMarkerAppearance(
 function resolveMapMarkerImageUri(source: MapMarkerImageSource): string | undefined {
   if (typeof source === 'string') return source;
   if (typeof source === 'number') {
-    return Platform.OS === 'web' ? Image.resolveAssetSource(source)?.uri : String(source);
+    return Platform.OS === 'web' ? Asset.fromModule(source).uri : String(source);
   }
   if (isMediaAssetReference(source) || Platform.OS !== 'web') return undefined;
-  return Image.resolveAssetSource(source)?.uri;
+  return typeof source.uri === 'string' ? source.uri : undefined;
 }
