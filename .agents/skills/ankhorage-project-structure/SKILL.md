@@ -217,5 +217,10 @@ sources, generated source templates, materialization paths, and package dependen
 When a required Surface capability is not exposed by ZORA, add the smallest ZORA-owned integration;
 do not re-export Surface wholesale or introduce a parallel UI system.
 
+For native UI-design guidance, use the official Expo `expo-native-ui` skill from
+https://github.com/expo/skills/tree/main/plugins/expo/skills/expo-native-ui. It is external
+guidance, not an authorization to migrate ZORA components to `@expo/ui` or to introduce a parallel
+runtime UI system.
+
 This skill defines the target architecture. Do not start migrations or coordinated
 cross-repository changes without an explicitly authorized task.
