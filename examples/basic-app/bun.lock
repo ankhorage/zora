@@ -7,10 +7,10 @@
       "dependencies": {
         "@ankhorage/zora": "^35.0.1",
         "@react-native-picker/picker": "2.14.0",
-        "@react-native-vector-icons/fontawesome": "^14.0.2",
-        "@react-native-vector-icons/fontawesome5": "^14.0.2",
-        "@react-native-vector-icons/fontawesome6": "^14.0.2",
-        "@react-native-vector-icons/ionicons": "^14.0.2",
+        "@react-native-vector-icons/fontawesome": "^14.0.3",
+        "@react-native-vector-icons/fontawesome5": "^14.0.3",
+        "@react-native-vector-icons/fontawesome6": "^14.0.3",
+        "@react-native-vector-icons/ionicons": "^14.0.3",
         "expo-asset": "~58.0.21",
         "expo-audio": "~58.0.12",
         "expo-constants": "~58.0.16",
@@ -412,13 +412,13 @@
 
     "@react-native-vector-icons/common": ["@react-native-vector-icons/common@14.0.2", "", { "dependencies": { "find-up": "^8.0.0", "picocolors": "^1.1.1", "plist": "^3.1.0" }, "peerDependencies": { "@react-native-vector-icons/get-image": "^14.0.1", "@react-native/assets-registry": "*", "expo-font": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["@react-native-vector-icons/get-image", "@react-native/assets-registry", "expo-font"], "bin": { "rnvi-update-plist": "lib/commonjs/scripts/updatePlist.js" } }, "sha512-doME6pcx4mnA0KHGvzwynwzUnuQDd/NV8a/Rzik6GtFD8v0YW6RP16/wyZNVbi1SV4aEKJKDZs894dSRsiEQuw=="],
 
-    "@react-native-vector-icons/fontawesome": ["@react-native-vector-icons/fontawesome@14.0.2", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.2" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-46jCQbuJ1zdCOVciTvDVQfBDiKLyPaAAxCoxMBZ/a9q5jyaS10b99X9Lc9+l0mI2ML8URPjqFYUAC8Pd4S5BZg=="],
+    "@react-native-vector-icons/fontawesome": ["@react-native-vector-icons/fontawesome@14.0.3", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.2" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-RDI7dIo8IYmj+yMN7+rdS6CLXgPpCjaDLS/0fAIAxgyR22rw9ei0DAMlLWgO068LFC1VXUWu8edaQ+XpHQFHYw=="],
 
-    "@react-native-vector-icons/fontawesome5": ["@react-native-vector-icons/fontawesome5@14.0.2", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.2" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-bM9vWmk+kftT1Vofrl3F/JhOtxgLUHhw0qVZRngKcLex03t2OGE/0jWEKsA6dY4pla1zzVTMGzAUELufrphhRg=="],
+    "@react-native-vector-icons/fontawesome5": ["@react-native-vector-icons/fontawesome5@14.0.3", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.2" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-gxtXSIVtajQD3pvVrUaAo584NigvKBA4ktbwFvbTA0j8JTCkHopi5z6H09KLMxyI+5M3kL8le2prLqJjcXi+2w=="],
 
-    "@react-native-vector-icons/fontawesome6": ["@react-native-vector-icons/fontawesome6@14.0.2", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.2" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-xXi/OoVJwv7jJmYt2zHo0Je98hduRcyw6syAw8lHgrT+dHXvScy735IA6uffW9KqOylWoAqveA5EYEi7YTlWHw=="],
+    "@react-native-vector-icons/fontawesome6": ["@react-native-vector-icons/fontawesome6@14.0.3", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.2" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-oAuwT0PHz5nKQTCx3gjF4qSLCog/6/V3h5kRwx4PZ/Ms3qO/G4Bs24ebnCAtIKo9z4zCAAWssgGI/xsMfrcGLQ=="],
 
-    "@react-native-vector-icons/ionicons": ["@react-native-vector-icons/ionicons@14.0.2", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.2" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-iusIlGFQWx4KAZW0QeDgdmnuC1s/+CZugXGDbrU/8zSxGDJtOh+uUTfLOGfWfepyqkbfB27/vVXLu3q8IEuSgQ=="],
+    "@react-native-vector-icons/ionicons": ["@react-native-vector-icons/ionicons@14.0.3", "", { "dependencies": { "@react-native-vector-icons/common": "^14.0.2" }, "peerDependencies": { "expo": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["expo"] }, "sha512-11MhvkJYHHCvs408t9BdS8oyyB9LmXCz41K+Dnl9/J4ArZY9bAH7tC6GSdvFHFBhXq1UND52Xy5zMm8oJXJv7Q=="],
 
     "@react-native-vector-icons/material-design-icons": ["@react-native-vector-icons/material-design-icons@13.1.4", "", { "dependencies": { "@react-native-vector-icons/common": "^13.0.3" }, "peerDependencies": { "@expo/config-plugins": ">=10.0.0", "react": "*", "react-native": "*" }, "optionalPeers": ["@expo/config-plugins"] }, "sha512-e4TsGsh+iplLdK4JipUmezjSfqSGpEqMX0H0TsExGUib58nHuyBLnVm7ikN+NHWQSO0fos8X3VxgOzfbYIVLqg=="],
 
