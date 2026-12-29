@@ -233,6 +233,36 @@ test('resolves registered web marker images and direct selected artwork', () => 
   }
 });
 
+test('keeps the default pin when Runtime leaves either marker image unresolved on web', () => {
+  platform.OS = 'web';
+  try {
+    const view = renderMap({
+      markers: [
+        {
+          appearance: { imageUri: undefined, selectedImageUri: { uri: 'selected-marker.png' } },
+          id: 'missing-default',
+          latitude: 1,
+          longitude: 2,
+        },
+        {
+          appearance: { imageUri: 41, selectedImageUri: undefined },
+          id: 'missing-selected',
+          latitude: 3,
+          longitude: 4,
+        },
+      ],
+    } as MapProps);
+
+    expect(captured.current?.markers.map((marker) => marker.appearance)).toEqual([
+      undefined,
+      undefined,
+    ]);
+    view.unmount();
+  } finally {
+    platform.OS = 'native';
+  }
+});
+
 test('keeps a default pin when a registered media reference has not resolved yet', () => {
   const view = renderMap({
     markers: [

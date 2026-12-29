@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.11.3
+
+### Patch Changes
+
+- 8c242fb: Keep the default map pin when a Runtime marker image is unresolved on web.
+
 ## 36.11.2
 
 ### Patch Changes
