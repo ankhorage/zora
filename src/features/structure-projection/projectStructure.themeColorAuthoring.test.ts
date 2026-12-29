@@ -566,7 +566,9 @@ describe('projectStructure theme color authoring', () => {
       value: { on: true, tags: [] },
     });
     if (!result.ok) throw new Error(JSON.stringify(result.diagnostics));
-    expect(result.bindings['root/tags:add'].events?.press[0].target.input?.value).toEqual({
+    const target = result.bindings['root/tags:add'].events?.press[0].target;
+    if (target === undefined || !('capability' in target)) throw new Error('Expected invocation');
+    expect(target.input?.value).toEqual({
       kind: 'literal',
       value: 'new-tag',
     });

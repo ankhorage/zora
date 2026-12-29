@@ -51,7 +51,8 @@ function applyTextChange(
 ) {
   const target = readOwnProperty<ComponentDataBinding>(result.bindings, controlId)?.events
     ?.changeText?.[0]?.target;
-  const mutation = resolveBindingInputMapSync(target?.input, {
+  if (target === undefined || !('capability' in target)) throw new Error('Expected invocation');
+  const mutation = resolveBindingInputMapSync(target.input, {
     event: { type: 'textInput.changeText', sourceNodeId: controlId, payload: { value: text } },
   }) as unknown as StructureMutation;
   return applyMutation(structure, value, mutation);
@@ -80,7 +81,8 @@ describe('projectStructure open union editing', () => {
     const controlId = 'root/item/name:control';
     const target = readOwnProperty<ComponentDataBinding>(result.bindings, controlId)?.events
       ?.changeText?.[0]?.target;
-    const mutation = resolveBindingInputMapSync(target?.input, {
+    if (target === undefined || !('capability' in target)) throw new Error('Expected invocation');
+    const mutation = resolveBindingInputMapSync(target.input, {
       event: { type: 'textInput.changeText', sourceNodeId: controlId, payload: { value: 'b' } },
     }) as unknown as StructureMutation;
 

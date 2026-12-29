@@ -1,5 +1,6 @@
 export { compileZoraTheme } from '#zora/theme/application/use-cases/compileZoraTheme';
 export { createZoraThemeConfig } from '#zora/theme/application/use-cases/createZoraThemeConfig';
+export { resolveZoraThemeSwatchPaint } from '#zora/theme/resolveZoraThemeSwatchPaint';
 export { zoraDefaultTheme } from '#zora/theme/zoraDefaultTheme';
 export type {
   ZoraComputedTheme,
