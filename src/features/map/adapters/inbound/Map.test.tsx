@@ -26,6 +26,7 @@ interface CapturedMapViewProps {
 }
 
 const captured: { current: CapturedMapViewProps | undefined } = { current: undefined };
+const platform = { OS: 'native' };
 
 await mock.module('@ankhorage/maps', () => ({
   MapView: (props: CapturedMapViewProps) => {
@@ -35,10 +36,14 @@ await mock.module('@ankhorage/maps', () => ({
 }));
 
 await mock.module('react-native', () => ({
-  Image: {
-    resolveAssetSource: (_source: number | { uri?: string }) => ({ uri: 'web-marker.png' }),
+  AssetRegistry: {
+    getAssetByID: (id: number) =>
+      id === 41
+        ? { httpServerLocation: '/assets', name: 'bundled', scales: [1, 2], type: 'png' }
+        : undefined,
   },
-  Platform: { OS: 'native' },
+  PixelRatio: { get: () => 2 },
+  Platform: platform,
 }));
 
 const themeMode = { harmony: 'analogous', primaryColor: '#3366ff' } as const;
@@ -199,6 +204,33 @@ test('uses the Runtime bundled-media key expected by the native marker-image hos
     selectedImageUri: '42',
   });
   view.unmount();
+});
+
+test('resolves registered web marker images and direct selected artwork', () => {
+  platform.OS = 'web';
+  try {
+    const view = renderMap({
+      markers: [
+        {
+          appearance: {
+            imageUri: 41,
+            selectedImageUri: { uri: 'selected-marker.png' },
+          },
+          id: 'a',
+          latitude: 1,
+          longitude: 2,
+        },
+      ],
+    });
+
+    expect(captured.current?.markers[0]?.appearance).toEqual({
+      imageUri: '/assets/bundled@2x.png',
+      selectedImageUri: 'selected-marker.png',
+    });
+    view.unmount();
+  } finally {
+    platform.OS = 'native';
+  }
 });
 
 test('keeps a default pin when a registered media reference has not resolved yet', () => {

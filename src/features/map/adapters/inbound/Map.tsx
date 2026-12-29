@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, Platform } from 'react-native';
+import { AssetRegistry, PixelRatio, Platform } from 'react-native';
 
 import { isMediaAssetReference } from '@ankhorage/contracts';
 import { type MapMarkerAppearance as MapsMapMarkerAppearance, MapView } from '@ankhorage/maps';
@@ -119,8 +119,16 @@ function resolveMapMarkerAppearance(
 function resolveMapMarkerImageUri(source: MapMarkerImageSource): string | undefined {
   if (typeof source === 'string') return source;
   if (typeof source === 'number') {
-    return Platform.OS === 'web' ? Image.resolveAssetSource(source)?.uri : String(source);
+    if (Platform.OS !== 'web') return String(source);
+    const asset = AssetRegistry.getAssetByID(source);
+    const scale = asset.scales.reduce((closest, candidate) =>
+      Math.abs(candidate - PixelRatio.get()) < Math.abs(closest - PixelRatio.get())
+        ? candidate
+        : closest,
+    );
+    const suffix = scale === 1 ? '' : `@${scale}x`;
+    return `${asset.httpServerLocation}/${asset.name}${suffix}.${asset.type}`;
   }
   if (isMediaAssetReference(source) || Platform.OS !== 'web') return undefined;
-  return Image.resolveAssetSource(source)?.uri;
+  return typeof source.uri === 'string' ? source.uri : undefined;
 }
