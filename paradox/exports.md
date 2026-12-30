@@ -281,9 +281,10 @@ Source: `src/types/activity-indicator.ts:7:1`
 
 Kind: `value`
 Module: `src/features/app-bar/adapters/inbound/AppBar.tsx`
-Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:18:14`
+Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:28:14`
 
-Renders a top app bar with title/subtitle and optional leading/trailing actions.
+Renders a top app bar with title/subtitle, back and leading actions, search, and trailing actions.
+On compact widths the search slot collapses to a trailing button and expands inside the bar.
 
 ## AppBarMode
 
@@ -320,6 +321,7 @@ Source: `src/types/app-bar.ts:30:1`
 | --- | --- | --- | --- | --- |
 | actions | property | `React.ReactNode` | no |  |
 | appMode | property | `AppBarMode \| undefined` | no |  |
+| backLabel | property | `string \| undefined` | no |  |
 | branding | property | `React.ReactNode` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | divider | property | `boolean \| undefined` | no |  |
@@ -327,9 +329,15 @@ Source: `src/types/app-bar.ts:30:1`
 | inverted | property | `boolean \| undefined` | no |  |
 | leading | property | `React.ReactNode` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onBack | property | `(() => void) \| undefined` | no |  |
+| onSearchExpandedChange | property | `((expanded: boolean) => void) \| undefined` | no |  |
 | overflow | property | `AppBarOverflowMenu \| undefined` | no |  |
 | safeAreaTop | property | `boolean \| undefined` | no |  |
 | search | property | `React.ReactNode` | no |  |
+| searchDismissLabel | property | `string \| undefined` | no |  |
+| searchExpanded | property | `boolean \| undefined` | no |  |
+| searchLabel | property | `string \| undefined` | no |  |
+| showBack | property | `boolean \| undefined` | no |  |
 | subtitle | property | `React.ReactNode` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
@@ -7981,7 +7989,7 @@ Source: `src/types/layout.ts:21:1`
 
 Kind: `value`
 Module: `src/features/form/search-input/adapters/inbound/SearchInput.tsx`
-Source: `src/features/form/search-input/adapters/inbound/SearchInput.tsx:6:14`
+Source: `src/features/form/search-input/adapters/inbound/SearchInput.tsx:9:14`
 
 Renders a search-focused text input with clear and submit behavior.
 
@@ -9561,23 +9569,25 @@ Source: `src/types/text.ts:18:1`
 
 Kind: `value`
 Module: `src/features/form/text-input/adapters/inbound/TextInput.tsx`
-Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:64:14`
+Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:158:14`
 
-Theme-aware text input with semantic sizing and optional leading/trailing icon slots.
+Theme-aware text input with semantic sizing, leading/trailing icons or actions, and an optional
+clear action.
 
-Use `TextInput` for single-line, multiline, and password form controls with ZORA styling.
+Use `TextInput` for single-line, multiline, and password form controls with ZORA styling. A
+`clearable` input keeps its outer width whether or not the clear action is visible.
 
 ## TextInputProps
 
 Kind: `unknown`
 Module: `src/types/text-input.ts`
-Source: `src/types/text-input.ts:33:1`
+Source: `src/types/text-input.ts:55:1`
 
 ## TextInputTrailingAction
 
 Kind: `type`
 Module: `src/types/text-input.ts`
-Source: `src/types/text-input.ts:6:1`
+Source: `src/types/text-input.ts:7:1`
 
 ### Members
 

@@ -452,9 +452,10 @@ Export paths: `src/index.ts`
 
 ## AppBar
 
-Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:18:14`
+Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:28:14`
 
-Renders a top app bar with title/subtitle and optional leading/trailing actions.
+Renders a top app bar with title/subtitle, back and leading actions, search, and trailing actions.
+On compact widths the search slot collapses to a trailing button and expands inside the bar.
 
 Export paths: `src/index.ts`
 
@@ -462,6 +463,7 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | actions | `React.ReactNode` | no | — |  |
 | appMode | `AppBarMode \| undefined` | no | — |  |
+| backLabel | `string \| undefined` | no | — |  |
 | branding | `React.ReactNode` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
 | divider | `boolean \| undefined` | no | — |  |
@@ -469,9 +471,15 @@ Export paths: `src/index.ts`
 | inverted | `boolean \| undefined` | no | — |  |
 | leading | `React.ReactNode` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onBack | `(() => void) \| undefined` | no | — |  |
+| onSearchExpandedChange | `((expanded: boolean) => void) \| undefined` | no | — |  |
 | overflow | `AppBarOverflowMenu \| undefined` | no | — |  |
 | safeAreaTop | `boolean \| undefined` | no | — |  |
 | search | `React.ReactNode` | no | — |  |
+| searchDismissLabel | `string \| undefined` | no | — |  |
+| searchExpanded | `boolean \| undefined` | no | — |  |
+| searchLabel | `string \| undefined` | no | — |  |
+| showBack | `boolean \| undefined` | no | — |  |
 | subtitle | `React.ReactNode` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
@@ -490,6 +498,7 @@ Export paths: `src/index.ts`
 | --- | --- | --- | --- | --- |
 | actions | `React.ReactNode \| undefined` | no | — |  |
 | appMode | `AppBarMode \| undefined` | no | — |  |
+| backLabel | `string \| undefined` | no | — |  |
 | branding | `React.ReactNode \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
 | divider | `boolean \| undefined` | no | — |  |
@@ -497,9 +506,15 @@ Export paths: `src/index.ts`
 | inverted | `boolean \| undefined` | no | — |  |
 | leading | `React.ReactNode \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onBack | `() => void \| undefined` | no | — |  |
+| onSearchExpandedChange | `(expanded: boolean) => void \| undefined` | no | — |  |
 | overflow | `AppBarOverflowMenu \| undefined` | no | — |  |
 | safeAreaTop | `boolean \| undefined` | no | — |  |
 | search | `React.ReactNode \| undefined` | no | — |  |
+| searchDismissLabel | `string \| undefined` | no | — |  |
+| searchExpanded | `boolean \| undefined` | no | — |  |
+| searchLabel | `string \| undefined` | no | — |  |
+| showBack | `boolean \| undefined` | no | — |  |
 | subtitle | `React.ReactNode \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
@@ -4620,7 +4635,7 @@ Export paths: `src/index.ts`
 
 ## SearchInput
 
-Source: `src/features/form/search-input/adapters/inbound/SearchInput.tsx:6:14`
+Source: `src/features/form/search-input/adapters/inbound/SearchInput.tsx:9:14`
 
 Renders a search-focused text input with clear and submit behavior.
 
@@ -5368,11 +5383,13 @@ Export paths: `src/index.ts`
 
 ## TextInput
 
-Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:64:14`
+Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:158:14`
 
-Theme-aware text input with semantic sizing and optional leading/trailing icon slots.
+Theme-aware text input with semantic sizing, leading/trailing icons or actions, and an optional
+clear action.
 
-Use `TextInput` for single-line, multiline, and password form controls with ZORA styling.
+Use `TextInput` for single-line, multiline, and password form controls with ZORA styling. A
+`clearable` input keeps its outer width whether or not the clear action is visible.
 
 Export paths: `src/index.ts`
 
@@ -5416,7 +5433,9 @@ Export paths: `src/index.ts`
 | blurOnSubmit | `boolean \| undefined` | no | — |  |
 | caretHidden | `boolean \| undefined` | no | — |  |
 | children | `React.ReactNode` | no | — |  |
+| clearable | `boolean \| undefined` | no | — |  |
 | clearButtonMode | `"never" \| "always" \| "while-editing" \| "unless-editing" \| undefined` | no | — |  |
+| clearLabel | `string \| undefined` | no | — |  |
 | clearTextOnFocus | `boolean \| undefined` | no | — |  |
 | collapsable | `boolean \| undefined` | no | — |  |
 | collapsableChildren | `boolean \| undefined` | no | — |  |
@@ -5447,6 +5466,7 @@ Export paths: `src/index.ts`
 | inverted | `boolean \| undefined` | no | — |  |
 | keyboardAppearance | `"dark" \| "light" \| "default" \| undefined` | no | — |  |
 | keyboardType | `KeyboardTypeOptions \| undefined` | no | — |  |
+| leadingAction | `TextInputTrailingAction \| undefined` | no | — |  |
 | leadingIcon | `Surface.IconSource \| undefined` | no | — |  |
 | lineBreakModeIOS | `"head" \| "clip" \| "middle" \| "tail" \| "wordWrapping" \| "char" \| undefined` | no | — |  |
 | lineBreakStrategyIOS | `"none" \| "standard" \| "hangul-word" \| "push-out" \| undefined` | no | — |  |
@@ -5471,6 +5491,7 @@ Export paths: `src/index.ts`
 | onBlurCapture | `((event: BlurEvent) => void) \| undefined` | no | — |  |
 | onChange | `((e: TextInputChangeEvent) => unknown) \| undefined` | no | — |  |
 | onChangeText | `((text: string) => void) \| undefined` | no | — |  |
+| onClear | `(() => void) \| undefined` | no | — |  |
 | onClick | `((event: GestureResponderEvent) => unknown) \| undefined` | no | — |  |
 | onClickCapture | `((event: PointerEvent) => void) \| undefined` | no | — |  |
 | onContentSizeChange | `((e: TextInputContentSizeChangeEvent) => unknown) \| undefined` | no | — |  |

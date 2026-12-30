@@ -69,13 +69,18 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_activity_indicator_public_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx["src/features/app-bar/adapters/inbound/AppBar.tsx"]
   package__ankhorage_zora -.-> module_src_features_app_bar_adapters_inbound_AppBar_tsx
+  module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_app_bar_adapters_inbound_AppBarSearchReveal_tsx
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_button_public_ts
+  module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_form_search_input_composition_SearchPresentationContext_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_layout_public_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_popover_menu_public_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_features_typography_public_ts
   module_src_features_app_bar_adapters_inbound_AppBar_tsx --> module_src_types_app_bar_ts
+  module_src_features_app_bar_adapters_inbound_AppBarSearchReveal_tsx["src/features/app-bar/adapters/inbound/AppBarSearchReveal.tsx"]
+  package__ankhorage_zora -.-> module_src_features_app_bar_adapters_inbound_AppBarSearchReveal_tsx
+  module_src_features_app_bar_adapters_inbound_AppBarSearchReveal_tsx --> module_src_features_accessibility_utils_useSystemReducedMotion_ts
   module_src_features_app_bar_appBarMeta_ts["src/features/app-bar/appBarMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_app_bar_appBarMeta_ts
   module_src_features_app_bar_appBarMeta_ts --> module_src_constants_authoring_ts
@@ -1222,9 +1227,13 @@ graph TD
   module_src_features_form_radio_utils_resolveRadioOptionColors_ts --> module_src_types_radio_ts
   module_src_features_form_search_input_adapters_inbound_SearchInput_tsx["src/features/form/search-input/adapters/inbound/SearchInput.tsx"]
   package__ankhorage_zora -.-> module_src_features_form_search_input_adapters_inbound_SearchInput_tsx
+  module_src_features_form_search_input_adapters_inbound_SearchInput_tsx --> module_src_features_form_search_input_composition_SearchPresentationContext_ts
   module_src_features_form_search_input_adapters_inbound_SearchInput_tsx --> module_src_features_form_text_input_public_ts
   module_src_features_form_search_input_adapters_inbound_SearchInput_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_form_search_input_adapters_inbound_SearchInput_tsx --> module_src_types_search_input_ts
+  module_src_features_form_search_input_composition_SearchPresentationContext_ts["src/features/form/search-input/composition/SearchPresentationContext.ts"]
+  package__ankhorage_zora -.-> module_src_features_form_search_input_composition_SearchPresentationContext_ts
+  module_src_features_form_search_input_composition_SearchPresentationContext_ts --> module_src_types_search_input_ts
   module_src_features_form_search_input_public_ts["src/features/form/search-input/public.ts"]
   package__ankhorage_zora -.-> module_src_features_form_search_input_public_ts
   module_src_features_form_search_input_searchInputMeta_ts["src/features/form/search-input/searchInputMeta.ts"]
@@ -1316,6 +1325,7 @@ graph TD
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_types_control_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_types_text_input_ts
   module_src_features_form_text_input_public_ts["src/features/form/text-input/public.ts"]
   package__ankhorage_zora -.-> module_src_features_form_text_input_public_ts
