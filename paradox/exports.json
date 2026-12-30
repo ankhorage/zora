@@ -1400,7 +1400,7 @@
   {
     "name": "AppBar",
     "title": null,
-    "description": "Renders a top app bar with title/subtitle and optional leading/trailing actions.",
+    "description": "Renders a top app bar with title/subtitle, back and leading actions, search, and trailing actions.\nOn compact widths the search slot collapses to a trailing button and expands inside the bar.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -1408,7 +1408,7 @@
     "modulePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
     "sourceLocation": {
       "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-      "line": 18,
+      "line": 28,
       "column": 14
     },
     "exportPaths": [
@@ -1547,6 +1547,13 @@
         "description": null
       },
       {
+        "name": "backLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "branding",
         "kind": "property",
         "type": "React.ReactNode",
@@ -1596,6 +1603,20 @@
         "description": null
       },
       {
+        "name": "onBack",
+        "kind": "property",
+        "type": "(() => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onSearchExpandedChange",
+        "kind": "property",
+        "type": "((expanded: boolean) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "overflow",
         "kind": "property",
         "type": "AppBarOverflowMenu | undefined",
@@ -1613,6 +1634,34 @@
         "name": "search",
         "kind": "property",
         "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "searchDismissLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "searchExpanded",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "searchLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "showBack",
+        "kind": "property",
+        "type": "boolean | undefined",
         "required": false,
         "description": null
       },
@@ -32422,7 +32471,7 @@
     "modulePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
-      "line": 6,
+      "line": 9,
       "column": 14
     },
     "exportPaths": [
@@ -39105,7 +39154,7 @@
   {
     "name": "TextInput",
     "title": null,
-    "description": "Theme-aware text input with semantic sizing and optional leading/trailing icon slots.\n\nUse `TextInput` for single-line, multiline, and password form controls with ZORA styling.",
+    "description": "Theme-aware text input with semantic sizing, leading/trailing icons or actions, and an optional\nclear action.\n\nUse `TextInput` for single-line, multiline, and password form controls with ZORA styling. A\n`clearable` input keeps its outer width whether or not the clear action is visible.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -39113,7 +39162,7 @@
     "modulePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-      "line": 64,
+      "line": 158,
       "column": 14
     },
     "exportPaths": [
@@ -39135,7 +39184,7 @@
     "modulePath": "src/types/text-input.ts",
     "sourceLocation": {
       "filePath": "src/types/text-input.ts",
-      "line": 33,
+      "line": 55,
       "column": 1
     },
     "exportPaths": [
@@ -39157,7 +39206,7 @@
     "modulePath": "src/types/text-input.ts",
     "sourceLocation": {
       "filePath": "src/types/text-input.ts",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [

@@ -19,6 +19,12 @@ export const textInputMeta = {
       description: 'Emitted when the input value changes.',
       payloadFields: [{ label: 'Value', path: 'value', type: 'string' }],
     },
+    clear: {
+      label: 'Clear',
+      eventType: 'textInput.clear',
+      description: 'Emitted after the clear action emptied the input.',
+      payloadFields: [],
+    },
   },
   props: {
     placeholder: {
@@ -32,6 +38,20 @@ export const textInputMeta = {
       label: 'Value',
       type: 'string',
     },
+    clearable: {
+      category: 'Behavior',
+      default: false,
+      label: 'Clearable',
+      type: 'boolean',
+    },
+    clearLabel: {
+      category: 'Content',
+      default: 'Clear input',
+      label: 'Clear label',
+      type: 'string',
+    },
+    leadingIcon: { category: 'Content', label: 'Leading icon', type: 'object' },
+    trailingIcon: { category: 'Content', label: 'Trailing icon', type: 'object' },
     size: {
       type: 'enum',
       category: 'Style',

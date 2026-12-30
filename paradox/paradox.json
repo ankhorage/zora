@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.12.3",
+      "value": "v36.13.0",
       "color": "cb3837"
     },
     {
@@ -474,7 +474,9 @@
       "path": "src/features/app-bar/adapters/inbound/AppBar.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/app-bar/adapters/inbound/AppBarSearchReveal.tsx",
         "src/features/button/public.ts",
+        "src/features/form/search-input/composition/SearchPresentationContext.ts",
         "src/features/layout/public.ts",
         "src/features/popover-menu/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
@@ -484,6 +486,16 @@
       ],
       "exports": [
         "AppBar"
+      ]
+    },
+    {
+      "path": "src/features/app-bar/adapters/inbound/AppBarSearchReveal.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/accessibility/utils/useSystemReducedMotion.ts"
+      ],
+      "exports": [
+        "AppBarSearchReveal"
       ]
     },
     {
@@ -3614,12 +3626,23 @@
       "path": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/form/search-input/composition/SearchPresentationContext.ts",
         "src/features/form/text-input/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/search-input.ts"
       ],
       "exports": [
         "SearchInput"
+      ]
+    },
+    {
+      "path": "src/features/form/search-input/composition/SearchPresentationContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/search-input.ts"
+      ],
+      "exports": [
+        "SearchPresentationContext"
       ]
     },
     {
@@ -3841,6 +3864,7 @@
         "src/features/icon/utils/resolveIconSize.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
+        "src/types/control.ts",
         "src/types/text-input.ts"
       ],
       "exports": [
@@ -12032,7 +12056,8 @@
         "src/types/control.ts"
       ],
       "exports": [
-        "SearchInputProps"
+        "SearchInputProps",
+        "SearchPresentation"
       ]
     },
     {
@@ -13920,7 +13945,7 @@
     {
       "name": "AppBar",
       "title": null,
-      "description": "Renders a top app bar with title/subtitle and optional leading/trailing actions.",
+      "description": "Renders a top app bar with title/subtitle, back and leading actions, search, and trailing actions.\nOn compact widths the search slot collapses to a trailing button and expands inside the bar.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -13928,7 +13953,7 @@
       "modulePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 18,
+        "line": 28,
         "column": 14
       },
       "exportPaths": [
@@ -14067,6 +14092,13 @@
           "description": null
         },
         {
+          "name": "backLabel",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "branding",
           "kind": "property",
           "type": "React.ReactNode",
@@ -14116,6 +14148,20 @@
           "description": null
         },
         {
+          "name": "onBack",
+          "kind": "property",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSearchExpandedChange",
+          "kind": "property",
+          "type": "((expanded: boolean) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "overflow",
           "kind": "property",
           "type": "AppBarOverflowMenu | undefined",
@@ -14133,6 +14179,34 @@
           "name": "search",
           "kind": "property",
           "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchDismissLabel",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchExpanded",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchLabel",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showBack",
+          "kind": "property",
+          "type": "boolean | undefined",
           "required": false,
           "description": null
         },
@@ -44942,7 +45016,7 @@
       "modulePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
-        "line": 6,
+        "line": 9,
         "column": 14
       },
       "exportPaths": [
@@ -51625,7 +51699,7 @@
     {
       "name": "TextInput",
       "title": null,
-      "description": "Theme-aware text input with semantic sizing and optional leading/trailing icon slots.\n\nUse `TextInput` for single-line, multiline, and password form controls with ZORA styling.",
+      "description": "Theme-aware text input with semantic sizing, leading/trailing icons or actions, and an optional\nclear action.\n\nUse `TextInput` for single-line, multiline, and password form controls with ZORA styling. A\n`clearable` input keeps its outer width whether or not the clear action is visible.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -51633,7 +51707,7 @@
       "modulePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 64,
+        "line": 158,
         "column": 14
       },
       "exportPaths": [
@@ -51655,7 +51729,7 @@
       "modulePath": "src/types/text-input.ts",
       "sourceLocation": {
         "filePath": "src/types/text-input.ts",
-        "line": 33,
+        "line": 55,
         "column": 1
       },
       "exportPaths": [
@@ -51677,7 +51751,7 @@
       "modulePath": "src/types/text-input.ts",
       "sourceLocation": {
         "filePath": "src/types/text-input.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       },
       "exportPaths": [
@@ -61261,14 +61335,14 @@
     },
     {
       "name": "AppBar",
-      "description": "Renders a top app bar with title/subtitle and optional leading/trailing actions.",
+      "description": "Renders a top app bar with title/subtitle, back and leading actions, search, and trailing actions.\nOn compact widths the search slot collapses to a trailing button and expands inside the bar.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 18,
+        "line": 28,
         "column": 14
       },
       "exportPaths": [
@@ -61284,6 +61358,12 @@
         {
           "name": "appMode",
           "type": "AppBarMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "backLabel",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -61330,6 +61410,18 @@
           "description": null
         },
         {
+          "name": "onBack",
+          "type": "(() => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSearchExpandedChange",
+          "type": "((expanded: boolean) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "overflow",
           "type": "AppBarOverflowMenu | undefined",
           "required": false,
@@ -61344,6 +61436,30 @@
         {
           "name": "search",
           "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchDismissLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchExpanded",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showBack",
+          "type": "boolean | undefined",
           "required": false,
           "description": null
         },
@@ -61408,6 +61524,12 @@
           "description": null
         },
         {
+          "name": "backLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "branding",
           "type": "React.ReactNode | undefined",
           "required": false,
@@ -61450,6 +61572,18 @@
           "description": null
         },
         {
+          "name": "onBack",
+          "type": "() => void | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onSearchExpandedChange",
+          "type": "(expanded: boolean) => void | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "overflow",
           "type": "AppBarOverflowMenu | undefined",
           "required": false,
@@ -61464,6 +61598,30 @@
         {
           "name": "search",
           "type": "React.ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchDismissLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchExpanded",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "searchLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "showBack",
+          "type": "boolean | undefined",
           "required": false,
           "description": null
         },
@@ -80413,7 +80571,7 @@
       "modulePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
-        "line": 6,
+        "line": 9,
         "column": 14
       },
       "exportPaths": [
@@ -83744,14 +83902,14 @@
     },
     {
       "name": "TextInput",
-      "description": "Theme-aware text input with semantic sizing and optional leading/trailing icon slots.\n\nUse `TextInput` for single-line, multiline, and password form controls with ZORA styling.",
+      "description": "Theme-aware text input with semantic sizing, leading/trailing icons or actions, and an optional\nclear action.\n\nUse `TextInput` for single-line, multiline, and password form controls with ZORA styling. A\n`clearable` input keeps its outer width whether or not the clear action is visible.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 64,
+        "line": 158,
         "column": 14
       },
       "exportPaths": [
@@ -83987,8 +84145,20 @@
           "description": null
         },
         {
+          "name": "clearable",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "clearButtonMode",
           "type": "\"never\" | \"always\" | \"while-editing\" | \"unless-editing\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "clearLabel",
+          "type": "string | undefined",
           "required": false,
           "description": null
         },
@@ -84173,6 +84343,12 @@
           "description": null
         },
         {
+          "name": "leadingAction",
+          "type": "TextInputTrailingAction | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "leadingIcon",
           "type": "Surface.IconSource | undefined",
           "required": false,
@@ -84313,6 +84489,12 @@
         {
           "name": "onChangeText",
           "type": "((text: string) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onClear",
+          "type": "(() => void) | undefined",
           "required": false,
           "description": null
         },
@@ -87151,7 +87333,51 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 21,
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "useAppBarSearch",
+      "description": "Owns the compact search expansion, controlled or internal, and its platform back handling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
+        "line": 142,
+        "column": 1
+      }
+    },
+    {
+      "name": "change",
+      "description": "Applies one expansion change unless interaction is passive.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
+        "line": 159,
+        "column": 9
+      }
+    },
+    {
+      "name": "dismiss",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
+        "line": 164,
+        "column": 9
+      }
+    },
+    {
+      "name": "resolveLeading",
+      "description": "Keeps the leading action before the branding so neither suppresses the other.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
+        "line": 185,
         "column": 1
       }
     },
@@ -87162,7 +87388,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 71,
+        "line": 197,
         "column": 1
       }
     },
@@ -87173,7 +87399,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 76,
+        "line": 202,
         "column": 1
       }
     },
@@ -87184,7 +87410,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 82,
+        "line": 208,
         "column": 1
       }
     },
@@ -87195,7 +87421,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 87,
+        "line": 213,
         "column": 1
       }
     },
@@ -87206,7 +87432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 92,
+        "line": 218,
         "column": 1
       }
     },
@@ -87217,18 +87443,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 112,
+        "line": 238,
         "column": 1
       }
     },
     {
       "name": "resolveTrailing",
-      "description": "Composes trailing actions and overflow controls.",
+      "description": "Composes the compact search trigger, trailing actions, and overflow controls.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 143,
+        "line": 269,
         "column": 1
       }
     },
@@ -87239,7 +87465,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 154,
+        "line": 285,
+        "column": 1
+      }
+    },
+    {
+      "name": "AppBarSearchReveal",
+      "description": "Animates the expanded AppBar search into the center region without changing the bar height.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/app-bar/adapters/inbound/AppBarSearchReveal.tsx",
+        "line": 7,
         "column": 1
       }
     },
@@ -92041,12 +92278,12 @@
     },
     {
       "name": "SearchInputInner",
-      "description": "Connects search semantics to the shared ZORA TextInput control.",
+      "description": "Connects search semantics and the hosting presentation to the shared ZORA TextInput.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
-        "line": 9,
+        "line": 12,
         "column": 1
       }
     },
@@ -92184,12 +92421,78 @@
     },
     {
       "name": "TextInputInner",
-      "description": null,
+      "description": "Composes input accessories and the optional clear action over the Surface TextInput.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 12,
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "changeText",
+      "description": "Tracks the value of an uncontrolled clearable input while forwarding the change.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "line": 42,
+        "column": 9
+      }
+    },
+    {
+      "name": "clear",
+      "description": "Empties the input through its ordinary change event, then reports the clear.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "line": 48,
+        "column": 9
+      }
+    },
+    {
+      "name": "renderAccessory",
+      "description": "Renders one accessory slot as either an interactive action or a decorative icon.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "ThemedIcon",
+      "description": "Renders a decorative accessory icon in the muted content color.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "line": 128,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveButtonWidth",
+      "description": "Resolves the rendered width of an in-input icon button, matching the Surface control height.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "line": 136,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAccessoryWidth",
+      "description": "Resolves the width the consumer accessory occupies beside the clear action.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "line": 141,
         "column": 1
       }
     },
@@ -109492,6 +109795,11 @@
       },
       {
         "fromPath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
+        "toPath": "src/features/form/search-input/composition/SearchPresentationContext.ts",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromPath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
       },
@@ -109514,6 +109822,16 @@
         "fromPath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
         "toPath": "src/features/typography/public.ts",
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromPath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
+        "toPath": "src/features/app-bar/adapters/inbound/AppBarSearchReveal.tsx",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromPath": "src/features/app-bar/adapters/inbound/AppBarSearchReveal.tsx",
+        "toPath": "src/features/accessibility/utils/useSystemReducedMotion.ts",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBarSearchReveal.tsx"
       },
       {
         "fromPath": "src/features/app-header/adapters/inbound/AppHeader.tsx",
@@ -111439,6 +111757,11 @@
         "fromPath": "src/features/form/radio/utils/resolveRadioOptionColors.ts",
         "toPath": "src/types/radio.ts",
         "sourcePath": "src/features/form/radio/utils/resolveRadioOptionColors.ts"
+      },
+      {
+        "fromPath": "src/features/form/search-input/composition/SearchPresentationContext.ts",
+        "toPath": "src/types/search-input.ts",
+        "sourcePath": "src/features/form/search-input/composition/SearchPresentationContext.ts"
       },
       {
         "fromPath": "src/features/form/select/composition/getVisibleSelectOptions.ts",
@@ -114621,6 +114944,11 @@
         "sourcePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx"
       },
       {
+        "fromPath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
+        "toPath": "src/features/form/search-input/composition/SearchPresentationContext.ts",
+        "sourcePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx"
+      },
+      {
         "fromPath": "src/features/form/select/adapters/inbound/Select.native.tsx",
         "toPath": "src/types/select.ts",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
@@ -114724,6 +115052,11 @@
         "fromPath": "src/features/form/switch/adapters/inbound/Switch.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "sourcePath": "src/features/form/switch/adapters/inbound/Switch.tsx"
+      },
+      {
+        "fromPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
+        "toPath": "src/types/control.ts",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
         "fromPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
@@ -120864,6 +121197,18 @@
       },
       {
         "fromSymbol": "AppBarInner",
+        "toSymbol": "useAppBarSearch",
+        "callExpression": "useAppBarSearch",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromSymbol": "AppBarInner",
+        "toSymbol": "resolveLeading",
+        "callExpression": "resolveLeading",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromSymbol": "AppBarInner",
         "toSymbol": "resolveSelectionLeading",
         "callExpression": "resolveSelectionLeading",
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
@@ -120887,6 +121232,36 @@
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
       },
       {
+        "fromSymbol": "useAppBarSearch",
+        "toSymbol": "useBreakpoint",
+        "callExpression": "useBreakpoint",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromSymbol": "change",
+        "toSymbol": "setDraft",
+        "callExpression": "setDraft",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromSymbol": "change",
+        "toSymbol": "onExpandedChange",
+        "callExpression": "onExpandedChange",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromSymbol": "dismiss",
+        "toSymbol": "change",
+        "callExpression": "change",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromSymbol": "expand",
+        "toSymbol": "change",
+        "callExpression": "change",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
         "fromSymbol": "resolveSelectionLeading",
         "toSymbol": "resolveCancelLabel",
         "callExpression": "resolveCancelLabel",
@@ -120903,6 +121278,12 @@
         "toSymbol": "resolveSelectionLabel",
         "callExpression": "resolveSelectionLabel",
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromSymbol": "AppBarSearchReveal",
+        "toSymbol": "useSystemReducedMotion",
+        "callExpression": "useSystemReducedMotion",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBarSearchReveal.tsx"
       },
       {
         "fromSymbol": "src/features/audio/adapters/inbound/Audio.tsx",
@@ -127589,15 +127970,9 @@
         "sourcePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx"
       },
       {
-        "fromSymbol": "onPress",
-        "toSymbol": "onValueChange",
-        "callExpression": "onValueChange",
-        "sourcePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx"
-      },
-      {
-        "fromSymbol": "onPress",
-        "toSymbol": "onClear",
-        "callExpression": "onClear",
+        "fromSymbol": "src/features/form/search-input/adapters/inbound/SearchInput.tsx",
+        "toSymbol": "onDismiss",
+        "callExpression": "presentation?.onDismiss",
         "sourcePath": "src/features/form/search-input/adapters/inbound/SearchInput.tsx"
       },
       {
@@ -127716,12 +128091,66 @@
       },
       {
         "fromSymbol": "TextInputInner",
+        "toSymbol": "renderAccessory",
+        "callExpression": "renderAccessory",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "changeText",
+        "toSymbol": "setDraft",
+        "callExpression": "setDraft",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "changeText",
+        "toSymbol": "onChangeText",
+        "callExpression": "onChangeText",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "clear",
+        "toSymbol": "changeText",
+        "callExpression": "changeText",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "clear",
+        "toSymbol": "onClear",
+        "callExpression": "onClear",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "TextInputInner",
+        "toSymbol": "resolveButtonWidth",
+        "callExpression": "resolveButtonWidth",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "TextInputInner",
+        "toSymbol": "resolveAccessoryWidth",
+        "callExpression": "resolveAccessoryWidth",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "ThemedIcon",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
-        "fromSymbol": "TextInputInner",
+        "fromSymbol": "ThemedIcon",
+        "toSymbol": "resolveIconSize",
+        "callExpression": "resolveIconSize",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "resolveAccessoryWidth",
+        "toSymbol": "resolveButtonWidth",
+        "callExpression": "resolveButtonWidth",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "resolveAccessoryWidth",
         "toSymbol": "resolveIconSize",
         "callExpression": "resolveIconSize",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
