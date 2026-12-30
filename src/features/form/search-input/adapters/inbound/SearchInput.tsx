@@ -1,11 +1,14 @@
+import React from 'react';
+
 import type { SearchInputProps } from '../../../../../types/search-input';
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
-import { TextInput, type TextInputTrailingAction } from '../../../text-input/public';
+import { TextInput } from '../../../text-input/public';
+import { SearchPresentationContext } from '../../composition/SearchPresentationContext';
 
 /*** Renders a search-focused text input with clear and submit behavior. */
 export const SearchInput = withZoraThemeScope(SearchInputInner);
 
-/*** Connects search semantics to the shared ZORA TextInput control. */
+/*** Connects search semantics and the hosting presentation to the shared ZORA TextInput. */
 function SearchInputInner({
   themeId: _themeId,
   mode: _mode,
@@ -21,22 +24,15 @@ function SearchInputInner({
   readOnly,
   interactionPolicy,
 }: SearchInputProps) {
+  const presentation = React.useContext(SearchPresentationContext);
   const passive = interactionPolicy === 'passive';
-  const trailingAction: TextInputTrailingAction | undefined =
-    clearable && value.length > 0
-      ? {
-          icon: { name: 'close-circle' },
-          label: 'Clear search',
-          onPress: () => {
-            if (passive) return;
-            onValueChange?.('');
-            onClear?.();
-          },
-        }
-      : undefined;
 
   return (
     <TextInput
+      accessibilityLabel={placeholder}
+      autoFocus={presentation?.autoFocus}
+      clearable={clearable}
+      clearLabel="Clear search"
       disabled={disabled}
       interactionPolicy={interactionPolicy}
       leadingIcon={{ name: 'search-outline' }}
@@ -45,9 +41,12 @@ function SearchInputInner({
       returnKeyType="search"
       size={size}
       testID={testID}
-      trailingAction={trailingAction}
       value={value}
       onChangeText={onValueChange}
+      onClear={onClear}
+      onKeyPress={(event) => {
+        if (event.nativeEvent.key === 'Escape') presentation?.onDismiss();
+      }}
       onSubmitEditing={onSubmit ? (passive ? undefined : () => onSubmit(value)) : undefined}
     />
   );
