@@ -13,6 +13,11 @@ export interface SelectOption<TValue extends string = string> {
 
 export interface SelectProps<TValue extends string = string> extends ZoraBaseProps {
   options: readonly SelectOption<TValue>[];
+  /**
+   * Shows a clear action inside the trigger while an option with a non-empty value is selected.
+   * Its space stays reserved, and it is hidden while disabled or read-only.
+   */
+  clearable?: boolean;
   /** Uses the compact control height for dense settings surfaces. */
   compact?: boolean;
   /** Initial query when the optional inline search control is uncontrolled. */
@@ -43,6 +48,8 @@ export interface SelectProps<TValue extends string = string> extends ZoraBasePro
   searchValue?: string;
   testID?: string;
   value?: TValue;
+  /** Proposes unsetting the selection. Controlled consumers unset `value`; no value is emitted. */
+  onClear?: () => void;
   /** Proposes an updated search query for local filtering or remote discovery. */
   onSearchChange?: (value: string) => void;
   onValueChange?: (value: TValue) => void;

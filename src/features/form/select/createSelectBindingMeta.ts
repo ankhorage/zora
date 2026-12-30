@@ -18,6 +18,11 @@ export function createSelectBindingMeta(input: SelectBindingMetaInput): SelectBi
   return {
     bindings: {
       events: {
+        clear: {
+          description: 'Runs when the selection is cleared.',
+          label: 'Clear',
+          payload: { eventType: 'select.clear', fields: [] },
+        },
         searchChange: {
           description: 'Runs when the searchable option query changes.',
           label: 'Search change',
@@ -76,6 +81,12 @@ export function createSelectBindingMeta(input: SelectBindingMetaInput): SelectBi
       },
     },
     events: {
+      clear: {
+        description: 'Emitted when the selection is cleared.',
+        eventType: 'select.clear',
+        label: 'Clear',
+        payloadFields: [],
+      },
       searchChange: {
         description: 'Emitted when the searchable option query changes.',
         eventType: 'select.searchChange',

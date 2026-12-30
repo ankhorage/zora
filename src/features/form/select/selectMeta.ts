@@ -63,6 +63,13 @@ export const selectMeta = {
       ]),
       authoring: { authority: 'instance' },
     },
+    clearable: {
+      type: 'boolean',
+      category: 'Behavior',
+      label: 'Clearable',
+      default: false,
+      authoring: { authority: 'instance' },
+    },
     searchable: {
       type: 'boolean',
       category: 'Behavior',

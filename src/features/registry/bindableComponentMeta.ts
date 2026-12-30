@@ -208,6 +208,11 @@ export const ZORA_BINDABLE_COMPONENT_META = {
         label: 'Options',
         type: 'array',
       },
+      clearable: {
+        category: 'Behavior',
+        label: 'Clearable',
+        type: 'boolean',
+      },
       searchable: {
         category: 'Behavior',
         label: 'Searchable',
