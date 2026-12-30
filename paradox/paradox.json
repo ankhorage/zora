@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.13.0",
+      "value": "v36.14.0",
       "color": "cb3837"
     },
     {
@@ -3729,6 +3729,21 @@
       ]
     },
     {
+      "path": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/public.ts",
+        "src/features/icon/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/features/typography/public.ts",
+        "src/types/select.ts"
+      ],
+      "exports": [
+        "SelectFieldTrigger"
+      ]
+    },
+    {
       "path": "src/features/form/select/composition/SelectOptionRow.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -3771,11 +3786,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/button/public.ts",
+        "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "src/features/icon/public.ts",
         "src/features/image/public.ts",
-        "src/features/layout/public.ts",
-        "src/features/theme/composition/useZoraTheme.ts",
-        "src/features/typography/public.ts",
         "src/types/select.ts"
       ],
       "exports": [
@@ -45969,6 +45982,13 @@
       "signatures": [],
       "members": [
         {
+          "name": "clearable",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "compact",
           "kind": "property",
           "type": "boolean | undefined",
@@ -46063,6 +46083,13 @@
           "name": "mode",
           "kind": "property",
           "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onClear",
+          "kind": "property",
+          "type": "(() => void) | undefined",
           "required": false,
           "description": null
         },
@@ -56808,7 +56835,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 454,
+        "line": 459,
         "column": 1
       },
       "exportPaths": [
@@ -80999,6 +81026,12 @@
       ],
       "props": [
         {
+          "name": "clearable",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "compact",
           "type": "boolean | undefined",
           "required": false,
@@ -81079,6 +81112,12 @@
         {
           "name": "mode",
           "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onClear",
+          "type": "(() => void) | undefined",
           "required": false,
           "description": null
         },
@@ -92305,7 +92344,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.native.tsx",
-        "line": 148,
+        "line": 149,
         "column": 1
       }
     },
@@ -92339,6 +92378,17 @@
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectField.tsx",
         "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "SelectFieldTrigger",
+      "description": "Renders the field-shaped Select trigger. A clearable Select always reserves the clear slot so\nselecting or clearing never changes the trigger geometry. The clear action is a sibling laid over\nthat slot, so pressing it cannot also open the options.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "line": 20,
         "column": 1
       }
     },
@@ -92382,7 +92432,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectTrigger.tsx",
-        "line": 14,
+        "line": 11,
         "column": 1
       }
     },
@@ -111774,6 +111824,36 @@
         "sourcePath": "src/features/form/select/composition/SelectField.tsx"
       },
       {
+        "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "toPath": "src/types/select.ts",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "toPath": "src/features/icon/public.ts",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
         "fromPath": "src/features/form/select/composition/SelectOptionRow.tsx",
         "toPath": "src/types/select.ts",
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
@@ -111850,17 +111930,7 @@
       },
       {
         "fromPath": "src/features/form/select/composition/SelectTrigger.tsx",
-        "toPath": "src/features/layout/public.ts",
-        "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
-      },
-      {
-        "fromPath": "src/features/form/select/composition/SelectTrigger.tsx",
-        "toPath": "src/features/theme/composition/useZoraTheme.ts",
-        "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
-      },
-      {
-        "fromPath": "src/features/form/select/composition/SelectTrigger.tsx",
-        "toPath": "src/features/typography/public.ts",
+        "toPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
       },
       {
@@ -123938,6 +124008,12 @@
         "sourcePath": "src/features/form/select/composition/getVisibleSelectOptions.ts"
       },
       {
+        "fromSymbol": "SelectFieldTrigger",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
         "fromSymbol": "SelectOptionRow",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
@@ -123956,12 +124032,6 @@
         "sourcePath": "src/features/form/select/composition/SelectOptionsList.tsx"
       },
       {
-        "fromSymbol": "SelectTrigger",
-        "toSymbol": "useZoraTheme",
-        "callExpression": "useZoraTheme",
-        "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
-      },
-      {
         "fromSymbol": "src/features/form/select/composition/useSelectController.ts",
         "toSymbol": "getVisibleSelectOptions",
         "callExpression": "getVisibleSelectOptions",
@@ -123977,6 +124047,12 @@
         "fromSymbol": "src/features/form/select/composition/useSelectController.ts",
         "toSymbol": "onValueChange",
         "callExpression": "onValueChange",
+        "sourcePath": "src/features/form/select/composition/useSelectController.ts"
+      },
+      {
+        "fromSymbol": "src/features/form/select/composition/useSelectController.ts",
+        "toSymbol": "onClear",
+        "callExpression": "onClear",
         "sourcePath": "src/features/form/select/composition/useSelectController.ts"
       },
       {

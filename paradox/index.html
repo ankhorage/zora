@@ -953,6 +953,11 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/form/select/composition/SelectFieldTrigger.tsx">
+      src/features/form/select/composition/SelectFieldTrigger.tsx
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/form/select/composition/SelectOptionRow.tsx">
       src/features/form/select/composition/SelectOptionRow.tsx
       <small>1 function</small>
@@ -2609,7 +2614,7 @@
       <div class="summary">
         <div><strong>757</strong><span class="muted">public exports</span></div>
         <div><strong>164</strong><span class="muted">components</span></div>
-        <div><strong>897</strong><span class="muted">modules</span></div>
+        <div><strong>898</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -4177,6 +4182,11 @@ platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/select.ts</code></p>
     <p><strong>Exports:</strong> <code>SelectField</code></p>
+  </article><article class="item" data-search="src/features/form/select/composition/SelectFieldTrigger.tsx src/features/button/public.ts src/features/icon/public.ts src/features/layout/public.ts src/features/theme/composition/useZoraTheme.ts src/features/typography/public.ts src/types/select.ts SelectFieldTrigger">
+    <h3>src/features/form/select/composition/SelectFieldTrigger.tsx</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/button/public.ts</code>, <code>src/features/icon/public.ts</code>, <code>src/features/layout/public.ts</code>, <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/features/typography/public.ts</code>, <code>src/types/select.ts</code></p>
+    <p><strong>Exports:</strong> <code>SelectFieldTrigger</code></p>
   </article><article class="item" data-search="src/features/form/select/composition/SelectOptionRow.tsx src/features/button/public.ts src/features/icon/public.ts src/features/image/public.ts src/features/layout/public.ts src/features/theme/composition/useZoraTheme.ts src/features/typography/public.ts src/types/select.ts SelectOptionRow">
     <h3>src/features/form/select/composition/SelectOptionRow.tsx</h3>
     <p class="muted">Referenced module</p>
@@ -4192,10 +4202,10 @@ platform adapters use Popover instead.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/form/search-input/public.ts</code>, <code>src/features/layout/public.ts</code>, <code>src/types/select.ts</code></p>
     <p><strong>Exports:</strong> <code>SelectSearchInput</code></p>
-  </article><article class="item" data-search="src/features/form/select/composition/SelectTrigger.tsx src/features/button/public.ts src/features/icon/public.ts src/features/image/public.ts src/features/layout/public.ts src/features/theme/composition/useZoraTheme.ts src/features/typography/public.ts src/types/select.ts SelectTrigger">
+  </article><article class="item" data-search="src/features/form/select/composition/SelectTrigger.tsx src/features/button/public.ts src/features/form/select/composition/SelectFieldTrigger.tsx src/features/icon/public.ts src/features/image/public.ts src/types/select.ts SelectTrigger">
     <h3>src/features/form/select/composition/SelectTrigger.tsx</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/button/public.ts</code>, <code>src/features/icon/public.ts</code>, <code>src/features/image/public.ts</code>, <code>src/features/layout/public.ts</code>, <code>src/features/theme/composition/useZoraTheme.ts</code>, <code>src/features/typography/public.ts</code>, <code>src/types/select.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/button/public.ts</code>, <code>src/features/form/select/composition/SelectFieldTrigger.tsx</code>, <code>src/features/icon/public.ts</code>, <code>src/features/image/public.ts</code>, <code>src/types/select.ts</code></p>
     <p><strong>Exports:</strong> <code>SelectTrigger</code></p>
   </article><article class="item" data-search="src/features/form/select/composition/useSelectController.ts src/features/form/select/composition/getVisibleSelectOptions.ts src/types/select.ts useSelectController">
     <h3>src/features/form/select/composition/useSelectController.ts</h3>
@@ -10801,7 +10811,7 @@ Rendering, pagination and navigation remain owned by @ankhorage/reader.</p>
   </article><article class="item" id="symbol-zorabindablecomponenttype" data-search="ZoraBindableComponentType  unknown src/features/registry/bindableComponentMeta.ts ">
     <h4>ZoraBindableComponentType</h4>
     
-    <p class="muted">unknown • <code>src/features/registry/bindableComponentMeta.ts:454:1</code></p>
+    <p class="muted">unknown • <code>src/features/registry/bindableComponentMeta.ts:459:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -35339,6 +35349,12 @@ Requires React 19.3 or newer on web.</p>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
     <tbody>
       <tr>
+            <td><code>clearable</code></td>
+            <td>property</td>
+            <td><code>boolean | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
             <td><code>compact</code></td>
             <td>property</td>
             <td><code>boolean | undefined</code></td>
@@ -35420,6 +35436,12 @@ Requires React 19.3 or newer on web.</p>
             <td><code>mode</code></td>
             <td>property</td>
             <td><code>ZoraThemeMode | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>onClear</code></td>
+            <td>property</td>
+            <td><code>(() =&gt; void) | undefined</code></td>
             <td>no</td>
             <td></td>
           </tr><tr>
@@ -61119,7 +61141,7 @@ to `text` for every option, so the group never mixes presentations or default ic
             </tr>
       </tbody>
     </table>
-  </article><article class="item" id="component-select" data-search="Select src/features/form/select/adapters/inbound/Select.web.tsx Renders Select with anchored Popover presentation on web. compact boolean | undefined defaultSearchValue string | undefined defaultValue TValue | undefined disabled boolean | undefined errorText string | undefined helperText string | undefined interactionPolicy InteractionPolicy | undefined invalid boolean | undefined inverted boolean | undefined label string | undefined labelWeight ButtonLabelWeight | undefined leadingIcon import(&quot;@ankhorage/surface&quot;).IconSource | undefined leadingMedia import(&quot;@ankhorage/surface&quot;).SurfaceImageSource | import(&quot;./upload&quot;).UploadAsset | null | undefined mode ZoraThemeMode | undefined onSearchChange ((value: string) =&gt; void) | undefined onValueChange ((value: TValue) =&gt; void) | undefined options readonly SelectOption&lt;TValue&gt;[] placeholder string | undefined readOnly boolean | undefined required boolean | undefined searchable boolean | undefined searchPlaceholder string | undefined searchValue string | undefined testID string | undefined themeId string | undefined value TValue | undefined">
+  </article><article class="item" id="component-select" data-search="Select src/features/form/select/adapters/inbound/Select.web.tsx Renders Select with anchored Popover presentation on web. clearable boolean | undefined compact boolean | undefined defaultSearchValue string | undefined defaultValue TValue | undefined disabled boolean | undefined errorText string | undefined helperText string | undefined interactionPolicy InteractionPolicy | undefined invalid boolean | undefined inverted boolean | undefined label string | undefined labelWeight ButtonLabelWeight | undefined leadingIcon import(&quot;@ankhorage/surface&quot;).IconSource | undefined leadingMedia import(&quot;@ankhorage/surface&quot;).SurfaceImageSource | import(&quot;./upload&quot;).UploadAsset | null | undefined mode ZoraThemeMode | undefined onClear (() =&gt; void) | undefined onSearchChange ((value: string) =&gt; void) | undefined onValueChange ((value: TValue) =&gt; void) | undefined options readonly SelectOption&lt;TValue&gt;[] placeholder string | undefined readOnly boolean | undefined required boolean | undefined searchable boolean | undefined searchPlaceholder string | undefined searchValue string | undefined testID string | undefined themeId string | undefined value TValue | undefined">
     <h3>Select</h3>
     <p class="muted"><code>src/features/form/select/adapters/inbound/Select.web.tsx:17:14</code></p>
     <p>Renders Select with anchored Popover presentation on web.</p>
@@ -61129,6 +61151,11 @@ to `text` for every option, so the group never mixes presentations or default ic
       <thead><tr><th>Prop</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
       <tbody>
         <tr>
+              <td><code>clearable</code></td>
+              <td><code>boolean | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
               <td><code>compact</code></td>
               <td><code>boolean | undefined</code></td>
               <td>no</td>
@@ -61196,6 +61223,11 @@ to `text` for every option, so the group never mixes presentations or default ic
             </tr><tr>
               <td><code>mode</code></td>
               <td><code>ZoraThemeMode | undefined</code></td>
+              <td>no</td>
+              <td></td>
+            </tr><tr>
+              <td><code>onClear</code></td>
+              <td><code>(() =&gt; void) | undefined</code></td>
               <td>no</td>
               <td></td>
             </tr><tr>
@@ -67495,6 +67527,14 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_composition_SelectField_tsx[&quot;src/features/form/select/composition/SelectField.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_SelectField_tsx
   module_src_features_form_select_composition_SelectField_tsx --&gt; module_src_types_select_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx[&quot;src/features/form/select/composition/SelectFieldTrigger.tsx&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_SelectFieldTrigger_tsx
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_button_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_icon_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_layout_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_typography_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_SelectOptionRow_tsx[&quot;src/features/form/select/composition/SelectOptionRow.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_SelectOptionRow_tsx
   module_src_features_form_select_composition_SelectOptionRow_tsx --&gt; module_src_features_button_public_ts
@@ -67515,11 +67555,9 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_composition_SelectTrigger_tsx[&quot;src/features/form/select/composition/SelectTrigger.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_SelectTrigger_tsx
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_button_public_ts
+  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_form_select_composition_SelectFieldTrigger_tsx
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_icon_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_image_public_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_layout_public_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_useSelectController_ts[&quot;src/features/form/select/composition/useSelectController.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_useSelectController_ts
@@ -71603,6 +71641,14 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_composition_SelectField_tsx[&quot;src/features/form/select/composition/SelectField.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_SelectField_tsx
   module_src_features_form_select_composition_SelectField_tsx --&gt; module_src_types_select_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx[&quot;src/features/form/select/composition/SelectFieldTrigger.tsx&quot;]
+  package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_SelectFieldTrigger_tsx
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_button_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_icon_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_layout_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_typography_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_SelectOptionRow_tsx[&quot;src/features/form/select/composition/SelectOptionRow.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_SelectOptionRow_tsx
   module_src_features_form_select_composition_SelectOptionRow_tsx --&gt; module_src_features_button_public_ts
@@ -71623,11 +71669,9 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_composition_SelectTrigger_tsx[&quot;src/features/form/select/composition/SelectTrigger.tsx&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_SelectTrigger_tsx
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_button_public_ts
+  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_form_select_composition_SelectFieldTrigger_tsx
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_icon_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_image_public_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_layout_public_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_useSelectController_ts[&quot;src/features/form/select/composition/useSelectController.ts&quot;]
   package__ankhorage_zora -.-&gt; module_src_features_form_select_composition_useSelectController_ts
@@ -74721,6 +74765,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_adapters_inbound_Select_web_tsx[&quot;src/features/form/select/adapters/inbound/Select.web.tsx&quot;]
   module_src_features_form_select_composition_getVisibleSelectOptions_ts[&quot;src/features/form/select/composition/getVisibleSelectOptions.ts&quot;]
   module_src_features_form_select_composition_SelectField_tsx[&quot;src/features/form/select/composition/SelectField.tsx&quot;]
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx[&quot;src/features/form/select/composition/SelectFieldTrigger.tsx&quot;]
   module_src_features_form_select_composition_SelectOptionRow_tsx[&quot;src/features/form/select/composition/SelectOptionRow.tsx&quot;]
   module_src_features_form_select_composition_SelectOptionsList_tsx[&quot;src/features/form/select/composition/SelectOptionsList.tsx&quot;]
   module_src_features_form_select_composition_SelectSearchInput_tsx[&quot;src/features/form/select/composition/SelectSearchInput.tsx&quot;]
@@ -76051,6 +76096,12 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_adapters_inbound_Select_web_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_getVisibleSelectOptions_ts --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_SelectField_tsx --&gt; module_src_types_select_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_button_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_icon_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_layout_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_typography_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_SelectOptionRow_tsx --&gt; module_src_features_button_public_ts
   module_src_features_form_select_composition_SelectOptionRow_tsx --&gt; module_src_features_icon_public_ts
   module_src_features_form_select_composition_SelectOptionRow_tsx --&gt; module_src_features_image_public_ts
@@ -76063,11 +76114,9 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_composition_SelectSearchInput_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_form_select_composition_SelectSearchInput_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_button_public_ts
+  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_form_select_composition_SelectFieldTrigger_tsx
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_icon_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_image_public_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_layout_public_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_useSelectController_ts --&gt; module_src_features_form_select_composition_getVisibleSelectOptions_ts
   module_src_features_form_select_composition_useSelectController_ts --&gt; module_src_types_select_ts
@@ -77930,6 +77979,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_adapters_inbound_Select_web_tsx[&quot;src/features/form/select/adapters/inbound/Select.web.tsx&quot;]
   module_src_features_form_select_composition_getVisibleSelectOptions_ts[&quot;src/features/form/select/composition/getVisibleSelectOptions.ts&quot;]
   module_src_features_form_select_composition_SelectField_tsx[&quot;src/features/form/select/composition/SelectField.tsx&quot;]
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx[&quot;src/features/form/select/composition/SelectFieldTrigger.tsx&quot;]
   module_src_features_form_select_composition_SelectOptionRow_tsx[&quot;src/features/form/select/composition/SelectOptionRow.tsx&quot;]
   module_src_features_form_select_composition_SelectOptionsList_tsx[&quot;src/features/form/select/composition/SelectOptionsList.tsx&quot;]
   module_src_features_form_select_composition_SelectSearchInput_tsx[&quot;src/features/form/select/composition/SelectSearchInput.tsx&quot;]
@@ -79260,6 +79310,12 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_adapters_inbound_Select_web_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_getVisibleSelectOptions_ts --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_SelectField_tsx --&gt; module_src_types_select_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_button_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_icon_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_layout_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_features_typography_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_SelectOptionRow_tsx --&gt; module_src_features_button_public_ts
   module_src_features_form_select_composition_SelectOptionRow_tsx --&gt; module_src_features_icon_public_ts
   module_src_features_form_select_composition_SelectOptionRow_tsx --&gt; module_src_features_image_public_ts
@@ -79272,11 +79328,9 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_composition_SelectSearchInput_tsx --&gt; module_src_features_layout_public_ts
   module_src_features_form_select_composition_SelectSearchInput_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_button_public_ts
+  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_form_select_composition_SelectFieldTrigger_tsx
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_icon_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_image_public_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_layout_public_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_features_typography_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --&gt; module_src_types_select_ts
   module_src_features_form_select_composition_useSelectController_ts --&gt; module_src_features_form_select_composition_getVisibleSelectOptions_ts
   module_src_features_form_select_composition_useSelectController_ts --&gt; module_src_types_select_ts
@@ -81141,6 +81195,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_adapters_inbound_Select_web_tsx[&quot;src/features/form/select/adapters/inbound/Select.web.tsx&quot;]
   module_src_features_form_select_composition_getVisibleSelectOptions_ts[&quot;src/features/form/select/composition/getVisibleSelectOptions.ts&quot;]
   module_src_features_form_select_composition_SelectField_tsx[&quot;src/features/form/select/composition/SelectField.tsx&quot;]
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx[&quot;src/features/form/select/composition/SelectFieldTrigger.tsx&quot;]
   module_src_features_form_select_composition_SelectOptionRow_tsx[&quot;src/features/form/select/composition/SelectOptionRow.tsx&quot;]
   module_src_features_form_select_composition_SelectOptionsList_tsx[&quot;src/features/form/select/composition/SelectOptionsList.tsx&quot;]
   module_src_features_form_select_composition_SelectSearchInput_tsx[&quot;src/features/form/select/composition/SelectSearchInput.tsx&quot;]
@@ -84179,6 +84234,7 @@ Requires React 19.3 or newer on web.</p>
   module_src_features_form_select_adapters_inbound_Select_web_tsx[&quot;src/features/form/select/adapters/inbound/Select.web.tsx&quot;]
   module_src_features_form_select_composition_getVisibleSelectOptions_ts[&quot;src/features/form/select/composition/getVisibleSelectOptions.ts&quot;]
   module_src_features_form_select_composition_SelectField_tsx[&quot;src/features/form/select/composition/SelectField.tsx&quot;]
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx[&quot;src/features/form/select/composition/SelectFieldTrigger.tsx&quot;]
   module_src_features_form_select_composition_SelectOptionRow_tsx[&quot;src/features/form/select/composition/SelectOptionRow.tsx&quot;]
   module_src_features_form_select_composition_SelectOptionsList_tsx[&quot;src/features/form/select/composition/SelectOptionsList.tsx&quot;]
   module_src_features_form_select_composition_SelectSearchInput_tsx[&quot;src/features/form/select/composition/SelectSearchInput.tsx&quot;]
@@ -90380,7 +90436,7 @@ Range may replace or extend a multi-selection, but never affects the underlying 
     <p>Connects shared Select state and controls to the native BottomSheet host.</p>
 </article><article class="item" data-search="SelectSheetContent src/features/form/select/adapters/inbound/Select.native.tsx Renders and releases the Select-owned sheet content when another request replaces it.">
     <h3>SelectSheetContent</h3>
-    <p class="muted"><code>src/features/form/select/adapters/inbound/Select.native.tsx:148:1</code></p>
+    <p class="muted"><code>src/features/form/select/adapters/inbound/Select.native.tsx:149:1</code></p>
     <p>Renders and releases the Select-owned sheet content when another request replaces it.</p>
 </article>
     </section>
@@ -90409,6 +90465,17 @@ Range may replace or extend a multi-selection, but never affects the underlying 
     <h3>SelectField</h3>
     <p class="muted"><code>src/features/form/select/composition/SelectField.tsx:8:1</code></p>
     <p>Wraps Select presentation in the canonical Surface form-field semantics.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-form-select-composition-selectfieldtrigger-tsx" class="view" data-view="src/features/form/select/composition/SelectFieldTrigger.tsx" hidden>
+    <section class="panel">
+      <h2>src/features/form/select/composition/SelectFieldTrigger.tsx</h2>
+      <article class="item" data-search="SelectFieldTrigger src/features/form/select/composition/SelectFieldTrigger.tsx Renders the field-shaped Select trigger. A clearable Select always reserves the clear slot so&#10;selecting or clearing never changes the trigger geometry. The clear action is a sibling laid over&#10;that slot, so pressing it cannot also open the options.">
+    <h3>SelectFieldTrigger</h3>
+    <p class="muted"><code>src/features/form/select/composition/SelectFieldTrigger.tsx:20:1</code></p>
+    <p>Renders the field-shaped Select trigger. A clearable Select always reserves the clear slot so
+selecting or clearing never changes the trigger geometry. The clear action is a sibling laid over
+that slot, so pressing it cannot also open the options.</p>
 </article>
     </section>
   </section><section id="view-src-features-form-select-composition-selectoptionrow-tsx" class="view" data-view="src/features/form/select/composition/SelectOptionRow.tsx" hidden>
@@ -90443,7 +90510,7 @@ Range may replace or extend a multi-selection, but never affects the underlying 
       <h2>src/features/form/select/composition/SelectTrigger.tsx</h2>
       <article class="item" data-search="SelectTrigger src/features/form/select/composition/SelectTrigger.tsx Renders the shared Select trigger with the resolved option label or placeholder.">
     <h3>SelectTrigger</h3>
-    <p class="muted"><code>src/features/form/select/composition/SelectTrigger.tsx:14:1</code></p>
+    <p class="muted"><code>src/features/form/select/composition/SelectTrigger.tsx:11:1</code></p>
     <p>Renders the shared Select trigger with the resolved option label or placeholder.</p>
 </article>
     </section>

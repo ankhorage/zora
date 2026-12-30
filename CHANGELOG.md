@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.14.0
+
+### Minor Changes
+
+- 8671654: Add `clearable` and `onClear` to Select, with a `select.clear` event, so a selection can be unset from inside the trigger without changing its size.
+
 ## 36.13.0
 
 ### Minor Changes

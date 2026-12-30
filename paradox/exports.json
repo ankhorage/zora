@@ -33424,6 +33424,13 @@
     "signatures": [],
     "members": [
       {
+        "name": "clearable",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "compact",
         "kind": "property",
         "type": "boolean | undefined",
@@ -33518,6 +33525,13 @@
         "name": "mode",
         "kind": "property",
         "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onClear",
+        "kind": "property",
+        "type": "(() => void) | undefined",
         "required": false,
         "description": null
       },
@@ -44263,7 +44277,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 454,
+      "line": 459,
       "column": 1
     },
     "exportPaths": [

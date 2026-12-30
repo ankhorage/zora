@@ -4750,6 +4750,7 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| clearable | `boolean \| undefined` | no | — |  |
 | compact | `boolean \| undefined` | no | — |  |
 | defaultSearchValue | `string \| undefined` | no | — |  |
 | defaultValue | `TValue \| undefined` | no | — |  |
@@ -4764,6 +4765,7 @@ Export paths: `src/index.ts`
 | leadingIcon | `import("@ankhorage/surface").IconSource \| undefined` | no | — |  |
 | leadingMedia | `import("@ankhorage/surface").SurfaceImageSource \| import("./upload").UploadAsset \| null \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onClear | `(() => void) \| undefined` | no | — |  |
 | onSearchChange | `((value: string) => void) \| undefined` | no | — |  |
 | onValueChange | `((value: TValue) => void) \| undefined` | no | — |  |
 | options | `readonly SelectOption<TValue>[]` | yes | — |  |

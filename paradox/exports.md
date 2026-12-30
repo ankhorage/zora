@@ -8258,6 +8258,7 @@ Source: `src/types/select.ts:14:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| clearable | property | `boolean \| undefined` | no |  |
 | compact | property | `boolean \| undefined` | no |  |
 | defaultSearchValue | property | `string \| undefined` | no |  |
 | defaultValue | property | `TValue \| undefined` | no |  |
@@ -8272,6 +8273,7 @@ Source: `src/types/select.ts:14:1`
 | leadingIcon | property | `import("@ankhorage/surface").IconSource \| undefined` | no |  |
 | leadingMedia | property | `import("@ankhorage/surface").SurfaceImageSource \| import("./upload").UploadAsset \| null \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onClear | property | `(() => void) \| undefined` | no |  |
 | onSearchChange | property | `((value: string) => void) \| undefined` | no |  |
 | onValueChange | property | `((value: TValue) => void) \| undefined` | no |  |
 | options | property | `readonly SelectOption<TValue>[]` | yes |  |
@@ -10997,7 +10999,7 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:454:1`
+Source: `src/features/registry/bindableComponentMeta.ts:459:1`
 
 ## ZoraColor
 
