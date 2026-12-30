@@ -12,3 +12,8 @@ export interface SearchInputProps extends ZoraBaseProps {
   onSubmit?: (value: string) => void;
   onValueChange?: (value: string) => void;
 }
+
+export interface SearchPresentation {
+  autoFocus: boolean;
+  onDismiss: () => void;
+}

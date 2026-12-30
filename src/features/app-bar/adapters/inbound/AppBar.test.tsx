@@ -21,7 +21,25 @@ await mock.module('@ankhorage/surface/app-bar', () => ({
   ),
 }));
 
-await mock.module('../../../button/public', () => ({ IconButton: () => <button /> }));
+const presses = new Map<string, (() => void) | undefined>();
+const environment = { breakpoint: 'lg' };
+
+await mock.module('react-native', () => ({
+  BackHandler: { addEventListener: () => ({ remove: () => undefined }) },
+  Platform: { OS: 'web' },
+}));
+await mock.module('@ankhorage/surface/use-breakpoint', () => ({
+  useBreakpoint: () => environment.breakpoint,
+}));
+await mock.module('./AppBarSearchReveal', () => ({
+  AppBarSearchReveal: ({ children }: React.PropsWithChildren) => <>{children}</>,
+}));
+await mock.module('../../../button/public', () => ({
+  IconButton: ({ label, onPress }: { label: string; onPress?: () => void }) => {
+    presses.set(label, onPress);
+    return <button aria-label={label} />;
+  },
+}));
 await mock.module('../../../layout/public', () => ({
   View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
 }));
@@ -40,6 +58,7 @@ await mock.module('../../../typography/public', () => ({
 const { AppBar } = await import('./AppBar');
 
 test('composes declarative branding, workspace, search, and action regions', () => {
+  environment.breakpoint = 'lg';
   const markup = renderToStaticMarkup(
     <AppBar
       actions={<button>New company</button>}
@@ -61,4 +80,64 @@ test('renders the leading action when branding is absent', () => {
   const markup = renderToStaticMarkup(<AppBar leading={<button>Back</button>} />);
 
   expect(markup).toContain('<div data-region="leading"><button>Back</button></div>');
+});
+
+test('keeps the back action before the branding', () => {
+  environment.breakpoint = 'lg';
+  const onBack = mock(() => undefined);
+  const markup = renderToStaticMarkup(
+    <AppBar showBack branding={<span>Acme</span>} onBack={onBack} />,
+  );
+
+  expect(markup).toContain(
+    '<div data-region="leading"><div><button aria-label="Back"></button><span>Acme</span></div></div>',
+  );
+  presses.get('Back')?.();
+  expect(onBack).toHaveBeenCalledTimes(1);
+});
+
+test('collapses compact search to a trailing button beside the separate actions', () => {
+  environment.breakpoint = 'base';
+  const onSearchExpandedChange = mock((_expanded: boolean) => undefined);
+  const markup = renderToStaticMarkup(
+    <AppBar
+      actions={<button>Filter</button>}
+      search={<input aria-label="Query" />}
+      title="Companies"
+      onSearchExpandedChange={onSearchExpandedChange}
+    />,
+  );
+
+  expect(markup).not.toContain('aria-label="Query"');
+  expect(markup).toContain('<h1>Companies</h1>');
+  expect(markup).toContain('<button aria-label="Search"></button><button>Filter</button>');
+  presses.get('Search')?.();
+  expect(onSearchExpandedChange).toHaveBeenCalledWith(true);
+});
+
+test('shows only the search dismiss action while compact search is expanded', () => {
+  environment.breakpoint = 'base';
+  const onSearchExpandedChange = mock((_expanded: boolean) => undefined);
+  const markup = renderToStaticMarkup(
+    <AppBar
+      searchExpanded
+      showBack
+      actions={<button>Filter</button>}
+      branding={<span>Acme</span>}
+      search={<input aria-label="Query" />}
+      title="Companies"
+      onSearchExpandedChange={onSearchExpandedChange}
+    />,
+  );
+
+  expect(markup).toContain(
+    '<div data-region="leading"><button aria-label="Close search"></button></div>',
+  );
+  expect(markup).toContain('aria-label="Query"');
+  expect(markup).toContain('<button>Filter</button>');
+  expect(markup).not.toContain('Companies');
+  expect(markup).not.toContain('aria-label="Back"');
+  expect(markup).not.toContain('aria-label="Search"');
+  presses.get('Close search')?.();
+  expect(onSearchExpandedChange).toHaveBeenCalledWith(false);
 });

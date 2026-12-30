@@ -30,6 +30,8 @@ export interface AppBarOverflowMenu {
 export interface AppBarProps extends ZoraBaseProps {
   actions?: React.ReactNode;
   appMode?: AppBarMode;
+  /** Accessible label of the back action. */
+  backLabel?: string;
   branding?: React.ReactNode;
   children?: React.ReactNode;
   divider?: boolean;
@@ -37,7 +39,17 @@ export interface AppBarProps extends ZoraBaseProps {
   overflow?: AppBarOverflowMenu;
   safeAreaTop?: boolean;
   search?: React.ReactNode;
+  /** Accessible label of the action that leaves the expanded compact search. */
+  searchDismissLabel?: string;
+  /** Controls the compact search expansion. Omit to let the AppBar own it. */
+  searchExpanded?: boolean;
+  /** Accessible label of the compact search trigger. */
+  searchLabel?: string;
+  /** Shows a back action when the host navigation can go back. */
+  showBack?: boolean;
   subtitle?: React.ReactNode;
   title?: React.ReactNode;
   workspace?: React.ReactNode;
+  onBack?: () => void;
+  onSearchExpandedChange?: (expanded: boolean) => void;
 }
