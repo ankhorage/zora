@@ -37,8 +37,18 @@ await mock.module('../../../../button/public', () => ({
 await mock.module('../../../../icon/public', () => ({ Icon: () => null }));
 await mock.module('../../../../image/public', () => ({ Image: () => null }));
 await mock.module('../../../../layout/public', () => ({
-  View: ({ children, style }: { children?: React.ReactNode; style?: { width?: number } }) => (
-    <div data-width={style?.width}>{children}</div>
+  View: ({
+    children,
+    minHeight,
+    style,
+  }: {
+    children?: React.ReactNode;
+    minHeight?: number;
+    style?: { width?: number };
+  }) => (
+    <div data-min-height={minHeight} data-width={style?.width}>
+      {children}
+    </div>
   ),
 }));
 await mock.module('../../../../typography/public', () => ({
@@ -87,6 +97,7 @@ function mount() {
   return {
     clear: () => host.querySelector<HTMLButtonElement>('[aria-label="Clear selection"]'),
     slot: () => host.querySelector('[data-width="40"]'),
+    minHeight: () => host.querySelector('[data-min-height]')?.getAttribute('data-min-height'),
     text: () => host.textContent,
     render: (element: React.ReactNode) =>
       act(() => Promise.resolve().then(() => root.render(element))),
@@ -173,5 +184,28 @@ test('ignores the clear action while passive', async () => {
 
   expect(cleared).toHaveLength(0);
   expect(mounted.text()).toBe('Alpha');
+  await mounted.unmount();
+});
+
+test('keeps the field height when clearing or selecting an option with its own media', async () => {
+  const mounted = mount();
+  const mediaOptions = [
+    { label: 'Alpha', value: 'alpha', leadingMedia: { uri: 'alpha.png' } },
+    { label: 'Beta', value: 'beta' },
+  ];
+
+  for (const [compact, height] of [
+    [false, '44'],
+    [true, '36'],
+  ] as const) {
+    const element = (value: string | undefined) => (
+      <Harness clearable compact={compact} options={mediaOptions} value={value} />
+    );
+
+    for (const value of ['alpha', undefined, 'beta']) {
+      await mounted.render(element(value));
+      expect(mounted.minHeight()).toBe(height);
+    }
+  }
   await mounted.unmount();
 });

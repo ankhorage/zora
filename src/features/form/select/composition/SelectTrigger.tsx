@@ -18,8 +18,12 @@ export function SelectTrigger<TValue extends string>({
   const media = leadingMedia ?? props.leadingMedia;
 
   if (media || props.clearable) {
-    const compactHeight = media ? 36 : 32;
-    const regularHeight = media ? 44 : 40;
+    // A clearable Select keeps the media height whenever an option can bring its own media, so
+    // selecting or clearing never changes it.
+    const reservesMediaHeight =
+      Boolean(media) || props.options.some((option) => Boolean(option.leadingMedia));
+    const compactHeight = reservesMediaHeight ? 36 : 32;
+    const regularHeight = reservesMediaHeight ? 44 : 40;
 
     return (
       <SelectFieldTrigger
