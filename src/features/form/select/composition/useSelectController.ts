@@ -8,10 +8,15 @@ import { getVisibleSelectOptions } from './getVisibleSelectOptions';
 export function useSelectController<TValue extends string>(props: SelectProps<TValue>) {
   const {
     defaultSearchValue,
+    clearable,
     defaultValue,
+    disabled,
+    interactionPolicy,
+    onClear,
     onSearchChange,
     onValueChange,
     options,
+    readOnly,
     searchValue: controlledSearchValue,
     value: controlledValue,
   } = props;
@@ -33,6 +38,17 @@ export function useSelectController<TValue extends string>(props: SelectProps<TV
     [controlledValue, onValueChange],
   );
 
+  // The local value is dropped even while controlled, so a parent that unsets `value` in response
+  // does not fall back to a stale uncontrolled selection.
+  const clear = React.useCallback(() => {
+    if (interactionPolicy === 'passive') return;
+    setLocalValue(undefined);
+    onClear?.();
+  }, [interactionPolicy, onClear]);
+
+  const hasSelection = selectedOption !== undefined && selectedOption.value !== '';
+  const clearAction = clearable && hasSelection && !disabled && !readOnly ? clear : undefined;
+
   const search = React.useCallback(
     (nextValue: string) => {
       if (controlledSearchValue === undefined) setLocalSearchValue(nextValue);
@@ -41,5 +57,13 @@ export function useSelectController<TValue extends string>(props: SelectProps<TV
     [controlledSearchValue, onSearchChange],
   );
 
-  return { search, searchValue, select, selectedOption, value, visibleOptions } as const;
+  return {
+    clearAction,
+    search,
+    searchValue,
+    select,
+    selectedOption,
+    value,
+    visibleOptions,
+  } as const;
 }

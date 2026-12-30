@@ -26,7 +26,7 @@ function SelectInner<TValue extends string = string>({
   const ownsSheet = React.useRef(false);
   const sheetRequestId = React.useRef(0);
   const sheetId = React.useId();
-  const { search, searchValue, select, selectedOption, value, visibleOptions } =
+  const { clearAction, search, searchValue, select, selectedOption, value, visibleOptions } =
     useSelectController(props);
   const passive = props.interactionPolicy === 'passive';
   const { disabled, interactionPolicy, readOnly, testID } = props;
@@ -138,6 +138,7 @@ function SelectInner<TValue extends string = string>({
         displayLabel={selectedOption?.label}
         leadingMedia={selectedOption?.leadingMedia}
         props={props}
+        onClear={clearAction}
         onPress={openSelect}
       />
     </SelectField>

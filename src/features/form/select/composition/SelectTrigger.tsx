@@ -1,12 +1,9 @@
-import { Pressable } from '@ankhorage/surface/pressable';
-
 import type { SelectProps } from '../../../../types/select';
 import { Button } from '../../../button/public';
 import { Icon } from '../../../icon/public';
 import { Image } from '../../../image/public';
-import { View } from '../../../layout/public';
-import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
-import { Text } from '../../../typography/public';
+
+import { SelectFieldTrigger } from './SelectFieldTrigger';
 
 const SELECT_CHEVRON_ICON = { name: 'chevron-down' } as const;
 
@@ -14,47 +11,35 @@ const SELECT_CHEVRON_ICON = { name: 'chevron-down' } as const;
 export function SelectTrigger<TValue extends string>({
   displayLabel,
   leadingMedia,
+  onClear,
   onPress,
   props,
 }: SelectTriggerProps<TValue>) {
-  const { theme } = useZoraTheme();
   const media = leadingMedia ?? props.leadingMedia;
 
-  if (media) {
+  if (media || props.clearable) {
+    // A clearable Select keeps the media height whenever an option can bring its own media, so
+    // selecting or clearing never changes it.
+    const reservesMediaHeight =
+      Boolean(media) || props.options.some((option) => Boolean(option.leadingMedia));
+    const compactHeight = reservesMediaHeight ? 36 : 32;
+    const regularHeight = reservesMediaHeight ? 44 : 40;
+
     return (
-      <Pressable
-        accessibilityLabel={displayLabel ?? props.placeholder ?? 'Select'}
-        disabled={props.disabled}
-        interactionPolicy={props.interactionPolicy}
-        style={{ alignSelf: 'stretch' }}
-        testID={props.testID ? `${props.testID}-trigger` : undefined}
-        onPress={props.readOnly ? undefined : onPress}
-      >
-        <View
-          align="center"
-          bg={props.invalid ? theme.semantics.error.softBg : theme.semantics.neutral.surface}
-          borderColor={props.invalid ? theme.semantics.error.base : theme.semantics.neutral.divider}
-          borderWidth={1}
-          direction="row"
-          gap="s"
-          minHeight={props.compact ? 36 : 44}
-          px="m"
-          radius="m"
-        >
-          <Image alt="" height={28} radius="s" source={media} width={28} />
-          <View flex={1}>
-            <Text
-              emphasis={displayLabel ? 'default' : 'muted'}
-              numberOfLines={1}
-              variant="label"
-              weight={props.labelWeight ?? 'semiBold'}
-            >
-              {displayLabel ?? props.placeholder ?? 'Select'}
-            </Text>
-          </View>
-          <Icon name="chevron-down" size={18} />
-        </View>
-      </Pressable>
+      <SelectFieldTrigger
+        displayLabel={displayLabel}
+        leading={
+          media ? (
+            <Image alt="" height={28} radius="s" source={media} width={28} />
+          ) : props.leadingIcon ? (
+            <Icon {...props.leadingIcon} size={18} />
+          ) : null
+        }
+        minHeight={props.compact ? compactHeight : regularHeight}
+        props={props}
+        onClear={onClear}
+        onPress={onPress}
+      />
     );
   }
 
@@ -81,5 +66,6 @@ interface SelectTriggerProps<TValue extends string> {
   displayLabel: string | undefined;
   leadingMedia: SelectProps<TValue>['leadingMedia'];
   props: SelectProps<TValue>;
+  onClear?: (() => void) | undefined;
   onPress: () => void;
 }

@@ -23,7 +23,7 @@ function SelectInner<TValue extends string = string>({
   ...props
 }: SelectProps<TValue>) {
   const [open, setOpen] = React.useState(false);
-  const { search, searchValue, select, selectedOption, value, visibleOptions } =
+  const { clearAction, search, searchValue, select, selectedOption, value, visibleOptions } =
     useSelectController(props);
   const { interactionPolicy, testID } = props;
 
@@ -43,6 +43,7 @@ function SelectInner<TValue extends string = string>({
             displayLabel={selectedOption?.label}
             leadingMedia={selectedOption?.leadingMedia}
             props={props}
+            onClear={clearAction}
             onPress={toggle}
           />
         )}
