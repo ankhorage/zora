@@ -6,6 +6,7 @@ import { BottomSheetFlatList, useBottomSheet } from '../../../../bottom-sheet/pu
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
 import { SelectField } from '../../composition/SelectField';
 import { SelectOptionRow } from '../../composition/SelectOptionRow';
+import { SelectPresentation } from '../../composition/SelectPresentation';
 import { SelectSearchInput } from '../../composition/SelectSearchInput';
 import { SelectTrigger } from '../../composition/SelectTrigger';
 import { useSelectController } from '../../composition/useSelectController';
@@ -15,12 +16,21 @@ const SELECT_SHEET_MAX_HEIGHT = 480;
 /*** Renders Select with BottomSheetFlatList presentation on native platforms. */
 export const Select = withZoraThemeScope(SelectInner);
 
-/*** Connects shared Select state and controls to the native BottomSheet host. */
+/*** Drops the applied theme scope and hands the remaining props to the presentation. */
 function SelectInner<TValue extends string = string>({
   themeId: _themeId,
   mode: _mode,
   ...props
 }: SelectProps<TValue>) {
+  return <SelectPresentation<TValue> Host={SelectSheet} props={props} />;
+}
+
+/*** Connects shared Select state and controls to the native BottomSheet host. */
+function SelectSheet<TValue extends string = string>({
+  props,
+}: {
+  readonly props: SelectProps<TValue>;
+}) {
   const { dismiss, present } = useBottomSheet();
   const [open, setOpen] = React.useState(false);
   const ownsSheet = React.useRef(false);

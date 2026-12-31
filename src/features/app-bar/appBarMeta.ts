@@ -65,7 +65,7 @@ export const appBarMeta = {
     search: { label: 'Search', allowedChildren: ['SearchInput'] },
     actions: {
       label: 'Actions',
-      allowedChildren: APP_BAR_ACTIONABLE_CHILDREN,
+      allowedChildren: [...APP_BAR_ACTIONABLE_CHILDREN, 'Popover'],
     },
   },
   props: {

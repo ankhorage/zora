@@ -74,8 +74,33 @@ await mock.module('@ankhorage/surface/popover', () => ({
   },
 }));
 
+interface CapturedIconButtonProps {
+  readonly accessibilityLabel: string;
+  readonly onPress: () => void;
+}
+
+let capturedIconButtonProps: CapturedIconButtonProps | undefined;
+
+await mock.module('@ankhorage/surface/icon-button', () => ({
+  IconButton: (props: CapturedIconButtonProps) => {
+    capturedIconButtonProps = props;
+    return <button aria-label={props.accessibilityLabel} />;
+  },
+}));
+
+await mock.module('../layout/public', () => ({
+  ScrollView: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+  View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+}));
+
+await mock.module('../surface/public', () => ({
+  Surface: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+}));
+
 await mock.module('react-native', () => ({
   Platform: { OS: 'web' },
+  useWindowDimensions: () => ({ height: 800, width: 1200 }),
+  BackHandler: { addEventListener: () => ({ remove: () => undefined }) },
   StyleSheet: { create: <T,>(styles: T) => styles },
   Text: ({ children }: React.PropsWithChildren) => <span>{children}</span>,
   View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
@@ -175,4 +200,38 @@ test('drives controlled manifest Popover opening and closing through StateAdapte
   capturedPopoverProps?.onOpenChange?.(false);
   await flushRuntimeEvent();
   expect(stateAdapter.get<boolean>('popover.open')).toEqual({ data: false, ok: true });
+});
+
+test('declares an icon trigger with responsive presentation and a bound open state on one node', async () => {
+  const stateAdapter = createRuntimeMemoryStateAdapter({
+    initialState: { popover: { open: false } },
+  });
+  const iconNode = {
+    id: 'popover',
+    type: 'Popover',
+    props: {
+      presentation: 'responsive',
+      triggerIcon: { name: 'options-outline' },
+      triggerLabel: 'Display options',
+    },
+  } as const satisfies UiNode;
+
+  const markup = renderToStaticMarkup(
+    <RuntimeRenderer
+      isRoot
+      dataBindings={popoverBindings}
+      executeCapability={composeRuntimeCapabilityExecutor({ stateAdapter })}
+      node={iconNode}
+      registry={{ Popover }}
+      resolveEventCapability={({ eventName }) =>
+        eventName === 'openChange' ? 'popover.openChange' : undefined
+      }
+      stateAdapter={stateAdapter}
+    />,
+  );
+
+  expect(markup).toContain('aria-label="Display options"');
+  capturedIconButtonProps?.onPress();
+  await flushRuntimeEvent();
+  expect(stateAdapter.get<boolean>('popover.open')).toEqual({ data: true, ok: true });
 });

@@ -5,6 +5,7 @@ import type { ButtonIconSpec } from '@ankhorage/surface';
 import { AppBar as SurfaceAppBar } from '@ankhorage/surface/app-bar';
 import { useBreakpoint } from '@ankhorage/surface/use-breakpoint';
 
+import { COMPACT_BREAKPOINTS } from '../../../../constants/breakpoints';
 import type { AppBarMode, AppBarOverflowMenu, AppBarProps } from '../../../../types/app-bar';
 import { IconButton } from '../../../button/public';
 import { SearchPresentationContext } from '../../../form/search-input/composition/SearchPresentationContext';
@@ -152,7 +153,7 @@ function useAppBarSearch({
 }) {
   const breakpoint = useBreakpoint();
   const [draft, setDraft] = React.useState(false);
-  const collapsible = available && (breakpoint === 'base' || breakpoint === 'sm');
+  const collapsible = available && COMPACT_BREAKPOINTS.has(breakpoint);
   const isExpanded = collapsible && (expanded ?? draft);
 
   /*** Applies one expansion change unless interaction is passive. */
