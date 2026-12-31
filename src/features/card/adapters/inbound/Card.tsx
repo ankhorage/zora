@@ -47,7 +47,7 @@ function CardInner({
   const recipe = resolveCardThemeRecipe({ tone, compact, padding, radius, themeFields });
   const hasHeader = [eyebrow, title, description, actions].some((item) => item != null);
   const hasFooter = footer !== undefined;
-  const gap = recipe.compact ? 's' : 'm';
+  const gap = recipe.compact ? 'sm' : 'm';
   const isInteractive = Boolean(onPress) && !actions;
   const passive = interactionPolicy === 'passive';
 
@@ -75,7 +75,11 @@ function CardInner({
                     {eyebrow}
                   </Text>
                 ) : null}
-                {title ? <Heading level={recipe.compact ? 4 : 3}>{title}</Heading> : null}
+                {title ? (
+                  <Heading level={3} size={recipe.compact ? 'h5' : 'h4'}>
+                    {title}
+                  </Heading>
+                ) : null}
                 {description ? (
                   <Text emphasis="muted" variant="bodySmall">
                     {description}

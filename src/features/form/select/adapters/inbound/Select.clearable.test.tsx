@@ -195,8 +195,8 @@ test('keeps the field height when clearing or selecting an option with its own m
   ];
 
   for (const [compact, height] of [
-    [false, '44'],
-    [true, '36'],
+    [false, '40'],
+    [true, '32'],
   ] as const) {
     const element = (value: string | undefined) => (
       <Harness clearable compact={compact} options={mediaOptions} value={value} />

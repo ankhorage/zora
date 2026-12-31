@@ -15,7 +15,7 @@ function OAuthProviderButtonInner({
   disabled = false,
   loading = false,
   fullWidth = true,
-  size = 'l',
+  size = 'm',
   variant = 'outline',
   color = 'neutral',
   onPress,

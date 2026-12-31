@@ -8,7 +8,7 @@ export const searchInputMeta = {
   description: 'Search-focused text input with clear and submit events.',
   blueprint: {
     label: 'Search input',
-    defaultProps: { clearable: true, placeholder: 'Search', size: 'l', value: '' },
+    defaultProps: { clearable: true, placeholder: 'Search', size: 'm', value: '' },
   },
   bindings: {
     props: {
@@ -61,7 +61,7 @@ export const searchInputMeta = {
     value: { category: 'Content', default: '', label: 'Value', type: 'string' },
     placeholder: { category: 'Content', default: 'Search', label: 'Placeholder', type: 'string' },
     clearable: { category: 'Behavior', default: true, label: 'Clearable', type: 'boolean' },
-    size: { type: 'enum', category: 'Style', label: 'Size', enum: ['s', 'm', 'l'], default: 'l' },
+    size: { type: 'enum', category: 'Style', label: 'Size', enum: ['s', 'm', 'l'], default: 'm' },
     disabled: { category: 'State', label: 'Disabled', type: 'boolean' },
     readOnly: { category: 'State', label: 'Read only', type: 'boolean' },
   },

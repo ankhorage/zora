@@ -7,7 +7,7 @@ import type { ZoraColorValue } from '../../../types/theme';
 export function resolveButtonRecipe({
   color = 'primary',
   variant = 'solid',
-  size = 'l',
+  size = 'm',
 }: {
   color?: ZoraColorValue;
   size?: ZoraControlSize;

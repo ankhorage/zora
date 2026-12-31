@@ -3,12 +3,19 @@ import { describe, expect, test } from 'bun:test';
 import { resolveCardThemeRecipe } from './resolveCardThemeRecipe';
 
 describe('resolveCardThemeRecipe', () => {
-  test('preserves compact-aware padding when theme padding is unset', () => {
-    expect(
-      resolveCardThemeRecipe({ themeFields: { compact: true, radius: 'l', tone: 'default' } }),
-    ).toEqual({
+  test('selects compact padding and radius when the theme leaves them unset', () => {
+    expect(resolveCardThemeRecipe({ themeFields: { compact: true, tone: 'default' } })).toEqual({
       tone: 'default',
       compact: true,
+      padding: 'sm',
+      radius: 'm',
+    });
+  });
+
+  test('defaults to comfortable padding and radius', () => {
+    expect(resolveCardThemeRecipe({ themeFields: {} })).toEqual({
+      tone: 'default',
+      compact: false,
       padding: 'm',
       radius: 'l',
     });

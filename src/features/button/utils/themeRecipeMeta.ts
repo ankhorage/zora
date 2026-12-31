@@ -23,7 +23,7 @@ export const buttonThemeRecipeMeta = {
       label: 'Size',
       description: 'A Button-specific semantic scale, not a universal pixel size.',
       options: ['s', 'm', 'l'],
-      default: 'l',
+      default: 'm',
     },
   },
 } as const satisfies ZoraThemeRecipeMeta;

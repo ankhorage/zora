@@ -26,6 +26,8 @@ export function SelectFieldTrigger<TValue extends string>({
   props,
 }: SelectFieldTriggerProps<TValue>) {
   const { theme } = useZoraTheme();
+  const paddingToken = props.compact ? 's' : 'sm';
+  const inlinePadding = props.compact ? theme.spacing.s : theme.spacing.sm;
   const clearSlotSize = props.compact ? 32 : 40;
 
   return (
@@ -46,7 +48,7 @@ export function SelectFieldTrigger<TValue extends string>({
           direction="row"
           gap="s"
           minHeight={minHeight}
-          px="m"
+          px={paddingToken}
           radius="m"
         >
           {leading}
@@ -68,7 +70,7 @@ export function SelectFieldTrigger<TValue extends string>({
         <View
           style={{
             bottom: 0,
-            end: theme.spacing.m + BORDER_WIDTH + CHEVRON_SIZE + theme.spacing.s,
+            end: inlinePadding + BORDER_WIDTH + CHEVRON_SIZE + theme.spacing.s,
             justifyContent: 'center',
             position: 'absolute',
             top: 0,

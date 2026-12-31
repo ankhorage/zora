@@ -18,13 +18,6 @@ export function SelectTrigger<TValue extends string>({
   const media = leadingMedia ?? props.leadingMedia;
 
   if (media || props.clearable) {
-    // A clearable Select keeps the media height whenever an option can bring its own media, so
-    // selecting or clearing never changes it.
-    const reservesMediaHeight =
-      Boolean(media) || props.options.some((option) => Boolean(option.leadingMedia));
-    const compactHeight = reservesMediaHeight ? 36 : 32;
-    const regularHeight = reservesMediaHeight ? 44 : 40;
-
     return (
       <SelectFieldTrigger
         displayLabel={displayLabel}
@@ -35,7 +28,7 @@ export function SelectTrigger<TValue extends string>({
             <Icon {...props.leadingIcon} size={18} />
           ) : null
         }
-        minHeight={props.compact ? compactHeight : regularHeight}
+        minHeight={props.compact ? 32 : 40}
         props={props}
         onClear={onClear}
         onPress={onPress}

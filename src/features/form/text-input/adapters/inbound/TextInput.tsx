@@ -16,7 +16,7 @@ import { useZoraTheme } from '../../../../theme/composition/useZoraTheme';
 function TextInputInner({
   themeId: _themeId,
   mode: _mode,
-  size = 'l',
+  size = 'm',
   leadingIcon,
   leadingAction,
   trailingIcon,
@@ -115,7 +115,7 @@ function renderAccessory({
         icon={action.icon}
         interactionPolicy={interactionPolicy}
         label={action.label}
-        size={size === 'l' ? 'm' : size}
+        size={resolveAccessorySize(size)}
         variant="ghost"
         onPress={action.onPress}
       />
@@ -132,7 +132,12 @@ function ThemedIcon({ icon, size }: { icon: ButtonIconSpec; size: ZoraControlSiz
   );
 }
 
-/*** Resolves the rendered width of an in-input icon button, matching the Surface control height. */
+/*** Steps an in-input icon button down so it paints inside the control without resizing it. */
+function resolveAccessorySize(size: ZoraControlSize): ZoraControlSize {
+  return size === 'l' ? 'm' : 's';
+}
+
+/*** Resolves the width reserved for an in-input icon button and its separation. */
 function resolveButtonWidth(size: ZoraControlSize): number {
   return size === 's' ? 32 : 40;
 }
