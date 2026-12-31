@@ -5,6 +5,8 @@ import type { FormFieldConfig, FormFieldValue } from '../../../../types/form';
 import { Field, hasRequiredRule } from '../../../form/public';
 import { TextInput } from '../../../form/text-input/public';
 
+import { OtpCodeInput } from './OtpCodeInput';
+
 interface AuthFormFieldProps<TName extends string> {
   field: FormFieldConfig<TName>;
   value: FormFieldValue;
@@ -26,6 +28,24 @@ export function AuthFormField<TName extends string>({
   interactionPolicy,
 }: AuthFormFieldProps<TName>) {
   const fieldDisabled = disabled || loading || field.disabled;
+  const inputProps = {
+    accessibilityLabel: typeof field.label === 'string' ? field.label : undefined,
+    autoCapitalize:
+      field.autoCapitalize ??
+      (['email', 'password', 'url'].includes(field.type ?? 'text') ? 'none' : undefined),
+    autoComplete: field.autoComplete,
+    disabled: fieldDisabled,
+    interactionPolicy,
+    invalid: Boolean(error),
+    keyboardType: resolveKeyboardType(field),
+    maxLength: field.maxLength,
+    placeholder: field.placeholder,
+    readOnly: field.readOnly,
+    secureTextEntry: field.secureTextEntry ?? field.type === 'password',
+    textContentType: resolveTextContentType(field),
+    value,
+    onChangeText: (nextValue: string) => onChange(field.name, nextValue),
+  };
   return (
     <Field
       description={field.description}
@@ -38,25 +58,11 @@ export function AuthFormField<TName extends string>({
       required={field.required ?? hasRequiredRule(field.rules)}
       testID={field.testID}
     >
-      <TextInput
-        accessibilityLabel={typeof field.label === 'string' ? field.label : undefined}
-        autoCapitalize={
-          field.autoCapitalize ??
-          (['email', 'password', 'url'].includes(field.type ?? 'text') ? 'none' : undefined)
-        }
-        autoComplete={field.autoComplete}
-        disabled={fieldDisabled}
-        interactionPolicy={interactionPolicy}
-        invalid={Boolean(error)}
-        keyboardType={resolveKeyboardType(field)}
-        maxLength={field.maxLength}
-        placeholder={field.placeholder}
-        readOnly={field.readOnly}
-        secureTextEntry={field.secureTextEntry ?? field.type === 'password'}
-        textContentType={resolveTextContentType(field)}
-        value={value}
-        onChangeText={(nextValue) => onChange(field.name, nextValue)}
-      />
+      {field.type === 'otp' && field.maxLength !== undefined ? (
+        <OtpCodeInput {...inputProps} length={field.maxLength} />
+      ) : (
+        <TextInput {...inputProps} />
+      )}
     </Field>
   );
 }
