@@ -22,22 +22,24 @@ function ScreenInner({
   safeArea = SAFE_AREA_EDGES,
   scroll = true,
   selectionDecoration,
-  width = 'default',
+  width = 'full',
   testID,
 }: ScreenProps) {
   const { theme } = useZoraTheme();
   const { width: windowWidth } = useResponsiveRuntime();
   const container = useContainerBreakpoint();
+  const isBounded = width !== 'full' && width !== 'inset';
+  const isInset = width !== 'full';
   const content = (
     <View
-      alignSelf="center"
+      alignSelf={isBounded ? 'center' : undefined}
       flex={scroll ? undefined : 1}
-      gap="l"
-      maxWidth={resolvePageMaxWidth(width)}
+      gap={isInset ? 'l' : undefined}
+      maxWidth={isBounded ? resolvePageMaxWidth(width) : undefined}
       minHeight={scroll ? undefined : 0}
       minWidth={scroll ? undefined : 0}
-      px={resolvePageGutter(theme, container.width ?? windowWidth)}
-      py="xl"
+      px={isInset ? resolvePageGutter(theme, container.width ?? windowWidth) : undefined}
+      py={isInset ? 'xl' : undefined}
       safeArea={safeArea}
       selectionDecoration={selectionDecoration}
       testID={testID}
@@ -64,5 +66,5 @@ function ScreenInner({
   );
 }
 
-/*** Screen content boundary with independent width policy and scroll ownership. */
+/*** Screen content boundary: full width by default, with explicit inset and bounded widths. Owns scrolling and safe areas independently. */
 export const Screen = withZoraThemeScope(ScreenInner);
