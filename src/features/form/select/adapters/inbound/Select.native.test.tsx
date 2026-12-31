@@ -79,6 +79,7 @@ await mock.module('../../../../theme/adapters/inbound/withZoraThemeScope', () =>
 await mock.module('../../composition/SelectField', () => ({
   SelectField: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
+await mock.module('../../composition/SelectInline', () => ({ SelectInline: () => null }));
 await mock.module('../../composition/SelectOptionRow', () => ({
   SelectOptionRow: ({
     onSelect,

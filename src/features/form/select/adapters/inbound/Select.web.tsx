@@ -9,6 +9,7 @@ import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraT
 import { SelectField } from '../../composition/SelectField';
 import { SelectOptionRow } from '../../composition/SelectOptionRow';
 import { SelectOptionsList } from '../../composition/SelectOptionsList';
+import { SelectPresentation } from '../../composition/SelectPresentation';
 import { SelectSearchInput } from '../../composition/SelectSearchInput';
 import { SelectTrigger } from '../../composition/SelectTrigger';
 import { useSelectController } from '../../composition/useSelectController';
@@ -16,12 +17,21 @@ import { useSelectController } from '../../composition/useSelectController';
 /*** Renders Select with anchored Popover presentation on web. */
 export const Select = withZoraThemeScope(SelectInner);
 
-/*** Connects shared Select state and controls to the web Popover host. */
+/*** Drops the applied theme scope and hands the remaining props to the presentation. */
 function SelectInner<TValue extends string = string>({
   themeId: _themeId,
   mode: _mode,
   ...props
 }: SelectProps<TValue>) {
+  return <SelectPresentation<TValue> Host={SelectPopover} props={props} />;
+}
+
+/*** Connects shared Select state and controls to the web Popover host. */
+function SelectPopover<TValue extends string = string>({
+  props,
+}: {
+  readonly props: SelectProps<TValue>;
+}) {
   const [open, setOpen] = React.useState(false);
   const { clearAction, search, searchValue, select, selectedOption, value, visibleOptions } =
     useSelectController(props);

@@ -123,6 +123,7 @@ export * from './features/popover-menu/public';
 export type {
   PopoverAnchorRenderProps,
   PopoverPlacement,
+  PopoverPresentation,
   PopoverProps,
 } from './features/popover/public';
 export { Popover } from './features/popover/public';
