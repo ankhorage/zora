@@ -7,6 +7,7 @@ import type { TimelineItem, TimelineProps } from '../../../../types/timeline';
 import { Icon } from '../../../icon/public';
 import { Image } from '../../../image/public';
 import { View } from '../../../layout/public';
+import { ListItem } from '../../../list/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Heading } from '../../../typography/public';
@@ -116,20 +117,24 @@ function TimelineInner({
           ) : null}
         </View>
 
-        <View flex={1} gap="xs" pb={showConnector ? gap : undefined} testID={testID}>
-          <View align="flex-start" direction="row" gap="s" justify="space-between" wrap="wrap">
-            <Heading level={compact ? 4 : 3}>{item.title}</Heading>
-            {item.meta ? (
-              <Text emphasis="muted" variant="caption">
-                {item.meta}
-              </Text>
-            ) : null}
-          </View>
-          {item.description ? (
-            <Text emphasis="muted" variant="bodySmall">
-              {item.description}
-            </Text>
-          ) : null}
+        <View flex={1} pb={showConnector ? gap : undefined} testID={testID}>
+          <ListItem compact={compact}>
+            <View gap="xs">
+              <View align="flex-start" direction="row" gap="s" justify="space-between" wrap="wrap">
+                <Heading level={compact ? 4 : 3}>{item.title}</Heading>
+                {item.meta ? (
+                  <Text emphasis="muted" variant="caption">
+                    {item.meta}
+                  </Text>
+                ) : null}
+              </View>
+              {item.description ? (
+                <Text emphasis="muted" variant="bodySmall">
+                  {item.description}
+                </Text>
+              ) : null}
+            </View>
+          </ListItem>
         </View>
       </View>
     );

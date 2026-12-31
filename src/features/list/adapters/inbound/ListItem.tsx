@@ -15,6 +15,8 @@ function ListItemInner({
   testID,
   interactionPolicy,
   title,
+  children,
+  accessibilityLabel,
   description,
   meta,
   leading,
@@ -44,6 +46,7 @@ function ListItemInner({
       radius={resolveRadius(variant)}
     >
       <SurfaceListItem
+        accessibilityLabel={accessibilityLabel}
         compact={compact}
         disabled={disabled}
         interactionPolicy={interactionPolicy}
@@ -53,25 +56,27 @@ function ListItemInner({
         trailing={trailingContent}
         onPress={action ? undefined : onPress}
       >
-        <View gap="xxs">
-          <Text
-            numberOfLines={resolveListItemTitleLineCount(compact)}
-            variant="body"
-            weight={selected ? 'semiBold' : 'medium'}
-          >
-            {title}
-          </Text>
-          {description ? (
-            <Text emphasis="muted" variant="bodySmall">
-              {description}
+        {children ?? (
+          <View gap="xxs">
+            <Text
+              numberOfLines={resolveListItemTitleLineCount(compact)}
+              variant="body"
+              weight={selected ? 'semiBold' : 'medium'}
+            >
+              {title}
             </Text>
-          ) : null}
-          {meta ? (
-            <Text emphasis="subtle" variant="caption">
-              {meta}
-            </Text>
-          ) : null}
-        </View>
+            {description ? (
+              <Text emphasis="muted" variant="bodySmall">
+                {description}
+              </Text>
+            ) : null}
+            {meta ? (
+              <Text emphasis="subtle" variant="caption">
+                {meta}
+              </Text>
+            ) : null}
+          </View>
+        )}
       </SurfaceListItem>
     </View>
   );

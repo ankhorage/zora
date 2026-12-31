@@ -9,16 +9,25 @@ export type ListItemVariant = 'card' | 'divider';
 interface ListItemBaseProps
   extends
     ZoraBaseProps,
-    Pick<SurfaceListItemProps, 'compact' | 'disabled' | 'leading' | 'selected' | 'trailing'> {
-  title: React.ReactNode;
+    Pick<
+      SurfaceListItemProps,
+      | 'accessibilityLabel'
+      | 'children'
+      | 'compact'
+      | 'disabled'
+      | 'leading'
+      | 'selected'
+      | 'trailing'
+    > {
   description?: React.ReactNode;
   meta?: React.ReactNode;
+  title?: React.ReactNode;
   variant?: ListItemVariant;
 }
 
 interface ListItemPressableProps {
   action?: never;
-  onPress: () => void;
+  onPress?: () => void;
 }
 
 interface ListItemActionProps {
@@ -26,13 +35,7 @@ interface ListItemActionProps {
   onPress?: never;
 }
 
-interface ListItemStaticProps {
-  action?: never;
-  onPress?: never;
-}
-
-export type ListItemProps = ListItemBaseProps &
-  (ListItemActionProps | ListItemPressableProps | ListItemStaticProps);
+export type ListItemProps = ListItemBaseProps & (ListItemActionProps | ListItemPressableProps);
 
 export interface ListItemsProps extends ZoraBaseProps {
   items: readonly ListItemProps[];

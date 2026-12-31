@@ -27,7 +27,7 @@ const workerSource = `
 import { mock } from 'bun:test';
 
 const passthrough = () => null;
-void mock.module(${JSON.stringify(join(import.meta.dir, '../../../button/public'))}, () => ({ Button: passthrough }));
+void mock.module(${JSON.stringify(join(import.meta.dir, '../../../list/public'))}, () => ({ ListItem: passthrough }));
 void mock.module(${JSON.stringify(join(import.meta.dir, '../../../layout/public'))}, () => ({ View: passthrough }));
 void mock.module(${JSON.stringify(join(import.meta.dir, '../../../typography/public'))}, () => ({ Text: passthrough }));
 

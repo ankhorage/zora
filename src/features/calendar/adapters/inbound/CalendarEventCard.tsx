@@ -8,7 +8,10 @@ import { readZoraColorValue } from '../../../theme/utils/readZoraColorValue';
 import { Text } from '../../../typography/public';
 import { resolveCalendarEventPresentation } from '../../application/resolveCalendarEventPresentation';
 
-/** Renders one Calendar event inside its TimeGrid-assigned interval without changing its geometry. */
+/***
+ * Renders one Calendar event inside its TimeGrid-assigned interval. The compact and narrow
+ * absolute lanes need smaller padding and radius than the shared Card recipe provides.
+ */
 export function CalendarEventCard({
   condensed,
   event,
