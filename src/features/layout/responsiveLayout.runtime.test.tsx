@@ -36,7 +36,11 @@ const dimensions = {
   addEventListener: () => ({ remove: () => undefined }),
   get: () => ({ fontScale: 1, height: 800, scale: 1, width: viewport.width }),
 };
-await mock.module('react-native', () => ({ ...reactNativeWeb, Dimensions: dimensions }));
+// A web bundler aliases `react-native` to `react-native-web`, and Surface's web build imports the
+// latter directly, so both specifiers have to resolve to the same mocked module.
+const reactNative = { ...reactNativeWeb, Dimensions: dimensions };
+await mock.module('react-native', () => reactNative);
+await mock.module('react-native-web', () => reactNative);
 // Surface's native-only peers are irrelevant to View background layers and cannot load under Bun.
 await mock.module('react-native-safe-area-context', () => ({
   SafeAreaInsetsContext: React.createContext(null),
