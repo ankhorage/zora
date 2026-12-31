@@ -9,7 +9,7 @@ interface ChildrenProps {
   children?: React.ReactNode;
 }
 
-await mock.module('react-native', () => ({
+await mock.module('../../../image/public', () => ({
   Image: ({ source, accessibilityLabel }: { source: unknown; accessibilityLabel?: string }) => (
     <img alt={accessibilityLabel} data-source={String(source)} />
   ),

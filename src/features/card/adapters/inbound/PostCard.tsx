@@ -1,5 +1,4 @@
 import React from 'react';
-import { Image as ReactNativeImage } from 'react-native';
 
 import type {
   PostAction,
@@ -10,6 +9,7 @@ import type {
 } from '../../../../types/post-card';
 import { Avatar } from '../../../avatar/public';
 import { Button } from '../../../button/public';
+import { Image } from '../../../image/public';
 import { Divider, View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -98,7 +98,7 @@ function PostCardMediaItem({ media }: { media: PostCardMedia }) {
   return (
     <View bg={theme.semantics.neutral.surface} radius="m" style={{ overflow: 'hidden' }}>
       <View style={{ aspectRatio, width: '100%' }}>
-        <ReactNativeImage
+        <Image
           accessibilityLabel={media.label}
           source={media.source}
           style={{ height: '100%', width: '100%' }}

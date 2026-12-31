@@ -1,7 +1,7 @@
 import React from 'react';
-import { Image } from 'react-native';
 
 import type { MediaCardProps } from '../../../../types/media-card';
+import { Image } from '../../../image/public';
 import { useContainerHeaderLayout } from '../../../layout/composition/useContainerHeaderLayout';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
