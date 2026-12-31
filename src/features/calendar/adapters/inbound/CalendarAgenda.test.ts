@@ -27,7 +27,7 @@ const workerSource = `
 import { mock } from 'bun:test';
 
 const passthrough = () => null;
-void mock.module(${JSON.stringify(join(import.meta.dir, '../../../button/public'))}, () => ({ Button: passthrough }));
+void mock.module(${JSON.stringify(join(import.meta.dir, '../../../list/public'))}, () => ({ ListItem: passthrough }));
 void mock.module(${JSON.stringify(join(import.meta.dir, '../../../layout/public'))}, () => ({ View: passthrough }));
 void mock.module(${JSON.stringify(join(import.meta.dir, '../../../typography/public'))}, () => ({ Text: passthrough }));
 
@@ -90,7 +90,7 @@ describe('CalendarAgenda', () => {
     expect(result.activated).toEqual(['e1', 'e1']);
   });
 
-  test('renders no event buttons for an empty agenda', async () => {
+  test('renders no event rows for an empty agenda', async () => {
     const result = await runAgendaScenario();
 
     expect(result.emptyButtonCount).toBe(0);

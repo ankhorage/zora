@@ -126,7 +126,8 @@ test('stretches connectors through variable-height content without changing stab
     expect(firstItem?.getAttribute('data-testid')).toBeNull();
     expect(connector?.getAttribute('style')).toContain('flex:1');
     expect(connector?.getAttribute('style')).not.toContain('height:36px');
-    expect(content?.getAttribute('style')).toContain('padding-bottom:24px');
+    // Regular spacing: shared row padding (8px above and below) plus 8px between items.
+    expect(content?.getAttribute('style')).toContain('padding-bottom:8px');
     expect(timeline?.textContent).toContain('A deliberately long event description');
     expect(timeline?.textContent).toContain('Final event');
   } finally {

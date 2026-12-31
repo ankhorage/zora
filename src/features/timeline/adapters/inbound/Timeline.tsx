@@ -7,6 +7,7 @@ import type { TimelineItem, TimelineProps } from '../../../../types/timeline';
 import { Icon } from '../../../icon/public';
 import { Image } from '../../../image/public';
 import { View } from '../../../layout/public';
+import { ListItem } from '../../../list/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Heading } from '../../../typography/public';
@@ -43,7 +44,8 @@ function TimelineInner({
   compact = false,
 }: TimelineProps) {
   const { theme } = useZoraTheme();
-  const gap = compact ? 'm' : 'l';
+  // The compact ListItem row contributes `s` above and below; regular density adds `s` between items.
+  const gap = compact ? undefined : 's';
   const iconMarkerSize = 20;
   const imageMarkerSize = compact ? 28 : 40;
   const markerColumnWidth = items.some((item) => item.marker !== undefined && item.marker !== null)
@@ -56,6 +58,7 @@ function TimelineInner({
     const status = item.status ?? 'neutral';
     const role = resolveSurfaceColor(theme, status);
     const showConnector = index < items.length - 1;
+    const hasIncomingConnector = index > 0;
     const hasMarker = item.marker !== undefined && item.marker !== null;
     const iconSize = Math.max(12, resolveIconSize(theme, 's'));
 
@@ -63,12 +66,11 @@ function TimelineInner({
       <View
         align="stretch"
         direction="row"
-        gap="m"
         key={itemKeys.at(index)}
         testID={item.testID}
         wrap="nowrap"
       >
-        <View align="center" flexShrink={0} style={{ width: markerColumnWidth }}>
+        <View align="center" flexShrink={0} pt="s" style={{ width: markerColumnWidth }}>
           {hasMarker ? (
             <View
               bg={status === 'neutral' ? theme.semantics.neutral.surface : role.softBg}
@@ -106,6 +108,15 @@ function TimelineInner({
             </View>
           )}
 
+          {hasIncomingConnector ? (
+            // Bridges the row padding above the marker so the connector stays continuous.
+            <View
+              bg={theme.semantics.neutral.divider}
+              height="s"
+              style={{ position: 'absolute', top: 0, width: 2 }}
+            />
+          ) : null}
+
           {showConnector ? (
             <View
               bg={theme.semantics.neutral.divider}
@@ -116,20 +127,24 @@ function TimelineInner({
           ) : null}
         </View>
 
-        <View flex={1} gap="xs" pb={showConnector ? gap : undefined} testID={testID}>
-          <View align="flex-start" direction="row" gap="s" justify="space-between" wrap="wrap">
-            <Heading level={compact ? 4 : 3}>{item.title}</Heading>
-            {item.meta ? (
-              <Text emphasis="muted" variant="caption">
-                {item.meta}
-              </Text>
-            ) : null}
-          </View>
-          {item.description ? (
-            <Text emphasis="muted" variant="bodySmall">
-              {item.description}
-            </Text>
-          ) : null}
+        <View flex={1} pb={showConnector ? gap : undefined} testID={testID}>
+          <ListItem compact>
+            <View gap="xs">
+              <View align="flex-start" direction="row" gap="s" justify="space-between" wrap="wrap">
+                <Heading level={compact ? 4 : 3}>{item.title}</Heading>
+                {item.meta ? (
+                  <Text emphasis="muted" variant="caption">
+                    {item.meta}
+                  </Text>
+                ) : null}
+              </View>
+              {item.description ? (
+                <Text emphasis="muted" variant="bodySmall">
+                  {item.description}
+                </Text>
+              ) : null}
+            </View>
+          </ListItem>
         </View>
       </View>
     );

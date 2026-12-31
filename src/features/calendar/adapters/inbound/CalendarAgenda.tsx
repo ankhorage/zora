@@ -2,8 +2,8 @@ import React from 'react';
 
 import type { CalendarProps } from '../../../../types/calendar';
 import type { CalendarAgendaDay } from '../../../../types/calendarAgenda';
-import { Button } from '../../../button/public';
 import { View } from '../../../layout/public';
+import { ListItem } from '../../../list/public';
 import { Text } from '../../../typography/public';
 
 /*** Renders non-empty days as a chronological list with stable event activation. */
@@ -34,16 +34,19 @@ export function CalendarAgenda({
               {day.label}
             </Text>
             {day.items.map((item) => (
-              <Button
+              <ListItem
+                compact
+                accessibilityLabel={
+                  item.timeLabel === undefined ? item.title : `${item.timeLabel} ${item.title}`
+                }
                 interactionPolicy={interactionPolicy}
                 key={item.id}
-                size="s"
+                meta={item.timeLabel}
                 testID={testID === undefined ? undefined : `${testID}-event-${day.id}-${item.id}`}
-                variant="outline"
+                title={item.title}
+                variant="card"
                 onPress={() => onEventActivate(item.id)}
-              >
-                {item.timeLabel === undefined ? item.title : `${item.timeLabel} ${item.title}`}
-              </Button>
+              />
             ))}
           </View>
         ))
