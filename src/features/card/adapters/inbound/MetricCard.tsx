@@ -1,10 +1,11 @@
 import React from 'react';
 
+import { resolveIconSize } from '@ankhorage/surface/geometry';
+
 import type { MetricCardProps } from '../../../../types/metric-card';
 import { Badge } from '../../../badge/public';
 import { resolveBadgeRecipe } from '../../../badge/utils/resolveBadgeRecipe';
 import { Icon } from '../../../icon/public';
-import { resolveIconSize } from '../../../icon/utils/resolveIconSize';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -50,7 +51,9 @@ function MetricCardInner({
         <View align="flex-start" direction="row" gap="m" justify="space-between">
           <View flex={1} gap="xs">
             <View align="center" direction="row" gap="xs" wrap="wrap">
-              {icon ? <Icon {...icon} color={iconColor} size={resolveIconSize('s')} /> : null}
+              {icon ? (
+                <Icon {...icon} color={iconColor} size={resolveIconSize(theme, 's')} />
+              ) : null}
               <Text emphasis="muted" variant="caption" weight="semiBold">
                 {label}
               </Text>

@@ -1,3 +1,5 @@
+import { resolveControlSize } from '@ankhorage/surface/geometry';
+import { useInteractionTarget } from '@ankhorage/surface/geometry-hooks';
 import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { SelectOption, SelectProps } from '../../../../types/select';
@@ -19,6 +21,8 @@ export function SelectOptionRow<TValue extends string>({
   testID,
 }: SelectOptionRowProps<TValue>) {
   const { theme } = useZoraTheme();
+  const target = useInteractionTarget();
+  const control = resolveControlSize(theme);
 
   if (option.leadingMedia) {
     return (
@@ -26,7 +30,7 @@ export function SelectOptionRow<TValue extends string>({
         accessibilityLabel={option.label}
         disabled={option.disabled}
         interactionPolicy={interactionPolicy}
-        style={{ alignSelf: 'stretch' }}
+        style={{ alignSelf: 'stretch', justifyContent: 'center', minHeight: target.size }}
         testID={testID ? `${testID}-option-${option.value}` : undefined}
         onPress={() => onSelect(option.value)}
       >
@@ -35,8 +39,8 @@ export function SelectOptionRow<TValue extends string>({
           bg={selected ? theme.semantics.action.primary.softBg : 'transparent'}
           direction="row"
           gap="s"
-          minHeight={44}
-          px="m"
+          minHeight={control.minHeight}
+          px={control.paddingHorizontal}
           radius="m"
         >
           <Image alt="" height={28} radius="s" source={option.leadingMedia} width={28} />
@@ -46,7 +50,11 @@ export function SelectOptionRow<TValue extends string>({
             </Text>
           </View>
           {selected ? (
-            <Icon color={theme.semantics.action.primary.base} name="checkmark" size={18} />
+            <Icon
+              color={theme.semantics.action.primary.base}
+              name="checkmark"
+              size={control.iconSize}
+            />
           ) : null}
         </View>
       </Pressable>

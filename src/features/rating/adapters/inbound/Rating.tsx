@@ -1,8 +1,8 @@
+import { resolveIconSize } from '@ankhorage/surface/geometry';
 import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 
 import type { RatingProps } from '../../../../types/rating';
 import { Icon } from '../../../icon/public';
-import { resolveIconSize } from '../../../icon/utils/resolveIconSize';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -25,7 +25,7 @@ function RatingInner({
   const { theme } = useZoraTheme();
   const role = resolveSurfaceColor(theme, color);
   const segments = resolveRatingSegments({ value, max });
-  const iconSize = resolveIconSize(size);
+  const iconSize = resolveIconSize(theme, size);
 
   return (
     <View align="center" direction="row" gap="xxs" testID={testID} wrap="nowrap">

@@ -3,6 +3,7 @@ import React from 'react';
 import { Card as SurfaceCard } from '@ankhorage/surface/card';
 
 import type { CardProps } from '../../../../types/card';
+import { useContainerHeaderLayout } from '../../../layout/composition/useContainerHeaderLayout';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -44,6 +45,7 @@ function CardInner({
 }: CardProps) {
   const { theme } = useZoraTheme();
   const themeFields = useZoraThemeRecipe(cardThemeRecipeMeta);
+  const headerLayout = useContainerHeaderLayout();
   const recipe = resolveCardThemeRecipe({ tone, compact, padding, radius, themeFields });
   const hasHeader = [eyebrow, title, description, actions].some((item) => item != null);
   const hasFooter = footer !== undefined;
@@ -62,13 +64,8 @@ function CardInner({
     >
       <View gap={gap}>
         {hasHeader ? (
-          <View
-            align={{ base: 'flex-start', md: 'center' }}
-            direction={{ base: 'column', md: 'row' }}
-            gap="m"
-            justify="space-between"
-          >
-            <View flex={{ md: 1 }} width={{ base: '100%', md: 'auto' }}>
+          <View {...headerLayout.header} gap="m" justify="space-between">
+            <View {...headerLayout.heading}>
               <View gap="xs">
                 {eyebrow ? (
                   <Text emphasis="muted" variant="caption" weight="semiBold">

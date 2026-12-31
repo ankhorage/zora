@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { resolveIconSize } from '@ankhorage/surface/geometry';
+
 import type {
   BreadcrumbItem,
   BreadcrumbPressEvent,
@@ -7,7 +9,6 @@ import type {
 } from '../../../../types/breadcrumbs';
 import { Button } from '../../../button/public';
 import { Icon } from '../../../icon/public';
-import { resolveIconSize } from '../../../icon/utils/resolveIconSize';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -132,7 +133,7 @@ function BreadcrumbLabel({ item, compact }: { compact: boolean; item: Breadcrumb
         <Icon
           {...item.icon}
           color={theme.semantics.content.muted}
-          size={resolveIconSize(compact ? 's' : 'm')}
+          size={resolveIconSize(theme, compact ? 's' : 'm')}
         />
       ) : null}
       <Text emphasis="muted" variant={compact ? 'caption' : 'bodySmall'}>

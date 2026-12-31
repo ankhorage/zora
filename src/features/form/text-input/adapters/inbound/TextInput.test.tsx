@@ -14,6 +14,9 @@ const inputs: CapturedInput[] = [];
 await mock.module('react-native', () => ({
   View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
 }));
+await mock.module('@ankhorage/surface/geometry-hooks', () => ({
+  useInteractionTarget: () => ({ floor: 24, modality: 'unknown', size: 48 }),
+}));
 await mock.module('@ankhorage/surface/icon', () => ({
   Icon: ({ name }: { readonly name: string }) => <i data-icon={name} />,
 }));
@@ -44,7 +47,18 @@ await mock.module('../../../../theme/adapters/inbound/withZoraThemeScope', () =>
   withZoraThemeScope: <P,>(Component: React.ComponentType<P>) => Component,
 }));
 await mock.module('../../../../theme/composition/useZoraTheme', () => ({
-  useZoraTheme: () => ({ theme: { semantics: { content: { muted: 'muted' } } } }),
+  useZoraTheme: () => ({
+    theme: {
+      radii: { m: 8 },
+      semantics: { content: { muted: 'muted' } },
+      spacing: { m: 16, s: 8, sm: 12, xs: 4 },
+      typography: {
+        fonts: { italic: {}, normal: {} },
+        sizes: { m: 16, s: 14 },
+        weights: { medium: '500', regular: '400' },
+      },
+    },
+  }),
 }));
 
 const { TextInput } = await import('./TextInput');
@@ -61,7 +75,7 @@ test('reserves the clear slot and offers clearing only for a nonempty value', ()
 
   expect(empty).not.toContain('<button');
   expect(filled).toContain('aria-label="Clear input"');
-  expect(inputs.map((input) => input.trailingAccessoryWidth)).toEqual([40, 40]);
+  expect(inputs.map((input) => input.trailingAccessoryWidth)).toEqual([48, 48]);
 });
 
 test('emits the empty value before reporting the clear', () => {
@@ -103,7 +117,7 @@ test('places a consumer action beside the clear action', () => {
 
   expect(markup.indexOf('data-icon="mail"')).toBeLessThan(markup.indexOf('<input'));
   expect(markup.indexOf('Reveal')).toBeLessThan(markup.indexOf('Clear input'));
-  expect(inputs[0]?.trailingAccessoryWidth).toBe(80);
+  expect(inputs[0]?.trailingAccessoryWidth).toBe(96);
 });
 
 test('composes SearchInput from the shared clear behavior', () => {

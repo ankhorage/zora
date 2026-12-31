@@ -2,13 +2,14 @@ import React from 'react';
 import { View } from 'react-native';
 
 import type { ButtonIconSpec, InteractionPolicy } from '@ankhorage/surface';
+import { resolveIconSize } from '@ankhorage/surface/geometry';
 import { Icon as SurfaceIcon } from '@ankhorage/surface/icon';
 import { TextInput as SurfaceTextInput } from '@ankhorage/surface/text-input';
 
 import type { ZoraControlSize } from '../../../../../types/control';
 import type { TextInputProps, TextInputTrailingAction } from '../../../../../types/text-input';
+import { useInFieldButtonSlot } from '../../../../button/composition/useInFieldButtonSlot';
 import { IconButton } from '../../../../button/public';
-import { resolveIconSize } from '../../../../icon/utils/resolveIconSize';
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../../theme/composition/useZoraTheme';
 
@@ -32,6 +33,8 @@ function TextInputInner({
   interactionPolicy,
   ...props
 }: TextInputProps) {
+  const { theme } = useZoraTheme();
+  const buttonSlot = useInFieldButtonSlot(size);
   const [draft, setDraft] = React.useState(defaultValue ?? '');
   const currentValue = value ?? draft;
   const locked = disabled === true || readOnly === true;
@@ -84,7 +87,8 @@ function TextInputInner({
       }
       trailingAccessoryWidth={
         clearable
-          ? resolveButtonWidth(size) + resolveAccessoryWidth(size, trailingAction, trailingIcon)
+          ? buttonSlot.width +
+            (trailingAction ? buttonSlot.width : trailingIcon ? resolveIconSize(theme, size) : 0)
           : undefined
       }
       value={clearable ? currentValue : value}
@@ -109,14 +113,12 @@ function renderAccessory({
 }): React.ReactNode {
   if (action) {
     return (
-      <IconButton
-        color="neutral"
+      <AccessoryButton
         disabled={disabled}
         icon={action.icon}
         interactionPolicy={interactionPolicy}
         label={action.label}
-        size={resolveAccessorySize(size)}
-        variant="ghost"
+        size={size}
         onPress={action.onPress}
       />
     );
@@ -128,28 +130,23 @@ function renderAccessory({
 function ThemedIcon({ icon, size }: { icon: ButtonIconSpec; size: ZoraControlSize }) {
   const { theme } = useZoraTheme();
   return (
-    <SurfaceIcon {...icon} color={theme.semantics.content.muted} size={resolveIconSize(size)} />
+    <SurfaceIcon
+      {...icon}
+      color={theme.semantics.content.muted}
+      size={resolveIconSize(theme, size)}
+    />
   );
 }
 
-/*** Steps an in-input icon button down so it paints inside the control without resizing it. */
-function resolveAccessorySize(size: ZoraControlSize): ZoraControlSize {
-  return size === 'l' ? 'm' : 's';
-}
-
-/*** Resolves the width reserved for an in-input icon button and its separation. */
-function resolveButtonWidth(size: ZoraControlSize): number {
-  return size === 's' ? 32 : 40;
-}
-
-/*** Resolves the width the consumer accessory occupies beside the clear action. */
-function resolveAccessoryWidth(
-  size: ZoraControlSize,
-  action: TextInputTrailingAction | undefined,
-  icon: ButtonIconSpec | undefined,
-): number {
-  if (action) return resolveButtonWidth(size);
-  return icon ? resolveIconSize(size) : 0;
+/*** Renders one in-field action as the icon button that fits the field size. */
+function AccessoryButton({
+  size,
+  ...props
+}: Omit<React.ComponentProps<typeof IconButton>, 'color' | 'size' | 'variant'> & {
+  size: ZoraControlSize;
+}) {
+  const slot = useInFieldButtonSlot(size);
+  return <IconButton {...props} color="neutral" size={slot.size} variant="ghost" />;
 }
 
 /***
