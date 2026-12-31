@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.14.4",
+      "value": "v36.15.0",
       "color": "cb3837"
     },
     {
@@ -316,6 +316,14 @@
       ]
     },
     {
+      "path": "src/constants/breakpoints.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "COMPACT_BREAKPOINTS"
+      ]
+    },
+    {
       "path": "src/constants/dataTable.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -474,6 +482,7 @@
       "path": "src/features/app-bar/adapters/inbound/AppBar.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/breakpoints.ts",
         "src/features/app-bar/adapters/inbound/AppBarSearchReveal.tsx",
         "src/features/button/public.ts",
         "src/features/form/search-input/composition/SearchPresentationContext.ts",
@@ -3671,6 +3680,7 @@
         "src/features/bottom-sheet/public.ts",
         "src/features/form/select/composition/SelectField.tsx",
         "src/features/form/select/composition/SelectOptionRow.tsx",
+        "src/features/form/select/composition/SelectPresentation.tsx",
         "src/features/form/select/composition/SelectSearchInput.tsx",
         "src/features/form/select/composition/SelectTrigger.tsx",
         "src/features/form/select/composition/useSelectController.ts",
@@ -3696,6 +3706,7 @@
         "src/features/form/select/composition/SelectField.tsx",
         "src/features/form/select/composition/SelectOptionRow.tsx",
         "src/features/form/select/composition/SelectOptionsList.tsx",
+        "src/features/form/select/composition/SelectPresentation.tsx",
         "src/features/form/select/composition/SelectSearchInput.tsx",
         "src/features/form/select/composition/SelectTrigger.tsx",
         "src/features/form/select/composition/useSelectController.ts",
@@ -3744,6 +3755,30 @@
       ]
     },
     {
+      "path": "src/features/form/select/composition/SelectInline.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/form/select/composition/SelectField.tsx",
+        "src/features/form/select/composition/SelectOptionRow.tsx",
+        "src/features/form/select/composition/SelectSearchInput.tsx",
+        "src/features/form/select/composition/SelectTrigger.tsx",
+        "src/features/form/select/composition/useSelectController.ts",
+        "src/features/layout/public.ts",
+        "src/types/select.ts"
+      ],
+      "exports": [
+        "SelectInline"
+      ]
+    },
+    {
+      "path": "src/features/form/select/composition/SelectInlineContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "SelectInlineContext"
+      ]
+    },
+    {
       "path": "src/features/form/select/composition/SelectOptionRow.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -3767,6 +3802,18 @@
       ],
       "exports": [
         "SelectOptionsList"
+      ]
+    },
+    {
+      "path": "src/features/form/select/composition/SelectPresentation.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/form/select/composition/SelectInline.tsx",
+        "src/features/form/select/composition/SelectInlineContext.ts",
+        "src/types/select.ts"
+      ],
+      "exports": [
+        "SelectPresentation"
       ]
     },
     {
@@ -6397,12 +6444,53 @@
       "path": "src/features/popover/adapters/inbound/Popover.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/constants/breakpoints.ts",
+        "src/features/button/public.ts",
         "src/features/gradient/adapters/inbound/GradientRendererContext.tsx",
+        "src/features/popover/composition/PopoverAnchoredSurface.tsx",
+        "src/features/popover/composition/PopoverContent.tsx",
+        "src/features/popover/composition/PopoverSheet.tsx",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/features/theme/composition/ZoraThemeRuntimeContext.tsx",
         "src/types/popover.ts"
       ],
       "exports": [
         "Popover"
+      ]
+    },
+    {
+      "path": "src/features/popover/composition/PopoverAnchoredSurface.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/public.ts",
+        "src/features/surface/public.ts",
+        "src/types/surface.ts"
+      ],
+      "exports": [
+        "PopoverAnchoredSurface"
+      ]
+    },
+    {
+      "path": "src/features/popover/composition/PopoverContent.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/form/select/composition/SelectInlineContext.ts",
+        "src/features/layout/public.ts",
+        "src/types/layout.ts"
+      ],
+      "exports": [
+        "PopoverContent"
+      ]
+    },
+    {
+      "path": "src/features/popover/composition/PopoverSheet.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/bottom-sheet/public.ts"
+      ],
+      "exports": [
+        "PopoverSheet"
       ]
     },
     {
@@ -6424,6 +6512,7 @@
         "Popover",
         "PopoverAnchorRenderProps",
         "PopoverPlacement",
+        "PopoverPresentation",
         "PopoverProps"
       ]
     },
@@ -10470,6 +10559,7 @@
         "PopoverMenuActionIntent",
         "PopoverMenuProps",
         "PopoverPlacement",
+        "PopoverPresentation",
         "PopoverProps",
         "PostAction",
         "PostAuthor",
@@ -11886,6 +11976,7 @@
       "exports": [
         "PopoverAnchorRenderProps",
         "PopoverPlacement",
+        "PopoverPresentation",
         "PopoverProps"
       ]
     },
@@ -13966,7 +14057,7 @@
       "modulePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 28,
+        "line": 29,
         "column": 14
       },
       "exportPaths": [
@@ -38770,7 +38861,7 @@
     {
       "name": "Popover",
       "title": null,
-      "description": "Presents arbitrary anchored content through the ZORA-owned popover boundary.",
+      "description": "Presents arbitrary manifest content through one anchored or responsive ZORA overlay.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -38778,7 +38869,7 @@
       "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 12,
+        "line": 23,
         "column": 14
       },
       "exportPaths": [
@@ -38800,7 +38891,7 @@
       "modulePath": "src/types/popover.ts",
       "sourceLocation": {
         "filePath": "src/types/popover.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       },
       "exportPaths": [
@@ -39049,7 +39140,29 @@
       "modulePath": "src/types/popover.ts",
       "sourceLocation": {
         "filePath": "src/types/popover.ts",
-        "line": 10,
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "PopoverPresentation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/popover.ts",
+      "sourceLocation": {
+        "filePath": "src/types/popover.ts",
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -39063,7 +39176,7 @@
     {
       "name": "PopoverProps",
       "title": null,
-      "description": "A custom anchor owns its own label; the default trigger button requires a `triggerLabel`.",
+      "description": "A custom anchor owns its own label; the default triggers require a `triggerLabel`. With a\n`triggerIcon` the trigger is an icon button and `triggerLabel` is its accessible name.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -39071,7 +39184,7 @@
       "modulePath": "src/types/popover.ts",
       "sourceLocation": {
         "filePath": "src/types/popover.ts",
-        "line": 17,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -45519,7 +45632,7 @@
       "modulePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-        "line": 17,
+        "line": 18,
         "column": 14
       },
       "exportPaths": [
@@ -61369,7 +61482,7 @@
       "modulePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 28,
+        "line": 29,
         "column": 14
       },
       "exportPaths": [
@@ -77141,14 +77254,14 @@
     },
     {
       "name": "Popover",
-      "description": "Presents arbitrary anchored content through the ZORA-owned popover boundary.",
+      "description": "Presents arbitrary manifest content through one anchored or responsive ZORA overlay.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 12,
+        "line": 23,
         "column": 14
       },
       "exportPaths": [
@@ -77228,6 +77341,12 @@
           "description": null
         },
         {
+          "name": "presentation",
+          "type": "PopoverPresentation | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "testID",
           "type": "string | undefined",
           "required": false,
@@ -77236,6 +77355,12 @@
         {
           "name": "themeId",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "triggerIcon",
+          "type": "import(\"@ankhorage/surface\").IconSource | undefined",
           "required": false,
           "description": null
         },
@@ -81018,7 +81143,7 @@
       "modulePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-        "line": 17,
+        "line": 18,
         "column": 14
       },
       "exportPaths": [
@@ -87372,7 +87497,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 31,
+        "line": 32,
         "column": 1
       }
     },
@@ -87383,7 +87508,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 142,
+        "line": 143,
         "column": 1
       }
     },
@@ -87394,7 +87519,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 159,
+        "line": 160,
         "column": 9
       }
     },
@@ -87405,7 +87530,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 164,
+        "line": 165,
         "column": 9
       }
     },
@@ -87416,7 +87541,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 185,
+        "line": 186,
         "column": 1
       }
     },
@@ -87427,7 +87552,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 197,
+        "line": 198,
         "column": 1
       }
     },
@@ -87438,7 +87563,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 202,
+        "line": 203,
         "column": 1
       }
     },
@@ -87449,7 +87574,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 208,
+        "line": 209,
         "column": 1
       }
     },
@@ -87460,7 +87585,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 213,
+        "line": 214,
         "column": 1
       }
     },
@@ -87471,7 +87596,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 218,
+        "line": 219,
         "column": 1
       }
     },
@@ -87482,7 +87607,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 238,
+        "line": 239,
         "column": 1
       }
     },
@@ -87493,7 +87618,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 269,
+        "line": 270,
         "column": 1
       }
     },
@@ -87504,7 +87629,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 285,
+        "line": 286,
         "column": 1
       }
     },
@@ -92328,12 +92453,23 @@
     },
     {
       "name": "SelectInner",
+      "description": "Drops the applied theme scope and hands the remaining props to the presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "SelectSheet",
       "description": "Connects shared Select state and controls to the native BottomSheet host.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.native.tsx",
-        "line": 19,
+        "line": 29,
         "column": 1
       }
     },
@@ -92344,18 +92480,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.native.tsx",
-        "line": 149,
+        "line": 159,
         "column": 1
       }
     },
     {
       "name": "SelectInner",
+      "description": "Drops the applied theme scope and hands the remaining props to the presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "SelectPopover",
       "description": "Connects shared Select state and controls to the web Popover host.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-        "line": 20,
+        "line": 30,
         "column": 1
       }
     },
@@ -92393,6 +92540,39 @@
       }
     },
     {
+      "name": "SelectInline",
+      "description": "Expands the Select options in place, so that a Select inside an overlay stays part of that\noverlay and its scroll container instead of opening a second one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/composition/SelectInline.tsx",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "toggle",
+      "description": "Toggles the option list unless the Select cannot be changed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/composition/SelectInline.tsx",
+        "line": 23,
+        "column": 9
+      }
+    },
+    {
+      "name": "selectAndCollapse",
+      "description": "Applies one option and collapses the list, leaving the host overlay open.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/composition/SelectInline.tsx",
+        "line": 29,
+        "column": 9
+      }
+    },
+    {
       "name": "SelectOptionRow",
       "description": "Renders one Select option with shared web/native selection semantics.",
       "see": [],
@@ -92411,6 +92591,17 @@
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectOptionsList.tsx",
         "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "SelectPresentation",
+      "description": "Presents inline inside a ZORA overlay and through the platform host everywhere else.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/composition/SelectPresentation.tsx",
+        "line": 9,
         "column": 1
       }
     },
@@ -96805,12 +96996,67 @@
     },
     {
       "name": "PopoverInner",
-      "description": "Delegates overlay placement and controllable state to the Surface foundation.",
+      "description": "Owns the single open state and selects the presentation for the current width.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 15,
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "change",
+      "description": "Applies one user-requested open state unless interaction is passive.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "line": 52,
+        "column": 9
+      }
+    },
+    {
+      "name": "useHardwareBackClose",
+      "description": "Closes the open overlay with the Android hardware back button.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "line": 118,
+        "column": 1
+      }
+    },
+    {
+      "name": "PopoverAnchoredSurface",
+      "description": "Gives the responsive content a raised, viewport-bounded and scrollable anchored panel.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/composition/PopoverAnchoredSurface.tsx",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "PopoverContent",
+      "description": "Frames the single responsive content subtree identically in the sheet and the anchored popover.\nBoth hosts render outside the trigger's tree, so the trigger's theme scope is passed in.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/composition/PopoverContent.tsx",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "PopoverSheet",
+      "description": "Holds the shared bottom-sheet host while mounted. Unmounting releases the sheet without reporting\na dismissal, so only the user's own gestures call `onDismiss`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/composition/PopoverSheet.tsx",
+        "line": 13,
         "column": 1
       }
     },
@@ -108949,6 +109195,41 @@
         "sourcePath": "src/features/planner/application/createPlannerScheduleProposal.ts"
       },
       {
+        "fromPath": "src/features/popover/composition/PopoverAnchoredSurface.tsx",
+        "toPath": "src/types/surface.ts",
+        "sourcePath": "src/features/popover/composition/PopoverAnchoredSurface.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/composition/PopoverAnchoredSurface.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/popover/composition/PopoverAnchoredSurface.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/composition/PopoverAnchoredSurface.tsx",
+        "toPath": "src/features/surface/public.ts",
+        "sourcePath": "src/features/popover/composition/PopoverAnchoredSurface.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/composition/PopoverContent.tsx",
+        "toPath": "src/types/layout.ts",
+        "sourcePath": "src/features/popover/composition/PopoverContent.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/composition/PopoverContent.tsx",
+        "toPath": "src/features/form/select/composition/SelectInlineContext.ts",
+        "sourcePath": "src/features/popover/composition/PopoverContent.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/composition/PopoverContent.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/popover/composition/PopoverContent.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/composition/PopoverSheet.tsx",
+        "toPath": "src/features/bottom-sheet/public.ts",
+        "sourcePath": "src/features/popover/composition/PopoverSheet.tsx"
+      },
+      {
         "fromPath": "src/features/progress/utils/readProgressRingGradient.ts",
         "toPath": "src/types/progress.ts",
         "sourcePath": "src/features/progress/utils/readProgressRingGradient.ts"
@@ -109832,6 +110113,11 @@
         "fromPath": "src/features/activity-indicator/adapters/inbound/ActivityIndicator.tsx",
         "toPath": "src/features/theme/utils/resolvePaint.ts",
         "sourcePath": "src/features/activity-indicator/adapters/inbound/ActivityIndicator.tsx"
+      },
+      {
+        "fromPath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
+        "toPath": "src/constants/breakpoints.ts",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
       },
       {
         "fromPath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
@@ -111854,6 +112140,41 @@
         "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
       },
       {
+        "fromPath": "src/features/form/select/composition/SelectInline.tsx",
+        "toPath": "src/types/select.ts",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectInline.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectInline.tsx",
+        "toPath": "src/features/form/select/composition/SelectField.tsx",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectInline.tsx",
+        "toPath": "src/features/form/select/composition/SelectOptionRow.tsx",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectInline.tsx",
+        "toPath": "src/features/form/select/composition/SelectSearchInput.tsx",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectInline.tsx",
+        "toPath": "src/features/form/select/composition/SelectTrigger.tsx",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectInline.tsx",
+        "toPath": "src/features/form/select/composition/useSelectController.ts",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
         "fromPath": "src/features/form/select/composition/SelectOptionRow.tsx",
         "toPath": "src/types/select.ts",
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
@@ -111892,6 +112213,21 @@
         "fromPath": "src/features/form/select/composition/SelectOptionsList.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/form/select/composition/SelectOptionsList.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectPresentation.tsx",
+        "toPath": "src/types/select.ts",
+        "sourcePath": "src/features/form/select/composition/SelectPresentation.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectPresentation.tsx",
+        "toPath": "src/features/form/select/composition/SelectInline.tsx",
+        "sourcePath": "src/features/form/select/composition/SelectPresentation.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectPresentation.tsx",
+        "toPath": "src/features/form/select/composition/SelectInlineContext.ts",
+        "sourcePath": "src/features/form/select/composition/SelectPresentation.tsx"
       },
       {
         "fromPath": "src/features/form/select/composition/SelectSearchInput.tsx",
@@ -113235,7 +113571,17 @@
       },
       {
         "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toPath": "src/constants/breakpoints.ts",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
         "toPath": "src/types/popover.ts",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toPath": "src/features/button/public.ts",
         "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
       },
       {
@@ -113246,6 +113592,31 @@
       {
         "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toPath": "src/features/theme/composition/ZoraThemeRuntimeContext.tsx",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toPath": "src/features/popover/composition/PopoverAnchoredSurface.tsx",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toPath": "src/features/popover/composition/PopoverContent.tsx",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toPath": "src/features/popover/composition/PopoverSheet.tsx",
         "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
       },
       {
@@ -115045,6 +115416,11 @@
       },
       {
         "fromPath": "src/features/form/select/adapters/inbound/Select.native.tsx",
+        "toPath": "src/features/form/select/composition/SelectPresentation.tsx",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/adapters/inbound/Select.native.tsx",
         "toPath": "src/features/form/select/composition/SelectSearchInput.tsx",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
       },
@@ -115096,6 +115472,11 @@
       {
         "fromPath": "src/features/form/select/adapters/inbound/Select.web.tsx",
         "toPath": "src/features/form/select/composition/SelectOptionsList.tsx",
+        "sourcePath": "src/features/form/select/adapters/inbound/Select.web.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/adapters/inbound/Select.web.tsx",
+        "toPath": "src/features/form/select/composition/SelectPresentation.tsx",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.web.tsx"
       },
       {
@@ -119616,6 +119997,36 @@
         "sourcePath": "src/features/planner/application/createPlannerPresentation.ts"
       },
       {
+        "fromSymbol": "PopoverAnchoredSurface",
+        "toSymbol": "useWindowDimensions",
+        "callExpression": "useWindowDimensions",
+        "sourcePath": "src/features/popover/composition/PopoverAnchoredSurface.tsx"
+      },
+      {
+        "fromSymbol": "PopoverSheet",
+        "toSymbol": "useBottomSheet",
+        "callExpression": "useBottomSheet",
+        "sourcePath": "src/features/popover/composition/PopoverSheet.tsx"
+      },
+      {
+        "fromSymbol": "PopoverSheet",
+        "toSymbol": "useWindowDimensions",
+        "callExpression": "useWindowDimensions",
+        "sourcePath": "src/features/popover/composition/PopoverSheet.tsx"
+      },
+      {
+        "fromSymbol": "src/features/popover/composition/PopoverSheet.tsx",
+        "toSymbol": "dismiss",
+        "callExpression": "dismiss",
+        "sourcePath": "src/features/popover/composition/PopoverSheet.tsx"
+      },
+      {
+        "fromSymbol": "src/features/popover/composition/PopoverSheet.tsx",
+        "toSymbol": "present",
+        "callExpression": "present",
+        "sourcePath": "src/features/popover/composition/PopoverSheet.tsx"
+      },
+      {
         "fromSymbol": "readProgressRingGradient",
         "toSymbol": "isLocations",
         "callExpression": "isLocations",
@@ -124014,6 +124425,30 @@
         "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
       },
       {
+        "fromSymbol": "SelectInline",
+        "toSymbol": "useSelectController",
+        "callExpression": "useSelectController",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
+        "fromSymbol": "toggle",
+        "toSymbol": "setOpen",
+        "callExpression": "setOpen",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
+        "fromSymbol": "selectAndCollapse",
+        "toSymbol": "select",
+        "callExpression": "select",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
+        "fromSymbol": "selectAndCollapse",
+        "toSymbol": "setOpen",
+        "callExpression": "setOpen",
+        "sourcePath": "src/features/form/select/composition/SelectInline.tsx"
+      },
+      {
         "fromSymbol": "SelectOptionRow",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
@@ -125883,6 +126318,66 @@
         "fromSymbol": "PopoverInner",
         "toSymbol": "useOptionalGradientRenderer",
         "callExpression": "useOptionalGradientRenderer",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "PopoverInner",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "PopoverInner",
+        "toSymbol": "useZoraThemeRuntime",
+        "callExpression": "useZoraThemeRuntime",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "PopoverInner",
+        "toSymbol": "useBreakpoint",
+        "callExpression": "useBreakpoint",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "change",
+        "toSymbol": "setDraft",
+        "callExpression": "setDraft",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "change",
+        "toSymbol": "onOpenChange",
+        "callExpression": "onOpenChange",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "PopoverInner",
+        "toSymbol": "useHardwareBackClose",
+        "callExpression": "useHardwareBackClose",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toSymbol": "change",
+        "callExpression": "change",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "close",
+        "toSymbol": "change",
+        "callExpression": "change",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "toggle",
+        "toSymbol": "change",
+        "callExpression": "change",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toSymbol": "anchor",
+        "callExpression": "anchor",
         "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
       },
       {
@@ -128064,13 +128559,13 @@
         "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
       },
       {
-        "fromSymbol": "SelectInner",
+        "fromSymbol": "SelectSheet",
         "toSymbol": "useBottomSheet",
         "callExpression": "useBottomSheet",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
       },
       {
-        "fromSymbol": "SelectInner",
+        "fromSymbol": "SelectSheet",
         "toSymbol": "useSelectController",
         "callExpression": "useSelectController",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.native.tsx"
@@ -128142,7 +128637,7 @@
         "sourcePath": "src/features/form/select/adapters/inbound/Select.web.tsx"
       },
       {
-        "fromSymbol": "SelectInner",
+        "fromSymbol": "SelectPopover",
         "toSymbol": "useSelectController",
         "callExpression": "useSelectController",
         "sourcePath": "src/features/form/select/adapters/inbound/Select.web.tsx"

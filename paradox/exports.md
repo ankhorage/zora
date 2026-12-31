@@ -281,7 +281,7 @@ Source: `src/types/activity-indicator.ts:7:1`
 
 Kind: `value`
 Module: `src/features/app-bar/adapters/inbound/AppBar.tsx`
-Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:28:14`
+Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:29:14`
 
 Renders a top app bar with title/subtitle, back and leading actions, search, and trailing actions.
 On compact widths the search slot collapses to a trailing button and expands inside the bar.
@@ -6581,15 +6581,15 @@ Source: `src/types/tabletop.ts:105:1`
 
 Kind: `value`
 Module: `src/features/popover/adapters/inbound/Popover.tsx`
-Source: `src/features/popover/adapters/inbound/Popover.tsx:12:14`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:23:14`
 
-Presents arbitrary anchored content through the ZORA-owned popover boundary.
+Presents arbitrary manifest content through one anchored or responsive ZORA overlay.
 
 ## PopoverAnchorRenderProps
 
 Kind: `unknown`
 Module: `src/types/popover.ts`
-Source: `src/types/popover.ts:9:1`
+Source: `src/types/popover.ts:10:1`
 
 ## PopoverMenu
 
@@ -6650,15 +6650,22 @@ Source: `src/types/popover-menu.ts:26:1`
 
 Kind: `unknown`
 Module: `src/types/popover.ts`
-Source: `src/types/popover.ts:10:1`
+Source: `src/types/popover.ts:11:1`
+
+## PopoverPresentation
+
+Kind: `unknown`
+Module: `src/types/popover.ts`
+Source: `src/types/popover.ts:13:1`
 
 ## PopoverProps
 
 Kind: `unknown`
 Module: `src/types/popover.ts`
-Source: `src/types/popover.ts:17:1`
+Source: `src/types/popover.ts:25:1`
 
-A custom anchor owns its own label; the default trigger button requires a `triggerLabel`.
+A custom anchor owns its own label; the default triggers require a `triggerLabel`. With a
+`triggerIcon` the trigger is an icon button and `triggerLabel` is its accessible name.
 
 ## PostAction
 
@@ -8116,7 +8123,7 @@ Source: `src/types/segmented-control.ts:18:1`
 
 Kind: `value`
 Module: `src/features/form/select/adapters/inbound/Select.web.tsx`
-Source: `src/features/form/select/adapters/inbound/Select.web.tsx:17:14`
+Source: `src/features/form/select/adapters/inbound/Select.web.tsx:18:14`
 
 Renders Select with anchored Popover presentation on web.
 

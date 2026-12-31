@@ -1408,7 +1408,7 @@
     "modulePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
     "sourceLocation": {
       "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-      "line": 28,
+      "line": 29,
       "column": 14
     },
     "exportPaths": [
@@ -26212,7 +26212,7 @@
   {
     "name": "Popover",
     "title": null,
-    "description": "Presents arbitrary anchored content through the ZORA-owned popover boundary.",
+    "description": "Presents arbitrary manifest content through one anchored or responsive ZORA overlay.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -26220,7 +26220,7 @@
     "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
     "sourceLocation": {
       "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-      "line": 12,
+      "line": 23,
       "column": 14
     },
     "exportPaths": [
@@ -26242,7 +26242,7 @@
     "modulePath": "src/types/popover.ts",
     "sourceLocation": {
       "filePath": "src/types/popover.ts",
-      "line": 9,
+      "line": 10,
       "column": 1
     },
     "exportPaths": [
@@ -26491,7 +26491,29 @@
     "modulePath": "src/types/popover.ts",
     "sourceLocation": {
       "filePath": "src/types/popover.ts",
-      "line": 10,
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "PopoverPresentation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/popover.ts",
+    "sourceLocation": {
+      "filePath": "src/types/popover.ts",
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -26505,7 +26527,7 @@
   {
     "name": "PopoverProps",
     "title": null,
-    "description": "A custom anchor owns its own label; the default trigger button requires a `triggerLabel`.",
+    "description": "A custom anchor owns its own label; the default triggers require a `triggerLabel`. With a\n`triggerIcon` the trigger is an icon button and `triggerLabel` is its accessible name.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -26513,7 +26535,7 @@
     "modulePath": "src/types/popover.ts",
     "sourceLocation": {
       "filePath": "src/types/popover.ts",
-      "line": 17,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
@@ -32961,7 +32983,7 @@
     "modulePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/select/adapters/inbound/Select.web.tsx",
-      "line": 17,
+      "line": 18,
       "column": 14
     },
     "exportPaths": [

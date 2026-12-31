@@ -452,7 +452,7 @@ Export paths: `src/index.ts`
 
 ## AppBar
 
-Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:28:14`
+Source: `src/features/app-bar/adapters/inbound/AppBar.tsx:29:14`
 
 Renders a top app bar with title/subtitle, back and leading actions, search, and trailing actions.
 On compact widths the search slot collapses to a trailing button and expands inside the bar.
@@ -3922,9 +3922,9 @@ Export paths: `src/index.ts`
 
 ## Popover
 
-Source: `src/features/popover/adapters/inbound/Popover.tsx:12:14`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:23:14`
 
-Presents arbitrary anchored content through the ZORA-owned popover boundary.
+Presents arbitrary manifest content through one anchored or responsive ZORA overlay.
 
 Export paths: `src/index.ts`
 
@@ -3942,8 +3942,10 @@ Export paths: `src/index.ts`
 | onOpenChange | `((open: boolean) => void) \| undefined` | no | — |  |
 | open | `boolean \| undefined` | no | — |  |
 | placement | `PopoverPlacement \| undefined` | no | — |  |
+| presentation | `PopoverPresentation \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
+| triggerIcon | `import("@ankhorage/surface").IconSource \| undefined` | no | — |  |
 | triggerLabel | `string \| undefined` | no | — |  |
 
 ## PopoverMenu
@@ -4742,7 +4744,7 @@ Export paths: `src/index.ts`
 
 ## Select
 
-Source: `src/features/form/select/adapters/inbound/Select.web.tsx:17:14`
+Source: `src/features/form/select/adapters/inbound/Select.web.tsx:18:14`
 
 Renders Select with anchored Popover presentation on web.
 
