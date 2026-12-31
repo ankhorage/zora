@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.15.5",
+      "value": "v36.16.0",
       "color": "cb3837"
     },
     {
@@ -6450,6 +6450,7 @@
         "src/features/popover/composition/PopoverAnchoredSurface.tsx",
         "src/features/popover/composition/PopoverContent.tsx",
         "src/features/popover/composition/PopoverSheet.tsx",
+        "src/features/popover/composition/PopoverSheetContext.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/theme/composition/ZoraThemeRuntimeContext.tsx",
@@ -6487,10 +6488,19 @@
       "path": "src/features/popover/composition/PopoverSheet.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/bottom-sheet/public.ts"
+        "src/features/bottom-sheet/public.ts",
+        "src/features/popover/composition/PopoverSheetContext.ts"
       ],
       "exports": [
         "PopoverSheet"
+      ]
+    },
+    {
+      "path": "src/features/popover/composition/PopoverSheetContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "PopoverSheetContext"
       ]
     },
     {
@@ -38861,7 +38871,7 @@
     {
       "name": "Popover",
       "title": null,
-      "description": "Presents arbitrary manifest content through one anchored or responsive ZORA overlay.",
+      "description": "Presents arbitrary manifest content inline or through one anchored or responsive ZORA overlay.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -38869,7 +38879,7 @@
       "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 23,
+        "line": 24,
         "column": 14
       },
       "exportPaths": [
@@ -39162,7 +39172,7 @@
       "modulePath": "src/types/popover.ts",
       "sourceLocation": {
         "filePath": "src/types/popover.ts",
-        "line": 13,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -39184,7 +39194,7 @@
       "modulePath": "src/types/popover.ts",
       "sourceLocation": {
         "filePath": "src/types/popover.ts",
-        "line": 25,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -77254,14 +77264,14 @@
     },
     {
       "name": "Popover",
-      "description": "Presents arbitrary manifest content through one anchored or responsive ZORA overlay.",
+      "description": "Presents arbitrary manifest content inline or through one anchored or responsive ZORA overlay.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 23,
+        "line": 24,
         "column": 14
       },
       "exportPaths": [
@@ -97001,7 +97011,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -97012,7 +97022,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 52,
+        "line": 55,
+        "column": 9
+      }
+    },
+    {
+      "name": "renderTrigger",
+      "description": "Renders the single trigger that toggles the content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "line": 72,
         "column": 9
       }
     },
@@ -97023,7 +97044,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 118,
+        "line": 139,
         "column": 1
       }
     },
@@ -97056,7 +97077,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/composition/PopoverSheet.tsx",
-        "line": 13,
+        "line": 15,
         "column": 1
       }
     },
@@ -109230,6 +109251,11 @@
         "sourcePath": "src/features/popover/composition/PopoverSheet.tsx"
       },
       {
+        "fromPath": "src/features/popover/composition/PopoverSheet.tsx",
+        "toPath": "src/features/popover/composition/PopoverSheetContext.ts",
+        "sourcePath": "src/features/popover/composition/PopoverSheet.tsx"
+      },
+      {
         "fromPath": "src/features/progress/utils/readProgressRingGradient.ts",
         "toPath": "src/types/progress.ts",
         "sourcePath": "src/features/progress/utils/readProgressRingGradient.ts"
@@ -113617,6 +113643,11 @@
       {
         "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
         "toPath": "src/features/popover/composition/PopoverSheet.tsx",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromPath": "src/features/popover/adapters/inbound/Popover.tsx",
+        "toPath": "src/features/popover/composition/PopoverSheetContext.ts",
         "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
       },
       {
@@ -126375,9 +126406,15 @@
         "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
       },
       {
-        "fromSymbol": "src/features/popover/adapters/inbound/Popover.tsx",
+        "fromSymbol": "renderTrigger",
         "toSymbol": "anchor",
         "callExpression": "anchor",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "PopoverInner",
+        "toSymbol": "renderTrigger",
+        "callExpression": "renderTrigger",
         "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
       },
       {

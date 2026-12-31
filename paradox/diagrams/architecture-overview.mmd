@@ -2229,6 +2229,7 @@ graph TD
   module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_popover_composition_PopoverAnchoredSurface_tsx
   module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_popover_composition_PopoverContent_tsx
   module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_popover_composition_PopoverSheet_tsx
+  module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_popover_composition_PopoverSheetContext_ts
   module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_popover_adapters_inbound_Popover_tsx --> module_src_features_theme_composition_ZoraThemeRuntimeContext_tsx
@@ -2246,6 +2247,9 @@ graph TD
   module_src_features_popover_composition_PopoverSheet_tsx["src/features/popover/composition/PopoverSheet.tsx"]
   package__ankhorage_zora -.-> module_src_features_popover_composition_PopoverSheet_tsx
   module_src_features_popover_composition_PopoverSheet_tsx --> module_src_features_bottom_sheet_public_ts
+  module_src_features_popover_composition_PopoverSheet_tsx --> module_src_features_popover_composition_PopoverSheetContext_ts
+  module_src_features_popover_composition_PopoverSheetContext_ts["src/features/popover/composition/PopoverSheetContext.ts"]
+  package__ankhorage_zora -.-> module_src_features_popover_composition_PopoverSheetContext_ts
   module_src_features_popover_popoverMeta_ts["src/features/popover/popoverMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_popover_popoverMeta_ts
   module_src_features_popover_popoverMeta_ts --> module_src_constants_authoring_ts

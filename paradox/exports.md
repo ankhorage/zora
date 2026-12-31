@@ -6581,9 +6581,9 @@ Source: `src/types/tabletop.ts:105:1`
 
 Kind: `value`
 Module: `src/features/popover/adapters/inbound/Popover.tsx`
-Source: `src/features/popover/adapters/inbound/Popover.tsx:23:14`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:24:14`
 
-Presents arbitrary manifest content through one anchored or responsive ZORA overlay.
+Presents arbitrary manifest content inline or through one anchored or responsive ZORA overlay.
 
 ## PopoverAnchorRenderProps
 
@@ -6656,13 +6656,13 @@ Source: `src/types/popover.ts:11:1`
 
 Kind: `unknown`
 Module: `src/types/popover.ts`
-Source: `src/types/popover.ts:13:1`
+Source: `src/types/popover.ts:16:1`
 
 ## PopoverProps
 
 Kind: `unknown`
 Module: `src/types/popover.ts`
-Source: `src/types/popover.ts:25:1`
+Source: `src/types/popover.ts:28:1`
 
 A custom anchor owns its own label; the default triggers require a `triggerLabel`. With a
 `triggerIcon` the trigger is an icon button and `triggerLabel` is its accessible name.

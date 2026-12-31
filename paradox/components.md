@@ -3922,9 +3922,9 @@ Export paths: `src/index.ts`
 
 ## Popover
 
-Source: `src/features/popover/adapters/inbound/Popover.tsx:23:14`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:24:14`
 
-Presents arbitrary manifest content through one anchored or responsive ZORA overlay.
+Presents arbitrary manifest content inline or through one anchored or responsive ZORA overlay.
 
 Export paths: `src/index.ts`
 

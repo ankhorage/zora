@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.16.0
+
+### Minor Changes
+
+- 0af8143: Add `presentation: "inline"` to `Popover`: the children render in place on wider widths and behind one trigger in the bottom sheet on compact ones. A `responsive` or `inline` popover nested in a popover sheet now expands inside it instead of replacing the sheet.
+
 ## 36.15.5
 
 ### Patch Changes
