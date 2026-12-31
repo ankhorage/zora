@@ -3,6 +3,8 @@ import { useWindowDimensions } from 'react-native';
 
 import { BottomSheetScrollView, useBottomSheet } from '../../bottom-sheet/public';
 
+import { PopoverSheetContext } from './PopoverSheetContext';
+
 // Leaves the status bar and part of the backdrop reachable above a sheet with long content.
 const SHEET_MAX_HEIGHT_RATIO = 0.85;
 
@@ -42,7 +44,7 @@ export function PopoverSheet({ children, onDismiss }: PopoverSheetProps) {
           keyboardShouldPersistTaps="handled"
           style={{ maxHeight }}
         >
-          {children}
+          <PopoverSheetContext value>{children}</PopoverSheetContext>
         </BottomSheetScrollView>
       ),
       onDismiss: () => {

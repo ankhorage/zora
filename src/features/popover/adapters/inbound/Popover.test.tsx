@@ -131,6 +131,7 @@ function run(work: () => void) {
 /*** Mounts the Popover beside a stand-in for the shared sheet host. */
 async function mount(initialOpen = false, props: Partial<PopoverProps> = {}) {
   sheet = undefined;
+  document.body.replaceChildren();
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
@@ -158,7 +159,7 @@ async function mount(initialOpen = false, props: Partial<PopoverProps> = {}) {
           setControlled(next);
         }}
       >
-        <span>Content</span>
+        {props.children ?? <span>Content</span>}
       </Popover>
     );
   }
@@ -176,6 +177,8 @@ async function mount(initialOpen = false, props: Partial<PopoverProps> = {}) {
     changes,
     anchored: () => host.querySelector('aside'),
     sheetContent: () => host.querySelector('footer')?.textContent,
+    text: () => host.textContent,
+    triggers: () => host.querySelectorAll('button').length,
     press: () => run(() => host.querySelector('button')?.click()),
     resize: (breakpoint: string) => {
       environment.breakpoint = breakpoint;
@@ -277,5 +280,51 @@ test('keeps the anchored presentation on compact widths unless responsive is req
 
   expect(view.anchored()?.textContent).toBe('Content');
   expect(sheet).toBeUndefined();
+  await view.unmount();
+});
+
+test('renders inline content in place on wider widths without a trigger or overlay', async () => {
+  environment.breakpoint = 'lg';
+  const view = await mount(false, { presentation: 'inline' });
+
+  expect(view.text()).toBe('Content');
+  expect(view.anchored()).toBeNull();
+  expect(sheet).toBeUndefined();
+  expect(view.triggers()).toBe(0);
+  await view.unmount();
+});
+
+test('moves the same inline content behind one trigger into the sheet on compact widths', async () => {
+  environment.breakpoint = 'base';
+  const view = await mount(false, { presentation: 'inline' });
+
+  expect(view.text()).toBe('');
+  expect(view.triggers()).toBe(1);
+  await view.press();
+  expect(view.changes).toEqual([true]);
+  expect(view.sheetContent()).toBe('Content');
+  expect(view.text()).toBe('Content');
+
+  await view.resize('lg');
+  expect(view.sheetContent()).toBe('');
+  expect(view.text()).toBe('Content');
+  await view.unmount();
+});
+
+test('expands a popover nested in a popover sheet without replacing that sheet', async () => {
+  environment.breakpoint = 'base';
+  const view = await mount(true, {
+    presentation: 'inline',
+    children: (
+      <Popover presentation="responsive" triggerIcon={{ name: 'list' }} triggerLabel="More">
+        <span>Nested</span>
+      </Popover>
+    ),
+  });
+  await run(() => document.querySelector<HTMLElement>('[aria-label="More"]')?.click());
+  expect(view.sheetContent()).toBe('Nested');
+  // The parent content, including the nested trigger, is still what the one sheet shows.
+  expect(document.querySelector('footer [aria-label="More"]')).not.toBeNull();
+  expect(view.changes).toEqual([]);
   await view.unmount();
 });
