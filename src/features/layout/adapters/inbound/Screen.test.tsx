@@ -16,15 +16,28 @@ await mock.module('@ankhorage/surface/scroll-view', () => ({
 await mock.module('@ankhorage/surface/view', () => ({
   View: ({
     children,
+    gap,
+    maxWidth,
     px,
+    py,
     safeArea,
     testID,
   }: React.PropsWithChildren<{
+    readonly gap?: string;
+    readonly maxWidth?: number;
     readonly px?: number;
+    readonly py?: string;
     readonly safeArea?: readonly string[];
     readonly testID?: string;
   }>) => (
-    <div data-px={px} data-safe-area={JSON.stringify(safeArea)} data-testid={testID}>
+    <div
+      data-gap={gap}
+      data-max-width={maxWidth}
+      data-px={px}
+      data-py={py}
+      data-safe-area={JSON.stringify(safeArea)}
+      data-testid={testID}
+    >
       {children}
     </div>
   ),
@@ -50,7 +63,7 @@ test('View consumes no safe-area edges unless callers opt in', () => {
   expect(markup).toContain('data-safe-area="[]"');
 });
 
-test('Screen delegates default and explicit safe-area selections to its padded View host', () => {
+test('Screen delegates default and explicit safe-area selections to its content host', () => {
   const defaultMarkup = renderToStaticMarkup(<Screen testID="default-screen" />);
   const explicitMarkup = renderToStaticMarkup(
     <Screen safeArea={['bottom', 'left']} testID="explicit-screen" />,
@@ -64,10 +77,27 @@ test('Screen delegates default and explicit safe-area selections to its padded V
   expect(disabledMarkup).toContain('data-safe-area="[]"');
 });
 
-test('Screen takes its page gutter from its own width, falling back to the window', () => {
-  expect(renderToStaticMarkup(<Screen />)).toContain('data-px="16"');
+test('Screen defaults to full bleed with no global content spacing or width limit', () => {
+  for (const scroll of [true, false]) {
+    const markup = renderToStaticMarkup(<Screen scroll={scroll} />);
+    expect(markup).not.toContain('data-px=');
+    expect(markup).not.toContain('data-py=');
+    expect(markup).not.toContain('data-gap=');
+    expect(markup).not.toContain('data-max-width=');
+  }
+});
+
+test('Screen inset and bounded modes use the page gutter and preserve bounded widths', () => {
+  const inset = renderToStaticMarkup(<Screen width="inset" />);
+  expect(inset).toContain('data-px="16"');
+  expect(inset).toContain('data-py="xl"');
+  expect(inset).not.toContain('data-max-width=');
+
+  const bounded = renderToStaticMarkup(<Screen width="default" />);
+  expect(bounded).toContain('data-max-width="1040"');
+  expect(bounded).toContain('data-gap="l"');
 
   measured.width = 1024;
-  expect(renderToStaticMarkup(<Screen />)).toContain('data-px="32"');
+  expect(renderToStaticMarkup(<Screen width="inset" />)).toContain('data-px="32"');
   measured.width = undefined;
 });
