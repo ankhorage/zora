@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.15.4
+
+### Patch Changes
+
+- 7cea70e: Update dependencies: `@ankhorage/utility`.
+
 ## 36.15.3
 
 ### Patch Changes
