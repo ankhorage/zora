@@ -23,7 +23,7 @@ export async function pickImageOrVideoAsync(input: UploadPickerInput): Promise<n
     uri: asset.uri,
     fileName: asset.fileName ?? undefined,
     sizeBytes: asset.fileSize,
-    contentType: asset.mimeType ?? undefined,
+    contentType: asset.mimeType,
     width: asset.width > 0 ? asset.width : undefined,
     height: asset.height > 0 ? asset.height : undefined,
   };

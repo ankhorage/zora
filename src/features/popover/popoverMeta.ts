@@ -7,7 +7,7 @@ export const popoverMeta = {
   directManifestNode: true,
   allowedChildren: [...CONTAINER_ALLOWED_CHILDREN],
   description:
-    'Controlled overlay with a text or icon trigger and one manifest-content subtree. The responsive presentation uses the bottom sheet on compact widths and needs the ZoraProvider bottom sheet capability.',
+    'Controlled overlay with a text or icon trigger and one manifest-content subtree. The responsive presentation uses the bottom sheet on compact widths. The inline presentation renders the content in place on wider widths, without a trigger, and uses the same bottom sheet on compact ones. Both need the ZoraProvider bottom sheet capability.',
   blueprint: {
     label: 'Popover',
     defaultProps: { disabled: false, open: false, triggerLabel: 'Open popover' },
@@ -72,7 +72,7 @@ export const popoverMeta = {
       type: 'enum',
       category: 'Layout',
       label: 'Presentation',
-      enum: ['anchored', 'responsive'],
+      enum: ['anchored', 'responsive', 'inline'],
       default: 'anchored',
       authoring: { authority: 'instance' },
     },

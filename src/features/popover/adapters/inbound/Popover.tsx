@@ -18,8 +18,9 @@ import { useZoraThemeRuntime } from '../../../theme/composition/ZoraThemeRuntime
 import { PopoverAnchoredSurface } from '../../composition/PopoverAnchoredSurface';
 import { PopoverContent } from '../../composition/PopoverContent';
 import { PopoverSheet } from '../../composition/PopoverSheet';
+import { PopoverSheetContext } from '../../composition/PopoverSheetContext';
 
-/*** Presents arbitrary manifest content through one anchored or responsive ZORA overlay. */
+/*** Presents arbitrary manifest content inline or through one anchored or responsive ZORA overlay. */
 export const Popover = withZoraThemeScope(PopoverInner);
 
 /*** Owns the single open state and selects the presentation for the current width. */
@@ -44,8 +45,10 @@ function PopoverInner({
   const breakpoint = useBreakpoint();
   const [draft, setDraft] = React.useState(defaultOpen);
   const resolvedOpen = open ?? draft;
+  const inline = presentation === 'inline';
   const responsive = presentation === 'responsive';
-  const compact = responsive && COMPACT_BREAKPOINTS.has(breakpoint);
+  const compact = (inline || responsive) && COMPACT_BREAKPOINTS.has(breakpoint);
+  const insideSheet = React.use(PopoverSheetContext);
   const passive = props.interactionPolicy === 'passive';
 
   /*** Applies one user-requested open state unless interaction is passive. */
@@ -54,9 +57,8 @@ function PopoverInner({
     setDraft(next);
     onOpenChange?.(next);
   };
-  useHardwareBackClose(resolvedOpen && !passive && (responsive || triggerIcon !== undefined), () =>
-    change(false),
-  );
+  const overlays = inline ? compact : responsive || triggerIcon !== undefined;
+  useHardwareBackClose(resolvedOpen && !passive && overlays, () => change(false));
 
   const content = gradientRenderer ? (
     <GradientRendererProvider renderer={gradientRenderer}>{children}</GradientRendererProvider>
@@ -64,32 +66,51 @@ function PopoverInner({
     children
   );
 
+  if (inline && !compact) return <>{content}</>;
+
+  /*** Renders the single trigger that toggles the content. */
+  const renderTrigger = () => {
+    const controls = {
+      open: resolvedOpen,
+      close: () => change(false),
+      toggle: () => change(!resolvedOpen),
+    };
+    if (anchor) return anchor(controls);
+    return triggerIcon ? (
+      <IconButton
+        disabled={disabled}
+        icon={triggerIcon}
+        interactionPolicy={props.interactionPolicy}
+        label={triggerLabel}
+        testID={props.testID ? `${props.testID}-trigger` : undefined}
+        onPress={controls.toggle}
+      />
+    ) : (
+      <SurfaceButton disabled={disabled} onPress={controls.toggle}>
+        {triggerLabel}
+      </SurfaceButton>
+    );
+  };
+
+  // Another sheet would replace the one holding this popover, so the content expands in place.
+  if (compact && insideSheet) {
+    return (
+      <>
+        {renderTrigger()}
+        {resolvedOpen && !passive ? (
+          <PopoverContent mode={mode} testID={props.testID} themeId={themeId}>
+            {content}
+          </PopoverContent>
+        ) : null}
+      </>
+    );
+  }
+
   return (
     <>
       <SurfacePopover
         {...props}
-        anchor={() => {
-          const controls = {
-            open: resolvedOpen,
-            close: () => change(false),
-            toggle: () => change(!resolvedOpen),
-          };
-          if (anchor) return anchor(controls);
-          return triggerIcon ? (
-            <IconButton
-              disabled={disabled}
-              icon={triggerIcon}
-              interactionPolicy={props.interactionPolicy}
-              label={triggerLabel}
-              testID={props.testID ? `${props.testID}-trigger` : undefined}
-              onPress={controls.toggle}
-            />
-          ) : (
-            <SurfaceButton disabled={disabled} onPress={controls.toggle}>
-              {triggerLabel}
-            </SurfaceButton>
-          );
-        }}
+        anchor={renderTrigger}
         open={resolvedOpen && !compact}
         onOpenChange={change}
       >

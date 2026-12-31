@@ -9,12 +9,15 @@ import type { ZoraBaseProps } from './base';
 
 export type PopoverAnchorRenderProps = SurfacePopoverAnchorRenderProps;
 export type PopoverPlacement = SurfacePopoverPlacement;
-/** `responsive` presents in the bottom sheet on compact widths and anchored on wider ones. */
-export type PopoverPresentation = 'anchored' | 'responsive';
+/**
+ * `responsive` presents in the bottom sheet on compact widths and anchored on wider ones.
+ * `inline` also uses the sheet on compact widths, but renders the children in place on wider ones.
+ */
+export type PopoverPresentation = 'anchored' | 'inline' | 'responsive';
 
 interface PopoverBaseProps extends Omit<SurfacePopoverProps, 'anchor'>, ZoraBaseProps {
   disabled?: boolean;
-  /** The `responsive` presentation needs the bottom sheet capability of `ZoraProvider`. */
+  /** The `responsive` and `inline` presentations need the bottom sheet capability of `ZoraProvider`. */
   presentation?: PopoverPresentation;
 }
 
