@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.16.0",
+      "value": "v36.17.0",
       "color": "cb3837"
     },
     {
@@ -1155,7 +1155,6 @@
       "dependencies": [
         "src/features/button/public.ts",
         "src/features/icon/public.ts",
-        "src/features/icon/utils/resolveIconSize.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -1315,6 +1314,17 @@
       ],
       "exports": [
         "callToActionButtonMeta"
+      ]
+    },
+    {
+      "path": "src/features/button/composition/useInFieldButtonSlot.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/types/control.ts"
+      ],
+      "exports": [
+        "useInFieldButtonSlot"
       ]
     },
     {
@@ -1694,6 +1704,7 @@
         "src/features/card/utils/resolveCardThemeRecipe.ts",
         "src/features/card/utils/resolveCardVariant.ts",
         "src/features/card/utils/themeRecipeMeta.ts",
+        "src/features/layout/composition/useContainerHeaderLayout.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -1711,6 +1722,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/card/public.ts",
+        "src/features/layout/composition/useContainerHeaderLayout.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -1729,7 +1741,6 @@
         "src/features/badge/utils/resolveBadgeRecipe.ts",
         "src/features/card/public.ts",
         "src/features/icon/public.ts",
-        "src/features/icon/utils/resolveIconSize.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -2213,7 +2224,6 @@
       "dependencies": [
         "src/features/chip/utils/resolveChipColors.ts",
         "src/features/icon/public.ts",
-        "src/features/icon/utils/resolveIconSize.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -2983,9 +2993,9 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/icon/public.ts",
-        "src/features/icon/utils/resolveIconSize.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/theme/composition/useZoraTheme.ts",
         "src/features/typography/public.ts",
         "src/types/description-list.ts"
       ],
@@ -3743,7 +3753,9 @@
       "path": "src/features/form/select/composition/SelectFieldTrigger.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/button/composition/useInFieldButtonSlot.ts",
         "src/features/button/public.ts",
+        "src/features/form/select/composition/useSelectControlSize.ts",
         "src/features/icon/public.ts",
         "src/features/layout/public.ts",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -3834,6 +3846,7 @@
       "dependencies": [
         "src/features/button/public.ts",
         "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "src/features/form/select/composition/useSelectControlSize.ts",
         "src/features/icon/public.ts",
         "src/features/image/public.ts",
         "src/types/select.ts"
@@ -3851,6 +3864,17 @@
       ],
       "exports": [
         "useSelectController"
+      ]
+    },
+    {
+      "path": "src/features/form/select/composition/useSelectControlSize.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/types/control.ts"
+      ],
+      "exports": [
+        "useSelectControlSize"
       ]
     },
     {
@@ -3920,8 +3944,8 @@
       "path": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/button/composition/useInFieldButtonSlot.ts",
         "src/features/button/public.ts",
-        "src/features/icon/utils/resolveIconSize.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/types/control.ts",
@@ -5232,16 +5256,6 @@
       ]
     },
     {
-      "path": "src/features/icon/utils/resolveIconSize.ts",
-      "isEntrypoint": false,
-      "dependencies": [
-        "src/types/control.ts"
-      ],
-      "exports": [
-        "resolveIconSize"
-      ]
-    },
-    {
       "path": "src/features/image/adapters/inbound/Image.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -5383,6 +5397,7 @@
         "src/features/layout/constants.ts",
         "src/features/layout/utils/resolvePageMaxWidth.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/theme/composition/useZoraTheme.ts",
         "src/types/layout.ts"
       ],
       "exports": [
@@ -5452,6 +5467,16 @@
       ],
       "exports": [
         "appShellMeta"
+      ]
+    },
+    {
+      "path": "src/features/layout/composition/useContainerHeaderLayout.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/breakpoints.ts"
+      ],
+      "exports": [
+        "useContainerHeaderLayout"
       ]
     },
     {
@@ -6209,6 +6234,7 @@
       "dependencies": [
         "src/features/icon/public.ts",
         "src/features/layout/public.ts",
+        "src/features/navigator/utils/resolveNavigationItemGeometry.ts",
         "src/features/pressable/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -6227,6 +6253,16 @@
       "exports": [
         "NavigatorView",
         "NavigatorViewProps"
+      ]
+    },
+    {
+      "path": "src/features/navigator/utils/resolveNavigationItemGeometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/navigator.ts"
+      ],
+      "exports": [
+        "resolveNavigationItemGeometry"
       ]
     },
     {
@@ -6409,7 +6445,6 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/icon/public.ts",
-        "src/features/icon/utils/resolveIconSize.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
@@ -6704,7 +6739,6 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/icon/public.ts",
-        "src/features/icon/utils/resolveIconSize.ts",
         "src/features/layout/public.ts",
         "src/features/rating/utils/resolveRatingSegments.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
@@ -7499,6 +7533,7 @@
       "path": "src/features/section/adapters/inbound/SectionHeader.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/layout/composition/useContainerHeaderLayout.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/typography/public.ts",
@@ -8996,10 +9031,15 @@
         "createThemeCapabilityExecutor",
         "createZoraThemeConfig",
         "resolveProgressBarHeight",
+        "resolveZoraGeometryPolicy",
         "resolveZoraThemeSwatchPaint",
+        "ZoraComponentGeometry",
         "ZoraComputedTheme",
         "ZoraComputedThemeMode",
         "zoraDefaultTheme",
+        "ZoraDimensionExpectation",
+        "ZoraDimensions",
+        "ZoraGeometryPolicy",
         "ZoraTheme",
         "ZoraThemeCompilationDiagnostic",
         "ZoraThemeCompilationDiagnosticCode",
@@ -9022,16 +9062,21 @@
         "createThemeCapabilityExecutor",
         "createZoraThemeConfig",
         "resolveProgressBarHeight",
+        "resolveZoraGeometryPolicy",
         "resolveZoraThemeSwatchPaint",
         "useZoraTheme",
         "withZoraThemeScope",
         "ZoraBaseProps",
         "ZoraColor",
         "ZoraColorValue",
+        "ZoraComponentGeometry",
         "ZoraComputedTheme",
         "ZoraComputedThemeMode",
         "zoraDefaultTheme",
+        "ZoraDimensionExpectation",
+        "ZoraDimensions",
         "ZoraEmphasis",
+        "ZoraGeometryPolicy",
         "ZoraPaletteColor",
         "ZoraProvider",
         "ZoraProviderProps",
@@ -9116,6 +9161,17 @@
       ],
       "exports": [
         "resolveThemeModeToggleState"
+      ]
+    },
+    {
+      "path": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/layout/utils/resolvePageMaxWidth.ts",
+        "src/types/geometry.ts"
+      ],
+      "exports": [
+        "resolveZoraGeometryPolicy"
       ]
     },
     {
@@ -9335,7 +9391,6 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/icon/public.ts",
-        "src/features/icon/utils/resolveIconSize.ts",
         "src/features/image/public.ts",
         "src/features/layout/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
@@ -10615,6 +10670,7 @@
         "resolveSelectionEventIntent",
         "resolveTimeGridNextFocusId",
         "resolveTimeGridVisibleIntervals",
+        "resolveZoraGeometryPolicy",
         "resolveZoraThemeRecipeTokenOptions",
         "resolveZoraThemeSwatchPaint",
         "RichText",
@@ -10845,6 +10901,7 @@
         "ZoraComponentEventPayloadFieldMeta",
         "ZoraComponentEventPayloadFieldType",
         "ZoraComponentEventPayloadKind",
+        "ZoraComponentGeometry",
         "ZoraComponentI18nMeta",
         "ZoraComponentManifestPolicy",
         "ZoraComponentMeta",
@@ -10859,7 +10916,10 @@
         "ZoraComputedTheme",
         "ZoraComputedThemeMode",
         "zoraDefaultTheme",
+        "ZoraDimensionExpectation",
+        "ZoraDimensions",
         "ZoraEmphasis",
+        "ZoraGeometryPolicy",
         "ZoraPaletteColor",
         "ZoraProvider",
         "ZoraProviderProps",
@@ -11530,6 +11590,17 @@
         "GanttTaskRange",
         "GanttTaskResizeEvent",
         "GanttWeekday"
+      ]
+    },
+    {
+      "path": "src/types/geometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ZoraComponentGeometry",
+        "ZoraDimensionExpectation",
+        "ZoraDimensions",
+        "ZoraGeometryPolicy"
       ]
     },
     {
@@ -17049,7 +17120,7 @@
       "modulePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
       "sourceLocation": {
         "filePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-        "line": 17,
+        "line": 18,
         "column": 14
       },
       "exportPaths": [
@@ -18378,7 +18449,7 @@
       "modulePath": "src/features/card/adapters/inbound/Card.tsx",
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/Card.tsx",
-        "line": 24,
+        "line": 25,
         "column": 14
       },
       "exportPaths": [
@@ -18702,6 +18773,13 @@
           "name": "nativeID",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
           "required": false,
           "description": null
         },
@@ -24767,7 +24845,7 @@
       "modulePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
       "sourceLocation": {
         "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
-        "line": 20,
+        "line": 22,
         "column": 14
       },
       "exportPaths": [
@@ -25339,6 +25417,13 @@
           "name": "nativeID",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
           "required": false,
           "description": null
         },
@@ -30852,6 +30937,13 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "kind": "property",
           "type": "Responsive<number> | undefined",
@@ -36074,7 +36166,7 @@
       "modulePath": "src/features/card/adapters/inbound/MediaCard.tsx",
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/MediaCard.tsx",
-        "line": 14,
+        "line": 15,
         "column": 14
       },
       "exportPaths": [
@@ -36178,7 +36270,7 @@
       "modulePath": "src/features/card/adapters/inbound/MetricCard.tsx",
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/MetricCard.tsx",
-        "line": 17,
+        "line": 18,
         "column": 14
       },
       "exportPaths": [
@@ -36508,7 +36600,7 @@
       "modulePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 19,
+        "line": 21,
         "column": 14
       },
       "exportPaths": [
@@ -42172,6 +42264,44 @@
       "structuredRows": []
     },
     {
+      "name": "resolveZoraGeometryPolicy",
+      "title": null,
+      "description": "Resolves the geometry ZORA's default recipes apply under one theme, for consumers and policy\nevaluators. Every value comes from the Surface, Navigator or ZORA owner of that geometry.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZoraGeometryPolicy"
+      ],
+      "signatures": [
+        {
+          "label": "(theme: SurfaceTheme) => ZoraGeometryPolicy",
+          "parameters": [
+            {
+              "name": "theme",
+              "type": "SurfaceTheme",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "ZoraGeometryPolicy",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "resolveZoraThemeRecipeTokenOptions",
       "title": null,
       "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
@@ -43238,7 +43368,7 @@
       "modulePath": "src/features/layout/adapters/inbound/Screen.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Screen.tsx",
-        "line": 59,
+        "line": 68,
         "column": 14
       },
       "exportPaths": [
@@ -45297,7 +45427,7 @@
       "modulePath": "src/features/section/adapters/inbound/SectionHeader.tsx",
       "sourceLocation": {
         "filePath": "src/features/section/adapters/inbound/SectionHeader.tsx",
-        "line": 52,
+        "line": 49,
         "column": 14
       },
       "exportPaths": [
@@ -48272,6 +48402,13 @@
           "name": "nativeID",
           "kind": "property",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
           "required": false,
           "description": null
         },
@@ -51857,7 +51994,7 @@
       "modulePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 158,
+        "line": 160,
         "column": 14
       },
       "exportPaths": [
@@ -56003,6 +56140,13 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "kind": "property",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "kind": "property",
           "type": "Responsive<number> | undefined",
@@ -57231,6 +57375,60 @@
       "structuredRows": []
     },
     {
+      "name": "ZoraComponentGeometry",
+      "title": null,
+      "description": "Resolved geometry of one semantic component role.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZoraDimensionExpectation",
+        "ZoraDimensions"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "defaultSize",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "densities",
+          "kind": "property",
+          "type": "Readonly<Record<string, { readonly dimensions?: ZoraDimensions; readonly size?: string; }>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "dimensions",
+          "kind": "property",
+          "type": "Readonly<Record<string, ZoraDimensionExpectation>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "sizes",
+          "kind": "property",
+          "type": "Readonly<Record<string, Readonly<Record<string, ZoraDimensionExpectation>>>> | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "ZoraComponentI18nMeta",
       "title": null,
       "description": null,
@@ -57926,6 +58124,65 @@
       "structuredRows": []
     },
     {
+      "name": "ZoraDimensionExpectation",
+      "title": null,
+      "description": "A measured dimension must equal `equals` or reach at least `min`, in logical units.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "equals",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "min",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ZoraDimensions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "ZoraEmphasis",
       "title": null,
       "description": null,
@@ -57945,6 +58202,66 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ZoraGeometryPolicy",
+      "title": null,
+      "description": "Serializable geometry policy resolved from one theme. Measurement tolerance belongs to the\nevaluator that compares against it and is therefore not part of the policy.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geometry.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geometry.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZoraComponentGeometry"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "components",
+          "kind": "property",
+          "type": "Readonly<Record<string, ZoraComponentGeometry>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "gutters",
+          "kind": "property",
+          "type": "readonly { readonly inline: number; readonly minWidth: number; }[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "spacing",
+          "kind": "property",
+          "type": "Readonly<Record<string, number>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "targets",
+          "kind": "property",
+          "type": "{ readonly comfort: number; readonly fineComfort: number; readonly floor: number; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "version",
+          "kind": "property",
+          "type": "1",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -64674,7 +64991,7 @@
       "modulePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
       "sourceLocation": {
         "filePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-        "line": 17,
+        "line": 18,
         "column": 14
       },
       "exportPaths": [
@@ -66056,7 +66373,7 @@
       "modulePath": "src/features/card/adapters/inbound/Card.tsx",
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/Card.tsx",
-        "line": 24,
+        "line": 25,
         "column": 14
       },
       "exportPaths": [
@@ -66312,6 +66629,12 @@
         {
           "name": "nativeID",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
           "required": false,
           "description": null
         },
@@ -68835,7 +69158,7 @@
       "modulePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
       "sourceLocation": {
         "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
-        "line": 20,
+        "line": 22,
         "column": 14
       },
       "exportPaths": [
@@ -69127,6 +69450,12 @@
         {
           "name": "nativeID",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
           "required": false,
           "description": null
         },
@@ -71629,6 +71958,12 @@
         {
           "name": "nativeID",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onLayout",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
           "required": false,
           "description": null
         },
@@ -74492,7 +74827,7 @@
       "modulePath": "src/features/card/adapters/inbound/MediaCard.tsx",
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/MediaCard.tsx",
-        "line": 14,
+        "line": 15,
         "column": 14
       },
       "exportPaths": [
@@ -74822,7 +75157,7 @@
       "modulePath": "src/features/card/adapters/inbound/MetricCard.tsx",
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/MetricCard.tsx",
-        "line": 17,
+        "line": 18,
         "column": 14
       },
       "exportPaths": [
@@ -75806,7 +76141,7 @@
       "modulePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 19,
+        "line": 21,
         "column": 14
       },
       "exportPaths": [
@@ -79191,7 +79526,7 @@
       "modulePath": "src/features/layout/adapters/inbound/Screen.tsx",
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Screen.tsx",
-        "line": 59,
+        "line": 68,
         "column": 14
       },
       "exportPaths": [
@@ -80835,7 +81170,7 @@
       "modulePath": "src/features/section/adapters/inbound/SectionHeader.tsx",
       "sourceLocation": {
         "filePath": "src/features/section/adapters/inbound/SectionHeader.tsx",
-        "line": 52,
+        "line": 49,
         "column": 14
       },
       "exportPaths": [
@@ -82537,6 +82872,12 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -84083,7 +84424,7 @@
       "modulePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 158,
+        "line": 160,
         "column": 14
       },
       "exportPaths": [
@@ -86915,6 +87256,12 @@
           "description": null
         },
         {
+          "name": "onLayout",
+          "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "opacity",
           "type": "Responsive<number> | undefined",
           "required": false,
@@ -88255,7 +88602,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-        "line": 29,
+        "line": 30,
         "column": 1
       }
     },
@@ -88266,7 +88613,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-        "line": 82,
+        "line": 83,
         "column": 1
       }
     },
@@ -88277,7 +88624,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-        "line": 126,
+        "line": 127,
         "column": 1
       }
     },
@@ -88288,7 +88635,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-        "line": 146,
+        "line": 147,
         "column": 1
       }
     },
@@ -88299,7 +88646,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-        "line": 155,
+        "line": 156,
         "column": 1
       }
     },
@@ -88310,7 +88657,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-        "line": 161,
+        "line": 162,
         "column": 1
       }
     },
@@ -88443,6 +88790,17 @@
       "sourceLocation": {
         "filePath": "src/features/button/adapters/inbound/PaletteIconButton.tsx",
         "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "useInFieldButtonSlot",
+      "description": "Resolves the icon button painted inside a field of the given size: one size down so it fits the\nfield, plus the inline space that keeps its effective target clear of neighboring slots.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/button/composition/useInFieldButtonSlot.ts",
+        "line": 11,
         "column": 1
       }
     },
@@ -89355,7 +89713,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/Card.tsx",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -89366,7 +89724,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/MediaCard.tsx",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -89377,7 +89735,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/MediaCard.tsx",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -89388,7 +89746,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/MediaCard.tsx",
-        "line": 51,
+        "line": 53,
         "column": 9
       }
     },
@@ -89399,7 +89757,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/card/adapters/inbound/MetricCard.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -91588,7 +91946,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
-        "line": 25,
+        "line": 27,
         "column": 1
       }
     },
@@ -91599,7 +91957,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
-        "line": 32,
+        "line": 34,
         "column": 1
       }
     },
@@ -91610,7 +91968,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
-        "line": 39,
+        "line": 41,
         "column": 1
       }
     },
@@ -91621,7 +91979,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
-        "line": 50,
+        "line": 52,
         "column": 1
       }
     },
@@ -91632,7 +91990,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
-        "line": 59,
+        "line": 62,
         "column": 9
       }
     },
@@ -92545,7 +92903,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -92589,7 +92947,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectOptionRow.tsx",
-        "line": 14,
+        "line": 16,
         "column": 1
       }
     },
@@ -92633,7 +92991,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectTrigger.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -92645,6 +93003,17 @@
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/useSelectController.ts",
         "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "useSelectControlSize",
+      "description": "Resolves the Surface control geometry of a Select in its selected density.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/form/select/composition/useSelectControlSize.ts",
+        "line": 7,
         "column": 1
       }
     },
@@ -92677,7 +93046,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -92688,7 +93057,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 42,
+        "line": 45,
         "column": 9
       }
     },
@@ -92699,7 +93068,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 48,
+        "line": 51,
         "column": 9
       }
     },
@@ -92710,7 +93079,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 97,
+        "line": 101,
         "column": 1
       }
     },
@@ -92721,29 +93090,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 128,
+        "line": 130,
         "column": 1
       }
     },
     {
-      "name": "resolveButtonWidth",
-      "description": "Resolves the rendered width of an in-input icon button, matching the Surface control height.",
+      "name": "AccessoryButton",
+      "description": "Renders one in-field action as the icon button that fits the field size.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 136,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveAccessoryWidth",
-      "description": "Resolves the width the consumer accessory occupies beside the clear action.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "line": 141,
+        "line": 142,
         "column": 1
       }
     },
@@ -95773,17 +96131,6 @@
       }
     },
     {
-      "name": "resolveIconSize",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/icon/utils/resolveIconSize.ts",
-        "line": 3,
-        "column": 1
-      }
-    },
-    {
       "name": "ImageInner",
       "description": "Renders the resolved image source or the canonical ZORA image placeholder.",
       "see": [],
@@ -95911,7 +96258,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/Screen.tsx",
-        "line": 11,
+        "line": 16,
         "column": 1
       }
     },
@@ -95967,6 +96314,17 @@
       "sourceLocation": {
         "filePath": "src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx",
         "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "useContainerHeaderLayout",
+      "description": "Lays out a heading beside its actions from the header's own width, so a narrow panel in a wide\nwindow stacks them. Attach `onLayout` to the header row.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/layout/composition/useContainerHeaderLayout.ts",
+        "line": 9,
         "column": 1
       }
     },
@@ -96714,7 +97072,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 22,
+        "line": 24,
         "column": 1
       }
     },
@@ -96725,7 +97083,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 90,
+        "line": 101,
         "column": 1
       }
     },
@@ -96736,7 +97094,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 135,
+        "line": 149,
         "column": 1
       }
     },
@@ -96747,7 +97105,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 151,
+        "line": 165,
         "column": 1
       }
     },
@@ -96758,7 +97116,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 160,
+        "line": 174,
         "column": 1
       }
     },
@@ -96769,7 +97127,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 165,
+        "line": 179,
         "column": 1
       }
     },
@@ -96780,7 +97138,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 177,
+        "line": 191,
         "column": 1
       }
     },
@@ -96791,7 +97149,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-        "line": 182,
+        "line": 196,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNavigationItemGeometry",
+      "description": "Selects the Navigator-owned bar and item geometry of one rendered presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigator/utils/resolveNavigationItemGeometry.ts",
+        "line": 6,
         "column": 1
       }
     },
@@ -96978,7 +97347,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 37,
+        "line": 36,
         "column": 1
       }
     },
@@ -96989,7 +97358,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 52,
+        "line": 54,
         "column": 1
       }
     },
@@ -97000,7 +97369,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "line": 59,
+        "line": 70,
         "column": 1
       }
     },
@@ -98067,7 +98436,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/section/adapters/inbound/SectionHeader.tsx",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -100107,6 +100476,94 @@
       }
     },
     {
+      "name": "resolveZoraGeometryPolicy",
+      "description": "Resolves the geometry ZORA's default recipes apply under one theme, for consumers and policy\nevaluators. Every value comes from the Surface, Navigator or ZORA owner of that geometry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveControlRoles",
+      "description": "Resolves the roles painted from Surface control, density and card geometry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSizedRole",
+      "description": "Resolves the S/M/L dimensions of a labeled control or field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveIconButtonRole",
+      "description": "Resolves the square S/M/L dimensions of an icon-only control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSizes",
+      "description": "Builds a role whose default size is Surface's comfortable control size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "line": 105,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCardDimensions",
+      "description": "Resolves the card padding and radius of one density.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNavigationRoles",
+      "description": "Maps Navigator-owned navigation chrome geometry onto policy roles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGutterBands",
+      "description": "Lists the page gutter bands by asking Surface's resolver for every width a ZORA page can take,\nso the breakpoints stay owned by Surface.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "line": 135,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveZoraScopedThemeId",
       "description": null,
       "see": [],
@@ -101743,6 +102200,14 @@
       "sourcePath": "src/features/time-grid/application/resolveTimeGridVisibleIntervals.ts",
       "symbolName": "resolveTimeGridVisibleIntervals",
       "description": "Resolves the ordered interval placements visible in both world-space axes.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveZoraGeometryPolicy",
+      "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+      "symbolName": "resolveZoraGeometryPolicy",
+      "description": "Resolves the geometry ZORA's default recipes apply under one theme, for consumers and policy\nevaluators. Every value comes from the Surface, Navigator or ZORA owner of that geometry.",
       "isReadme": false
     },
     {
@@ -107957,7 +108422,17 @@
       },
       {
         "fromPath": "src/features/theme/node.ts",
+        "toPath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "sourcePath": "src/features/theme/node.ts"
+      },
+      {
+        "fromPath": "src/features/theme/node.ts",
         "toPath": "src/features/theme/zoraDefaultTheme.ts",
+        "sourcePath": "src/features/theme/node.ts"
+      },
+      {
+        "fromPath": "src/features/theme/node.ts",
+        "toPath": "src/types/geometry.ts",
         "sourcePath": "src/features/theme/node.ts"
       },
       {
@@ -107992,7 +108467,17 @@
       },
       {
         "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
         "toPath": "src/features/theme/zoraDefaultTheme.ts",
+        "sourcePath": "src/features/theme/public.ts"
+      },
+      {
+        "fromPath": "src/features/theme/public.ts",
+        "toPath": "src/types/geometry.ts",
         "sourcePath": "src/features/theme/public.ts"
       },
       {
@@ -108394,6 +108879,16 @@
         "fromPath": "src/features/badge/utils/resolveBadgeRecipe.ts",
         "toPath": "src/types/theme.ts",
         "sourcePath": "src/features/badge/utils/resolveBadgeRecipe.ts"
+      },
+      {
+        "fromPath": "src/features/button/composition/useInFieldButtonSlot.ts",
+        "toPath": "src/types/control.ts",
+        "sourcePath": "src/features/button/composition/useInFieldButtonSlot.ts"
+      },
+      {
+        "fromPath": "src/features/button/composition/useInFieldButtonSlot.ts",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/button/composition/useInFieldButtonSlot.ts"
       },
       {
         "fromPath": "src/features/button/utils/resolveButtonRecipe.ts",
@@ -109121,9 +109616,9 @@
         "sourcePath": "src/features/grid-view/application/resolveScrollEventSource.ts"
       },
       {
-        "fromPath": "src/features/icon/utils/resolveIconSize.ts",
-        "toPath": "src/types/control.ts",
-        "sourcePath": "src/features/icon/utils/resolveIconSize.ts"
+        "fromPath": "src/features/layout/composition/useContainerHeaderLayout.ts",
+        "toPath": "src/constants/breakpoints.ts",
+        "sourcePath": "src/features/layout/composition/useContainerHeaderLayout.ts"
       },
       {
         "fromPath": "src/features/layout/utils/createScrollGestureLock.ts",
@@ -109174,6 +109669,11 @@
         "fromPath": "src/features/matrix-grid/application/resolveMatrixGridSelection.ts",
         "toPath": "src/types/selection.ts",
         "sourcePath": "src/features/matrix-grid/application/resolveMatrixGridSelection.ts"
+      },
+      {
+        "fromPath": "src/features/navigator/utils/resolveNavigationItemGeometry.ts",
+        "toPath": "src/types/navigator.ts",
+        "sourcePath": "src/features/navigator/utils/resolveNavigationItemGeometry.ts"
       },
       {
         "fromPath": "src/features/pagination/utils/resolvePaginationState.ts",
@@ -109844,6 +110344,16 @@
         "fromPath": "src/features/theme/utils/resolveThemeModeToggleState.ts",
         "toPath": "src/types/theme.ts",
         "sourcePath": "src/features/theme/utils/resolveThemeModeToggleState.ts"
+      },
+      {
+        "fromPath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "toPath": "src/types/geometry.ts",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromPath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "toPath": "src/features/layout/utils/resolvePageMaxWidth.ts",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
       },
       {
         "fromPath": "src/features/theme/utils/resolveZoraScopedThemeId.ts",
@@ -110667,11 +111177,6 @@
       },
       {
         "fromPath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-        "toPath": "src/features/icon/utils/resolveIconSize.ts",
-        "sourcePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx"
-      },
-      {
-        "fromPath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx"
       },
@@ -111052,6 +111557,11 @@
       },
       {
         "fromPath": "src/features/card/adapters/inbound/Card.tsx",
+        "toPath": "src/features/layout/composition/useContainerHeaderLayout.ts",
+        "sourcePath": "src/features/card/adapters/inbound/Card.tsx"
+      },
+      {
+        "fromPath": "src/features/card/adapters/inbound/Card.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/card/adapters/inbound/Card.tsx"
       },
@@ -111107,6 +111617,11 @@
       },
       {
         "fromPath": "src/features/card/adapters/inbound/MediaCard.tsx",
+        "toPath": "src/features/layout/composition/useContainerHeaderLayout.ts",
+        "sourcePath": "src/features/card/adapters/inbound/MediaCard.tsx"
+      },
+      {
+        "fromPath": "src/features/card/adapters/inbound/MediaCard.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/card/adapters/inbound/MediaCard.tsx"
       },
@@ -111148,11 +111663,6 @@
       {
         "fromPath": "src/features/card/adapters/inbound/MetricCard.tsx",
         "toPath": "src/features/icon/public.ts",
-        "sourcePath": "src/features/card/adapters/inbound/MetricCard.tsx"
-      },
-      {
-        "fromPath": "src/features/card/adapters/inbound/MetricCard.tsx",
-        "toPath": "src/features/icon/utils/resolveIconSize.ts",
         "sourcePath": "src/features/card/adapters/inbound/MetricCard.tsx"
       },
       {
@@ -111438,11 +111948,6 @@
       {
         "fromPath": "src/features/chip/adapters/inbound/Chip.tsx",
         "toPath": "src/features/icon/public.ts",
-        "sourcePath": "src/features/chip/adapters/inbound/Chip.tsx"
-      },
-      {
-        "fromPath": "src/features/chip/adapters/inbound/Chip.tsx",
-        "toPath": "src/features/icon/utils/resolveIconSize.ts",
         "sourcePath": "src/features/chip/adapters/inbound/Chip.tsx"
       },
       {
@@ -111817,17 +112322,17 @@
       },
       {
         "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
-        "toPath": "src/features/icon/utils/resolveIconSize.ts",
-        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
-      },
-      {
-        "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
       },
       {
         "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
+        "fromPath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
         "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
       },
       {
@@ -112142,6 +112647,11 @@
       },
       {
         "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "toPath": "src/features/button/composition/useInFieldButtonSlot.ts",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "toPath": "src/features/button/public.ts",
         "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
       },
@@ -112163,6 +112673,11 @@
       {
         "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "toPath": "src/features/form/select/composition/useSelectControlSize.ts",
         "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
       },
       {
@@ -112296,6 +112811,11 @@
         "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
       },
       {
+        "fromPath": "src/features/form/select/composition/SelectTrigger.tsx",
+        "toPath": "src/features/form/select/composition/useSelectControlSize.ts",
+        "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
+      },
+      {
         "fromPath": "src/features/form/select/composition/useSelectController.ts",
         "toPath": "src/types/select.ts",
         "sourcePath": "src/features/form/select/composition/useSelectController.ts"
@@ -112304,6 +112824,16 @@
         "fromPath": "src/features/form/select/composition/useSelectController.ts",
         "toPath": "src/features/form/select/composition/getVisibleSelectOptions.ts",
         "sourcePath": "src/features/form/select/composition/useSelectController.ts"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/useSelectControlSize.ts",
+        "toPath": "src/types/control.ts",
+        "sourcePath": "src/features/form/select/composition/useSelectControlSize.ts"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/useSelectControlSize.ts",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/form/select/composition/useSelectControlSize.ts"
       },
       {
         "fromPath": "src/features/game/adapters/inbound/createGameKeyboardEvent.ts",
@@ -112927,6 +113457,11 @@
       },
       {
         "fromPath": "src/features/layout/adapters/inbound/Screen.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/layout/adapters/inbound/Screen.tsx"
+      },
+      {
+        "fromPath": "src/features/layout/adapters/inbound/Screen.tsx",
         "toPath": "src/features/layout/constants.ts",
         "sourcePath": "src/features/layout/adapters/inbound/Screen.tsx"
       },
@@ -113496,6 +114031,11 @@
         "sourcePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx"
       },
       {
+        "fromPath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
+        "toPath": "src/features/navigator/utils/resolveNavigationItemGeometry.ts",
+        "sourcePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx"
+      },
+      {
         "fromPath": "src/features/pagination/adapters/inbound/Pagination.tsx",
         "toPath": "src/types/pagination.ts",
         "sourcePath": "src/features/pagination/adapters/inbound/Pagination.tsx"
@@ -113662,11 +114202,6 @@
       },
       {
         "fromPath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
-        "toPath": "src/features/icon/utils/resolveIconSize.ts",
-        "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
-      },
-      {
-        "fromPath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx",
         "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/popover-menu/adapters/inbound/PopoverMenu.tsx"
       },
@@ -113808,11 +114343,6 @@
       {
         "fromPath": "src/features/rating/adapters/inbound/Rating.tsx",
         "toPath": "src/features/icon/public.ts",
-        "sourcePath": "src/features/rating/adapters/inbound/Rating.tsx"
-      },
-      {
-        "fromPath": "src/features/rating/adapters/inbound/Rating.tsx",
-        "toPath": "src/features/icon/utils/resolveIconSize.ts",
         "sourcePath": "src/features/rating/adapters/inbound/Rating.tsx"
       },
       {
@@ -114178,6 +114708,11 @@
       {
         "fromPath": "src/features/section/adapters/inbound/SectionHeader.tsx",
         "toPath": "src/types/section.ts",
+        "sourcePath": "src/features/section/adapters/inbound/SectionHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/section/adapters/inbound/SectionHeader.tsx",
+        "toPath": "src/features/layout/composition/useContainerHeaderLayout.ts",
         "sourcePath": "src/features/section/adapters/inbound/SectionHeader.tsx"
       },
       {
@@ -114788,11 +115323,6 @@
       {
         "fromPath": "src/features/timeline/adapters/inbound/Timeline.tsx",
         "toPath": "src/features/icon/public.ts",
-        "sourcePath": "src/features/timeline/adapters/inbound/Timeline.tsx"
-      },
-      {
-        "fromPath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "toPath": "src/features/icon/utils/resolveIconSize.ts",
         "sourcePath": "src/features/timeline/adapters/inbound/Timeline.tsx"
       },
       {
@@ -115547,12 +116077,12 @@
       },
       {
         "fromPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "toPath": "src/features/button/public.ts",
+        "toPath": "src/features/button/composition/useInFieldButtonSlot.ts",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
         "fromPath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-        "toPath": "src/features/icon/utils/resolveIconSize.ts",
+        "toPath": "src/features/button/public.ts",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
@@ -118198,6 +118728,24 @@
         "sourcePath": "src/features/avatar/utils/resolveAvatarInitials.ts"
       },
       {
+        "fromSymbol": "useInFieldButtonSlot",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/button/composition/useInFieldButtonSlot.ts"
+      },
+      {
+        "fromSymbol": "useInFieldButtonSlot",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
+        "sourcePath": "src/features/button/composition/useInFieldButtonSlot.ts"
+      },
+      {
+        "fromSymbol": "useInFieldButtonSlot",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/button/composition/useInFieldButtonSlot.ts"
+      },
+      {
         "fromSymbol": "resolveButtonThemeRecipe",
         "toSymbol": "resolveButtonRecipe",
         "callExpression": "resolveButtonRecipe",
@@ -119836,6 +120384,12 @@
         "sourcePath": "src/features/image/utils/resolveImageMaxWidth.ts"
       },
       {
+        "fromSymbol": "useContainerHeaderLayout",
+        "toSymbol": "useContainerBreakpoint",
+        "callExpression": "useContainerBreakpoint",
+        "sourcePath": "src/features/layout/composition/useContainerHeaderLayout.ts"
+      },
+      {
         "fromSymbol": "acquire",
         "toSymbol": "acquire",
         "callExpression": "parent.acquire",
@@ -121348,6 +121902,102 @@
         "sourcePath": "src/features/theme/utils/resolvePaint.ts"
       },
       {
+        "fromSymbol": "resolveZoraGeometryPolicy",
+        "toSymbol": "resolveInteractionTarget",
+        "callExpression": "resolveInteractionTarget",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraGeometryPolicy",
+        "toSymbol": "resolveControlRoles",
+        "callExpression": "resolveControlRoles",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraGeometryPolicy",
+        "toSymbol": "resolveNavigationRoles",
+        "callExpression": "resolveNavigationRoles",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraGeometryPolicy",
+        "toSymbol": "resolveGutterBands",
+        "callExpression": "resolveGutterBands",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveControlRoles",
+        "toSymbol": "resolveSizedRole",
+        "callExpression": "resolveSizedRole",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveControlRoles",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveControlRoles",
+        "toSymbol": "resolveIconButtonRole",
+        "callExpression": "resolveIconButtonRole",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveControlRoles",
+        "toSymbol": "resolveDensityRecipe",
+        "callExpression": "resolveDensityRecipe",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveControlRoles",
+        "toSymbol": "resolveCardDimensions",
+        "callExpression": "resolveCardDimensions",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveSizedRole",
+        "toSymbol": "resolveSizes",
+        "callExpression": "resolveSizes",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveIconButtonRole",
+        "toSymbol": "resolveSizes",
+        "callExpression": "resolveSizes",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveCardDimensions",
+        "toSymbol": "resolveDensityRecipe",
+        "callExpression": "resolveDensityRecipe",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveGutterBands",
+        "toSymbol": "resolvePageMaxWidth",
+        "callExpression": "resolvePageMaxWidth",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+        "toSymbol": "resolvePageGutter",
+        "callExpression": "resolvePageGutter",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
         "fromSymbol": "resolveZoraThemeRecipe",
         "toSymbol": "validateFieldValue",
         "callExpression": "validateFieldValue",
@@ -122819,6 +123469,12 @@
       },
       {
         "fromSymbol": "CardInner",
+        "toSymbol": "useContainerHeaderLayout",
+        "callExpression": "useContainerHeaderLayout",
+        "sourcePath": "src/features/card/adapters/inbound/Card.tsx"
+      },
+      {
+        "fromSymbol": "CardInner",
         "toSymbol": "resolveCardThemeRecipe",
         "callExpression": "resolveCardThemeRecipe",
         "sourcePath": "src/features/card/adapters/inbound/Card.tsx"
@@ -122851,6 +123507,12 @@
         "fromSymbol": "MediaCardInner",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/card/adapters/inbound/MediaCard.tsx"
+      },
+      {
+        "fromSymbol": "MediaCardInner",
+        "toSymbol": "useContainerHeaderLayout",
+        "callExpression": "useContainerHeaderLayout",
         "sourcePath": "src/features/card/adapters/inbound/MediaCard.tsx"
       },
       {
@@ -123964,6 +124626,12 @@
         "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
       },
       {
+        "fromSymbol": "DescriptionListInner",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx"
+      },
+      {
         "fromSymbol": "renderItem",
         "toSymbol": "resolveDirection",
         "callExpression": "resolveDirection",
@@ -124456,6 +125124,24 @@
         "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
       },
       {
+        "fromSymbol": "SelectFieldTrigger",
+        "toSymbol": "useSelectControlSize",
+        "callExpression": "useSelectControlSize",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromSymbol": "SelectFieldTrigger",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromSymbol": "SelectFieldTrigger",
+        "toSymbol": "useInFieldButtonSlot",
+        "callExpression": "useInFieldButtonSlot",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
         "fromSymbol": "SelectInline",
         "toSymbol": "useSelectController",
         "callExpression": "useSelectController",
@@ -124486,6 +125172,18 @@
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
       },
       {
+        "fromSymbol": "SelectOptionRow",
+        "toSymbol": "useInteractionTarget",
+        "callExpression": "useInteractionTarget",
+        "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
+      },
+      {
+        "fromSymbol": "SelectOptionRow",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
+      },
+      {
         "fromSymbol": "src/features/form/select/composition/SelectOptionRow.tsx",
         "toSymbol": "onSelect",
         "callExpression": "onSelect",
@@ -124496,6 +125194,12 @@
         "toSymbol": "useWindowDimensions",
         "callExpression": "useWindowDimensions",
         "sourcePath": "src/features/form/select/composition/SelectOptionsList.tsx"
+      },
+      {
+        "fromSymbol": "SelectTrigger",
+        "toSymbol": "useSelectControlSize",
+        "callExpression": "useSelectControlSize",
+        "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
       },
       {
         "fromSymbol": "src/features/form/select/composition/useSelectController.ts",
@@ -124532,6 +125236,24 @@
         "toSymbol": "onSearchChange",
         "callExpression": "onSearchChange",
         "sourcePath": "src/features/form/select/composition/useSelectController.ts"
+      },
+      {
+        "fromSymbol": "useSelectControlSize",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/form/select/composition/useSelectControlSize.ts"
+      },
+      {
+        "fromSymbol": "useSelectControlSize",
+        "toSymbol": "resolveDensityRecipe",
+        "callExpression": "resolveDensityRecipe",
+        "sourcePath": "src/features/form/select/composition/useSelectControlSize.ts"
+      },
+      {
+        "fromSymbol": "useSelectControlSize",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/form/select/composition/useSelectControlSize.ts"
       },
       {
         "fromSymbol": "createGameMeasurementEvent",
@@ -125675,8 +126397,32 @@
       },
       {
         "fromSymbol": "ScreenInner",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/layout/adapters/inbound/Screen.tsx"
+      },
+      {
+        "fromSymbol": "ScreenInner",
+        "toSymbol": "useResponsiveRuntime",
+        "callExpression": "useResponsiveRuntime",
+        "sourcePath": "src/features/layout/adapters/inbound/Screen.tsx"
+      },
+      {
+        "fromSymbol": "ScreenInner",
+        "toSymbol": "useContainerBreakpoint",
+        "callExpression": "useContainerBreakpoint",
+        "sourcePath": "src/features/layout/adapters/inbound/Screen.tsx"
+      },
+      {
+        "fromSymbol": "ScreenInner",
         "toSymbol": "resolvePageMaxWidth",
         "callExpression": "resolvePageMaxWidth",
+        "sourcePath": "src/features/layout/adapters/inbound/Screen.tsx"
+      },
+      {
+        "fromSymbol": "ScreenInner",
+        "toSymbol": "resolvePageGutter",
+        "callExpression": "resolvePageGutter",
         "sourcePath": "src/features/layout/adapters/inbound/Screen.tsx"
       },
       {
@@ -126223,6 +126969,12 @@
         "fromSymbol": "NavigatorViewInner",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx"
+      },
+      {
+        "fromSymbol": "NavigatorViewInner",
+        "toSymbol": "resolveNavigationItemGeometry",
+        "callExpression": "resolveNavigationItemGeometry",
         "sourcePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx"
       },
       {
@@ -127034,6 +127786,12 @@
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
         "sourcePath": "src/features/section/adapters/inbound/ScreenSection.tsx"
+      },
+      {
+        "fromSymbol": "SectionHeaderInner",
+        "toSymbol": "useContainerHeaderLayout",
+        "callExpression": "useContainerHeaderLayout",
+        "sourcePath": "src/features/section/adapters/inbound/SectionHeader.tsx"
       },
       {
         "fromSymbol": "src/features/section/adapters/inbound/SectionHeader.tsx",
@@ -128699,6 +129457,18 @@
       },
       {
         "fromSymbol": "TextInputInner",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "TextInputInner",
+        "toSymbol": "useInFieldButtonSlot",
+        "callExpression": "useInFieldButtonSlot",
+        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
+      },
+      {
+        "fromSymbol": "TextInputInner",
         "toSymbol": "renderAccessory",
         "callExpression": "renderAccessory",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
@@ -128729,14 +129499,8 @@
       },
       {
         "fromSymbol": "TextInputInner",
-        "toSymbol": "resolveButtonWidth",
-        "callExpression": "resolveButtonWidth",
-        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
-      },
-      {
-        "fromSymbol": "TextInputInner",
-        "toSymbol": "resolveAccessoryWidth",
-        "callExpression": "resolveAccessoryWidth",
+        "toSymbol": "resolveIconSize",
+        "callExpression": "resolveIconSize",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
@@ -128752,15 +129516,9 @@
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
-        "fromSymbol": "resolveAccessoryWidth",
-        "toSymbol": "resolveButtonWidth",
-        "callExpression": "resolveButtonWidth",
-        "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
-      },
-      {
-        "fromSymbol": "resolveAccessoryWidth",
-        "toSymbol": "resolveIconSize",
-        "callExpression": "resolveIconSize",
+        "fromSymbol": "AccessoryButton",
+        "toSymbol": "useInFieldButtonSlot",
+        "callExpression": "useInFieldButtonSlot",
         "sourcePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx"
       },
       {
@@ -132391,6 +133149,11 @@
       },
       {
         "fromSymbol": "CardProps",
+        "toType": "LayoutChangeEvent",
+        "sourcePath": "src/types/card.ts"
+      },
+      {
+        "fromSymbol": "CardProps",
         "toType": "React",
         "sourcePath": "src/types/card.ts"
       },
@@ -134881,6 +135644,11 @@
       },
       {
         "fromSymbol": "DividerProps",
+        "toType": "LayoutChangeEvent",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "DividerProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/layout.ts"
       },
@@ -134947,6 +135715,11 @@
       {
         "fromSymbol": "GridProps",
         "toType": "InteractionPolicy",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "GridProps",
+        "toType": "LayoutChangeEvent",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -135227,6 +136000,11 @@
       {
         "fromSymbol": "ViewProps",
         "toType": "InteractionPolicy",
+        "sourcePath": "src/types/layout.ts"
+      },
+      {
+        "fromSymbol": "ViewProps",
+        "toType": "LayoutChangeEvent",
         "sourcePath": "src/types/layout.ts"
       },
       {
@@ -136496,6 +137274,11 @@
       },
       {
         "fromSymbol": "SurfaceProps",
+        "toType": "LayoutChangeEvent",
+        "sourcePath": "src/types/surface.ts"
+      },
+      {
+        "fromSymbol": "SurfaceProps",
         "toType": "RadiusValue",
         "sourcePath": "src/types/surface.ts"
       },
@@ -137038,6 +137821,41 @@
         "fromSymbol": "resolveZoraThemeSwatchPaint",
         "toType": "ZoraThemeMode",
         "sourcePath": "src/features/theme/resolveZoraThemeSwatchPaint.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraGeometryPolicy",
+        "toType": "SurfaceTheme",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "resolveZoraGeometryPolicy",
+        "toType": "ZoraGeometryPolicy",
+        "sourcePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts"
+      },
+      {
+        "fromSymbol": "ZoraComponentGeometry",
+        "toType": "Readonly",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "ZoraComponentGeometry",
+        "toType": "ZoraDimensionExpectation",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "ZoraComponentGeometry",
+        "toType": "ZoraDimensions",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "ZoraGeometryPolicy",
+        "toType": "Readonly",
+        "sourcePath": "src/types/geometry.ts"
+      },
+      {
+        "fromSymbol": "ZoraGeometryPolicy",
+        "toType": "ZoraComponentGeometry",
+        "sourcePath": "src/types/geometry.ts"
       },
       {
         "fromSymbol": "ZoraComputedTheme",

@@ -1127,7 +1127,7 @@ Export paths: `src/index.ts`
 
 ## Breadcrumbs
 
-Source: `src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx:17:14`
+Source: `src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx:18:14`
 
 Renders a breadcrumb trail whose final item represents the current location.
 
@@ -1414,7 +1414,7 @@ Export paths: `src/index.ts`
 
 ## Card
 
-Source: `src/features/card/adapters/inbound/Card.tsx:24:14`
+Source: `src/features/card/adapters/inbound/Card.tsx:25:14`
 
 Structured content container with built-in heading, description, actions, and footer slots.
 
@@ -1467,6 +1467,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `string \| undefined` | no | — |  |
+| onLayout | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no | — |  |
 | onPress | `(() => void) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
@@ -2021,7 +2022,7 @@ Export paths: `src/index.ts`
 
 ## DescriptionList
 
-Source: `src/features/description-list/adapters/inbound/DescriptionList.tsx:20:14`
+Source: `src/features/description-list/adapters/inbound/DescriptionList.tsx:22:14`
 
 Declarative label/value list for presenting aligned details such as profile or company basics.
 
@@ -2088,6 +2089,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `string \| undefined` | no | — |  |
+| onLayout | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | orientation | `"horizontal" \| "vertical" \| undefined` | no | — |  |
 | overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
@@ -2675,6 +2677,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `string \| undefined` | no | — |  |
+| onLayout | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -3313,7 +3316,7 @@ Export paths: `src/index.ts`
 
 ## MediaCard
 
-Source: `src/features/card/adapters/inbound/MediaCard.tsx:14:14`
+Source: `src/features/card/adapters/inbound/MediaCard.tsx:15:14`
 
 Card layout with an optional media/header region and structured content slots.
 
@@ -3384,7 +3387,7 @@ Export paths: `src/index.ts`
 
 ## MetricCard
 
-Source: `src/features/card/adapters/inbound/MetricCard.tsx:17:14`
+Source: `src/features/card/adapters/inbound/MetricCard.tsx:18:14`
 
 Highlights a key metric with label, value, and optional trend/actions.
 
@@ -3577,7 +3580,7 @@ Export paths: `src/index.ts`
 
 ## NavigatorView
 
-Source: `src/features/navigator/adapters/inbound/NavigatorView.tsx:19:14`
+Source: `src/features/navigator/adapters/inbound/NavigatorView.tsx:21:14`
 
 Render Navigator-owned routes through ZORA chrome without taking ownership of navigation state.
 
@@ -4356,7 +4359,7 @@ Export paths: `src/index.ts`
 
 ## Screen
 
-Source: `src/features/layout/adapters/inbound/Screen.tsx:59:14`
+Source: `src/features/layout/adapters/inbound/Screen.tsx:68:14`
 
 Screen content boundary with independent width policy and scroll ownership.
 
@@ -4662,7 +4665,7 @@ Export paths: `src/index.ts`
 
 ## SectionHeader
 
-Source: `src/features/section/adapters/inbound/SectionHeader.tsx:52:14`
+Source: `src/features/section/adapters/inbound/SectionHeader.tsx:49:14`
 
 Section heading pattern with optional description and action slot.
 
@@ -5075,6 +5078,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `string \| undefined` | no | — |  |
+| onLayout | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |
@@ -5387,7 +5391,7 @@ Export paths: `src/index.ts`
 
 ## TextInput
 
-Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:158:14`
+Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:160:14`
 
 Theme-aware text input with semantic sizing, leading/trailing icons or actions, and an optional
 clear action.
@@ -6001,6 +6005,7 @@ Export paths: `src/index.ts`
 | mx | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | my | `Responsive<SpaceValue> \| undefined` | no | — |  |
 | nativeID | `string \| undefined` | no | — |  |
+| onLayout | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no | — |  |
 | opacity | `Responsive<number> \| undefined` | no | — |  |
 | overflow | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no | — |  |
 | p | `Responsive<SpaceValue> \| undefined` | no | — |  |

@@ -1084,7 +1084,7 @@ Source: `src/types/breadcrumbs.ts:12:1`
 
 Kind: `value`
 Module: `src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx`
-Source: `src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx:17:14`
+Source: `src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx:18:14`
 
 Renders a breadcrumb trail whose final item represents the current location.
 
@@ -1431,7 +1431,7 @@ Source: `src/types/scanner.ts:19:1`
 
 Kind: `value`
 Module: `src/features/card/adapters/inbound/Card.tsx`
-Source: `src/features/card/adapters/inbound/Card.tsx:24:14`
+Source: `src/features/card/adapters/inbound/Card.tsx:25:14`
 
 Structured content container with built-in heading, description, actions, and footer slots.
 
@@ -1490,6 +1490,7 @@ Source: `src/types/card.ts:10:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | onPress | property | `(() => void) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
@@ -3129,7 +3130,7 @@ Source: `src/features/auth/utils/oauthProviders.ts:3:14`
 
 Kind: `value`
 Module: `src/features/description-list/adapters/inbound/DescriptionList.tsx`
-Source: `src/features/description-list/adapters/inbound/DescriptionList.tsx:20:14`
+Source: `src/features/description-list/adapters/inbound/DescriptionList.tsx:22:14`
 
 Declarative label/value list for presenting aligned details such as profile or company basics.
 
@@ -3261,6 +3262,7 @@ Source: `src/types/layout.ts:23:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | orientation | property | `"horizontal" \| "vertical" \| undefined` | no |  |
 | overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
@@ -4620,6 +4622,7 @@ Source: `src/types/layout.ts:25:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -5851,7 +5854,7 @@ Source: `src/types/matrix-grid.ts:14:1`
 
 Kind: `value`
 Module: `src/features/card/adapters/inbound/MediaCard.tsx`
-Source: `src/features/card/adapters/inbound/MediaCard.tsx:14:14`
+Source: `src/features/card/adapters/inbound/MediaCard.tsx:15:14`
 
 Card layout with an optional media/header region and structured content slots.
 
@@ -5885,7 +5888,7 @@ Specialized media catalogue presentation sharing the canonical Explorer/TileGrid
 
 Kind: `value`
 Module: `src/features/card/adapters/inbound/MetricCard.tsx`
-Source: `src/features/card/adapters/inbound/MetricCard.tsx:17:14`
+Source: `src/features/card/adapters/inbound/MetricCard.tsx:18:14`
 
 Highlights a key metric with label, value, and optional trend/actions.
 
@@ -5973,7 +5976,7 @@ Source: `node_modules/@ankhorage/surface/dist/types/modal.d.ts:4:1`
 
 Kind: `value`
 Module: `src/features/navigator/adapters/inbound/NavigatorView.tsx`
-Source: `src/features/navigator/adapters/inbound/NavigatorView.tsx:19:14`
+Source: `src/features/navigator/adapters/inbound/NavigatorView.tsx:21:14`
 
 Render Navigator-owned routes through ZORA chrome without taking ownership of navigation state.
 
@@ -7382,6 +7385,21 @@ Resolves the ordered interval placements visible in both world-space axes.
   - viewport: `GridViewport`
   - returns: `readonly import("@ankhorage/grid-view").GridLaneIntervalPlacement[]`
 
+## resolveZoraGeometryPolicy
+
+Kind: `function`
+Module: `src/features/theme/utils/resolveZoraGeometryPolicy.ts`
+Source: `src/features/theme/utils/resolveZoraGeometryPolicy.ts:27:1`
+
+Resolves the geometry ZORA's default recipes apply under one theme, for consumers and policy
+evaluators. Every value comes from the Surface, Navigator or ZORA owner of that geometry.
+
+### Signatures
+
+- `(theme: SurfaceTheme) => ZoraGeometryPolicy`
+  - theme: `SurfaceTheme`
+  - returns: `ZoraGeometryPolicy`
+
 ## resolveZoraThemeRecipeTokenOptions
 
 Kind: `function`
@@ -7678,7 +7696,7 @@ Source: `src/types/scheduler.ts:12:1`
 
 Kind: `value`
 Module: `src/features/layout/adapters/inbound/Screen.tsx`
-Source: `src/features/layout/adapters/inbound/Screen.tsx:59:14`
+Source: `src/features/layout/adapters/inbound/Screen.tsx:68:14`
 
 Screen content boundary with independent width policy and scroll ownership.
 
@@ -8029,7 +8047,7 @@ Source: `src/types/search-input.ts:4:1`
 
 Kind: `value`
 Module: `src/features/section/adapters/inbound/SectionHeader.tsx`
-Source: `src/features/section/adapters/inbound/SectionHeader.tsx:52:14`
+Source: `src/features/section/adapters/inbound/SectionHeader.tsx:49:14`
 
 Section heading pattern with optional description and action slot.
 
@@ -8796,6 +8814,7 @@ Source: `src/types/surface.ts:6:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -9578,7 +9597,7 @@ Source: `src/types/text.ts:18:1`
 
 Kind: `value`
 Module: `src/features/form/text-input/adapters/inbound/TextInput.tsx`
-Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:158:14`
+Source: `src/features/form/text-input/adapters/inbound/TextInput.tsx:160:14`
 
 Theme-aware text input with semantic sizing, leading/trailing icons or actions, and an optional
 clear action.
@@ -10746,6 +10765,7 @@ Source: `src/types/layout.ts:17:1`
 | mx | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | my | property | `Responsive<SpaceValue> \| undefined` | no |  |
 | nativeID | property | `string \| undefined` | no |  |
+| onLayout | property | `((event: import("react-native").LayoutChangeEvent) => unknown) \| undefined` | no |  |
 | opacity | property | `Responsive<number> \| undefined` | no |  |
 | overflow | property | `Responsive<"scroll" \| "visible" \| "hidden" \| undefined>` | no |  |
 | p | property | `Responsive<SpaceValue> \| undefined` | no |  |
@@ -11082,6 +11102,23 @@ Kind: `unknown`
 Module: `src/types/authoring.ts`
 Source: `src/types/authoring.ts:50:1`
 
+## ZoraComponentGeometry
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:10:1`
+
+Resolved geometry of one semantic component role.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| defaultSize | property | `string \| undefined` | no |  |
+| densities | property | `Readonly<Record<string, { readonly dimensions?: ZoraDimensions; readonly size?: string; }>> \| undefined` | no |  |
+| dimensions | property | `Readonly<Record<string, ZoraDimensionExpectation>> \| undefined` | no |  |
+| sizes | property | `Readonly<Record<string, Readonly<Record<string, ZoraDimensionExpectation>>>> \| undefined` | no |  |
+
 ## ZoraComponentI18nMeta
 
 Kind: `type`
@@ -11257,11 +11294,51 @@ Kind: `value`
 Module: `src/features/theme/zoraDefaultTheme.ts`
 Source: `src/features/theme/zoraDefaultTheme.ts:3:14`
 
+## ZoraDimensionExpectation
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:2:1`
+
+A measured dimension must equal `equals` or reach at least `min`, in logical units.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| equals | property | `number \| undefined` | no |  |
+| min | property | `number \| undefined` | no |  |
+
+## ZoraDimensions
+
+Kind: `unknown`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:7:1`
+
 ## ZoraEmphasis
 
 Kind: `unknown`
 Module: `src/types/theme.ts`
 Source: `src/types/theme.ts:46:1`
+
+## ZoraGeometryPolicy
+
+Kind: `type`
+Module: `src/types/geometry.ts`
+Source: `src/types/geometry.ts:23:1`
+
+Serializable geometry policy resolved from one theme. Measurement tolerance belongs to the
+evaluator that compares against it and is therefore not part of the policy.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| components | property | `Readonly<Record<string, ZoraComponentGeometry>>` | yes |  |
+| gutters | property | `readonly { readonly inline: number; readonly minWidth: number; }[]` | yes |  |
+| spacing | property | `Readonly<Record<string, number>>` | yes |  |
+| targets | property | `{ readonly comfort: number; readonly fineComfort: number; readonly floor: number; }` | yes |  |
+| version | property | `1` | yes |  |
 
 ## ZoraPaletteColor
 

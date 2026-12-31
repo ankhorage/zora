@@ -4390,7 +4390,7 @@
     "modulePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
     "sourceLocation": {
       "filePath": "src/features/breadcrumbs/adapters/inbound/Breadcrumbs.tsx",
-      "line": 17,
+      "line": 18,
       "column": 14
     },
     "exportPaths": [
@@ -5719,7 +5719,7 @@
     "modulePath": "src/features/card/adapters/inbound/Card.tsx",
     "sourceLocation": {
       "filePath": "src/features/card/adapters/inbound/Card.tsx",
-      "line": 24,
+      "line": 25,
       "column": 14
     },
     "exportPaths": [
@@ -6043,6 +6043,13 @@
         "name": "nativeID",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onLayout",
+        "kind": "property",
+        "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
         "required": false,
         "description": null
       },
@@ -12108,7 +12115,7 @@
     "modulePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
     "sourceLocation": {
       "filePath": "src/features/description-list/adapters/inbound/DescriptionList.tsx",
-      "line": 20,
+      "line": 22,
       "column": 14
     },
     "exportPaths": [
@@ -12680,6 +12687,13 @@
         "name": "nativeID",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onLayout",
+        "kind": "property",
+        "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
         "required": false,
         "description": null
       },
@@ -18193,6 +18207,13 @@
         "description": null
       },
       {
+        "name": "onLayout",
+        "kind": "property",
+        "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "opacity",
         "kind": "property",
         "type": "Responsive<number> | undefined",
@@ -23415,7 +23436,7 @@
     "modulePath": "src/features/card/adapters/inbound/MediaCard.tsx",
     "sourceLocation": {
       "filePath": "src/features/card/adapters/inbound/MediaCard.tsx",
-      "line": 14,
+      "line": 15,
       "column": 14
     },
     "exportPaths": [
@@ -23519,7 +23540,7 @@
     "modulePath": "src/features/card/adapters/inbound/MetricCard.tsx",
     "sourceLocation": {
       "filePath": "src/features/card/adapters/inbound/MetricCard.tsx",
-      "line": 17,
+      "line": 18,
       "column": 14
     },
     "exportPaths": [
@@ -23849,7 +23870,7 @@
     "modulePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
     "sourceLocation": {
       "filePath": "src/features/navigator/adapters/inbound/NavigatorView.tsx",
-      "line": 19,
+      "line": 21,
       "column": 14
     },
     "exportPaths": [
@@ -29513,6 +29534,44 @@
     "structuredRows": []
   },
   {
+    "name": "resolveZoraGeometryPolicy",
+    "title": null,
+    "description": "Resolves the geometry ZORA's default recipes apply under one theme, for consumers and policy\nevaluators. Every value comes from the Surface, Navigator or ZORA owner of that geometry.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+    "sourceLocation": {
+      "filePath": "src/features/theme/utils/resolveZoraGeometryPolicy.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZoraGeometryPolicy"
+    ],
+    "signatures": [
+      {
+        "label": "(theme: SurfaceTheme) => ZoraGeometryPolicy",
+        "parameters": [
+          {
+            "name": "theme",
+            "type": "SurfaceTheme",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ZoraGeometryPolicy",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "resolveZoraThemeRecipeTokenOptions",
     "title": null,
     "description": "List the token references selectable for one theme recipe token field.\n\nPass a Surface-resolved theme, such as the active `useZoraTheme().theme` or a compiled\n`compileZoraTheme(config).light.surfaceTheme`, so inherited defaults and authored tokens are\nincluded. Persist the returned token reference, not its resolved value.\n\nOnly the `spacing` and `radii` families are supported. Every other family throws a `RangeError`.",
@@ -30579,7 +30638,7 @@
     "modulePath": "src/features/layout/adapters/inbound/Screen.tsx",
     "sourceLocation": {
       "filePath": "src/features/layout/adapters/inbound/Screen.tsx",
-      "line": 59,
+      "line": 68,
       "column": 14
     },
     "exportPaths": [
@@ -32638,7 +32697,7 @@
     "modulePath": "src/features/section/adapters/inbound/SectionHeader.tsx",
     "sourceLocation": {
       "filePath": "src/features/section/adapters/inbound/SectionHeader.tsx",
-      "line": 52,
+      "line": 49,
       "column": 14
     },
     "exportPaths": [
@@ -35613,6 +35672,13 @@
         "name": "nativeID",
         "kind": "property",
         "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onLayout",
+        "kind": "property",
+        "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
         "required": false,
         "description": null
       },
@@ -39198,7 +39264,7 @@
     "modulePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/text-input/adapters/inbound/TextInput.tsx",
-      "line": 158,
+      "line": 160,
       "column": 14
     },
     "exportPaths": [
@@ -43344,6 +43410,13 @@
         "description": null
       },
       {
+        "name": "onLayout",
+        "kind": "property",
+        "type": "((event: import(\"react-native\").LayoutChangeEvent) => unknown) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "opacity",
         "kind": "property",
         "type": "Responsive<number> | undefined",
@@ -44572,6 +44645,60 @@
     "structuredRows": []
   },
   {
+    "name": "ZoraComponentGeometry",
+    "title": null,
+    "description": "Resolved geometry of one semantic component role.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZoraDimensionExpectation",
+      "ZoraDimensions"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "defaultSize",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "densities",
+        "kind": "property",
+        "type": "Readonly<Record<string, { readonly dimensions?: ZoraDimensions; readonly size?: string; }>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "dimensions",
+        "kind": "property",
+        "type": "Readonly<Record<string, ZoraDimensionExpectation>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sizes",
+        "kind": "property",
+        "type": "Readonly<Record<string, Readonly<Record<string, ZoraDimensionExpectation>>>> | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ZoraComponentI18nMeta",
     "title": null,
     "description": null,
@@ -45267,6 +45394,65 @@
     "structuredRows": []
   },
   {
+    "name": "ZoraDimensionExpectation",
+    "title": null,
+    "description": "A measured dimension must equal `equals` or reach at least `min`, in logical units.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "equals",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "min",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ZoraDimensions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "ZoraEmphasis",
     "title": null,
     "description": null,
@@ -45286,6 +45472,66 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ZoraGeometryPolicy",
+    "title": null,
+    "description": "Serializable geometry policy resolved from one theme. Measurement tolerance belongs to the\nevaluator that compares against it and is therefore not part of the policy.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geometry.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geometry.ts",
+      "line": 23,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZoraComponentGeometry"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "components",
+        "kind": "property",
+        "type": "Readonly<Record<string, ZoraComponentGeometry>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "gutters",
+        "kind": "property",
+        "type": "readonly { readonly inline: number; readonly minWidth: number; }[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "spacing",
+        "kind": "property",
+        "type": "Readonly<Record<string, number>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "targets",
+        "kind": "property",
+        "type": "{ readonly comfort: number; readonly fineComfort: number; readonly floor: number; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "version",
+        "kind": "property",
+        "type": "1",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {

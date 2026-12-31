@@ -86,6 +86,7 @@ graph LR
   module_src_features_button_buttonGroupMeta_ts["src/features/button/buttonGroupMeta.ts"]
   module_src_features_button_buttonMeta_ts["src/features/button/buttonMeta.ts"]
   module_src_features_button_callToActionButtonMeta_ts["src/features/button/callToActionButtonMeta.ts"]
+  module_src_features_button_composition_useInFieldButtonSlot_ts["src/features/button/composition/useInFieldButtonSlot.ts"]
   module_src_features_button_iconButtonMeta_ts["src/features/button/iconButtonMeta.ts"]
   module_src_features_button_paletteIconButtonMeta_ts["src/features/button/paletteIconButtonMeta.ts"]
   module_src_features_button_public_ts["src/features/button/public.ts"]
@@ -287,6 +288,7 @@ graph LR
   module_src_features_form_select_composition_SelectSearchInput_tsx["src/features/form/select/composition/SelectSearchInput.tsx"]
   module_src_features_form_select_composition_SelectTrigger_tsx["src/features/form/select/composition/SelectTrigger.tsx"]
   module_src_features_form_select_composition_useSelectController_ts["src/features/form/select/composition/useSelectController.ts"]
+  module_src_features_form_select_composition_useSelectControlSize_ts["src/features/form/select/composition/useSelectControlSize.ts"]
   module_src_features_form_select_createSelectBindingMeta_ts["src/features/form/select/createSelectBindingMeta.ts"]
   module_src_features_form_select_public_ts["src/features/form/select/public.ts"]
   module_src_features_form_select_selectMeta_ts["src/features/form/select/selectMeta.ts"]
@@ -405,7 +407,6 @@ graph LR
   module_src_features_icon_adapters_inbound_Icon_tsx["src/features/icon/adapters/inbound/Icon.tsx"]
   module_src_features_icon_iconMeta_ts["src/features/icon/iconMeta.ts"]
   module_src_features_icon_public_ts["src/features/icon/public.ts"]
-  module_src_features_icon_utils_resolveIconSize_ts["src/features/icon/utils/resolveIconSize.ts"]
   module_src_features_image_adapters_inbound_Image_tsx["src/features/image/adapters/inbound/Image.tsx"]
   module_src_features_image_imageMeta_ts["src/features/image/imageMeta.ts"]
   module_src_features_image_public_ts["src/features/image/public.ts"]
@@ -425,6 +426,7 @@ graph LR
   module_src_features_layout_adapters_inbound_View_tsx["src/features/layout/adapters/inbound/View.tsx"]
   module_src_features_layout_adapters_inbound_ZoraWebStyleSheet_tsx["src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx"]
   module_src_features_layout_appShellMeta_ts["src/features/layout/appShellMeta.ts"]
+  module_src_features_layout_composition_useContainerHeaderLayout_ts["src/features/layout/composition/useContainerHeaderLayout.ts"]
   module_src_features_layout_constants_ts["src/features/layout/constants.ts"]
   module_src_features_layout_dividerMeta_ts["src/features/layout/dividerMeta.ts"]
   module_src_features_layout_gridMeta_ts["src/features/layout/gridMeta.ts"]
@@ -490,6 +492,7 @@ graph LR
   module_src_features_modal_public_ts["src/features/modal/public.ts"]
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx["src/features/navigator/adapters/inbound/NavigatorView.tsx"]
   module_src_features_navigator_public_ts["src/features/navigator/public.ts"]
+  module_src_features_navigator_utils_resolveNavigationItemGeometry_ts["src/features/navigator/utils/resolveNavigationItemGeometry.ts"]
   module_src_features_pagination_adapters_inbound_Pagination_tsx["src/features/pagination/adapters/inbound/Pagination.tsx"]
   module_src_features_pagination_paginationMeta_ts["src/features/pagination/paginationMeta.ts"]
   module_src_features_pagination_public_ts["src/features/pagination/public.ts"]
@@ -697,6 +700,7 @@ graph LR
   module_src_features_theme_utils_readZoraColorValue_ts["src/features/theme/utils/readZoraColorValue.ts"]
   module_src_features_theme_utils_resolvePaint_ts["src/features/theme/utils/resolvePaint.ts"]
   module_src_features_theme_utils_resolveThemeModeToggleState_ts["src/features/theme/utils/resolveThemeModeToggleState.ts"]
+  module_src_features_theme_utils_resolveZoraGeometryPolicy_ts["src/features/theme/utils/resolveZoraGeometryPolicy.ts"]
   module_src_features_theme_utils_resolveZoraScopedThemeId_ts["src/features/theme/utils/resolveZoraScopedThemeId.ts"]
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts["src/features/theme/utils/resolveZoraThemeRecipe.ts"]
   module_src_features_theme_utils_resolveZoraThemeRecipeTokenOptions_ts["src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts"]
@@ -827,6 +831,7 @@ graph LR
   module_src_types_gamePresentation_ts["src/types/gamePresentation.ts"]
   module_src_types_gameRuntime_ts["src/types/gameRuntime.ts"]
   module_src_types_gantt_ts["src/types/gantt.ts"]
+  module_src_types_geometry_ts["src/types/geometry.ts"]
   module_src_types_gradient_ts["src/types/gradient.ts"]
   module_src_types_graph_node_ts["src/types/graph-node.ts"]
   module_src_types_graph_view_spacing_ts["src/types/graph-view-spacing.ts"]
@@ -1077,7 +1082,6 @@ graph LR
   module_src_features_bottom_sheet_bottomSheetMeta_ts --> module_src_types_authoring_ts
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_features_button_public_ts
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_features_icon_public_ts
-  module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_features_layout_public_ts
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_breadcrumbs_adapters_inbound_Breadcrumbs_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -1115,6 +1119,8 @@ graph LR
   module_src_features_button_buttonMeta_ts --> module_src_types_authoring_ts
   module_src_features_button_callToActionButtonMeta_ts --> module_src_features_button_buttonMeta_ts
   module_src_features_button_callToActionButtonMeta_ts --> module_src_types_authoring_ts
+  module_src_features_button_composition_useInFieldButtonSlot_ts --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_button_composition_useInFieldButtonSlot_ts --> module_src_types_control_ts
   module_src_features_button_iconButtonMeta_ts --> module_src_constants_authoring_ts
   module_src_features_button_iconButtonMeta_ts --> module_src_types_authoring_ts
   module_src_features_button_paletteIconButtonMeta_ts --> module_src_features_button_buttonMeta_ts
@@ -1196,6 +1202,7 @@ graph LR
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_card_utils_resolveCardThemeRecipe_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_card_utils_resolveCardVariant_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_card_utils_themeRecipeMeta_ts
+  module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_layout_composition_useContainerHeaderLayout_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_layout_public_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -1204,6 +1211,7 @@ graph LR
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_features_typography_public_ts
   module_src_features_card_adapters_inbound_Card_tsx --> module_src_types_card_ts
   module_src_features_card_adapters_inbound_MediaCard_tsx --> module_src_features_card_public_ts
+  module_src_features_card_adapters_inbound_MediaCard_tsx --> module_src_features_layout_composition_useContainerHeaderLayout_ts
   module_src_features_card_adapters_inbound_MediaCard_tsx --> module_src_features_layout_public_ts
   module_src_features_card_adapters_inbound_MediaCard_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_card_adapters_inbound_MediaCard_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -1213,7 +1221,6 @@ graph LR
   module_src_features_card_adapters_inbound_MetricCard_tsx --> module_src_features_badge_utils_resolveBadgeRecipe_ts
   module_src_features_card_adapters_inbound_MetricCard_tsx --> module_src_features_card_public_ts
   module_src_features_card_adapters_inbound_MetricCard_tsx --> module_src_features_icon_public_ts
-  module_src_features_card_adapters_inbound_MetricCard_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_card_adapters_inbound_MetricCard_tsx --> module_src_features_layout_public_ts
   module_src_features_card_adapters_inbound_MetricCard_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_card_adapters_inbound_MetricCard_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -1310,7 +1317,6 @@ graph LR
   module_src_features_chess_utils_createChessOpeningBookColorScheme_ts --> module_src_types_chess_ts
   module_src_features_chip_adapters_inbound_Chip_tsx --> module_src_features_chip_utils_resolveChipColors_ts
   module_src_features_chip_adapters_inbound_Chip_tsx --> module_src_features_icon_public_ts
-  module_src_features_chip_adapters_inbound_Chip_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_chip_adapters_inbound_Chip_tsx --> module_src_features_layout_public_ts
   module_src_features_chip_adapters_inbound_Chip_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_chip_adapters_inbound_Chip_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -1478,9 +1484,9 @@ graph LR
   module_src_features_date_picker_composition_DatePickerTrigger_tsx --> module_src_types_date_picker_ts
   module_src_features_date_picker_datePickerMeta_ts --> module_src_features_registry_createTemporalPickerMeta_ts
   module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_icon_public_ts
-  module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_layout_public_ts
   module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_features_typography_public_ts
   module_src_features_description_list_adapters_inbound_DescriptionList_tsx --> module_src_types_description_list_ts
   module_src_features_description_list_meta_ts --> module_src_types_authoring_ts
@@ -1619,7 +1625,9 @@ graph LR
   module_src_features_form_select_adapters_inbound_Select_web_tsx --> module_src_types_select_ts
   module_src_features_form_select_composition_getVisibleSelectOptions_ts --> module_src_types_select_ts
   module_src_features_form_select_composition_SelectField_tsx --> module_src_types_select_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --> module_src_features_button_composition_useInFieldButtonSlot_ts
   module_src_features_form_select_composition_SelectFieldTrigger_tsx --> module_src_features_button_public_ts
+  module_src_features_form_select_composition_SelectFieldTrigger_tsx --> module_src_features_form_select_composition_useSelectControlSize_ts
   module_src_features_form_select_composition_SelectFieldTrigger_tsx --> module_src_features_icon_public_ts
   module_src_features_form_select_composition_SelectFieldTrigger_tsx --> module_src_features_layout_public_ts
   module_src_features_form_select_composition_SelectFieldTrigger_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -1648,11 +1656,14 @@ graph LR
   module_src_features_form_select_composition_SelectSearchInput_tsx --> module_src_types_select_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --> module_src_features_button_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --> module_src_features_form_select_composition_SelectFieldTrigger_tsx
+  module_src_features_form_select_composition_SelectTrigger_tsx --> module_src_features_form_select_composition_useSelectControlSize_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --> module_src_features_icon_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --> module_src_features_image_public_ts
   module_src_features_form_select_composition_SelectTrigger_tsx --> module_src_types_select_ts
   module_src_features_form_select_composition_useSelectController_ts --> module_src_features_form_select_composition_getVisibleSelectOptions_ts
   module_src_features_form_select_composition_useSelectController_ts --> module_src_types_select_ts
+  module_src_features_form_select_composition_useSelectControlSize_ts --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_form_select_composition_useSelectControlSize_ts --> module_src_types_control_ts
   module_src_features_form_select_createSelectBindingMeta_ts --> module_src_types_authoring_ts
   module_src_features_form_select_selectMeta_ts --> module_src_features_form_select_createSelectBindingMeta_ts
   module_src_features_form_select_selectMeta_ts --> module_src_features_form_utils_createOptionItemSchema_ts
@@ -1661,8 +1672,8 @@ graph LR
   module_src_features_form_switch_adapters_inbound_Switch_tsx --> module_src_types_switch_ts
   module_src_features_form_switch_switchMeta_ts --> module_src_constants_authoring_ts
   module_src_features_form_switch_switchMeta_ts --> module_src_types_authoring_ts
+  module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_button_composition_useInFieldButtonSlot_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_button_public_ts
-  module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_form_text_input_adapters_inbound_TextInput_tsx --> module_src_types_control_ts
@@ -1885,7 +1896,6 @@ graph LR
   module_src_features_icon_adapters_inbound_Icon_tsx --> module_src_types_icon_ts
   module_src_features_icon_iconMeta_ts --> module_src_constants_authoring_ts
   module_src_features_icon_iconMeta_ts --> module_src_types_authoring_ts
-  module_src_features_icon_utils_resolveIconSize_ts --> module_src_types_control_ts
   module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_icon_public_ts
   module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_image_utils_resolveImageMaxWidth_ts
   module_src_features_image_adapters_inbound_Image_tsx --> module_src_features_layout_public_ts
@@ -1914,6 +1924,7 @@ graph LR
   module_src_features_layout_adapters_inbound_Screen_tsx --> module_src_features_layout_constants_ts
   module_src_features_layout_adapters_inbound_Screen_tsx --> module_src_features_layout_utils_resolvePageMaxWidth_ts
   module_src_features_layout_adapters_inbound_Screen_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_layout_adapters_inbound_Screen_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_layout_adapters_inbound_Screen_tsx --> module_src_types_layout_ts
   module_src_features_layout_adapters_inbound_ScrollGestureLockContext_ts --> module_src_types_layout_ts
   module_src_features_layout_adapters_inbound_ScrollView_tsx --> module_src_features_layout_adapters_inbound_ScrollGestureLockContext_ts
@@ -1927,6 +1938,7 @@ graph LR
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_layout_adapters_inbound_View_tsx --> module_src_types_layout_ts
   module_src_features_layout_appShellMeta_ts --> module_src_types_authoring_ts
+  module_src_features_layout_composition_useContainerHeaderLayout_ts --> module_src_constants_breakpoints_ts
   module_src_features_layout_constants_ts --> module_src_types_authoring_ts
   module_src_features_layout_dividerMeta_ts --> module_src_constants_authoring_ts
   module_src_features_layout_dividerMeta_ts --> module_src_features_layout_constants_ts
@@ -2062,12 +2074,14 @@ graph LR
   module_src_features_modal_modalMeta_ts --> module_src_types_authoring_ts
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_icon_public_ts
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_layout_public_ts
+  module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_navigator_utils_resolveNavigationItemGeometry_ts
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_pressable_public_ts
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_tooltip_public_ts
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_features_typography_public_ts
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx --> module_src_types_navigator_ts
+  module_src_features_navigator_utils_resolveNavigationItemGeometry_ts --> module_src_types_navigator_ts
   module_src_features_pagination_adapters_inbound_Pagination_tsx --> module_src_features_button_public_ts
   module_src_features_pagination_adapters_inbound_Pagination_tsx --> module_src_features_layout_public_ts
   module_src_features_pagination_adapters_inbound_Pagination_tsx --> module_src_features_pagination_utils_resolvePaginationPage_ts
@@ -2100,7 +2114,6 @@ graph LR
   module_src_features_planner_application_createPlannerScheduleProposal_ts --> module_src_types_scheduler_ts
   module_src_features_planner_plannerMeta_ts --> module_src_types_authoring_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_icon_public_ts
-  module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_layout_public_ts
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_popover_menu_adapters_inbound_PopoverMenu_tsx --> module_src_features_theme_composition_useZoraTheme_ts
@@ -2162,7 +2175,6 @@ graph LR
   module_src_features_progress_utils_resolveProgressRingSegmentPaints_ts --> module_src_types_gradient_ts
   module_src_features_progress_utils_useHasBecomeVisible_ts --> module_src_features_progress_constants_progressBar_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_icon_public_ts
-  module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_layout_public_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_rating_utils_resolveRatingSegments_ts
   module_src_features_rating_adapters_inbound_Rating_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
@@ -2496,6 +2508,7 @@ graph LR
   module_src_features_section_adapters_inbound_ScreenSection_tsx --> module_src_features_section_adapters_inbound_SectionHeader_tsx
   module_src_features_section_adapters_inbound_ScreenSection_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_section_adapters_inbound_ScreenSection_tsx --> module_src_types_section_ts
+  module_src_features_section_adapters_inbound_SectionHeader_tsx --> module_src_features_layout_composition_useContainerHeaderLayout_ts
   module_src_features_section_adapters_inbound_SectionHeader_tsx --> module_src_features_layout_public_ts
   module_src_features_section_adapters_inbound_SectionHeader_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_section_adapters_inbound_SectionHeader_tsx --> module_src_features_typography_public_ts
@@ -2872,6 +2885,8 @@ graph LR
   module_src_features_theme_ThemeModeToggle_meta_ts --> module_src_types_authoring_ts
   module_src_features_theme_utils_readZoraColorValue_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveThemeModeToggleState_ts --> module_src_types_theme_ts
+  module_src_features_theme_utils_resolveZoraGeometryPolicy_ts --> module_src_features_layout_utils_resolvePageMaxWidth_ts
+  module_src_features_theme_utils_resolveZoraGeometryPolicy_ts --> module_src_types_geometry_ts
   module_src_features_theme_utils_resolveZoraScopedThemeId_ts --> module_src_types_theme_ts
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts --> module_src_types_theme_recipe_ts
   module_src_features_theme_utils_resolveZoraThemeRecipeTokenOptions_ts --> module_src_types_theme_recipe_ts
@@ -2905,7 +2920,6 @@ graph LR
   module_src_features_time_picker_composition_TimePickerTrigger_tsx --> module_src_types_time_picker_ts
   module_src_features_time_picker_timePickerMeta_ts --> module_src_features_registry_createTemporalPickerMeta_ts
   module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_features_icon_public_ts
-  module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_features_icon_utils_resolveIconSize_ts
   module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_features_image_public_ts
   module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_features_layout_public_ts
   module_src_features_timeline_adapters_inbound_Timeline_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx

@@ -86,6 +86,7 @@ graph LR
   module_src_features_button_buttonGroupMeta_ts["src/features/button/buttonGroupMeta.ts"]
   module_src_features_button_buttonMeta_ts["src/features/button/buttonMeta.ts"]
   module_src_features_button_callToActionButtonMeta_ts["src/features/button/callToActionButtonMeta.ts"]
+  module_src_features_button_composition_useInFieldButtonSlot_ts["src/features/button/composition/useInFieldButtonSlot.ts"]
   module_src_features_button_iconButtonMeta_ts["src/features/button/iconButtonMeta.ts"]
   module_src_features_button_paletteIconButtonMeta_ts["src/features/button/paletteIconButtonMeta.ts"]
   module_src_features_button_public_ts["src/features/button/public.ts"]
@@ -287,6 +288,7 @@ graph LR
   module_src_features_form_select_composition_SelectSearchInput_tsx["src/features/form/select/composition/SelectSearchInput.tsx"]
   module_src_features_form_select_composition_SelectTrigger_tsx["src/features/form/select/composition/SelectTrigger.tsx"]
   module_src_features_form_select_composition_useSelectController_ts["src/features/form/select/composition/useSelectController.ts"]
+  module_src_features_form_select_composition_useSelectControlSize_ts["src/features/form/select/composition/useSelectControlSize.ts"]
   module_src_features_form_select_createSelectBindingMeta_ts["src/features/form/select/createSelectBindingMeta.ts"]
   module_src_features_form_select_public_ts["src/features/form/select/public.ts"]
   module_src_features_form_select_selectMeta_ts["src/features/form/select/selectMeta.ts"]
@@ -405,7 +407,6 @@ graph LR
   module_src_features_icon_adapters_inbound_Icon_tsx["src/features/icon/adapters/inbound/Icon.tsx"]
   module_src_features_icon_iconMeta_ts["src/features/icon/iconMeta.ts"]
   module_src_features_icon_public_ts["src/features/icon/public.ts"]
-  module_src_features_icon_utils_resolveIconSize_ts["src/features/icon/utils/resolveIconSize.ts"]
   module_src_features_image_adapters_inbound_Image_tsx["src/features/image/adapters/inbound/Image.tsx"]
   module_src_features_image_imageMeta_ts["src/features/image/imageMeta.ts"]
   module_src_features_image_public_ts["src/features/image/public.ts"]
@@ -425,6 +426,7 @@ graph LR
   module_src_features_layout_adapters_inbound_View_tsx["src/features/layout/adapters/inbound/View.tsx"]
   module_src_features_layout_adapters_inbound_ZoraWebStyleSheet_tsx["src/features/layout/adapters/inbound/ZoraWebStyleSheet.tsx"]
   module_src_features_layout_appShellMeta_ts["src/features/layout/appShellMeta.ts"]
+  module_src_features_layout_composition_useContainerHeaderLayout_ts["src/features/layout/composition/useContainerHeaderLayout.ts"]
   module_src_features_layout_constants_ts["src/features/layout/constants.ts"]
   module_src_features_layout_dividerMeta_ts["src/features/layout/dividerMeta.ts"]
   module_src_features_layout_gridMeta_ts["src/features/layout/gridMeta.ts"]
@@ -490,6 +492,7 @@ graph LR
   module_src_features_modal_public_ts["src/features/modal/public.ts"]
   module_src_features_navigator_adapters_inbound_NavigatorView_tsx["src/features/navigator/adapters/inbound/NavigatorView.tsx"]
   module_src_features_navigator_public_ts["src/features/navigator/public.ts"]
+  module_src_features_navigator_utils_resolveNavigationItemGeometry_ts["src/features/navigator/utils/resolveNavigationItemGeometry.ts"]
   module_src_features_pagination_adapters_inbound_Pagination_tsx["src/features/pagination/adapters/inbound/Pagination.tsx"]
   module_src_features_pagination_paginationMeta_ts["src/features/pagination/paginationMeta.ts"]
   module_src_features_pagination_public_ts["src/features/pagination/public.ts"]
@@ -697,6 +700,7 @@ graph LR
   module_src_features_theme_utils_readZoraColorValue_ts["src/features/theme/utils/readZoraColorValue.ts"]
   module_src_features_theme_utils_resolvePaint_ts["src/features/theme/utils/resolvePaint.ts"]
   module_src_features_theme_utils_resolveThemeModeToggleState_ts["src/features/theme/utils/resolveThemeModeToggleState.ts"]
+  module_src_features_theme_utils_resolveZoraGeometryPolicy_ts["src/features/theme/utils/resolveZoraGeometryPolicy.ts"]
   module_src_features_theme_utils_resolveZoraScopedThemeId_ts["src/features/theme/utils/resolveZoraScopedThemeId.ts"]
   module_src_features_theme_utils_resolveZoraThemeRecipe_ts["src/features/theme/utils/resolveZoraThemeRecipe.ts"]
   module_src_features_theme_utils_resolveZoraThemeRecipeTokenOptions_ts["src/features/theme/utils/resolveZoraThemeRecipeTokenOptions.ts"]
@@ -827,6 +831,7 @@ graph LR
   module_src_types_gamePresentation_ts["src/types/gamePresentation.ts"]
   module_src_types_gameRuntime_ts["src/types/gameRuntime.ts"]
   module_src_types_gantt_ts["src/types/gantt.ts"]
+  module_src_types_geometry_ts["src/types/geometry.ts"]
   module_src_types_gradient_ts["src/types/gradient.ts"]
   module_src_types_graph_node_ts["src/types/graph-node.ts"]
   module_src_types_graph_view_spacing_ts["src/types/graph-view-spacing.ts"]
@@ -2285,6 +2290,9 @@ graph LR
   module_src_features_time_grid_application_resolveTimeGridNextFocusId_ts --> export_resolveTimeGridNextFocusId
   export_resolveTimeGridVisibleIntervals["resolveTimeGridVisibleIntervals"]
   module_src_features_time_grid_application_resolveTimeGridVisibleIntervals_ts --> export_resolveTimeGridVisibleIntervals
+  export_resolveZoraGeometryPolicy["resolveZoraGeometryPolicy"]
+  module_src_features_theme_utils_resolveZoraGeometryPolicy_ts --> export_resolveZoraGeometryPolicy
+  export_resolveZoraGeometryPolicy -.-> export_ZoraGeometryPolicy
   export_resolveZoraThemeRecipeTokenOptions["resolveZoraThemeRecipeTokenOptions"]
   module_src_features_theme_utils_resolveZoraThemeRecipeTokenOptions_ts --> export_resolveZoraThemeRecipeTokenOptions
   export_resolveZoraThemeRecipeTokenOptions -.-> export_ZoraThemeRecipeTokenFieldMeta
@@ -2926,6 +2934,10 @@ graph LR
   module_src_types_authoring_ts --> export_ZoraComponentEventPayloadFieldType
   export_ZoraComponentEventPayloadKind["ZoraComponentEventPayloadKind"]
   module_src_types_authoring_ts --> export_ZoraComponentEventPayloadKind
+  export_ZoraComponentGeometry["ZoraComponentGeometry"]
+  module_src_types_geometry_ts --> export_ZoraComponentGeometry
+  export_ZoraComponentGeometry -.-> export_ZoraDimensionExpectation
+  export_ZoraComponentGeometry -.-> export_ZoraDimensions
   export_ZoraComponentI18nMeta["ZoraComponentI18nMeta"]
   module_src_types_authoring_ts --> export_ZoraComponentI18nMeta
   export_ZoraComponentManifestPolicy["ZoraComponentManifestPolicy"]
@@ -2971,8 +2983,15 @@ graph LR
   export_ZoraComputedThemeMode -.-> export_ZoraThemeSelectionResult
   export_zoraDefaultTheme["zoraDefaultTheme"]
   module_src_features_theme_zoraDefaultTheme_ts --> export_zoraDefaultTheme
+  export_ZoraDimensionExpectation["ZoraDimensionExpectation"]
+  module_src_types_geometry_ts --> export_ZoraDimensionExpectation
+  export_ZoraDimensions["ZoraDimensions"]
+  module_src_types_geometry_ts --> export_ZoraDimensions
   export_ZoraEmphasis["ZoraEmphasis"]
   module_src_types_theme_ts --> export_ZoraEmphasis
+  export_ZoraGeometryPolicy["ZoraGeometryPolicy"]
+  module_src_types_geometry_ts --> export_ZoraGeometryPolicy
+  export_ZoraGeometryPolicy -.-> export_ZoraComponentGeometry
   export_ZoraPaletteColor["ZoraPaletteColor"]
   module_src_types_theme_ts --> export_ZoraPaletteColor
   export_ZoraProvider["ZoraProvider"]
