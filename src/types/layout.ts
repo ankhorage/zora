@@ -12,7 +12,7 @@ import type {
 
 import type { ZoraBaseProps } from './base';
 
-export type ZoraContentWidth = 'full' | 'inset' | 'default' | 'narrow' | 'wide';
+export type ZoraContentWidth = 'default' | 'full' | 'inset' | 'narrow' | 'wide';
 
 export interface ViewProps extends ZoraBaseProps, Omit<SurfaceViewProps, 'mode' | 'themeId'> {
   /** Controls whether the View subtree renders at the active Surface breakpoint. */
