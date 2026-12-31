@@ -40,6 +40,30 @@ export const emptyStateMeta = {
       label: 'Eyebrow',
       type: 'string',
     },
+    icon: {
+      category: 'Content',
+      label: 'Icon',
+      type: 'object',
+    },
+    variant: {
+      category: 'Style',
+      default: 'surface',
+      label: 'Variant',
+      type: 'enum',
+      enum: ['surface', 'inline'],
+    },
+    align: {
+      category: 'Layout',
+      default: 'start',
+      label: 'Alignment',
+      type: 'enum',
+      enum: ['start', 'center'],
+    },
+    color: {
+      category: 'Style',
+      label: 'Status color',
+      ...ROLE_COLOR_VALUE,
+    },
     primaryAction: {
       category: 'Actions',
       label: 'Primary action',
