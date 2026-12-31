@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.15.1
+
+### Patch Changes
+
+- 374e462: Update dependencies: `@ankhorage/navigator`.
+
 ## 36.15.0
 
 ### Minor Changes
