@@ -4798,7 +4798,7 @@
     "@ankhorage/maps": "^0.6.0",
     "@ankhorage/navigator": "3.20.1",
     "@ankhorage/reader": "^0.1.5",
-    "@ankhorage/runtime": "^6.8.9",
+    "@ankhorage/runtime": "^6.15.8",
     "@ankhorage/structure": "^0.5.1",
     "@ankhorage/surface": "^17.2.0",
     "@ankhorage/utility": "^1.15.3",
