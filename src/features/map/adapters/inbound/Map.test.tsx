@@ -54,7 +54,9 @@ await mock.module('../../../theme/composition/useZoraTheme', () => ({
 }));
 
 await mock.module('../../../layout/public', () => ({
-  View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
+  View: ({ children, style }: React.PropsWithChildren<{ style?: unknown }>) => (
+    <div data-view-style={JSON.stringify(style)}>{children}</div>
+  ),
 }));
 
 await mock.module('../../../typography/public', () => ({
@@ -105,6 +107,33 @@ test('maps serializable markers to coordinates and omits absent text', () => {
     { id: 'b', coordinate: { latitude: 3, longitude: 4 } },
   ]);
   view.unmount();
+});
+
+test('fills the parent-allocated viewport without a fixed map height', () => {
+  const view = renderMap({ fill: true, markers });
+
+  expect(view.host.querySelectorAll('[data-view-style]')[0]?.getAttribute('data-view-style')).toBe(
+    JSON.stringify({ flex: 1, minHeight: 0 }),
+  );
+  expect(view.host.querySelectorAll('[data-view-style]')[1]?.getAttribute('data-view-style')).toBe(
+    JSON.stringify({ flex: 1, minHeight: 0 }),
+  );
+  expect(captured.current?.markers).toHaveLength(2);
+  view.unmount();
+});
+
+test('keeps numeric and default heights when fill is absent or height is explicit', () => {
+  const defaultView = renderMap({});
+  expect(defaultView.host.querySelector('[data-view-style]')?.getAttribute('data-view-style')).toBe(
+    JSON.stringify({ height: 320 }),
+  );
+  defaultView.unmount();
+
+  const explicitView = renderMap({ fill: true, height: 480 });
+  expect(
+    explicitView.host.querySelector('[data-view-style]')?.getAttribute('data-view-style'),
+  ).toBe(JSON.stringify({ height: 480 }));
+  explicitView.unmount();
 });
 
 test('marker press selects the marker and emits its id when enabled', () => {
