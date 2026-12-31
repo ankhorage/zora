@@ -164,6 +164,13 @@ export const barcodeScannerViewMeta = {
       label: 'Description',
       type: 'string',
     },
+    layout: {
+      category: 'Layout',
+      default: 'compact',
+      label: 'Layout',
+      type: 'enum',
+      enum: ['compact', 'fullBleed'],
+    },
     overlayTitle: {
       category: 'Content',
       label: 'Overlay title',
