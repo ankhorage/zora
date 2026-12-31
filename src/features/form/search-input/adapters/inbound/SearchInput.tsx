@@ -19,7 +19,7 @@ function SearchInputInner({
   onSubmit,
   onClear,
   clearable = true,
-  size = 'l',
+  size = 'm',
   disabled,
   readOnly,
   interactionPolicy,

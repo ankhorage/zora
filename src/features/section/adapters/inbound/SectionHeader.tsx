@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { SectionHeaderProps } from '../../../../types/section';
+import { useContainerHeaderLayout } from '../../../layout/composition/useContainerHeaderLayout';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Heading } from '../../../typography/public';
@@ -16,15 +17,11 @@ function SectionHeaderInner({
   actions,
   testID,
 }: SectionHeaderProps) {
+  const headerLayout = useContainerHeaderLayout();
+
   return (
-    <View
-      align={{ base: 'flex-start', md: 'center' }}
-      direction={{ base: 'column', md: 'row' }}
-      gap="m"
-      justify="space-between"
-      testID={testID}
-    >
-      <View flex={{ md: 1 }} width={{ base: '100%', md: 'auto' }}>
+    <View {...headerLayout.header} gap="m" justify="space-between" testID={testID}>
+      <View {...headerLayout.heading}>
         <View gap="xs">
           {eyebrow ? (
             <Text emphasis="muted" variant="caption" weight="semiBold">

@@ -15,7 +15,7 @@ export const oauthProviderButtonMeta = {
       fullWidth: true,
       loading: false,
       providerId: 'google',
-      size: 'l',
+      size: 'm',
       variant: 'outline',
     },
   },
@@ -42,7 +42,7 @@ export const oauthProviderButtonMeta = {
       category: 'Style',
       label: 'Size',
       enum: ['s', 'm', 'l'],
-      default: 'l',
+      default: 'm',
     },
     variant: {
       type: 'enum',

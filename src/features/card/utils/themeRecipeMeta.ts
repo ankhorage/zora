@@ -18,7 +18,7 @@ export const cardThemeRecipeMeta = {
       type: 'token',
     },
     radius: {
-      default: 'l',
+      description: 'When unset, Card keeps its compact-aware radius default.',
       label: 'Corner radius',
       tokenFamily: 'radii',
       type: 'token',

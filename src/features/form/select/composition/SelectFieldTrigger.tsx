@@ -1,16 +1,17 @@
 import type React from 'react';
 
+import { useInteractionTarget } from '@ankhorage/surface/geometry-hooks';
 import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { SelectProps } from '../../../../types/select';
+import { useInFieldButtonSlot } from '../../../button/composition/useInFieldButtonSlot';
 import { IconButton } from '../../../button/public';
 import { Icon } from '../../../icon/public';
 import { View } from '../../../layout/public';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
 
-const CHEVRON_SIZE = 18;
-const BORDER_WIDTH = 1;
+import { useSelectControlSize } from './useSelectControlSize';
 
 /***
  * Renders the field-shaped Select trigger. A clearable Select always reserves the clear slot so
@@ -20,21 +21,21 @@ const BORDER_WIDTH = 1;
 export function SelectFieldTrigger<TValue extends string>({
   displayLabel,
   leading,
-  minHeight,
   onClear,
   onPress,
   props,
 }: SelectFieldTriggerProps<TValue>) {
   const { theme } = useZoraTheme();
-  const clearSlotSize = props.compact ? 32 : 40;
-
+  const control = useSelectControlSize(props.compact);
+  const target = useInteractionTarget();
+  const clearButton = useInFieldButtonSlot(control.size);
   return (
     <View style={{ alignSelf: 'stretch', position: 'relative' }}>
       <Pressable
         accessibilityLabel={displayLabel ?? props.placeholder ?? 'Select'}
         disabled={props.disabled}
         interactionPolicy={props.interactionPolicy}
-        style={{ alignSelf: 'stretch' }}
+        style={{ alignSelf: 'stretch', justifyContent: 'center', minHeight: target.size }}
         testID={props.testID ? `${props.testID}-trigger` : undefined}
         onPress={props.readOnly ? undefined : onPress}
       >
@@ -42,11 +43,11 @@ export function SelectFieldTrigger<TValue extends string>({
           align="center"
           bg={props.invalid ? theme.semantics.error.softBg : theme.semantics.neutral.surface}
           borderColor={props.invalid ? theme.semantics.error.base : theme.semantics.neutral.divider}
-          borderWidth={BORDER_WIDTH}
+          borderWidth={control.borderWidth}
           direction="row"
           gap="s"
-          minHeight={minHeight}
-          px="m"
+          minHeight={control.minHeight}
+          px={control.paddingHorizontal}
           radius="m"
         >
           {leading}
@@ -60,15 +61,16 @@ export function SelectFieldTrigger<TValue extends string>({
               {displayLabel ?? props.placeholder ?? 'Select'}
             </Text>
           </View>
-          {props.clearable ? <View style={{ width: clearSlotSize }} /> : null}
-          <Icon name="chevron-down" size={CHEVRON_SIZE} />
+          {props.clearable ? <View style={{ width: clearButton.width }} /> : null}
+          <Icon name="chevron-down" size={control.iconSize} />
         </View>
       </Pressable>
       {onClear ? (
         <View
           style={{
             bottom: 0,
-            end: theme.spacing.m + BORDER_WIDTH + CHEVRON_SIZE + theme.spacing.s,
+            end:
+              control.paddingHorizontal + control.borderWidth + control.iconSize + theme.spacing.s,
             justifyContent: 'center',
             position: 'absolute',
             top: 0,
@@ -79,7 +81,7 @@ export function SelectFieldTrigger<TValue extends string>({
             icon={{ name: 'close-circle' }}
             interactionPolicy={props.interactionPolicy}
             label="Clear selection"
-            size={props.compact ? 's' : 'm'}
+            size={clearButton.size}
             testID={props.testID ? `${props.testID}-clear` : undefined}
             variant="ghost"
             onPress={onClear}
@@ -93,7 +95,6 @@ export function SelectFieldTrigger<TValue extends string>({
 interface SelectFieldTriggerProps<TValue extends string> {
   displayLabel: string | undefined;
   leading: React.ReactNode;
-  minHeight: number;
   onClear: (() => void) | undefined;
   props: SelectProps<TValue>;
   onPress: () => void;

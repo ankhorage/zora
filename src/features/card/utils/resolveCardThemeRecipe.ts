@@ -14,8 +14,8 @@ export function resolveCardThemeRecipe(input: {
   return {
     tone,
     compact,
-    padding: input.padding ?? readString(input.themeFields.padding) ?? (compact ? 'm' : 'l'),
-    radius: input.radius ?? readString(input.themeFields.radius) ?? 'l',
+    padding: input.padding ?? readString(input.themeFields.padding) ?? (compact ? 'sm' : 'm'),
+    radius: input.radius ?? readString(input.themeFields.radius) ?? (compact ? 'm' : 'l'),
   };
 }
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { Image } from 'react-native';
 
 import type { MediaCardProps } from '../../../../types/media-card';
+import { useContainerHeaderLayout } from '../../../layout/composition/useContainerHeaderLayout';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -44,6 +45,7 @@ function MediaCardInner({
   onPress,
 }: MediaCardProps) {
   const { theme } = useZoraTheme();
+  const headerLayout = useContainerHeaderLayout();
   const gap = compact ? 's' : 'm';
   const isInteractive = Boolean(onPress) && !actions;
   const resolvedAspectRatio = resolveImageAspectRatio(imageAspectRatio);
@@ -88,13 +90,8 @@ function MediaCardInner({
         {renderImage()}
 
         {hasHeader ? (
-          <View
-            align={{ base: 'flex-start', md: 'center' }}
-            direction={{ base: 'column', md: 'row' }}
-            gap="m"
-            justify="space-between"
-          >
-            <View flex={{ md: 1 }} width={{ base: '100%', md: 'auto' }}>
+          <View {...headerLayout.header} gap="m" justify="space-between">
+            <View {...headerLayout.heading}>
               <View gap="xs">
                 {eyebrow ? (
                   <Text emphasis="muted" variant="caption" weight="semiBold">

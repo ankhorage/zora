@@ -1,14 +1,16 @@
 import React from 'react';
 
+import { resolveIconSize } from '@ankhorage/surface/geometry';
+
 import type {
   DescriptionListItem,
   DescriptionListLayout,
   DescriptionListProps,
 } from '../../../../types/description-list';
 import { Icon } from '../../../icon/public';
-import { resolveIconSize } from '../../../icon/utils/resolveIconSize';
 import { Divider, View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Text } from '../../../typography/public';
 
 /***
@@ -56,6 +58,7 @@ function DescriptionListInner({
   layout = 'responsive',
   dividers = true,
 }: DescriptionListProps) {
+  const { theme } = useZoraTheme();
   const renderItem = (item: DescriptionListItem, index: number) => (
     <React.Fragment key={item.id}>
       {dividers && index > 0 ? <Divider /> : null}
@@ -73,7 +76,7 @@ function DescriptionListInner({
           gap="xs"
           width={resolveLabelWidth(layout)}
         >
-          {item.icon ? <Icon {...item.icon} size={resolveIconSize('s')} /> : null}
+          {item.icon ? <Icon {...item.icon} size={resolveIconSize(theme, 's')} /> : null}
           {renderContent(item.label, 'muted')}
         </View>
         <View flex={1}>{renderContent(item.value)}</View>

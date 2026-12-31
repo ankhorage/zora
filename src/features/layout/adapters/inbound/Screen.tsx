@@ -1,7 +1,12 @@
 import React from 'react';
 
+import { resolvePageGutter } from '@ankhorage/surface/geometry';
+import { useContainerBreakpoint } from '@ankhorage/surface/geometry-hooks';
+import { useResponsiveRuntime } from '@ankhorage/surface/use-responsive-runtime';
+
 import type { ScreenProps } from '../../../../types/layout';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
+import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { SAFE_AREA_EDGES } from '../../constants';
 import { resolvePageMaxWidth } from '../../utils/resolvePageMaxWidth';
 
@@ -20,6 +25,9 @@ function ScreenInner({
   width = 'default',
   testID,
 }: ScreenProps) {
+  const { theme } = useZoraTheme();
+  const { width: windowWidth } = useResponsiveRuntime();
+  const container = useContainerBreakpoint();
   const content = (
     <View
       alignSelf="center"
@@ -28,12 +36,13 @@ function ScreenInner({
       maxWidth={resolvePageMaxWidth(width)}
       minHeight={scroll ? undefined : 0}
       minWidth={scroll ? undefined : 0}
-      px={{ base: 16, lg: 32, md: 24 }}
+      px={resolvePageGutter(theme, container.width ?? windowWidth)}
       py="xl"
       safeArea={safeArea}
       selectionDecoration={selectionDecoration}
       testID={testID}
       width="100%"
+      onLayout={container.onLayout}
     >
       {children}
       {footer}

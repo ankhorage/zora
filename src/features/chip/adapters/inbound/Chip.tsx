@@ -1,10 +1,10 @@
 import React from 'react';
 
+import { resolveIconSize } from '@ankhorage/surface/geometry';
 import { Pressable } from '@ankhorage/surface/pressable';
 
 import type { ChipInteractionState, ChipProps } from '../../../../types/chip';
 import { Icon } from '../../../icon/public';
-import { resolveIconSize } from '../../../icon/utils/resolveIconSize';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -45,7 +45,7 @@ function ChipInner({
 }: ChipProps) {
   const { theme } = useZoraTheme();
   const padding = resolveChipPadding(size);
-  const iconSize = resolveIconSize(size);
+  const iconSize = resolveIconSize(theme, size);
 
   const renderContent = (state: ChipInteractionState) => {
     const colors = resolveChipColors({ theme, color, selected, state });

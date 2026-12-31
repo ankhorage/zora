@@ -1,10 +1,10 @@
 import React from 'react';
 
+import { resolveIconSize } from '@ankhorage/surface/geometry';
 import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 
 import type { TimelineItem, TimelineProps } from '../../../../types/timeline';
 import { Icon } from '../../../icon/public';
-import { resolveIconSize } from '../../../icon/utils/resolveIconSize';
 import { Image } from '../../../image/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
@@ -57,7 +57,7 @@ function TimelineInner({
     const role = resolveSurfaceColor(theme, status);
     const showConnector = index < items.length - 1;
     const hasMarker = item.marker !== undefined && item.marker !== null;
-    const iconSize = Math.max(12, resolveIconSize('s'));
+    const iconSize = Math.max(12, resolveIconSize(theme, 's'));
 
     return (
       <View

@@ -115,6 +115,20 @@ await mock.module('react-native', () => ({
   View: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
 }));
 
+await mock.module('@ankhorage/surface/geometry-hooks', () => ({
+  useContainerBreakpoint: () => ({
+    breakpoint: runtimeEnvironment.breakpoint,
+    onLayout: () => undefined,
+    width: undefined,
+  }),
+}));
+await mock.module('@ankhorage/surface/use-responsive-runtime', () => ({
+  useResponsiveRuntime: () => ({ breakpoint: runtimeEnvironment.breakpoint, width: 1024 }),
+}));
+await mock.module('@ankhorage/surface/use-theme', () => ({
+  useTheme: () => ({ theme: { spacing: { l: 24, m: 16, xl: 32 } } }),
+}));
+
 const [{ RuntimeRenderer }, { MasterDetail }, { Screen }] = await Promise.all([
   import('@ankhorage/runtime'),
   import('./MasterDetail'),

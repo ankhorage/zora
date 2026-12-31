@@ -21,6 +21,9 @@ Object.assign(globalThis, {
 
 const openCalls: number[] = [];
 
+await mock.module('@ankhorage/surface/geometry-hooks', () => ({
+  useInteractionTarget: () => ({ floor: 24, modality: 'unknown', size: 48 }),
+}));
 await mock.module('@ankhorage/surface/pressable', () => ({
   Pressable: ({ children, onPress }: { children: React.ReactNode; onPress?: () => void }) => (
     <button data-testid="trigger" onClick={onPress}>
@@ -57,8 +60,14 @@ await mock.module('../../../../typography/public', () => ({
 await mock.module('../../../../theme/composition/useZoraTheme', () => ({
   useZoraTheme: () => ({
     theme: {
+      radii: { m: 8 },
       semantics: { error: {}, neutral: {} },
-      spacing: { m: 16, s: 8 },
+      spacing: { m: 16, s: 8, sm: 12, xs: 4 },
+      typography: {
+        fonts: { italic: {}, normal: {} },
+        sizes: { m: 16, s: 14 },
+        weights: { medium: '500', regular: '400' },
+      },
     },
   }),
 }));
@@ -96,7 +105,7 @@ function mount() {
   const root = createRoot(host);
   return {
     clear: () => host.querySelector<HTMLButtonElement>('[aria-label="Clear selection"]'),
-    slot: () => host.querySelector('[data-width="40"]'),
+    slot: () => host.querySelector('[data-width="48"]'),
     minHeight: () => host.querySelector('[data-min-height]')?.getAttribute('data-min-height'),
     text: () => host.textContent,
     render: (element: React.ReactNode) =>
@@ -195,8 +204,8 @@ test('keeps the field height when clearing or selecting an option with its own m
   ];
 
   for (const [compact, height] of [
-    [false, '44'],
-    [true, '36'],
+    [false, '40'],
+    [true, '32'],
   ] as const) {
     const element = (value: string | undefined) => (
       <Harness clearable compact={compact} options={mediaOptions} value={value} />

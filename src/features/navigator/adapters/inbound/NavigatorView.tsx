@@ -1,6 +1,7 @@
 import React from 'react';
 import { Image as ReactNativeImage } from 'react-native';
 
+import { NAVIGATION_GEOMETRY } from '@ankhorage/navigator/geometry';
 import type { HeadlessTabsIcon, HeadlessTabsItem } from '@ankhorage/navigator/tabs';
 import type { IconProps } from '@ankhorage/surface/icon';
 
@@ -12,6 +13,7 @@ import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThem
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
 import { Tooltip } from '../../../tooltip/public';
 import { Text } from '../../../typography/public';
+import { resolveNavigationItemGeometry } from '../../utils/resolveNavigationItemGeometry';
 
 type NamedHeadlessTabsIcon = Exclude<HeadlessTabsIcon, undefined | { readonly source: unknown }>;
 
@@ -33,18 +35,21 @@ function NavigatorViewInner({
     presentation === 'rail' || (presentation === 'sidebar' && sidebarCollapse?.collapsed);
   const showsLabels = !compact;
   const leftPresentation = presentation === 'sidebar' || presentation === 'rail';
+  const geometry = resolveNavigationItemGeometry(presentation, orientation);
 
   return (
     <View
       accessibilityRole="tablist"
       bg={theme.semantics.neutral.surface}
       borderColor={theme.semantics.neutral.divider}
-      borderWidth={1}
+      borderWidth={NAVIGATION_GEOMETRY.borderWidth}
       direction={orientation === 'horizontal' ? 'row' : 'column'}
       gap="xs"
+      minHeight={geometry.barMinHeight}
       overflow="hidden"
-      p="xs"
       position="relative"
+      px="xs"
+      py={orientation === 'horizontal' ? 'none' : 'xs'}
       testID={testID}
     >
       {leftPresentation && sidebarBackground ? (
@@ -63,17 +68,23 @@ function NavigatorViewInner({
           accessibilityRole="button"
           align="center"
           bg={theme.semantics.neutral.surface}
+          justify="center"
+          minHeight={NAVIGATION_GEOMETRY.minTargetSize}
           p="xs"
-          radius="m"
+          style={{ borderRadius: NAVIGATION_GEOMETRY.itemRadius }}
           testID={testID ? `${testID}-toggle` : undefined}
           onPress={sidebarCollapse.requestToggle}
         >
-          <Icon name={sidebarCollapse.collapsed ? 'chevron-forward' : 'chevron-back'} size={20} />
+          <Icon
+            name={sidebarCollapse.collapsed ? 'chevron-forward' : 'chevron-back'}
+            size={NAVIGATION_GEOMETRY.sidebar.iconSize}
+          />
         </Pressable>
       ) : null}
       {routes.map((route) =>
         renderItem(route, (item) => (
           <NavigatorItem
+            geometry={geometry}
             item={item}
             key={item.name}
             orientation={orientation}
@@ -88,11 +99,13 @@ function NavigatorViewInner({
 
 /*** Render one live Navigator tab item while preserving its supplied semantics and action. */
 function NavigatorItem({
+  geometry,
   item,
   orientation,
   showLabel,
   testID,
 }: {
+  geometry: ReturnType<typeof resolveNavigationItemGeometry>;
   item: HeadlessTabsItem;
   orientation: NavigatorViewProps['orientation'];
   showLabel: boolean;
@@ -111,14 +124,15 @@ function NavigatorItem({
       direction={orientation === 'horizontal' ? 'column' : 'row'}
       disabled={item.disabled}
       flex={orientation === 'horizontal' ? 1 : undefined}
-      gap="xs"
+      gap={geometry.iconLabelGap}
       justify="center"
-      p="s"
-      radius="m"
+      minHeight={geometry.minHeight}
+      p="xs"
+      style={{ borderRadius: NAVIGATION_GEOMETRY.itemRadius }}
       testID={testID}
       onPress={item.onPress}
     >
-      <NavigatorIcon icon={item.icon} />
+      <NavigatorIcon icon={item.icon} size={geometry.iconSize} />
       {showLabel ? (
         <Text numberOfLines={1} variant="label">
           {item.label}
@@ -132,18 +146,18 @@ function NavigatorItem({
 }
 
 /*** Render a Navigator portable icon when it resolves to a supported ZORA or native image source. */
-function NavigatorIcon({ icon }: { icon?: HeadlessTabsIcon }) {
+function NavigatorIcon({ icon, size }: { size: number; icon?: HeadlessTabsIcon }) {
   if (!icon) return null;
   if ('source' in icon && isImageSource(icon.source)) {
     return (
       <ReactNativeImage
         accessible={false}
         source={toNativeImageSource(icon.source)}
-        style={{ height: 20, width: 20 }}
+        style={{ height: size, width: size }}
       />
     );
   }
-  if (isNamedIcon(icon) && isZoraIcon(icon)) return <Icon {...toZoraIcon(icon)} size={20} />;
+  if (isNamedIcon(icon) && isZoraIcon(icon)) return <Icon {...toZoraIcon(icon)} size={size} />;
   return null;
 }
 

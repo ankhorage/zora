@@ -1,7 +1,14 @@
 export { compileZoraTheme } from '#zora/theme/application/use-cases/compileZoraTheme';
 export { createZoraThemeConfig } from '#zora/theme/application/use-cases/createZoraThemeConfig';
 export { resolveZoraThemeSwatchPaint } from '#zora/theme/resolveZoraThemeSwatchPaint';
+export { resolveZoraGeometryPolicy } from '#zora/theme/utils/resolveZoraGeometryPolicy';
 export { zoraDefaultTheme } from '#zora/theme/zoraDefaultTheme';
+export type {
+  ZoraComponentGeometry,
+  ZoraDimensionExpectation,
+  ZoraDimensions,
+  ZoraGeometryPolicy,
+} from '#zora/types/geometry';
 export type {
   ZoraComputedTheme,
   ZoraComputedThemeMode,

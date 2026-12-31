@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { resolveIconSize } from '@ankhorage/surface/geometry';
 import {
   PopoverMenu as SurfacePopoverMenu,
   type PopoverMenuAction as SurfacePopoverMenuAction,
@@ -7,7 +8,6 @@ import {
 
 import type { PopoverMenuAction, PopoverMenuProps } from '../../../../types/popover-menu';
 import { Icon } from '../../../icon/public';
-import { resolveIconSize } from '../../../icon/utils/resolveIconSize';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -24,24 +24,26 @@ function PopoverMenuInner({
   ...props
 }: PopoverMenuProps) {
   const { theme } = useZoraTheme();
-  const iconColor = theme.semantics.content.muted;
   const surfaceActions = React.useMemo(
-    () => actions.map((action) => toSurfaceAction(action, iconColor)),
-    [actions, iconColor],
+    () => actions.map((action) => toSurfaceAction(action, theme)),
+    [actions, theme],
   );
 
   return <SurfacePopoverMenu {...props} actions={surfaceActions} dismiss={onDismiss} />;
 }
 
 /*** Maps one ZORA PopoverMenu action to the Surface action contract. */
-function toSurfaceAction(action: PopoverMenuAction, iconColor: string): SurfacePopoverMenuAction {
+function toSurfaceAction(
+  action: PopoverMenuAction,
+  theme: ReturnType<typeof useZoraTheme>['theme'],
+): SurfacePopoverMenuAction {
   return {
     activate: action.onPress,
     description: action.description,
     disabled: action.disabled,
     id: action.id,
     intent: action.intent,
-    leading: renderActionLeading(action, iconColor),
+    leading: renderActionLeading(action, theme),
     selected: action.selected,
     title: action.title,
     trailing: renderActionTrailing(action),
@@ -49,10 +51,19 @@ function toSurfaceAction(action: PopoverMenuAction, iconColor: string): SurfaceP
 }
 
 /*** Resolves explicit leading content or the configured action icon. */
-function renderActionLeading(action: PopoverMenuAction, iconColor: string): React.ReactNode {
+function renderActionLeading(
+  action: PopoverMenuAction,
+  theme: ReturnType<typeof useZoraTheme>['theme'],
+): React.ReactNode {
   if (action.leading !== undefined) return action.leading;
   if (action.icon === undefined) return undefined;
-  return <Icon {...action.icon} color={iconColor} size={resolveIconSize('s')} />;
+  return (
+    <Icon
+      {...action.icon}
+      color={theme.semantics.content.muted}
+      size={resolveIconSize(theme, 's')}
+    />
+  );
 }
 
 /*** Wraps optional trailing action content in the ZORA layout boundary. */

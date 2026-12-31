@@ -4,6 +4,7 @@ import { Icon } from '../../../icon/public';
 import { Image } from '../../../image/public';
 
 import { SelectFieldTrigger } from './SelectFieldTrigger';
+import { useSelectControlSize } from './useSelectControlSize';
 
 const SELECT_CHEVRON_ICON = { name: 'chevron-down' } as const;
 
@@ -16,15 +17,9 @@ export function SelectTrigger<TValue extends string>({
   props,
 }: SelectTriggerProps<TValue>) {
   const media = leadingMedia ?? props.leadingMedia;
+  const control = useSelectControlSize(props.compact);
 
   if (media || props.clearable) {
-    // A clearable Select keeps the media height whenever an option can bring its own media, so
-    // selecting or clearing never changes it.
-    const reservesMediaHeight =
-      Boolean(media) || props.options.some((option) => Boolean(option.leadingMedia));
-    const compactHeight = reservesMediaHeight ? 36 : 32;
-    const regularHeight = reservesMediaHeight ? 44 : 40;
-
     return (
       <SelectFieldTrigger
         displayLabel={displayLabel}
@@ -32,10 +27,9 @@ export function SelectTrigger<TValue extends string>({
           media ? (
             <Image alt="" height={28} radius="s" source={media} width={28} />
           ) : props.leadingIcon ? (
-            <Icon {...props.leadingIcon} size={18} />
+            <Icon {...props.leadingIcon} size={control.iconSize} />
           ) : null
         }
-        minHeight={props.compact ? compactHeight : regularHeight}
         props={props}
         onClear={onClear}
         onPress={onPress}
@@ -51,7 +45,7 @@ export function SelectTrigger<TValue extends string>({
       interactionPolicy={props.interactionPolicy}
       labelWeight={props.labelWeight ?? 'semiBold'}
       leadingIcon={props.leadingIcon}
-      size={props.compact ? 's' : undefined}
+      size={control.size}
       testID={props.testID ? `${props.testID}-trigger` : undefined}
       trailingIcon={SELECT_CHEVRON_ICON}
       variant="outline"
