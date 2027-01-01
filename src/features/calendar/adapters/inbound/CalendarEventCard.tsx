@@ -9,6 +9,10 @@ import { Text } from '../../../typography/public';
 import { resolveCalendarEventPresentation } from '../../application/resolveCalendarEventPresentation';
 
 /** Renders one Calendar event inside its TimeGrid-assigned interval without changing its geometry. */
+// Deliberately not composed from Card: the event must clip to its absolute TimeGrid interval with a
+// primary border, subtle background and xxs/xs padding. Card only offers Surface variants (default
+// border, raised shadow) and applies theme recipe padding/radius plus content wrappers, which would
+// change that geometry.
 export function CalendarEventCard({
   condensed,
   event,

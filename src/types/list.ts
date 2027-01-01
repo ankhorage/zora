@@ -9,11 +9,26 @@ export type ListItemVariant = 'card' | 'divider';
 interface ListItemBaseProps
   extends
     ZoraBaseProps,
-    Pick<SurfaceListItemProps, 'compact' | 'disabled' | 'leading' | 'selected' | 'trailing'> {
+    Pick<
+      SurfaceListItemProps,
+      'accessibilityLabel' | 'compact' | 'disabled' | 'leading' | 'selected' | 'trailing'
+    > {
+  variant?: ListItemVariant;
+}
+
+interface ListItemTextContentProps {
   title: React.ReactNode;
+  children?: never;
   description?: React.ReactNode;
   meta?: React.ReactNode;
-  variant?: ListItemVariant;
+}
+
+/** Custom row body that replaces the title, description, and meta stack. */
+interface ListItemCustomContentProps {
+  children: React.ReactNode;
+  description?: never;
+  meta?: never;
+  title?: never;
 }
 
 interface ListItemPressableProps {
@@ -32,6 +47,7 @@ interface ListItemStaticProps {
 }
 
 export type ListItemProps = ListItemBaseProps &
+  (ListItemCustomContentProps | ListItemTextContentProps) &
   (ListItemActionProps | ListItemPressableProps | ListItemStaticProps);
 
 export interface ListItemsProps extends ZoraBaseProps {
