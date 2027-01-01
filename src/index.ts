@@ -46,6 +46,7 @@ export type {
   ColorHueScaleProps,
   ColorPickerProps,
   ColorPickerTab,
+  ColorSwatchProps,
   ColorToneDefinition,
   ColorToneProps,
   ColorToneSelection,
@@ -53,7 +54,13 @@ export type {
   ColorWheelProps,
   ColorWheelSelection,
 } from './features/color/public';
-export { ColorHueScale, ColorPicker, ColorTone, ColorWheel } from './features/color/public';
+export {
+  ColorHueScale,
+  ColorPicker,
+  ColorSwatch,
+  ColorTone,
+  ColorWheel,
+} from './features/color/public';
 export * from './features/content-rail/public';
 export * from './features/data-table/public';
 export * from './features/date-picker/public';

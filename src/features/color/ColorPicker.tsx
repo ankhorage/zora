@@ -16,12 +16,13 @@ import { Card } from '../card/public';
 import { Select } from '../form/select/public';
 import { Gradient } from '../gradient/public';
 import { Icon } from '../icon/public';
-import { Divider, View } from '../layout/public';
+import { Divider, Grid, View } from '../layout/public';
 import { withZoraThemeScope } from '../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../theme/composition/useZoraTheme';
 import { Heading, Text } from '../typography/public';
 
 import { ColorHexField } from './ColorHexField';
+import { ColorSwatch } from './ColorSwatch';
 import { ColorWheel } from './ColorWheel';
 import { resolveColorPickerGeometry } from './resolveColorPickerGeometry';
 import { resolveOklchColor } from './utils/resolveOklchColor';
@@ -189,9 +190,7 @@ function ColorPickerInner({
                         disabled={interactionPolicy === 'passive'}
                         harmony={harmony}
                         palette={resolvePalette(selectedTone, primaryColor, harmony)}
-                        primaryIndicatorColor={theme.semantics.action.primary.base}
                         selected={primaryColor}
-                        selectionBorderColor={theme.semantics.content.default}
                         size={geometry.stage}
                         onSelect={(color) => emit({ primaryColor: color })}
                       />,
@@ -416,8 +415,6 @@ function SettingCard({
 /*** Renders all 64 deterministic OKLCH candidates without scrolling or virtualisation. */
 function ColorGrid({
   palette,
-  primaryIndicatorColor,
-  selectionBorderColor,
   selected,
   size,
   onSelect,
@@ -425,9 +422,7 @@ function ColorGrid({
   harmony,
 }: {
   readonly palette: readonly HexColor[];
-  readonly primaryIndicatorColor: string;
   readonly selected: HexColor;
-  readonly selectionBorderColor: string;
   readonly size: number;
   readonly disabled?: boolean;
   readonly harmony?: ColorHarmony;
@@ -439,28 +434,20 @@ function ColorGrid({
     harmony ? generateHarmonyRoleColors(selected, harmony).colors.map((role) => role.hex) : [],
   );
   return (
-    <View accessibilityLabel="Color grid" direction="row" gap={gap} width={size} wrap="wrap">
+    // The outer gap is offset by Grid's negative margins, so each track stays exactly `cell` wide.
+    <Grid accessibilityLabel="Color grid" cols={8} gap={gap} width={size + gap}>
       {palette.map((color) => (
-        <Pressable
-          accessibilityLabel={`Select ${color}`}
-          bg={color}
-          borderColor={
-            color === selected
-              ? selectionBorderColor
-              : harmonyColors.has(color)
-                ? primaryIndicatorColor
-                : 'transparent'
-          }
-          borderWidth={color === selected ? 3 : harmonyColors.has(color) ? 1 : 0}
+        <ColorSwatch
+          color={color}
           disabled={disabled}
-          height={cell}
+          highlighted={harmonyColors.has(color)}
           key={color}
-          radius="s"
-          width={cell}
+          selected={color === selected}
+          size={cell}
           onPress={() => onSelect(color)}
         />
       ))}
-    </View>
+    </Grid>
   );
 }
 

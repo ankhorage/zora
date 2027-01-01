@@ -1,4 +1,5 @@
 import type { ColorHarmony, HexColor } from '@ankhorage/color-theory';
+import type { ButtonIconSpec } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
 
@@ -46,6 +47,22 @@ export interface ColorToneProps extends ZoraBaseProps {
   readonly value: ColorToneSelection | null;
   readonly selectionMode?: 'multiple' | 'single';
   readonly onChange: (selection: ColorToneSelection) => void;
+}
+
+export interface ColorSwatchProps extends ZoraBaseProps {
+  /** The colour presented by the swatch. */
+  readonly color: string;
+  /** Side length of the square swatch in logical pixels. */
+  readonly size: number;
+  /** Defaults to "Select" followed by the colour value. */
+  readonly accessibilityLabel?: string;
+  readonly disabled?: boolean;
+  /** Secondary ring for colours related to the selection. */
+  readonly highlighted?: boolean;
+  /** Optional icon centred on the swatch. */
+  readonly indicator?: ButtonIconSpec;
+  readonly selected?: boolean;
+  readonly onPress: () => void;
 }
 
 export interface ColorHueScaleProps extends ZoraBaseProps {
