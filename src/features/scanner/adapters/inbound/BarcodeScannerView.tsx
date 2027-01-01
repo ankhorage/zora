@@ -23,6 +23,7 @@ function BarcodeScannerViewInner({
   overlayTitle,
   overlayDescription,
   cornerLabel,
+  layout = 'compact',
   requestPermissionLabel,
   deniedPermissionLabel,
   manualEntryLabel,
@@ -53,6 +54,47 @@ function BarcodeScannerViewInner({
     );
   }
 
+  const fullBleed = layout === 'fullBleed';
+  const preview = (
+    <View style={[fullBleed ? styles.fullBleedViewport : styles.viewport, viewportStyle]}>
+      {camera ? (
+        <View style={styles.cameraSlot}>{camera}</View>
+      ) : (
+        <View style={[styles.placeholder, placeholderStyle]} />
+      )}
+      <View
+        style={[
+          styles.overlay,
+          fullBleed ? styles.centeredOverlay : undefined,
+          { pointerEvents: 'none' },
+        ]}
+      >
+        <ScannerOverlay
+          cornerLabel={cornerLabel}
+          description={overlayDescription}
+          title={overlayTitle}
+        />
+      </View>
+    </View>
+  );
+
+  if (fullBleed) {
+    return (
+      <View style={styles.fullBleed} testID={testID}>
+        <View gap="xs" p="m">
+          <Text variant="label" weight="semiBold">
+            {title}
+          </Text>
+          <Text emphasis="muted" variant="bodySmall">
+            {description}
+          </Text>
+        </View>
+        {preview}
+        {children ? <View p="m">{children}</View> : null}
+      </View>
+    );
+  }
+
   return (
     <Card
       compact
@@ -64,22 +106,7 @@ function BarcodeScannerViewInner({
       tone="subtle"
     >
       <View gap="m">
-        <View>
-          <View style={[styles.viewport, viewportStyle]}>
-            {camera ? (
-              <View style={styles.cameraSlot}>{camera}</View>
-            ) : (
-              <View style={[styles.placeholder, placeholderStyle]} />
-            )}
-            <View style={[styles.overlay, { pointerEvents: 'none' }]}>
-              <ScannerOverlay
-                cornerLabel={cornerLabel}
-                description={overlayDescription}
-                title={overlayTitle}
-              />
-            </View>
-          </View>
-        </View>
+        <View>{preview}</View>
         {children ? <View>{children}</View> : null}
         <Text emphasis="muted" variant="caption">
           Native scanning belongs to an app adapter such as expo-camera. ZORA owns this visible
@@ -91,6 +118,18 @@ function BarcodeScannerViewInner({
 }
 
 const styles = StyleSheet.create({
+  fullBleed: {
+    alignSelf: 'stretch',
+    flex: 1,
+  },
+  fullBleedViewport: {
+    alignSelf: 'stretch',
+    flex: 1,
+    // Keeps the preview visible when the host does not allocate a bounded height.
+    minHeight: 360,
+    overflow: 'hidden',
+    position: 'relative',
+  },
   viewport: {
     aspectRatio: 0.72,
     borderRadius: 28,
@@ -118,6 +157,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 24,
     top: 24,
+  },
+  centeredOverlay: {
+    justifyContent: 'center',
   },
 });
 

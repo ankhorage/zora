@@ -36,6 +36,8 @@ export interface BarcodeScannerViewProps extends ZoraBaseProps {
   cornerLabel?: React.ReactNode;
   deniedPermissionLabel?: ZoraButtonLabel;
   description?: React.ReactNode;
+  /** `compact` renders the card shell; `fullBleed` fills the width and height the host allocates. */
+  layout?: 'compact' | 'fullBleed';
   manualEntryLabel?: ZoraButtonLabel;
   overlayDescription?: React.ReactNode;
   overlayTitle?: React.ReactNode;
