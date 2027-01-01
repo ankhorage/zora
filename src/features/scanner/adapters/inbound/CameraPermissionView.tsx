@@ -2,7 +2,7 @@ import React from 'react';
 
 import type { CameraPermissionViewProps } from '../../../../types/scanner';
 import { Button } from '../../../button/public';
-import { Card } from '../../../card/public';
+import { EmptyState } from '../../../empty-state/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { Text } from '../../../typography/public';
@@ -60,45 +60,44 @@ function CameraPermissionViewInner({
     : undefined;
 
   return (
-    <Card
-      compact
+    <EmptyState
       description={description ?? copy.description}
       eyebrow="Scanner permission"
+      footer={
+        <View gap="m">
+          <Text emphasis="muted" variant="bodySmall">
+            Permission state: {status}
+          </Text>
+          <View direction={{ base: 'column', md: 'row' }} gap="s">
+            {handleRequestPermission ? (
+              <Button
+                color="primary"
+                disabled={status === 'requesting'}
+                onPress={handleRequestPermission}
+                {...requestButtonProps}
+                interactionPolicy={interactionPolicy}
+              >
+                {primaryLabel}
+              </Button>
+            ) : null}
+            {handleManualEntry ? (
+              <Button
+                color="neutral"
+                variant="soft"
+                onPress={handleManualEntry}
+                {...manualEntryButtonProps}
+                interactionPolicy={interactionPolicy}
+              >
+                {manualEntryLabel}
+              </Button>
+            ) : null}
+          </View>
+        </View>
+      }
       interactionPolicy={interactionPolicy}
       testID={testID}
       title={title ?? copy.title}
-      tone="subtle"
-    >
-      <View gap="m">
-        <Text emphasis="muted" variant="bodySmall">
-          Permission state: {status}
-        </Text>
-        <View direction={{ base: 'column', md: 'row' }} gap="s">
-          {handleRequestPermission ? (
-            <Button
-              color="primary"
-              disabled={status === 'requesting'}
-              onPress={handleRequestPermission}
-              {...requestButtonProps}
-              interactionPolicy={interactionPolicy}
-            >
-              {primaryLabel}
-            </Button>
-          ) : null}
-          {handleManualEntry ? (
-            <Button
-              color="neutral"
-              variant="soft"
-              onPress={handleManualEntry}
-              {...manualEntryButtonProps}
-              interactionPolicy={interactionPolicy}
-            >
-              {manualEntryLabel}
-            </Button>
-          ) : null}
-        </View>
-      </View>
-    </Card>
+    />
   );
 }
 

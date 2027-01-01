@@ -1034,8 +1034,11 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_empty_state_adapters_inbound_EmptyState_tsx
   module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_features_button_public_ts
   module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_features_card_public_ts
+  module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_features_icon_public_ts
   module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_features_layout_public_ts
   module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_features_typography_public_ts
   module_src_features_empty_state_adapters_inbound_EmptyState_tsx --> module_src_types_empty_state_ts
   module_src_features_empty_state_emptyStateMeta_ts["src/features/empty-state/emptyStateMeta.ts"]
   package__ankhorage_zora -.-> module_src_features_empty_state_emptyStateMeta_ts
@@ -1149,10 +1152,10 @@ graph TD
   module_src_features_form_adapters_inbound_FormActions_tsx --> module_src_types_form_ts
   module_src_features_form_adapters_inbound_FormError_tsx["src/features/form/adapters/inbound/FormError.tsx"]
   package__ankhorage_zora -.-> module_src_features_form_adapters_inbound_FormError_tsx
+  module_src_features_form_adapters_inbound_FormError_tsx --> module_src_features_empty_state_public_ts
   module_src_features_form_adapters_inbound_FormError_tsx --> module_src_features_layout_public_ts
   module_src_features_form_adapters_inbound_FormError_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_form_adapters_inbound_FormError_tsx --> module_src_features_theme_composition_useZoraTheme_ts
-  module_src_features_form_adapters_inbound_FormError_tsx --> module_src_features_typography_public_ts
   module_src_features_form_adapters_inbound_FormError_tsx --> module_src_types_form_ts
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx["src/features/form/checkbox/adapters/inbound/Checkbox.tsx"]
   package__ankhorage_zora -.-> module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx
@@ -2360,6 +2363,7 @@ graph TD
   package__ankhorage_zora -.-> module_src_features_reader_adapters_inbound_Reader_tsx
   module_src_features_reader_adapters_inbound_Reader_tsx --> module_src_features_app_bar_public_ts
   module_src_features_reader_adapters_inbound_Reader_tsx --> module_src_features_button_public_ts
+  module_src_features_reader_adapters_inbound_Reader_tsx --> module_src_features_empty_state_public_ts
   module_src_features_reader_adapters_inbound_Reader_tsx --> module_src_features_layout_public_ts
   module_src_features_reader_adapters_inbound_Reader_tsx --> module_src_features_progress_public_ts
   module_src_features_reader_adapters_inbound_Reader_tsx --> module_src_features_reader_composition_useReaderController_ts
@@ -2698,7 +2702,7 @@ graph TD
   module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx["src/features/scanner/adapters/inbound/CameraPermissionView.tsx"]
   package__ankhorage_zora -.-> module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx
   module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx --> module_src_features_button_public_ts
-  module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx --> module_src_features_card_public_ts
+  module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx --> module_src_features_empty_state_public_ts
   module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx --> module_src_features_layout_public_ts
   module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_scanner_adapters_inbound_CameraPermissionView_tsx --> module_src_features_typography_public_ts

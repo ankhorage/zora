@@ -1394,7 +1394,7 @@ Source: `src/types/scanner.ts:6:1`
 
 Kind: `value`
 Module: `src/features/scanner/adapters/inbound/CameraPermissionView.tsx`
-Source: `src/features/scanner/adapters/inbound/CameraPermissionView.tsx:112:14`
+Source: `src/features/scanner/adapters/inbound/CameraPermissionView.tsx:111:14`
 
 ZORA-owned camera permission state for scanner flows.
 
@@ -3324,18 +3324,18 @@ Source: `src/types/layout.ts:23:1`
 
 Kind: `value`
 Module: `src/features/empty-state/adapters/inbound/EmptyState.tsx`
-Source: `src/features/empty-state/adapters/inbound/EmptyState.tsx:70:14`
+Source: `src/features/empty-state/adapters/inbound/EmptyState.tsx:113:14`
 
-Reusable fallback state for empty lists, missing data, or first-run experiences.
+Reusable status content for empty, error, unauthorized, and success states.
 
-`EmptyState` combines concise copy with optional primary and secondary actions
-so apps can guide users without custom card and button wiring.
+`EmptyState` combines an optional icon, concise copy, and primary and secondary actions on a
+card surface, or inline without one, so apps can guide users without custom wiring.
 
 ## EmptyStateAction
 
 Kind: `type`
 Module: `src/types/empty-state.ts`
-Source: `src/types/empty-state.ts:7:1`
+Source: `src/types/empty-state.ts:9:1`
 
 ### Members
 
@@ -3350,15 +3350,18 @@ Source: `src/types/empty-state.ts:7:1`
 
 Kind: `type`
 Module: `src/types/empty-state.ts`
-Source: `src/types/empty-state.ts:14:1`
+Source: `src/types/empty-state.ts:16:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| align | property | `"center" \| "start" \| undefined` | no |  |
+| color | property | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no |  |
 | description | property | `React.ReactNode` | no |  |
 | eyebrow | property | `React.ReactNode` | no |  |
 | footer | property | `React.ReactNode` | no |  |
+| icon | property | `import("@ankhorage/surface").IconSource \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
@@ -3367,6 +3370,7 @@ Source: `src/types/empty-state.ts:14:1`
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | title | property | `React.ReactNode` | yes |  |
+| variant | property | `"inline" \| "surface" \| undefined` | no |  |
 
 ## expandTemporalRecurrence
 
@@ -3692,7 +3696,7 @@ Source: `src/types/form.ts:61:1`
 
 Kind: `value`
 Module: `src/features/form/adapters/inbound/FormError.tsx`
-Source: `src/features/form/adapters/inbound/FormError.tsx:22:14`
+Source: `src/features/form/adapters/inbound/FormError.tsx:20:14`
 
 Displays a form-level validation or submission error.
 
@@ -7092,7 +7096,7 @@ Source: `src/types/rating.ts:5:1`
 
 Kind: `value`
 Module: `src/features/reader/adapters/inbound/Reader.tsx`
-Source: `src/features/reader/adapters/inbound/Reader.tsx:384:14`
+Source: `src/features/reader/adapters/inbound/Reader.tsx:383:14`
 
 The themed EPUB/PDF Reader composed around the independent ReaderView engine.
 
