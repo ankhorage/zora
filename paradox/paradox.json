@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.23.0",
+      "value": "v36.24.0",
       "color": "cb3837"
     },
     {
@@ -12165,7 +12165,8 @@
       "path": "src/types/popover.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/types/base.ts"
+        "src/types/base.ts",
+        "src/types/button.ts"
       ],
       "exports": [
         "PopoverAnchorRenderProps",
@@ -39479,7 +39480,7 @@
       "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 24,
+        "line": 25,
         "column": 14
       },
       "exportPaths": [
@@ -39501,7 +39502,7 @@
       "modulePath": "src/types/popover.ts",
       "sourceLocation": {
         "filePath": "src/types/popover.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       },
       "exportPaths": [
@@ -39750,7 +39751,7 @@
       "modulePath": "src/types/popover.ts",
       "sourceLocation": {
         "filePath": "src/types/popover.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -39772,7 +39773,7 @@
       "modulePath": "src/types/popover.ts",
       "sourceLocation": {
         "filePath": "src/types/popover.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -39794,7 +39795,7 @@
       "modulePath": "src/types/popover.ts",
       "sourceLocation": {
         "filePath": "src/types/popover.ts",
-        "line": 28,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -78330,7 +78331,7 @@
       "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 24,
+        "line": 25,
         "column": 14
       },
       "exportPaths": [
@@ -78436,6 +78437,12 @@
         {
           "name": "triggerLabel",
           "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "triggerVariant",
+          "type": "ZoraButtonVariant | undefined",
           "required": false,
           "description": null
         }
@@ -98159,7 +98166,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -98170,7 +98177,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 55,
+        "line": 57,
         "column": 9
       }
     },
@@ -98181,7 +98188,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 72,
+        "line": 76,
         "column": 9
       }
     },
@@ -98192,7 +98199,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-        "line": 139,
+        "line": 144,
         "column": 1
       }
     },
@@ -104359,6 +104366,11 @@
       {
         "fromPath": "src/types/popover.ts",
         "toPath": "src/types/base.ts",
+        "sourcePath": "src/types/popover.ts"
+      },
+      {
+        "fromPath": "src/types/popover.ts",
+        "toPath": "src/types/button.ts",
         "sourcePath": "src/types/popover.ts"
       },
       {
@@ -128220,6 +128232,12 @@
         "fromSymbol": "src/features/popover/adapters/inbound/Popover.tsx",
         "toSymbol": "change",
         "callExpression": "change",
+        "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
+      },
+      {
+        "fromSymbol": "PopoverInner",
+        "toSymbol": "useEscapeLayer",
+        "callExpression": "useEscapeLayer",
         "sourcePath": "src/features/popover/adapters/inbound/Popover.tsx"
       },
       {

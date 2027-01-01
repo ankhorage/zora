@@ -3977,7 +3977,7 @@ Export paths: `src/index.ts`
 
 ## Popover
 
-Source: `src/features/popover/adapters/inbound/Popover.tsx:24:14`
+Source: `src/features/popover/adapters/inbound/Popover.tsx:25:14`
 
 Presents arbitrary manifest content inline or through one anchored or responsive ZORA overlay.
 
@@ -4002,6 +4002,7 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | triggerIcon | `import("@ankhorage/surface").IconSource \| undefined` | no | — |  |
 | triggerLabel | `string \| undefined` | no | — |  |
+| triggerVariant | `ZoraButtonVariant \| undefined` | no | — |  |
 
 ## PopoverMenu
 
