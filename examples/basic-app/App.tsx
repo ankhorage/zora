@@ -46,7 +46,7 @@ export default function BasicApp() {
         toast={{ defaultDuration: 4000 }}
       >
         <AppShell header={<AppBar title="Dashboard" subtitle="Welcome to ZORA" />}>
-          <Screen>
+          <Screen width="default">
             <ScreenSection>
               <UsageContent />
             </ScreenSection>
