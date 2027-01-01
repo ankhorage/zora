@@ -3,7 +3,7 @@ import { BackHandler, Platform } from 'react-native';
 
 import type { ButtonIconSpec } from '@ankhorage/surface';
 import { AppBar as SurfaceAppBar } from '@ankhorage/surface/app-bar';
-import { useBreakpoint } from '@ankhorage/surface/use-breakpoint';
+import { useContainerBreakpoint } from '@ankhorage/surface/geometry-hooks';
 
 import { COMPACT_BREAKPOINTS } from '../../../../constants/breakpoints';
 import type { AppBarMode, AppBarOverflowMenu, AppBarProps } from '../../../../types/app-bar';
@@ -57,8 +57,10 @@ function AppBarInner({
   const { theme } = useZoraTheme();
   const resolvedMode = resolveMode(appMode);
   const isSelectionMode = resolvedMode.type === 'selection';
+  const container = useContainerBreakpoint();
   const searchState = useAppBarSearch({
     available: search !== undefined && !isSelectionMode,
+    breakpoint: container.breakpoint,
     expanded: searchExpanded,
     interactionPolicy,
     onExpandedChange: onSearchExpandedChange,
@@ -133,6 +135,7 @@ function AppBarInner({
       safeAreaTop={safeAreaTop}
       testID={testID}
       trailing={resolvedTrailing}
+      onLayout={container.onLayout}
     >
       {resolvedCenter ? <View style={{ minWidth: 0 }}>{resolvedCenter}</View> : null}
     </SurfaceAppBar>
@@ -142,16 +145,17 @@ function AppBarInner({
 /*** Owns the compact search expansion, controlled or internal, and its platform back handling. */
 function useAppBarSearch({
   available,
+  breakpoint,
   expanded,
   interactionPolicy,
   onExpandedChange,
 }: {
   available: boolean;
+  breakpoint: string;
   expanded: boolean | undefined;
   interactionPolicy: AppBarProps['interactionPolicy'];
   onExpandedChange: AppBarProps['onSearchExpandedChange'];
 }) {
-  const breakpoint = useBreakpoint();
   const [draft, setDraft] = React.useState(false);
   const collapsible = available && COMPACT_BREAKPOINTS.has(breakpoint);
   const isExpanded = collapsible && (expanded ?? draft);

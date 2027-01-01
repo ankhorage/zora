@@ -28,8 +28,11 @@ await mock.module('react-native', () => ({
   BackHandler: { addEventListener: () => ({ remove: () => undefined }) },
   Platform: { OS: 'web' },
 }));
-await mock.module('@ankhorage/surface/use-breakpoint', () => ({
-  useBreakpoint: () => environment.breakpoint,
+await mock.module('@ankhorage/surface/geometry-hooks', () => ({
+  useContainerBreakpoint: () => ({
+    breakpoint: environment.breakpoint,
+    onLayout: () => undefined,
+  }),
 }));
 await mock.module('./AppBarSearchReveal', () => ({
   AppBarSearchReveal: ({ children }: React.PropsWithChildren) => <>{children}</>,
@@ -113,6 +116,22 @@ test('collapses compact search to a trailing button beside the separate actions'
   expect(markup).toContain('<button aria-label="Search"></button><button>Filter</button>');
   presses.get('Search')?.();
   expect(onSearchExpandedChange).toHaveBeenCalledWith(true);
+});
+
+test('collapses search when a desktop AppBar is allocated a compact container', () => {
+  // The measured container breakpoint can be compact while the window remains wide.
+  environment.breakpoint = 'sm';
+  const markup = renderToStaticMarkup(
+    <AppBar
+      actions={<button>Filter</button>}
+      search={<input aria-label="Query" />}
+      title="Companies"
+    />,
+  );
+
+  expect(markup).toContain('<button aria-label="Search"></button><button>Filter</button>');
+  expect(markup).not.toContain('aria-label="Query"');
+  environment.breakpoint = 'lg';
 });
 
 test('shows only the search dismiss action while compact search is expanded', () => {
