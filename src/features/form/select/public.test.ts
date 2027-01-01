@@ -116,14 +116,17 @@ test('Select supports label emphasis, SVG icons, and leading images', async () =
   const selectTrigger = await Bun.file(
     'src/features/form/select/composition/SelectTrigger.tsx',
   ).text();
+  const selectFieldTrigger = await Bun.file(
+    'src/features/form/select/composition/SelectFieldTrigger.tsx',
+  ).text();
   const selectOptionRow = await Bun.file(
     'src/features/form/select/composition/SelectOptionRow.tsx',
   ).text();
 
   expect(configurations).toHaveLength(4);
   expect(mediaConfigurations).toHaveLength(2);
-  expect(selectTrigger).toContain("labelWeight={props.labelWeight ?? 'semiBold'}");
-  expect(selectTrigger).toContain('leadingIcon={props.leadingIcon}');
+  expect(selectFieldTrigger).toContain("weight={props.labelWeight ?? 'semiBold'}");
+  expect(selectTrigger).toContain('<Icon {...props.leadingIcon}');
   expect(selectTrigger).toContain('source={media}');
   expect(selectOptionRow).toContain('source={option.leadingMedia}');
 });

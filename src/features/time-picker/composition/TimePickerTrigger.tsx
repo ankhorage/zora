@@ -1,9 +1,10 @@
 import type { TimePickerProps } from '../../../types/time-picker';
-import { Button } from '../../button/public';
+import { SelectFieldTrigger } from '../../form/select/composition/SelectFieldTrigger';
 
-/*** Renders the shared TimePicker trigger button for native and web hosts. */
+/*** Renders the shared TimePicker trigger field for native and web hosts. */
 export function TimePickerTrigger({
   disabled,
+  error,
   formatTime,
   interactionPolicy,
   onPress,
@@ -14,22 +15,21 @@ export function TimePickerTrigger({
   const displayValue = value ? (formatTime ? formatTime(value) : value) : placeholder;
 
   return (
-    <Button
-      disabled={disabled}
-      interactionPolicy={interactionPolicy}
-      testID={testID ? `${testID}-trigger` : undefined}
+    <SelectFieldTrigger
+      accessibilityLabel={typeof displayValue === 'string' ? displayValue : undefined}
+      displayLabel={value ? displayValue : undefined}
+      leading={null}
+      props={{ disabled, interactionPolicy, invalid: Boolean(error), placeholder, testID }}
       trailingIcon={{ name: 'chevron-down-outline' }}
-      variant="outline"
+      onClear={undefined}
       onPress={onPress}
-    >
-      {displayValue}
-    </Button>
+    />
   );
 }
 
 interface TimePickerTriggerProps extends Pick<
   TimePickerProps,
-  'disabled' | 'formatTime' | 'interactionPolicy' | 'placeholder' | 'testID' | 'value'
+  'disabled' | 'error' | 'formatTime' | 'interactionPolicy' | 'placeholder' | 'testID' | 'value'
 > {
   onPress: () => void;
 }

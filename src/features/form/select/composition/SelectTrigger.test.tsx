@@ -3,14 +3,6 @@ import { expect, mock, test } from 'bun:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-await mock.module('../../../button/public', () => ({
-  Button: ({
-    accessibilityLabel,
-    children,
-  }: React.PropsWithChildren<{ accessibilityLabel: string }>) => (
-    <button aria-label={accessibilityLabel}>{children}</button>
-  ),
-}));
 await mock.module('./useSelectControlSize', () => ({ useSelectControlSize: () => ({}) }));
 await mock.module('./SelectFieldTrigger', () => ({
   SelectFieldTrigger: ({ accessibilityLabel }: { accessibilityLabel: string }) => (
