@@ -1547,7 +1547,7 @@ Export paths: `src/index.ts`
 
 ## ChatListItem
 
-Source: `src/features/chat/adapters/inbound/ChatListItem.tsx:228:14`
+Source: `src/features/chat/adapters/inbound/ChatListItem.tsx:167:14`
 
 Chat-style list row with avatar, title, preview text, and unread indicators.
 
@@ -3183,7 +3183,7 @@ Export paths: `src/index.ts`
 
 ## ListItem
 
-Source: `src/features/list/adapters/inbound/ListItem.tsx:95:14`
+Source: `src/features/list/adapters/inbound/ListItem.tsx:100:14`
 
 Opinionated list item built on the Surface list-item interaction and geometry boundary.
 
@@ -3191,7 +3191,9 @@ Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| accessibilityLabel | `string \| undefined` | no | — |  |
 | action | `React.ReactNode` | no | — |  |
+| children | `React.ReactNode` | no | — |  |
 | compact | `boolean \| undefined` | no | — |  |
 | description | `React.ReactNode` | no | — |  |
 | disabled | `boolean \| undefined` | no | — |  |
@@ -3204,7 +3206,7 @@ Export paths: `src/index.ts`
 | selected | `boolean \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
-| title | `React.ReactNode` | yes | — |  |
+| title | `React.ReactNode` | no | — |  |
 | trailing | `React.ReactNode` | no | — |  |
 | variant | `ListItemVariant \| undefined` | no | — |  |
 
@@ -5723,7 +5725,7 @@ Export paths: `src/index.ts`
 
 ## Timeline
 
-Source: `src/features/timeline/adapters/inbound/Timeline.tsx:146:14`
+Source: `src/features/timeline/adapters/inbound/Timeline.tsx:161:14`
 
 Timeline pattern for displaying a sequence of events.
 

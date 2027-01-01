@@ -1709,7 +1709,7 @@ Source: `src/types/chat.ts:8:1`
 
 Kind: `value`
 Module: `src/features/chat/adapters/inbound/ChatListItem.tsx`
-Source: `src/features/chat/adapters/inbound/ChatListItem.tsx:228:14`
+Source: `src/features/chat/adapters/inbound/ChatListItem.tsx:167:14`
 
 Chat-style list row with avatar, title, preview text, and unread indicators.
 
@@ -5411,7 +5411,7 @@ List composition built on the Surface list boundary with ZORA item/separator pol
 
 Kind: `type`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:43:1`
+Source: `src/types/list.ts:59:1`
 
 ### Members
 
@@ -5428,7 +5428,7 @@ Source: `src/types/list.ts:43:1`
 
 Kind: `value`
 Module: `src/features/list/adapters/inbound/ListItem.tsx`
-Source: `src/features/list/adapters/inbound/ListItem.tsx:95:14`
+Source: `src/features/list/adapters/inbound/ListItem.tsx:100:14`
 
 Opinionated list item built on the Surface list-item interaction and geometry boundary.
 
@@ -5436,13 +5436,13 @@ Opinionated list item built on the Surface list-item interaction and geometry bo
 
 Kind: `unknown`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:34:1`
+Source: `src/types/list.ts:49:1`
 
 ## ListItemsProps
 
 Kind: `type`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:37:1`
+Source: `src/types/list.ts:53:1`
 
 ### Members
 
@@ -5467,7 +5467,7 @@ Source: `src/types/list.ts:7:1`
 
 Kind: `unknown`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:47:1`
+Source: `src/types/list.ts:63:1`
 
 ## ListSection
 
@@ -5481,7 +5481,7 @@ Section wrapper for lists with optional ZORA section-heading semantics.
 
 Kind: `unknown`
 Module: `src/types/list.ts`
-Source: `src/types/list.ts:67:1`
+Source: `src/types/list.ts:83:1`
 
 ## ManifestListProps
 
@@ -9985,7 +9985,7 @@ Source: `src/types/time-grid.ts:18:1`
 
 Kind: `value`
 Module: `src/features/timeline/adapters/inbound/Timeline.tsx`
-Source: `src/features/timeline/adapters/inbound/Timeline.tsx:146:14`
+Source: `src/features/timeline/adapters/inbound/Timeline.tsx:161:14`
 
 Timeline pattern for displaying a sequence of events.
 

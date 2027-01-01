@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.17.1",
+      "value": "v36.18.0",
       "color": "cb3837"
     },
     {
@@ -1448,8 +1448,8 @@
       "path": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/button/public.ts",
         "src/features/layout/public.ts",
+        "src/features/list/public.ts",
         "src/features/typography/public.ts",
         "src/types/calendar.ts",
         "src/types/calendarAgenda.ts"
@@ -2044,8 +2044,8 @@
         "src/features/avatar/public.ts",
         "src/features/badge/public.ts",
         "src/features/layout/public.ts",
+        "src/features/list/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
-        "src/features/theme/composition/useZoraTheme.ts",
         "src/features/typography/public.ts",
         "src/types/chat.ts"
       ],
@@ -3794,12 +3794,10 @@
       "path": "src/features/form/select/composition/SelectOptionRow.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/button/public.ts",
         "src/features/icon/public.ts",
         "src/features/image/public.ts",
-        "src/features/layout/public.ts",
+        "src/features/list/public.ts",
         "src/features/theme/composition/useZoraTheme.ts",
-        "src/features/typography/public.ts",
         "src/types/select.ts"
       ],
       "exports": [
@@ -9393,6 +9391,7 @@
         "src/features/icon/public.ts",
         "src/features/image/public.ts",
         "src/features/layout/public.ts",
+        "src/features/list/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/typography/public.ts",
@@ -19480,7 +19479,7 @@
       "modulePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
       "sourceLocation": {
         "filePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "line": 228,
+        "line": 167,
         "column": 14
       },
       "exportPaths": [
@@ -34394,7 +34393,7 @@
       "modulePath": "src/types/list.ts",
       "sourceLocation": {
         "filePath": "src/types/list.ts",
-        "line": 43,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -34461,7 +34460,7 @@
       "modulePath": "src/features/list/adapters/inbound/ListItem.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 95,
+        "line": 100,
         "column": 14
       },
       "exportPaths": [
@@ -34483,7 +34482,7 @@
       "modulePath": "src/types/list.ts",
       "sourceLocation": {
         "filePath": "src/types/list.ts",
-        "line": 34,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -34505,7 +34504,7 @@
       "modulePath": "src/types/list.ts",
       "sourceLocation": {
         "filePath": "src/types/list.ts",
-        "line": 37,
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -34610,7 +34609,7 @@
       "modulePath": "src/types/list.ts",
       "sourceLocation": {
         "filePath": "src/types/list.ts",
-        "line": 47,
+        "line": 63,
         "column": 1
       },
       "exportPaths": [
@@ -34654,7 +34653,7 @@
       "modulePath": "src/types/list.ts",
       "sourceLocation": {
         "filePath": "src/types/list.ts",
-        "line": 67,
+        "line": 83,
         "column": 1
       },
       "exportPaths": [
@@ -53144,7 +53143,7 @@
       "modulePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 146,
+        "line": 161,
         "column": 14
       },
       "exportPaths": [
@@ -67064,7 +67063,7 @@
       "modulePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
       "sourceLocation": {
         "filePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "line": 228,
+        "line": 167,
         "column": 14
       },
       "exportPaths": [
@@ -74281,7 +74280,7 @@
       "modulePath": "src/features/list/adapters/inbound/ListItem.tsx",
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 95,
+        "line": 100,
         "column": 14
       },
       "exportPaths": [
@@ -74289,7 +74288,19 @@
       ],
       "props": [
         {
+          "name": "accessibilityLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "action",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "children",
           "type": "React.ReactNode",
           "required": false,
           "description": null
@@ -74369,7 +74380,7 @@
         {
           "name": "title",
           "type": "React.ReactNode",
-          "required": true,
+          "required": false,
           "description": null
         },
         {
@@ -86096,7 +86107,7 @@
       "modulePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 146,
+        "line": 161,
         "column": 14
       },
       "exportPaths": [
@@ -89053,7 +89064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
-        "line": 12,
+        "line": 16,
         "column": 1
       }
     },
@@ -89064,7 +89075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
-        "line": 111,
+        "line": 115,
         "column": 1
       }
     },
@@ -89075,7 +89086,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
-        "line": 122,
+        "line": 126,
         "column": 1
       }
     },
@@ -89086,7 +89097,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/calendar/adapters/inbound/CalendarEventCard.tsx",
-        "line": 131,
+        "line": 135,
         "column": 1
       }
     },
@@ -90285,29 +90296,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "line": 13,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolvePadding",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "line": 27,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveContainerStyles",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "line": 31,
+        "line": 11,
         "column": 1
       }
     },
@@ -90318,7 +90307,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "line": 60,
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderSecondaryRow",
+      "description": "Renders the preview and meta column with the unread badge and trailing content beside it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
+        "line": 38,
         "column": 1
       }
     },
@@ -90329,19 +90329,8 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "line": 72,
+        "line": 84,
         "column": 1
-      }
-    },
-    {
-      "name": "content",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "line": 103,
-        "column": 9
       }
     },
     {
@@ -92947,7 +92936,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectOptionRow.tsx",
-        "line": 16,
+        "line": 10,
         "column": 1
       }
     },
@@ -96577,7 +96566,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 80,
+        "line": 85,
         "column": 1
       }
     },
@@ -96588,7 +96577,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/list/adapters/inbound/ListItem.tsx",
-        "line": 84,
+        "line": 89,
         "column": 1
       }
     },
@@ -100856,7 +100845,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -100867,7 +100856,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 29,
+        "line": 30,
         "column": 11
       }
     },
@@ -100878,7 +100867,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 37,
+        "line": 38,
         "column": 1
       }
     },
@@ -100889,7 +100878,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/timeline/adapters/inbound/Timeline.tsx",
-        "line": 55,
+        "line": 57,
         "column": 9
       }
     },
@@ -111447,12 +111436,12 @@
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
-        "toPath": "src/features/button/public.ts",
+        "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
       },
       {
         "fromPath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx",
-        "toPath": "src/features/layout/public.ts",
+        "toPath": "src/features/list/public.ts",
         "sourcePath": "src/features/calendar/adapters/inbound/CalendarAgenda.tsx"
       },
       {
@@ -111842,12 +111831,12 @@
       },
       {
         "fromPath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "toPath": "src/features/list/public.ts",
         "sourcePath": "src/features/chat/adapters/inbound/ChatListItem.tsx"
       },
       {
         "fromPath": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "sourcePath": "src/features/chat/adapters/inbound/ChatListItem.tsx"
       },
       {
@@ -112722,11 +112711,6 @@
       },
       {
         "fromPath": "src/features/form/select/composition/SelectOptionRow.tsx",
-        "toPath": "src/features/button/public.ts",
-        "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
-      },
-      {
-        "fromPath": "src/features/form/select/composition/SelectOptionRow.tsx",
         "toPath": "src/features/icon/public.ts",
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
       },
@@ -112737,17 +112721,12 @@
       },
       {
         "fromPath": "src/features/form/select/composition/SelectOptionRow.tsx",
-        "toPath": "src/features/layout/public.ts",
+        "toPath": "src/features/list/public.ts",
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
       },
       {
         "fromPath": "src/features/form/select/composition/SelectOptionRow.tsx",
         "toPath": "src/features/theme/composition/useZoraTheme.ts",
-        "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
-      },
-      {
-        "fromPath": "src/features/form/select/composition/SelectOptionRow.tsx",
-        "toPath": "src/features/typography/public.ts",
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
       },
       {
@@ -115333,6 +115312,11 @@
       {
         "fromPath": "src/features/timeline/adapters/inbound/Timeline.tsx",
         "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/timeline/adapters/inbound/Timeline.tsx"
+      },
+      {
+        "fromPath": "src/features/timeline/adapters/inbound/Timeline.tsx",
+        "toPath": "src/features/list/public.ts",
         "sourcePath": "src/features/timeline/adapters/inbound/Timeline.tsx"
       },
       {
@@ -123642,15 +123626,9 @@
         "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
       },
       {
-        "fromSymbol": "ChatListItemInner",
-        "toSymbol": "useZoraTheme",
-        "callExpression": "useZoraTheme",
-        "sourcePath": "src/features/chat/adapters/inbound/ChatListItem.tsx"
-      },
-      {
-        "fromSymbol": "ChatListItemInner",
-        "toSymbol": "resolvePadding",
-        "callExpression": "resolvePadding",
+        "fromSymbol": "renderSecondaryRow",
+        "toSymbol": "renderUnreadCount",
+        "callExpression": "renderUnreadCount",
         "sourcePath": "src/features/chat/adapters/inbound/ChatListItem.tsx"
       },
       {
@@ -123660,27 +123638,9 @@
         "sourcePath": "src/features/chat/adapters/inbound/ChatListItem.tsx"
       },
       {
-        "fromSymbol": "content",
-        "toSymbol": "resolveContainerStyles",
-        "callExpression": "resolveContainerStyles",
-        "sourcePath": "src/features/chat/adapters/inbound/ChatListItem.tsx"
-      },
-      {
-        "fromSymbol": "content",
-        "toSymbol": "renderUnreadCount",
-        "callExpression": "renderUnreadCount",
-        "sourcePath": "src/features/chat/adapters/inbound/ChatListItem.tsx"
-      },
-      {
         "fromSymbol": "ChatListItemInner",
-        "toSymbol": "content",
-        "callExpression": "content",
-        "sourcePath": "src/features/chat/adapters/inbound/ChatListItem.tsx"
-      },
-      {
-        "fromSymbol": "src/features/chat/adapters/inbound/ChatListItem.tsx",
-        "toSymbol": "content",
-        "callExpression": "content",
+        "toSymbol": "renderSecondaryRow",
+        "callExpression": "renderSecondaryRow",
         "sourcePath": "src/features/chat/adapters/inbound/ChatListItem.tsx"
       },
       {
@@ -125169,12 +125129,6 @@
         "fromSymbol": "SelectOptionRow",
         "toSymbol": "useZoraTheme",
         "callExpression": "useZoraTheme",
-        "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
-      },
-      {
-        "fromSymbol": "SelectOptionRow",
-        "toSymbol": "useInteractionTarget",
-        "callExpression": "useInteractionTarget",
         "sourcePath": "src/features/form/select/composition/SelectOptionRow.tsx"
       },
       {
