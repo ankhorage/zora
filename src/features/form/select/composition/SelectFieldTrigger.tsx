@@ -19,6 +19,7 @@ import { useSelectControlSize } from './useSelectControlSize';
  * that slot, so pressing it cannot also open the options.
  */
 export function SelectFieldTrigger<TValue extends string>({
+  accessibilityLabel,
   displayLabel,
   leading,
   onClear,
@@ -32,7 +33,7 @@ export function SelectFieldTrigger<TValue extends string>({
   return (
     <View style={{ alignSelf: 'stretch', position: 'relative' }}>
       <Pressable
-        accessibilityLabel={displayLabel ?? props.placeholder ?? 'Select'}
+        accessibilityLabel={accessibilityLabel}
         disabled={props.disabled}
         interactionPolicy={props.interactionPolicy}
         style={{ alignSelf: 'stretch', justifyContent: 'center', minHeight: target.size }}
@@ -93,6 +94,7 @@ export function SelectFieldTrigger<TValue extends string>({
 }
 
 interface SelectFieldTriggerProps<TValue extends string> {
+  accessibilityLabel: string;
   displayLabel: string | undefined;
   leading: React.ReactNode;
   onClear: (() => void) | undefined;

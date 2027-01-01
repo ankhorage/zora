@@ -6,6 +6,7 @@ import type {
 } from '@ankhorage/surface';
 
 import type { ZoraBaseProps } from './base';
+import type { ZoraButtonVariant } from './button';
 
 export type PopoverAnchorRenderProps = SurfacePopoverAnchorRenderProps;
 export type PopoverPlacement = SurfacePopoverPlacement;
@@ -19,6 +20,8 @@ interface PopoverBaseProps extends Omit<SurfacePopoverProps, 'anchor'>, ZoraBase
   disabled?: boolean;
   /** The `responsive` and `inline` presentations need the bottom sheet capability of `ZoraProvider`. */
   presentation?: PopoverPresentation;
+  /** Visual variant of the default text or icon trigger; each keeps its own default when unset. */
+  triggerVariant?: ZoraButtonVariant;
 }
 
 /***
