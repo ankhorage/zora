@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.24.1",
+      "value": "v36.24.2",
       "color": "cb3837"
     },
     {
@@ -88596,7 +88596,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 143,
+        "line": 146,
         "column": 1
       }
     },
@@ -88607,7 +88607,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 160,
+        "line": 164,
         "column": 9
       }
     },
@@ -88618,7 +88618,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 165,
+        "line": 169,
         "column": 9
       }
     },
@@ -88629,7 +88629,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 186,
+        "line": 190,
         "column": 1
       }
     },
@@ -88640,7 +88640,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 198,
+        "line": 202,
         "column": 1
       }
     },
@@ -88651,7 +88651,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 203,
+        "line": 207,
         "column": 1
       }
     },
@@ -88662,7 +88662,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 209,
+        "line": 213,
         "column": 1
       }
     },
@@ -88673,7 +88673,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 214,
+        "line": 218,
         "column": 1
       }
     },
@@ -88684,7 +88684,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 219,
+        "line": 223,
         "column": 1
       }
     },
@@ -88695,7 +88695,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 239,
+        "line": 243,
         "column": 1
       }
     },
@@ -88706,7 +88706,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 270,
+        "line": 274,
         "column": 1
       }
     },
@@ -88717,7 +88717,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/app-bar/adapters/inbound/AppBar.tsx",
-        "line": 286,
+        "line": 290,
         "column": 1
       }
     },
@@ -123382,6 +123382,12 @@
       },
       {
         "fromSymbol": "AppBarInner",
+        "toSymbol": "useContainerBreakpoint",
+        "callExpression": "useContainerBreakpoint",
+        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
+      },
+      {
+        "fromSymbol": "AppBarInner",
         "toSymbol": "useAppBarSearch",
         "callExpression": "useAppBarSearch",
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
@@ -123414,12 +123420,6 @@
         "fromSymbol": "AppBarInner",
         "toSymbol": "resolveCenter",
         "callExpression": "resolveCenter",
-        "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
-      },
-      {
-        "fromSymbol": "useAppBarSearch",
-        "toSymbol": "useBreakpoint",
-        "callExpression": "useBreakpoint",
         "sourcePath": "src/features/app-bar/adapters/inbound/AppBar.tsx"
       },
       {

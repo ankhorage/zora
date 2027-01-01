@@ -1,5 +1,11 @@
 # Changelog
 
+## 36.24.2
+
+### Patch Changes
+
+- c605aa5: Resolve expandable AppBar search from the bar's measured container width so narrow desktop panes use the compact search action and reveal.
+
 ## 36.24.1
 
 ### Patch Changes
