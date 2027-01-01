@@ -1,6 +1,8 @@
 import type { ZoraContentWidth } from '../../../types/layout';
 
-export function resolvePageMaxWidth(width: ZoraContentWidth = 'default'): number {
+export function resolvePageMaxWidth(
+  width: Exclude<ZoraContentWidth, 'full' | 'inset'> = 'default',
+): number {
   switch (width) {
     case 'narrow':
       return 760;
