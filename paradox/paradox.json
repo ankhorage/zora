@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.24.0",
+      "value": "v36.24.1",
       "color": "cb3837"
     },
     {
@@ -3038,7 +3038,7 @@
       "path": "src/features/date-picker/composition/DatePickerTrigger.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/button/public.ts",
+        "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "src/types/date-picker.ts"
       ],
       "exports": [
@@ -3845,6 +3845,7 @@
         "src/features/layout/public.ts",
         "src/features/theme/composition/useZoraTheme.ts",
         "src/features/typography/public.ts",
+        "src/types/button.ts",
         "src/types/select.ts"
       ],
       "exports": [
@@ -3927,7 +3928,6 @@
       "path": "src/features/form/select/composition/SelectTrigger.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/button/public.ts",
         "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "src/features/form/select/composition/useSelectControlSize.ts",
         "src/features/icon/public.ts",
@@ -9461,7 +9461,7 @@
       "path": "src/features/time-picker/composition/TimePickerTrigger.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/button/public.ts",
+        "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "src/types/time-picker.ts"
       ],
       "exports": [
@@ -92705,7 +92705,7 @@
     },
     {
       "name": "DatePickerTrigger",
-      "description": "Renders the shared DatePicker trigger button for native and web hosts.",
+      "description": "Renders the shared DatePicker trigger field for native and web hosts.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -93684,12 +93684,12 @@
     },
     {
       "name": "SelectFieldTrigger",
-      "description": "Renders the field-shaped Select trigger. A clearable Select always reserves the clear slot so\nselecting or clearing never changes the trigger geometry. The clear action is a sibling laid over\nthat slot, so pressing it cannot also open the options.",
+      "description": "Renders the field-shaped selection trigger inside the Surface field frame. A clearable trigger\nalways reserves the clear slot so selecting or clearing never changes its geometry. The clear\naction is a sibling laid over that slot, so pressing it cannot also open the options.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
-        "line": 21,
+        "line": 24,
         "column": 1
       }
     },
@@ -93777,7 +93777,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/select/composition/SelectTrigger.tsx",
-        "line": 12,
+        "line": 9,
         "column": 1
       }
     },
@@ -101648,7 +101648,7 @@
     },
     {
       "name": "TimePickerTrigger",
-      "description": "Renders the shared TimePicker trigger button for native and web hosts.",
+      "description": "Renders the shared TimePicker trigger field for native and web hosts.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -110025,7 +110025,7 @@
       },
       {
         "fromPath": "src/features/date-picker/composition/DatePickerTrigger.tsx",
-        "toPath": "src/features/button/public.ts",
+        "toPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "sourcePath": "src/features/date-picker/composition/DatePickerTrigger.tsx"
       },
       {
@@ -111275,7 +111275,7 @@
       },
       {
         "fromPath": "src/features/time-picker/composition/TimePickerTrigger.tsx",
-        "toPath": "src/features/button/public.ts",
+        "toPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "sourcePath": "src/features/time-picker/composition/TimePickerTrigger.tsx"
       },
       {
@@ -113610,6 +113610,11 @@
       },
       {
         "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
+        "toPath": "src/types/button.ts",
+        "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
+      },
+      {
+        "fromPath": "src/features/form/select/composition/SelectFieldTrigger.tsx",
         "toPath": "src/types/select.ts",
         "sourcePath": "src/features/form/select/composition/SelectFieldTrigger.tsx"
       },
@@ -113746,11 +113751,6 @@
       {
         "fromPath": "src/features/form/select/composition/SelectTrigger.tsx",
         "toPath": "src/types/select.ts",
-        "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
-      },
-      {
-        "fromPath": "src/features/form/select/composition/SelectTrigger.tsx",
-        "toPath": "src/features/button/public.ts",
         "sourcePath": "src/features/form/select/composition/SelectTrigger.tsx"
       },
       {
