@@ -76,6 +76,13 @@ export const popoverMeta = {
       default: 'anchored',
       authoring: { authority: 'instance' },
     },
+    triggerVariant: {
+      type: 'enum',
+      category: 'Style',
+      label: 'Trigger variant',
+      enum: ['solid', 'outline', 'ghost', 'soft'],
+      authoring: { authority: 'instance' },
+    },
     open: {
       type: 'boolean',
       category: 'State',

@@ -18,10 +18,14 @@ export function SelectTrigger<TValue extends string>({
 }: SelectTriggerProps<TValue>) {
   const media = leadingMedia ?? props.leadingMedia;
   const control = useSelectControlSize(props.compact);
+  const visibleLabel = displayLabel ?? props.placeholder ?? 'Select';
+  // The field label is separate text, so the trigger's accessible name has to carry it too.
+  const accessibilityLabel = props.label ? `${props.label}, ${visibleLabel}` : visibleLabel;
 
   if (media || props.clearable) {
     return (
       <SelectFieldTrigger
+        accessibilityLabel={accessibilityLabel}
         displayLabel={displayLabel}
         leading={
           media ? (
@@ -40,6 +44,7 @@ export function SelectTrigger<TValue extends string>({
   return (
     <Button
       fullWidth
+      accessibilityLabel={accessibilityLabel}
       color={props.invalid ? 'danger' : 'neutral'}
       disabled={props.disabled}
       interactionPolicy={props.interactionPolicy}
@@ -51,7 +56,7 @@ export function SelectTrigger<TValue extends string>({
       variant="outline"
       onPress={props.readOnly ? undefined : onPress}
     >
-      {displayLabel ?? props.placeholder ?? 'Select'}
+      {visibleLabel}
     </Button>
   );
 }
