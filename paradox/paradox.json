@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.24.2",
+      "value": "v36.24.3",
       "color": "cb3837"
     },
     {
@@ -75051,7 +75051,7 @@
         },
         {
           "name": "leading",
-          "type": "React.ReactNode",
+          "type": "React.ReactNode | ((size: number) => React.ReactNode)",
           "required": false,
           "description": null
         },

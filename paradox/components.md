@@ -3249,7 +3249,7 @@ Export paths: `src/index.ts`
 | disabled | `boolean \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
-| leading | `React.ReactNode` | no | — |  |
+| leading | `React.ReactNode \| ((size: number) => React.ReactNode)` | no | — |  |
 | meta | `React.ReactNode` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | onPress | `(() => void) \| undefined` | no | — |  |
