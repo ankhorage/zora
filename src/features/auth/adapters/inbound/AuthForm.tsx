@@ -3,8 +3,7 @@ import React from 'react';
 import type { ZoraBaseProps } from '../../../../types/base';
 import type { ZoraButtonLabel } from '../../../../types/button';
 import type { FormErrors, FormFieldConfig, FormValues } from '../../../../types/form';
-import { FormActions, FormError, useFormController } from '../../../form/public';
-import { View } from '../../../layout/public';
+import { Form, FormError, useFormController } from '../../../form/public';
 
 import { AuthFormField } from './AuthFormField';
 
@@ -40,7 +39,15 @@ export function AuthForm<TName extends string>({
 }: AuthFormProps<TName>) {
   const controller = useFormController({ fields, values, errors, onChange, onSubmit });
   return (
-    <View gap="m" testID={testID}>
+    <Form
+      actions={actions}
+      disabled={disabled}
+      interactionPolicy={interactionPolicy}
+      loading={loading}
+      submitLabel={submitLabel}
+      testID={testID}
+      onSubmit={controller.handleSubmit}
+    >
       <FormError error={error} />
       {fields.map((field) => (
         <AuthFormField
@@ -54,17 +61,6 @@ export function AuthForm<TName extends string>({
           onChange={controller.setFieldValue}
         />
       ))}
-      <FormActions
-        disabled={disabled}
-        interactionPolicy={interactionPolicy}
-        loading={loading}
-        submitLabel={submitLabel}
-        onSubmit={() => {
-          if (interactionPolicy !== 'passive') void controller.handleSubmit();
-        }}
-      >
-        {actions}
-      </FormActions>
-    </View>
+    </Form>
   );
 }
