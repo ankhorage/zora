@@ -772,7 +772,7 @@ Export paths: `src/index.ts`
 
 ## BarcodeScannerView
 
-Source: `src/features/scanner/adapters/inbound/BarcodeScannerView.tsx:131:14`
+Source: `src/features/scanner/adapters/inbound/BarcodeScannerView.tsx:173:14`
 
 Composed ZORA scanner shell for barcode scanning experiences.
 
@@ -790,6 +790,7 @@ Export paths: `src/index.ts`
 | description | `React.ReactNode` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
+| layout | `"compact" \| "fullBleed" \| undefined` | no | — |  |
 | manualEntryLabel | `ZoraButtonLabel \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | onBarcodeScanned | `((result: BarcodeScanResult) => void) \| undefined` | no | — |  |

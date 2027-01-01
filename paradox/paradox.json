@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.22.0",
+      "value": "v36.23.0",
       "color": "cb3837"
     },
     {
@@ -16716,7 +16716,7 @@
       "modulePath": "src/features/scanner/adapters/inbound/BarcodeScannerView.tsx",
       "sourceLocation": {
         "filePath": "src/features/scanner/adapters/inbound/BarcodeScannerView.tsx",
-        "line": 131,
+        "line": 173,
         "column": 14
       },
       "exportPaths": [
@@ -16797,6 +16797,13 @@
           "name": "inverted",
           "kind": "property",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "layout",
+          "kind": "property",
+          "type": "\"compact\" | \"fullBleed\" | undefined",
           "required": false,
           "description": null
         },
@@ -63524,7 +63531,7 @@
       "modulePath": "src/features/scanner/adapters/inbound/BarcodeScannerView.tsx",
       "sourceLocation": {
         "filePath": "src/features/scanner/adapters/inbound/BarcodeScannerView.tsx",
-        "line": 131,
+        "line": 173,
         "column": 14
       },
       "exportPaths": [
@@ -63570,6 +63577,12 @@
         {
           "name": "inverted",
           "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "layout",
+          "type": "\"compact\" | \"fullBleed\" | undefined",
           "required": false,
           "description": null
         },

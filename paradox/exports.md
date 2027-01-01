@@ -945,7 +945,7 @@ Source: `src/types/chart.ts:40:1`
 
 Kind: `value`
 Module: `src/features/scanner/adapters/inbound/BarcodeScannerView.tsx`
-Source: `src/features/scanner/adapters/inbound/BarcodeScannerView.tsx:131:14`
+Source: `src/features/scanner/adapters/inbound/BarcodeScannerView.tsx:173:14`
 
 Composed ZORA scanner shell for barcode scanning experiences.
 
@@ -969,6 +969,7 @@ Source: `src/types/scanner.ts:32:1`
 | description | property | `React.ReactNode` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
+| layout | property | `"compact" \| "fullBleed" \| undefined` | no |  |
 | manualEntryLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onBarcodeScanned | property | `((result: BarcodeScanResult) => void) \| undefined` | no |  |

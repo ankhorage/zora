@@ -1,5 +1,12 @@
 # Changelog
 
+## 36.23.0
+
+### Minor Changes
+
+- 9f9546c: `BarcodeScannerView` accepts `layout="fullBleed"` to fill the allocated viewport with the camera
+  slot and scan overlay.
+
 ## 36.22.0
 
 ### Minor Changes
