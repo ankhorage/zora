@@ -1858,7 +1858,7 @@ Export paths: `src/index.ts`
 
 ## ColorPicker
 
-Source: `src/features/color/ColorPicker.tsx:32:14`
+Source: `src/features/color/ColorPicker.tsx:33:14`
 
 Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
@@ -1886,6 +1886,30 @@ Export paths: `src/index.ts`
 | tones | `readonly ColorToneDefinition[] \| undefined` | no | — |  |
 | wheel | `Omit<ColorWheelProps, "harmony" \| "onChange" \| "value"> \| undefined` | no | — |  |
 | width | `number \| undefined` | no | — |  |
+
+## ColorSwatch
+
+Source: `src/features/color/ColorSwatch.tsx:12:14`
+
+Pressable colour swatch with selected, highlighted, disabled and icon-indicator states.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | `string \| undefined` | no | — |  |
+| color | `string` | yes | — |  |
+| disabled | `boolean \| undefined` | no | — |  |
+| highlighted | `boolean \| undefined` | no | — |  |
+| indicator | `import("@ankhorage/surface").IconSource \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| onPress | `() => void` | yes | — |  |
+| selected | `boolean \| undefined` | no | — |  |
+| size | `number` | yes | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
 
 ## ColorTone
 

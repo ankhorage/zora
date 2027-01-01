@@ -170,6 +170,7 @@ graph LR
   module_src_features_color_ColorPicker_tsx["src/features/color/ColorPicker.tsx"]
   module_src_features_color_colorPickerMeta_ts["src/features/color/colorPickerMeta.ts"]
   module_src_features_color_ColorSpectrumSlider_tsx["src/features/color/ColorSpectrumSlider.tsx"]
+  module_src_features_color_ColorSwatch_tsx["src/features/color/ColorSwatch.tsx"]
   module_src_features_color_ColorTone_tsx["src/features/color/ColorTone.tsx"]
   module_src_features_color_ColorWheel_tsx["src/features/color/ColorWheel.tsx"]
   module_src_features_color_ColorWheelKeyboardProxy_native_tsx["src/features/color/ColorWheelKeyboardProxy.native.tsx"]
@@ -1357,6 +1358,7 @@ graph LR
   module_src_features_color_ColorPicker_tsx --> module_src_features_button_public_ts
   module_src_features_color_ColorPicker_tsx --> module_src_features_card_public_ts
   module_src_features_color_ColorPicker_tsx --> module_src_features_color_ColorHexField_tsx
+  module_src_features_color_ColorPicker_tsx --> module_src_features_color_ColorSwatch_tsx
   module_src_features_color_ColorPicker_tsx --> module_src_features_color_ColorWheel_tsx
   module_src_features_color_ColorPicker_tsx --> module_src_features_color_resolveColorPickerGeometry_ts
   module_src_features_color_ColorPicker_tsx --> module_src_features_color_utils_resolveOklchColor_ts
@@ -1376,6 +1378,11 @@ graph LR
   module_src_features_color_ColorSpectrumSlider_tsx --> module_src_features_layout_public_ts
   module_src_features_color_ColorSpectrumSlider_tsx --> module_src_features_theme_composition_useZoraTheme_ts
   module_src_features_color_ColorSpectrumSlider_tsx --> module_src_features_typography_public_ts
+  module_src_features_color_ColorSwatch_tsx --> module_src_features_icon_public_ts
+  module_src_features_color_ColorSwatch_tsx --> module_src_features_layout_public_ts
+  module_src_features_color_ColorSwatch_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
+  module_src_features_color_ColorSwatch_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_color_ColorSwatch_tsx --> module_src_types_color_ts
   module_src_features_color_ColorTone_tsx --> module_src_features_color_ColorHexField_tsx
   module_src_features_color_ColorTone_tsx --> module_src_features_color_ColorSpectrumSlider_tsx
   module_src_features_color_ColorTone_tsx --> module_src_features_color_ColorWheelPointerProxy_tsx

@@ -2341,7 +2341,7 @@ Edits the 500 base color and previews its canonical 50-to-950 swatch.
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:51:1`
+Source: `src/types/color.ts:68:1`
 
 ### Members
 
@@ -2359,7 +2359,7 @@ Source: `src/types/color.ts:51:1`
 
 Kind: `value`
 Module: `src/features/color/ColorPicker.tsx`
-Source: `src/features/color/ColorPicker.tsx:32:14`
+Source: `src/features/color/ColorPicker.tsx:33:14`
 
 Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
@@ -2367,7 +2367,7 @@ Replaces the former Tone/Hue picker with one controlled Grid/Wheel presentation.
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:56:1`
+Source: `src/types/color.ts:73:1`
 
 ### Members
 
@@ -2398,7 +2398,39 @@ Source: `src/types/color.ts:56:1`
 
 Kind: `unknown`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:5:1`
+Source: `src/types/color.ts:6:1`
+
+## ColorSwatch
+
+Kind: `value`
+Module: `src/features/color/ColorSwatch.tsx`
+Source: `src/features/color/ColorSwatch.tsx:12:14`
+
+Pressable colour swatch with selected, highlighted, disabled and icon-indicator states.
+
+## ColorSwatchProps
+
+Kind: `type`
+Module: `src/types/color.ts`
+Source: `src/types/color.ts:52:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessibilityLabel | property | `string \| undefined` | no |  |
+| color | property | `string` | yes |  |
+| disabled | property | `boolean \| undefined` | no |  |
+| highlighted | property | `boolean \| undefined` | no |  |
+| indicator | property | `import("@ankhorage/surface").IconSource \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| onPress | property | `() => void` | yes |  |
+| selected | property | `boolean \| undefined` | no |  |
+| size | property | `number` | yes |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
 
 ## ColorTone
 
@@ -2412,7 +2444,7 @@ Selects consumer-provided OKLCH tone targets while keeping hue adjustable.
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:17:1`
+Source: `src/types/color.ts:18:1`
 
 ### Members
 
@@ -2426,7 +2458,7 @@ Source: `src/types/color.ts:17:1`
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:44:1`
+Source: `src/types/color.ts:45:1`
 
 ### Members
 
@@ -2446,7 +2478,7 @@ Source: `src/types/color.ts:44:1`
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:28:1`
+Source: `src/types/color.ts:29:1`
 
 ### Members
 
@@ -2459,7 +2491,7 @@ Source: `src/types/color.ts:28:1`
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:8:1`
+Source: `src/types/color.ts:9:1`
 
 ### Members
 
@@ -2480,7 +2512,7 @@ Renders a size-owned, filled OKLCH wheel with controlled primary and harmony poi
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:33:1`
+Source: `src/types/color.ts:34:1`
 
 ### Members
 
@@ -2502,7 +2534,7 @@ Source: `src/types/color.ts:33:1`
 
 Kind: `type`
 Module: `src/types/color.ts`
-Source: `src/types/color.ts:23:1`
+Source: `src/types/color.ts:24:1`
 
 ### Members
 

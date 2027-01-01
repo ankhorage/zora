@@ -1,5 +1,12 @@
 # Changelog
 
+## 36.19.0
+
+### Minor Changes
+
+- af818a0: Export `ColorSwatch`, the swatch presentation used by the `ColorPicker` grid, with selected,
+  highlighted, disabled and icon-indicator states.
+
 ## 36.18.0
 
 ### Minor Changes

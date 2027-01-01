@@ -9487,7 +9487,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 51,
+      "line": 68,
       "column": 1
     },
     "exportPaths": [
@@ -9561,7 +9561,7 @@
     "modulePath": "src/features/color/ColorPicker.tsx",
     "sourceLocation": {
       "filePath": "src/features/color/ColorPicker.tsx",
-      "line": 32,
+      "line": 33,
       "column": 14
     },
     "exportPaths": [
@@ -9583,7 +9583,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 56,
+      "line": 73,
       "column": 1
     },
     "exportPaths": [
@@ -9751,7 +9751,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 5,
+      "line": 6,
       "column": 1
     },
     "exportPaths": [
@@ -9760,6 +9760,144 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ColorSwatch",
+    "title": null,
+    "description": "Pressable colour swatch with selected, highlighted, disabled and icon-indicator states.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/color/ColorSwatch.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/color/ColorSwatch.tsx",
+      "line": 12,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ColorSwatchProps",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/color.ts",
+    "sourceLocation": {
+      "filePath": "src/types/color.ts",
+      "line": 52,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZoraThemeMode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accessibilityLabel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "disabled",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "highlighted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "indicator",
+        "kind": "property",
+        "type": "import(\"@ankhorage/surface\").IconSource | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "interactionPolicy",
+        "kind": "property",
+        "type": "InteractionPolicy | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "inverted",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "ZoraThemeMode | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onPress",
+        "kind": "property",
+        "type": "() => void",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "selected",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "size",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "testID",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "themeId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {
@@ -9795,7 +9933,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -9841,7 +9979,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 44,
+      "line": 45,
       "column": 1
     },
     "exportPaths": [
@@ -9931,7 +10069,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 28,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -9968,7 +10106,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -10027,7 +10165,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 33,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -10131,7 +10269,7 @@
     "modulePath": "src/types/color.ts",
     "sourceLocation": {
       "filePath": "src/types/color.ts",
-      "line": 23,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [

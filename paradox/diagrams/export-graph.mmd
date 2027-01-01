@@ -170,6 +170,7 @@ graph LR
   module_src_features_color_ColorPicker_tsx["src/features/color/ColorPicker.tsx"]
   module_src_features_color_colorPickerMeta_ts["src/features/color/colorPickerMeta.ts"]
   module_src_features_color_ColorSpectrumSlider_tsx["src/features/color/ColorSpectrumSlider.tsx"]
+  module_src_features_color_ColorSwatch_tsx["src/features/color/ColorSwatch.tsx"]
   module_src_features_color_ColorTone_tsx["src/features/color/ColorTone.tsx"]
   module_src_features_color_ColorWheel_tsx["src/features/color/ColorWheel.tsx"]
   module_src_features_color_ColorWheelKeyboardProxy_native_tsx["src/features/color/ColorWheelKeyboardProxy.native.tsx"]
@@ -1331,6 +1332,11 @@ graph LR
   export_ColorPickerProps -.-> export_ZoraThemeMode
   export_ColorPickerTab["ColorPickerTab"]
   module_src_types_color_ts --> export_ColorPickerTab
+  export_ColorSwatch["ColorSwatch"]
+  module_src_features_color_ColorSwatch_tsx --> export_ColorSwatch
+  export_ColorSwatchProps["ColorSwatchProps"]
+  module_src_types_color_ts --> export_ColorSwatchProps
+  export_ColorSwatchProps -.-> export_ZoraThemeMode
   export_ColorTone["ColorTone"]
   module_src_features_color_ColorTone_tsx --> export_ColorTone
   export_ColorToneDefinition["ColorToneDefinition"]
