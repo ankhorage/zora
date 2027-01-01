@@ -44,6 +44,7 @@ graph LR
   module_src_features_auth_adapters_inbound_ForgotPasswordForm_tsx["src/features/auth/adapters/inbound/ForgotPasswordForm.tsx"]
   module_src_features_auth_adapters_inbound_OAuthProviderButton_tsx["src/features/auth/adapters/inbound/OAuthProviderButton.tsx"]
   module_src_features_auth_adapters_inbound_OAuthProviderList_tsx["src/features/auth/adapters/inbound/OAuthProviderList.tsx"]
+  module_src_features_auth_adapters_inbound_OtpCodeInput_tsx["src/features/auth/adapters/inbound/OtpCodeInput.tsx"]
   module_src_features_auth_adapters_inbound_OtpForm_tsx["src/features/auth/adapters/inbound/OtpForm.tsx"]
   module_src_features_auth_adapters_inbound_SignInForm_tsx["src/features/auth/adapters/inbound/SignInForm.tsx"]
   module_src_features_auth_adapters_inbound_SignUpForm_tsx["src/features/auth/adapters/inbound/SignUpForm.tsx"]
@@ -593,6 +594,8 @@ graph LR
   module_src_features_selection_meta_ts["src/features/selection/meta.ts"]
   module_src_features_selection_public_ts["src/features/selection/public.ts"]
   module_src_features_selection_utils_resolveSelectionNextIds_ts["src/features/selection/utils/resolveSelectionNextIds.ts"]
+  module_src_features_selection_utils_resolveSelectionValues_ts["src/features/selection/utils/resolveSelectionValues.ts"]
+  module_src_features_selection_utils_selectOrReselect_ts["src/features/selection/utils/selectOrReselect.ts"]
   module_src_features_skeleton_adapters_inbound_Skeleton_tsx["src/features/skeleton/adapters/inbound/Skeleton.tsx"]
   module_src_features_skeleton_adapters_inbound_SkeletonCard_tsx["src/features/skeleton/adapters/inbound/SkeletonCard.tsx"]
   module_src_features_skeleton_adapters_inbound_SkeletonList_tsx["src/features/skeleton/adapters/inbound/SkeletonList.tsx"]
@@ -978,10 +981,10 @@ graph LR
   module_src_features_audio_composition_useAudioController_web_ts --> module_src_types_audio_ts
   module_src_features_auth_adapters_inbound_AuthForm_tsx --> module_src_features_auth_adapters_inbound_AuthFormField_tsx
   module_src_features_auth_adapters_inbound_AuthForm_tsx --> module_src_features_form_public_ts
-  module_src_features_auth_adapters_inbound_AuthForm_tsx --> module_src_features_layout_public_ts
   module_src_features_auth_adapters_inbound_AuthForm_tsx --> module_src_types_base_ts
   module_src_features_auth_adapters_inbound_AuthForm_tsx --> module_src_types_button_ts
   module_src_features_auth_adapters_inbound_AuthForm_tsx --> module_src_types_form_ts
+  module_src_features_auth_adapters_inbound_AuthFormField_tsx --> module_src_features_auth_adapters_inbound_OtpCodeInput_tsx
   module_src_features_auth_adapters_inbound_AuthFormField_tsx --> module_src_features_form_public_ts
   module_src_features_auth_adapters_inbound_AuthFormField_tsx --> module_src_features_form_text_input_public_ts
   module_src_features_auth_adapters_inbound_AuthFormField_tsx --> module_src_types_base_ts
@@ -1012,6 +1015,11 @@ graph LR
   module_src_features_auth_adapters_inbound_OAuthProviderList_tsx --> module_src_features_layout_public_ts
   module_src_features_auth_adapters_inbound_OAuthProviderList_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_auth_adapters_inbound_OAuthProviderList_tsx --> module_src_types_auth_ts
+  module_src_features_auth_adapters_inbound_OtpCodeInput_tsx --> module_src_features_form_text_input_public_ts
+  module_src_features_auth_adapters_inbound_OtpCodeInput_tsx --> module_src_features_layout_public_ts
+  module_src_features_auth_adapters_inbound_OtpCodeInput_tsx --> module_src_features_theme_composition_useZoraTheme_ts
+  module_src_features_auth_adapters_inbound_OtpCodeInput_tsx --> module_src_features_typography_public_ts
+  module_src_features_auth_adapters_inbound_OtpCodeInput_tsx --> module_src_types_text_input_ts
   module_src_features_auth_adapters_inbound_OtpForm_tsx --> module_src_features_auth_adapters_inbound_AuthForm_tsx
   module_src_features_auth_adapters_inbound_OtpForm_tsx --> module_src_features_button_public_ts
   module_src_features_auth_adapters_inbound_OtpForm_tsx --> module_src_features_layout_public_ts
@@ -1325,6 +1333,9 @@ graph LR
   module_src_features_chip_adapters_inbound_Chip_tsx --> module_src_types_chip_ts
   module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_features_chip_public_ts
   module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_features_layout_public_ts
+  module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_features_selection_adapters_inbound_SelectionProvider_tsx
+  module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_features_selection_utils_resolveSelectionValues_ts
+  module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_features_selection_utils_selectOrReselect_ts
   module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_chip_adapters_inbound_ChipGroup_tsx --> module_src_types_chip_group_ts
   module_src_features_chip_chipGroupMeta_ts --> module_src_constants_authoring_ts
@@ -1567,6 +1578,8 @@ graph LR
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_form_checkbox_adapters_inbound_Checkbox_tsx --> module_src_types_checkbox_ts
   module_src_features_form_checkbox_adapters_inbound_CheckboxGroup_tsx --> module_src_features_layout_public_ts
+  module_src_features_form_checkbox_adapters_inbound_CheckboxGroup_tsx --> module_src_features_selection_adapters_inbound_SelectionProvider_tsx
+  module_src_features_form_checkbox_adapters_inbound_CheckboxGroup_tsx --> module_src_features_selection_utils_resolveSelectionValues_ts
   module_src_features_form_checkbox_adapters_inbound_CheckboxGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_form_checkbox_adapters_inbound_CheckboxGroup_tsx --> module_src_features_typography_public_ts
   module_src_features_form_checkbox_adapters_inbound_CheckboxGroup_tsx --> module_src_types_checkbox_ts
@@ -1592,6 +1605,9 @@ graph LR
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_form_radio_themeRecipeMeta_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_form_radio_utils_resolveRadioGroupThemeRecipe_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_layout_public_ts
+  module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_selection_adapters_inbound_SelectionProvider_tsx
+  module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_selection_utils_resolveSelectionValues_ts
+  module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_selection_utils_selectOrReselect_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_theme_composition_useZoraThemeRecipe_ts
   module_src_features_form_radio_adapters_inbound_RadioGroup_tsx --> module_src_features_typography_public_ts
@@ -2542,6 +2558,7 @@ graph LR
   module_src_features_selection_adapters_inbound_SelectionProvider_tsx --> module_src_types_selection_ts
   module_src_features_selection_meta_ts --> module_src_types_authoring_ts
   module_src_features_selection_utils_resolveSelectionNextIds_ts --> module_src_types_selection_ts
+  module_src_features_selection_utils_selectOrReselect_ts --> module_src_types_selection_ts
   module_src_features_skeleton_adapters_inbound_Skeleton_tsx --> module_src_features_layout_public_ts
   module_src_features_skeleton_adapters_inbound_Skeleton_tsx --> module_src_features_theme_adapters_inbound_withZoraThemeScope_tsx
   module_src_features_skeleton_adapters_inbound_Skeleton_tsx --> module_src_features_theme_composition_useZoraTheme_ts

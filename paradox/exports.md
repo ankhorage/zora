@@ -1837,7 +1837,7 @@ Binary selection control for toggling a value on or off.
 
 Kind: `value`
 Module: `src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx`
-Source: `src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx:65:14`
+Source: `src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx:76:14`
 
 Renders a group of checkboxes for multi-select values.
 
@@ -2228,7 +2228,7 @@ Compact pill-like control for filters, tags, and quick selections.
 
 Kind: `value`
 Module: `src/features/chip/adapters/inbound/ChipGroup.tsx`
-Source: `src/features/chip/adapters/inbound/ChipGroup.tsx:10:14`
+Source: `src/features/chip/adapters/inbound/ChipGroup.tsx:16:14`
 
 Renders a row or wrap layout of `Chip` items.
 
@@ -7013,7 +7013,7 @@ Source: `src/types/radio.ts:8:1`
 
 Kind: `value`
 Module: `src/features/form/radio/adapters/inbound/RadioGroup.tsx`
-Source: `src/features/form/radio/adapters/inbound/RadioGroup.tsx:19:14`
+Source: `src/features/form/radio/adapters/inbound/RadioGroup.tsx:24:14`
 
 Present one controlled single-choice group as inline radios or icon radio options.
 

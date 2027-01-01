@@ -1,5 +1,16 @@
 # Changelog
 
+## 36.21.0
+
+### Minor Changes
+
+- 4e483ac: One-time-code fields with a `maxLength` show segmented digit slots over a single text input, and the
+  auth forms use `Form` for their shell.
+
+### Patch Changes
+
+- 6705d0f: Own `ChipGroup`, `CheckboxGroup` and `RadioGroup` selection through the shared `SelectionProvider`, and lay out `RadioGroup` card options with `Grid`. Props, selection callbacks and keyboard navigation are unchanged.
+
 ## 36.20.0
 
 ### Minor Changes

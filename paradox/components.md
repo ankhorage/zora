@@ -1686,7 +1686,7 @@ Export paths: `src/index.ts`
 
 ## CheckboxGroup
 
-Source: `src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx:65:14`
+Source: `src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx:76:14`
 
 Renders a group of checkboxes for multi-select values.
 
@@ -1790,7 +1790,7 @@ Export paths: `src/index.ts`
 
 ## ChipGroup
 
-Source: `src/features/chip/adapters/inbound/ChipGroup.tsx:10:14`
+Source: `src/features/chip/adapters/inbound/ChipGroup.tsx:16:14`
 
 Renders a row or wrap layout of `Chip` items.
 
@@ -4191,7 +4191,7 @@ Export paths: `src/index.ts`
 
 ## RadioGroup
 
-Source: `src/features/form/radio/adapters/inbound/RadioGroup.tsx:19:14`
+Source: `src/features/form/radio/adapters/inbound/RadioGroup.tsx:24:14`
 
 Present one controlled single-choice group as inline radios or icon radio options.
 

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.20.0",
+      "value": "v36.21.0",
       "color": "cb3837"
     },
     {
@@ -686,7 +686,6 @@
       "dependencies": [
         "src/features/auth/adapters/inbound/AuthFormField.tsx",
         "src/features/form/public.ts",
-        "src/features/layout/public.ts",
         "src/types/base.ts",
         "src/types/button.ts",
         "src/types/form.ts"
@@ -699,6 +698,7 @@
       "path": "src/features/auth/adapters/inbound/AuthFormField.tsx",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
         "src/features/form/public.ts",
         "src/features/form/text-input/public.ts",
         "src/types/base.ts",
@@ -777,6 +777,20 @@
       ],
       "exports": [
         "OAuthProviderList"
+      ]
+    },
+    {
+      "path": "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/form/text-input/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/features/typography/public.ts",
+        "src/types/text-input.ts"
+      ],
+      "exports": [
+        "OtpCodeInput"
       ]
     },
     {
@@ -2240,6 +2254,9 @@
       "dependencies": [
         "src/features/chip/public.ts",
         "src/features/layout/public.ts",
+        "src/features/selection/adapters/inbound/SelectionProvider.tsx",
+        "src/features/selection/utils/resolveSelectionValues.ts",
+        "src/features/selection/utils/selectOrReselect.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/types/chip-group.ts"
       ],
@@ -3419,6 +3436,8 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/layout/public.ts",
+        "src/features/selection/adapters/inbound/SelectionProvider.tsx",
+        "src/features/selection/utils/resolveSelectionValues.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/typography/public.ts",
         "src/types/checkbox.ts"
@@ -3575,6 +3594,9 @@
         "src/features/form/radio/themeRecipeMeta.ts",
         "src/features/form/radio/utils/resolveRadioGroupThemeRecipe.ts",
         "src/features/layout/public.ts",
+        "src/features/selection/adapters/inbound/SelectionProvider.tsx",
+        "src/features/selection/utils/resolveSelectionValues.ts",
+        "src/features/selection/utils/selectOrReselect.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraThemeRecipe.ts",
         "src/features/typography/public.ts",
@@ -7719,6 +7741,24 @@
         "clearIds",
         "normalizeIds",
         "selectId"
+      ]
+    },
+    {
+      "path": "src/features/selection/utils/resolveSelectionValues.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveSelectionValues"
+      ]
+    },
+    {
+      "path": "src/features/selection/utils/selectOrReselect.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/selection.ts"
+      ],
+      "exports": [
+        "selectOrReselect"
       ]
     },
     {
@@ -20053,7 +20093,7 @@
       "modulePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
-        "line": 65,
+        "line": 76,
         "column": 14
       },
       "exportPaths": [
@@ -21782,7 +21822,7 @@
       "modulePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
       "sourceLocation": {
         "filePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
-        "line": 10,
+        "line": 16,
         "column": 14
       },
       "exportPaths": [
@@ -40951,7 +40991,7 @@
       "modulePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-        "line": 19,
+        "line": 24,
         "column": 14
       },
       "exportPaths": [
@@ -67943,7 +67983,7 @@
       "modulePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
-        "line": 65,
+        "line": 76,
         "column": 14
       },
       "exportPaths": [
@@ -68375,7 +68415,7 @@
       "modulePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
       "sourceLocation": {
         "filePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
-        "line": 10,
+        "line": 16,
         "column": 14
       },
       "exportPaths": [
@@ -79013,7 +79053,7 @@
       "modulePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-        "line": 19,
+        "line": 24,
         "column": 14
       },
       "exportPaths": [
@@ -88494,7 +88534,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/inbound/AuthForm.tsx",
-        "line": 27,
+        "line": 26,
         "column": 1
       }
     },
@@ -88505,7 +88545,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/inbound/AuthFormField.tsx",
-        "line": 19,
+        "line": 21,
         "column": 1
       }
     },
@@ -88516,7 +88556,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/inbound/AuthFormField.tsx",
-        "line": 65,
+        "line": 71,
         "column": 1
       }
     },
@@ -88527,7 +88567,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/inbound/AuthFormField.tsx",
-        "line": 75,
+        "line": 81,
         "column": 1
       }
     },
@@ -88594,6 +88634,17 @@
       "sourceLocation": {
         "filePath": "src/features/auth/adapters/inbound/OAuthProviderList.tsx",
         "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "OtpCodeInput",
+      "description": "Shows one code value as digit slots while a single TextInput owns editing, paste and autofill.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
+        "line": 13,
         "column": 1
       }
     },
@@ -90952,40 +91003,18 @@
       }
     },
     {
-      "name": "hasValue",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
-        "line": 12,
-        "column": 1
-      }
-    },
-    {
-      "name": "toggleValue",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
-        "line": 16,
-        "column": 1
-      }
-    },
-    {
       "name": "ChipGroupInner",
-      "description": null,
+      "description": "Own group membership through the shared selection boundary and lay out its chips.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
-        "line": 20,
+        "line": 19,
         "column": 1
       }
     },
     {
-      "name": "renderChip",
+      "name": "onSelectionChange",
       "description": null,
       "see": [],
       "security": [],
@@ -90996,14 +91025,36 @@
       }
     },
     {
+      "name": "onReselect",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
+        "line": 41,
+        "column": 9
+      }
+    },
+    {
+      "name": "ChipGroupOption",
+      "description": "Bind one chip to the group selection without changing Chip presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
       "name": "handlePress",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
-        "line": 40,
-        "column": 11
+        "line": 86,
+        "column": 9
       }
     },
     {
@@ -92900,23 +92951,23 @@
     },
     {
       "name": "CheckboxGroupInner",
-      "description": null,
+      "description": "Own group membership through the shared selection boundary and lay out its checkboxes.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
-        "line": 10,
+        "line": 16,
         "column": 1
       }
     },
     {
       "name": "CheckboxGroupItem",
-      "description": null,
+      "description": "Bind one checkbox to the group selection.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
-        "line": 67,
+        "line": 79,
         "column": 1
       }
     },
@@ -92988,24 +93039,24 @@
     },
     {
       "name": "RadioGroupInner",
-      "description": "Resolve shared presentation once and preserve a single interaction boundary per option.",
+      "description": "Own the single choice through the shared selection boundary.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-        "line": 22,
+        "line": 27,
         "column": 1
       }
     },
     {
-      "name": "onValueChange",
-      "description": null,
+      "name": "RadioGroupPresentation",
+      "description": "Resolve shared presentation once and keep card keyboard navigation with its options.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-        "line": 31,
-        "column": 9
+        "line": 50,
+        "column": 1
       }
     },
     {
@@ -93015,7 +93066,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-        "line": 35,
+        "line": 55,
         "column": 9
       }
     },
@@ -93026,7 +93077,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-        "line": 47,
+        "line": 67,
         "column": 9
       }
     },
@@ -93037,7 +93088,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-        "line": 90,
+        "line": 98,
         "column": 1
       }
     },
@@ -93048,7 +93099,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-        "line": 107,
+        "line": 115,
         "column": 1
       }
     },
@@ -93059,7 +93110,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-        "line": 123,
+        "line": 131,
         "column": 9
       }
     },
@@ -98989,6 +99040,28 @@
       "sourceLocation": {
         "filePath": "src/features/selection/utils/resolveSelectionNextIds.ts",
         "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSelectionValues",
+      "description": "Narrow selected ids back to the typed values a choice group knows about, keeping id order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/selection/utils/resolveSelectionValues.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectOrReselect",
+      "description": "Select one id, still reporting a repeated choice that the provider treats as unchanged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/selection/utils/selectOrReselect.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -110191,6 +110264,11 @@
         "sourcePath": "src/features/selection/utils/resolveSelectionNextIds.ts"
       },
       {
+        "fromPath": "src/features/selection/utils/selectOrReselect.ts",
+        "toPath": "src/types/selection.ts",
+        "sourcePath": "src/features/selection/utils/selectOrReselect.ts"
+      },
+      {
         "fromPath": "src/features/spatial-grid/application/sortSpatialGridItems.ts",
         "toPath": "src/types/spatial-grid.ts",
         "sourcePath": "src/features/spatial-grid/application/sortSpatialGridItems.ts"
@@ -111152,11 +111230,6 @@
       },
       {
         "fromPath": "src/features/auth/adapters/inbound/AuthForm.tsx",
-        "toPath": "src/features/layout/public.ts",
-        "sourcePath": "src/features/auth/adapters/inbound/AuthForm.tsx"
-      },
-      {
-        "fromPath": "src/features/auth/adapters/inbound/AuthForm.tsx",
         "toPath": "src/features/auth/adapters/inbound/AuthFormField.tsx",
         "sourcePath": "src/features/auth/adapters/inbound/AuthForm.tsx"
       },
@@ -111178,6 +111251,11 @@
       {
         "fromPath": "src/features/auth/adapters/inbound/AuthFormField.tsx",
         "toPath": "src/features/form/text-input/public.ts",
+        "sourcePath": "src/features/auth/adapters/inbound/AuthFormField.tsx"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/inbound/AuthFormField.tsx",
+        "toPath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
         "sourcePath": "src/features/auth/adapters/inbound/AuthFormField.tsx"
       },
       {
@@ -111309,6 +111387,31 @@
         "fromPath": "src/features/auth/adapters/inbound/OAuthProviderList.tsx",
         "toPath": "src/features/auth/adapters/inbound/OAuthProviderButton.tsx",
         "sourcePath": "src/features/auth/adapters/inbound/OAuthProviderList.tsx"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
+        "toPath": "src/types/text-input.ts",
+        "sourcePath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
+        "toPath": "src/features/form/text-input/public.ts",
+        "sourcePath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx"
+      },
+      {
+        "fromPath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx"
       },
       {
         "fromPath": "src/features/auth/adapters/inbound/OtpForm.tsx",
@@ -112328,6 +112431,21 @@
       {
         "fromPath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
         "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
+        "toPath": "src/features/selection/adapters/inbound/SelectionProvider.tsx",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
+        "toPath": "src/features/selection/utils/resolveSelectionValues.ts",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
+        "toPath": "src/features/selection/utils/selectOrReselect.ts",
         "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
       },
       {
@@ -116177,6 +116295,16 @@
       },
       {
         "fromPath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
+        "toPath": "src/features/selection/adapters/inbound/SelectionProvider.tsx",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
+        "toPath": "src/features/selection/utils/resolveSelectionValues.ts",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
         "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "sourcePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx"
       },
@@ -116258,6 +116386,21 @@
       {
         "fromPath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
         "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
+        "toPath": "src/features/selection/adapters/inbound/SelectionProvider.tsx",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
+        "toPath": "src/features/selection/utils/resolveSelectionValues.ts",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
+      },
+      {
+        "fromPath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
+        "toPath": "src/features/selection/utils/selectOrReselect.ts",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
       },
       {
@@ -121368,6 +121511,24 @@
         "sourcePath": "src/features/selection/utils/resolveSelectionNextIds.ts"
       },
       {
+        "fromSymbol": "selectOrReselect",
+        "toSymbol": "isSelected",
+        "callExpression": "selection.isSelected",
+        "sourcePath": "src/features/selection/utils/selectOrReselect.ts"
+      },
+      {
+        "fromSymbol": "selectOrReselect",
+        "toSymbol": "onReselect",
+        "callExpression": "onReselect",
+        "sourcePath": "src/features/selection/utils/selectOrReselect.ts"
+      },
+      {
+        "fromSymbol": "selectOrReselect",
+        "toSymbol": "select",
+        "callExpression": "selection.select",
+        "sourcePath": "src/features/selection/utils/selectOrReselect.ts"
+      },
+      {
         "fromSymbol": "createActionButton",
         "toSymbol": "createBindingEntry",
         "callExpression": "createBindingEntry",
@@ -122934,18 +123095,6 @@
         "sourcePath": "src/features/auth/adapters/inbound/AuthForm.tsx"
       },
       {
-        "fromSymbol": "src/features/auth/adapters/inbound/AuthForm.tsx",
-        "toSymbol": "handleSubmit",
-        "callExpression": "controller.handleSubmit",
-        "sourcePath": "src/features/auth/adapters/inbound/AuthForm.tsx"
-      },
-      {
-        "fromSymbol": "AuthFormField",
-        "toSymbol": "hasRequiredRule",
-        "callExpression": "hasRequiredRule",
-        "sourcePath": "src/features/auth/adapters/inbound/AuthFormField.tsx"
-      },
-      {
         "fromSymbol": "AuthFormField",
         "toSymbol": "resolveKeyboardType",
         "callExpression": "resolveKeyboardType",
@@ -122958,9 +123107,15 @@
         "sourcePath": "src/features/auth/adapters/inbound/AuthFormField.tsx"
       },
       {
-        "fromSymbol": "src/features/auth/adapters/inbound/AuthFormField.tsx",
+        "fromSymbol": "onChangeText",
         "toSymbol": "onChange",
         "callExpression": "onChange",
+        "sourcePath": "src/features/auth/adapters/inbound/AuthFormField.tsx"
+      },
+      {
+        "fromSymbol": "AuthFormField",
+        "toSymbol": "hasRequiredRule",
+        "callExpression": "hasRequiredRule",
         "sourcePath": "src/features/auth/adapters/inbound/AuthFormField.tsx"
       },
       {
@@ -123046,6 +123201,24 @@
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
         "sourcePath": "src/features/auth/adapters/inbound/OAuthProviderList.tsx"
+      },
+      {
+        "fromSymbol": "OtpCodeInput",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx"
+      },
+      {
+        "fromSymbol": "OtpCodeInput",
+        "toSymbol": "resolveControlSize",
+        "callExpression": "resolveControlSize",
+        "sourcePath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx"
+      },
+      {
+        "fromSymbol": "src/features/auth/adapters/inbound/OtpCodeInput.tsx",
+        "toSymbol": "setFocused",
+        "callExpression": "setFocused",
+        "sourcePath": "src/features/auth/adapters/inbound/OtpCodeInput.tsx"
       },
       {
         "fromSymbol": "src/features/auth/adapters/inbound/OtpForm.tsx",
@@ -124278,27 +124451,57 @@
         "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
       },
       {
-        "fromSymbol": "toggleValue",
-        "toSymbol": "hasValue",
-        "callExpression": "hasValue",
+        "fromSymbol": "onSelectionChange",
+        "toSymbol": "resolveSelectionValues",
+        "callExpression": "resolveSelectionValues",
         "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
       },
       {
-        "fromSymbol": "renderChip",
-        "toSymbol": "hasValue",
-        "callExpression": "hasValue",
-        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
-      },
-      {
-        "fromSymbol": "handlePress",
-        "toSymbol": "toggleValue",
-        "callExpression": "toggleValue",
-        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
-      },
-      {
-        "fromSymbol": "handlePress",
+        "fromSymbol": "onSelectionChange",
         "toSymbol": "onValueChange",
         "callExpression": "onValueChange",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromSymbol": "src/features/chip/adapters/inbound/ChipGroup.tsx",
+        "toSymbol": "onValueChange",
+        "callExpression": "onValueChange",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromSymbol": "onReselect",
+        "toSymbol": "onValueChange",
+        "callExpression": "onValueChange",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromSymbol": "ChipGroupOption",
+        "toSymbol": "useSelection",
+        "callExpression": "useSelection",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromSymbol": "handlePress",
+        "toSymbol": "toggle",
+        "callExpression": "selection.toggle",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromSymbol": "handlePress",
+        "toSymbol": "selectOrReselect",
+        "callExpression": "selectOrReselect",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromSymbol": "src/features/chip/adapters/inbound/ChipGroup.tsx",
+        "toSymbol": "onReselect",
+        "callExpression": "onReselect",
+        "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
+      },
+      {
+        "fromSymbol": "ChipGroupOption",
+        "toSymbol": "isSelected",
+        "callExpression": "selection.isSelected",
         "sourcePath": "src/features/chip/adapters/inbound/ChipGroup.tsx"
       },
       {
@@ -129553,14 +129756,38 @@
       },
       {
         "fromSymbol": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
+        "toSymbol": "onValueChange",
+        "callExpression": "onValueChange",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx"
+      },
+      {
+        "fromSymbol": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
+        "toSymbol": "resolveSelectionValues",
+        "callExpression": "resolveSelectionValues",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx"
+      },
+      {
+        "fromSymbol": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
         "sourcePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx"
       },
       {
+        "fromSymbol": "CheckboxGroupItem",
+        "toSymbol": "useSelection",
+        "callExpression": "useSelection",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx"
+      },
+      {
+        "fromSymbol": "CheckboxGroupItem",
+        "toSymbol": "isSelected",
+        "callExpression": "selection.isSelected",
+        "sourcePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx"
+      },
+      {
         "fromSymbol": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
-        "toSymbol": "onValueChange",
-        "callExpression": "onValueChange",
+        "toSymbol": "toggle",
+        "callExpression": "selection.toggle",
         "sourcePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx"
       },
       {
@@ -129636,39 +129863,57 @@
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
       },
       {
-        "fromSymbol": "onValueChange",
-        "toSymbol": "setLocalValue",
-        "callExpression": "setLocalValue",
+        "fromSymbol": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
+        "toSymbol": "resolveSelectionValues",
+        "callExpression": "resolveSelectionValues",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
       },
       {
-        "fromSymbol": "onValueChange",
+        "fromSymbol": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
         "toSymbol": "onValueChange",
         "callExpression": "props.onValueChange",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
       },
       {
-        "fromSymbol": "onNavigateCardOption",
-        "toSymbol": "onValueChange",
-        "callExpression": "onValueChange",
+        "fromSymbol": "RadioGroupPresentation",
+        "toSymbol": "useSelection",
+        "callExpression": "useSelection",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
       },
       {
-        "fromSymbol": "RadioGroupInner",
+        "fromSymbol": "onNavigateCardOption",
+        "toSymbol": "selectOrReselect",
+        "callExpression": "selectOrReselect",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
+      },
+      {
+        "fromSymbol": "RadioGroupPresentation",
         "toSymbol": "useZoraThemeRecipe",
         "callExpression": "useZoraThemeRecipe",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
       },
       {
-        "fromSymbol": "RadioGroupInner",
+        "fromSymbol": "RadioGroupPresentation",
         "toSymbol": "resolveRadioGroupThemeRecipe",
         "callExpression": "resolveRadioGroupThemeRecipe",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
       },
       {
+        "fromSymbol": "RadioGroupItem",
+        "toSymbol": "useSelection",
+        "callExpression": "useSelection",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
+      },
+      {
+        "fromSymbol": "RadioGroupItem",
+        "toSymbol": "isSelected",
+        "callExpression": "selection.isSelected",
+        "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
+      },
+      {
         "fromSymbol": "onSelect",
-        "toSymbol": "onValueChange",
-        "callExpression": "onValueChange",
+        "toSymbol": "select",
+        "callExpression": "selection.select",
         "sourcePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx"
       },
       {

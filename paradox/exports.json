@@ -7300,7 +7300,7 @@
     "modulePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/checkbox/adapters/inbound/CheckboxGroup.tsx",
-      "line": 65,
+      "line": 76,
       "column": 14
     },
     "exportPaths": [
@@ -9029,7 +9029,7 @@
     "modulePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
     "sourceLocation": {
       "filePath": "src/features/chip/adapters/inbound/ChipGroup.tsx",
-      "line": 10,
+      "line": 16,
       "column": 14
     },
     "exportPaths": [
@@ -28198,7 +28198,7 @@
     "modulePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/radio/adapters/inbound/RadioGroup.tsx",
-      "line": 19,
+      "line": 24,
       "column": 14
     },
     "exportPaths": [
