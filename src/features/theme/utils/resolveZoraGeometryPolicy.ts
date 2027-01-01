@@ -1,5 +1,4 @@
 import { NAVIGATION_GEOMETRY } from '@ankhorage/navigator/geometry';
-import type { SurfaceTheme } from '@ankhorage/surface';
 import {
   type ControlContent,
   type ControlSize,
@@ -9,6 +8,7 @@ import {
   resolveInteractionTarget,
   resolvePageGutter,
 } from '@ankhorage/surface/geometry';
+import type { SurfaceTheme } from '@ankhorage/surface/theme';
 
 import type {
   ZoraComponentGeometry,
