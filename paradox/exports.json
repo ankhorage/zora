@@ -5566,7 +5566,7 @@
     "modulePath": "src/features/scanner/adapters/inbound/CameraPermissionView.tsx",
     "sourceLocation": {
       "filePath": "src/features/scanner/adapters/inbound/CameraPermissionView.tsx",
-      "line": 112,
+      "line": 111,
       "column": 14
     },
     "exportPaths": [
@@ -13009,7 +13009,7 @@
   {
     "name": "EmptyState",
     "title": null,
-    "description": "Reusable fallback state for empty lists, missing data, or first-run experiences.\n\n`EmptyState` combines concise copy with optional primary and secondary actions\nso apps can guide users without custom card and button wiring.",
+    "description": "Reusable status content for empty, error, unauthorized, and success states.\n\n`EmptyState` combines an optional icon, concise copy, and primary and secondary actions on a\ncard surface, or inline without one, so apps can guide users without custom wiring.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -13017,7 +13017,7 @@
     "modulePath": "src/features/empty-state/adapters/inbound/EmptyState.tsx",
     "sourceLocation": {
       "filePath": "src/features/empty-state/adapters/inbound/EmptyState.tsx",
-      "line": 70,
+      "line": 113,
       "column": 14
     },
     "exportPaths": [
@@ -13039,7 +13039,7 @@
     "modulePath": "src/types/empty-state.ts",
     "sourceLocation": {
       "filePath": "src/types/empty-state.ts",
-      "line": 7,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -13090,7 +13090,7 @@
     "modulePath": "src/types/empty-state.ts",
     "sourceLocation": {
       "filePath": "src/types/empty-state.ts",
-      "line": 14,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -13102,6 +13102,20 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "align",
+        "kind": "property",
+        "type": "\"center\" | \"start\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "color",
+        "kind": "property",
+        "type": "import(\"@ankhorage/surface\").SurfaceColorValue | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "description",
         "kind": "property",
@@ -13120,6 +13134,13 @@
         "name": "footer",
         "kind": "property",
         "type": "React.ReactNode",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "icon",
+        "kind": "property",
+        "type": "import(\"@ankhorage/surface\").IconSource | undefined",
         "required": false,
         "description": null
       },
@@ -13177,6 +13198,13 @@
         "kind": "property",
         "type": "React.ReactNode",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "variant",
+        "kind": "property",
+        "type": "\"inline\" | \"surface\" | undefined",
+        "required": false,
         "description": null
       }
     ],
@@ -14443,7 +14471,7 @@
     "modulePath": "src/features/form/adapters/inbound/FormError.tsx",
     "sourceLocation": {
       "filePath": "src/features/form/adapters/inbound/FormError.tsx",
-      "line": 22,
+      "line": 20,
       "column": 14
     },
     "exportPaths": [
@@ -28528,7 +28556,7 @@
     "modulePath": "src/features/reader/adapters/inbound/Reader.tsx",
     "sourceLocation": {
       "filePath": "src/features/reader/adapters/inbound/Reader.tsx",
-      "line": 384,
+      "line": 383,
       "column": 14
     },
     "exportPaths": [

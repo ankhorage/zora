@@ -1385,7 +1385,7 @@ Export paths: `src/index.ts`
 
 ## CameraPermissionView
 
-Source: `src/features/scanner/adapters/inbound/CameraPermissionView.tsx:112:14`
+Source: `src/features/scanner/adapters/inbound/CameraPermissionView.tsx:111:14`
 
 ZORA-owned camera permission state for scanner flows.
 
@@ -2141,20 +2141,23 @@ Export paths: `src/index.ts`
 
 ## EmptyState
 
-Source: `src/features/empty-state/adapters/inbound/EmptyState.tsx:70:14`
+Source: `src/features/empty-state/adapters/inbound/EmptyState.tsx:113:14`
 
-Reusable fallback state for empty lists, missing data, or first-run experiences.
+Reusable status content for empty, error, unauthorized, and success states.
 
-`EmptyState` combines concise copy with optional primary and secondary actions
-so apps can guide users without custom card and button wiring.
+`EmptyState` combines an optional icon, concise copy, and primary and secondary actions on a
+card surface, or inline without one, so apps can guide users without custom wiring.
 
 Export paths: `src/index.ts`
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| align | `"center" \| "start" \| undefined` | no | — |  |
+| color | `import("@ankhorage/surface").SurfaceColorValue \| undefined` | no | — |  |
 | description | `React.ReactNode` | no | — |  |
 | eyebrow | `React.ReactNode` | no | — |  |
 | footer | `React.ReactNode` | no | — |  |
+| icon | `import("@ankhorage/surface").IconSource \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
@@ -2163,6 +2166,7 @@ Export paths: `src/index.ts`
 | testID | `string \| undefined` | no | — |  |
 | themeId | `string \| undefined` | no | — |  |
 | title | `React.ReactNode` | yes | — |  |
+| variant | `"inline" \| "surface" \| undefined` | no | — |  |
 
 ## Explorer
 
@@ -2392,7 +2396,7 @@ Export paths: `src/index.ts`
 
 ## FormError
 
-Source: `src/features/form/adapters/inbound/FormError.tsx:22:14`
+Source: `src/features/form/adapters/inbound/FormError.tsx:20:14`
 
 Displays a form-level validation or submission error.
 
@@ -4237,7 +4241,7 @@ Export paths: `src/index.ts`
 
 ## Reader
 
-Source: `src/features/reader/adapters/inbound/Reader.tsx:384:14`
+Source: `src/features/reader/adapters/inbound/Reader.tsx:383:14`
 
 The themed EPUB/PDF Reader composed around the independent ReaderView engine.
 
