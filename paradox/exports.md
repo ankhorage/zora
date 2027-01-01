@@ -882,6 +882,65 @@ Source: `src/types/badge.ts:11:1`
 | themeId | property | `string \| undefined` | no |  |
 | variant | property | `ZoraBadgeVariant \| undefined` | no |  |
 
+## BarChart
+
+Kind: `value`
+Module: `src/features/chart/adapters/inbound/BarChart.tsx`
+Source: `src/features/chart/adapters/inbound/BarChart.tsx:20:14`
+
+Renders serializable categorical values as bars on the shared chart geometry.
+
+## BarChartDatum
+
+Kind: `type`
+Module: `src/types/chart.ts`
+Source: `src/types/chart.ts:23:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| highlighted | property | `boolean \| undefined` | no |  |
+| label | property | `string` | yes |  |
+| value | property | `number` | yes |  |
+
+## BarChartManifestProps
+
+Kind: `type`
+Module: `src/types/chart.ts`
+Source: `src/types/chart.ts:31:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| data | property | `readonly BarChartDatum[]` | yes |  |
+| height | property | `number \| undefined` | no |  |
+| width | property | `number \| undefined` | no |  |
+| xAxisLabel | property | `string \| undefined` | no |  |
+| yAxisLabel | property | `string \| undefined` | no |  |
+
+## BarChartProps
+
+Kind: `type`
+Module: `src/types/chart.ts`
+Source: `src/types/chart.ts:40:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| data | property | `readonly BarChartDatum[]` | yes |  |
+| height | property | `number \| undefined` | no |  |
+| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
+| inverted | property | `boolean \| undefined` | no |  |
+| mode | property | `ZoraThemeMode \| undefined` | no |  |
+| testID | property | `string \| undefined` | no |  |
+| themeId | property | `string \| undefined` | no |  |
+| width | property | `number \| undefined` | no |  |
+| xAxisLabel | property | `string \| undefined` | no |  |
+| yAxisLabel | property | `string \| undefined` | no |  |
+
 ## BarcodeScannerView
 
 Kind: `value`
@@ -5321,7 +5380,7 @@ Source: `src/types/level-meter.ts:19:1`
 
 Kind: `value`
 Module: `src/features/chart/adapters/inbound/LineChart.tsx`
-Source: `src/features/chart/adapters/inbound/LineChart.tsx:21:14`
+Source: `src/features/chart/adapters/inbound/LineChart.tsx:15:14`
 
 Renders a serializable numeric or time-series line with optional area fill on the shared GridView geometry.
 
@@ -11008,7 +11067,7 @@ Source: `src/features/registry/componentMeta.ts:149:14`
 
 Kind: `value`
 Module: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts`
-Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:290:14`
+Source: `src/features/registry/ZORA_COMPONENT_REGISTRY.ts:291:14`
 
 The complete ZORA runtime component registry for deliberate whole-library consumption.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 36.22.0
+
+### Minor Changes
+
+- c9ea707: Add `BarChart` to `@ankhorage/zora/chart` and the manifest registry. It shares its viewport, axes and
+  grid with `LineChart`.
+
 ## 36.21.0
 
 ### Minor Changes

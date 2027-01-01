@@ -749,6 +749,27 @@ Export paths: `src/index.ts`
 | themeId | `string \| undefined` | no | — |  |
 | variant | `ZoraBadgeVariant \| undefined` | no | — |  |
 
+## BarChart
+
+Source: `src/features/chart/adapters/inbound/BarChart.tsx:20:14`
+
+Renders serializable categorical values as bars on the shared chart geometry.
+
+Export paths: `src/index.ts`
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| data | `readonly BarChartDatum[]` | yes | — |  |
+| height | `number \| undefined` | no | — |  |
+| interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
+| inverted | `boolean \| undefined` | no | — |  |
+| mode | `ZoraThemeMode \| undefined` | no | — |  |
+| testID | `string \| undefined` | no | — |  |
+| themeId | `string \| undefined` | no | — |  |
+| width | `number \| undefined` | no | — |  |
+| xAxisLabel | `string \| undefined` | no | — |  |
+| yAxisLabel | `string \| undefined` | no | — |  |
+
 ## BarcodeScannerView
 
 Source: `src/features/scanner/adapters/inbound/BarcodeScannerView.tsx:131:14`
@@ -3144,7 +3165,7 @@ Export paths: `src/index.ts`
 
 ## LineChart
 
-Source: `src/features/chart/adapters/inbound/LineChart.tsx:21:14`
+Source: `src/features/chart/adapters/inbound/LineChart.tsx:15:14`
 
 Renders a serializable numeric or time-series line with optional area fill on the shared GridView geometry.
 

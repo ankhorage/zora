@@ -137,7 +137,10 @@ graph LR
   module_src_features_carousel_public_ts["src/features/carousel/public.ts"]
   module_src_features_carousel_resolveCarouselSwipeDirection_ts["src/features/carousel/resolveCarouselSwipeDirection.ts"]
   module_src_features_carousel_useCarouselPlayback_ts["src/features/carousel/useCarouselPlayback.ts"]
+  module_src_features_chart_adapters_inbound_BarChart_tsx["src/features/chart/adapters/inbound/BarChart.tsx"]
+  module_src_features_chart_adapters_inbound_ChartFrame_tsx["src/features/chart/adapters/inbound/ChartFrame.tsx"]
   module_src_features_chart_adapters_inbound_LineChart_tsx["src/features/chart/adapters/inbound/LineChart.tsx"]
+  module_src_features_chart_application_resolveBarChartGeometry_ts["src/features/chart/application/resolveBarChartGeometry.ts"]
   module_src_features_chart_application_resolveLineChartGeometry_ts["src/features/chart/application/resolveLineChartGeometry.ts"]
   module_src_features_chart_chartMeta_ts["src/features/chart/chartMeta.ts"]
   module_src_features_chart_public_ts["src/features/chart/public.ts"]
@@ -1066,6 +1069,17 @@ graph LR
   export_BadgeProps["BadgeProps"]
   module_src_types_badge_ts --> export_BadgeProps
   export_BadgeProps -.-> export_ZoraThemeMode
+  export_BarChart["BarChart"]
+  module_src_features_chart_adapters_inbound_BarChart_tsx --> export_BarChart
+  export_BarChartDatum["BarChartDatum"]
+  module_src_types_chart_ts --> export_BarChartDatum
+  export_BarChartManifestProps["BarChartManifestProps"]
+  module_src_types_chart_ts --> export_BarChartManifestProps
+  export_BarChartManifestProps -.-> export_BarChartDatum
+  export_BarChartProps["BarChartProps"]
+  module_src_types_chart_ts --> export_BarChartProps
+  export_BarChartProps -.-> export_BarChartDatum
+  export_BarChartProps -.-> export_ZoraThemeMode
   export_BarcodeScannerView["BarcodeScannerView"]
   module_src_features_scanner_adapters_inbound_BarcodeScannerView_tsx --> export_BarcodeScannerView
   export_BarcodeScannerViewProps["BarcodeScannerViewProps"]

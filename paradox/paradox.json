@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.21.0",
+      "value": "v36.22.0",
       "color": "cb3837"
     },
     {
@@ -2003,21 +2003,59 @@
       ]
     },
     {
-      "path": "src/features/chart/adapters/inbound/LineChart.tsx",
+      "path": "src/features/chart/adapters/inbound/BarChart.tsx",
       "isEntrypoint": false,
       "dependencies": [
-        "src/features/chart/application/resolveLineChartGeometry.ts",
+        "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "src/features/chart/application/resolveBarChartGeometry.ts",
+        "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/types/chart.ts",
+        "src/types/grid-view.ts"
+      ],
+      "exports": [
+        "BarChart"
+      ]
+    },
+    {
+      "path": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
         "src/features/grid-rulers/public.ts",
         "src/features/grid-view/public.ts",
         "src/features/layout/public.ts",
+        "src/features/typography/public.ts",
+        "src/types/base.ts",
+        "src/types/grid-rulers.ts",
+        "src/types/grid-view.ts"
+      ],
+      "exports": [
+        "ChartFrame"
+      ]
+    },
+    {
+      "path": "src/features/chart/adapters/inbound/LineChart.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "src/features/chart/application/resolveLineChartGeometry.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/theme/composition/useZoraTheme.ts",
-        "src/features/typography/public.ts",
         "src/types/chart.ts",
         "src/types/grid-view.ts"
       ],
       "exports": [
         "LineChart"
+      ]
+    },
+    {
+      "path": "src/features/chart/application/resolveBarChartGeometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/chart.ts"
+      ],
+      "exports": [
+        "resolveBarChartGeometry"
       ]
     },
     {
@@ -2037,6 +2075,7 @@
         "src/types/authoring.ts"
       ],
       "exports": [
+        "barChartMeta",
         "lineChartMeta"
       ]
     },
@@ -2045,6 +2084,10 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "BarChart",
+        "BarChartDatum",
+        "BarChartManifestProps",
+        "BarChartProps",
         "LineChart",
         "LineChartDatum",
         "LineChartManifestProps",
@@ -10300,6 +10343,10 @@
         "AvatarSize",
         "Badge",
         "BadgeProps",
+        "BarChart",
+        "BarChartDatum",
+        "BarChartManifestProps",
+        "BarChartProps",
         "BarcodeScannerView",
         "BarcodeScannerViewProps",
         "BarcodeScanResult",
@@ -11322,6 +11369,9 @@
         "src/types/base.ts"
       ],
       "exports": [
+        "BarChartDatum",
+        "BarChartManifestProps",
+        "BarChartProps",
         "LineChartDatum",
         "LineChartManifestProps",
         "LineChartProps"
@@ -16427,6 +16477,228 @@
           "name": "variant",
           "kind": "property",
           "type": "ZoraBadgeVariant | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BarChart",
+      "title": null,
+      "description": "Renders serializable categorical values as bars on the shared chart geometry.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/chart/adapters/inbound/BarChart.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "line": 20,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "BarChartDatum",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/chart.ts",
+      "sourceLocation": {
+        "filePath": "src/types/chart.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "highlighted",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BarChartManifestProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/chart.ts",
+      "sourceLocation": {
+        "filePath": "src/types/chart.ts",
+        "line": 31,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BarChartDatum"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "data",
+          "kind": "property",
+          "type": "readonly BarChartDatum[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "height",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "xAxisLabel",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "yAxisLabel",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "BarChartProps",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/chart.ts",
+      "sourceLocation": {
+        "filePath": "src/types/chart.ts",
+        "line": 40,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "BarChartDatum",
+        "ZoraThemeMode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "data",
+          "kind": "property",
+          "type": "readonly BarChartDatum[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "height",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "kind": "property",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "width",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "xAxisLabel",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "yAxisLabel",
+          "kind": "property",
+          "type": "string | undefined",
           "required": false,
           "description": null
         }
@@ -34120,7 +34392,7 @@
       "modulePath": "src/features/chart/adapters/inbound/LineChart.tsx",
       "sourceLocation": {
         "filePath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "line": 21,
+        "line": 15,
         "column": 14
       },
       "exportPaths": [
@@ -57139,7 +57411,7 @@
       "modulePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/ZORA_COMPONENT_REGISTRY.ts",
-        "line": 290,
+        "line": 291,
         "column": 14
       },
       "exportPaths": [
@@ -63160,6 +63432,84 @@
         {
           "name": "variant",
           "type": "ZoraBadgeVariant | undefined",
+          "required": false,
+          "description": null
+        }
+      ]
+    },
+    {
+      "name": "BarChart",
+      "description": "Renders serializable categorical values as bars on the shared chart geometry.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/features/chart/adapters/inbound/BarChart.tsx",
+      "sourceLocation": {
+        "filePath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "line": 20,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly BarChartDatum[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "interactionPolicy",
+          "type": "InteractionPolicy | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "inverted",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "type": "ZoraThemeMode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "testID",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "themeId",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "width",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "xAxisLabel",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "yAxisLabel",
+          "type": "string | undefined",
           "required": false,
           "description": null
         }
@@ -74372,7 +74722,7 @@
       "modulePath": "src/features/chart/adapters/inbound/LineChart.tsx",
       "sourceLocation": {
         "filePath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "line": 21,
+        "line": 15,
         "column": 14
       },
       "exportPaths": [
@@ -90574,13 +90924,68 @@
       }
     },
     {
+      "name": "BarChartInner",
+      "description": "Composes the shared chart frame with a category axis and the SVG bar series.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "BarChartSeries",
+      "description": "Renders bars from the zero baseline in GridView world-layer pixels.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "toPixelY",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "line": 82,
+        "column": 9
+      }
+    },
+    {
+      "name": "ChartFrame",
+      "description": "Composes the locked viewport, axis rulers, grid guides and axis labels shared by ZORA charts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatAxisValue",
+      "description": "Formats finite axis values compactly without introducing locale-dependent manifest behavior.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "line": 155,
+        "column": 1
+      }
+    },
+    {
       "name": "LineChartInner",
-      "description": "Composes fixed chart axes, rulers, grid guides, and SVG world-layer series presentation.",
+      "description": "Composes the shared chart frame with the SVG world-layer line series.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "line": 24,
+        "line": 18,
         "column": 1
       }
     },
@@ -90591,7 +90996,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "line": 142,
+        "line": 53,
         "column": 1
       }
     },
@@ -90602,7 +91007,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "line": 188,
+        "line": 99,
         "column": 1
       }
     },
@@ -90613,18 +91018,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "line": 194,
+        "line": 105,
         "column": 1
       }
     },
     {
-      "name": "formatAxisValue",
-      "description": "Formats finite axis values compactly without introducing locale-dependent manifest behavior.",
+      "name": "resolveBarChartGeometry",
+      "description": "Keeps finite values in category order with one world unit per bar and a range including zero.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "line": 208,
+        "filePath": "src/features/chart/application/resolveBarChartGeometry.ts",
+        "line": 10,
         "column": 1
       }
     },
@@ -104960,6 +105365,11 @@
       },
       {
         "fromPath": "src/features/chart/public.ts",
+        "toPath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "sourcePath": "src/features/chart/public.ts"
+      },
+      {
+        "fromPath": "src/features/chart/public.ts",
         "toPath": "src/features/chart/adapters/inbound/LineChart.tsx",
         "sourcePath": "src/features/chart/public.ts"
       },
@@ -109444,6 +109854,11 @@
         "sourcePath": "src/features/card/utils/themeRecipeMeta.ts"
       },
       {
+        "fromPath": "src/features/chart/application/resolveBarChartGeometry.ts",
+        "toPath": "src/types/chart.ts",
+        "sourcePath": "src/features/chart/application/resolveBarChartGeometry.ts"
+      },
+      {
         "fromPath": "src/features/chart/application/resolveLineChartGeometry.ts",
         "toPath": "src/types/chart.ts",
         "sourcePath": "src/features/chart/application/resolveLineChartGeometry.ts"
@@ -112224,6 +112639,71 @@
         "sourcePath": "src/features/card/adapters/inbound/ProductCard.tsx"
       },
       {
+        "fromPath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "toPath": "src/types/chart.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "toPath": "src/types/grid-view.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "toPath": "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "toPath": "src/features/chart/application/resolveBarChartGeometry.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "toPath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "toPath": "src/types/base.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "toPath": "src/types/grid-rulers.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "toPath": "src/types/grid-view.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "toPath": "src/features/grid-rulers/public.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "toPath": "src/features/grid-view/public.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
+        "fromPath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
         "fromPath": "src/features/chart/adapters/inbound/LineChart.tsx",
         "toPath": "src/types/chart.ts",
         "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
@@ -112231,21 +112711,6 @@
       {
         "fromPath": "src/features/chart/adapters/inbound/LineChart.tsx",
         "toPath": "src/types/grid-view.ts",
-        "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
-      },
-      {
-        "fromPath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "toPath": "src/features/grid-rulers/public.ts",
-        "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
-      },
-      {
-        "fromPath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "toPath": "src/features/grid-view/public.ts",
-        "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
-      },
-      {
-        "fromPath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "toPath": "src/features/layout/public.ts",
         "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
       },
       {
@@ -112260,12 +112725,12 @@
       },
       {
         "fromPath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "toPath": "src/features/typography/public.ts",
+        "toPath": "src/features/chart/application/resolveLineChartGeometry.ts",
         "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
       },
       {
         "fromPath": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "toPath": "src/features/chart/application/resolveLineChartGeometry.ts",
+        "toPath": "src/features/chart/adapters/inbound/ChartFrame.tsx",
         "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
       },
       {
@@ -124139,27 +124604,69 @@
         "sourcePath": "src/features/card/adapters/inbound/ProductCard.tsx"
       },
       {
+        "fromSymbol": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "toSymbol": "withZoraThemeScope",
+        "callExpression": "withZoraThemeScope",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromSymbol": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "toSymbol": "resolveBarChartGeometry",
+        "callExpression": "resolveBarChartGeometry",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromSymbol": "BarChartSeries",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromSymbol": "BarChartSeries",
+        "toSymbol": "toPixelY",
+        "callExpression": "toPixelY",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromSymbol": "src/features/chart/adapters/inbound/BarChart.tsx",
+        "toSymbol": "toPixelY",
+        "callExpression": "toPixelY",
+        "sourcePath": "src/features/chart/adapters/inbound/BarChart.tsx"
+      },
+      {
+        "fromSymbol": "ChartFrame",
+        "toSymbol": "useWindowDimensions",
+        "callExpression": "useWindowDimensions",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
+        "fromSymbol": "ChartFrame",
+        "toSymbol": "xTicks",
+        "callExpression": "xTicks",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
+        "fromSymbol": "formatLabel",
+        "toSymbol": "formatAxisValue",
+        "callExpression": "formatAxisValue",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
+        "fromSymbol": "src/features/chart/adapters/inbound/ChartFrame.tsx",
+        "toSymbol": "formatAxisValue",
+        "callExpression": "formatAxisValue",
+        "sourcePath": "src/features/chart/adapters/inbound/ChartFrame.tsx"
+      },
+      {
         "fromSymbol": "src/features/chart/adapters/inbound/LineChart.tsx",
         "toSymbol": "withZoraThemeScope",
         "callExpression": "withZoraThemeScope",
         "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
       },
       {
-        "fromSymbol": "LineChartInner",
-        "toSymbol": "useWindowDimensions",
-        "callExpression": "useWindowDimensions",
-        "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
-      },
-      {
         "fromSymbol": "src/features/chart/adapters/inbound/LineChart.tsx",
         "toSymbol": "resolveLineChartGeometry",
         "callExpression": "resolveLineChartGeometry",
-        "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
-      },
-      {
-        "fromSymbol": "src/features/chart/adapters/inbound/LineChart.tsx",
-        "toSymbol": "formatAxisValue",
-        "callExpression": "formatAxisValue",
         "sourcePath": "src/features/chart/adapters/inbound/LineChart.tsx"
       },
       {
@@ -133965,6 +134472,26 @@
         "fromSymbol": "ProductCardProps",
         "toType": "ZoraThemeMode",
         "sourcePath": "src/types/product-card.ts"
+      },
+      {
+        "fromSymbol": "BarChartManifestProps",
+        "toType": "BarChartDatum",
+        "sourcePath": "src/types/chart.ts"
+      },
+      {
+        "fromSymbol": "BarChartProps",
+        "toType": "BarChartDatum",
+        "sourcePath": "src/types/chart.ts"
+      },
+      {
+        "fromSymbol": "BarChartProps",
+        "toType": "InteractionPolicy",
+        "sourcePath": "src/types/chart.ts"
+      },
+      {
+        "fromSymbol": "BarChartProps",
+        "toType": "ZoraThemeMode",
+        "sourcePath": "src/types/chart.ts"
       },
       {
         "fromSymbol": "LineChartManifestProps",
