@@ -4,9 +4,15 @@ import { Checkbox } from '@ankhorage/surface/checkbox';
 
 import type { CheckboxGroupOption, CheckboxGroupProps } from '../../../../../types/checkbox';
 import { View } from '../../../../layout/public';
+import {
+  SelectionProvider,
+  useSelection,
+} from '../../../../selection/adapters/inbound/SelectionProvider';
+import { resolveSelectionValues } from '../../../../selection/utils/resolveSelectionValues';
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
 import { Text } from '../../../../typography/public';
 
+/*** Own group membership through the shared selection boundary and lay out its checkboxes. */
 function CheckboxGroupInner<TValue extends string>({
   themeId: _themeId,
   mode: _mode,
@@ -23,39 +29,44 @@ function CheckboxGroupInner<TValue extends string>({
   testID,
   interactionPolicy,
 }: CheckboxGroupProps<TValue>) {
-  const selectedValues = new Set(value);
+  const candidates = [...value, ...options.map((option) => option.value)];
   const isHorizontal = orientation === 'horizontal';
 
   return (
-    <View
-      style={{
-        flexDirection: isHorizontal ? 'row' : 'column',
-        flexWrap: isHorizontal ? 'wrap' : 'nowrap',
-      }}
-      testID={testID}
+    <SelectionProvider
+      disabled={disabled}
+      interactionPolicy={interactionPolicy}
+      mode="multi"
+      selectedIds={value}
+      onSelectionChange={(ids) => onValueChange(resolveSelectionValues(ids, candidates))}
     >
       <View
-        direction={isHorizontal ? 'row' : 'column'}
-        gap={gap}
-        wrap={isHorizontal ? 'wrap' : 'nowrap'}
+        style={{
+          flexDirection: isHorizontal ? 'row' : 'column',
+          flexWrap: isHorizontal ? 'wrap' : 'nowrap',
+        }}
+        testID={testID}
       >
-        {options.map((option) => (
-          <CheckboxGroupItem
-            checked={selectedValues.has(option.value)}
-            color={color}
-            disabled={disabled || option.disabled === true}
-            interactionPolicy={interactionPolicy}
-            invalid={invalid}
-            key={option.value}
-            option={option}
-            readOnly={readOnly}
-            size={size}
-            value={value}
-            onValueChange={onValueChange}
-          />
-        ))}
+        <View
+          direction={isHorizontal ? 'row' : 'column'}
+          gap={gap}
+          wrap={isHorizontal ? 'wrap' : 'nowrap'}
+        >
+          {options.map((option) => (
+            <CheckboxGroupItem
+              color={color}
+              disabled={disabled || option.disabled === true}
+              interactionPolicy={interactionPolicy}
+              invalid={invalid}
+              key={option.value}
+              option={option}
+              readOnly={readOnly}
+              size={size}
+            />
+          ))}
+        </View>
       </View>
-    </View>
+    </SelectionProvider>
   );
 }
 
@@ -64,19 +75,16 @@ function CheckboxGroupInner<TValue extends string>({
  */
 export const CheckboxGroup = withZoraThemeScope(CheckboxGroupInner);
 
+/*** Bind one checkbox to the group selection. */
 function CheckboxGroupItem<TValue extends string>({
   option,
-  checked,
   disabled,
   invalid,
   readOnly,
   size,
   color,
-  value,
-  onValueChange,
   interactionPolicy,
 }: {
-  checked: boolean;
   color: NonNullable<CheckboxGroupProps<TValue>['color']>;
   disabled: boolean;
   interactionPolicy: CheckboxGroupProps<TValue>['interactionPolicy'];
@@ -84,14 +92,12 @@ function CheckboxGroupItem<TValue extends string>({
   option: CheckboxGroupOption<TValue>;
   readOnly: boolean;
   size: NonNullable<CheckboxGroupProps<TValue>['size']>;
-  value: readonly TValue[];
-  onValueChange: (value: TValue[]) => void;
 }) {
-  const passive = interactionPolicy === 'passive';
+  const selection = useSelection();
 
   return (
     <Checkbox
-      checked={checked}
+      checked={selection.isSelected(option.value)}
       color={color}
       disabled={disabled}
       interactionPolicy={interactionPolicy}
@@ -99,14 +105,7 @@ function CheckboxGroupItem<TValue extends string>({
       readOnly={readOnly}
       size={size}
       testID={option.testID}
-      onCheckedChange={(nextChecked) => {
-        if (passive) return;
-        const nextValue = nextChecked
-          ? [...value, option.value]
-          : value.filter((currentValue) => currentValue !== option.value);
-
-        onValueChange(nextValue);
-      }}
+      onCheckedChange={() => selection.toggle(option.value)}
     >
       <View gap="xs">
         <Text>{option.label}</Text>
