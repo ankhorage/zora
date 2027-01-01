@@ -1,5 +1,14 @@
 # Changelog
 
+## 36.18.0
+
+### Minor Changes
+
+- 582a685: `ListItem` accepts custom row content through `children` and an `accessibilityLabel`.
+  `ChatListItem`, Select options, `Timeline` and `CalendarAgenda` now render their rows through
+  `ListItem` instead of separate row renderers. Selected chat rows and options use the shared
+  selection background.
+
 ## 36.17.1
 
 ### Patch Changes
