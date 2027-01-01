@@ -4,6 +4,7 @@ import { BackHandler, Platform } from 'react-native';
 import { Button as SurfaceButton } from '@ankhorage/surface/button';
 import { Popover as SurfacePopover } from '@ankhorage/surface/popover';
 import { useBreakpoint } from '@ankhorage/surface/use-breakpoint';
+import { useEscapeLayer } from '@ankhorage/surface/use-escape-layer';
 
 import { COMPACT_BREAKPOINTS } from '../../../../constants/breakpoints';
 import type { PopoverProps } from '../../../../types/popover';
@@ -37,6 +38,7 @@ function PopoverInner({
   presentation = 'anchored',
   triggerIcon,
   triggerLabel,
+  triggerVariant,
   ...props
 }: PopoverProps) {
   const gradientRenderer = useOptionalGradientRenderer();
@@ -59,6 +61,8 @@ function PopoverInner({
   };
   const overlays = inline ? compact : responsive || triggerIcon !== undefined;
   useHardwareBackClose(resolvedOpen && !passive && overlays, () => change(false));
+  // Content expanded inside a sheet has no overlay of its own to claim Escape.
+  useEscapeLayer(resolvedOpen && !passive && compact && insideSheet, () => change(false));
 
   const content = gradientRenderer ? (
     <GradientRendererProvider renderer={gradientRenderer}>{children}</GradientRendererProvider>
@@ -83,10 +87,11 @@ function PopoverInner({
         interactionPolicy={props.interactionPolicy}
         label={triggerLabel}
         testID={props.testID ? `${props.testID}-trigger` : undefined}
+        variant={triggerVariant}
         onPress={controls.toggle}
       />
     ) : (
-      <SurfaceButton disabled={disabled} onPress={controls.toggle}>
+      <SurfaceButton disabled={disabled} variant={triggerVariant} onPress={controls.toggle}>
         {triggerLabel}
       </SurfaceButton>
     );

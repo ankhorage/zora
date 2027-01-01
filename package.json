@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/zora",
-  "version": "36.23.0",
+  "version": "36.24.1",
   "description": "Opinionated React Native and React Native Web UI kit built on @ankhorage/surface.",
   "keywords": [
     "ankhorage",
@@ -4800,7 +4800,7 @@
     "@ankhorage/reader": "^0.1.5",
     "@ankhorage/runtime": "^6.15.9",
     "@ankhorage/structure": "^0.5.1",
-    "@ankhorage/surface": "^17.4.4",
+    "@ankhorage/surface": "^17.6.0",
     "@ankhorage/utility": "^1.15.3",
     "@ankhorage/visualizations": "^0.5.0",
     "expo-asset": "~57.0.21 || ~58.0.21",
@@ -4829,7 +4829,7 @@
     "react-native-worklets": "0.10.1 || 0.13.0 || 0.14"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^4.0.90",
+    "@ankhorage/devtools": "^4.0.92",
     "@ankhorage/paradox": "^0.7.8",
     "@react-native-vector-icons/fontawesome": "^14.0.3",
     "@react-native-vector-icons/fontawesome5": "^14.0.3",

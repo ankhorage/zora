@@ -1,11 +1,12 @@
 import { parseLocalDate } from '@ankhorage/utility/date';
 
 import type { DatePickerProps } from '../../../types/date-picker';
-import { Button } from '../../button/public';
+import { SelectFieldTrigger } from '../../form/select/composition/SelectFieldTrigger';
 
-/*** Renders the shared DatePicker trigger button for native and web hosts. */
+/*** Renders the shared DatePicker trigger field for native and web hosts. */
 export function DatePickerTrigger({
   disabled,
+  error,
   formatDate,
   interactionPolicy,
   onPress,
@@ -20,22 +21,21 @@ export function DatePickerTrigger({
     : placeholder;
 
   return (
-    <Button
-      disabled={disabled}
-      interactionPolicy={interactionPolicy}
-      testID={testID ? `${testID}-trigger` : undefined}
+    <SelectFieldTrigger
+      accessibilityLabel={typeof displayValue === 'string' ? displayValue : undefined}
+      displayLabel={value ? displayValue : undefined}
+      leading={null}
+      props={{ disabled, interactionPolicy, invalid: Boolean(error), placeholder, testID }}
       trailingIcon={{ name: 'calendar-outline' }}
-      variant="outline"
+      onClear={undefined}
       onPress={onPress}
-    >
-      {displayValue}
-    </Button>
+    />
   );
 }
 
 interface DatePickerTriggerProps extends Pick<
   DatePickerProps,
-  'disabled' | 'formatDate' | 'interactionPolicy' | 'placeholder' | 'testID' | 'value'
+  'disabled' | 'error' | 'formatDate' | 'interactionPolicy' | 'placeholder' | 'testID' | 'value'
 > {
   onPress: () => void;
 }

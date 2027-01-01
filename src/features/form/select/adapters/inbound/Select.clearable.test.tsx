@@ -31,6 +31,33 @@ await mock.module('@ankhorage/surface/pressable', () => ({
     </button>
   ),
 }));
+await mock.module('@ankhorage/surface/text-input', () => ({
+  FieldFrame: ({
+    children,
+    disabled,
+    invalid,
+    readOnly,
+    size,
+    trailingAccessory,
+  }: {
+    children: React.ReactNode;
+    disabled?: boolean;
+    invalid?: boolean;
+    readOnly?: boolean;
+    size?: string;
+    trailingAccessory?: React.ReactNode;
+  }) => (
+    <div
+      data-frame={size}
+      data-state={[disabled && 'disabled', invalid && 'invalid', readOnly && 'readOnly']
+        .filter(Boolean)
+        .join(' ')}
+    >
+      {children}
+      {trailingAccessory}
+    </div>
+  ),
+}));
 await mock.module('../../../../button/public', () => ({
   Button: ({ children }: { children: React.ReactNode }) => <button>{children}</button>,
   IconButton: ({ label, onPress }: { label: string; onPress: () => void }) => (
@@ -40,18 +67,8 @@ await mock.module('../../../../button/public', () => ({
 await mock.module('../../../../icon/public', () => ({ Icon: () => null }));
 await mock.module('../../../../image/public', () => ({ Image: () => null }));
 await mock.module('../../../../layout/public', () => ({
-  View: ({
-    children,
-    minHeight,
-    style,
-  }: {
-    children?: React.ReactNode;
-    minHeight?: number;
-    style?: { width?: number };
-  }) => (
-    <div data-min-height={minHeight} data-width={style?.width}>
-      {children}
-    </div>
+  View: ({ children, style }: { children?: React.ReactNode; style?: { width?: number } }) => (
+    <div data-width={style?.width}>{children}</div>
   ),
 }));
 await mock.module('../../../../typography/public', () => ({
@@ -106,7 +123,9 @@ function mount() {
   return {
     clear: () => host.querySelector<HTMLButtonElement>('[aria-label="Clear selection"]'),
     slot: () => host.querySelector('[data-width="48"]'),
-    minHeight: () => host.querySelector('[data-min-height]')?.getAttribute('data-min-height'),
+    frames: () => host.querySelectorAll('[data-frame]').length,
+    frameSize: () => host.querySelector('[data-frame]')?.getAttribute('data-frame'),
+    frameState: () => host.querySelector('[data-frame]')?.getAttribute('data-state'),
     text: () => host.textContent,
     render: (element: React.ReactNode) =>
       act(() => Promise.resolve().then(() => root.render(element))),
@@ -196,16 +215,16 @@ test('ignores the clear action while passive', async () => {
   await mounted.unmount();
 });
 
-test('keeps the field height when clearing or selecting an option with its own media', async () => {
+test('keeps the field size when clearing or selecting an option with its own media', async () => {
   const mounted = mount();
   const mediaOptions = [
     { label: 'Alpha', value: 'alpha', leadingMedia: { uri: 'alpha.png' } },
     { label: 'Beta', value: 'beta' },
   ];
 
-  for (const [compact, height] of [
-    [false, '40'],
-    [true, '32'],
+  for (const [compact, size] of [
+    [false, 'm'],
+    [true, 's'],
   ] as const) {
     const element = (value: string | undefined) => (
       <Harness clearable compact={compact} options={mediaOptions} value={value} />
@@ -213,8 +232,21 @@ test('keeps the field height when clearing or selecting an option with its own m
 
     for (const value of ['alpha', undefined, 'beta']) {
       await mounted.render(element(value));
-      expect(mounted.minHeight()).toBe(height);
+      expect(mounted.frameSize()).toBe(size);
     }
+  }
+  await mounted.unmount();
+});
+
+test('renders one shared field frame and forwards its state, clearable or not', async () => {
+  const mounted = mount();
+
+  for (const clearable of [false, true]) {
+    await mounted.render(
+      <Harness disabled invalid readOnly clearable={clearable} options={options} />,
+    );
+    expect(mounted.frames()).toBe(1);
+    expect(mounted.frameState()).toBe('disabled invalid readOnly');
   }
   await mounted.unmount();
 });

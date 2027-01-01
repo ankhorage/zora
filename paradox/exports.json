@@ -26636,7 +26636,7 @@
     "modulePath": "src/features/popover/adapters/inbound/Popover.tsx",
     "sourceLocation": {
       "filePath": "src/features/popover/adapters/inbound/Popover.tsx",
-      "line": 24,
+      "line": 25,
       "column": 14
     },
     "exportPaths": [
@@ -26658,7 +26658,7 @@
     "modulePath": "src/types/popover.ts",
     "sourceLocation": {
       "filePath": "src/types/popover.ts",
-      "line": 10,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [
@@ -26907,7 +26907,7 @@
     "modulePath": "src/types/popover.ts",
     "sourceLocation": {
       "filePath": "src/types/popover.ts",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -26929,7 +26929,7 @@
     "modulePath": "src/types/popover.ts",
     "sourceLocation": {
       "filePath": "src/types/popover.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -26951,7 +26951,7 @@
     "modulePath": "src/types/popover.ts",
     "sourceLocation": {
       "filePath": "src/types/popover.ts",
-      "line": 28,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
