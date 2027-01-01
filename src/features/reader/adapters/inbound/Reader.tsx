@@ -5,6 +5,7 @@ import { ReaderView } from '@ankhorage/reader';
 import type { ReaderProps, ReaderStatus } from '../../../../types/reader';
 import { AppBar } from '../../../app-bar/public';
 import { IconButton } from '../../../button/public';
+import { EmptyState } from '../../../empty-state/public';
 import { View } from '../../../layout/public';
 import { ProgressBar } from '../../../progress/public';
 import { Surface } from '../../../surface/public';
@@ -53,9 +54,7 @@ function ReaderEmptyState({
 
   return (
     <View align="center" flex={1} justify="center" minHeight={360} p="l">
-      <Text align="center" emphasis="muted" variant="bodySmall">
-        {title}
-      </Text>
+      <EmptyState align="center" title={title} variant="inline" />
     </View>
   );
 }
