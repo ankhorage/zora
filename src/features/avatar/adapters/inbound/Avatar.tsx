@@ -1,11 +1,11 @@
 import React from 'react';
-import { Image } from 'react-native';
 
 import { resolveSurfaceColor } from '@ankhorage/surface/theme';
 
 import type { AvatarProps, AvatarShape, AvatarSize } from '../../../../types/avatar';
 import type { ZoraColorValue } from '../../../../types/theme';
 import { Icon } from '../../../icon/public';
+import { Image } from '../../../image/public';
 import { View } from '../../../layout/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraTheme } from '../../../theme/composition/useZoraTheme';
@@ -111,8 +111,9 @@ function AvatarInner({
       {source ? (
         <Image
           accessibilityLabel={label}
+          height={resolvedSize}
           source={source}
-          style={{ height: '100%', width: '100%' }}
+          width={resolvedSize}
         />
       ) : (
         renderFallback()
