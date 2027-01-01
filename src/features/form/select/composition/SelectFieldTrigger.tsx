@@ -1,8 +1,11 @@
 import type React from 'react';
 
+import type { ButtonIconSpec } from '@ankhorage/surface';
 import { useInteractionTarget } from '@ankhorage/surface/geometry-hooks';
 import { Pressable } from '@ankhorage/surface/pressable';
+import { FieldFrame } from '@ankhorage/surface/text-input';
 
+import type { ZoraButtonLabel } from '../../../../types/button';
 import type { SelectProps } from '../../../../types/select';
 import { useInFieldButtonSlot } from '../../../button/composition/useInFieldButtonSlot';
 import { IconButton } from '../../../button/public';
@@ -14,18 +17,19 @@ import { Text } from '../../../typography/public';
 import { useSelectControlSize } from './useSelectControlSize';
 
 /***
- * Renders the field-shaped Select trigger. A clearable Select always reserves the clear slot so
- * selecting or clearing never changes the trigger geometry. The clear action is a sibling laid over
- * that slot, so pressing it cannot also open the options.
+ * Renders the field-shaped selection trigger inside the Surface field frame. A clearable trigger
+ * always reserves the clear slot so selecting or clearing never changes its geometry. The clear
+ * action is a sibling laid over that slot, so pressing it cannot also open the options.
  */
-export function SelectFieldTrigger<TValue extends string>({
+export function SelectFieldTrigger({
   accessibilityLabel,
   displayLabel,
   leading,
   onClear,
   onPress,
   props,
-}: SelectFieldTriggerProps<TValue>) {
+  trailingIcon = { name: 'chevron-down' },
+}: SelectFieldTriggerProps) {
   const { theme } = useZoraTheme();
   const control = useSelectControlSize(props.compact);
   const target = useInteractionTarget();
@@ -40,21 +44,22 @@ export function SelectFieldTrigger<TValue extends string>({
         testID={props.testID ? `${props.testID}-trigger` : undefined}
         onPress={props.readOnly ? undefined : onPress}
       >
-        <View
-          align="center"
-          bg={props.invalid ? theme.semantics.error.softBg : theme.semantics.neutral.surface}
-          borderColor={props.invalid ? theme.semantics.error.base : theme.semantics.neutral.divider}
-          borderWidth={control.borderWidth}
-          direction="row"
-          gap="s"
-          minHeight={control.minHeight}
-          px={control.paddingHorizontal}
-          radius="m"
+        <FieldFrame
+          disabled={props.disabled}
+          invalid={props.invalid}
+          leadingAccessory={leading}
+          readOnly={props.readOnly}
+          size={control.size}
+          trailingAccessory={
+            <View align="center" direction="row" gap="s">
+              {props.clearable ? <View style={{ width: clearButton.width }} /> : null}
+              <Icon {...trailingIcon} size={control.iconSize} />
+            </View>
+          }
         >
-          {leading}
           <View flex={1} style={{ minWidth: 0 }}>
             <Text
-              emphasis={displayLabel ? 'default' : 'muted'}
+              emphasis={displayLabel && !props.disabled ? 'default' : 'muted'}
               numberOfLines={1}
               variant="label"
               weight={props.labelWeight ?? 'semiBold'}
@@ -62,9 +67,7 @@ export function SelectFieldTrigger<TValue extends string>({
               {displayLabel ?? props.placeholder ?? 'Select'}
             </Text>
           </View>
-          {props.clearable ? <View style={{ width: clearButton.width }} /> : null}
-          <Icon name="chevron-down" size={control.iconSize} />
-        </View>
+        </FieldFrame>
       </Pressable>
       {onClear ? (
         <View
@@ -93,11 +96,22 @@ export function SelectFieldTrigger<TValue extends string>({
   );
 }
 
-interface SelectFieldTriggerProps<TValue extends string> {
-  accessibilityLabel: string;
-  displayLabel: string | undefined;
+interface SelectFieldTriggerProps {
+  accessibilityLabel: string | undefined;
+  displayLabel: undefined | ZoraButtonLabel;
   leading: React.ReactNode;
   onClear: (() => void) | undefined;
-  props: SelectProps<TValue>;
+  props: Pick<
+    SelectProps,
+    | 'clearable'
+    | 'compact'
+    | 'disabled'
+    | 'interactionPolicy'
+    | 'invalid'
+    | 'labelWeight'
+    | 'readOnly'
+    | 'testID'
+  > & { placeholder?: ZoraButtonLabel };
+  trailingIcon?: ButtonIconSpec;
   onPress: () => void;
 }
