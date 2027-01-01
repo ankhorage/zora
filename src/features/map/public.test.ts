@@ -13,6 +13,7 @@ test('Map is a direct manifest leaf exposing only serializable props', () => {
     'accessibilityLabel',
     'camera',
     'cameraTarget',
+    'fill',
     'height',
     'inverted',
     'markers',

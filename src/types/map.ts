@@ -91,6 +91,9 @@ export interface MapProps extends ZoraBaseProps {
   camera?: MapCamera;
   /** Recenters the mounted map once each time `requestId` changes. */
   cameraTarget?: MapCameraTarget;
+  /** Fill space allocated by the parent when height is omitted. */
+  fill?: boolean;
+  /** Height in display points. Defaults to 320 unless fill is true. */
   height?: number;
   markers?: readonly MapMarker[];
   /** Native marker images loaded by the host application; never part of a manifest. Required on iOS and Android when a marker has an `appearance`; inject it like `web`. */

@@ -249,6 +249,12 @@ export const mapMeta = {
       label: 'Accessibility label',
       authoring: { authority: 'instance' },
     },
+    fill: {
+      type: 'boolean',
+      category: 'Layout',
+      label: 'Fill available space',
+      authoring: { authority: 'instance' },
+    },
     height: {
       type: 'number',
       category: 'Layout',

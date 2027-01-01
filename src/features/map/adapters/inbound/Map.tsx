@@ -36,7 +36,8 @@ function MapInner({
   selectedMarkerId,
   showSelectedSummary = true,
   accessibilityLabel,
-  height = DEFAULT_HEIGHT,
+  fill = false,
+  height,
   web,
   onMarkerPress,
   onCameraChange,
@@ -48,10 +49,15 @@ function MapInner({
   const selectedMarker = showSelectedSummary
     ? markers.find((marker) => marker.id === activeMarkerId)
     : undefined;
+  const fillViewport = fill && height === undefined;
 
   return (
-    <View gap="s" testID={testID}>
-      <View accessibilityLabel={accessibilityLabel} accessibilityRole="image" style={{ height }}>
+    <View gap="s" style={fillViewport ? { flex: 1, minHeight: 0 } : undefined} testID={testID}>
+      <View
+        accessibilityLabel={accessibilityLabel}
+        accessibilityRole="image"
+        style={fillViewport ? { flex: 1, minHeight: 0 } : { height: height ?? DEFAULT_HEIGHT }}
+      >
         <MapView
           {...(camera === undefined ? {} : { initialCamera: camera })}
           {...(cameraTarget === undefined ? {} : { cameraTarget })}
