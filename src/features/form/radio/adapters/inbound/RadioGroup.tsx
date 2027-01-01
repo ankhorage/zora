@@ -1,12 +1,17 @@
 import React from 'react';
 import type { Pressable } from 'react-native';
-import { StyleSheet } from 'react-native';
 
 import { RadioButton } from '@ankhorage/surface/radio-button';
 
 import type { RadioGroupProps } from '../../../../../types/radio';
 import type { ReactNativeComponentInstance } from '../../../../../types/react-native';
-import { View } from '../../../../layout/public';
+import { Grid, View } from '../../../../layout/public';
+import {
+  SelectionProvider,
+  useSelection,
+} from '../../../../selection/adapters/inbound/SelectionProvider';
+import { resolveSelectionValues } from '../../../../selection/utils/resolveSelectionValues';
+import { selectOrReselect } from '../../../../selection/utils/selectOrReselect';
 import { withZoraThemeScope } from '../../../../theme/adapters/inbound/withZoraThemeScope';
 import { useZoraThemeRecipe } from '../../../../theme/composition/useZoraThemeRecipe';
 import { Text } from '../../../../typography/public';
@@ -18,20 +23,35 @@ import { RadioButtonOptionControl } from './RadioButtonOptionControl';
 /*** Present one controlled single-choice group as inline radios or icon radio options. */
 export const RadioGroup = withZoraThemeScope(RadioGroupInner);
 
-/*** Resolve shared presentation once and preserve a single interaction boundary per option. */
+/*** Own the single choice through the shared selection boundary. */
 function RadioGroupInner<TValue extends string>({
   themeId: _themeId,
   mode: _mode,
   ...props
 }: RadioGroupProps<TValue>) {
-  const [localValue, setLocalValue] = React.useState(props.defaultValue);
+  const candidates = props.options.map((option) => option.value);
+  return (
+    <SelectionProvider
+      defaultSelectedIds={props.defaultValue === undefined ? [] : [props.defaultValue]}
+      disabled={props.disabled}
+      interactionPolicy={props.interactionPolicy}
+      mode="single"
+      selectedIds={props.value === undefined ? undefined : [props.value]}
+      onSelectionChange={(ids) =>
+        resolveSelectionValues(ids, candidates).forEach((next) => props.onValueChange?.(next))
+      }
+    >
+      <RadioGroupPresentation {...props} />
+    </SelectionProvider>
+  );
+}
+
+/*** Resolve shared presentation once and keep card keyboard navigation with its options. */
+function RadioGroupPresentation<TValue extends string>(props: RadioGroupProps<TValue>) {
+  const selection = useSelection();
   const cardOptionRefs = React.useRef<Map<TValue, ReactNativeComponentInstance<typeof Pressable>>>(
     new Map(),
   );
-  const onValueChange = (next: TValue) => {
-    if (props.value === undefined) setLocalValue(next);
-    props.onValueChange?.(next);
-  };
   const onNavigateCardOption = (currentValue: TValue, direction: -1 | 1) => {
     const currentIndex = props.options.findIndex((option) => option.value === currentValue);
     if (currentIndex < 0) return;
@@ -41,7 +61,7 @@ function RadioGroupInner<TValue extends string>({
       ),
     ).find((option) => option !== undefined && !props.disabled && !option.disabled);
     if (nextOption === undefined) return;
-    onValueChange(nextOption.value);
+    selectOrReselect(selection, nextOption.value, () => props.onValueChange?.(nextOption.value));
     cardOptionRefs.current.get(nextOption.value)?.focus();
   };
   const onCardOptionRef = (
@@ -51,37 +71,25 @@ function RadioGroupInner<TValue extends string>({
     if (element === null) cardOptionRefs.current.delete(value);
     else cardOptionRefs.current.set(value, element);
   };
-  const selectedProps = { ...props, value: props.value ?? localValue, onValueChange };
   const themeFields = useZoraThemeRecipe(radioGroupThemeRecipeMeta);
   const recipe = resolveRadioGroupThemeRecipe({ ...props, themeFields });
-  if (props.presentation !== 'card') return <RadioGroupInline {...selectedProps} {...recipe} />;
+  if (props.presentation !== 'card') return <RadioGroupInline {...props} {...recipe} />;
   const columns =
     props.columns ?? (props.orientation === 'horizontal' ? Math.max(1, props.options.length) : 1);
-  const rows = Array.from({ length: Math.ceil(props.options.length / columns) }, (_, index) =>
-    props.options.slice(index * columns, (index + 1) * columns),
-  );
   return (
     <View accessibilityRole="radiogroup" testID={props.testID}>
-      <View gap={recipe.gap}>
-        {rows.map((options, index) => (
-          <View direction="row" gap={recipe.gap} key={index}>
-            {options.map((option) => (
-              <View key={option.value} style={styles.option}>
-                <RadioGroupItem
-                  {...selectedProps}
-                  {...recipe}
-                  option={option}
-                  onNavigate={onNavigateCardOption}
-                  onOptionRef={onCardOptionRef}
-                />
-              </View>
-            ))}
-            {Array.from({ length: columns - options.length }, (_, slot) => (
-              <View key={`empty-${slot}`} style={styles.option} />
-            ))}
-          </View>
+      <Grid cols={columns} gap={recipe.gap}>
+        {props.options.map((option) => (
+          <RadioGroupItem
+            {...props}
+            {...recipe}
+            key={option.value}
+            option={option}
+            onNavigate={onNavigateCardOption}
+            onOptionRef={onCardOptionRef}
+          />
         ))}
-      </View>
+      </Grid>
     </View>
   );
 }
@@ -114,15 +122,14 @@ function RadioGroupItem<TValue extends string>(
     ) => void;
   },
 ) {
-  const { option, value, onValueChange, interactionPolicy, color, size, onNavigate, onOptionRef } =
-    props;
-  const checked = value === option.value;
+  const { option, interactionPolicy, color, size, onNavigate, onOptionRef } = props;
+  const selection = useSelection();
+  const checked = selection.isSelected(option.value);
   const inactive = props.disabled === true || option.disabled === true;
   const readOnly = props.readOnly === true;
   const invalid = props.invalid === true;
   const onSelect = () => {
-    if (!inactive && !readOnly && interactionPolicy !== 'passive' && !checked)
-      onValueChange?.(option.value);
+    if (!inactive && !readOnly) selection.select(option.value);
   };
   if (props.presentation === 'card') {
     return (
@@ -162,5 +169,3 @@ function RadioGroupItem<TValue extends string>(
     </RadioButton>
   );
 }
-
-const styles = StyleSheet.create({ option: { flex: 1, minWidth: 0 } });
