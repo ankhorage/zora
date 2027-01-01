@@ -16,8 +16,8 @@ export const screenMeta = {
       type: 'enum',
       category: 'Layout',
       label: 'Width',
-      enum: ['narrow', 'default', 'wide'],
-      default: 'default',
+      enum: ['full', 'inset', 'narrow', 'default', 'wide'],
+      default: 'full',
     },
     scroll: {
       category: 'Layout',

@@ -12,7 +12,7 @@ import type {
 
 import type { ZoraBaseProps } from './base';
 
-export type ZoraContentWidth = 'default' | 'narrow' | 'wide';
+export type ZoraContentWidth = 'default' | 'full' | 'inset' | 'narrow' | 'wide';
 
 export interface ViewProps extends ZoraBaseProps, Omit<SurfaceViewProps, 'mode' | 'themeId'> {
   /** Controls whether the View subtree renders at the active Surface breakpoint. */
@@ -39,8 +39,9 @@ export interface ScreenProps extends ZoraBaseProps {
   footer?: React.ReactNode;
   safeArea?: SurfaceViewProps['safeArea'];
   scroll?: boolean;
-  /** Internal authoring selection decoration applied to the bounded screen content host. */
+  /** Internal authoring selection decoration applied to the screen content host. */
   selectionDecoration?: SurfaceViewProps['selectionDecoration'];
+  /** Full bleed by default; inset adds page spacing, while named widths also bound content. */
   width?: ZoraContentWidth;
 }
 

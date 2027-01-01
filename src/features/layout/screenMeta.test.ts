@@ -12,3 +12,8 @@ test('Screen authoring metadata defaults to every serializable safe-area edge', 
     default: SAFE_AREA_EDGES,
   });
 });
+
+test('Screen authoring metadata exposes full, inset, and bounded width modes', () => {
+  expect(screenMeta.props.width.default).toBe('full');
+  expect(screenMeta.props.width.enum).toEqual(['full', 'inset', 'narrow', 'default', 'wide']);
+});
