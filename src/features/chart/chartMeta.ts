@@ -58,3 +58,21 @@ export const lineChartMeta = {
     },
   },
 } as const satisfies ZoraComponentMeta;
+
+/** Serializable BarChart metadata for the canonical manifest authoring registry. */
+export const barChartMeta = {
+  name: 'BarChart',
+  category: 'component',
+  description: 'Displays serializable categorical values as bars with optional highlighting.',
+  directManifestNode: true,
+  allowedChildren: [],
+  blueprint: { label: 'Bar chart', defaultProps: { data: [] } },
+  bindings: lineChartMeta.bindings,
+  props: {
+    data: lineChartMeta.props.data,
+    xAxisLabel: lineChartMeta.props.xAxisLabel,
+    yAxisLabel: lineChartMeta.props.yAxisLabel,
+    height: lineChartMeta.props.height,
+    width: lineChartMeta.props.width,
+  },
+} as const satisfies ZoraComponentMeta;

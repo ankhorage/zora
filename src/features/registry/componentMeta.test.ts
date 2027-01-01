@@ -323,6 +323,7 @@ describe('ZORA_COMPONENT_META invariants', () => {
       'Timeline',
       'DescriptionList',
       'LineChart',
+      'BarChart',
       'Link',
       'Video',
     ]);
