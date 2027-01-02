@@ -3,6 +3,7 @@ import type { UiComponentMetaRegistry } from '@ankhorage/contracts';
 import { INVERTED_POLARITY_PROP } from '../../constants/authoring';
 import {
   DATA_TABLE_ACTIVE_ROW_ID_BINDING,
+  DATA_TABLE_FILTERS_BINDING,
   DATA_TABLE_SELECTION_EVENTS,
   DATA_TABLE_TIME_ZONE_BINDING,
 } from '../../constants/dataTable';
@@ -348,6 +349,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
           acceptsFallback: true,
           acceptsTransforms: true,
         },
+        filters: DATA_TABLE_FILTERS_BINDING,
         activeRowId: DATA_TABLE_ACTIVE_ROW_ID_BINDING,
         timeZone: DATA_TABLE_TIME_ZONE_BINDING,
       },
@@ -357,6 +359,7 @@ export const ZORA_BINDABLE_COMPONENT_META = {
       inverted: INVERTED_POLARITY_PROP,
       rows: { category: 'Data', label: 'Rows', type: 'array' },
       selectedRowIds: { category: 'Selection', label: 'Selected row IDs', type: 'array' },
+      filters: { category: 'Data', label: 'Column filters', type: 'object' },
       activeRowId: { category: 'Selection', label: 'Active row ID', type: 'string' },
       timeZone: { category: 'Content', label: 'Time zone', type: 'string' },
     },

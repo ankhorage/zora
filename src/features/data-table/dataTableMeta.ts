@@ -1,5 +1,6 @@
 import {
   DATA_TABLE_ACTIVE_ROW_ID_BINDING,
+  DATA_TABLE_FILTERS_BINDING,
   DATA_TABLE_SELECTION_EVENTS,
   DATA_TABLE_TIME_ZONE_BINDING,
 } from '../../constants/dataTable';
@@ -28,6 +29,15 @@ export const dataTableMeta = {
       payloadFields: [
         { path: 'columnId', type: 'string' },
         { path: 'direction', type: 'string' },
+      ],
+    },
+    filterChange: {
+      label: 'Filter change',
+      eventType: 'dataTable.filterChange',
+      payloadFields: [
+        { path: 'columnId', type: 'string' },
+        { path: 'values', type: 'unknown' },
+        { path: 'filters', type: 'record' },
       ],
     },
     selectionChange: {
@@ -67,6 +77,7 @@ export const dataTableMeta = {
         acceptsFallback: true,
         acceptsTransforms: true,
       },
+      filters: DATA_TABLE_FILTERS_BINDING,
       activeRowId: DATA_TABLE_ACTIVE_ROW_ID_BINDING,
       timeZone: DATA_TABLE_TIME_ZONE_BINDING,
     },
@@ -94,6 +105,19 @@ export const dataTableMeta = {
         { key: 'width', schema: { category: 'Layout', type: 'number' } },
         { key: 'minWidth', schema: { category: 'Layout', type: 'number' } },
         { key: 'sortable', schema: { category: 'Behavior', type: 'boolean' } },
+        { key: 'filterable', schema: { category: 'Behavior', type: 'boolean' } },
+        {
+          key: 'filterOptions',
+          schema: {
+            category: 'Behavior',
+            label: 'Filter options',
+            type: 'array',
+            itemSchema: [
+              { key: 'value', schema: { category: 'Data', type: 'string' } },
+              { key: 'label', schema: { category: 'Content', type: 'string' } },
+            ],
+          },
+        },
         {
           key: 'cell',
           schema: {
@@ -107,6 +131,7 @@ export const dataTableMeta = {
       definitions: DATA_TABLE_CELL_DEFINITIONS,
     },
     selectedRowIds: { category: 'Selection', label: 'Selected row IDs', type: 'array' },
+    filters: { category: 'Data', label: 'Column filters', type: 'object' },
     activeRowId: { category: 'Selection', label: 'Active row ID', type: 'string' },
     timeZone: { category: 'Content', label: 'Time zone', type: 'string' },
     loading: { category: 'State', type: 'boolean' },

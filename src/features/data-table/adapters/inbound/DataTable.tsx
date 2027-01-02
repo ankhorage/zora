@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  type LayoutChangeEvent,
-  View as NativeView,
-  Pressable,
-  type ViewStyle,
-} from 'react-native';
+import { type LayoutChangeEvent, View as NativeView, Pressable } from 'react-native';
 
 import type { InteractionPolicy } from '@ankhorage/surface';
 import { Show } from '@ankhorage/surface/show';
@@ -13,13 +8,12 @@ import type {
   DataTableCellContext,
   DataTableCellSpec,
   DataTableColumn,
-  DataTableColumnAlign,
-  DataTableDensity,
+  DataTableFilterState,
   DataTableProps,
   DataTableRowAction,
-  DataTableSortDirection,
 } from '../../../../types/data-table';
-import { Button, IconButton } from '../../../button/public';
+import type { DataTableFiltering } from '../../../../types/data-table-filtering';
+import { IconButton } from '../../../button/public';
 import { Card } from '../../../card/public';
 import { EmptyState } from '../../../empty-state/public';
 import { Checkbox } from '../../../form/checkbox/public';
@@ -27,65 +21,28 @@ import { View } from '../../../layout/public';
 import { PopoverMenu, type PopoverMenuAction } from '../../../popover-menu/public';
 import { SkeletonList } from '../../../skeleton/public';
 import { withZoraThemeScope } from '../../../theme/adapters/inbound/withZoraThemeScope';
-import { Text, type TextAlign } from '../../../typography/public';
-import type { DataTableLayout } from '../../application/resolveDataTableLayout';
+import { Text } from '../../../typography/public';
+import { filterDataTableRows } from '../../application/filterDataTableRows';
 import { resolveDataTableLayout } from '../../application/resolveDataTableLayout';
 import { resolveDataTableRowHeight } from '../../application/resolveDataTableRowHeight';
-import { DATA_TABLE_ACTIONS_WIDTH, DATA_TABLE_SELECTION_WIDTH } from '../../constants/layout';
+import { updateDataTableFilters } from '../../application/updateDataTableFilters';
+import { DATA_TABLE_ACTIONS_WIDTH } from '../../constants/layout';
+import { resolveDataTableCellStyle } from '../../utils/resolveDataTableCellStyle';
 import { resolveDataTableRowKey } from '../../utils/resolveDataTableRowKey';
+import { resolveDataTableRowPadding } from '../../utils/resolveDataTableRowPadding';
+import { resolveDataTableSelectionColumnStyle } from '../../utils/resolveDataTableSelectionColumnStyle';
+import { resolveDataTableTextAlign } from '../../utils/resolveDataTableTextAlign';
 
 import { DataTableGrid } from './DataTableGrid';
+import { DataTableHeader } from './DataTableHeader';
 import { renderDataTableCell } from './renderDataTableCell';
+import { renderDataTableColumnFilter } from './renderDataTableColumnFilter';
 /***
- * Displays structured tabular data with responsive columns and optional controlled row selection.
+ * Displays structured tabular data with responsive columns, optional column value filters and optional
+ * controlled row selection. Column headers stay above a scrolling body when the host bounds the table
+ * height, for example with a flex parent of fixed height; an unbounded table scrolls with its page.
  */
 export const DataTable = withZoraThemeScope(DataTableInner);
-
-function resolveTextAlign(align: DataTableColumnAlign | undefined): TextAlign {
-  switch (align) {
-    case 'center':
-      return 'center';
-    case 'end':
-      return 'right';
-    case 'start':
-    default:
-      return 'left';
-  }
-}
-
-function resolveCellJustify(align: DataTableColumnAlign | undefined): ViewStyle['alignItems'] {
-  switch (align) {
-    case 'center':
-      return 'center';
-    case 'end':
-      return 'flex-end';
-    case 'start':
-    default:
-      return 'flex-start';
-  }
-}
-
-/*** Resolves the cell width assigned to a column by the shared DataTable layout. */
-function resolveCellStyle<TRow extends object>(
-  column: DataTableColumn<TRow>,
-  layout: DataTableLayout,
-): ViewStyle {
-  return {
-    alignItems: resolveCellJustify(column.align),
-    width: layout.columns.find((candidate) => candidate.id === column.id)?.width,
-  };
-}
-
-/** Resolves the compact, fixed width reserved for the optional selection control. */
-function resolveSelectionColumnStyle(): ViewStyle {
-  return { alignItems: 'center', flexShrink: 0, width: DATA_TABLE_SELECTION_WIDTH };
-}
-
-function resolveRowPadding(density: DataTableDensity) {
-  return density === 'compact'
-    ? { px: 'm' as const, py: 's' as const }
-    : { px: 'm' as const, py: 'm' as const };
-}
 
 function resolveAccessorValue<TRow extends object>(row: TRow, column: DataTableColumn<TRow>) {
   if (column.accessor === undefined) {
@@ -155,16 +112,10 @@ function renderTableCell<TRow extends object>(
     return renderCell(column, row, rowIndex, rowId, onAction, interactionPolicy, timeZone);
 
   return (
-    <Text align={resolveTextAlign(column.align)} variant="bodySmall">
+    <Text align={resolveDataTableTextAlign(column.align)} variant="bodySmall">
       {renderDefaultCell(resolveAccessorValue(row, column))}
     </Text>
   );
-}
-
-function resolveNextSortDirection(
-  current: DataTableSortDirection | undefined,
-): DataTableSortDirection {
-  return current === 'asc' ? 'desc' : 'asc';
 }
 
 /*** Applies a single row checkbox change to controlled DataTable selection. */
@@ -255,110 +206,15 @@ function renderRowActions<TRow extends object>({
   );
 }
 
-function DataTableHeader<TRow extends object>({
-  columns,
-  sort,
-  onSortChange,
-  density,
-  interactionPolicy,
-  selection,
-  hasRowActions,
-  layout,
-}: Pick<DataTableProps<TRow>, 'columns' | 'density' | 'onSortChange' | 'sort'> & {
-  hasRowActions: boolean;
-  layout: DataTableLayout;
-  interactionPolicy?: InteractionPolicy;
-  selection?: {
-    allVisibleSelected: boolean;
-    disabled: boolean;
-    onAllVisibleSelectedChange: (selected: boolean) => void;
-  };
-}) {
-  const padding = resolveRowPadding(density ?? 'comfortable');
-  const passive = interactionPolicy === 'passive';
-
-  return (
-    <View
-      bg="subtle"
-      borderColor="border"
-      borderWidth={1}
-      radius="m"
-      style={{ width: layout.contentWidth }}
-    >
-      <View align="center" direction="row">
-        {selection ? (
-          <View px={padding.px} py={padding.py} style={resolveSelectionColumnStyle()}>
-            <Checkbox
-              accessibilityLabel="Select all visible rows"
-              checked={selection.allVisibleSelected}
-              disabled={selection.disabled}
-              interactionPolicy={interactionPolicy}
-              onCheckedChange={selection.onAllVisibleSelectedChange}
-            />
-          </View>
-        ) : null}
-        {columns.map((column) => {
-          const currentDirection = sort?.columnId === column.id ? sort.direction : undefined;
-          const sortable = Boolean(column.sortable && onSortChange);
-          const directionLabel =
-            currentDirection === undefined ? '' : currentDirection === 'asc' ? ' ↑' : ' ↓';
-
-          return (
-            <View
-              key={column.id}
-              px={padding.px}
-              py={padding.py}
-              style={resolveCellStyle(column, layout)}
-            >
-              {sortable ? (
-                <Button
-                  color="primary"
-                  interactionPolicy={interactionPolicy}
-                  size="s"
-                  variant="ghost"
-                  onPress={() => {
-                    if (passive) return;
-
-                    onSortChange?.({
-                      columnId: column.id,
-                      direction: resolveNextSortDirection(currentDirection),
-                    });
-                  }}
-                >
-                  {column.header}
-                  {directionLabel}
-                </Button>
-              ) : (
-                <Text
-                  align={resolveTextAlign(column.align)}
-                  emphasis="muted"
-                  variant="caption"
-                  weight="semiBold"
-                >
-                  {column.header}
-                </Text>
-              )}
-            </View>
-          );
-        })}
-        {hasRowActions ? (
-          <View px={padding.px} py={padding.py} style={{ width: DATA_TABLE_ACTIONS_WIDTH }}>
-            <Text align="right" emphasis="muted" variant="caption" weight="semiBold">
-              Actions
-            </Text>
-          </View>
-        ) : null}
-      </View>
-    </View>
-  );
-}
-
 type DataTablePresentationProps<TRow extends object> = DataTableProps<TRow> & {
   containerWidth: number | undefined;
+  filtering: DataTableFiltering<TRow>;
 };
 
-/*** Resolves stable row identities and the controlled checkbox-selection state shared by table presentations. */
+/*** Resolves the filtered rows, their stable identities and the controlled checkbox-selection state. */
 function useDataTableSelectionState<TRow extends object>({
+  columns,
+  filters,
   rows,
   rowId,
   rowKey,
@@ -368,6 +224,8 @@ function useDataTableSelectionState<TRow extends object>({
   interactionPolicy,
 }: Pick<
   DataTableProps<TRow>,
+  | 'columns'
+  | 'filters'
   | 'interactionPolicy'
   | 'onSelectedRowIdsChange'
   | 'onSelectionChange'
@@ -376,12 +234,24 @@ function useDataTableSelectionState<TRow extends object>({
   | 'rows'
   | 'selectedRowIds'
 >) {
-  const rowIds = React.useMemo(
-    () => rows.map((row, rowIndex) => resolveDataTableRowKey(row, rowIndex, rowKey, rowId)),
+  // Identities and indexes come from the unfiltered rows, so filtering never changes them.
+  const identified = React.useMemo(
+    () =>
+      rows.map((row, rowIndex) => ({
+        id: resolveDataTableRowKey(row, rowIndex, rowKey, rowId),
+        row,
+        rowIndex,
+      })),
     [rowId, rowKey, rows],
   );
+  const entries = React.useMemo(
+    () => filterDataTableRows(identified, columns, filters ?? {}),
+    [columns, filters, identified],
+  );
+  const rowIds = React.useMemo(() => entries.map((entry) => entry.id), [entries]);
   const controlledSelectedRowIds = selectedRowIds ?? [];
   return {
+    entries,
     rowIds,
     controlledSelectedRowIds,
     selectedRowIdSet: new Set(controlledSelectedRowIds),
@@ -409,18 +279,24 @@ function DataTableDesktop<TRow extends object>({
   sort,
   onSortChange,
   density,
+  emptyDescription,
+  emptyTitle,
+  filtering,
   testID,
   timeZone,
   interactionPolicy,
 }: DataTablePresentationProps<TRow>) {
-  const padding = resolveRowPadding(density ?? 'comfortable');
+  const padding = resolveDataTableRowPadding(density ?? 'comfortable');
   const {
+    entries,
     rowIds,
     controlledSelectedRowIds,
     selectedRowIdSet,
     selectionEnabled,
     selectionDisabled,
   } = useDataTableSelectionState({
+    columns,
+    filters: filtering.filters,
     rows,
     rowId,
     rowKey,
@@ -444,7 +320,8 @@ function DataTableDesktop<TRow extends object>({
   });
   const selection = selectionEnabled
     ? {
-        allVisibleSelected: rowIds.every((currentRowId) => selectedRowIdSet.has(currentRowId)),
+        allVisibleSelected:
+          rowIds.length > 0 && rowIds.every((currentRowId) => selectedRowIdSet.has(currentRowId)),
         disabled: selectionDisabled,
         onAllVisibleSelectedChange: (selected: boolean) => {
           if (selectionDisabled) return;
@@ -458,15 +335,15 @@ function DataTableDesktop<TRow extends object>({
     : undefined;
 
   /** Renders one table row; GridView mounts it only while it is inside the viewport. */
-  const renderRow = (rowIndex: number): React.ReactNode => {
-    const row = rows.at(rowIndex);
-    const currentRowId = rowIds.at(rowIndex);
-    if (row === undefined || currentRowId === undefined) return null;
+  const renderRow = (position: number): React.ReactNode => {
+    const entry = entries.at(position);
+    if (entry === undefined) return null;
+    const { id: currentRowId, row, rowIndex } = entry;
     const selected = selectedRowIdSet.has(currentRowId);
     const active = activeRowId === currentRowId;
     const cells = columns.map((column) => {
       const cell = (
-        <View px={padding.px} py={padding.py} style={resolveCellStyle(column, layout)}>
+        <View px={padding.px} py={padding.py} style={resolveDataTableCellStyle(column, layout)}>
           {renderTableCell(
             column,
             row,
@@ -506,7 +383,7 @@ function DataTableDesktop<TRow extends object>({
       >
         <View align="center" direction="row">
           {selectionEnabled ? (
-            <View px={padding.px} style={resolveSelectionColumnStyle()}>
+            <View px={padding.px} style={resolveDataTableSelectionColumnStyle()}>
               <Checkbox
                 accessibilityLabel={`Select row ${currentRowId}`}
                 checked={selected}
@@ -542,11 +419,13 @@ function DataTableDesktop<TRow extends object>({
   return (
     <DataTableGrid
       contentWidth={layout.contentWidth}
+      emptyContent={<EmptyState description={emptyDescription} title={emptyTitle} />}
       estimatedRowHeight={rowHeight}
       header={
         <DataTableHeader
           columns={columns}
           density={density}
+          filtering={filtering}
           hasRowActions={hasRowActions}
           interactionPolicy={interactionPolicy}
           layout={layout}
@@ -577,18 +456,24 @@ function DataTableMobile<TRow extends object>({
   onSelectionChange,
   onRowActivate,
   onAction,
+  emptyDescription,
+  emptyTitle,
+  filtering,
   testID,
   timeZone,
   interactionPolicy,
 }: DataTablePresentationProps<TRow>) {
   const [primaryColumn, ...detailColumns] = columns;
   const {
+    entries,
     rowIds,
     controlledSelectedRowIds,
     selectedRowIdSet,
     selectionEnabled,
     selectionDisabled,
   } = useDataTableSelectionState({
+    columns,
+    filters: filtering.filters,
     rows,
     rowId,
     rowKey,
@@ -604,12 +489,29 @@ function DataTableMobile<TRow extends object>({
     presentation: 'list',
   });
   const viewportWidth = containerWidth ?? 320;
+  const filterColumns = columns.filter(
+    (column) => column.filterable && column.accessor !== undefined,
+  );
+  // The compact list has no column headers, so its filters sit in one bar above the cards.
+  const filterBar =
+    filterColumns.length === 0 ? undefined : (
+      <View direction="row" gap="s" style={{ flexWrap: 'wrap' }}>
+        {filterColumns.map((column) => (
+          <View align="center" direction="row" gap="xxs" key={column.id}>
+            <Text emphasis="muted" variant="caption" weight="semiBold">
+              {column.header}
+            </Text>
+            {renderDataTableColumnFilter(column, filtering, true)}
+          </View>
+        ))}
+      </View>
+    );
 
   /** Renders one compact-list row; GridView mounts it only while it is inside the viewport. */
-  const renderRow = (rowIndex: number): React.ReactNode => {
-    const row = rows.at(rowIndex);
-    const currentRowId = rowIds.at(rowIndex);
-    if (row === undefined || currentRowId === undefined) return null;
+  const renderRow = (position: number): React.ReactNode => {
+    const entry = entries.at(position);
+    if (entry === undefined) return null;
+    const { id: currentRowId, row, rowIndex } = entry;
     const active = activeRowId === currentRowId;
     const hasIndependentInteraction = columns.some(
       (column) => column.cell && isInteractivePortableCell(column.cell),
@@ -729,7 +631,9 @@ function DataTableMobile<TRow extends object>({
   return (
     <DataTableGrid
       contentWidth={viewportWidth}
+      emptyContent={<EmptyState description={emptyDescription} title={emptyTitle} />}
       estimatedRowHeight={rowHeight}
+      header={filterBar}
       renderRow={renderRow}
       rowIds={rowIds}
       testID={testID}
@@ -748,9 +652,13 @@ function DataTableInner<TRow extends object>({
   emptyDescription = 'There are no rows to display.',
   testID,
   density = 'comfortable',
+  filters,
   interactionPolicy,
+  onFilterChange,
   ...props
 }: DataTableProps<TRow>) {
+  const [uncontrolledFilters, setUncontrolledFilters] = React.useState<DataTableFilterState>({});
+  const resolvedFilters = filters ?? uncontrolledFilters;
   const [containerWidth, setContainerWidth] = React.useState<number | undefined>(undefined);
   const handleLayout = React.useCallback((event: LayoutChangeEvent) => {
     const measured = Math.floor(event.nativeEvent.layout.width);
@@ -765,9 +673,23 @@ function DataTableInner<TRow extends object>({
     return <EmptyState description={emptyDescription} title={emptyTitle} />;
   }
 
+  const filtering: DataTableFiltering<TRow> = {
+    filters: resolvedFilters,
+    interactionPolicy,
+    rows,
+    testID,
+    onChange: (columnId, values) => {
+      if (interactionPolicy === 'passive') return;
+      const next = updateDataTableFilters(resolvedFilters, columnId, values);
+      setUncontrolledFilters(next);
+      onFilterChange?.({ columnId, filters: next, values });
+    },
+  };
+
   const tableProps: DataTablePresentationProps<TRow> = {
     ...props,
     containerWidth,
+    filtering,
     density,
     emptyDescription,
     emptyTitle,

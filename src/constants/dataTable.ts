@@ -17,7 +17,16 @@ export const DATA_TABLE_TIME_ZONE_BINDING = {
   acceptsTransforms: true,
 } as const;
 
-/** Selection, activation, and action events shared by the DataTable authoring and bindable registries. */
+/** Controlled column-filter binding shared by the DataTable authoring and bindable registries. */
+export const DATA_TABLE_FILTERS_BINDING = {
+  label: 'Column filters',
+  description: 'Controlled selected filter values keyed by column ID.',
+  value: { type: 'object' },
+  acceptsFallback: true,
+  acceptsTransforms: true,
+} as const;
+
+/** Selection, activation, filter, and action events shared by the DataTable authoring and bindable registries. */
 export const DATA_TABLE_SELECTION_EVENTS = {
   action: {
     label: 'Action',
@@ -26,6 +35,17 @@ export const DATA_TABLE_SELECTION_EVENTS = {
       fields: [
         { label: 'Row ID', path: 'rowId', type: 'string' },
         { label: 'Action ID', path: 'actionId', type: 'string' },
+      ],
+    },
+  },
+  filterChange: {
+    label: 'Filter change',
+    payload: {
+      eventType: 'dataTable.filterChange',
+      fields: [
+        { label: 'Column ID', path: 'columnId', type: 'string' },
+        { label: 'Selected values', path: 'values', type: 'unknown' },
+        { label: 'Column filters', path: 'filters', type: 'record' },
       ],
     },
   },
