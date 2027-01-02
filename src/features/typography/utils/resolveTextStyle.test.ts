@@ -80,6 +80,7 @@ function createRole(base: string): RoleSemantics {
     softActive: `${base}-soft-active`,
     outline: `${base}-outline`,
     onSolidText: `${base}-on-solid-text`,
+    onSurfaceText: `${base}-on-surface-text`,
   };
 }
 
@@ -319,16 +320,16 @@ describe('resolveTextStyle', () => {
       theme.semantics.content.inverse,
     );
     expect(resolveTextStyle({ theme, breakpoint: 'base', color: 'primary' }).color).toBe(
-      theme.semantics.action.primary.base,
+      theme.semantics.action.primary.onSurfaceText,
     );
     expect(resolveTextStyle({ theme, breakpoint: 'base', color: 'danger' }).color).toBe(
-      theme.semantics.action.danger.base,
+      theme.semantics.action.danger.onSurfaceText,
     );
     expect(resolveTextStyle({ theme, breakpoint: 'base', color: 'success' }).color).toBe(
-      theme.semantics.success.base,
+      theme.semantics.success.onSurfaceText,
     );
     expect(resolveTextStyle({ theme, breakpoint: 'base', color: 'warning' }).color).toBe(
-      theme.semantics.warning.base,
+      theme.semantics.warning.onSurfaceText,
     );
     expect(
       resolveTextStyle({ theme, breakpoint: 'base', color: 'primary', emphasis: 'inverse' }).color,
@@ -373,7 +374,7 @@ describe('resolveTextStyle', () => {
 
     expect(style.fontSize).toBe(theme.typography.sizes.l);
     expect(style.lineHeight).toBe(28);
-    expect(style.color).toBe(theme.semantics.action.primary.base);
+    expect(style.color).toBe(theme.semantics.action.primary.onSurfaceText);
     expect(style.textAlign).toBe('left');
     expect(style.fontWeight).toBe(theme.typography.weights.semiBold);
   });
