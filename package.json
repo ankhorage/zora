@@ -1708,6 +1708,35 @@
         }
       },
       {
+        "id": "dataTable.filterChange",
+        "owner": "@ankhorage/zora",
+        "access": [
+          "emit"
+        ],
+        "binding": {
+          "kind": "event",
+          "bindableAs": [
+            "source"
+          ]
+        },
+        "label": "Filter change",
+        "output": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "columnId": {
+                "type": "string"
+              },
+              "values": {},
+              "filters": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "dataTable.rowActivate",
         "owner": "@ankhorage/zora",
         "access": [
@@ -4801,7 +4830,7 @@
     "@ankhorage/runtime": "^6.15.9",
     "@ankhorage/structure": "^0.5.1",
     "@ankhorage/surface": "^17.6.0",
-    "@ankhorage/utility": "^1.15.3",
+    "@ankhorage/utility": "^1.16.0",
     "@ankhorage/visualizations": "^0.5.0",
     "expo-asset": "~57.0.21 || ~58.0.21",
     "expo-audio": "~57.0.5 || ~58.0.12",

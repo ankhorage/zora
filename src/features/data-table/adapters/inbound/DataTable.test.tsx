@@ -55,6 +55,9 @@ const View = ({
 const openedUrls: string[] = [];
 
 await mock.module('react-native', () => ({
+  Platform: { OS: 'web' },
+  ScrollView: View,
+  useWindowDimensions: () => ({ height: 600, width: 800 }),
   Linking: { openURL: (url: string) => openedUrls.push(url) },
   Pressable: ({
     accessibilityLabel,
@@ -176,7 +179,28 @@ await mock.module('../../../form/checkbox/public', () => ({
 await mock.module('../../../image/public', () => ({
   Image: ({ alt, source }: { alt?: string; source?: string }) => <img alt={alt} src={source} />,
 }));
-await mock.module('../../../layout/public', () => ({ View }));
+await mock.module('../../../layout/public', () => ({ ScrollView: View, View }));
+await mock.module('../../../popover/public', () => ({
+  Popover: ({
+    anchor,
+    children,
+  }: {
+    children?: React.ReactNode;
+    anchor: (controls: { toggle: () => void }) => React.ReactNode;
+  }) => (
+    <>
+      {anchor({ toggle: () => undefined })}
+      {children}
+    </>
+  ),
+}));
+await mock.module('../../../surface/public', () => ({ Surface: View }));
+await mock.module('../../../theme/composition/useZoraTheme', () => ({
+  useZoraTheme: () => ({ mode: 'light' }),
+}));
+await mock.module('../../../theme/composition/ZoraThemeRuntimeContext', () => ({
+  useZoraThemeRuntime: () => ({ themeId: 'test' }),
+}));
 await mock.module('../../../popover-menu/public', () => ({
   PopoverMenu: ({ trigger }: { trigger: (input: { toggle: () => void }) => React.ReactNode }) => (
     <>{trigger({ toggle: () => undefined })}</>
@@ -621,4 +645,84 @@ test('presents mapped labels and zoned date-times without changing rows or ident
   expect(rows).toEqual(snapshot);
   await act(() => Promise.resolve().then(() => root.unmount()));
   mobilePresentation = false;
+});
+
+const FILTER_ROWS = [
+  { id: 'a', kind: 'dependency', name: 'alpha', status: 'current' },
+  { id: 'b', kind: 'dependency', name: 'beta', status: 'failed' },
+  { id: 'c', kind: 'devDependency', name: 'gamma', status: 'failed' },
+];
+const FILTER_COLUMNS = [
+  { accessor: 'name', header: 'Name', id: 'name' },
+  { accessor: 'status', filterable: true, header: 'Status', id: 'status' },
+  { accessor: 'kind', filterable: true, header: 'Kind', id: 'kind' },
+] as const;
+
+for (const presentation of ['table', 'list'] as const) {
+  test(`combines column filters and resets one column in the ${presentation}`, async () => {
+    mobilePresentation = presentation === 'list';
+    const mounted = mount();
+    const events: unknown[] = [];
+    const click = (label: string) =>
+      act(() =>
+        Promise.resolve().then(() =>
+          mounted.host.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)?.click(),
+        ),
+      );
+    const selectableRows = () =>
+      [...mounted.host.querySelectorAll('[aria-label^="Select row"]')].map((node) =>
+        node.getAttribute('aria-label')?.replace('Select row ', ''),
+      );
+
+    try {
+      await mounted.render(
+        <DataTable
+          columns={FILTER_COLUMNS}
+          rowKey="id"
+          rows={FILTER_ROWS}
+          selectedRowIds={[]}
+          onFilterChange={(event) => events.push(event)}
+        />,
+      );
+
+      // OR within a column, AND across columns.
+      await click('Status: failed');
+      await click('Status: current');
+      await click('Kind: dependency');
+      expect(selectableRows()).toEqual(['a', 'b']);
+      expect(events.at(-1)).toEqual({
+        columnId: 'kind',
+        filters: { kind: ['dependency'], status: ['failed', 'current'] },
+        values: ['dependency'],
+      });
+      expect(mounted.host.querySelector('[aria-label="Filter Status, 2 selected"]')).not.toBeNull();
+
+      await click('Kind: dependency');
+      expect(selectableRows()).toEqual(['a', 'b', 'c']);
+      expect(mounted.host.querySelector('[aria-label="Filter Kind"]')).not.toBeNull();
+    } finally {
+      mobilePresentation = false;
+      await mounted.unmount();
+    }
+  });
+}
+
+test('applies controlled filters and keeps the headers reachable when no row matches', async () => {
+  const mounted = mount();
+
+  try {
+    await mounted.render(
+      <DataTable
+        columns={FILTER_COLUMNS}
+        filters={{ status: ['unknown'] }}
+        rowKey="id"
+        rows={FILTER_ROWS}
+      />,
+    );
+
+    expect(mounted.host.querySelector('[data-testid="empty-state"]')).not.toBeNull();
+    expect(mounted.host.querySelector('[aria-label="Filter Status, 1 selected"]')).not.toBeNull();
+  } finally {
+    await mounted.unmount();
+  }
 });

@@ -1,5 +1,9 @@
 import React from 'react';
-import { type LayoutChangeEvent, View as NativeView } from 'react-native';
+import {
+  type LayoutChangeEvent,
+  ScrollView as NativeScrollView,
+  View as NativeView,
+} from 'react-native';
 
 import type { GridViewport } from '@ankhorage/grid-view';
 
@@ -27,6 +31,7 @@ const OVERLAY = { left: 0, position: 'absolute', top: 0 } as const;
  */
 export function DataTableGrid({
   contentWidth,
+  emptyContent,
   estimatedRowHeight,
   header,
   renderRow,
@@ -38,6 +43,8 @@ export function DataTableGrid({
   estimatedRowHeight: number;
   rowIds: readonly string[];
   viewportWidth: number;
+  /** Shown below the header when no row is left to render, so filters stay reachable. */
+  emptyContent?: React.ReactNode;
   header?: React.ReactNode;
   testID?: string;
   renderRow: (rowIndex: number) => React.ReactNode;
@@ -74,6 +81,21 @@ export function DataTableGrid({
       return new Map(current).set(id, height);
     });
   }, []);
+
+  if (rowIds.length === 0) {
+    // The grid remounts at its start once rows return, so the header offset restarts with it.
+    if (offsetX !== 0) setOffsetX(0);
+    return (
+      <NativeView style={HOST_BOUNDED}>
+        {header ? (
+          <NativeScrollView horizontal style={{ flexGrow: 0, width: viewportWidth }}>
+            <NativeView style={{ width: contentWidth }}>{header}</NativeView>
+          </NativeScrollView>
+        ) : null}
+        {emptyContent}
+      </NativeView>
+    );
+  }
 
   return (
     <NativeView style={HOST_BOUNDED}>

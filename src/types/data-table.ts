@@ -103,6 +103,23 @@ export interface DataTableSortState {
   direction: DataTableSortDirection;
 }
 
+/** One selectable value of a column filter, matched against the exact string form of a row value. */
+export interface DataTableFilterOption {
+  readonly value: string;
+  readonly label?: string;
+}
+
+/** Selected filter values keyed by column id; a column without an entry is not filtered. */
+export type DataTableFilterState = Readonly<Record<string, readonly string[]>>;
+
+export interface DataTableFilterChangeEvent {
+  readonly columnId: string;
+  /** The complete filter state after the change. */
+  readonly filters: DataTableFilterState;
+  /** Values now selected for the changed column; empty after a reset. */
+  readonly values: readonly string[];
+}
+
 export interface DataTableCellContext<TRow extends object> {
   column: DataTableColumn<TRow>;
   row: TRow;
@@ -117,6 +134,10 @@ export interface DataTableColumn<TRow extends object> {
   align?: DataTableColumnAlign;
   /** Portable manifest presentation. Takes precedence over the default accessor rendering. */
   cell?: DataTableCellSpec<TRow>;
+  /** Adds a multi-selection value filter to the column header; requires `accessor`. */
+  filterable?: boolean;
+  /** Supplies the filter choices; they are derived from the row values when omitted. */
+  filterOptions?: readonly DataTableFilterOption[];
   minWidth?: number;
   sortable?: boolean;
   width?: number;
@@ -154,6 +175,8 @@ export interface DataTableProps<TRow extends object> extends ZoraBaseProps {
   density?: DataTableDensity;
   emptyDescription?: React.ReactNode;
   emptyTitle?: React.ReactNode;
+  /** Controlled column filters; the table keeps them itself when omitted. */
+  filters?: DataTableFilterState;
   loading?: boolean;
   loadingRows?: number;
   rowKey?: keyof TRow;
@@ -165,6 +188,8 @@ export interface DataTableProps<TRow extends object> extends ZoraBaseProps {
   timeZone?: string;
   /** Emits the stable row and action identities from a portable action cell. */
   onAction?: (event: DataTableActionEvent) => void;
+  /** Emits every column filter change together with the complete next filter state. */
+  onFilterChange?: (event: DataTableFilterChangeEvent) => void;
   /** Emits a row activation independently of checkbox selection. */
   onRowActivate?: (event: DataTableRowActivateEvent) => void;
   /** Receives the next controlled selection after a row or visible-row toggle. */
