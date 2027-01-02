@@ -1,5 +1,5 @@
 import type { FontWeight, SurfaceTheme } from '@ankhorage/surface';
-import { resolveSurfaceColor, resolveTextColor } from '@ankhorage/surface/theme';
+import { resolveTextColor } from '@ankhorage/surface/theme';
 
 import type { ZoraColorValue, ZoraEmphasis } from '../../../types/theme';
 
@@ -14,7 +14,7 @@ export function resolveTypographyStyleTokens({
   const fontWeight = resolveWeight(theme, weight);
 
   return {
-    color: resolveTypographyColor(theme, emphasis, color),
+    color: resolveTextColor(theme, emphasis, color),
     fontFamily: resolveFontFamily(theme, fontWeight, italic),
     fontWeight,
   };
@@ -37,17 +37,6 @@ interface ResolveTypographyStyleTokensOutput {
 type TypographyColor = ZoraColorValue;
 type TypographyEmphasis = ZoraEmphasis;
 type TypographyWeight = 'bold' | 'medium' | 'regular' | 'semiBold';
-
-/*** Paints ZORA role text with the role's base color; everything else is Surface's text paint. */
-function resolveTypographyColor(
-  theme: SurfaceTheme,
-  emphasis: TypographyEmphasis,
-  color: TypographyColor | undefined,
-): string {
-  if (typeof color !== 'string') return resolveTextColor(theme, emphasis, color);
-  const role = resolveSurfaceColor(theme, color);
-  return emphasis === 'inverse' ? role.onSolidText : role.base;
-}
 
 function resolveWeight(theme: SurfaceTheme, weight: TypographyWeight): FontWeight {
   switch (weight) {

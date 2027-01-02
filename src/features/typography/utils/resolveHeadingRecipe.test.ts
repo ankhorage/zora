@@ -29,6 +29,7 @@ function createRole(base: string): RoleSemantics {
     softActive: `${base}-soft-active`,
     outline: `${base}-outline`,
     onSolidText: `${base}-on-solid-text`,
+    onSurfaceText: `${base}-on-surface-text`,
   };
 }
 
@@ -234,7 +235,7 @@ describe('resolveHeadingRecipe', () => {
 
   test('maps semantic emphasis and colors to theme colors', () => {
     expect(resolveHeadingRecipe(theme, { level: 2, color: 'primary' }).color).toBe(
-      theme.semantics.action.primary.base,
+      theme.semantics.action.primary.onSurfaceText,
     );
     expect(resolveHeadingRecipe(theme, { level: 2, emphasis: 'muted' }).color).toBe(
       theme.semantics.content.muted,
@@ -246,13 +247,13 @@ describe('resolveHeadingRecipe', () => {
       theme.semantics.content.inverse,
     );
     expect(resolveHeadingRecipe(theme, { level: 2, color: 'danger' }).color).toBe(
-      theme.semantics.action.danger.base,
+      theme.semantics.action.danger.onSurfaceText,
     );
     expect(resolveHeadingRecipe(theme, { level: 2, color: 'success' }).color).toBe(
-      theme.semantics.success.base,
+      theme.semantics.success.onSurfaceText,
     );
     expect(resolveHeadingRecipe(theme, { level: 2, color: 'warning' }).color).toBe(
-      theme.semantics.warning.base,
+      theme.semantics.warning.onSurfaceText,
     );
     expect(
       resolveHeadingRecipe(theme, { level: 2, color: 'primary', emphasis: 'inverse' }).color,

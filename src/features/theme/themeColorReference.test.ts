@@ -49,7 +49,7 @@ describe('ZORA color values', () => {
 
     expect(
       resolveTypographyStyleTokens({ ...tokens, color: 'success', emphasis: 'default' }).color,
-    ).toBe(role.base);
+    ).toBe(role.onSurfaceText);
     expect(
       resolveTypographyStyleTokens({ ...tokens, color: 'success', emphasis: 'inverse' }).color,
     ).toBe(role.onSolidText);
