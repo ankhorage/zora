@@ -2006,9 +2006,11 @@ Export paths: `src/index.ts`
 
 ## DataTable
 
-Source: `src/features/data-table/adapters/inbound/DataTable.tsx:42:14`
+Source: `src/features/data-table/adapters/inbound/DataTable.tsx:45:14`
 
-Displays structured tabular data with responsive columns and optional controlled row selection.
+Displays structured tabular data with responsive columns, optional column value filters and optional
+controlled row selection. Column headers stay above a scrolling body when the host bounds the table
+height, for example with a flex parent of fixed height; an unbounded table scrolls with its page.
 
 Export paths: `src/index.ts`
 
@@ -2019,12 +2021,14 @@ Export paths: `src/index.ts`
 | density | `DataTableDensity \| undefined` | no | — |  |
 | emptyDescription | `React.ReactNode` | no | — |  |
 | emptyTitle | `React.ReactNode` | no | — |  |
+| filters | `Readonly<Record<string, readonly string[]>> \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
 | loading | `boolean \| undefined` | no | — |  |
 | loadingRows | `number \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | onAction | `((event: DataTableActionEvent) => void) \| undefined` | no | — |  |
+| onFilterChange | `((event: DataTableFilterChangeEvent) => void) \| undefined` | no | — |  |
 | onRowActivate | `((event: DataTableRowActivateEvent) => void) \| undefined` | no | — |  |
 | onSelectedRowIdsChange | `((selectedRowIds: readonly string[]) => void) \| undefined` | no | — |  |
 | onSelectionChange | `((event: DataTableSelectionChangeEvent) => void) \| undefined` | no | — |  |

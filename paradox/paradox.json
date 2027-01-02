@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v36.24.3",
+      "value": "v36.25.0",
       "color": "cb3837"
     },
     {
@@ -329,6 +329,7 @@
       "dependencies": [],
       "exports": [
         "DATA_TABLE_ACTIVE_ROW_ID_BINDING",
+        "DATA_TABLE_FILTERS_BINDING",
         "DATA_TABLE_SELECTION_EVENTS",
         "DATA_TABLE_TIME_ZONE_BINDING"
       ]
@@ -2791,11 +2792,19 @@
         "src/features/button/public.ts",
         "src/features/card/public.ts",
         "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
         "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
+        "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "src/features/data-table/application/filterDataTableRows.ts",
         "src/features/data-table/application/resolveDataTableLayout.ts",
         "src/features/data-table/application/resolveDataTableRowHeight.ts",
+        "src/features/data-table/application/updateDataTableFilters.ts",
         "src/features/data-table/constants/layout.ts",
+        "src/features/data-table/utils/resolveDataTableCellStyle.ts",
         "src/features/data-table/utils/resolveDataTableRowKey.ts",
+        "src/features/data-table/utils/resolveDataTableRowPadding.ts",
+        "src/features/data-table/utils/resolveDataTableSelectionColumnStyle.ts",
+        "src/features/data-table/utils/resolveDataTableTextAlign.ts",
         "src/features/empty-state/public.ts",
         "src/features/form/checkbox/public.ts",
         "src/features/layout/public.ts",
@@ -2803,10 +2812,29 @@
         "src/features/skeleton/public.ts",
         "src/features/theme/adapters/inbound/withZoraThemeScope.tsx",
         "src/features/typography/public.ts",
+        "src/types/data-table-filtering.ts",
         "src/types/data-table.ts"
       ],
       "exports": [
         "DataTable"
+      ]
+    },
+    {
+      "path": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/public.ts",
+        "src/features/data-table/adapters/inbound/useCanHover.ts",
+        "src/features/form/checkbox/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/popover/public.ts",
+        "src/features/surface/public.ts",
+        "src/features/theme/composition/useZoraTheme.ts",
+        "src/features/theme/composition/ZoraThemeRuntimeContext.tsx",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "DataTableColumnFilter"
       ]
     },
     {
@@ -2819,6 +2847,28 @@
       ],
       "exports": [
         "DataTableGrid"
+      ]
+    },
+    {
+      "path": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/button/public.ts",
+        "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "src/features/data-table/application/resolveDataTableLayout.ts",
+        "src/features/data-table/constants/layout.ts",
+        "src/features/data-table/utils/resolveDataTableCellStyle.ts",
+        "src/features/data-table/utils/resolveDataTableRowPadding.ts",
+        "src/features/data-table/utils/resolveDataTableSelectionColumnStyle.ts",
+        "src/features/data-table/utils/resolveDataTableTextAlign.ts",
+        "src/features/form/checkbox/public.ts",
+        "src/features/layout/public.ts",
+        "src/features/typography/public.ts",
+        "src/types/data-table-filtering.ts",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "DataTableHeader"
       ]
     },
     {
@@ -2842,6 +2892,27 @@
       ]
     },
     {
+      "path": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+        "src/types/data-table-filtering.ts",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "renderDataTableColumnFilter"
+      ]
+    },
+    {
+      "path": "src/features/data-table/adapters/inbound/useCanHover.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "useCanHover"
+      ]
+    },
+    {
       "path": "src/features/data-table/application/createDataTableRowItems.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -2849,6 +2920,29 @@
         "createDataTableRowItems",
         "resolveDataTableContentHeight",
         "resolveDataTableViewportHeight"
+      ]
+    },
+    {
+      "path": "src/features/data-table/application/filterDataTableRows.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/data-table/utils/resolveDataTableFilterValue.ts",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "filterDataTableRows"
+      ]
+    },
+    {
+      "path": "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/data-table/utils/resolveDataTableFilterValue.ts",
+        "src/features/data-table/utils/resolveDataTableValueLabel.ts",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "resolveDataTableFilterOptions"
       ]
     },
     {
@@ -2872,6 +2966,16 @@
       ],
       "exports": [
         "resolveDataTableRowHeight"
+      ]
+    },
+    {
+      "path": "src/features/data-table/application/updateDataTableFilters.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "updateDataTableFilters"
       ]
     },
     {
@@ -2924,6 +3028,9 @@
         "DataTableColumn",
         "DataTableColumnAlign",
         "DataTableDensity",
+        "DataTableFilterChangeEvent",
+        "DataTableFilterOption",
+        "DataTableFilterState",
         "DataTableProps",
         "DataTableRowAction",
         "DataTableRowActivateEvent",
@@ -2945,11 +3052,61 @@
       ]
     },
     {
+      "path": "src/features/data-table/utils/resolveDataTableCellStyle.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/data-table/application/resolveDataTableLayout.ts",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "resolveDataTableCellStyle"
+      ]
+    },
+    {
+      "path": "src/features/data-table/utils/resolveDataTableFilterValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveDataTableFilterValue"
+      ]
+    },
+    {
       "path": "src/features/data-table/utils/resolveDataTableRowKey.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
         "resolveDataTableRowKey"
+      ]
+    },
+    {
+      "path": "src/features/data-table/utils/resolveDataTableRowPadding.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "resolveDataTableRowPadding"
+      ]
+    },
+    {
+      "path": "src/features/data-table/utils/resolveDataTableSelectionColumnStyle.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/data-table/constants/layout.ts"
+      ],
+      "exports": [
+        "resolveDataTableSelectionColumnStyle"
+      ]
+    },
+    {
+      "path": "src/features/data-table/utils/resolveDataTableTextAlign.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/typography/public.ts",
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "resolveDataTableTextAlign"
       ]
     },
     {
@@ -10484,6 +10641,9 @@
         "DataTableColumn",
         "DataTableColumnAlign",
         "DataTableDensity",
+        "DataTableFilterChangeEvent",
+        "DataTableFilterOption",
+        "DataTableFilterState",
         "DataTableProps",
         "DataTableRowAction",
         "DataTableRowActivateEvent",
@@ -11514,6 +11674,16 @@
       ]
     },
     {
+      "path": "src/types/data-table-filtering.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/data-table.ts"
+      ],
+      "exports": [
+        "DataTableFiltering"
+      ]
+    },
+    {
       "path": "src/types/data-table.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -11531,6 +11701,9 @@
         "DataTableColumn",
         "DataTableColumnAlign",
         "DataTableDensity",
+        "DataTableFilterChangeEvent",
+        "DataTableFilterOption",
+        "DataTableFilterState",
         "DataTableProps",
         "DataTableRowAction",
         "DataTableRowActivateEvent",
@@ -24363,7 +24536,7 @@
     {
       "name": "DataTable",
       "title": null,
-      "description": "Displays structured tabular data with responsive columns and optional controlled row selection.",
+      "description": "Displays structured tabular data with responsive columns, optional column value filters and optional\ncontrolled row selection. Column headers stay above a scrolling body when the host bounds the table\nheight, for example with a flex parent of fixed height; an unbounded table scrolls with its page.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -24371,7 +24544,7 @@
       "modulePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 42,
+        "line": 45,
         "column": 14
       },
       "exportPaths": [
@@ -24393,7 +24566,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 134,
+        "line": 155,
         "column": 1
       },
       "exportPaths": [
@@ -24430,7 +24603,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 106,
+        "line": 123,
         "column": 1
       },
       "exportPaths": [
@@ -24505,7 +24678,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 113,
+        "line": 130,
         "column": 1
       },
       "exportPaths": [
@@ -24514,7 +24687,8 @@
       "relatedSymbols": [
         "DataTableCellContext",
         "DataTableCellSpec",
-        "DataTableColumnAlign"
+        "DataTableColumnAlign",
+        "DataTableFilterOption"
       ],
       "signatures": [],
       "members": [
@@ -24536,6 +24710,20 @@
           "name": "cell",
           "kind": "property",
           "type": "DataTableCellSpec<TRow> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "filterable",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "filterOptions",
+          "kind": "property",
+          "type": "readonly DataTableFilterOption[] | undefined",
           "required": false,
           "description": null
         },
@@ -24629,6 +24817,109 @@
       "structuredRows": []
     },
     {
+      "name": "DataTableFilterChangeEvent",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/data-table.ts",
+      "sourceLocation": {
+        "filePath": "src/types/data-table.ts",
+        "line": 115,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "columnId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "filters",
+          "kind": "property",
+          "type": "Readonly<Record<string, readonly string[]>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "values",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataTableFilterOption",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/data-table.ts",
+      "sourceLocation": {
+        "filePath": "src/types/data-table.ts",
+        "line": 107,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "label",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "DataTableFilterState",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/data-table.ts",
+      "sourceLocation": {
+        "filePath": "src/types/data-table.ts",
+        "line": 113,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "DataTableProps",
       "title": null,
       "description": null,
@@ -24639,7 +24930,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 149,
+        "line": 170,
         "column": 1
       },
       "exportPaths": [
@@ -24649,6 +24940,7 @@
         "DataTableActionEvent",
         "DataTableColumn",
         "DataTableDensity",
+        "DataTableFilterChangeEvent",
         "DataTableRowAction",
         "DataTableRowActivateEvent",
         "DataTableSelectionChangeEvent",
@@ -24693,6 +24985,13 @@
           "description": null
         },
         {
+          "name": "filters",
+          "kind": "property",
+          "type": "Readonly<Record<string, readonly string[]>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "interactionPolicy",
           "kind": "property",
           "type": "InteractionPolicy | undefined",
@@ -24731,6 +25030,13 @@
           "name": "onAction",
           "kind": "property",
           "type": "((event: DataTableActionEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onFilterChange",
+          "kind": "property",
+          "type": "((event: DataTableFilterChangeEvent) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -24839,7 +25145,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 139,
+        "line": 160,
         "column": 1
       },
       "exportPaths": [
@@ -24913,7 +25219,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 130,
+        "line": 151,
         "column": 1
       },
       "exportPaths": [
@@ -24965,7 +25271,7 @@
       "modulePath": "src/types/data-table.ts",
       "sourceLocation": {
         "filePath": "src/types/data-table.ts",
-        "line": 126,
+        "line": 147,
         "column": 1
       },
       "exportPaths": [
@@ -57353,7 +57659,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 14,
+        "line": 15,
         "column": 14
       },
       "exportPaths": [
@@ -57611,7 +57917,7 @@
       "modulePath": "src/features/registry/bindableComponentMeta.ts",
       "sourceLocation": {
         "filePath": "src/features/registry/bindableComponentMeta.ts",
-        "line": 459,
+        "line": 462,
         "column": 1
       },
       "exportPaths": [
@@ -69564,14 +69870,14 @@
     },
     {
       "name": "DataTable",
-      "description": "Displays structured tabular data with responsive columns and optional controlled row selection.",
+      "description": "Displays structured tabular data with responsive columns, optional column value filters and optional\ncontrolled row selection. Column headers stay above a scrolling body when the host bounds the table\nheight, for example with a flex parent of fixed height; an unbounded table scrolls with its page.",
       "isReadme": false,
       "see": [],
       "security": [],
       "modulePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 42,
+        "line": 45,
         "column": 14
       },
       "exportPaths": [
@@ -69609,6 +69915,12 @@
           "description": null
         },
         {
+          "name": "filters",
+          "type": "Readonly<Record<string, readonly string[]>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "interactionPolicy",
           "type": "InteractionPolicy | undefined",
           "required": false,
@@ -69641,6 +69953,12 @@
         {
           "name": "onAction",
           "type": "((event: DataTableActionEvent) => void) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "onFilterChange",
+          "type": "((event: DataTableFilterChangeEvent) => void) | undefined",
           "required": false,
           "description": null
         },
@@ -92176,68 +92494,13 @@
       }
     },
     {
-      "name": "resolveTextAlign",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 44,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveCellJustify",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 56,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveCellStyle",
-      "description": "Resolves the cell width assigned to a column by the shared DataTable layout.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 69,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveSelectionColumnStyle",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 80,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveRowPadding",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 84,
-        "column": 1
-      }
-    },
-    {
       "name": "resolveAccessorValue",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 90,
+        "line": 47,
         "column": 1
       }
     },
@@ -92248,7 +92511,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 98,
+        "line": 55,
         "column": 1
       }
     },
@@ -92259,7 +92522,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 108,
+        "line": 65,
         "column": 1
       }
     },
@@ -92270,7 +92533,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 116,
+        "line": 73,
         "column": 1
       }
     },
@@ -92281,7 +92544,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 129,
+        "line": 86,
         "column": 1
       }
     },
@@ -92292,18 +92555,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 145,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveNextSortDirection",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 164,
+        "line": 102,
         "column": 1
       }
     },
@@ -92314,7 +92566,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 171,
+        "line": 122,
         "column": 1
       }
     },
@@ -92325,7 +92577,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 182,
+        "line": 133,
         "column": 1
       }
     },
@@ -92336,7 +92588,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 194,
+        "line": 145,
         "column": 1
       }
     },
@@ -92347,7 +92599,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 204,
+        "line": 155,
         "column": 1
       }
     },
@@ -92358,29 +92610,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 220,
-        "column": 1
-      }
-    },
-    {
-      "name": "DataTableHeader",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 258,
+        "line": 171,
         "column": 1
       }
     },
     {
       "name": "useDataTableSelectionState",
-      "description": "Resolves stable row identities and the controlled checkbox-selection state shared by table presentations.",
+      "description": "Resolves the filtered rows, their stable identities and the controlled checkbox-selection state.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 361,
+        "line": 215,
         "column": 1
       }
     },
@@ -92391,7 +92632,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 396,
+        "line": 266,
         "column": 1
       }
     },
@@ -92402,7 +92643,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 461,
+        "line": 338,
         "column": 9
       }
     },
@@ -92413,7 +92654,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 567,
+        "line": 446,
         "column": 1
       }
     },
@@ -92424,7 +92665,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 609,
+        "line": 511,
         "column": 9
       }
     },
@@ -92435,7 +92676,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 620,
+        "line": 522,
         "column": 11
       }
     },
@@ -92446,7 +92687,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "line": 741,
+        "line": 645,
+        "column": 1
+      }
+    },
+    {
+      "name": "DataTableColumnFilter",
+      "description": "Header trigger and multi-selection popover of one column filter. On hover-capable devices the inactive\ntrigger appears while its header is hovered or focused; touch devices and active filters always show it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "line": 21,
         "column": 1
       }
     },
@@ -92457,7 +92709,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
-        "line": 19,
+        "line": 23,
         "column": 7
       }
     },
@@ -92468,7 +92720,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
-        "line": 28,
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "DataTableHeader",
+      "description": "Renders the column headers with their sort, filter and select-all controls.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "DataTableHeaderCell",
+      "description": "Lays out one header cell and reveals its filter trigger while the pointer is over it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "line": 128,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNextSortDirection",
+      "description": "Toggles the requested sort direction of a column.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "line": 163,
         "column": 1
       }
     },
@@ -92550,6 +92835,50 @@
       }
     },
     {
+      "name": "renderDataTableColumnFilter",
+      "description": "Builds the filter trigger of a filterable column, or nothing for any other column.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveColumnLabel",
+      "description": "Names a column for assistive technology when its header is not plain text.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "useCanHover",
+      "description": "Reports whether the primary input can hover, so hover-only affordances stay visible on touch.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/useCanHover.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "subscribeNever",
+      "description": "The input capability is read on render and needs no subscription.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/adapters/inbound/useCanHover.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
       "name": "createDataTableRowItems",
       "description": "Stacks stable row identities into GridView world rectangles, using a row's measured height once known.",
       "see": [],
@@ -92583,6 +92912,39 @@
       }
     },
     {
+      "name": "filterDataTableRows",
+      "description": "Keeps the entries that match one selected value of every filtered column.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/application/filterDataTableRows.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDataTableFilterOptions",
+      "description": "Returns the supplied filter choices, or the distinct row values in first-appearance order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCellLabels",
+      "description": "Reuses the display labels of a cell that presents the filtered field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveDataTableLayout",
       "description": "Distributes the measured container width across fixed and flexible DataTable columns.",
       "see": [],
@@ -92601,6 +92963,17 @@
       "sourceLocation": {
         "filePath": "src/features/data-table/application/resolveDataTableRowHeight.ts",
         "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "updateDataTableFilters",
+      "description": "Replaces one column's selected values and drops the column when none remain.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/application/updateDataTableFilters.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -92627,6 +93000,39 @@
       }
     },
     {
+      "name": "resolveDataTableCellStyle",
+      "description": "Resolves the cell width assigned to a column by the shared DataTable layout.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/utils/resolveDataTableCellStyle.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCellJustify",
+      "description": "Maps a column alignment to the cross-axis alignment of its cell content.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/utils/resolveDataTableCellStyle.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDataTableFilterValue",
+      "description": "Resolves the exact string form of a row value that column filters compare.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/utils/resolveDataTableFilterValue.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveDataTableRowKey",
       "description": "Resolves a table row's identity from its declared field or explicit React callback.",
       "see": [],
@@ -92634,6 +93040,39 @@
       "sourceLocation": {
         "filePath": "src/features/data-table/utils/resolveDataTableRowKey.ts",
         "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDataTableRowPadding",
+      "description": "Resolves the cell padding shared by the header and rows for one density.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/utils/resolveDataTableRowPadding.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDataTableSelectionColumnStyle",
+      "description": "Resolves the compact, fixed width reserved for the optional selection control.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/utils/resolveDataTableSelectionColumnStyle.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDataTableTextAlign",
+      "description": "Maps a column alignment to the text alignment of its header and plain cells.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/data-table/utils/resolveDataTableTextAlign.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -104029,6 +104468,11 @@
         "sourcePath": "src/types/content-rail.ts"
       },
       {
+        "fromPath": "src/types/data-table-filtering.ts",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/types/data-table-filtering.ts"
+      },
+      {
         "fromPath": "src/types/data-table.ts",
         "toPath": "src/types/badge.ts",
         "sourcePath": "src/types/data-table.ts"
@@ -109949,6 +110393,31 @@
         "sourcePath": "src/features/content-rail/utils/useContentRailReducedMotion.ts"
       },
       {
+        "fromPath": "src/features/data-table/application/filterDataTableRows.ts",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/application/filterDataTableRows.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/application/filterDataTableRows.ts",
+        "toPath": "src/features/data-table/utils/resolveDataTableFilterValue.ts",
+        "sourcePath": "src/features/data-table/application/filterDataTableRows.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/application/resolveDataTableFilterOptions.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+        "toPath": "src/features/data-table/utils/resolveDataTableFilterValue.ts",
+        "sourcePath": "src/features/data-table/application/resolveDataTableFilterOptions.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+        "toPath": "src/features/data-table/utils/resolveDataTableValueLabel.ts",
+        "sourcePath": "src/features/data-table/application/resolveDataTableFilterOptions.ts"
+      },
+      {
         "fromPath": "src/features/data-table/application/resolveDataTableLayout.ts",
         "toPath": "src/types/data-table.ts",
         "sourcePath": "src/features/data-table/application/resolveDataTableLayout.ts"
@@ -109967,11 +110436,46 @@
         "fromPath": "src/features/data-table/application/resolveDataTableRowHeight.ts",
         "toPath": "src/features/data-table/constants/layout.ts",
         "sourcePath": "src/features/data-table/application/resolveDataTableRowHeight.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/application/updateDataTableFilters.ts",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/application/updateDataTableFilters.ts"
       },
       {
         "fromPath": "src/features/data-table/constants/cellDefinitions.ts",
         "toPath": "src/constants/authoring.ts",
         "sourcePath": "src/features/data-table/constants/cellDefinitions.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/utils/resolveDataTableCellStyle.ts",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/utils/resolveDataTableCellStyle.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/utils/resolveDataTableCellStyle.ts",
+        "toPath": "src/features/data-table/application/resolveDataTableLayout.ts",
+        "sourcePath": "src/features/data-table/utils/resolveDataTableCellStyle.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/utils/resolveDataTableRowPadding.ts",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/utils/resolveDataTableRowPadding.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/utils/resolveDataTableSelectionColumnStyle.ts",
+        "toPath": "src/features/data-table/constants/layout.ts",
+        "sourcePath": "src/features/data-table/utils/resolveDataTableSelectionColumnStyle.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/utils/resolveDataTableTextAlign.ts",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/utils/resolveDataTableTextAlign.ts"
+      },
+      {
+        "fromPath": "src/features/data-table/utils/resolveDataTableTextAlign.ts",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/data-table/utils/resolveDataTableTextAlign.ts"
       },
       {
         "fromPath": "src/features/data-table/utils/resolveDataTableValueLabel.ts",
@@ -113055,6 +113559,11 @@
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/types/data-table-filtering.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toPath": "src/features/button/public.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
@@ -113100,6 +113609,11 @@
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/application/filterDataTableRows.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toPath": "src/features/data-table/application/resolveDataTableLayout.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
@@ -113110,7 +113624,17 @@
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/application/updateDataTableFilters.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toPath": "src/features/data-table/constants/layout.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/utils/resolveDataTableCellStyle.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -113120,13 +113644,83 @@
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/utils/resolveDataTableRowPadding.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/utils/resolveDataTableSelectionColumnStyle.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/utils/resolveDataTableTextAlign.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toPath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toPath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toPath": "src/features/form/checkbox/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toPath": "src/features/popover/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toPath": "src/features/surface/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toPath": "src/features/theme/composition/useZoraTheme.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toPath": "src/features/theme/composition/ZoraThemeRuntimeContext.tsx",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toPath": "src/features/data-table/adapters/inbound/useCanHover.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
@@ -113142,6 +113736,71 @@
         "fromPath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
         "toPath": "src/features/data-table/constants/layout.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/types/data-table-filtering.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/button/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/form/checkbox/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/layout/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/typography/public.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/data-table/application/resolveDataTableLayout.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/data-table/constants/layout.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/data-table/utils/resolveDataTableCellStyle.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/data-table/utils/resolveDataTableRowPadding.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/data-table/utils/resolveDataTableSelectionColumnStyle.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/data-table/utils/resolveDataTableTextAlign.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toPath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
       },
       {
         "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
@@ -113197,6 +113856,26 @@
         "fromPath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx",
         "toPath": "src/features/data-table/utils/resolveDataTableValueLabel.ts",
         "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "toPath": "src/types/data-table.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "toPath": "src/types/data-table-filtering.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "toPath": "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx"
+      },
+      {
+        "fromPath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "toPath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx"
       },
       {
         "fromPath": "src/features/date-picker/adapters/inbound/DatePicker.native.tsx",
@@ -120357,6 +121036,30 @@
         "sourcePath": "src/features/content-rail/utils/useContentRailReducedMotion.ts"
       },
       {
+        "fromSymbol": "src/features/data-table/application/filterDataTableRows.ts",
+        "toSymbol": "resolveDataTableFilterValue",
+        "callExpression": "resolveDataTableFilterValue",
+        "sourcePath": "src/features/data-table/application/filterDataTableRows.ts"
+      },
+      {
+        "fromSymbol": "resolveDataTableFilterOptions",
+        "toSymbol": "resolveCellLabels",
+        "callExpression": "resolveCellLabels",
+        "sourcePath": "src/features/data-table/application/resolveDataTableFilterOptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+        "toSymbol": "resolveDataTableFilterValue",
+        "callExpression": "resolveDataTableFilterValue",
+        "sourcePath": "src/features/data-table/application/resolveDataTableFilterOptions.ts"
+      },
+      {
+        "fromSymbol": "src/features/data-table/application/resolveDataTableFilterOptions.ts",
+        "toSymbol": "resolveDataTableValueLabel",
+        "callExpression": "resolveDataTableValueLabel",
+        "sourcePath": "src/features/data-table/application/resolveDataTableFilterOptions.ts"
+      },
+      {
         "fromSymbol": "formatDataTableDateTime",
         "toSymbol": "isInstantValue",
         "callExpression": "isInstantValue",
@@ -120367,6 +121070,12 @@
         "toSymbol": "formatDateTime",
         "callExpression": "formatDateTime",
         "sourcePath": "src/features/data-table/utils/formatDataTableDateTime.ts"
+      },
+      {
+        "fromSymbol": "resolveDataTableCellStyle",
+        "toSymbol": "resolveCellJustify",
+        "callExpression": "resolveCellJustify",
+        "sourcePath": "src/features/data-table/utils/resolveDataTableCellStyle.ts"
       },
       {
         "fromSymbol": "resolveDataTableRowKey",
@@ -125211,12 +125920,6 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
-        "fromSymbol": "resolveCellStyle",
-        "toSymbol": "resolveCellJustify",
-        "callExpression": "resolveCellJustify",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toSymbol": "isInteractivePortableCell",
         "callExpression": "isInteractivePortableCell",
@@ -125260,8 +125963,8 @@
       },
       {
         "fromSymbol": "renderTableCell",
-        "toSymbol": "resolveTextAlign",
-        "callExpression": "resolveTextAlign",
+        "toSymbol": "resolveDataTableTextAlign",
+        "callExpression": "resolveDataTableTextAlign",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -125307,51 +126010,21 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
-        "fromSymbol": "DataTableHeader",
-        "toSymbol": "resolveRowPadding",
-        "callExpression": "resolveRowPadding",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "DataTableHeader",
-        "toSymbol": "resolveSelectionColumnStyle",
-        "callExpression": "resolveSelectionColumnStyle",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "resolveCellStyle",
-        "callExpression": "resolveCellStyle",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "onSortChange",
-        "callExpression": "onSortChange",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "resolveNextSortDirection",
-        "callExpression": "resolveNextSortDirection",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
-        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
-        "toSymbol": "resolveTextAlign",
-        "callExpression": "resolveTextAlign",
-        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
-      },
-      {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toSymbol": "resolveDataTableRowKey",
         "callExpression": "resolveDataTableRowKey",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toSymbol": "filterDataTableRows",
+        "callExpression": "filterDataTableRows",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
         "fromSymbol": "DataTableDesktop",
-        "toSymbol": "resolveRowPadding",
-        "callExpression": "resolveRowPadding",
+        "toSymbol": "resolveDataTableRowPadding",
+        "callExpression": "resolveDataTableRowPadding",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -125392,6 +126065,12 @@
       },
       {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toSymbol": "resolveDataTableCellStyle",
+        "callExpression": "resolveDataTableCellStyle",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
         "toSymbol": "renderTableCell",
         "callExpression": "renderTableCell",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
@@ -125404,8 +126083,8 @@
       },
       {
         "fromSymbol": "renderRow",
-        "toSymbol": "resolveSelectionColumnStyle",
-        "callExpression": "resolveSelectionColumnStyle",
+        "toSymbol": "resolveDataTableSelectionColumnStyle",
+        "callExpression": "resolveDataTableSelectionColumnStyle",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -125436,6 +126115,12 @@
         "fromSymbol": "DataTableMobile",
         "toSymbol": "resolveDataTableRowHeight",
         "callExpression": "resolveDataTableRowHeight",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTable.tsx",
+        "toSymbol": "renderDataTableColumnFilter",
+        "callExpression": "renderDataTableColumnFilter",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
@@ -125487,6 +126172,60 @@
         "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
       },
       {
+        "fromSymbol": "onChange",
+        "toSymbol": "updateDataTableFilters",
+        "callExpression": "updateDataTableFilters",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "onChange",
+        "toSymbol": "setUncontrolledFilters",
+        "callExpression": "setUncontrolledFilters",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "onChange",
+        "toSymbol": "onFilterChange",
+        "callExpression": "onFilterChange",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTable.tsx"
+      },
+      {
+        "fromSymbol": "DataTableColumnFilter",
+        "toSymbol": "useCanHover",
+        "callExpression": "useCanHover",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromSymbol": "DataTableColumnFilter",
+        "toSymbol": "useZoraTheme",
+        "callExpression": "useZoraTheme",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromSymbol": "DataTableColumnFilter",
+        "toSymbol": "useZoraThemeRuntime",
+        "callExpression": "useZoraThemeRuntime",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromSymbol": "DataTableColumnFilter",
+        "toSymbol": "useWindowDimensions",
+        "callExpression": "useWindowDimensions",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toSymbol": "setFocused",
+        "callExpression": "setFocused",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx",
+        "toSymbol": "onChange",
+        "callExpression": "onChange",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"
+      },
+      {
         "fromSymbol": "src/features/data-table/adapters/inbound/DataTableGrid.tsx",
         "toSymbol": "createDataTableRowItems",
         "callExpression": "createDataTableRowItems",
@@ -125518,6 +126257,12 @@
       },
       {
         "fromSymbol": "DataTableGrid",
+        "toSymbol": "setOffsetX",
+        "callExpression": "setOffsetX",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "DataTableGrid",
         "toSymbol": "resolveDataTableViewportHeight",
         "callExpression": "resolveDataTableViewportHeight",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
@@ -125533,6 +126278,54 @@
         "toSymbol": "renderRow",
         "callExpression": "renderRow",
         "sourcePath": "src/features/data-table/adapters/inbound/DataTableGrid.tsx"
+      },
+      {
+        "fromSymbol": "DataTableHeader",
+        "toSymbol": "resolveDataTableRowPadding",
+        "callExpression": "resolveDataTableRowPadding",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromSymbol": "DataTableHeader",
+        "toSymbol": "resolveDataTableSelectionColumnStyle",
+        "callExpression": "resolveDataTableSelectionColumnStyle",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toSymbol": "resolveDataTableCellStyle",
+        "callExpression": "resolveDataTableCellStyle",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toSymbol": "onSortChange",
+        "callExpression": "onSortChange",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toSymbol": "resolveNextSortDirection",
+        "callExpression": "resolveNextSortDirection",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toSymbol": "resolveDataTableTextAlign",
+        "callExpression": "resolveDataTableTextAlign",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromSymbol": "DataTableHeaderCell",
+        "toSymbol": "renderDataTableColumnFilter",
+        "callExpression": "renderDataTableColumnFilter",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/DataTableHeader.tsx",
+        "toSymbol": "setHovered",
+        "callExpression": "setHovered",
+        "sourcePath": "src/features/data-table/adapters/inbound/DataTableHeader.tsx"
       },
       {
         "fromSymbol": "renderDataTableCell",
@@ -125641,6 +126434,30 @@
         "toSymbol": "resolveExternalWebsiteUrl",
         "callExpression": "resolveExternalWebsiteUrl",
         "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableCell.tsx"
+      },
+      {
+        "fromSymbol": "renderDataTableColumnFilter",
+        "toSymbol": "resolveColumnLabel",
+        "callExpression": "resolveColumnLabel",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx"
+      },
+      {
+        "fromSymbol": "renderDataTableColumnFilter",
+        "toSymbol": "resolveDataTableFilterOptions",
+        "callExpression": "resolveDataTableFilterOptions",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx",
+        "toSymbol": "onChange",
+        "callExpression": "filtering.onChange",
+        "sourcePath": "src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx"
+      },
+      {
+        "fromSymbol": "src/features/data-table/adapters/inbound/useCanHover.ts",
+        "toSymbol": "matchMedia",
+        "callExpression": "(globalThis as MediaQueryHost).matchMedia",
+        "sourcePath": "src/features/data-table/adapters/inbound/useCanHover.ts"
       },
       {
         "fromSymbol": "src/features/date-picker/adapters/inbound/DatePicker.native.tsx",
@@ -134946,6 +135763,11 @@
       },
       {
         "fromSymbol": "DataTableColumn",
+        "toType": "DataTableFilterOption",
+        "sourcePath": "src/types/data-table.ts"
+      },
+      {
+        "fromSymbol": "DataTableColumn",
         "toType": "React",
         "sourcePath": "src/types/data-table.ts"
       },
@@ -134957,6 +135779,11 @@
       {
         "fromSymbol": "DataTableColumn",
         "toType": "TRow",
+        "sourcePath": "src/types/data-table.ts"
+      },
+      {
+        "fromSymbol": "DataTableFilterChangeEvent",
+        "toType": "Readonly",
         "sourcePath": "src/types/data-table.ts"
       },
       {
@@ -134972,6 +135799,11 @@
       {
         "fromSymbol": "DataTableProps",
         "toType": "DataTableDensity",
+        "sourcePath": "src/types/data-table.ts"
+      },
+      {
+        "fromSymbol": "DataTableProps",
+        "toType": "DataTableFilterChangeEvent",
         "sourcePath": "src/types/data-table.ts"
       },
       {
@@ -135007,6 +135839,11 @@
       {
         "fromSymbol": "DataTableProps",
         "toType": "ReactNode",
+        "sourcePath": "src/types/data-table.ts"
+      },
+      {
+        "fromSymbol": "DataTableProps",
+        "toType": "Readonly",
         "sourcePath": "src/types/data-table.ts"
       },
       {

@@ -200,17 +200,29 @@ graph LR
   module_src_features_content_rail_utils_resolveContentRailState_ts["src/features/content-rail/utils/resolveContentRailState.ts"]
   module_src_features_content_rail_utils_useContentRailReducedMotion_ts["src/features/content-rail/utils/useContentRailReducedMotion.ts"]
   module_src_features_data_table_adapters_inbound_DataTable_tsx["src/features/data-table/adapters/inbound/DataTable.tsx"]
+  module_src_features_data_table_adapters_inbound_DataTableColumnFilter_tsx["src/features/data-table/adapters/inbound/DataTableColumnFilter.tsx"]
   module_src_features_data_table_adapters_inbound_DataTableGrid_tsx["src/features/data-table/adapters/inbound/DataTableGrid.tsx"]
+  module_src_features_data_table_adapters_inbound_DataTableHeader_tsx["src/features/data-table/adapters/inbound/DataTableHeader.tsx"]
   module_src_features_data_table_adapters_inbound_renderDataTableCell_tsx["src/features/data-table/adapters/inbound/renderDataTableCell.tsx"]
+  module_src_features_data_table_adapters_inbound_renderDataTableColumnFilter_tsx["src/features/data-table/adapters/inbound/renderDataTableColumnFilter.tsx"]
+  module_src_features_data_table_adapters_inbound_useCanHover_ts["src/features/data-table/adapters/inbound/useCanHover.ts"]
   module_src_features_data_table_application_createDataTableRowItems_ts["src/features/data-table/application/createDataTableRowItems.ts"]
+  module_src_features_data_table_application_filterDataTableRows_ts["src/features/data-table/application/filterDataTableRows.ts"]
+  module_src_features_data_table_application_resolveDataTableFilterOptions_ts["src/features/data-table/application/resolveDataTableFilterOptions.ts"]
   module_src_features_data_table_application_resolveDataTableLayout_ts["src/features/data-table/application/resolveDataTableLayout.ts"]
   module_src_features_data_table_application_resolveDataTableRowHeight_ts["src/features/data-table/application/resolveDataTableRowHeight.ts"]
+  module_src_features_data_table_application_updateDataTableFilters_ts["src/features/data-table/application/updateDataTableFilters.ts"]
   module_src_features_data_table_constants_cellDefinitions_ts["src/features/data-table/constants/cellDefinitions.ts"]
   module_src_features_data_table_constants_layout_ts["src/features/data-table/constants/layout.ts"]
   module_src_features_data_table_dataTableMeta_ts["src/features/data-table/dataTableMeta.ts"]
   module_src_features_data_table_public_ts["src/features/data-table/public.ts"]
   module_src_features_data_table_utils_formatDataTableDateTime_ts["src/features/data-table/utils/formatDataTableDateTime.ts"]
+  module_src_features_data_table_utils_resolveDataTableCellStyle_ts["src/features/data-table/utils/resolveDataTableCellStyle.ts"]
+  module_src_features_data_table_utils_resolveDataTableFilterValue_ts["src/features/data-table/utils/resolveDataTableFilterValue.ts"]
   module_src_features_data_table_utils_resolveDataTableRowKey_ts["src/features/data-table/utils/resolveDataTableRowKey.ts"]
+  module_src_features_data_table_utils_resolveDataTableRowPadding_ts["src/features/data-table/utils/resolveDataTableRowPadding.ts"]
+  module_src_features_data_table_utils_resolveDataTableSelectionColumnStyle_ts["src/features/data-table/utils/resolveDataTableSelectionColumnStyle.ts"]
+  module_src_features_data_table_utils_resolveDataTableTextAlign_ts["src/features/data-table/utils/resolveDataTableTextAlign.ts"]
   module_src_features_data_table_utils_resolveDataTableValueEntry_ts["src/features/data-table/utils/resolveDataTableValueEntry.ts"]
   module_src_features_data_table_utils_resolveDataTableValueLabel_ts["src/features/data-table/utils/resolveDataTableValueLabel.ts"]
   module_src_features_date_picker_adapters_inbound_DatePicker_native_tsx["src/features/date-picker/adapters/inbound/DatePicker.native.tsx"]
@@ -827,6 +839,7 @@ graph LR
   module_src_types_color_ts["src/types/color.ts"]
   module_src_types_content_rail_ts["src/types/content-rail.ts"]
   module_src_types_control_ts["src/types/control.ts"]
+  module_src_types_data_table_filtering_ts["src/types/data-table-filtering.ts"]
   module_src_types_data_table_ts["src/types/data-table.ts"]
   module_src_types_date_picker_ts["src/types/date-picker.ts"]
   module_src_types_description_list_ts["src/types/description-list.ts"]
@@ -1469,15 +1482,23 @@ graph LR
   export_DataTableColumn -.-> export_DataTableCellContext
   export_DataTableColumn -.-> export_DataTableCellSpec
   export_DataTableColumn -.-> export_DataTableColumnAlign
+  export_DataTableColumn -.-> export_DataTableFilterOption
   export_DataTableColumnAlign["DataTableColumnAlign"]
   module_src_types_data_table_ts --> export_DataTableColumnAlign
   export_DataTableDensity["DataTableDensity"]
   module_src_types_data_table_ts --> export_DataTableDensity
+  export_DataTableFilterChangeEvent["DataTableFilterChangeEvent"]
+  module_src_types_data_table_ts --> export_DataTableFilterChangeEvent
+  export_DataTableFilterOption["DataTableFilterOption"]
+  module_src_types_data_table_ts --> export_DataTableFilterOption
+  export_DataTableFilterState["DataTableFilterState"]
+  module_src_types_data_table_ts --> export_DataTableFilterState
   export_DataTableProps["DataTableProps"]
   module_src_types_data_table_ts --> export_DataTableProps
   export_DataTableProps -.-> export_DataTableActionEvent
   export_DataTableProps -.-> export_DataTableColumn
   export_DataTableProps -.-> export_DataTableDensity
+  export_DataTableProps -.-> export_DataTableFilterChangeEvent
   export_DataTableProps -.-> export_DataTableRowAction
   export_DataTableProps -.-> export_DataTableRowActivateEvent
   export_DataTableProps -.-> export_DataTableSelectionChangeEvent

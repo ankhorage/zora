@@ -2981,15 +2981,17 @@ Convert the concise ZORA design seed into canonical persisted theme source.
 
 Kind: `value`
 Module: `src/features/data-table/adapters/inbound/DataTable.tsx`
-Source: `src/features/data-table/adapters/inbound/DataTable.tsx:42:14`
+Source: `src/features/data-table/adapters/inbound/DataTable.tsx:45:14`
 
-Displays structured tabular data with responsive columns and optional controlled row selection.
+Displays structured tabular data with responsive columns, optional column value filters and optional
+controlled row selection. Column headers stay above a scrolling body when the host bounds the table
+height, for example with a flex parent of fixed height; an unbounded table scrolls with its page.
 
 ## DataTableActionEvent
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:134:1`
+Source: `src/types/data-table.ts:155:1`
 
 ### Members
 
@@ -3002,7 +3004,7 @@ Source: `src/types/data-table.ts:134:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:106:1`
+Source: `src/types/data-table.ts:123:1`
 
 ### Members
 
@@ -3023,7 +3025,7 @@ Source: `src/types/data-table.ts:34:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:113:1`
+Source: `src/types/data-table.ts:130:1`
 
 ### Members
 
@@ -3032,6 +3034,8 @@ Source: `src/types/data-table.ts:113:1`
 | accessor | property | `keyof TRow \| undefined` | no |  |
 | align | property | `DataTableColumnAlign \| undefined` | no |  |
 | cell | property | `DataTableCellSpec<TRow> \| undefined` | no |  |
+| filterable | property | `boolean \| undefined` | no |  |
+| filterOptions | property | `readonly DataTableFilterOption[] \| undefined` | no |  |
 | header | property | `React.ReactNode` | yes |  |
 | id | property | `string` | yes |  |
 | minWidth | property | `number \| undefined` | no |  |
@@ -3051,11 +3055,44 @@ Kind: `unknown`
 Module: `src/types/data-table.ts`
 Source: `src/types/data-table.ts:13:1`
 
+## DataTableFilterChangeEvent
+
+Kind: `type`
+Module: `src/types/data-table.ts`
+Source: `src/types/data-table.ts:115:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| columnId | property | `string` | yes |  |
+| filters | property | `Readonly<Record<string, readonly string[]>>` | yes |  |
+| values | property | `readonly string[]` | yes |  |
+
+## DataTableFilterOption
+
+Kind: `type`
+Module: `src/types/data-table.ts`
+Source: `src/types/data-table.ts:107:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| label | property | `string \| undefined` | no |  |
+| value | property | `string` | yes |  |
+
+## DataTableFilterState
+
+Kind: `unknown`
+Module: `src/types/data-table.ts`
+Source: `src/types/data-table.ts:113:1`
+
 ## DataTableProps
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:149:1`
+Source: `src/types/data-table.ts:170:1`
 
 ### Members
 
@@ -3066,12 +3103,14 @@ Source: `src/types/data-table.ts:149:1`
 | density | property | `DataTableDensity \| undefined` | no |  |
 | emptyDescription | property | `React.ReactNode` | no |  |
 | emptyTitle | property | `React.ReactNode` | no |  |
+| filters | property | `Readonly<Record<string, readonly string[]>> \| undefined` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
 | loading | property | `boolean \| undefined` | no |  |
 | loadingRows | property | `number \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onAction | property | `((event: DataTableActionEvent) => void) \| undefined` | no |  |
+| onFilterChange | property | `((event: DataTableFilterChangeEvent) => void) \| undefined` | no |  |
 | onRowActivate | property | `((event: DataTableRowActivateEvent) => void) \| undefined` | no |  |
 | onSelectedRowIdsChange | property | `((selectedRowIds: readonly string[]) => void) \| undefined` | no |  |
 | onSelectionChange | property | `((event: DataTableSelectionChangeEvent) => void) \| undefined` | no |  |
@@ -3090,7 +3129,7 @@ Source: `src/types/data-table.ts:149:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:139:1`
+Source: `src/types/data-table.ts:160:1`
 
 ### Members
 
@@ -3108,7 +3147,7 @@ Source: `src/types/data-table.ts:139:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:130:1`
+Source: `src/types/data-table.ts:151:1`
 
 ### Members
 
@@ -3126,7 +3165,7 @@ Source: `src/types/data-table.ts:17:1`
 
 Kind: `type`
 Module: `src/types/data-table.ts`
-Source: `src/types/data-table.ts:126:1`
+Source: `src/types/data-table.ts:147:1`
 
 ### Members
 
@@ -11050,7 +11089,7 @@ Applies optional theme and polarity overrides to any ZORA component.
 
 Kind: `value`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:14:14`
+Source: `src/features/registry/bindableComponentMeta.ts:15:14`
 
 ## ZORA_COLORS
 
@@ -11122,7 +11161,7 @@ Source: `src/types/base.ts:5:1`
 
 Kind: `unknown`
 Module: `src/features/registry/bindableComponentMeta.ts`
-Source: `src/features/registry/bindableComponentMeta.ts:459:1`
+Source: `src/features/registry/bindableComponentMeta.ts:462:1`
 
 ## ZoraColor
 

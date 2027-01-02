@@ -11519,7 +11519,7 @@
   {
     "name": "DataTable",
     "title": null,
-    "description": "Displays structured tabular data with responsive columns and optional controlled row selection.",
+    "description": "Displays structured tabular data with responsive columns, optional column value filters and optional\ncontrolled row selection. Column headers stay above a scrolling body when the host bounds the table\nheight, for example with a flex parent of fixed height; an unbounded table scrolls with its page.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -11527,7 +11527,7 @@
     "modulePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
     "sourceLocation": {
       "filePath": "src/features/data-table/adapters/inbound/DataTable.tsx",
-      "line": 42,
+      "line": 45,
       "column": 14
     },
     "exportPaths": [
@@ -11549,7 +11549,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 134,
+      "line": 155,
       "column": 1
     },
     "exportPaths": [
@@ -11586,7 +11586,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 106,
+      "line": 123,
       "column": 1
     },
     "exportPaths": [
@@ -11661,7 +11661,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 113,
+      "line": 130,
       "column": 1
     },
     "exportPaths": [
@@ -11670,7 +11670,8 @@
     "relatedSymbols": [
       "DataTableCellContext",
       "DataTableCellSpec",
-      "DataTableColumnAlign"
+      "DataTableColumnAlign",
+      "DataTableFilterOption"
     ],
     "signatures": [],
     "members": [
@@ -11692,6 +11693,20 @@
         "name": "cell",
         "kind": "property",
         "type": "DataTableCellSpec<TRow> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "filterable",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "filterOptions",
+        "kind": "property",
+        "type": "readonly DataTableFilterOption[] | undefined",
         "required": false,
         "description": null
       },
@@ -11785,6 +11800,109 @@
     "structuredRows": []
   },
   {
+    "name": "DataTableFilterChangeEvent",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/data-table.ts",
+    "sourceLocation": {
+      "filePath": "src/types/data-table.ts",
+      "line": 115,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "columnId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "filters",
+        "kind": "property",
+        "type": "Readonly<Record<string, readonly string[]>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "values",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DataTableFilterOption",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/data-table.ts",
+    "sourceLocation": {
+      "filePath": "src/types/data-table.ts",
+      "line": 107,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "label",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DataTableFilterState",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/data-table.ts",
+    "sourceLocation": {
+      "filePath": "src/types/data-table.ts",
+      "line": 113,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "DataTableProps",
     "title": null,
     "description": null,
@@ -11795,7 +11913,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 149,
+      "line": 170,
       "column": 1
     },
     "exportPaths": [
@@ -11805,6 +11923,7 @@
       "DataTableActionEvent",
       "DataTableColumn",
       "DataTableDensity",
+      "DataTableFilterChangeEvent",
       "DataTableRowAction",
       "DataTableRowActivateEvent",
       "DataTableSelectionChangeEvent",
@@ -11849,6 +11968,13 @@
         "description": null
       },
       {
+        "name": "filters",
+        "kind": "property",
+        "type": "Readonly<Record<string, readonly string[]>> | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "interactionPolicy",
         "kind": "property",
         "type": "InteractionPolicy | undefined",
@@ -11887,6 +12013,13 @@
         "name": "onAction",
         "kind": "property",
         "type": "((event: DataTableActionEvent) => void) | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "onFilterChange",
+        "kind": "property",
+        "type": "((event: DataTableFilterChangeEvent) => void) | undefined",
         "required": false,
         "description": null
       },
@@ -11995,7 +12128,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 139,
+      "line": 160,
       "column": 1
     },
     "exportPaths": [
@@ -12069,7 +12202,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 130,
+      "line": 151,
       "column": 1
     },
     "exportPaths": [
@@ -12121,7 +12254,7 @@
     "modulePath": "src/types/data-table.ts",
     "sourceLocation": {
       "filePath": "src/types/data-table.ts",
-      "line": 126,
+      "line": 147,
       "column": 1
     },
     "exportPaths": [
@@ -44509,7 +44642,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 14,
+      "line": 15,
       "column": 14
     },
     "exportPaths": [
@@ -44767,7 +44900,7 @@
     "modulePath": "src/features/registry/bindableComponentMeta.ts",
     "sourceLocation": {
       "filePath": "src/features/registry/bindableComponentMeta.ts",
-      "line": 459,
+      "line": 462,
       "column": 1
     },
     "exportPaths": [
